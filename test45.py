@@ -1606,19 +1606,29 @@ def render_real_calligraphy_pages_svg(score_json, output="page.svg"):
         )
 
     ElementTree(svg).write(output)
+    print  (f" svg saved {output} ")
+
 # MAIN PIPELINE
 # -----------------------------
 if __name__ == "__main__":
     paragraph = ["永和", "九年"]
     score_json = generate_notes_from_templates_with_lines(paragraph, example_strokes_characters)
     # Save JSON for reference
-    with open("shu_dao_score.json","w",encoding="utf-8") as f:
-        json.dump(score_json, f, ensure_ascii=False, indent=2)
-    
-    # Render PDF score
-    render_score_pdf_with_char_left(score_json)
-    # Render SVG score
+    import os, json
 
-    render_real_calligraphy_pages_svg(score_json)
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    out_path = os.path.join(BASE_DIR, "shu_dao_score.json")
+
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump(score_json, f, ensure_ascii=False, indent=2)
+
+    print("Saved to:", out_path)   
+    # Render PDF score
+    out_path = os.path.join(BASE_DIR, "shu_dao_score.pdf")
+ 
+    render_score_pdf_with_char_left(score_json,output_pdf=out_path )
+    # Render SVG score
+    out_path = os.path.join(BASE_DIR, "shu_dao_real_calligraphy.svg")
+    render_real_calligraphy_pages_svg(score_json, output= out_path)
     # Render cartography
     
