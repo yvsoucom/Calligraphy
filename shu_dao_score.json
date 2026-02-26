@@ -5,6 +5,10 @@
       "style": "Wang Xizhi"
     }
   },
+  "paragraph": [
+    "永和",
+    "九年"
+  ],
   "Art/Whole": {
     "paper": {
       "size": "A4",
@@ -24,12 +28,36 @@
       "line_direction": "right-to-left",
       "line_length": 12,
       "paragraph_gap": 2
+    },
+    "brush": {
+      "type": "traditional_chinese_brush"
+    },
+    "ink": {
+      "type": "carbon_ink"
+    },
+    "rhythm": {
+      "time_basis": "continuous",
+      "self_rhythm_time": 100
+    },
+    "performance": {
+      "gesture_style": "controlled_fluid",
+      "motion_origin": "wrist_elbow",
+      "force_profile": "variable_controlled"
+    },
+    "pre_performance_expression": {
+      "vocalization": {
+        "type": "chanting_or_exclamation",
+        "intensity": "low_to_moderate"
+      },
+      "body_engagement": "whole_body",
+      "breath_state": "deep_regulated"
+    },
+    "performance_effect": {
+      "energy_flow": "coherent",
+      "expressiveness": "restrained_intense",
+      "momentum": "internally_driven"
     }
   },
-  "paragraph": [
-    "永和",
-    "九年"
-  ],
   "lines": [
     {
       "line_number": 1,
@@ -101,7 +129,7 @@
                   "subtype": "heng",
                   "start": [
                     4,
-                    3
+                    4
                   ],
                   "end": [
                     4,
@@ -151,7 +179,7 @@
                   ],
                   "end": [
                     5,
-                    5
+                    4
                   ]
                 },
                 {
@@ -162,7 +190,7 @@
                   ],
                   "end": [
                     7,
-                    3
+                    4
                   ]
                 }
               ]
@@ -179,7 +207,7 @@
               "artist_action": "slow press-lift",
               "start": [
                 4,
-                7
+                6
               ],
               "end": [
                 5,
@@ -332,7 +360,7 @@
             {
               "index": 5,
               "rhythm": 1,
-              "stroke_type": "na",
+              "stroke_type": "ldian",
               "art": {
                 "emotion": "restrained elegance",
                 "ink_state": "dry-wet transition",
@@ -344,8 +372,8 @@
                 3
               ],
               "end": [
-                5,
-                4
+                4,
+                3
               ]
             },
             {

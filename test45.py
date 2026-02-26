@@ -103,7 +103,7 @@ example_strokes_characters = {
             {
                 "type": "heng-zhe-gou",
                 "segments": [
-                    { "subtype": "heng", "start": [4, 3], "end": [4, 5] },
+                    { "subtype": "heng", "start": [4, 4], "end": [4, 5] },
                     { "subtype": "zhe",  "start": [4, 5], "end": [7, 5] },
                     { "subtype": "gou",  "start": [7, 5], "end": [6, 4] }
                 ]
@@ -111,11 +111,11 @@ example_strokes_characters = {
             {
                 "type": "heng-pie",
                 "segments": [
-                    { "subtype": "heng", "start": [5, 3], "end": [5, 5] },
-                    { "subtype": "pie",  "start": [5, 5], "end": [7, 3] }
+                    { "subtype": "heng", "start": [5, 3], "end": [5, 4] },
+                    { "subtype": "pie",  "start": [5, 5], "end": [7, 4] }
                 ]
             },
-            { "type": "pie", "start": [4, 7], "end": [5, 5] },
+            { "type": "pie", "start": [4, 6], "end": [5, 5] },
             { "type": "na",  "start": [5, 5], "end": [7, 7] }
         ],
         "Structure": {
@@ -136,7 +136,7 @@ example_strokes_characters = {
             { "type": "heng", "start": [4, 2], "end": [4, 4] },
             { "type": "shu",  "start": [3, 3], "end": [7, 3] },
             { "type": "pie",  "start": [4, 3], "end": [5, 2] },
-            { "type": "na", "start": [4, 3], "end": [5, 4] },
+            { "type": "ldian", "start": [4, 3], "end": [4, 3] },
             { "type": "shu",  "start": [3, 5], "end": [5, 5] },
             {
                 "type": "heng-zhe",
@@ -211,24 +211,61 @@ def generate_notes_from_templates_with_lines(paragraph, stroke_templates):
                 "style": "Wang Xizhi"
             }
         },
-        "Art/Whole": {
-            "paper": {
-                "size": "A4",
-                "orientation": "vertical",
-                "margin": { "top": 80, "bottom": 80, "left": 80, "right": 80 },
-                "type": "silk imitation",
-                "texture": "fine fiber",
-                "absorbency": "medium-low"
-            },
-             
-            "layout": {
-                "direction": "top-to-bottom",     
-                "line_direction": "right-to-left", 
-                "line_length": 12,                
-                "paragraph_gap": 2                
-            },
-        },
-        "paragraph": paragraph,
+        "paragraph": [
+    "永和",
+    "九年"
+  ],
+  "Art/Whole": {
+    "paper": {
+      "size": "A4",
+      "orientation": "vertical",
+      "margin": {
+        "top": 80,
+        "bottom": 80,
+        "left": 80,
+        "right": 80
+      },
+      "type": "silk imitation",
+      "texture": "fine fiber",
+      "absorbency": "medium-low"
+    },
+    "layout": {
+      "direction": "top-to-bottom",
+      "line_direction": "right-to-left",
+      "line_length": 12,
+      "paragraph_gap": 2
+    },
+    "brush": {
+      "type": "traditional_chinese_brush"
+    },
+    "ink": {
+      "type": "carbon_ink"
+    },
+    "rhythm": {
+      "time_basis": "continuous",
+      "self_rhythm_time": 100
+    },
+    "performance": {
+      "gesture_style": "controlled_fluid",
+      "motion_origin": "wrist_elbow",
+      "force_profile": "variable_controlled"
+    },
+   "pre_performance_expression": {
+      "vocalization": {
+        "type": "chanting_or_exclamation",
+        "intensity": "low_to_moderate"
+      },
+      "body_engagement": "whole_body",
+      "breath_state": "deep_regulated"
+    },
+    "performance_effect": {
+        "energy_flow": "coherent",
+        "expressiveness": "restrained_intense",
+        "momentum": "internally_driven"
+      }
+    },
+  
+
         "lines": []
     }
 
@@ -605,6 +642,8 @@ def rhythm_symbol(beat):
         return "|"
     elif beat == 0.5:
         return "·"
+    elif beat >2:
+        return f"|{beat}"
     return "" 
  
 def spacing_symbol(px):
@@ -613,7 +652,258 @@ def spacing_symbol(px):
     elif px >= 20:
         return "··"
     return "·" 
+
+def pre_expression_symbol(pre_expr):
+    """
+    Convert pre_performance_expression JSON into a symbolic string
+    for rendering in draw_whole_art.
+    """
+
+    symbols = []
+
+    # --- Vocalization ---
+    vocal = pre_expr.get("vocalization")
+    if isinstance(vocal, dict):
+        vocal_type = vocal.get("type", "")
+    else:
+        vocal_type = vocal or ""
+
+    if vocal_type.lower() in ["present", "chanting", "exclamation"]:
+        symbols.append("V")  # V = vocal
+    else:
+        symbols.append("-")
+
+    # --- Body engagement ---
+    body = pre_expr.get("body_engagement")
+    if isinstance(body, dict):
+        body_mode = body.get("mode", "")
+    else:
+        body_mode = body or ""
+
+    if body_mode.lower() in ["whole_body", "arm_wrist"]:
+        symbols.append("B")  # B = body
+    else:
+        symbols.append("-")
+
+    # --- Breath state ---
+    breath = pre_expr.get("breath_state")
+    if isinstance(breath, dict):
+        breath_state = breath.get("state", "")
+    else:
+        breath_state = breath or ""
+
+    if breath_state.lower() in ["regulated", "deep_regulated"]:
+        symbols.append("R")  # R = regulated breath
+    else:
+        symbols.append("-")
+
+    return ":".join(symbols) 
+def performance_symbol(performance):
+    """
+    Convert performance JSON into a symbolic string for rendering.
+
+    Example input:
+    {
+        "gesture_style": "controlled_fluid",
+        "motion_origin": "wrist_elbow",
+        "force_profile": "variable_controlled"
+    }
+    Output: "G:M:F"  (Gesture:Motion:Force)
+    """
+
+    symbols = []
+
+    # Gesture style
+    gesture = performance.get("gesture_style", "")
+    if gesture:
+        if "controlled" in gesture.lower():
+            symbols.append("G")  # G = controlled gesture
+        elif "fluid" in gesture.lower():
+            symbols.append("F")  # F = fluid gesture
+        else:
+            symbols.append("-")
+
+    # Motion origin
+    motion = performance.get("motion_origin", "")
+    if motion:
+        if "wrist" in motion.lower() and "elbow" in motion.lower():
+            symbols.append("W")  # W = wrist+elbow
+        elif "wrist" in motion.lower():
+            symbols.append("w")  # w = wrist only
+        elif "elbow" in motion.lower():
+            symbols.append("E")  # E = elbow only
+        else:
+            symbols.append("-")
+
+    # Force profile
+    force = performance.get("force_profile", "")
+    if force:
+        if "variable" in force.lower():
+            symbols.append("V")  # V = variable force
+        elif "constant" in force.lower():
+            symbols.append("C")  # C = constant force
+        else:
+            symbols.append("-")
+
+    return ":".join(symbols)
+
+def performance_effect_symbol(perf_effect):
+    """
+    Convert performance_effect JSON into a compact symbolic string for rendering.
+
+    Example input:
+    {
+        "energy_flow": "coherent",
+        "expressiveness": "restrained_intense",
+        "momentum": "internally_driven"
+    }
+    Output: "E:X:M"  (Energy:Expressiveness:Momentum)
+    """
+
+    symbols = []
+
+    # Energy flow
+    energy = perf_effect.get("energy_flow", "")
+    if energy:
+        if "coherent" in energy.lower():
+            symbols.append("E")  # E = coherent energy
+        elif "dispersed" in energy.lower():
+            symbols.append("e")  # e = dispersed energy
+        else:
+            symbols.append("-")
+
+    # Expressiveness
+    express = perf_effect.get("expressiveness", "")
+    if express:
+        if "restrained" in express.lower():
+            symbols.append("X")  # X = restrained expressiveness
+        elif "intense" in express.lower():
+            symbols.append("I")  # I = intense expressiveness
+        else:
+            symbols.append("-")
+
+    # Momentum
+    momentum = perf_effect.get("momentum", "")
+    if momentum:
+        if "internally" in momentum.lower():
+            symbols.append("M")  # M = internally-driven
+        elif "externally" in momentum.lower():
+            symbols.append("O")  # O = externally-driven
+        else:
+            symbols.append("-")
+
+    return ":".join(symbols)
+
+def symbol_paper(paper):
+    """
+    Convert paper JSON into simple compact symbols.
+    Use first letters for type/size/orientation.
+    Example: A4 vertical silk -> A V S
+    """
+    if not paper:
+        return "--"
+
+    size_sym = paper.get("size", "--")[0].upper() if paper.get("size") else "-"
+    orient_sym = paper.get("orientation", "--")[0].upper() if paper.get("orientation") else "-"
+    type_sym = paper.get("type", "--")[0].upper() if paper.get("type") else "-"
+
+    return f"{size_sym}{orient_sym}{type_sym}"  # e.g., "AVS"
+def symbol_layout(layout):
+    """
+    Convert layout JSON into simple compact symbols.
+    Example: top-to-bottom, right-to-left, line_length=12, paragraph_gap=2
+    Output: T R 12 2
+    """
+    if not layout:
+        return "--"
+
+    dir_sym = layout.get("direction", "--")[0].upper() if layout.get("direction") else "-"
+    line_dir_sym = layout.get("line_direction", "--")[0].upper() if layout.get("line_direction") else "-"
+    line_len = str(layout.get("line_length", "-"))
+    para_gap = str(layout.get("paragraph_gap", "-"))
+
+    return f"{dir_sym}{line_dir_sym}{line_len}{para_gap}"  # e.g., "TR122"
+
+def symbol_brush(brush):
+    """
+    Convert brush JSON into a single-letter symbol.
+    Example: type="wolf" -> "W"
+    """
+    if not brush:
+        return "-"
+    
+    brush_type = brush.get("type", "-")
+    return brush_type[0].upper() if brush_type else "-"
+
+def symbol_ink(ink):
+    """
+    Convert ink JSON into a single-letter symbol.
+    Example: type="black" -> "B"
+    """
+    if not ink:
+        return "-"
+    
+    ink_type = ink.get("type", "-")
+    return ink_type[0].upper() if ink_type else "-"
+
+def draw_whole_art(c, x, y, row_height, col_widths, Art_Whole):
+    """
+    Draw symbolic representation of a full calligraphy artwork (Art/Whole),
+    centered vertically, with rhythm in the first column, including paper and layout,
+    without zhangfa or line numbers.
+    """
+
+    # --- Setup ---
+    c.setFillColor(colors.black)
+    c.setFont("Helvetica", 12)
+
+    cursor_x = x + 6
+    baseline_y = y - row_height / 2 - 4  # vertical centering
+
+    # --- ① Rhythm (self_rhythm_time) first column ---
+    rhythm = Art_Whole.get("rhythm", {})
+    self_rhythm = rhythm.get("self_rhythm_time", 0)
+    c.drawString(cursor_x, baseline_y, rhythm_symbol(self_rhythm))
+    cursor_x += 42   # configurable width
+
+    # paper
+    c.drawString(cursor_x, baseline_y, symbol_paper(Art_Whole.get("paper")))
+    cursor_x += col_widths.get("paper", 32)
+
+    # layout
+    c.drawString(cursor_x, baseline_y, symbol_layout(Art_Whole.get("layout")))
+    cursor_x += col_widths.get("layout", 40)
+    
+    # --- Brush ---
+    c.drawString(cursor_x, baseline_y, symbol_brush(Art_Whole.get("brush")))
+    cursor_x += col_widths.get("brush", 20)
+
+    # --- Ink ---
+    c.drawString(cursor_x, baseline_y, symbol_ink(Art_Whole.get("ink")))
+    cursor_x += col_widths.get("ink", 20)
  
+    # --- ④ Pre-performance expression ---
+    pre_expr = Art_Whole.get("pre_performance_expression", {})
+    if pre_expr:
+        expr_symbol = pre_expression_symbol(pre_expr)
+        c.drawString(cursor_x, baseline_y, expr_symbol)
+        cursor_x += col_widths.get("pre_expression", 62)
+
+    # --- ⑤ Performance ---
+    performance = Art_Whole.get("performance", {})
+    if performance:
+        perf_symbol = performance_symbol(performance)
+        c.drawString(cursor_x, baseline_y, perf_symbol)
+        cursor_x += col_widths.get("performance", 72)
+
+    # --- ⑥ Performance effect ---
+    perf_effect = Art_Whole.get("performance_effect", {})
+    if perf_effect:
+        effect_symbol = performance_effect_symbol(perf_effect)
+        c.drawString(cursor_x, baseline_y, effect_symbol)
+        cursor_x += col_widths.get("performance_effect", 22)
+
+    
 def draw_zhangfa_line(c, x, y, row_height, col_widths, zhangfa, line_number=None):
     """
     Draw symbolic Zhangfa header line (no text background), with proper vertical centering.
@@ -1203,8 +1493,18 @@ def render_score_pdf_with_char_left(score_json, output_pdf="shu_dao_score_char_l
     )
 
     # extra space before score body
+
+
     y_pos -= 20    
-    # --- Draw lines immediately after descriptive notes ---
+    # --- Draw whole/art immediately after descriptive notes ---
+    art_whole = score_json.get("Art/Whole")
+    if art_whole:
+        draw_whole_art(c, margin_x, y_pos, row_height, col_widths, art_whole)
+    else:
+        print("Art/Whole missing!") 
+      
+    y_pos -= 20    
+    # --- Draw lines   ---
     for line in score_json.get("lines", []):
         y = y_pos
         x = margin_x
@@ -1287,98 +1587,610 @@ def compute_endpoint_override(stroke, connections, size):
                     override_end = pt
 
     return override_start, override_end
+
+from math import cos, sin, radians
+from xml.etree.ElementTree import SubElement
+
+from xml.etree.ElementTree import SubElement
+from math import cos, sin, radians
+import random
+
+def draw_variable_width_bezier(svg_group, path_d, max_w, min_w, layers=6, base_opacity=1.0):
+    """
+    Draw a Bezier path with variable width along the path.
+    base_opacity: multiply stroke opacity for dry/wet effect
+    """
+    if layers < 1:
+        layers = 1
+
+    for i in range(layers):
+        if layers == 1:
+            t = 0.0
+        else:
+            t = i / (layers - 1)
+        # Linear interpolation of width
+        width = max_w * (1 - t) + min_w * t
+
+        # Optional opacity taper
+        opacity = base_opacity * (1 - t*0.5)  # slightly fade along stroke
+
+        SubElement(
+            svg_group,
+            "path",
+            d=path_d,
+            fill="none",
+            stroke="black",
+            **{
+                "stroke-width": str(width),
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round",
+                "stroke-opacity": str(opacity)
+            }
+        ) 
+
+import random
+from xml.etree.ElementTree import SubElement
+
+def draw_ink_jitter(svg_group, path_d, base_w, ink_state=""):
+    """
+    Simulate ink dry–wet texture by layering jittered strokes.
+    """
+
+    if not ink_state:
+        return
+
+    if "wet" in ink_state:
+        layers = 3
+        jitter = 0.8
+        opacity = 0.25
+    elif "dry" in ink_state:
+        layers = 5
+        jitter = 1.6
+        opacity = 0.18
+    else:  # dry–wet transition
+        layers = 4
+        jitter = 1.2
+        opacity = 0.22
+
+    for _ in range(layers):
+        dx = random.uniform(-jitter, jitter)
+        dy = random.uniform(-jitter, jitter)
+        w  = base_w * random.uniform(0.7, 1.1)
+
+        SubElement(
+            svg_group,
+            "path",
+            d=path_d,
+            fill="none",
+            stroke="black",
+            opacity=str(opacity),
+            transform=f"translate({dx:.2f},{dy:.2f})",
+            **{
+                "stroke-width": f"{w:.2f}",
+                "stroke-linecap": "round",
+                "stroke-linejoin": "round"
+            }
+        )
  
+
+import random
+from math import cos, sin, radians
+
 def draw_dian(svg_group, stroke, connections, size, stroke_width=2):
-    """Draw a dot stroke (dian)."""
+    """
+    Draw a calligraphic dot with wet-dry effect (like Wang Xizhi).
+    """
     x, y = map_point(stroke["start"], size)
-    r = stroke_width * 1.5
-    SubElement(svg_group, "circle", cx=str(x), cy=str(y), r=str(r), fill="black")
+
+    # Main angle & length for the dot stroke
+    angle = radians(45)
+    length = stroke_width * 4.0
+
+    dx = cos(angle) * length
+    dy = sin(angle) * length
+
+    # Control point for Bezier: slight curve to mimic press-lift
+    cx = x + dx * 0.35
+    cy = y + dy * 0.15
+
+    # Base Bezier path
+    d = f"M {x:.2f},{y:.2f} Q {cx:.2f},{cy:.2f} {x+dx:.2f},{y+dy:.2f}"
+
+    # Wet-dry layers: start thick & smooth, end thin & jittery
+    layers = 6
+    for i in range(layers):
+        t = i / (layers - 1)
+        # Width decreases from max to min
+        width = stroke_width * (1.5 - 0.8 * t)
+        # Slight jitter for dry ink at the tip
+        jitter_x = random.uniform(-0.5, 0.5) * t * stroke_width
+        jitter_y = random.uniform(-0.5, 0.5) * t * stroke_width
+
+        # Create a slightly offset path for jitter
+        d_jitter = f"M {x+jitter_x:.2f},{y+jitter_y:.2f} " \
+                   f"Q {cx+jitter_x:.2f},{cy+jitter_y:.2f} " \
+                   f"{x+dx+jitter_x:.2f},{y+dy+jitter_y:.2f}"
+
+        draw_variable_width_bezier(
+            svg_group,
+            d_jitter,
+            max_w=width,
+            min_w=width*0.4,
+            layers=1
+        ) 
+
+def draw_longdian(svg_group, stroke, connections, size, stroke_width=2):
+    """
+    Draw a long calligraphic dot:
+    - slightly slanted toward bottom-right (more horizontal)
+    - thick at start, tapering at tip
+    - wet-dry jitter for natural ink effect
+    """
+    x, y = map_point(stroke["start"], size)
+
+    # Angle slightly to right
+    angle = radians(35)  # more horizontal
+    length = stroke_width * 10.0  # long dot
+
+    dx = cos(angle) * length
+    dy = sin(angle) * length
+
+    # Control point for slight curve
+    cx = x + dx * 0.45
+    cy = y + dy * 0.25
+
+    # Base Bezier path
+    d = f"M {x:.2f},{y:.2f} Q {cx:.2f},{cy:.2f} {x+dx:.2f},{y+dy:.2f}"
+
+    # Wet-dry layers: thick at start, thin at tip, jitter for natural ink
+    layers = 6
+    for i in range(layers):
+        t = i / (layers - 1)
+        width = stroke_width * (2.5 - 1.2 * t)  # start thicker, taper more
+        jitter_x = random.uniform(-0.8, 0.8) * t * stroke_width
+        jitter_y = random.uniform(-0.8, 0.8) * t * stroke_width
+
+        d_jitter = f"M {x+jitter_x:.2f},{y+jitter_y:.2f} " \
+                   f"Q {cx+jitter_x:.2f},{cy+jitter_y:.2f} " \
+                   f"{x+dx+jitter_x:.2f},{y+dy+jitter_y:.2f}"
+
+        draw_variable_width_bezier(
+            svg_group,
+            d_jitter,
+            max_w=width,
+            min_w=width * 0.3,
+            layers=1,
+            base_opacity=1.0 - 0.2*t  # slightly fade toward tip
+        ) 
 
 def draw_heng(svg_group, stroke, connections, size, stroke_width=2):
-    """Draw a horizontal line."""
+    """
+    Draw a horizontal stroke (heng) with:
+    - variable width (press → lift)
+    - subtle Bezier curvature
+    - dry–wet ink jitter
+    """
     sx, sy = map_point(stroke["start"], size)
     ex, ey = map_point(stroke["end"], size)
-    SubElement(svg_group, "line",
-               x1=str(sx), y1=str(sy), x2=str(ex), y2=str(ey),
-               stroke="black", **{"stroke-width": str(stroke_width)})
 
+    # --- 1. Slight upward tension (Wang Xizhi style) ---
+    dx = ex - sx
+    cx = sx + dx * 0.5
+    cy = sy - size * 0.03   # subtle lift, not flat mechanical
+
+    # Bezier path
+    d = (
+        f"M {sx:.2f},{sy:.2f} "
+        f"Q {cx:.2f},{cy:.2f} {ex:.2f},{ey:.2f}"
+    )
+
+    # --- 2. Main stroke: variable width ---
+    draw_variable_width_bezier(
+        svg_group,
+        d,
+        max_w=stroke_width * 2.6,   # press
+        min_w=stroke_width * 0.8,   # lift
+        layers=6,
+        base_opacity=0.95
+    )
+
+    # --- 3. Ink texture (dry–wet) ---
+    ink_state = stroke.get("art", {}).get("ink_state", "")
+    draw_ink_jitter(
+        svg_group,
+        d,
+        base_w=stroke_width * 2.0,
+        ink_state=ink_state
+    )
+ 
 def draw_shu(svg_group, stroke, connections, size, stroke_width=2):
-    """Draw a vertical line."""
+    """
+    Draw a vertical stroke (shu) with calligraphy feeling:
+    - lighter start
+    - heavier end (gravity)
+    - optional ink dry–wet texture
+    """
     sx, sy = map_point(stroke["start"], size)
     ex, ey = map_point(stroke["end"], size)
-    SubElement(svg_group, "line",
-               x1=str(sx), y1=str(sy), x2=str(ex), y2=str(ey),
-               stroke="black", **{"stroke-width": str(stroke_width)})
 
+    # Ensure top → bottom
+    if sy > ey:
+        sy, ey = ey, sy
+
+    ink_state = stroke.get("art", {}).get("ink_state", "")
+
+    # Core stroke (main body)
+    path_d = f"M {sx:.2f} {sy:.2f} L {ex:.2f} {ey:.2f}"
+
+    SubElement(
+        svg_group,
+        "path",
+        d=path_d,
+        fill="none",
+        stroke="black",
+        **{
+            "stroke-width": str(stroke_width),
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+        }
+    )
+
+    # Ink texture (dry / wet / transition)
+    draw_ink_jitter(
+        svg_group,
+        path_d,
+        base_w=stroke_width,
+        ink_state=ink_state
+    )
+
+    # Slight bottom ink pooling (very subtle)
+    SubElement(
+        svg_group,
+        "circle",
+        cx=str(ex),
+        cy=str(ey),
+        r=str(stroke_width * 0.35),
+        fill="black",
+        opacity="0.35"
+    ) 
+ 
 def draw_pie(svg_group, stroke, connections, size, stroke_width=2):
-    """Draw a left-falling diagonal."""
+    """
+    Draw a left-falling stroke (pie):
+    - heavy press at start
+    - accelerating diagonal
+    - light, sharp lift at end
+    """
     sx, sy = map_point(stroke["start"], size)
     ex, ey = map_point(stroke["end"], size)
-    SubElement(svg_group, "line",
-               x1=str(sx), y1=str(sy), x2=str(ex), y2=str(ey),
-               stroke="black", **{"stroke-width": str(stroke_width)})
+
+    ink_state = stroke.get("art", {}).get("ink_state", "")
+
+    # Control point for acceleration (curve, not straight)
+    cx = sx - (sx - ex) * 0.35
+    cy = sy + (ey - sy) * 0.35
+
+    # Main stroke body (Bezier)
+    path_d = (
+        f"M {sx:.2f} {sy:.2f} "
+        f"Q {cx:.2f} {cy:.2f} {ex:.2f} {ey:.2f}"
+    )
+
+    # Core stroke
+    SubElement(
+        svg_group,
+        "path",
+        d=path_d,
+        fill="none",
+        stroke="black",
+        **{
+            "stroke-width": str(stroke_width * 1.15),  # heavier start
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+        }
+    )
+
+    # Ink texture
+    draw_ink_jitter(
+        svg_group,
+        path_d,
+        base_w=stroke_width,
+        ink_state=ink_state
+    )
+
+    # Sharp lift tail (thin, fast exit)
+    tail_len = stroke_width * 1.6
+    SubElement(
+        svg_group,
+        "line",
+        x1=str(ex),
+        y1=str(ey),
+        x2=str(ex - tail_len),
+        y2=str(ey + tail_len * 0.4),
+        stroke="black",
+        **{
+            "stroke-width": str(stroke_width * 0.35),
+            "stroke-linecap": "round",
+            "opacity": "0.85"
+        }
+    )
 
 def draw_na(svg_group, stroke, connections, size, stroke_width=2):
-    """Draw a right-falling diagonal."""
+    """
+    Draw a right-falling stroke (na):
+    - restrained start
+    - increasing pressure
+    - heavy, settled ending
+    """
     sx, sy = map_point(stroke["start"], size)
     ex, ey = map_point(stroke["end"], size)
-    SubElement(svg_group, "line",
-               x1=str(sx), y1=str(sy), x2=str(ex), y2=str(ey),
-               stroke="black", **{"stroke-width": str(stroke_width)})
 
-def draw_heng_zhe(svg_group, stroke, connections, size, stroke_width=2):
-    """Draw a horizontal-then-vertical turn."""
-    points = []
-    for seg in stroke.get("segments", []):
-        sx, sy = map_point(seg["start"], size)
-        ex, ey = map_point(seg["end"], size)
-        if not points:
-            points.append((sx, sy))
-        points.append((ex, ey))
+    ink_state = stroke.get("art", {}).get("ink_state", "")
 
-    # Build path
-    d = "M " + " L ".join(f"{x} {y}" for x, y in points)
-    SubElement(svg_group, "path", d=d, fill="none", stroke="black",
-               **{"stroke-width": str(stroke_width),
-                  "stroke-linecap": "round",
-                  "stroke-linejoin": "round"})
+    # Control point: slow start, outward expansion
+    cx = sx + (ex - sx) * 0.55
+    cy = sy + (ey - sy) * 0.45
+
+    path_d = (
+        f"M {sx:.2f} {sy:.2f} "
+        f"Q {cx:.2f} {cy:.2f} {ex:.2f} {ey:.2f}"
+    )
+
+    # Main body — slightly growing pressure
+    SubElement(
+        svg_group,
+        "path",
+        d=path_d,
+        fill="none",
+        stroke="black",
+        **{
+            "stroke-width": str(stroke_width * 0.9),
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+        }
+    )
+
+    # Ink texture / dry–wet variation
+    draw_ink_jitter(
+        svg_group,
+        path_d,
+        base_w=stroke_width,
+        ink_state=ink_state
+    )
+
+    # Heavy foot (捺脚) — short thick press
+    foot_len = stroke_width * 2.0
+    SubElement(
+        svg_group,
+        "line",
+        x1=str(ex),
+        y1=str(ey),
+        x2=str(ex + foot_len),
+        y2=str(ey),
+        stroke="black",
+        **{
+            "stroke-width": str(stroke_width * 1.4),
+            "stroke-linecap": "round",
+            "opacity": "0.95"
+        }
+    ) 
+
+
 
 # --- Combined strokes ---
+def draw_heng_zhe(svg_group, stroke, connections, size, stroke_width=2):
+    """
+    Draw heng-zhe (horizontal → vertical) with rounded turn and pressure change.
+    """
+    segs = stroke.get("segments", [])
+    if len(segs) < 2:
+        return  # invalid
+
+    # Segment 1: heng
+    h_start = map_point(segs[0]["start"], size)
+    h_end   = map_point(segs[0]["end"], size)
+
+    # Segment 2: zhe (vertical)
+    v_start = map_point(segs[1]["start"], size)
+    v_end   = map_point(segs[1]["end"], size)
+
+    # Turn control point (rounded corner)
+    # Pull slightly inward to avoid sharp angle
+    cx = h_end[0] + (v_end[0] - h_end[0]) * 0.15
+    cy = h_end[1] + (v_end[1] - h_end[1]) * 0.15
+
+    # Build Bezier path
+    d = (
+        f"M {h_start[0]:.2f} {h_start[1]:.2f} "
+        f"L {h_end[0]:.2f} {h_end[1]:.2f} "
+        f"Q {cx:.2f} {cy:.2f} {v_start[0]:.2f} {v_start[1]:.2f} "
+        f"L {v_end[0]:.2f} {v_end[1]:.2f}"
+    )
+
+    # Main stroke
+    SubElement(
+        svg_group,
+        "path",
+        d=d,
+        fill="none",
+        stroke="black",
+        **{
+            "stroke-width": str(stroke_width),
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+        }
+    )
+
+    # Optional ink texture
+    ink_state = stroke.get("art", {}).get("ink_state", "")
+    draw_ink_jitter(
+        svg_group,
+        d,
+        base_w=stroke_width,
+        ink_state=ink_state
+    ) 
+ 
 
 def draw_heng_pie(svg_group, stroke, connections, size, stroke_width=2):
-    # Horizontal + pie stroke: two segments
-    if "segments" in stroke:
-        for seg in stroke["segments"]:
-            sx, sy = map_point(seg["start"], size)
-            ex, ey = map_point(seg["end"], size)
-            SubElement(svg_group, "line", x1=str(sx), y1=str(sy),
-                       x2=str(ex), y2=str(ey),
-                       stroke="black", **{"stroke-width": str(stroke_width)})
+    """
+    Draw heng-pie (horizontal → left-falling) as ONE flowing stroke.
+    """
+    segs = stroke.get("segments", [])
+    if len(segs) < 2:
+        return
 
+    # Horizontal segment
+    h_start = map_point(segs[0]["start"], size)
+    h_end   = map_point(segs[0]["end"], size)
+
+    # Pie segment
+    p_start = map_point(segs[1]["start"], size)
+    p_end   = map_point(segs[1]["end"], size)
+
+    # --- Calligraphic control ---
+    # Turn control: pull slightly upward to "lift" before pie
+    turn_cx = h_end[0] - (h_end[0] - p_end[0]) * 0.15
+    turn_cy = h_end[1] - stroke_width * 0.6
+
+    # Pie sweep control (flying tail)
+    sweep_cx = (p_start[0] + p_end[0]) / 2 - stroke_width
+    sweep_cy = (p_start[1] + p_end[1]) / 2 + stroke_width
+
+    # Build smooth Bezier path
+    d = (
+        f"M {h_start[0]:.2f} {h_start[1]:.2f} "
+        f"L {h_end[0]:.2f} {h_end[1]:.2f} "
+        f"Q {turn_cx:.2f} {turn_cy:.2f} {p_start[0]:.2f} {p_start[1]:.2f} "
+        f"Q {sweep_cx:.2f} {sweep_cy:.2f} {p_end[0]:.2f} {p_end[1]:.2f}"
+    )
+
+    # Main stroke
+    SubElement(
+        svg_group,
+        "path",
+        d=d,
+        fill="none",
+        stroke="black",
+        **{
+            "stroke-width": str(stroke_width),
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+        }
+    )
+
+    # Optional ink texture (dry-wet effect)
+    ink_state = stroke.get("art", {}).get("ink_state", "")
+    draw_ink_jitter(
+        svg_group,
+        d,
+        base_w=stroke_width,
+        ink_state=ink_state
+    ) 
+ 
 def draw_heng_zhe_gou(svg_group, stroke, connections, size, stroke_width=2):
-    # Horizontal -> turning -> hook
-    if "segments" in stroke:
-        for seg in stroke["segments"]:
-            sx, sy = map_point(seg["start"], size)
-            ex, ey = map_point(seg["end"], size)
-            SubElement(svg_group, "line", x1=str(sx), y1=str(sy),
-                       x2=str(ex), y2=str(ey),
-                       stroke="black", **{"stroke-width": str(stroke_width)})
+    """
+    Draw heng-zhe-gou (horizontal → turning → hook)
+    as a single flowing stroke with calligraphic turn.
+    """
+    segs = stroke.get("segments", [])
+    if len(segs) < 3:
+        return  # must have horizontal, turn, hook
 
+    # --- Map points ---
+    h_start = map_point(segs[0]["start"], size)
+    h_end   = map_point(segs[0]["end"], size)
+
+    zhe_start = map_point(segs[1]["start"], size)
+    zhe_end   = map_point(segs[1]["end"], size)
+
+    gou_start = map_point(segs[2]["start"], size)
+    gou_end   = map_point(segs[2]["end"], size)
+
+    # --- Turn control ---
+    turn_cx = (h_end[0] + zhe_end[0]) / 2
+    turn_cy = h_end[1] - stroke_width * 0.5  # lift slightly
+
+    # --- Hook control ---
+    hook_cx = (zhe_end[0] + gou_end[0]) / 2 - stroke_width
+    hook_cy = (zhe_end[1] + gou_end[1]) / 2 + stroke_width
+
+    # --- Build path ---
+    d = (
+        f"M {h_start[0]:.2f} {h_start[1]:.2f} "
+        f"L {h_end[0]:.2f} {h_end[1]:.2f} "
+        f"Q {turn_cx:.2f} {turn_cy:.2f} {zhe_end[0]:.2f} {zhe_end[1]:.2f} "
+        f"Q {hook_cx:.2f} {hook_cy:.2f} {gou_end[0]:.2f} {gou_end[1]:.2f}"
+    )
+
+    SubElement(
+        svg_group,
+        "path",
+        d=d,
+        fill="none",
+        stroke="black",
+        **{
+            "stroke-width": str(stroke_width),
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+        }
+    )
+
+    # Optional ink jitter for dry-wet effect
+    ink_state = stroke.get("art", {}).get("ink_state", "")
+    draw_ink_jitter(svg_group, d, base_w=stroke_width, ink_state=ink_state)
+ 
 def draw_heng_zhe_heng_gou(svg_group, stroke, connections, size, stroke_width=2):
-    # Multi-segment stroke: horizontal -> turn -> horizontal -> hook
-    if "segments" in stroke:
-        for seg in stroke["segments"]:
-            sx, sy = map_point(seg["start"], size)
-            ex, ey = map_point(seg["end"], size)
-            SubElement(svg_group, "line", x1=str(sx), y1=str(sy),
-                       x2=str(ex), y2=str(ey),
-                       stroke="black", **{"stroke-width": str(stroke_width)})
+    """
+    Draw heng-zhe-heng-gou: horizontal → turn → horizontal → hook
+    as one continuous calligraphic stroke.
+    """
+    segs = stroke.get("segments", [])
+    if len(segs) < 4:
+        return  # need all 4 segments
+
+    # Map segment points
+    pts = [map_point(seg["start"], size) for seg in segs]
+    pts.append(map_point(segs[-1]["end"], size))  # final end
+
+    # Build SVG path with smooth Bezier turns
+    d = f"M {pts[0][0]:.2f} {pts[0][1]:.2f} "
+    # Horizontal to first turn
+    d += f"L {pts[1][0]:.2f} {pts[1][1]:.2f} "
+    # First turn (quadratic Bezier)
+    turn1_cx = (pts[1][0] + pts[2][0]) / 2
+    turn1_cy = pts[1][1] - stroke_width * 0.5
+    d += f"Q {turn1_cx:.2f} {turn1_cy:.2f} {pts[2][0]:.2f} {pts[2][1]:.2f} "
+    # Second horizontal
+    d += f"L {pts[3][0]:.2f} {pts[3][1]:.2f} "
+    # Hook (quadratic Bezier)
+    hook_cx = (pts[3][0] + pts[4][0]) / 2
+    hook_cy = (pts[3][1] + pts[4][1]) / 2 + stroke_width
+    d += f"Q {hook_cx:.2f} {hook_cy:.2f} {pts[4][0]:.2f} {pts[4][1]:.2f}"
+
+    SubElement(
+        svg_group,
+        "path",
+        d=d,
+        fill="none",
+        stroke="black",
+        **{
+            "stroke-width": str(stroke_width),
+            "stroke-linecap": "round",
+            "stroke-linejoin": "round"
+        }
+    )
+
+    # Optional ink jitter for dry-wet brush effect
+    ink_state = stroke.get("art", {}).get("ink_state", "")
+    draw_ink_jitter(svg_group, d, base_w=stroke_width, ink_state=ink_state)
 
 def draw_stroke(svg_group, stroke, connections, size, stroke_width=2):
     t = stroke.get("stroke_type", "")
     if t == "dian":
         draw_dian(svg_group, stroke, connections, size, stroke_width)
+    elif t == "ldian":
+        draw_longdian(svg_group, stroke, connections, size, stroke_width)
+  
     elif t == "heng":
         draw_heng(svg_group, stroke, connections, size, stroke_width)
     elif t == "shu":
