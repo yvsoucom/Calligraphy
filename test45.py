@@ -2420,6 +2420,70 @@ def render_real_calligraphy_pages_svg(score_json, output="page.svg"):
     ElementTree(svg).write(output)
     print  (f" svg saved {output} ")
 
+
+import os
+import json
+from reportlab.pdfgen import canvas
+from reportlab.lib.pagesizes import A4
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib.utils import simpleSplit
+
+def save_pdf_from_json(json_data, pdf_file_path):
+    """
+    Save JSON to PDF preserving exact indentation and Chinese characters.
+    """
+    # --- Register a Unicode font ---
+    font_path = "/System/Library/Fonts/STHeiti Medium.ttc"  # macOS example
+    font_name = "STHeiti"
+    pdfmetrics.registerFont(TTFont(font_name, font_path))
+
+    c = canvas.Canvas(pdf_file_path, pagesize=A4)
+    font_size = 10
+    c.setFont(font_name, font_size)
+
+    json_text = json.dumps(json_data, ensure_ascii=False, indent=2)
+    lines = json_text.splitlines()
+
+    x_margin = 28  # left margin
+    y_start = A4[1] - 28  # start from top
+    y = y_start
+    line_height = font_size * 1.2
+
+    for line in lines:
+        if y < 28:
+            c.showPage()
+            c.setFont(font_name, font_size)
+            y = y_start
+        c.drawString(x_margin, y, line)
+        y -= line_height
+
+    c.showPage()
+    c.save()
+    print("PDF saved with exact JSON formatting to:", pdf_file_path) 
+
+def save_score(score_json, base_dir=None):
+    """
+    Save Shu Dao score JSON to both JSON file and a PDF placeholder.
+
+    Args:
+        score_json (dict): The JSON structure of the score.
+        base_dir (str, optional): Directory to save files. Defaults to current directory.
+    """
+    if base_dir is None:
+        base_dir = os.path.dirname(os.path.abspath(__file__))
+
+    # --- Save JSON ---
+    json_path = os.path.join(base_dir, "shu_dao_score.json")
+    with open(json_path, "w", encoding="utf-8") as f:
+        json.dump(score_json, f, ensure_ascii=False, indent=2)
+    print("JSON saved to:", json_path)
+
+    
+    # --- Call sub-function ---
+    pdf_path = os.path.join(base_dir, "shu_dao_score_json.pdf")
+    save_pdf_from_json(score_json, pdf_path)
+
 # MAIN PIPELINE
 # -----------------------------
 if __name__ == "__main__":
@@ -2430,11 +2494,9 @@ if __name__ == "__main__":
 
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
     out_path = os.path.join(BASE_DIR, "shu_dao_score.json")
-
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump(score_json, f, ensure_ascii=False, indent=2)
-
-    print("Saved to:", out_path)   
+    # Example usage
+    save_score(score_json)
+       
     # Render PDF score
     out_path = os.path.join(BASE_DIR, "shu_dao_score.pdf")
  
