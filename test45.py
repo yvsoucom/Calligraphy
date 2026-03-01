@@ -1060,6 +1060,24 @@ def draw_stroke_type(c, x, y, height, stroke_type, width):
         # draw filled dot
         c.circle(cx, cy, radius, fill=1)
 
+    elif t in ["ldian", "longdot"]:
+        # base size
+        r = min(width, height)
+
+        # oval dimensions (longer horizontally)
+        w = r * 0.55
+        h = r * 0.35
+
+        # push to right-bottom
+        cx = x + width * 0.60
+        cy = y - height * 0.65
+
+        c.saveState()
+        c.translate(cx, cy)
+        c.rotate(-25)  # slight downward-right slant
+        c.ellipse(-w/2, -h/2, w/2, h/2, fill=1, stroke=0)
+        c.restoreState() 
+
     elif t in ["gou", "hook"]:
         # vertical then small hook
         #c.line(cx, y - pad, cx, cy)
@@ -1330,6 +1348,8 @@ def draw_character_column(c, x, y, char, width, height):
     c.setFont("SimSun", 20)  # Use the registered Chinese font
     # center vertically
     c.drawCentredString(x + width/2, y - height/2 + 4, char)  
+
+
 def draw_character_block(c, x, y, char_entry, row_height, col_widths):
     """
     Draw a character block with all strokes, structure, and character.
@@ -1341,6 +1361,17 @@ def draw_character_block(c, x, y, char_entry, row_height, col_widths):
     char_block_height = n_strokes * row_height
     total_width = sum(col_widths.values())
 
+   # 1. Draw structure / character as background
+    x_struct = x + total_width - col_widths["character"] - col_widths["structure"]
+    draw_character_structure(
+        c, x_struct, y, col_widths["structure"],
+        char_block_height, char_entry.get("Structure", {})
+    )
+    x_char = x + total_width - col_widths["character"]
+    draw_character_column(
+        c, x_char, y, char_entry.get("character", "?"),
+        col_widths["character"], char_block_height
+    )
     # Draw each stroke row
     for idx, stroke in enumerate(strokes):
         row_y_top = y - idx * row_height
@@ -1387,21 +1418,7 @@ def draw_character_block(c, x, y, char_entry, row_height, col_widths):
             stroke.get("artist_action", ""), col_widths["artist_action"]
         )
         cursor_x += col_widths["artist_action"]
-
-    # 7. Draw structure  
-    x_char = x + total_width - col_widths["character"]-col_widths["structure"]
-    draw_character_structure(
-        c, x_char, y, col_widths["structure"],
-        char_block_height, char_entry.get("Structure", {})
-    )
-    cursor_x += col_widths["structure"]
-
-    # 8. Draw character column (rightmost)
-    x_char = x + total_width - col_widths["character"]
-    draw_character_column(
-        c, x_char, y, char_entry.get("character", "?"),
-        col_widths["character"], char_block_height
-    )
+ 
 
     return char_block_height 
 
@@ -1409,7 +1426,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 
 pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))  # Simplified Chinese 
-def render_score_pdf_with_char_left(score_json, output_pdf="shu_dao_score_char_left_bezier.pdf"):
+def render_score_pdf_with_char_left_old(score_json, output_pdf="shu_dao_score_char_left_bezier.pdf"):
     c = canvas.Canvas(output_pdf, pagesize=A4)
     width, height = A4
     margin_x, margin_y = 50, 50
@@ -1505,6 +1522,8 @@ def render_score_pdf_with_char_left(score_json, output_pdf="shu_dao_score_char_l
       
     y_pos -= 20    
     # --- Draw lines   ---
+    current_y = height - margin_y  # top of page
+     
     for line in score_json.get("lines", []):
         y = y_pos
         x = margin_x
@@ -1514,10 +1533,13 @@ def render_score_pdf_with_char_left(score_json, output_pdf="shu_dao_score_char_l
         y -= row_height + extra_char_spacing
 
         for item in line.get("sequence", []):
-            if y < margin_y + row_height:
-                c.showPage()
-                y = height - margin_y
+            
 
+            if current_y < margin_y + row_height:
+                    c.showPage()
+                    current_y = height - margin_y  # reset to top of new page
+            current_y -= char_block_height + extra_char_spacing  # update position after drawing
+            
             if item["type"] == "character":
                 char_block_height = draw_character_block(c, x, y, item, row_height, col_widths)
                 y -= char_block_height + extra_char_spacing
@@ -1528,10 +1550,143 @@ def render_score_pdf_with_char_left(score_json, output_pdf="shu_dao_score_char_l
 
         y_pos = y - extra_char_spacing
 
+    # -----------------------------
+    # Draw ending long horizontal line
+    # -----------------------------
+    c.setLineWidth(1)
+    c.setStrokeColor(colors.black)
+
+    # Use current y_pos, but leave a small margin at bottom
+    line_y = max(margin_y / 2, current_y - 5)  # 5pt below last block, or minimum margin
+    c.line(margin_x, line_y, width - margin_x, line_y)
+
     c.save()
     print(f"PDF saved: {output_pdf}")
 
 
+
+
+from reportlab.pdfgen import canvas
+from reportlab.lib.pagesizes import A4
+from reportlab.lib import colors
+
+def render_score_pdf_with_char_left(score_json, output_pdf="shu_dao_score_char_left_bezier.pdf"):
+    c = canvas.Canvas(output_pdf, pagesize=A4)
+    width, height = A4
+    margin_x, margin_y = 50, 50
+    row_height = 20
+    extra_char_spacing = 10
+
+    # Column widths
+    col_widths = {
+        "rhythm": 20,
+        "stroke_number": 20,
+        "stroke_type": 16,
+        "stroke_ordinators": 160,
+        "stroke_art": 80,
+        "artist_action": 80,
+        "structure": 60,
+        "character": 30
+    }
+
+    # --- Page 1: descriptive notes ---
+    current_y = height - margin_y
+    c.setFont("Helvetica-Bold", 14)
+    c.drawString(margin_x, current_y, "Descriptive Notes")
+    current_y -= 30
+
+    for section_name, section_data in score_json.get("descriptive", {}).items():
+        c.setFont("Helvetica-Bold", 12)
+        c.drawString(margin_x, current_y, f"{section_name}")
+        current_y -= 18
+        c.setFont("Helvetica", 11)
+
+        if isinstance(section_data, dict):
+            for k, v in section_data.items():
+                if isinstance(v, dict):
+                    c.drawString(margin_x + 20, current_y, f"{k}:")
+                    current_y -= 16
+                    for kk, vv in v.items():
+                        c.drawString(margin_x + 40, current_y, f"{kk}: {vv}")
+                        current_y -= 14
+                else:
+                    c.drawString(margin_x + 20, current_y, f"{k}: {v}")
+                    current_y -= 16
+        else:
+            c.drawString(margin_x + 20, current_y, str(section_data))
+            current_y -= 16
+
+        current_y -= 10
+
+    # Paragraph preview
+    c.setFont("STSong-Light", 16)
+    c.drawString(margin_x, current_y, "Paragraph")
+    current_y -= 26
+    current_y -= 20
+
+    for line in score_json.get("paragraph", []):
+        c.drawString(margin_x + 20, current_y, line)
+        current_y -= 24
+    current_y -= 10
+
+    # Long horizontal line after descriptive notes
+    c.setLineWidth(1)
+    c.setStrokeColor(colors.black)
+    c.line(margin_x, current_y, width - margin_x, current_y)
+    current_y -= 20
+
+    # --- Draw whole/art immediately after descriptive notes ---
+    art_whole = score_json.get("Art/Whole")
+    if art_whole:
+        # Estimate art height for page break
+        art_height = row_height * 3  # adjust based on draw_whole_art
+        if current_y - art_height < margin_y:
+            c.showPage()
+            current_y = height - margin_y
+        draw_whole_art(c, margin_x, current_y, row_height, col_widths, art_whole)
+        current_y -= art_height + 10
+    else:
+        print("Art/Whole missing!")
+
+    # --- Draw all lines and character blocks ---
+    for line in score_json.get("lines", []):
+        # Draw Zhangfa header
+        if current_y - row_height < margin_y:
+            c.showPage()
+            current_y = height - margin_y
+        draw_zhangfa_line(c, margin_x, current_y, row_height, col_widths, line["Zhangfa"], line_number=line.get("line_number", 1))
+        current_y -= row_height + extra_char_spacing
+
+        for item in line.get("sequence", []):
+            # Determine block height before drawing
+            if item["type"] == "character":
+                n_strokes = max(len(item.get("strokes", [])), 1)
+                char_block_height = n_strokes * row_height + row_height * 0.2  # extra for long strokes
+                if current_y - char_block_height < margin_y:
+                    c.showPage()
+                    current_y = height - margin_y
+                draw_character_block(c, margin_x, current_y, item, row_height, col_widths)
+                current_y -= char_block_height + extra_char_spacing
+            elif item["type"] == "interval":
+                if current_y - row_height < margin_y:
+                    c.showPage()
+                    current_y = height - margin_y
+                draw_interval_block(c, margin_x, current_y, row_height, col_widths, item)
+                current_y -= row_height + extra_char_spacing
+
+    
+    # -----------------------------
+    # Draw horizontal line after all content
+    # -----------------------------
+    line_y = current_y - 10  # gap after last block
+    if line_y < margin_y:
+        line_y = margin_y + 5  # avoid too close to bottom
+    c.setLineWidth(1)
+    c.setStrokeColor(colors.black)
+    c.line(margin_x, line_y, width - margin_x, line_y)
+
+    c.save()
+    print(f"PDF saved: {output_pdf}")
 
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 from xml.etree.ElementTree import Element, SubElement, ElementTree
