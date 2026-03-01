@@ -1828,10 +1828,83 @@ def draw_ink_jitter(svg_group, path_d, base_w, ink_state=""):
         )
  
 
+def simulate_gesture(points, pressures, step=1.8):
+    """
+    Convert gesture control points into ink samples.
+    """
+    samples = []
+    ink = 1.0
+
+    for i in range(len(points) - 1):
+        (x0, y0), (x1, y1) = points[i], points[i + 1]
+        p0, p1 = pressures[i], pressures[i + 1]
+
+        dist = ((x1-x0)**2 + (y1-y0)**2) ** 0.5
+        n = max(int(dist / step), 1)
+
+        for j in range(n):
+            t = j / n
+            x = x0 + (x1 - x0) * t
+            y = y0 + (y1 - y0) * t
+            p = p0 + (p1 - p0) * t
+
+            speed = dist / n
+            r = p * 6 / (1 + speed * 0.15)
+
+            samples.append({
+                "x": x,
+                "y": y,
+                "r": r,
+                "opacity": max(0.08, ink)
+            })
+
+            ink -= 0.002
+
+    return samples 
+
+
+def render_ink(svg_group, samples):
+    for s in samples:
+        SubElement(
+            svg_group,
+            "circle",
+            cx=f"{s['x']:.2f}",
+            cy=f"{s['y']:.2f}",
+            r=f"{s['r']:.2f}",
+            fill="black",
+            opacity=f"{s['opacity']:.2f}"
+        )
+
 import random
 from math import cos, sin, radians
 
 def draw_dian(svg_group, stroke, connections, size, stroke_width=2):
+    x, y = map_point(stroke["start"], size)
+
+    angle = radians(35)
+    length = stroke_width * 6
+
+    end = (
+        x + cos(angle) * length,
+        y + sin(angle) * length
+    )
+
+    # Gesture: press → lift
+    points = [
+        (x, y),
+        (
+            x + (end[0] - x) * 0.4,
+            y + (end[1] - y) * 0.3
+        ),
+        end
+    ]
+
+    pressures = [1.2, 0.8, 0.3]
+
+    samples = simulate_gesture(points, pressures)
+    render_ink(svg_group, samples)
+
+def draw_dian_old(svg_group, stroke, connections, size, stroke_width=2):
     """
     Draw a calligraphic dot with wet-dry effect (like Wang Xizhi).
     """
@@ -1919,6 +1992,22 @@ def draw_longdian(svg_group, stroke, connections, size, stroke_width=2):
         ) 
 
 def draw_heng(svg_group, stroke, connections, size, stroke_width=2):
+    sx, sy = map_point(stroke["start"], size)
+    ex, ey = map_point(stroke["end"], size)
+
+    lift = size * 0.03
+    points = [
+        (sx, sy),
+        ((sx + ex)/2, sy - lift),
+        (ex, ey)
+    ]
+
+    pressures = [0.7, 1.1, 0.6]
+
+    samples = simulate_gesture(points, pressures)
+    render_ink(svg_group, samples)
+
+def draw_heng_old(svg_group, stroke, connections, size, stroke_width=2):
     """
     Draw a horizontal stroke (heng) with:
     - variable width (press → lift)
@@ -2242,7 +2331,22 @@ def draw_heng_pie(svg_group, stroke, connections, size, stroke_width=2):
         ink_state=ink_state
     ) 
  
+
 def draw_heng_zhe_gou(svg_group, stroke, connections, size, stroke_width=2):
+    pts = []
+    prs = []
+
+    for seg in stroke["segments"]:
+        pts.append(map_point(seg["start"], size))
+        prs.append(seg.get("pressure", 1.0))
+
+    pts.append(map_point(stroke["segments"][-1]["end"], size))
+    prs.append(0.3)  # lift at hook end
+
+    samples = simulate_gesture(pts, prs)
+    render_ink(svg_group, samples)
+     
+def draw_heng_zhe_gou_old(svg_group, stroke, connections, size, stroke_width=2):
     """
     Draw heng-zhe-gou (horizontal → turning → hook)
     as a single flowing stroke with calligraphic turn.

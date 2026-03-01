@@ -360,7 +360,7 @@
             {
               "index": 5,
               "rhythm": 1,
-              "stroke_type": "ldian",
+              "stroke_type": "longdian",
               "art": {
                 "emotion": "restrained elegance",
                 "ink_state": "dry-wet transition",
@@ -398,7 +398,7 @@
             {
               "index": 7,
               "rhythm": 1,
-              "stroke_type": "heng-zhe",
+              "stroke_type": "heng-shu",
               "art": {
                 "emotion": "restrained elegance",
                 "ink_state": "dry-wet transition",
@@ -418,7 +418,7 @@
                   ]
                 },
                 {
-                  "subtype": "zhe",
+                  "subtype": "shu",
                   "start": [
                     3,
                     7
