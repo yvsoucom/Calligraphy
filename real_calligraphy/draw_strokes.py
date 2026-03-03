@@ -3,18 +3,26 @@ import random
 from math import cos, sin, radians
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 from config import map_point
-
  
-
-def render_ink(svg_group, samples, base_width=2.0):
+ 
+def render_ink(svg_group, samples, default_width=2.0, default_opacity=0.8, default_color="black"):
     """
-    Render gesture samples as ink dots.
-    Each sample MUST contain: x, y
-    Optional: r, opacity
+    Render gesture samples as ink dots in SVG.
+
+    Args:
+        svg_group: SVG <g> element to append circles to.
+        samples: list of dicts, each must have 'x' and 'y', optional:
+                 - 'r': radius
+                 - 'opacity': opacity 0~1
+                 - 'fill': color
+        default_width: fallback radius if 'r' missing
+        default_opacity: fallback opacity if 'opacity' missing
+        default_color: fallback fill color if 'fill' missing
     """
     for s in samples:
-        r = s.get("r", base_width * 0.5)
-        opacity = s.get("opacity", 0.8)
+        r = s.get("r", default_width * 0.5)
+        opacity = s.get("opacity", default_opacity)
+        fill_color = s.get("fill", default_color)
 
         SubElement(
             svg_group,
@@ -22,66 +30,234 @@ def render_ink(svg_group, samples, base_width=2.0):
             cx=f"{s['x']:.2f}",
             cy=f"{s['y']:.2f}",
             r=f"{r:.2f}",
-            fill="black",
+            fill=fill_color,
             opacity=f"{opacity:.3f}"
-        ) 
+        )
 
-def simulate_gesture(points, pressures, dts=None, step=1.8):
+
+def normalize_gesture_kwargs(kwargs):
     """
-    Gesture simulator with support for:
-    - 起笔 (press-in)
-    - 顿 (pause / ink pooling)
-    - 落笔 (lift / flying white)
+    Normalize ALL stroke-related parameters into a flat, numeric form
+    usable by simulate_gesture().
+    NOTHING semantic should be lost here.
     """
+
+    # --------------------
+    # Pressure
+    # --------------------
+    pressure = kwargs.get("pressure_curve", {})
+    ps = float(pressure.get("start", 1.0))
+    pp = float(pressure.get("peak",  1.0))
+    pe = float(pressure.get("end",   1.0))
+
+    # --------------------
+    # Width
+    # --------------------
+    width_var = kwargs.get("width_variation", (1.0, 1.0, 1.0))
+    ws = float(width_var[0])
+    wp = float(width_var[1])
+    we = float(width_var[2])
+
+    # --------------------
+    # Ink
+    # --------------------
+    ink_cfg = kwargs.get("ink", {})
+    ink = float(ink_cfg.get("wetness", 0.8))
+    feibai = float(ink_cfg.get("feibai", 0.0))
+
+    # --------------------
+    # Gesture / Motion (semantic → numeric)
+    # --------------------
+    gesture = kwargs.get("gesture", "press-lift")
+    motion  = kwargs.get("motion", "flowing")
+    emphasis = kwargs.get("emphasis", "central")
+
+    # Gesture affects pressure bias
+    if gesture == "press-heavy":
+        pp *= 1.2
+    elif gesture == "lift-fast":
+        pe *= 0.6
+
+    # Motion affects smoothness
+    motion_factor = {
+        "static": 0.8,
+        "controlled": 1.0,
+        "flowing": 1.15,
+        "wild": 1.3
+    }.get(motion, 1.0)
+
+    ws *= motion_factor
+    wp *= motion_factor
+    we *= motion_factor
+
+    # Emphasis affects peak width
+    if emphasis == "central":
+        wp *= 1.15
+    elif emphasis == "edge":
+        ws *= 1.2
+        we *= 1.2
+
+    # --------------------
+    # Step / Rhythm
+    # --------------------
+    step = float(kwargs.get("step", 1.8))
+    step = max(0.3, step)   # safety clamp
+
+    # --------------------
+    # Final normalized output
+    # --------------------
+    return {
+        # Pressure
+        "pressure_start": ps,
+        "pressure_peak":  pp,
+        "pressure_end":   pe,
+
+        # Width
+        "width_start": ws,
+        "width_peak":  wp,
+        "width_end":   we,
+
+        # Ink
+        "ink": ink,
+        "feibai": feibai,
+
+        # Rhythm
+        "step": step,
+
+        # Semantic (kept for future use / debugging)
+        "gesture": gesture,
+        "motion": motion,
+        "emphasis": emphasis,
+        # (additional params can be added here as needed)
+        "stroke_width": kwargs.get("stroke_width", 2.0)  # for convenience
+    } 
+    
+def simulate_gesture(points, params):
+    """
+    params MUST be output of normalize_gesture_kwargs()
+    Uses ALL normalized parameters.
+    """
+
     samples = []
-    ink = 1.0
 
-    if dts is None:
-        dts = [1.0] * len(points)
+    # --------------------
+    # Extract normalized params
+    # --------------------
+    ink = params["ink"]
+    feibai = params["feibai"]
 
-    for i in range(len(points) - 1):
+    ps, pp, pe = (
+        params["pressure_start"],
+        params["pressure_peak"],
+        params["pressure_end"]
+    )
+
+    ws, wp, we = (
+        params["width_start"],
+        params["width_peak"],
+        params["width_end"]
+    )
+
+    step = params.get("step", 1.8)
+    gesture = params.get("gesture", "press-lift")
+    motion = params.get("motion", "flowing")
+    emphasis = params.get("emphasis", "central")
+
+    # --------------------
+    # Motion & gesture factors
+    # --------------------
+    motion_smooth = {
+        "static": 0.6,
+        "controlled": 0.9,
+        "flowing": 1.0,
+        "wild": 1.3
+    }.get(motion, 1.0)
+
+    ink_decay = {
+        "static": 0.001,
+        "controlled": 0.002,
+        "flowing": 0.004,
+        "wild": 0.007
+    }.get(motion, 0.004)
+
+    # Gesture pressure bias
+    if gesture in ("press-heavy", "press-turn"):
+        pp *= 1.15
+    elif gesture in ("lift-fast", "flick"):
+        pe *= 0.6
+
+    # Emphasis shaping
+    if emphasis == "central":
+        wp *= 1.15
+    elif emphasis == "edge":
+        ws *= 1.2
+        we *= 1.2
+
+    # --------------------
+    # Iterate geometry
+    # --------------------
+    n_points = len(points)
+
+    for i in range(n_points - 1):
         (x0, y0), (x1, y1) = points[i], points[i + 1]
-        p0, p1 = pressures[i], pressures[i + 1]
-        dt = dts[i]
 
-        dist = ((x1 - x0)**2 + (y1 - y0)**2) ** 0.5
+        t0 = i / (n_points - 1)
+        t1 = (i + 1) / (n_points - 1)
 
-        # 🔴 核心：顿 = 距离小 + 时间大
-        is_pause = dist < 0.3 and dt > 1.2
+        # Pressure interpolation
+        p0 = ps * (1 - t0) + pp * t0
+        p1 = pp * (1 - t1) + pe * t1
 
-        # 采样数：由「时间 + 距离」共同决定
-        n = max(int((dist + 0.2) * dt / step * 8), 2)
+        # Width interpolation
+        w0 = ws * (1 - t0) + wp * t0
+        w1 = wp * (1 - t1) + we * t1
+
+        dist = ((x1 - x0) ** 2 + (y1 - y0) ** 2) ** 0.5
+
+        # Pause detection (turn / stop)
+        is_pause = dist < 0.3
+
+        # Step controls density (rhythm!)
+        n = max(int(dist * (4 / step) * motion_smooth), 2)
 
         for j in range(n):
             t = j / (n - 1)
 
             x = x0 + (x1 - x0) * t
             y = y0 + (y1 - y0) * t
-            p = p0 + (p1 - p0) * t
 
-            # 速度感：顿 → 极慢
-            speed = dist / n if not is_pause else 0.05
+            pressure = p0 + (p1 - p0) * t
+            width = w0 + (w1 - w0) * t
 
-            # 半径 = 压力 / 速度（飞白自然出现）
-            r = p * 6.0 / (1.0 + speed * 0.25)
+            # Core brush radius formula
+            r = width * pressure * (1 - feibai * (1 - ink))
 
-            # 墨量模型
+            # Opacity follows ink load
+            opacity = 0.35 + 0.65 * ink
+
+            # Ink dynamics
             if is_pause:
-                ink = min(1.0, ink + 0.015)   # 顿 → 蓄墨
+                # 积墨 (ink pooling)
+                ink = min(1.0, ink + 0.03)
+                r *= 1.15
             else:
-                ink = max(0.05, ink - 0.003) # 行笔 → 出墨
+                ink = max(0.05, ink - ink_decay)
 
             samples.append({
                 "x": x,
                 "y": y,
                 "r": r,
-                "opacity": 0.4 + 0.6 * ink,
+                "opacity": opacity,
                 "pause": is_pause
             })
 
-    return samples
+    return samples 
+ 
+def draw_dian(svg_group, stroke, connections, size, **kwargs):
+   
 
-def draw_dian(svg_group, stroke, connections,size, stroke_width=2):
+    params = normalize_gesture_kwargs(kwargs)
+    stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
     x, y = map_point(stroke["start"], size)
     angle = radians(35)
     L = stroke_width * 6
@@ -89,126 +265,141 @@ def draw_dian(svg_group, stroke, connections,size, stroke_width=2):
     end = (x + cos(angle)*L, y + sin(angle)*L)
 
     points = [
-        (x, y),          # 起笔
-        (x, y),          # 顿（位置不变）
+        (x, y),
+        (x, y),
         (end[0]*0.4 + x*0.6, end[1]*0.3 + y*0.7),
-        end              # 落笔
+        end
     ]
+ 
+    samples = simulate_gesture(
+        points,
+        params
+    )
+   
+    render_ink(svg_group, samples, default_width=stroke_width) 
+ 
+def draw_longdian(svg_group, stroke, connections, size,   **kwargs):
+    """
+    Draw a long calligraphic dot (长点):
+    - slight bottom-right slant
+    - heavy press at start, clean lift at end
+    - fully driven by gesture parameters (no hardcoded pressure list)
+    """
+    params = normalize_gesture_kwargs(kwargs)
+    stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
 
-    pressures = [0.3, 1.3, 0.8, 0.2]
-    dts       = [0.8, 2.0, 1.0, 0.5]  # 顿的 dt 最大
-
-    samples = simulate_gesture(points, pressures, dts)
-    render_ink(svg_group, samples, base_width=stroke_width)
-
-def draw_dian_old(svg_group, stroke, connections, size, stroke_width=2):
     x, y = map_point(stroke["start"], size)
 
     angle = radians(35)
-    length = stroke_width * 6
+    length = stroke_width * 10.0
 
-    end = (
-        x + cos(angle) * length,
-        y + sin(angle) * length
-    )
-
-    # Gesture: press → lift
-    points = [
-        (x, y),
-        (
-            x + (end[0] - x) * 0.4,
-            y + (end[1] - y) * 0.3
-        ),
-        end
-    ]
-
-    pressures = [1.2, 0.8, 0.3]
-
-    samples = simulate_gesture(points, pressures)
-    render_ink(svg_group, samples)
- 
-
-def draw_longdian(svg_group, stroke, connections, size, stroke_width=2):
-    """
-    Draw a long calligraphic dot using gesture-based simulation:
-    - slightly slanted toward bottom-right
-    - thick at start, tapering at tip
-    - supports wet-dry jitter via simulate_gesture
-    """
-    x, y = map_point(stroke["start"], size)
-
-    angle = radians(35)  # slightly horizontal
-    length = stroke_width * 10.0  # long dot
-
-    # Calculate end point
     end_x = x + cos(angle) * length
     end_y = y + sin(angle) * length
 
-    # Gesture control points (press → lift)
+    # Gesture control points: press → move → lift
     points = [
-        (x, y),  # start press
-        (x + (end_x - x) * 0.45, y + (end_y - y) * 0.25),  # curve / mid
-        (end_x, end_y)  # tip lift
+        (x, y),
+        (x + (end_x - x) * 0.45, y + (end_y - y) * 0.25),
+        (end_x, end_y)
     ]
 
-    # Pressure curve: thick → taper → thin
-    pressures = [2.5, 1.8, 0.6]
+   
 
-    # Simulate the gesture to generate intermediate points + pressure
-    samples = simulate_gesture(points, pressures)
+    # ---- physical ink simulation ----
+    samples = simulate_gesture(points, params)
 
-    # Render with variable ink width and optional jitter
-    render_ink(svg_group, samples)
+    # ---- render ink ----
+    render_ink(svg_group, samples, default_width=stroke_width) 
 
-
-def draw_gou(svg_group, anchor, direction="right", stroke_width=2):
+def draw_gou(
+    svg_group,
+    anchor,
+    direction="right",
+    **kwargs
+):
     """
-    钩 = dian-like press + pause + sharp snap
-    anchor: (x, y) where hook begins
+    钩 (gou):
+    - press → slight pause → sharp snap
+    - geometry only here
+    - pressure / ink / width fully driven by kwargs
     """
+    params = normalize_gesture_kwargs(kwargs)
+    stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
+
+
     x, y = anchor
     w = stroke_width
 
     if direction == "right":
         points = [
             (x, y),
-            (x - 0.35*w, y + 0.2*w),   # dian-like press (upper-left)
-            (x + 0.9*w, y + 1.1*w),    # snap
+            (x - 0.35 * w, y + 0.2 * w),   # press / slight pause
+            (x + 0.9 * w,  y + 1.1 * w),   # snap (钩锋)
         ]
     else:  # left hook
         points = [
             (x, y),
-            (x + 0.35*w, y + 0.2*w),
-            (x - 0.9*w, y + 1.1*w),
+            (x + 0.35 * w, y + 0.2 * w),
+            (x - 0.9 * w,  y + 1.1 * w),
         ]
+ 
 
-    pressures = [1.2, 1.4, 0.25]
+    # ---- simulate physical ink behavior ----
+    samples = simulate_gesture(points, params)
 
-    samples = simulate_gesture(points, pressures)
-    render_ink(svg_group, samples, base_width=w)
-
-def draw_heng(svg_group, stroke, connections, size, stroke_width=2):
+    # ---- render ----
+    render_ink(svg_group, samples, default_width=w)
+     
+def draw_heng(
+    svg_group,
+    stroke,
+    connections,
+    size,
+    **kwargs
+):
+    """
+    横 (heng):
+    - slight upward lift in the middle
+    - geometry only
+    - pressure / width / ink driven by kwargs
+    """
+    params = normalize_gesture_kwargs(kwargs)
+    stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
     sx, sy = map_point(stroke["start"], size)
     ex, ey = map_point(stroke["end"], size)
 
+    # 微提中锋（横画呼吸感）
     lift = size * 0.03
+
     points = [
-        (sx, sy),
-        ((sx + ex)/2, sy - lift),
-        (ex, ey)
+        (sx, sy),                    # 起笔
+        ((sx + ex) / 2, sy - lift),  # 行笔微提
+        (ex, ey)                     # 收笔
     ]
-
-    pressures = [0.7, 1.1, 0.6]
-
-    samples = simulate_gesture(points, pressures)
-    render_ink(svg_group, samples)
  
-def draw_shu(svg_group, stroke, connections, size, stroke_width=2):
+
+    # ---- gesture + ink simulation ----
+    samples = simulate_gesture(points, params)
+
+    # ---- render ----
+    render_ink(svg_group, samples, default_width=stroke_width) 
+
+def draw_shu(
+    svg_group,
+    stroke,
+    connections,
+    size,
+    **kwargs
+):
     """
-    Draw a vertical stroke (shu) using gesture-based simulation:
-    - lighter start → heavier end (gravity)
-    - supports optional ink dry–wet texture
+    竖 (shu):
+    - top → bottom gravity-driven stroke
+    - geometry only
+    - pressure / ink / width via kwargs
     """
+    params = normalize_gesture_kwargs(kwargs)
+    stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
+
     sx, sy = map_point(stroke["start"], size)
     ex, ey = map_point(stroke["end"], size)
 
@@ -216,109 +407,125 @@ def draw_shu(svg_group, stroke, connections, size, stroke_width=2):
     if sy > ey:
         sy, ey = ey, sy
 
-    # Gesture control points: start → middle → end
+    # Gesture control points
     points = [
-        (sx, sy),  # start light press
-        (sx, sy + (ey - sy) * 0.5),  # middle, gradually heavier
-        (ex, ey)  # end, heaviest
+        (sx, sy),                               # 起笔（轻）
+        (sx, sy + (ey - sy) * 0.5),             # 行笔（渐重）
+        (ex, ey)                                # 收笔（最重）
     ]
 
-    # Pressure curve: light → medium → heavy
-    pressures = [0.6, 1.1, 1.6]
-
-    # Simulate gesture: interpolate points along stroke with pressure
-    samples = simulate_gesture(points, pressures)
-
-    # Render stroke with width and ink effects
-    render_ink(svg_group, samples)
-
-    # Optional: add subtle ink pooling at bottom
-    cx, cy = ex, ey
-    r = stroke_width * 0.35
-    SubElement(
-        svg_group,
-        "circle",
-        cx=str(cx),
-        cy=str(cy),
-        r=str(r),
-        fill="black",
-        opacity="0.35"
-    ) 
  
-def draw_pie(svg_group, stroke, connections, size, stroke_width=2):
+
+    # ---- simulate stroke gesture ----
+    samples = simulate_gesture(points, params)
+
+    # ---- render ink ----
+    render_ink(svg_group, samples, default_width=stroke_width)
+
+    # ---- optional: bottom ink pooling (gravity effect) ----
+    if params["ink"] > 0.6:
+        cx, cy = ex, ey
+        r = stroke_width * (0.25 + 0.25 * params["ink"])
+        SubElement(
+            svg_group,
+            "circle",
+            cx=str(cx),
+            cy=str(cy),
+            r=str(r),
+            fill="black",
+            opacity=str(0.2 + 0.25 * params["ink"])
+        )
+
+def draw_pie(
+    svg_group,
+    stroke,
+    connections,
+    size,
+    **kwargs
+):
     """
-    Draw a left-falling stroke (pie) using gesture simulation:
+    撇 (pie):
     - heavy press at start
-    - accelerating diagonal
-    - light, sharp lift at end
+    - accelerating left-falling diagonal
+    - sharp, light lift tail
     """
+    params = normalize_gesture_kwargs(kwargs)
+    stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
+
     sx, sy = map_point(stroke["start"], size)
     ex, ey = map_point(stroke["end"], size)
 
-    # Control point for curved acceleration
+    # Curvature control (acceleration bend)
     cx = sx - (sx - ex) * 0.35
     cy = sy + (ey - sy) * 0.35
 
-    # Gesture points: start → curve → end → lift tail
+    # Geometry only: start → curve → end → lift tail
     points = [
-        (sx, sy),               # heavy press start
-        (cx, cy),               # mid-curve
-        (ex, ey),               # end diagonal
-        (ex - stroke_width * 1.6, ey + stroke_width * 0.4)  # lift tail
+        (sx, sy),                                   # 起笔（重）
+        (cx, cy),                                   # 行笔（加速）
+        (ex, ey),                                   # 收笔
+        (ex - stroke_width * 1.6, ey + stroke_width * 0.4)  # 出锋
     ]
-
-    # Pressure curve: heavy → medium → light → very light
-    pressures = [1.8, 1.2, 0.6, 0.35]
-
-    # Simulate gesture
-    samples = simulate_gesture(points, pressures)
-
-    # Render stroke with variable width + ink texture
-    render_ink(svg_group, samples) 
  
-def draw_na(svg_group, stroke, connections, size, stroke_width=2):
+    # ---- simulate gesture ----
+    samples = simulate_gesture(points, params)
+
+    # ---- render ink ----
+    render_ink(svg_group, samples, default_width=stroke_width) 
+  
+
+def draw_na(
+    svg_group,
+    stroke,
+    connections,
+    size,
+    **kwargs
+):
     """
-    Draw a right-falling stroke (na) using gesture simulation:
+    捺 (na):
     - restrained start
     - gradually increasing pressure
-    - heavy, settled ending with a thick foot
+    - heavy, settled ending with a thick foot (捺脚)
     """
+    params = normalize_gesture_kwargs(kwargs)
+    stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
+
     sx, sy = map_point(stroke["start"], size)
     ex, ey = map_point(stroke["end"], size)
 
-    # Control point for smooth curve
+    # Smooth right-falling curvature
     cx = sx + (ex - sx) * 0.55
     cy = sy + (ey - sy) * 0.45
 
-    # Gesture points: start → mid curve → end → heavy foot
+    # Geometry only: start → curve → end → heavy foot
     points = [
-        (sx, sy),                         # restrained start
-        (cx, cy),                         # mid curve
-        (ex, ey),                         # end diagonal
-        (ex + stroke_width * 2.0, ey)     # heavy foot (na脚)
+        (sx, sy),                               # 起笔（收）
+        (cx, cy),                               # 行笔
+        (ex, ey),                               # 收势
+        (ex + stroke_width * 2.0, ey)           # 捺脚（顿）
     ]
 
-    # Pressure: start light → mid → heavy → foot very heavy
-    pressures = [0.6, 1.0, 1.4, 1.8]
+    # Normalize semantic parameters (pressure, width, emphasis, etc.)
+    params = normalize_gesture_kwargs(kwargs)
 
-    # Simulate gesture: interpolated positions with pressure
-    samples = simulate_gesture(points, pressures)
+    # Gesture simulation
+    samples = simulate_gesture(points, params)
 
-    # Render stroke with variable width + ink jitter
-    render_ink(svg_group, samples) 
-
+    # Ink rendering
+    render_ink(svg_group, samples, default_width=stroke_width)
 
 # --- Combined strokes ---
-
-def draw_heng_shu(svg_group, stroke, connections, size, stroke_width=2):
+def draw_heng_shu(svg_group, stroke, connections, size,   **kwargs):
     """
-    Draw heng-zhe (horizontal → vertical) using gesture simulation:
+    Draw a horizontal → vertical stroke (heng-zhe) using gesture simulation:
     - horizontal → rounded turn → vertical
-    - variable pressure: press → lift → press
+    - variable pressure handled by kwargs
     """
+    params = normalize_gesture_kwargs(kwargs)
+    stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
     segs = stroke.get("segments", [])
     if len(segs) < 2:
-        return  # invalid
+        return  # invalid stroke
 
     # Map segment points
     h_start = map_point(segs[0]["start"], size)
@@ -338,26 +545,26 @@ def draw_heng_shu(svg_group, stroke, connections, size, stroke_width=2):
         v_end           # end vertical
     ]
 
-    # Pressure: medium start → lift at turn → press down vertical
-    pressures = [1.0, 0.8, 1.2, 1.4]
+   
+    # Simulate gesture using kwargs-driven pressure/width/ink
+    samples = simulate_gesture(points, params)
 
-    # Simulate gesture
-    samples = simulate_gesture(points, pressures)
+    # Render stroke
+    render_ink(svg_group, samples, default_width=stroke_width) 
 
-    # Render stroke with variable width + ink jitter
-    render_ink(svg_group, samples) 
- 
-def draw_heng_pie(svg_group, stroke, connections, size, stroke_width=2):
+def draw_heng_pie(svg_group, stroke, connections, size,  **kwargs):
     """
-    Draw heng-pie (horizontal → left-falling) as a single flowing gesture:
+    Draw heng-pie (horizontal → left-falling) as a flowing gesture:
     - horizontal → rounded turn → diagonal (pie)
-    - variable pressure: press → lift → press
+    - pressure, width, and ink controlled via kwargs
     """
+    params = normalize_gesture_kwargs(kwargs)
+    stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
     segs = stroke.get("segments", [])
     if len(segs) < 2:
-        return
+        return  # invalid stroke
 
-    # Map points
+    # Map segment points
     h_start = map_point(segs[0]["start"], size)
     h_end   = map_point(segs[0]["end"], size)
     p_start = map_point(segs[1]["start"], size)
@@ -375,19 +582,22 @@ def draw_heng_pie(svg_group, stroke, connections, size, stroke_width=2):
         p_end                # end of pie stroke
     ]
 
-    # Pressure profile: press horizontal → lift at turn → heavier pie
-    pressures = [1.0, 0.7, 1.2, 1.4]
+   
+    # Simulate gesture with variable width, ink, and flying-white effect
+    samples = simulate_gesture(points, params)
 
-    # Simulate gesture (variable width, ink texture, flying-white)
-    samples = simulate_gesture(points, pressures)
-    render_ink(svg_group, samples) 
+    # Render stroke
+    render_ink(svg_group, samples, default_width=stroke_width)
+     
 
-
-def draw_heng_shu_gou(svg_group, stroke, connections, size, stroke_width=2):
+def draw_heng_shu_gou(svg_group, stroke, connections, size,   **kwargs):
     """
     横折钩 — single gesture, pressure-driven
     起笔 → 行笔 → 顿 → 钩出
+    Style parameters controlled via kwargs.
     """
+    params = normalize_gesture_kwargs(kwargs)
+    stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
     segs = stroke.get("segments", [])
     if len(segs) < 3:
         return
@@ -411,74 +621,27 @@ def draw_heng_shu_gou(svg_group, stroke, connections, size, stroke_width=2):
         h_end,              # 横行
         (turn_cx, turn_cy), # 转折（提）
         zhe_end,            # 竖行
-        zhe_end,            # 顿（关键！重复点）
+        zhe_end,            # 顿（重复点，蓄墨）
         (hook_cx, hook_cy), # 钩势
         gou_end             # 钩尖
     ]
+ 
+    # Simulate gesture with variable width, ink wetness, and feibai
+    samples = simulate_gesture(points, params)
 
-    # --- Pressure timeline ---
-    pressures = [
-        1.1,   # 横起（实）
-        0.85,  # 行笔稍提
-        0.9,   # 转折
-        1.0,   # 竖行
-        1.45,  # 顿（墨团）
-        0.6,   # 出钩（迅速提笔）
-        0.25   # 钩尖（飞白）
-    ]
-
-    samples = simulate_gesture(points, pressures)
-    render_ink(svg_group, samples)
-
-def draw_heng_shu_gou_old(svg_group, stroke, connections, size, stroke_width=2):
+    # Render stroke
+    render_ink(svg_group, samples, default_width=stroke_width) 
+ 
+def draw_heng_shu_heng_gou(svg_group, stroke, connections, size,   **kwargs):
     """
-    Draw heng-zhe-gou (horizontal → turning → hook)
-    as a single flowing gesture:
-    - variable pressure: press → lift → press
-    - rounded turn, hook sweep
-    - pause-aware ink pooling / flying-white
+    Draw heng-zhe-heng-gou (horizontal → vertical → horizontal → hook) using
+    calligraphic gesture simulation.
+    
+    Style parameters (pressure, width, ink) are controlled via kwargs.
     """
-    segs = stroke.get("segments", [])
-    if len(segs) < 3:
-        return  # invalid
+    params = normalize_gesture_kwargs(kwargs)
+    stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing 
 
-    # Map segment points
-    h_start = map_point(segs[0]["start"], size)
-    h_end   = map_point(segs[0]["end"], size)
-    zhe_end = map_point(segs[1]["end"], size)
-    gou_end = map_point(segs[2]["end"], size)
-
-    # Turn control: smooth rounded corner between horizontal → zhe
-    turn_cx = (h_end[0] + zhe_end[0]) / 2
-    turn_cy = h_end[1] - stroke_width * 0.5
-
-    # Hook control: sweep for final hook
-    hook_cx = (zhe_end[0] + gou_end[0]) / 2 - stroke_width
-    hook_cy = (zhe_end[1] + gou_end[1]) / 2 + stroke_width
-
-    # Gesture points sequence: horizontal → turn → hook
-    points = [
-        h_start,         # horizontal start
-        h_end,           # horizontal end / start turn
-        (turn_cx, turn_cy),  # rounded turn control
-        zhe_end,         # vertical end
-        (hook_cx, hook_cy),  # hook control
-        gou_end          # hook tip
-    ]
-
-    # Pressure profile: press → lift → press → strong hook
-    pressures = [1.0, 0.7, 1.2, 1.0, 1.3, 1.5]
-
-    # Simulate gesture (variable width, flying-white, ink texture)
-    samples = simulate_gesture(points, pressures)
-    render_ink(svg_group, samples) 
-
-
-def draw_heng_shu_heng_gou(svg_group, stroke, connections, size, stroke_width=2):
-    """
-    Draw heng-zhe-heng-gou with calligraphic gesture:
-    起笔 → 行笔 → 顿 → 钩
-    """
     segs = stroke.get("segments", [])
     if len(segs) < 4:
         return
@@ -487,82 +650,33 @@ def draw_heng_shu_heng_gou(svg_group, stroke, connections, size, stroke_width=2)
     pts = [map_point(seg["start"], size) for seg in segs]
     pts.append(map_point(segs[-1]["end"], size))
 
-    # --- 起笔：slight backward touch ---
+    # 起笔: slight backward touch
     entry_dx = stroke_width * 0.6
     entry_pt = (pts[0][0] - entry_dx, pts[0][1])
 
-    # --- 转折控制 ---
+    # 转折控制点
     turn1_cx = (pts[1][0] + pts[2][0]) / 2
     turn1_cy = pts[1][1] - stroke_width * 0.6
 
-    # --- 钩控制（甩锋） ---
+    # 钩控制点（甩锋）
     hook_cx = pts[4][0] - stroke_width * 0.8
     hook_cy = pts[4][1] + stroke_width * 1.2
 
     # Gesture path
     points = [
-        entry_pt,      # 起笔（虚）
-        pts[0],         # 按下
-        pts[1],         # 横
-        (turn1_cx, turn1_cy),  # 转
-        pts[2],         # 竖
-        pts[3],         # 横
-        pts[3],         # 顿（停）
-        (hook_cx, hook_cy),    # 钩势
-        pts[4]          # 钩锋
+        entry_pt,                # 起笔（虚）
+        pts[0],                  # 按下
+        pts[1],                  # 横
+        (turn1_cx, turn1_cy),    # 转折
+        pts[2],                  # 竖
+        pts[3],                  # 横
+        pts[3],                  # 顿（停）
+        (hook_cx, hook_cy),       # 钩势
+        pts[4]                   # 钩锋
     ]
-
-    # Pressure design (very important)
-    pressures = [
-        0.2,   # 起笔虚
-        1.1,   # 按下
-        0.9,   # 行笔
-        1.2,   # 转折加压
-        1.0,   # 竖行
-        0.95,  # 横行
-        1.35,  # 顿（重）
-        1.0,   # 钩起
-        0.4    # 出锋（提）
-    ]
-
-    samples = simulate_gesture(points, pressures, step=1.6)
-    render_ink(svg_group, samples)
-
-def draw_heng_shu_heng_gou_old(svg_group, stroke, connections, size, stroke_width=2):
-    """
-    Draw heng-zhe-heng-gou: horizontal → turn → horizontal → hook
-    as one flowing gesture with pressure dynamics and ink texture.
-    """
-    segs = stroke.get("segments", [])
-    if len(segs) < 4:
-        return  # need all 4 segments
-
-    # Map segment start points + final end
-    pts = [map_point(seg["start"], size) for seg in segs]
-    pts.append(map_point(segs[-1]["end"], size))  # final tip
-
-    # --- Control points for smooth corners ---
-    turn1_cx = (pts[1][0] + pts[2][0]) / 2
-    turn1_cy = pts[1][1] - stroke_width * 0.5
-
-    hook_cx = (pts[3][0] + pts[4][0]) / 2
-    hook_cy = (pts[3][1] + pts[4][1]) / 2 + stroke_width
-
-    # Gesture points sequence
-    points = [
-        pts[0],         # horizontal start
-        pts[1],         # horizontal end / start first turn
-        (turn1_cx, turn1_cy),  # first rounded turn control
-        pts[2],         # vertical/second segment end
-        pts[3],         # second horizontal end / start hook
-        (hook_cx, hook_cy),    # hook control
-        pts[4]          # hook tip
-    ]
-
-    # Pressure profile: horizontal → turn → horizontal → hook
-    pressures = [1.0, 0.7, 1.2, 1.0, 1.1, 1.3, 1.5]
-
-    # Generate gesture samples (variable width + flying-white)
-    samples = simulate_gesture(points, pressures)
-    render_ink(svg_group, samples)  
  
+    # Simulate gesture
+    samples = simulate_gesture(points, params)
+
+    # Render stroke
+    render_ink(svg_group, samples, default_width=stroke_width)

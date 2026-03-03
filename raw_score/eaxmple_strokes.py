@@ -1,9 +1,67 @@
  
 # -----------------------------
+# Example template
+# -----------------------------
+
+# -----------------------------
+# Global metadata (SCORE_METADATA)
+# -----------------------------
+SCORE_METADATA = {
+    "descriptive": {
+        "Beginning": {
+            "title": "Shu Dao Score",
+            "style": "Wang Xizhi"
+        }
+    },
+    "Art/Whole": {
+        "paper": {
+            "type": "silk imitation",
+            "texture": "fine fiber",
+            "absorbency": "medium-low"
+            # Optional: margin can be auto-filled by generator
+        },
+        "layout": {
+            "direction": "top-to-bottom",
+            "line_direction": "right-to-left"
+            # Optional: line_length, paragraph_gap auto-filled
+        },
+        "brush": {
+            "type": "traditional_chinese_brush",
+            "size": 6.0
+        },
+        "ink": {
+            "type": "carbon_ink"
+        },
+        "rhythm": {
+            "time_basis": "continuous",
+            "self_rhythm_time": 100
+        },
+        "performance": {
+            "gesture_style": "controlled_fluid",
+            "motion_origin": "wrist_elbow",
+            "force_profile": "variable_controlled"
+        },
+        "pre_performance_expression": {
+            "vocalization": {
+                "type": "chanting_or_exclamation",
+                "intensity": "low_to_moderate"
+            },
+            "body_engagement": "whole_body",
+            "breath_state": "deep_regulated"
+        },
+        "performance_effect": {
+            "energy_flow": "coherent",
+            "expressiveness": "restrained_intense",
+            "momentum": "internally_driven"
+        }
+    }
+}
+
+# -----------------------------
 # Example strokes per character
 # -----------------------------
 example_strokes_characters = {
-
+    
     "永": {
         "strokes": [
             { "type": "dian", "start": [3, 5], "end": [3, 5] },
@@ -33,6 +91,13 @@ example_strokes_characters = {
                 "middle_end":[[2,4]],
                 "middle_start":[[2,5]]
 
+            },
+         
+            "hint": {
+                "motion": "flowing",
+                "pressure": "crescendo",
+                "gesture": "press-lift-turn",
+                "emphasis": "central"
             }
         }
     },
@@ -61,6 +126,13 @@ example_strokes_characters = {
                 "start_start": [[1, 3],[4,5],[6,7]],
                 "end_start": [[7, 8],[6,8]],
                 "end_end": [[7, 8]]
+            },
+     
+            "hint": {
+                "motion": "balanced",
+                "pressure": "peak_middle",
+                "gesture": "press-lift",
+         
             }
         }
     },
@@ -81,7 +153,14 @@ example_strokes_characters = {
         "Structure": {
             "comment": "撇短捺势，重心偏左",
             "character_size": 1.0,            
-        }
+        
+            "hint": {
+                "motion": "angular",
+                "pressure": "even",
+                "gesture": "sliding-flick",
+                "emphasis": "left-heavy"
+            }
+            }
     },
 
     "年": {

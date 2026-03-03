@@ -96,3 +96,75 @@ def map_point(grid_pt, char_size):
     
     return px, py
 
+
+CJK_FONT = "STSong-Light"
+
+# -----------------------------
+# Stroke Hint Constants
+# -----------------------------
+
+# Motion types
+HINT_MOTION = {
+    "flowing": "flowing, continuous movement",
+    "balanced": "balanced strokes with central harmony",
+    "angular": "angular, sharp turns",
+    "circular": "round, smooth curve",
+    "ascending": "rising trajectory",
+    "descending": "falling trajectory"
+}
+
+# Pressure patterns
+HINT_PRESSURE = {
+    "crescendo": "start light, middle heavier, end light",
+    "peak_middle": "light start, peak at middle, taper at end",
+    "even": "constant pressure throughout",
+    "start_light": "light at beginning, increase",
+    "end_firm": "gradually stronger toward end"
+}
+
+# Gesture types
+HINT_GESTURE = {
+    "press-lift": "press then lift smoothly",
+    "press-lift-turn": "press, lift, then turn",
+    "sliding-flick": "slide with flick at end",
+    "flowing-pull": "continuous pull",
+    "quick-snap": "fast, energetic flick"
+}
+
+# Emphasis/focus
+HINT_EMPHASIS = {
+    "central": "emphasize center of character",
+    "left-heavy": "heavier left side",
+    "right-heavy": "heavier right side",
+    "stroke-end": "emphasis at stroke endpoint",
+    "corner-turn": "highlight corner turns"
+}
+
+ 
+# Map semantic hint to numeric pressure curve
+PRESSURE_MAP = {
+    "light": {"start": 0.4, "peak": 0.6, "end": 0.2},
+    "medium": {"start": 0.6, "peak": 0.8, "end": 0.3},
+    "heavy": {"start": 0.8, "peak": 1.0, "end": 0.5},
+}
+
+# Map motion to stroke speed / spacing factor
+MOTION_MAP = {
+    "flowing": 1.0,
+    "controlled": 0.8,
+    "abrupt": 1.2,
+}
+
+# Map emphasis to width scaling
+EMPHASIS_MAP = {
+    "central": 1.0,
+    "start": 0.9,
+    "end": 1.1,
+}
+
+# Map gesture style to default trajectory
+GESTURE_MAP = {
+    "press-lift": "press-lift",
+    "press-turn-lift": "press-turn-lift",
+    "drag": "drag",
+}

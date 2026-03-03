@@ -1,76 +1,40 @@
 from config import *
- 
+import copy
 
-def generate_notes_from_templates_with_lines(paragraph, stroke_templates):
+def generate_notes_from_templates_with_lines(paragraph, stroke_templates , score_metadata):
     """
     Generate line-based Shu Dao JSON score.
     paragraph: list of strings (each string = one line)
     """
-    score_json = {
-        "descriptive": {
-            "Beginning": {
-                "title": "Shu Dao Score",
-                "style": "Wang Xizhi"
-            }
-        },
-        "paragraph": [
-    "永和",
-    "九年"
-  ],
-  "Art/Whole": {
-    "paper": {
-      "size": "A4",
-      "orientation": "vertical",
-      "margin": {
-        "top": 80,
-        "bottom": 80,
-        "left": 80,
-        "right": 80
-      },
-      "type": "silk imitation",
-      "texture": "fine fiber",
-      "absorbency": "medium-low"
-    },
-    "layout": {
-      "direction": "top-to-bottom",
-      "line_direction": "right-to-left",
-      "line_length": 12,
-      "paragraph_gap": 2
-    },
-    "brush": {
-      "type": "traditional_chinese_brush"
-    },
-    "ink": {
-      "type": "carbon_ink"
-    },
-    "rhythm": {
-      "time_basis": "continuous",
-      "self_rhythm_time": 100
-    },
-    "performance": {
-      "gesture_style": "controlled_fluid",
-      "motion_origin": "wrist_elbow",
-      "force_profile": "variable_controlled"
-    },
-   "pre_performance_expression": {
-      "vocalization": {
-        "type": "chanting_or_exclamation",
-        "intensity": "low_to_moderate"
-      },
-      "body_engagement": "whole_body",
-      "breath_state": "deep_regulated"
-    },
-    "performance_effect": {
-        "energy_flow": "coherent",
-        "expressiveness": "restrained_intense",
-        "momentum": "internally_driven"
-      }
-    },
-  
+ 
+    # Deep copy SCORE_METADATA
+    score_metadata = copy.deepcopy(score_metadata)
 
-        "lines": []
-    }
 
+    # -----------------------------
+    # Auto-fill optional fields
+    # -----------------------------
+    description = score_metadata.get("descriptive", {})
+    if "Beginning" not in description:
+        description["Beginning"] = {
+            "title": "Shu Dao Score",
+            "style": "Wang Xizhi"
+        }
+ 
+    # -----------------------------
+    # Auto-fill optional fields
+    # -----------------------------
+    art_whole = score_metadata.get("Art/Whole", {})
+ 
+
+    score_json = {}
+    score_json["descriptive"] = description
+    score_json["paragraph"] = paragraph
+    score_json["Art/Whole"] = art_whole
+
+    # Initialize lines
+    score_json["lines"] = [] 
+      
     # -----------------------------
     # Build lines
     # -----------------------------
@@ -115,7 +79,8 @@ def generate_notes_from_templates_with_lines(paragraph, stroke_templates):
                             "end_middle": [None, None],
                             "stroke_order": list(range(len(strokes_template)))
                         }
-                    )
+                    ),
+                    "hint": char_structure.get("hint", {})  # optional hints
                 },
                 "strokes": []
             }

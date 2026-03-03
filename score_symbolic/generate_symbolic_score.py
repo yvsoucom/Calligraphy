@@ -4,6 +4,65 @@ from score_symbolic.draw_symbol import *
 from reportlab.pdfgen import canvas
 
 
+def draw_hint_symbol(hint):
+    """
+    Generate a symbolic representation of character hints.
+    hint: dict, e.g.,
+        {
+            "motion": "flowing",
+            "pressure": "crescendo",
+            "gesture": "press-lift-turn",
+            "emphasis": "central"
+        }
+    Returns: str symbol
+    """
+    # Mapping hints to symbols
+    motion_map = {
+        "flowing": "≈",
+        "balanced": "↔",
+        "angular": "∧",
+        "jerky": "⚡"
+    }
+    pressure_map = {
+        "crescendo": "▁▂▃▅▆",
+        "peak_middle": "▂▇▂",
+        "even": "▅▅▅",
+        "soft": "▁▁▁"
+    }
+    gesture_map = {
+        "press-lift-turn": "⤴",
+        "press-lift": "↗",
+        "sliding-flick": "⤳",
+        "slow": "→"
+    }
+    emphasis_map = {
+        "central": "◎",
+        "left-heavy": "◀",
+        "right-heavy": "▶",
+        "top-heavy": "△",
+        "bottom-heavy": "▽"
+    }
+
+    # Compose symbol string
+    symbols = [
+        motion_map.get(hint.get("motion"), "?"),
+        pressure_map.get(hint.get("pressure"), "?"),
+        gesture_map.get(hint.get("gesture"), "?"),
+        emphasis_map.get(hint.get("emphasis"), "?")
+    ]
+
+    return " ".join(symbols)
+
+# Example usage
+hint_example = {
+    "motion": "flowing",
+    "pressure": "crescendo",
+    "gesture": "press-lift-turn",
+    "emphasis": "central"
+}
+
+ 
+
 def draw_stroke_art(c, x, y, height, stroke_art, width):
     """
     Draw stroke style info in the Stroke/Art column using only simple symbols.
@@ -12,7 +71,7 @@ def draw_stroke_art(c, x, y, height, stroke_art, width):
     """
     # Text color
     c.setFillColor(colors.black)
-    c.setFont("Helvetica", 10)
+    c.setFont("DejaVuSans", 10)
     
     # Extract info
     emotion = stroke_art.get("emotion", "")
@@ -55,7 +114,7 @@ def draw_artist_gesture(c, x, y, width, height, gesture):
      
     c.rect(x, y - height, width, height, fill=1, stroke=0)
     c.setFillColor(colors.black)
-    c.setFont("Helvetica", 8)
+    c.setFont("DejaVuSans", 8)
     c.drawCentredString(x + width/2, y - height/2 + 2, gesture)
 
 
@@ -207,15 +266,15 @@ def draw_stroke_type(c, x, y, height, stroke_type, width):
         c.line(x + pad, y - pad, x +   pad, y -   pad) 
 
 def draw_rhythm(c, x, y_top, row_height, rhythm_value, col_width):
-    c.setFont("Helvetica", 8)
+    c.setFont("DejaVuSans", 8)
     c.drawCentredString(x + col_width/2, y_top - row_height/2 + 3, rhythm_symbol(rhythm_value))
 
 def draw_stroke_number(c, x, y_top, row_height, stroke_idx, col_width):
-    c.setFont("Helvetica", 8)
+    c.setFont("DejaVuSans", 8)
     c.drawCentredString(x + col_width/2, y_top - row_height/2 + 3, str(stroke_idx))
 
 def draw_stroke_coordinates(c, x, y_top, row_height, stroke, col_width):
-    c.setFont("Helvetica", 6)
+    c.setFont("DejaVuSans", 6)
     coord_parts = []
     if "segments" in stroke and stroke["segments"]:
         for seg in stroke["segments"]:
@@ -252,14 +311,14 @@ def draw_artist_action(c, x, y_top, row_height, action, col_width):
     symbol_text = " ".join(symbols)
 
     # Draw the symbols
-    c.setFont("Helvetica", 8)
+    c.setFont("DejaVuSans", 8)
     c.setFillColor(colors.black)
     c.drawString(x + 2, y_top - row_height/2 + 3, symbol_text) 
  
  
 
 def draw_character_column(c, x, y, char, width, height):
-    c.setFont("SimSun", 20)  # Use the registered Chinese font
+    c.setFont(CJK_FONT, 20)  # Use the registered Chinese font
     # center vertically
     c.drawCentredString(x + width/2, y - height/2 + 4, char)  
 
@@ -273,7 +332,7 @@ def draw_interval_block(c, x, y, row_height, col_widths, interval):
 
     # 1. Rhythm (draw as text or symbol)
     rhythm_val = interval.get("rhythm", "-")
-    c.setFont("Helvetica", 10)
+    c.setFont("DejaVuSans", 10)
     c.drawCentredString(
         x + col_widths.get("rhythm", 40)/2,
         row_y_center,
@@ -387,7 +446,7 @@ def draw_zhangfa_line(c, x, y, row_height, col_widths, zhangfa, line_number=None
 
     # --- Symbols ---
     c.setFillColor(colors.black)
-    c.setFont("Helvetica", 12)
+    c.setFont("DejaVuSans", 12)
 
     cursor_x = x + 6
     baseline_y = y - row_height / 2 - 4  # vertical center
@@ -398,10 +457,10 @@ def draw_zhangfa_line(c, x, y, row_height, col_widths, zhangfa, line_number=None
 
     # ② Line number right after rhythm
     if line_number is not None:
-        c.setFont("Helvetica-Bold", 12)
+        c.setFont("DejaVuSans", 12)
         c.drawString(cursor_x, baseline_y, f"{line_number}")
         cursor_x += 18  # spacing after number
-        c.setFont("Helvetica", 12)
+        c.setFont("DejaVuSans", 12)
 
     # ③ Line direction
     c.drawString(cursor_x, baseline_y, direction_symbol(zhangfa.get("line_direction")))
@@ -429,7 +488,7 @@ def draw_whole_art(c, x, y, row_height, col_widths, Art_Whole):
 
     # --- Setup ---
     c.setFillColor(colors.black)
-    c.setFont("Helvetica", 12)
+    c.setFont("DejaVuSans", 12)
 
     cursor_x = x + 6
     baseline_y = y - row_height / 2 - 4  # vertical centering
@@ -499,15 +558,15 @@ def render_score_pdf_with_char_left(score_json, output_pdf="shu_dao_score_char_l
 
     # --- Page 1: descriptive notes ---
     current_y = height - margin_y
-    c.setFont("Helvetica-Bold", 14)
+    c.setFont("DejaVuSans", 14)
     c.drawString(margin_x, current_y, "Descriptive Notes")
     current_y -= 30
 
     for section_name, section_data in score_json.get("descriptive", {}).items():
-        c.setFont("Helvetica-Bold", 12)
+        c.setFont("DejaVuSans", 12)
         c.drawString(margin_x, current_y, f"{section_name}")
         current_y -= 18
-        c.setFont("Helvetica", 11)
+        c.setFont("DejaVuSans", 11)
 
         if isinstance(section_data, dict):
             for k, v in section_data.items():
@@ -608,7 +667,7 @@ def draw_character_structure(c, x, y, width, height, structure):
     connections = structure.get("connections", {})
     character_size = structure.get("character_size", 1.0)  # default to 1.0
 
-    c.setFont("Helvetica", 8)
+    c.setFont("DejaVuSans", 8)
     c.setFillColor(colors.black)
 
     # Marker symbols
@@ -659,3 +718,11 @@ def draw_character_structure(c, x, y, width, height, structure):
 
             # Move down for next row dynamically
             current_y -= 10  # adjust spacing as needed
+
+    # -------------------------
+    # 3. Draw hint symbol at the end (after all connections)
+    # -------------------------
+    hint = structure.get("hint")
+    if hint:
+        hint_symbol = draw_hint_symbol(hint)
+        c.drawCentredString(x + width/2, current_y - 4, hint_symbol)  # small offset

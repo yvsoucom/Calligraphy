@@ -1,10 +1,9 @@
- 
 
- 
 from score_symbolic.generate_symbolic_score import render_score_pdf_with_char_left
 from real_calligraphy.generate_real_calligraphy import   render_real_calligraphy_pages_svg
 from score_json.generate_score import generate_notes_from_templates_with_lines
-from raw_score.eaxmple_strokes   import example_strokes_characters 
+from calligraphy_agent.gen_score_agent import AI_Artist
+from raw_score.eaxmple_strokes   import example_strokes_characters , SCORE_METADATA
 from config import *
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
@@ -13,37 +12,33 @@ from reportlab.pdfbase.ttfonts import TTFont
 import json, os
 from fonts import register_fonts
 register_fonts()
-
+ 
 def save_pdf_from_json(json_data, pdf_file_path):
     """
     Save JSON to PDF preserving exact indentation and Chinese characters.
     """
-    # --- Register a Unicode font ---
-    font_path = "/System/Library/Fonts/STHeiti Medium.ttc"  # macOS example
-    font_name = "STHeiti"
-    pdfmetrics.registerFont(TTFont(font_name, font_path))
+    FONT = "STSong-Light"   # already registered by register_fonts()
 
     c = canvas.Canvas(pdf_file_path, pagesize=A4)
     font_size = 10
-    c.setFont(font_name, font_size)
+    c.setFont(FONT, font_size)
 
     json_text = json.dumps(json_data, ensure_ascii=False, indent=2)
     lines = json_text.splitlines()
 
-    x_margin = 28  # left margin
-    y_start = A4[1] - 28  # start from top
+    x_margin = 28
+    y_start = A4[1] - 28
     y = y_start
     line_height = font_size * 1.2
 
     for line in lines:
         if y < 28:
             c.showPage()
-            c.setFont(font_name, font_size)
+            c.setFont(FONT, font_size)
             y = y_start
         c.drawString(x_margin, y, line)
         y -= line_height
 
-    c.showPage()
     c.save()
     print("PDF saved with exact JSON formatting to:", pdf_file_path) 
 
@@ -73,7 +68,7 @@ def save_score(score_json, base_dir=None):
 # -----------------------------
 if __name__ == "__main__":
     paragraph = ["永和", "九年"]
-    score_json = generate_notes_from_templates_with_lines(paragraph, example_strokes_characters)
+    score_json = generate_notes_from_templates_with_lines(paragraph, example_strokes_characters, SCORE_METADATA)
     # Save JSON for reference
     import os, json
 
@@ -88,6 +83,31 @@ if __name__ == "__main__":
     render_score_pdf_with_char_left(score_json,output_pdf=out_path )
     # Render SVG score
     out_path = os.path.join(BASE_DIR, "shu_dao_real_calligraphy.svg")
-    render_real_calligraphy_pages_svg(score_json, output= out_path)
-    # Render cartography
+ 
+    # List of AI artists you want to simulate
+    artists = [
+        AI_Artist(artist_name="Wang_Xizhi", style="Running Script"),
+        AI_Artist(artist_name="Yan_Zhenqing", style="Regular Script"),
+        AI_Artist(artist_name="Zhao_Mengfu", style="Semi-Cursive")
+    ]
+
+    # Base directory for saving JSONs and renders
+    BASE_DIR  = os.path.join(BASE_DIR, "ai_scores")
+    OUT_DIR = os.path.join(BASE_DIR, "renders")
+
+    os.makedirs(BASE_DIR, exist_ok=True)
+    os.makedirs(OUT_DIR, exist_ok=True)
+
     
+    for artist in artists:
+        # Prefix the output filename with artist name
+        ai_score_file = f"{artist.artist_name}_shu_dao_ai_score.json"
+
+        # Generate AI score JSON for this artist
+        ai_score_json = artist.generate_ai_score(score_json, BASE_DIR, output_file=ai_score_file)
+
+        # Render the calligraphy pages
+        out_path = os.path.join(OUT_DIR, f"{artist.artist_name}_shu_dao.svg")
+        render_real_calligraphy_pages_svg(ai_score_json, output=out_path)
+
+        print(f"[{artist.artist_name}] AI score and rendering done: {out_path}")

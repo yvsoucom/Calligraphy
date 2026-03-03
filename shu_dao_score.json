@@ -11,26 +11,17 @@
   ],
   "Art/Whole": {
     "paper": {
-      "size": "A4",
-      "orientation": "vertical",
-      "margin": {
-        "top": 80,
-        "bottom": 80,
-        "left": 80,
-        "right": 80
-      },
       "type": "silk imitation",
       "texture": "fine fiber",
       "absorbency": "medium-low"
     },
     "layout": {
       "direction": "top-to-bottom",
-      "line_direction": "right-to-left",
-      "line_length": 12,
-      "paragraph_gap": 2
+      "line_direction": "right-to-left"
     },
     "brush": {
-      "type": "traditional_chinese_brush"
+      "type": "traditional_chinese_brush",
+      "size": 6.0
     },
     "ink": {
       "type": "carbon_ink"
@@ -92,6 +83,12 @@
                   5
                 ]
               ]
+            },
+            "hint": {
+              "motion": "flowing",
+              "pressure": "crescendo",
+              "gesture": "press-lift-turn",
+              "emphasis": "central"
             }
           },
           "strokes": [
@@ -278,6 +275,11 @@
                   8
                 ]
               ]
+            },
+            "hint": {
+              "motion": "balanced",
+              "pressure": "peak_middle",
+              "gesture": "press-lift"
             }
           },
           "strokes": [
@@ -504,6 +506,12 @@
                 0,
                 1
               ]
+            },
+            "hint": {
+              "motion": "angular",
+              "pressure": "even",
+              "gesture": "sliding-flick",
+              "emphasis": "left-heavy"
             }
           },
           "strokes": [
@@ -608,7 +616,8 @@
                   6
                 ]
               ]
-            }
+            },
+            "hint": {}
           },
           "strokes": [
             {
