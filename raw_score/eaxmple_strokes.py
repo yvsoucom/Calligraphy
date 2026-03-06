@@ -146,7 +146,7 @@ example_strokes_characters = {
                     { "subtype": "heng", "start": [4, 4], "end": [4, 6] },
                     { "subtype": "zhe",  "start": [4, 6], "end": [7, 6] },
                     { "subtype": "heng",  "start": [7, 6], "end": [7, 7] },
-                    { "subtype": "gou",  "start": [7, 7], "end": [7, 6] },
+                    { "subtype": "gou",  "start": [7, 7], "end": [7, 7] },
                 ]
             }
         ],

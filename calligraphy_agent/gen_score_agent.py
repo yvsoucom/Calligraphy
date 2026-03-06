@@ -35,6 +35,23 @@ class AI_Artist:
             "step": 0.2
         }
 
+        if artist_name == "Wang_Xizhi":
+            self.default_width_light        = {"start": 2.5, "peak": 3.0, "end": 1.0}
+            self.default_width_heavy        = {"start": 3.0, "peak": 3.5, "end": 1.3}
+            self.default_width_super_heavy  = {"start": 3.5, "peak": 4.0, "end": 1.5}
+        elif artist_name == "Yan_Zhenqing":
+            self.default_width_light        = {"start": 2.8, "peak": 3.3, "end": 1.1}
+            self.default_width_heavy        = {"start": 3.3, "peak": 3.8, "end": 1.4}
+            self.default_width_super_heavy  = {"start": 3.8, "peak": 4.2, "end": 1.6}
+        elif artist_name == "Zhao_Mengfu":
+            self.default_width_light        = {"start": 2.4, "peak": 2.8, "end": 0.9}
+            self.default_width_heavy        = {"start": 2.8, "peak": 3.3, "end": 1.2}
+            self.default_width_super_heavy  = {"start": 3.2, "peak": 3.8, "end": 1.4}
+        else:
+            self.default_width_light        = {"start": 1.8, "peak": 2.2, "end": 0.7}
+            self.default_width_heavy        = {"start": 2.7, "peak": 3.3, "end": 1.0}
+            self.default_width_super_heavy  = {"start": 3.5, "peak": 4.0, "end": 1.5}
+
     def _apply_variation(self, base, var_range):
         return max(0.0, base + random.uniform(-var_range, var_range))
 
@@ -52,13 +69,12 @@ class AI_Artist:
             artist (AI_Artist, optional): AI artist instance to apply style.
         """
         import random, copy, os
- 
+
+        artist = artist or self
 
         # If artist is provided, prefix the filename with artist name
-        if artist is not None and hasattr(artist, "artist_name"):
-            filename = f"{artist.artist_name}_{output_file}"
-        else:
-            filename = output_file
+        
+        filename = output_file
 
         # Full path
         output_file = os.path.join(basedir, filename)
@@ -124,7 +140,10 @@ class AI_Artist:
                             base_width = getattr(artist, "default_width_heavy", artist.default_width)
                         else:
                             base_width = getattr(artist, "default_width_light", artist.default_width)
-                       # Apply width, scaled by emphasis
+
+                        print("ARTIST:", artist.artist_name, "BASE WIDTH:", base_width) 
+                    
+                        # Apply width, scaled by emphasis
                         stroke["width_variation"] = tuple(
                             max(0.1, base_width[k] * emphasis_factor + random.uniform(-artist.variation["width"], artist.variation["width"]))
                             for k in ["start", "peak", "end"]
@@ -152,7 +171,7 @@ class AI_Artist:
                         
                         BASE_BRUSH_SIZE = 2.5   # your design baseline
                         brush_factor = (brush_size / BASE_BRUSH_SIZE) * emphasis_factor
-                        #brush_factor = min(max(brush_factor, 0.6), 2.8)
+                        brush_factor = min(max(brush_factor, 0.6), 2.8)
                         stroke["width_variation"] = tuple(
                             max(
                                 0.1,

@@ -5,35 +5,46 @@ from xml.etree.ElementTree import Element, SubElement, ElementTree
 from config import map_point
  
  
-def render_ink(svg_group, samples, default_width=2.0, default_opacity=0.8, default_color="black"):
+def render_ink(svg_group, samples, params=None, default_opacity=0.8, default_color="black"):
     """
-    Render gesture samples as ink dots in SVG.
+    Render gesture samples as ink dots in SVG using width/pressure/ink from params.
+    """
+    # fallback width if no params provided
+    ws = {"start": 2.0, "peak": 2.5, "end": 1.0}  
+    pressures = {"start": 0.6, "peak": 0.8, "end": 0.3}
 
-    Args:
-        svg_group: SVG <g> element to append circles to.
-        samples: list of dicts, each must have 'x' and 'y', optional:
-                 - 'r': radius
-                 - 'opacity': opacity 0~1
-                 - 'fill': color
-        default_width: fallback radius if 'r' missing
-        default_opacity: fallback opacity if 'opacity' missing
-        default_color: fallback fill color if 'fill' missing
-    """
-    for s in samples:
-        r = s.get("r", default_width * 0.5)
-        opacity = s.get("opacity", default_opacity)
-        fill_color = s.get("fill", default_color)
+    if params is not None:
+        ws = {
+            "start": params.get("width_start", ws["start"]),
+            "peak": params.get("width_peak", ws["peak"]),
+            "end": params.get("width_end", ws["end"])
+        }
+        pressures = {
+            "start": params.get("pressure_start", pressures["start"]),
+            "peak": params.get("pressure_peak", pressures["peak"]),
+            "end": params.get("pressure_end", pressures["end"])
+        }
+
+    n = len(samples)
+    for i, s in enumerate(samples):
+        t = i / max(1, n - 1)  # normalized 0~1 along stroke
+        # simple quadratic interpolation: start → peak → end
+        if t < 0.5:
+            width = ws["start"] + (ws["peak"] - ws["start"]) * (t / 0.5)
+            opacity = pressures["start"] + (pressures["peak"] - pressures["start"]) * (t / 0.5)
+        else:
+            width = ws["peak"] + (ws["end"] - ws["peak"]) * ((t - 0.5) / 0.5)
+            opacity = pressures["peak"] + (pressures["end"] - pressures["peak"]) * ((t - 0.5) / 0.5)
 
         SubElement(
             svg_group,
             "circle",
             cx=f"{s['x']:.2f}",
             cy=f"{s['y']:.2f}",
-            r=f"{r:.2f}",
-            fill=fill_color,
+            r=f"{width / 2:.2f}",       # radius = half width
+            fill=default_color,
             opacity=f"{opacity:.3f}"
-        )
-
+        ) 
 
 def normalize_gesture_kwargs(kwargs):
     """
@@ -260,7 +271,7 @@ def draw_dian(svg_group, stroke, connections, size, **kwargs):
     stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
     x, y = map_point(stroke["start"], size)
     angle = radians(35)
-    L = stroke_width * 6
+    L = stroke_width * 2
 
     end = (x + cos(angle)*L, y + sin(angle)*L)
 
@@ -276,7 +287,7 @@ def draw_dian(svg_group, stroke, connections, size, **kwargs):
         params
     )
    
-    render_ink(svg_group, samples, default_width=stroke_width) 
+    render_ink(svg_group, samples, params=params) 
  
 def draw_longdian(svg_group, stroke, connections, size,   **kwargs):
     """
@@ -291,7 +302,7 @@ def draw_longdian(svg_group, stroke, connections, size,   **kwargs):
     x, y = map_point(stroke["start"], size)
 
     angle = radians(35)
-    length = stroke_width * 10.0
+    length = stroke_width * 4.0
 
     end_x = x + cos(angle) * length
     end_y = y + sin(angle) * length
@@ -309,7 +320,7 @@ def draw_longdian(svg_group, stroke, connections, size,   **kwargs):
     samples = simulate_gesture(points, params)
 
     # ---- render ink ----
-    render_ink(svg_group, samples, default_width=stroke_width) 
+    render_ink(svg_group, samples, params=params) 
 
 def draw_gou(
     svg_group,
@@ -348,7 +359,7 @@ def draw_gou(
     samples = simulate_gesture(points, params)
 
     # ---- render ----
-    render_ink(svg_group, samples, default_width=w)
+    render_ink(svg_group, samples, params=params)
      
 def draw_heng(
     svg_group,
@@ -382,7 +393,7 @@ def draw_heng(
     samples = simulate_gesture(points, params)
 
     # ---- render ----
-    render_ink(svg_group, samples, default_width=stroke_width) 
+    render_ink(svg_group, samples, params=params) 
 
 def draw_shu(
     svg_group,
@@ -398,6 +409,7 @@ def draw_shu(
     - pressure / ink / width via kwargs
     """
     params = normalize_gesture_kwargs(kwargs)
+    print
     stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
 
     sx, sy = map_point(stroke["start"], size)
@@ -420,7 +432,7 @@ def draw_shu(
     samples = simulate_gesture(points, params)
 
     # ---- render ink ----
-    render_ink(svg_group, samples, default_width=stroke_width)
+    render_ink(svg_group, samples, params=params)
 
     # ---- optional: bottom ink pooling (gravity effect) ----
     if params["ink"] > 0.6:
@@ -471,7 +483,7 @@ def draw_pie(
     samples = simulate_gesture(points, params)
 
     # ---- render ink ----
-    render_ink(svg_group, samples, default_width=stroke_width) 
+    render_ink(svg_group, samples, params=params) 
   
 
 def draw_na(
@@ -512,7 +524,7 @@ def draw_na(
     samples = simulate_gesture(points, params)
 
     # Ink rendering
-    render_ink(svg_group, samples, default_width=stroke_width)
+    render_ink(svg_group, samples, params=params)
 
 # --- Combined strokes ---
 def draw_heng_shu(svg_group, stroke, connections, size,   **kwargs):
@@ -550,7 +562,7 @@ def draw_heng_shu(svg_group, stroke, connections, size,   **kwargs):
     samples = simulate_gesture(points, params)
 
     # Render stroke
-    render_ink(svg_group, samples, default_width=stroke_width) 
+    render_ink(svg_group, samples, params=params) 
 
 def draw_heng_pie(svg_group, stroke, connections, size,  **kwargs):
     """
@@ -587,7 +599,7 @@ def draw_heng_pie(svg_group, stroke, connections, size,  **kwargs):
     samples = simulate_gesture(points, params)
 
     # Render stroke
-    render_ink(svg_group, samples, default_width=stroke_width)
+    render_ink(svg_group, samples, params=params)
      
 
 def draw_heng_shu_gou(svg_group, stroke, connections, size,   **kwargs):
@@ -630,7 +642,7 @@ def draw_heng_shu_gou(svg_group, stroke, connections, size,   **kwargs):
     samples = simulate_gesture(points, params)
 
     # Render stroke
-    render_ink(svg_group, samples, default_width=stroke_width) 
+    render_ink(svg_group, samples, params=params) 
  
 def draw_heng_shu_heng_gou(svg_group, stroke, connections, size,   **kwargs):
     """
@@ -659,8 +671,11 @@ def draw_heng_shu_heng_gou(svg_group, stroke, connections, size,   **kwargs):
     turn1_cy = pts[1][1] - stroke_width * 0.6
 
     # 钩控制点（甩锋）
-    hook_cx = pts[4][0] - stroke_width * 0.8
-    hook_cy = pts[4][1] + stroke_width * 1.2
+    # 钩控制点 — up-left
+    hook_dx = -stroke_width * 1.0  # left
+    hook_dy = -stroke_width * 1.5  # up
+    hook_cx = pts[3][0] + hook_dx
+    hook_cy = pts[3][1] + hook_dy 
 
     # Gesture path
     points = [
@@ -679,4 +694,4 @@ def draw_heng_shu_heng_gou(svg_group, stroke, connections, size,   **kwargs):
     samples = simulate_gesture(points, params)
 
     # Render stroke
-    render_ink(svg_group, samples, default_width=stroke_width)
+    render_ink(svg_group, samples, params=params)

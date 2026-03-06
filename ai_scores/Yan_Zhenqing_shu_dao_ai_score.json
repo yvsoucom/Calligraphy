@@ -119,22 +119,21 @@
                 5
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.5346429768513088,
+                "peak": 0.7696339820799796,
+                "end": 0.2379164618297767
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                8.969313648519812,
+                9.933536564565213,
+                3.7980812797225116
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.8217228577713307,
+                "feibai": 0.091061507952117
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 4.36
+              "gesture_trajectory": "press-lift",
+              "step": 1.7208298494441177
             },
             {
               "index": 2,
@@ -182,22 +181,21 @@
                 }
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.6331061175105313,
+                "peak": 0.7642358993094363,
+                "end": 0.24702063059661428
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.100102630020324,
+                9.891547575633941,
+                3.884204044663707
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.8137895985502777,
+                "feibai": 0.11840490668276826
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 5.02
+              "gesture_trajectory": "press-lift",
+              "step": 1.6271413509292871
             },
             {
               "index": 3,
@@ -234,22 +232,21 @@
                 }
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.6069691533435293,
+                "peak": 0.7055046922207728,
+                "end": 0.3279241205450302
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.021862080894106,
+                9.990085888754393,
+                3.852859189732359
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.78550787050825,
+                "feibai": 0.08282270526475238
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 4.52
+              "gesture_trajectory": "press-lift",
+              "step": 1.7575112519798302
             },
             {
               "index": 4,
@@ -270,22 +267,21 @@
                 5
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.5348231521250786,
+                "peak": 0.8118871527091894,
+                "end": 0.3204094409201853
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.231297802984912,
+                10.161365313340315,
+                3.74032305518827
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.8299565192697003,
+                "feibai": 0.08961390577111088
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 5.02
+              "gesture_trajectory": "press-lift",
+              "step": 1.9684010529811187
             },
             {
               "index": 5,
@@ -306,22 +302,21 @@
                 7
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.5129069790215518,
+                "peak": 0.8639735713488432,
+                "end": 0.235935125796431
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.068798877447131,
+                10.158844033262815,
+                3.9157391163235253
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.8040258691380838,
+                "feibai": 0.13535751976987745
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 4.36
+              "gesture_trajectory": "press-lift",
+              "step": 1.6065439218268085
             }
           ]
         },
@@ -396,22 +391,21 @@
                 2
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.6026161021475869,
+                "peak": 0.8577978178394198,
+                "end": 0.2050572223108441
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.26009581232635,
+                10.163534344865724,
+                3.785468592658813
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.7683124941363357,
+                "feibai": 0.11532129321391466
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 5.26
+              "gesture_trajectory": "press-lift",
+              "step": 1.7495675282835508
             },
             {
               "index": 2,
@@ -432,22 +426,21 @@
                 4
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.6100182923835806,
+                "peak": 0.872299217253494,
+                "end": 0.3594897472208965
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.24271453961823,
+                10.109661968652052,
+                3.958087365899904
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.8234184819285468,
+                "feibai": 0.05946085257359325
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 5.5
+              "gesture_trajectory": "press-lift",
+              "step": 1.913502202462393
             },
             {
               "index": 3,
@@ -468,22 +461,21 @@
                 3
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.6015424556253863,
+                "peak": 0.834487189303303,
+                "end": 0.3453084333316313
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.300708780833315,
+                10.098303873749902,
+                3.9744577460095547
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.7572555513841651,
+                "feibai": 0.12931998556106325
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 4.13
+              "gesture_trajectory": "press-lift",
+              "step": 1.8785176142462827
             },
             {
               "index": 4,
@@ -504,22 +496,21 @@
                 2
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.5646485454150703,
+                "peak": 0.7748901597275062,
+                "end": 0.21857240418832008
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.13286136568122,
+                10.081631567663434,
+                3.9672562279935857
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.8369454633671298,
+                "feibai": 0.0947607164093503
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 5.44
+              "gesture_trajectory": "press-lift",
+              "step": 1.7934610214720785
             },
             {
               "index": 5,
@@ -540,22 +531,21 @@
                 3
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.5756129276252823,
+                "peak": 0.7314115276239863,
+                "end": 0.33709545959169673
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.022769200306964,
+                10.14094547629962,
+                3.987616445413043
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.8459719264305263,
+                "feibai": 0.14706817461909327
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 4.15
+              "gesture_trajectory": "press-lift",
+              "step": 1.682019297237341
             },
             {
               "index": 6,
@@ -576,22 +566,21 @@
                 5
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.6316956616567064,
+                "peak": 0.8251845703171223,
+                "end": 0.3344786810987317
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.158481426241853,
+                9.93664237674405,
+                3.6891690017475973
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.788599223986472,
+                "feibai": 0.054164979768186655
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 4.79
+              "gesture_trajectory": "press-lift",
+              "step": 1.8470748785473439
             },
             {
               "index": 7,
@@ -628,22 +617,21 @@
                 }
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.5773735287355339,
+                "peak": 0.8444136152018203,
+                "end": 0.3604357365454573
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.189019917007256,
+                9.969488033510943,
+                3.7554299565172182
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.7840066946568357,
+                "feibai": 0.1329377376289521
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 4.69
+              "gesture_trajectory": "press-lift",
+              "step": 1.6103663726919308
             },
             {
               "index": 8,
@@ -664,22 +652,21 @@
                 7
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.6736801425515282,
+                "peak": 0.8063760620226941,
+                "end": 0.3339136816785484
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.299958488506523,
+                9.930352679450467,
+                3.974793022609166
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.8362846876916873,
+                "feibai": 0.06324924654249298
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 5.08
+              "gesture_trajectory": "press-lift",
+              "step": 1.7174776800895195
             }
           ]
         }
@@ -764,22 +751,21 @@
                 4
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.614726810490229,
+                "peak": 0.8898245357744234,
+                "end": 0.3047740315984595
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.079687260996357,
+                9.986140365752947,
+                3.753744251418264
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.7503516576226705,
+                "feibai": 0.10474653694235893
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 4.79
+              "gesture_trajectory": "press-lift",
+              "step": 1.789058285595075
             },
             {
               "index": 2,
@@ -833,27 +819,26 @@
                   ],
                   "end": [
                     7,
-                    6
+                    7
                   ]
                 }
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.5736107498423191,
+                "peak": 0.809221788529148,
+                "end": 0.2733017832679434
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.181242779522634,
+                9.938601097632864,
+                3.6634626082975004
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.7643200903354609,
+                "feibai": 0.1335199771004741
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 5.21
+              "gesture_trajectory": "press-lift",
+              "step": 1.6173523724749925
             }
           ]
         },
@@ -908,22 +893,21 @@
                 2
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.5579891592945553,
+                "peak": 0.7433677303531289,
+                "end": 0.2129785245300324
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.31627869424433,
+                10.13122024943322,
+                3.782589603760126
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.812159662685468,
+                "feibai": 0.09332129772556508
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 5.28
+              "gesture_trajectory": "press-lift",
+              "step": 1.860075187630422
             },
             {
               "index": 2,
@@ -944,22 +928,21 @@
                 7
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.6977726987037749,
+                "peak": 0.7475219573484904,
+                "end": 0.21278721839695042
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.132056433863907,
+                10.185326817321979,
+                3.67652084779484
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.8001524282903361,
+                "feibai": 0.09247700596963196
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 4.09
+              "gesture_trajectory": "press-lift",
+              "step": 1.9186123418720182
             },
             {
               "index": 3,
@@ -980,22 +963,21 @@
                 6
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.6405784338511886,
+                "peak": 0.7443543389212339,
+                "end": 0.3608861498757896
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.040616607720835,
+                10.13811421297107,
+                3.966223374369764
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.839428891835295,
+                "feibai": 0.1049149168539206
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 4.53
+              "gesture_trajectory": "press-lift",
+              "step": 1.7367124246840941
             },
             {
               "index": 4,
@@ -1016,22 +998,21 @@
                 3
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.5138521942317862,
+                "peak": 0.8415487829296477,
+                "end": 0.20715679712994617
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.004928670006011,
+                10.142316969230587,
+                3.778413656113912
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.8133259230805647,
+                "feibai": 0.10396535273927111
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 4.13
+              "gesture_trajectory": "press-lift",
+              "step": 1.7110921318738856
             },
             {
               "index": 5,
@@ -1052,22 +1033,21 @@
                 8
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.5064575719014407,
+                "peak": 0.8109965909759613,
+                "end": 0.31575573891123904
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.109964528010117,
+                10.105262978323001,
+                3.7357277738866976
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.7637137242022379,
+                "feibai": 0.05174253050286727
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 5.18
+              "gesture_trajectory": "press-lift",
+              "step": 1.848522336844621
             },
             {
               "index": 6,
@@ -1088,22 +1068,21 @@
                 5
               ],
               "pressure_curve": {
-                "start": 0.6,
-                "peak": 0.8,
-                "end": 0.3
+                "start": 0.5256408892555925,
+                "peak": 0.7403832335066208,
+                "end": 0.21738024104791714
               },
-              "width_variation": {
-                "start": 2.0,
-                "peak": 2.4,
-                "end": 0.8
-              },
+              "width_variation": [
+                9.147248248186012,
+                10.043947368239635,
+                3.804922180057072
+              ],
               "ink": {
-                "wetness": 0.8,
-                "feibai": 0.1
+                "wetness": 0.7784517433974777,
+                "feibai": 0.11418927997617495
               },
-              "gesture_trajectory": "press-turn-lift",
-              "step": 1.8,
-              "stroke_width": 5.14
+              "gesture_trajectory": "press-lift",
+              "step": 1.7395118138450871
             }
           ]
         }

@@ -42,7 +42,7 @@ def save_pdf_from_json(json_data, pdf_file_path):
     c.save()
     print("PDF saved with exact JSON formatting to:", pdf_file_path) 
 
-def save_score(score_json, base_dir=None):
+def save_score(score_json, base_dir=None,output_prefix="shu_dao_score"):
     """
     Save Shu Dao score JSON to both JSON file and a PDF placeholder.
 
@@ -54,14 +54,14 @@ def save_score(score_json, base_dir=None):
         base_dir = os.path.dirname(os.path.abspath(__file__))
 
     # --- Save JSON ---
-    json_path = os.path.join(base_dir, "shu_dao_score.json")
+    json_path = os.path.join(base_dir, f"{output_prefix}.json")
     with open(json_path, "w", encoding="utf-8") as f:
         json.dump(score_json, f, ensure_ascii=False, indent=2)
     print("JSON saved to:", json_path)
 
     
     # --- Call sub-function ---
-    pdf_path = os.path.join(base_dir, "shu_dao_score_json.pdf")
+    pdf_path = os.path.join(base_dir, f"{output_prefix}.pdf")
     save_pdf_from_json(score_json, pdf_path)
 
 # MAIN PIPELINE
@@ -75,7 +75,7 @@ if __name__ == "__main__":
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
     out_path = os.path.join(BASE_DIR, "shu_dao_score.json")
     # Example usage
-    save_score(score_json)
+    save_score(score_json, base_dir=BASE_DIR, output_prefix="shu_dao_score")
        
     # Render PDF score
     out_path = os.path.join(BASE_DIR, "shu_dao_score.pdf")
@@ -101,11 +101,13 @@ if __name__ == "__main__":
     
     for artist in artists:
         # Prefix the output filename with artist name
+        
         ai_score_file = f"{artist.artist_name}_shu_dao_ai_score.json"
 
         # Generate AI score JSON for this artist
         ai_score_json = artist.generate_ai_score(score_json, BASE_DIR, output_file=ai_score_file)
-
+        ai_jason_score_pdf_path = os.path.join(OUT_DIR, f"{artist.artist_name}_shu_dao.pdf")
+        save_score(ai_score_json, base_dir=BASE_DIR, output_prefix=f"{artist.artist_name}_shu_dao_ai_score")
         # Render the calligraphy pages
         out_path = os.path.join(OUT_DIR, f"{artist.artist_name}_shu_dao.svg")
         render_real_calligraphy_pages_svg(ai_score_json, output=out_path)
