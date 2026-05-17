@@ -7,6 +7,8 @@
 # Global metadata (SCORE_METADATA)
 # -----------------------------
 SCORE_METADATA = {
+    "name": "raw_shu_dao_score1", 
+    "description": "A raw score for practicing the art of Shu Dao calligraphy .",
     "paragraph":["永和", "九年"],
 
     "descriptive": {

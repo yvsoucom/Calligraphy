@@ -3,7 +3,7 @@ from score_symbolic.generate_symbolic_score import render_score_pdf_with_char_le
 from real_calligraphy.generate_real_calligraphy import   render_real_calligraphy_pages_svg
 from score_json.generate_score import generate_notes_from_templates_with_lines
 from calligraphy_agent.gen_score_agent import AI_Artist
-from raw_score.eaxmple_strokes   import example_strokes_characters , SCORE_METADATA
+ 
 from config import *
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
@@ -81,15 +81,18 @@ if __name__ == "__main__":
     os.makedirs(RAW_BASE_DIR, exist_ok=True)
     os.makedirs(SHUDAO_BASE_DIR, exist_ok=True)
 
-
-    out_path = os.path.join(BASE_DIR, "shu_dao_score.json")
-    # Example usage
-    score_json = generate_notes_from_templates_with_lines( example_strokes_characters, SCORE_METADATA)
  
-    save_score(score_json, base_dir=SHUDAO_BASE_DIR, output_prefix="shu_dao_score")
+    # Example usage
+    from raw_score.eaxmple_strokes   import example_strokes_characters , SCORE_METADATA
+    name = SCORE_METADATA.get("name", [])
+    
+    score_json = generate_notes_from_templates_with_lines( example_strokes_characters, SCORE_METADATA)
+    SHUDAO_SCORE_DIR = os.path.join(SHUDAO_BASE_DIR, name)
+    os.makedirs(SHUDAO_SCORE_DIR, exist_ok=True)
+    save_score(score_json, base_dir=SHUDAO_SCORE_DIR, output_prefix="shu_dao_score")
        
     # Render PDF score
-    out_path = os.path.join(SHUDAO_BASE_DIR, "shu_dao_score.pdf")
+    out_path = os.path.join(SHUDAO_SCORE_DIR, "shu_dao_score.pdf")
  
     render_score_pdf_with_char_left(score_json,output_pdf=out_path )
     # Render SVG score
