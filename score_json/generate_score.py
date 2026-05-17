@@ -1,7 +1,7 @@
 from config import *
 import copy
 
-def generate_notes_from_templates_with_lines(paragraph, stroke_templates , score_metadata):
+def generate_notes_from_templates_with_lines(stroke_templates , score_metadata):
     """
     Generate line-based Shu Dao JSON score.
     paragraph: list of strings (each string = one line)
@@ -10,7 +10,8 @@ def generate_notes_from_templates_with_lines(paragraph, stroke_templates , score
     # Deep copy SCORE_METADATA
     score_metadata = copy.deepcopy(score_metadata)
 
-
+    paragraph = score_metadata.get("paragraph", [])
+    
     # -----------------------------
     # Auto-fill optional fields
     # -----------------------------

@@ -7,6 +7,8 @@
 # Global metadata (SCORE_METADATA)
 # -----------------------------
 SCORE_METADATA = {
+    "paragraph":["永和", "九年"],
+
     "descriptive": {
         "Beginning": {
             "title": "Shu Dao Score",

@@ -61,28 +61,39 @@ def save_score(score_json, base_dir=None,output_prefix="shu_dao_score"):
 
     
     # --- Call sub-function ---
-    pdf_path = os.path.join(base_dir, f"{output_prefix}.pdf")
+    pdf_path = os.path.join(base_dir, f"{output_prefix}.json.pdf")
     save_pdf_from_json(score_json, pdf_path)
+    print("JSON pdf saved to:", pdf_path)
 
 # MAIN PIPELINE
 # -----------------------------
 if __name__ == "__main__":
-    paragraph = ["永和", "九年"]
-    score_json = generate_notes_from_templates_with_lines(paragraph, example_strokes_characters, SCORE_METADATA)
-    # Save JSON for reference
+    
+      # Save JSON for reference
     import os, json
 
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    RAW_BASE_DIR  = os.path.join(BASE_DIR, "raw_score")
+
+    SHUDAO_BASE_DIR = os.path.join(BASE_DIR, "shu_dao_score")
+
+
+    os.makedirs(RAW_BASE_DIR, exist_ok=True)
+    os.makedirs(SHUDAO_BASE_DIR, exist_ok=True)
+
+
     out_path = os.path.join(BASE_DIR, "shu_dao_score.json")
     # Example usage
-    save_score(score_json, base_dir=BASE_DIR, output_prefix="shu_dao_score")
+    score_json = generate_notes_from_templates_with_lines( example_strokes_characters, SCORE_METADATA)
+ 
+    save_score(score_json, base_dir=SHUDAO_BASE_DIR, output_prefix="shu_dao_score")
        
     # Render PDF score
-    out_path = os.path.join(BASE_DIR, "shu_dao_score.pdf")
+    out_path = os.path.join(SHUDAO_BASE_DIR, "shu_dao_score.pdf")
  
     render_score_pdf_with_char_left(score_json,output_pdf=out_path )
     # Render SVG score
-    out_path = os.path.join(BASE_DIR, "shu_dao_real_calligraphy.svg")
+    #out_path = os.path.join(BASE_DIR, "shu_dao_real_calligraphy.svg")
  
     # List of AI artists you want to simulate
     artists = [
@@ -92,24 +103,30 @@ if __name__ == "__main__":
     ]
 
     # Base directory for saving JSONs and renders
-    BASE_DIR  = os.path.join(BASE_DIR, "ai_scores")
-    OUT_DIR = os.path.join(BASE_DIR, "renders")
-
-    os.makedirs(BASE_DIR, exist_ok=True)
-    os.makedirs(OUT_DIR, exist_ok=True)
+    AI_BASE_DIR  = os.path.join(BASE_DIR, "ai_scores")
+     
+    os.makedirs(AI_BASE_DIR, exist_ok=True)
+    
 
     
     for artist in artists:
         # Prefix the output filename with artist name
         
+        AI_ARTIST_BASE_DIR  = os.path.join(AI_BASE_DIR,  f"{artist.artist_name}")
+        AI_RENDER_DIR = os.path.join(AI_ARTIST_BASE_DIR, "renders")
+
+        os.makedirs(AI_BASE_DIR, exist_ok=True)
+        os.makedirs(AI_RENDER_DIR, exist_ok=True)
+
+
         ai_score_file = f"{artist.artist_name}_shu_dao_ai_score.json"
 
         # Generate AI score JSON for this artist
-        ai_score_json = artist.generate_ai_score(score_json, BASE_DIR, output_file=ai_score_file)
-        ai_jason_score_pdf_path = os.path.join(OUT_DIR, f"{artist.artist_name}_shu_dao.pdf")
-        save_score(ai_score_json, base_dir=BASE_DIR, output_prefix=f"{artist.artist_name}_shu_dao_ai_score")
+        ai_score_json = artist.generate_ai_score(score_json, AI_ARTIST_BASE_DIR, output_file=ai_score_file)
+        #ai_jason_score_pdf_path = os.path.join(AI_ARTIST_BASE_DIR, f"{artist.artist_name}_shu_dao.pdf")
+        save_score(ai_score_json, base_dir=AI_ARTIST_BASE_DIR, output_prefix=f"{artist.artist_name}_shu_dao_ai_score")
         # Render the calligraphy pages
-        out_path = os.path.join(OUT_DIR, f"{artist.artist_name}_shu_dao.svg")
-        render_real_calligraphy_pages_svg(ai_score_json, output=out_path)
+        ai_out_path = os.path.join(AI_RENDER_DIR, f"{artist.artist_name}_shu_dao.svg")
+        render_real_calligraphy_pages_svg(ai_score_json, output=ai_out_path)
 
-        print(f"[{artist.artist_name}] AI score and rendering done: {out_path}")
+        print(f"[{artist.artist_name}] AI score and rendering done: {ai_out_path}")
