@@ -1,0 +1,3283 @@
+{
+  "descriptive": {
+    "Beginning": {
+      "title": "Shu Dao Score",
+      "style": "Wang Xizhi"
+    }
+  },
+  "paragraph": [
+    "能與諸賢齊品目",
+    "不將世故係情懷"
+  ],
+  "Art/Whole": {
+    "paper": {
+      "type": "silk imitation",
+      "texture": "fine fiber",
+      "absorbency": "medium-low",
+      "margin": {
+        "top": 80,
+        "bottom": 80,
+        "left": 80,
+        "right": 80
+      }
+    },
+    "layout": {
+      "direction": "top-to-bottom",
+      "line_direction": "right-to-left",
+      "line_length": 12,
+      "paragraph_gap": 2
+    },
+    "brush": {
+      "type": "traditional_chinese_brush",
+      "size": 6.0
+    },
+    "ink": {
+      "type": "carbon_ink"
+    },
+    "rhythm": {
+      "time_basis": "continuous",
+      "self_rhythm_time": 100
+    },
+    "performance": {
+      "gesture_style": "controlled_fluid",
+      "motion_origin": "wrist_elbow",
+      "force_profile": "variable_controlled"
+    },
+    "pre_performance_expression": {
+      "vocalization": {
+        "type": "chanting_or_exclamation",
+        "intensity": "low_to_moderate"
+      },
+      "body_engagement": "whole_body",
+      "breath_state": "deep_regulated"
+    },
+    "performance_effect": {
+      "energy_flow": "coherent",
+      "expressiveness": "restrained_intense",
+      "momentum": "internally_driven"
+    }
+  },
+  "lines": [
+    {
+      "line_number": 1,
+      "Zhangfa": {
+        "line_direction": "vertical",
+        "rhythm_beats": 2,
+        "gesture": "smooth"
+      },
+      "sequence": [
+        {
+          "type": "character",
+          "character": "能",
+          "Structure": {
+            "comment": "中宫紧收，欹正相生",
+            "character_size": 1.0,
+            "connections": {
+              "end_start": [
+                [
+                  6,
+                  2
+                ]
+              ],
+              "middle_end": [
+                [
+                  4,
+                  5
+                ]
+              ],
+              "middle_start": [
+                [
+                  3,
+                  3
+                ]
+              ]
+            },
+            "hint": {
+              "motion": "flowing",
+              "pressure": "crescendo",
+              "gesture": "press-lift-turn",
+              "emphasis": "central"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "dian",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                3,
+                1
+              ],
+              "end": [
+                3,
+                1
+              ],
+              "pressure_curve": {
+                "start": 0.6661196143435373,
+                "peak": 0.803290372894689,
+                "end": 0.3540457988290948
+              },
+              "width_variation": [
+                9.08002599199378,
+                10.22766100379032,
+                3.793038427855261
+              ],
+              "ink": {
+                "wetness": 0.7878401871099812,
+                "feibai": 0.07875206088780054
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.766581528004758
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "heng-zhe-gou",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "segments": [
+                {
+                  "subtype": "heng",
+                  "start": [
+                    2,
+                    2
+                  ],
+                  "end": [
+                    6,
+                    2
+                  ]
+                },
+                {
+                  "subtype": "zhe",
+                  "start": [
+                    6,
+                    2
+                  ],
+                  "end": [
+                    6,
+                    5
+                  ]
+                },
+                {
+                  "subtype": "gou",
+                  "start": [
+                    6,
+                    5
+                  ],
+                  "end": [
+                    5,
+                    6
+                  ]
+                }
+              ],
+              "pressure_curve": {
+                "start": 0.5703270834535724,
+                "peak": 0.714550537987827,
+                "end": 0.22407325779992396
+              },
+              "width_variation": [
+                8.921357486180495,
+                10.239105731694778,
+                3.759247614544174
+              ],
+              "ink": {
+                "wetness": 0.7866443517830366,
+                "feibai": 0.14890664643556661
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7087135351059217
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "heng-pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "segments": [
+                {
+                  "subtype": "heng",
+                  "start": [
+                    2,
+                    3
+                  ],
+                  "end": [
+                    5,
+                    3
+                  ]
+                },
+                {
+                  "subtype": "pie",
+                  "start": [
+                    5,
+                    3
+                  ],
+                  "end": [
+                    4,
+                    5
+                  ]
+                }
+              ],
+              "pressure_curve": {
+                "start": 0.6829582002696516,
+                "peak": 0.8437182685128732,
+                "end": 0.2345220643350924
+              },
+              "width_variation": [
+                9.293939112576968,
+                9.880657080296983,
+                4.023717300984222
+              ],
+              "ink": {
+                "wetness": 0.7784342906545735,
+                "feibai": 0.05322193999180178
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.772759515024955
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                3,
+                6
+              ],
+              "end": [
+                5,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.5981893726122088,
+                "peak": 0.7388654187368996,
+                "end": 0.30000575000348695
+              },
+              "width_variation": [
+                9.280495232136877,
+                10.095005608189988,
+                4.038899052922071
+              ],
+              "ink": {
+                "wetness": 0.8172386729653308,
+                "feibai": 0.1032238922979346
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9691864125724647
+            },
+            {
+              "index": 5,
+              "rhythm": 1,
+              "stroke_type": "na",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                5
+              ],
+              "end": [
+                7,
+                7
+              ],
+              "pressure_curve": {
+                "start": 0.6203158690673201,
+                "peak": 0.7601782239029629,
+                "end": 0.21551938934295525
+              },
+              "width_variation": [
+                8.921939721972386,
+                9.903444000490284,
+                3.816152380416268
+              ],
+              "ink": {
+                "wetness": 0.8318097957399807,
+                "feibai": 0.13579008411433013
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.6544475364918982
+            }
+          ]
+        },
+        {
+          "type": "interval",
+          "rhythm": 0.5,
+          "gesture": "soft_smooth",
+          "meaning": "breath-continuation"
+        },
+        {
+          "type": "character",
+          "character": "與",
+          "Structure": {
+            "comment": "手寫時結構開展，左右平衡",
+            "character_size": 1.0,
+            "connections": {},
+            "hint": {
+              "motion": "stretching",
+              "pressure": "medium",
+              "gesture": "press-lift",
+              "emphasis": "horizontal"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                1,
+                2
+              ],
+              "end": [
+                3,
+                4
+              ],
+              "pressure_curve": {
+                "start": 0.5930193350659342,
+                "peak": 0.7291687978650089,
+                "end": 0.30529830349145914
+              },
+              "width_variation": [
+                9.059229564915963,
+                10.223668031804808,
+                3.8692294482269274
+              ],
+              "ink": {
+                "wetness": 0.8005709020748719,
+                "feibai": 0.12247220439853168
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.928853001790102
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                1,
+                1
+              ],
+              "end": [
+                7,
+                1
+              ],
+              "pressure_curve": {
+                "start": 0.5180350942479324,
+                "peak": 0.7903425676381902,
+                "end": 0.21467149015439002
+              },
+              "width_variation": [
+                9.038438048123744,
+                10.257200734812356,
+                3.7790233087661367
+              ],
+              "ink": {
+                "wetness": 0.7635562968961525,
+                "feibai": 0.14313942016605785
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.899072910374405
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                4,
+                1
+              ],
+              "end": [
+                4,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.595364296984962,
+                "peak": 0.8453284188270309,
+                "end": 0.28001129497030286
+              },
+              "width_variation": [
+                9.09854550318916,
+                10.139518516577748,
+                3.8161818603361333
+              ],
+              "ink": {
+                "wetness": 0.8498264637351187,
+                "feibai": 0.05209315999125416
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8764226903911316
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "na",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                1
+              ],
+              "end": [
+                7,
+                3
+              ],
+              "pressure_curve": {
+                "start": 0.6928951017298155,
+                "peak": 0.8145601894654673,
+                "end": 0.26314464314892816
+              },
+              "width_variation": [
+                9.20316236449565,
+                10.223054894246681,
+                3.7336149506617575
+              ],
+              "ink": {
+                "wetness": 0.8117423174111495,
+                "feibai": 0.10744356787110934
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.6141476054170114
+            }
+          ]
+        },
+        {
+          "type": "interval",
+          "rhythm": 0.5,
+          "gesture": "soft_smooth",
+          "meaning": "breath-continuation"
+        },
+        {
+          "type": "character",
+          "character": "諸",
+          "Structure": {
+            "comment": "豎橫分明，偏旁協調",
+            "character_size": 1.0,
+            "connections": {},
+            "hint": {
+              "motion": "steady",
+              "pressure": "medium",
+              "gesture": "press-lift-turn",
+              "emphasis": "left"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "dian",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                2
+              ],
+              "end": [
+                2,
+                2
+              ],
+              "pressure_curve": {
+                "start": 0.5492992711147627,
+                "peak": 0.72872850569738,
+                "end": 0.2091439828493703
+              },
+              "width_variation": [
+                8.969542664007138,
+                10.240891997621626,
+                3.720007643501632
+              ],
+              "ink": {
+                "wetness": 0.8095388695552871,
+                "feibai": 0.09272561200120052
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7861774048834071
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                3
+              ],
+              "end": [
+                6,
+                3
+              ],
+              "pressure_curve": {
+                "start": 0.552915211543219,
+                "peak": 0.7019709707163732,
+                "end": 0.3407664621683961
+              },
+              "width_variation": [
+                8.99659814709221,
+                9.892199014927394,
+                3.754842386632712
+              ],
+              "ink": {
+                "wetness": 0.8186895968659492,
+                "feibai": 0.08468799730019672
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7481435550456828
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                3,
+                1
+              ],
+              "end": [
+                3,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.6698037347631198,
+                "peak": 0.8430521110328296,
+                "end": 0.34886557636507315
+              },
+              "width_variation": [
+                8.923324933100588,
+                10.009025856124254,
+                3.964353019599498
+              ],
+              "ink": {
+                "wetness": 0.8431903516764372,
+                "feibai": 0.10006310245695622
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8724555101873093
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                4,
+                5
+              ],
+              "end": [
+                5,
+                4
+              ],
+              "pressure_curve": {
+                "start": 0.6971727487162327,
+                "peak": 0.7796336550321978,
+                "end": 0.22048762097938518
+              },
+              "width_variation": [
+                8.984068042594894,
+                10.035935830904737,
+                3.9915035538955794
+              ],
+              "ink": {
+                "wetness": 0.8436933626615262,
+                "feibai": 0.06315075055045434
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.673143953908553
+            },
+            {
+              "index": 5,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                2
+              ],
+              "end": [
+                7,
+                2
+              ],
+              "pressure_curve": {
+                "start": 0.6719801487052004,
+                "peak": 0.8263066131029253,
+                "end": 0.39381982738850213
+              },
+              "width_variation": [
+                9.22777086283598,
+                10.047641642042219,
+                4.021430423320125
+              ],
+              "ink": {
+                "wetness": 0.8411603848513715,
+                "feibai": 0.12891170254444254
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7185681281738063
+            },
+            {
+              "index": 6,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                6,
+                1
+              ],
+              "end": [
+                6,
+                4
+              ],
+              "pressure_curve": {
+                "start": 0.655557918778772,
+                "peak": 0.727798286275293,
+                "end": 0.28392793341361333
+              },
+              "width_variation": [
+                9.058937488656087,
+                10.0490838464651,
+                3.8536816431150447
+              ],
+              "ink": {
+                "wetness": 0.8389874576696494,
+                "feibai": 0.05188931764135751
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7161175299533449
+            }
+          ]
+        },
+        {
+          "type": "interval",
+          "rhythm": 0.5,
+          "gesture": "soft_smooth",
+          "meaning": "breath-continuation"
+        },
+        {
+          "type": "character",
+          "character": "賢",
+          "Structure": {
+            "comment": "中宮收緊，點畫清晰",
+            "character_size": 1.0,
+            "connections": {},
+            "hint": {
+              "motion": "flowing",
+              "pressure": "crescendo",
+              "gesture": "lift-turn",
+              "emphasis": "central"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                6
+              ],
+              "end": [
+                6,
+                6
+              ],
+              "pressure_curve": {
+                "start": 0.5301098420806296,
+                "peak": 0.7185758516327426,
+                "end": 0.3797996039230033
+              },
+              "width_variation": [
+                9.190084357938897,
+                10.272458781117146,
+                3.8588460048091777
+              ],
+              "ink": {
+                "wetness": 0.7910078453352924,
+                "feibai": 0.11319481271750027
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7819288512000426
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                4,
+                3
+              ],
+              "end": [
+                4,
+                6
+              ],
+              "pressure_curve": {
+                "start": 0.6063328576924291,
+                "peak": 0.7742922009083841,
+                "end": 0.26219816340837493
+              },
+              "width_variation": [
+                8.951824413108026,
+                10.144898733652555,
+                3.8115190931926124
+              ],
+              "ink": {
+                "wetness": 0.847537729075648,
+                "feibai": 0.07798545747059124
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.824887701014736
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                3,
+                5
+              ],
+              "end": [
+                5,
+                4
+              ],
+              "pressure_curve": {
+                "start": 0.5317353911370664,
+                "peak": 0.7030913267540788,
+                "end": 0.32953536674067707
+              },
+              "width_variation": [
+                9.22775507092113,
+                10.073104069631295,
+                3.9189714394933577
+              ],
+              "ink": {
+                "wetness": 0.8273852108357072,
+                "feibai": 0.1416900809738038
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7178693914778103
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "na",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                4
+              ],
+              "end": [
+                6,
+                6
+              ],
+              "pressure_curve": {
+                "start": 0.6530670316120576,
+                "peak": 0.7427153850264938,
+                "end": 0.20288407879389705
+              },
+              "width_variation": [
+                9.235567411797248,
+                9.919910367102952,
+                3.7514509308024073
+              ],
+              "ink": {
+                "wetness": 0.7874669632288662,
+                "feibai": 0.1110724192911774
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7696470692223696
+            },
+            {
+              "index": 5,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                2
+              ],
+              "end": [
+                5,
+                2
+              ],
+              "pressure_curve": {
+                "start": 0.5455294574433853,
+                "peak": 0.7708470520025696,
+                "end": 0.2507250156997153
+              },
+              "width_variation": [
+                9.05046455752161,
+                9.938252806907347,
+                3.9414879373650322
+              ],
+              "ink": {
+                "wetness": 0.7661372358098505,
+                "feibai": 0.08396054985123366
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9814208443182242
+            }
+          ]
+        },
+        {
+          "type": "interval",
+          "rhythm": 0.5,
+          "gesture": "soft_smooth",
+          "meaning": "breath-continuation"
+        },
+        {
+          "type": "character",
+          "character": "齊",
+          "Structure": {
+            "comment": "筆勢齊整，橫豎分明",
+            "character_size": 1.0,
+            "connections": {},
+            "hint": {
+              "motion": "balanced",
+              "pressure": "medium",
+              "gesture": "press-lift",
+              "emphasis": "horizontal"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                5
+              ],
+              "end": [
+                6,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.5071309170000932,
+                "peak": 0.8628111803635001,
+                "end": 0.2919307432745155
+              },
+              "width_variation": [
+                8.938113961827097,
+                10.169748641712765,
+                3.7509633496847585
+              ],
+              "ink": {
+                "wetness": 0.7972666911654743,
+                "feibai": 0.05280739574884358
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7418876027700931
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                4,
+                2
+              ],
+              "end": [
+                4,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.5097504960227758,
+                "peak": 0.8380482010404886,
+                "end": 0.31970402384369334
+              },
+              "width_variation": [
+                9.07193654505365,
+                9.884279793484653,
+                3.9796176032706994
+              ],
+              "ink": {
+                "wetness": 0.7807768168119702,
+                "feibai": 0.10236416627492914
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9965100321861562
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                3,
+                5
+              ],
+              "end": [
+                5,
+                4
+              ],
+              "pressure_curve": {
+                "start": 0.6950796490163752,
+                "peak": 0.7981607178735293,
+                "end": 0.3285154837982924
+              },
+              "width_variation": [
+                9.026433468086667,
+                10.125065437478,
+                3.8576745901999026
+              ],
+              "ink": {
+                "wetness": 0.7554851458928709,
+                "feibai": 0.103167627966884
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9611100926583183
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "na",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                4
+              ],
+              "end": [
+                6,
+                7
+              ],
+              "pressure_curve": {
+                "start": 0.5820351483660993,
+                "peak": 0.8067679984672793,
+                "end": 0.27787601411359364
+              },
+              "width_variation": [
+                9.065866291546351,
+                10.137099867566672,
+                3.801320156306084
+              ],
+              "ink": {
+                "wetness": 0.8385539354622922,
+                "feibai": 0.10767815008885018
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7040933681926684
+            },
+            {
+              "index": 5,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                3
+              ],
+              "end": [
+                6,
+                3
+              ],
+              "pressure_curve": {
+                "start": 0.5787807820175828,
+                "peak": 0.8537092453499462,
+                "end": 0.2170442437752369
+              },
+              "width_variation": [
+                9.28339411029772,
+                9.997372308148297,
+                3.751709962336176
+              ],
+              "ink": {
+                "wetness": 0.8096967533095744,
+                "feibai": 0.12974074734469454
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7421134997032053
+            }
+          ]
+        },
+        {
+          "type": "interval",
+          "rhythm": 0.5,
+          "gesture": "soft_smooth",
+          "meaning": "breath-continuation"
+        },
+        {
+          "type": "character",
+          "character": "品",
+          "Structure": {
+            "comment": "三口疊置，上下均衡",
+            "character_size": 1.0,
+            "connections": {},
+            "hint": {
+              "motion": "stacked",
+              "pressure": "even",
+              "gesture": "press",
+              "emphasis": "vertical"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                4
+              ],
+              "end": [
+                3,
+                4
+              ],
+              "pressure_curve": {
+                "start": 0.6207783480511491,
+                "peak": 0.8887925704002657,
+                "end": 0.3386669268260648
+              },
+              "width_variation": [
+                8.960806713912469,
+                9.928398940368513,
+                3.72998862752654
+              ],
+              "ink": {
+                "wetness": 0.7861030882607554,
+                "feibai": 0.1070546730705235
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8240356586663091
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "heng-shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "segments": [
+                {
+                  "subtype": "heng",
+                  "start": [
+                    2,
+                    4
+                  ],
+                  "end": [
+                    2,
+                    6
+                  ]
+                },
+                {
+                  "subtype": "shu",
+                  "start": [
+                    2,
+                    6
+                  ],
+                  "end": [
+                    4,
+                    6
+                  ]
+                }
+              ],
+              "pressure_curve": {
+                "start": 0.6665937311614611,
+                "peak": 0.8559261686735062,
+                "end": 0.2814953210490283
+              },
+              "width_variation": [
+                9.112725983579848,
+                10.207803760205348,
+                3.996726157483484
+              ],
+              "ink": {
+                "wetness": 0.8150931771314135,
+                "feibai": 0.10130953603930709
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.6464036372674737
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                4,
+                4
+              ],
+              "end": [
+                4,
+                6
+              ],
+              "pressure_curve": {
+                "start": 0.5883523369398284,
+                "peak": 0.7207043011650589,
+                "end": 0.26949429320580087
+              },
+              "width_variation": [
+                9.229325274695519,
+                10.067232857266545,
+                3.8603079115246413
+              ],
+              "ink": {
+                "wetness": 0.7774973127030028,
+                "feibai": 0.14983779548885284
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.644384745216259
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                2
+              ],
+              "end": [
+                7,
+                2
+              ],
+              "pressure_curve": {
+                "start": 0.6879454980854531,
+                "peak": 0.7403038780051548,
+                "end": 0.2759253943785732
+              },
+              "width_variation": [
+                8.961504742578947,
+                10.20286109656285,
+                3.7240745630603667
+              ],
+              "ink": {
+                "wetness": 0.7581207148741113,
+                "feibai": 0.09550617056234655
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8460880537811082
+            },
+            {
+              "index": 5,
+              "rhythm": 1,
+              "stroke_type": "heng-shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "segments": [
+                {
+                  "subtype": "heng",
+                  "start": [
+                    5,
+                    2
+                  ],
+                  "end": [
+                    5,
+                    4
+                  ]
+                },
+                {
+                  "subtype": "shu",
+                  "start": [
+                    5,
+                    4
+                  ],
+                  "end": [
+                    7,
+                    4
+                  ]
+                }
+              ],
+              "pressure_curve": {
+                "start": 0.6597140734240787,
+                "peak": 0.7527647062163719,
+                "end": 0.3240370075836059
+              },
+              "width_variation": [
+                9.070213305904971,
+                10.09307778759608,
+                3.9085722162883845
+              ],
+              "ink": {
+                "wetness": 0.7953912897127374,
+                "feibai": 0.06245646538191888
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9231790959905948
+            },
+            {
+              "index": 6,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                7,
+                2
+              ],
+              "end": [
+                7,
+                4
+              ],
+              "pressure_curve": {
+                "start": 0.5653392367814184,
+                "peak": 0.8780187665275536,
+                "end": 0.32437590549908857
+              },
+              "width_variation": [
+                9.125926684234054,
+                9.89800800495074,
+                3.8416560006221343
+              ],
+              "ink": {
+                "wetness": 0.8069361574241,
+                "feibai": 0.06457499291904262
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7221406679910085
+            },
+            {
+              "index": 7,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                5
+              ],
+              "end": [
+                7,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.6697680755881709,
+                "peak": 0.835384376040892,
+                "end": 0.2476472648511362
+              },
+              "width_variation": [
+                9.24927039373375,
+                10.244295392217834,
+                3.785306639480977
+              ],
+              "ink": {
+                "wetness": 0.7775441214208155,
+                "feibai": 0.1183930558313825
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.826064378268924
+            },
+            {
+              "index": 8,
+              "rhythm": 1,
+              "stroke_type": "heng-shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "segments": [
+                {
+                  "subtype": "heng",
+                  "start": [
+                    5,
+                    5
+                  ],
+                  "end": [
+                    5,
+                    7
+                  ]
+                },
+                {
+                  "subtype": "shu",
+                  "start": [
+                    5,
+                    7
+                  ],
+                  "end": [
+                    7,
+                    7
+                  ]
+                }
+              ],
+              "pressure_curve": {
+                "start": 0.5283160791699006,
+                "peak": 0.7711317748950887,
+                "end": 0.25487992193008546
+              },
+              "width_variation": [
+                8.944487704790692,
+                10.142947033612993,
+                3.8439319955449895
+              ],
+              "ink": {
+                "wetness": 0.763100810923072,
+                "feibai": 0.05092455183152542
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9961175579710828
+            },
+            {
+              "index": 9,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                7,
+                5
+              ],
+              "end": [
+                7,
+                7
+              ],
+              "pressure_curve": {
+                "start": 0.6328518006569979,
+                "peak": 0.8295470570365069,
+                "end": 0.389522603680017
+              },
+              "width_variation": [
+                9.07538934830223,
+                10.195403973254203,
+                3.654674275382587
+              ],
+              "ink": {
+                "wetness": 0.7796818298634913,
+                "feibai": 0.08010213752715623
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8164806359423975
+            }
+          ]
+        },
+        {
+          "type": "interval",
+          "rhythm": 0.5,
+          "gesture": "soft_smooth",
+          "meaning": "breath-continuation"
+        },
+        {
+          "type": "character",
+          "character": "目",
+          "Structure": {
+            "comment": "中宮收緊，橫線清晰",
+            "character_size": 1.0,
+            "connections": {},
+            "hint": {
+              "motion": "linear",
+              "pressure": "medium",
+              "gesture": "press-lift",
+              "emphasis": "horizontal"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                4
+              ],
+              "end": [
+                6,
+                4
+              ],
+              "pressure_curve": {
+                "start": 0.5333097907830221,
+                "peak": 0.8499698598206438,
+                "end": 0.35445219557130503
+              },
+              "width_variation": [
+                8.957963025876808,
+                10.20037697488001,
+                3.901583186871501
+              ],
+              "ink": {
+                "wetness": 0.7831808140643386,
+                "feibai": 0.0956189385720312
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7309893736008992
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "heng-shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "segments": [
+                {
+                  "subtype": "heng",
+                  "start": [
+                    2,
+                    4
+                  ],
+                  "end": [
+                    2,
+                    6
+                  ]
+                },
+                {
+                  "subtype": "shu",
+                  "start": [
+                    2,
+                    6
+                  ],
+                  "end": [
+                    6,
+                    6
+                  ]
+                }
+              ],
+              "pressure_curve": {
+                "start": 0.6530927674200413,
+                "peak": 0.7635764830982468,
+                "end": 0.2517537525062042
+              },
+              "width_variation": [
+                9.255377249615735,
+                10.010529783000695,
+                3.6721269514396253
+              ],
+              "ink": {
+                "wetness": 0.8461851265783169,
+                "feibai": 0.13266801137367598
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.6141386958908268
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                4,
+                4
+              ],
+              "end": [
+                4,
+                6
+              ],
+              "pressure_curve": {
+                "start": 0.5397817915852408,
+                "peak": 0.7643299419897894,
+                "end": 0.3827134095087087
+              },
+              "width_variation": [
+                8.987083312797177,
+                9.944921733450283,
+                3.747199053838715
+              ],
+              "ink": {
+                "wetness": 0.8126762235958234,
+                "feibai": 0.09182277950357773
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.665552596813333
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                4
+              ],
+              "end": [
+                5,
+                6
+              ],
+              "pressure_curve": {
+                "start": 0.6855837068735665,
+                "peak": 0.824137913417576,
+                "end": 0.3318265779770073
+              },
+              "width_variation": [
+                9.295698573366531,
+                10.251909016213665,
+                3.729249526189903
+              ],
+              "ink": {
+                "wetness": 0.7697977456918955,
+                "feibai": 0.07404748490765602
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8599863220492956
+            },
+            {
+              "index": 5,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                6,
+                4
+              ],
+              "end": [
+                6,
+                6
+              ],
+              "pressure_curve": {
+                "start": 0.6314117067047378,
+                "peak": 0.8475895915512704,
+                "end": 0.21639866879776265
+              },
+              "width_variation": [
+                9.307010325677894,
+                10.168983503907656,
+                3.7697488601448073
+              ],
+              "ink": {
+                "wetness": 0.7703539940612332,
+                "feibai": 0.07498519180061884
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9707255001600044
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "line_number": 2,
+      "Zhangfa": {
+        "line_direction": "vertical",
+        "rhythm_beats": 2,
+        "gesture": "smooth"
+      },
+      "sequence": [
+        {
+          "type": "character",
+          "character": "不",
+          "Structure": {
+            "comment": "撇捺分明，簡潔有力",
+            "character_size": 1.0,
+            "connections": {},
+            "hint": {
+              "motion": "sharp",
+              "pressure": "strong",
+              "gesture": "press-lift",
+              "emphasis": "central"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                3
+              ],
+              "end": [
+                2,
+                7
+              ],
+              "pressure_curve": {
+                "start": 0.5209093590732253,
+                "peak": 0.8066260704114128,
+                "end": 0.3650851601923828
+              },
+              "width_variation": [
+                9.10619713130846,
+                10.204130030949694,
+                3.8693980490477253
+              ],
+              "ink": {
+                "wetness": 0.8373997983942628,
+                "feibai": 0.11336272610746198
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7249135744733004
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                5
+              ],
+              "end": [
+                4,
+                3
+              ],
+              "pressure_curve": {
+                "start": 0.6766018937366642,
+                "peak": 0.8003944088721814,
+                "end": 0.2523109783083043
+              },
+              "width_variation": [
+                9.163107837962652,
+                10.003996814219036,
+                3.735626815672723
+              ],
+              "ink": {
+                "wetness": 0.7522598895221784,
+                "feibai": 0.07518148233053176
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8685084509066396
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                5
+              ],
+              "end": [
+                7,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.6955145562655222,
+                "peak": 0.8355017579357077,
+                "end": 0.348697328713853
+              },
+              "width_variation": [
+                9.16218353931394,
+                10.0688300013569,
+                3.9725024575810375
+              ],
+              "ink": {
+                "wetness": 0.7843908441473963,
+                "feibai": 0.0958191445465197
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.991267167431034
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "na",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                3,
+                5
+              ],
+              "end": [
+                5,
+                7
+              ],
+              "pressure_curve": {
+                "start": 0.6446992592820413,
+                "peak": 0.7278103229340835,
+                "end": 0.32075426847527017
+              },
+              "width_variation": [
+                9.124600244629088,
+                10.253905924604881,
+                3.7899598483266987
+              ],
+              "ink": {
+                "wetness": 0.8131591933546246,
+                "feibai": 0.1379114101946421
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7382413035768285
+            }
+          ]
+        },
+        {
+          "type": "interval",
+          "rhythm": 0.5,
+          "gesture": "soft_smooth",
+          "meaning": "breath-continuation"
+        },
+        {
+          "type": "character",
+          "character": "將",
+          "Structure": {
+            "comment": "左右結構平衡，撇捺有力",
+            "character_size": 1.0,
+            "connections": {},
+            "hint": {
+              "motion": "balanced",
+              "pressure": "medium",
+              "gesture": "press-lift-turn",
+              "emphasis": "central"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                1,
+                1
+              ],
+              "end": [
+                3,
+                1
+              ],
+              "pressure_curve": {
+                "start": 0.5515558751384363,
+                "peak": 0.7030932138437592,
+                "end": 0.3799900828985199
+              },
+              "width_variation": [
+                9.14031869290283,
+                10.061562493807536,
+                3.774110105122182
+              ],
+              "ink": {
+                "wetness": 0.7635988306966207,
+                "feibai": 0.09865201357255904
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.776095172247255
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                3,
+                1
+              ],
+              "end": [
+                3,
+                3
+              ],
+              "pressure_curve": {
+                "start": 0.5000818022438183,
+                "peak": 0.774556149691022,
+                "end": 0.27056359948021796
+              },
+              "width_variation": [
+                9.294803353600182,
+                9.940487300584623,
+                3.7022195232518746
+              ],
+              "ink": {
+                "wetness": 0.7592194781189959,
+                "feibai": 0.09909597840180769
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.929633435891145
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                1
+              ],
+              "end": [
+                5,
+                3
+              ],
+              "pressure_curve": {
+                "start": 0.562480725146831,
+                "peak": 0.7428240635233188,
+                "end": 0.2545104555400005
+              },
+              "width_variation": [
+                9.199217470678876,
+                10.199249249633862,
+                3.9739603525441027
+              ],
+              "ink": {
+                "wetness": 0.8248813227895136,
+                "feibai": 0.14897431714803228
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7088523365205424
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                1
+              ],
+              "end": [
+                6,
+                1
+              ],
+              "pressure_curve": {
+                "start": 0.54271090171297,
+                "peak": 0.7523889862048596,
+                "end": 0.21325102529190737
+              },
+              "width_variation": [
+                8.932152393264474,
+                10.1232883504078,
+                3.9556923154924624
+              ],
+              "ink": {
+                "wetness": 0.7702014024319095,
+                "feibai": 0.14130021895029723
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9751476194998736
+            },
+            {
+              "index": 5,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                1,
+                3
+              ],
+              "end": [
+                7,
+                3
+              ],
+              "pressure_curve": {
+                "start": 0.5630423143175937,
+                "peak": 0.7960166525055997,
+                "end": 0.3766608332562674
+              },
+              "width_variation": [
+                9.248261246461439,
+                10.08551203123612,
+                3.7180569648593655
+              ],
+              "ink": {
+                "wetness": 0.7907414920570879,
+                "feibai": 0.11813258027177731
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8516241497029053
+            },
+            {
+              "index": 6,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                1,
+                7
+              ],
+              "end": [
+                2,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.6363521818123381,
+                "peak": 0.8125666599724478,
+                "end": 0.2702664720040795
+              },
+              "width_variation": [
+                9.137384351914571,
+                10.267379054837416,
+                3.770551979552427
+              ],
+              "ink": {
+                "wetness": 0.8350870367516537,
+                "feibai": 0.08763304411358518
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.6617168299187433
+            },
+            {
+              "index": 7,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                1,
+                6
+              ],
+              "end": [
+                1,
+                8
+              ],
+              "pressure_curve": {
+                "start": 0.535361260218584,
+                "peak": 0.8752613652564315,
+                "end": 0.32545554109396113
+              },
+              "width_variation": [
+                9.212963520480589,
+                10.216449929902854,
+                3.8241705543508413
+              ],
+              "ink": {
+                "wetness": 0.8411211962816616,
+                "feibai": 0.12783652907785803
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8681487507608434
+            },
+            {
+              "index": 8,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                1,
+                8
+              ],
+              "end": [
+                3,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.6180667135104748,
+                "peak": 0.8469612172675383,
+                "end": 0.2778408427212121
+              },
+              "width_variation": [
+                9.024526442505389,
+                10.142313193577303,
+                3.7364998441294013
+              ],
+              "ink": {
+                "wetness": 0.8118523006985997,
+                "feibai": 0.06673729048023772
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.6093430596884049
+            },
+            {
+              "index": 9,
+              "rhythm": 1,
+              "stroke_type": "na",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                3,
+                5
+              ],
+              "end": [
+                3,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.5729238884736468,
+                "peak": 0.7957445641253951,
+                "end": 0.3997407854418837
+              },
+              "width_variation": [
+                9.30695378717187,
+                10.16795426259792,
+                3.993232097686605
+              ],
+              "ink": {
+                "wetness": 0.7924758340344006,
+                "feibai": 0.12744312508300104
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8652409176163156
+            },
+            {
+              "index": 10,
+              "rhythm": 1,
+              "stroke_type": "na",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                4,
+                5
+              ],
+              "end": [
+                4,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.5035266069622314,
+                "peak": 0.8317624324592889,
+                "end": 0.376204138414473
+              },
+              "width_variation": [
+                9.26343954881161,
+                10.26171418061091,
+                3.9955346808145524
+              ],
+              "ink": {
+                "wetness": 0.7809924020419795,
+                "feibai": 0.09013571518904245
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.6160102286924827
+            },
+            {
+              "index": 11,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                6,
+                5
+              ],
+              "end": [
+                6,
+                8
+              ],
+              "pressure_curve": {
+                "start": 0.5357965240802158,
+                "peak": 0.7189562503940581,
+                "end": 0.28887806351703915
+              },
+              "width_variation": [
+                8.934040642234468,
+                9.98513419298969,
+                3.817262882580549
+              ],
+              "ink": {
+                "wetness": 0.751449323562179,
+                "feibai": 0.09286484903237788
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7534378864803317
+            },
+            {
+              "index": 12,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                6
+              ],
+              "end": [
+                8,
+                6
+              ],
+              "pressure_curve": {
+                "start": 0.6529549804788973,
+                "peak": 0.7430404256427205,
+                "end": 0.22697967122284357
+              },
+              "width_variation": [
+                9.198134748098804,
+                10.277445939238769,
+                4.027504696645777
+              ],
+              "ink": {
+                "wetness": 0.7908394087640986,
+                "feibai": 0.10798636905795829
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7494028689118901
+            },
+            {
+              "index": 13,
+              "rhythm": 1,
+              "stroke_type": "dian",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                6,
+                5
+              ],
+              "end": [
+                6,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.623678211984138,
+                "peak": 0.7511111737874879,
+                "end": 0.3111932612685546
+              },
+              "width_variation": [
+                9.193458586691417,
+                10.074887729759663,
+                3.995562244769394
+              ],
+              "ink": {
+                "wetness": 0.751795930835049,
+                "feibai": 0.1223431323700231
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.892539732334187
+            }
+          ]
+        },
+        {
+          "type": "interval",
+          "rhythm": 0.5,
+          "gesture": "soft_smooth",
+          "meaning": "breath-continuation"
+        },
+        {
+          "type": "character",
+          "character": "世",
+          "Structure": {
+            "comment": "橫豎分明，結構穩定",
+            "character_size": 1.0,
+            "connections": {},
+            "hint": {
+              "motion": "steady",
+              "pressure": "medium",
+              "gesture": "press",
+              "emphasis": "central"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                3
+              ],
+              "end": [
+                6,
+                3
+              ],
+              "pressure_curve": {
+                "start": 0.618456793057037,
+                "peak": 0.7330707125335643,
+                "end": 0.2571537554876432
+              },
+              "width_variation": [
+                9.314556214196584,
+                9.891049377993216,
+                4.019972538920777
+              ],
+              "ink": {
+                "wetness": 0.8308137054644259,
+                "feibai": 0.10897742792094839
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8727248194707653
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                4,
+                2
+              ],
+              "end": [
+                4,
+                6
+              ],
+              "pressure_curve": {
+                "start": 0.5708289249267527,
+                "peak": 0.7162402629700506,
+                "end": 0.34374816589167967
+              },
+              "width_variation": [
+                9.176584481169252,
+                10.139280892037311,
+                3.8845024844100697
+              ],
+              "ink": {
+                "wetness": 0.8128738350897027,
+                "feibai": 0.07992807938442494
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7118923477990413
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                4
+              ],
+              "end": [
+                6,
+                4
+              ],
+              "pressure_curve": {
+                "start": 0.6161089795874316,
+                "peak": 0.7453670181363177,
+                "end": 0.22153316043299656
+              },
+              "width_variation": [
+                9.29226527886457,
+                10.123621027386267,
+                3.8779873736374606
+              ],
+              "ink": {
+                "wetness": 0.7730523838149194,
+                "feibai": 0.14890144111006548
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7512782409506278
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                2
+              ],
+              "end": [
+                5,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.5223498529858654,
+                "peak": 0.726540752718125,
+                "end": 0.3125849376408033
+              },
+              "width_variation": [
+                9.102766136675264,
+                9.967364306202779,
+                3.707499031592044
+              ],
+              "ink": {
+                "wetness": 0.8041392350997878,
+                "feibai": 0.11861541734843806
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7885226260625267
+            }
+          ]
+        },
+        {
+          "type": "interval",
+          "rhythm": 0.5,
+          "gesture": "soft_smooth",
+          "meaning": "breath-continuation"
+        },
+        {
+          "type": "character",
+          "character": "故",
+          "Structure": {
+            "comment": "偏旁清晰，結構緊湊",
+            "character_size": 1.0,
+            "connections": {},
+            "hint": {
+              "motion": "compact",
+              "pressure": "medium",
+              "gesture": "press-lift-turn",
+              "emphasis": "central"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                2
+              ],
+              "end": [
+                3,
+                4
+              ],
+              "pressure_curve": {
+                "start": 0.6385989759212807,
+                "peak": 0.7579198838308528,
+                "end": 0.305379651080939
+              },
+              "width_variation": [
+                9.153273442524462,
+                10.151913847939008,
+                3.880361902839729
+              ],
+              "ink": {
+                "wetness": 0.8396097867736397,
+                "feibai": 0.10426816054367842
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7103742582142423
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                3,
+                2
+              ],
+              "end": [
+                6,
+                2
+              ],
+              "pressure_curve": {
+                "start": 0.6516912761803838,
+                "peak": 0.7804383195842618,
+                "end": 0.35813838370197804
+              },
+              "width_variation": [
+                9.27519094522266,
+                10.209335926501163,
+                3.8354648605787003
+              ],
+              "ink": {
+                "wetness": 0.8350168689869865,
+                "feibai": 0.12990963683066303
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8639961462892702
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                2
+              ],
+              "end": [
+                5,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.6401600586541327,
+                "peak": 0.8029484184279075,
+                "end": 0.3116318108394872
+              },
+              "width_variation": [
+                9.033229293506027,
+                9.908187669307454,
+                3.961137628406025
+              ],
+              "ink": {
+                "wetness": 0.8119680097901988,
+                "feibai": 0.11821855522212954
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.6179227588500158
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "na",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                4,
+                5
+              ],
+              "end": [
+                6,
+                7
+              ],
+              "pressure_curve": {
+                "start": 0.6965046915244278,
+                "peak": 0.7789084260959831,
+                "end": 0.2221046983494777
+              },
+              "width_variation": [
+                8.93753286960258,
+                10.059975221617334,
+                3.6449244887569314
+              ],
+              "ink": {
+                "wetness": 0.8419024202506202,
+                "feibai": 0.11922659745397628
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9322721444413549
+            }
+          ]
+        },
+        {
+          "type": "interval",
+          "rhythm": 0.5,
+          "gesture": "soft_smooth",
+          "meaning": "breath-continuation"
+        },
+        {
+          "type": "character",
+          "character": "係",
+          "Structure": {
+            "comment": "人旁與系字結構協調",
+            "character_size": 1.0,
+            "connections": {},
+            "hint": {
+              "motion": "steady",
+              "pressure": "medium",
+              "gesture": "press-lift",
+              "emphasis": "left"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                2
+              ],
+              "end": [
+                2,
+                6
+              ],
+              "pressure_curve": {
+                "start": 0.5995409387364813,
+                "peak": 0.7379970381560323,
+                "end": 0.3059147892218779
+              },
+              "width_variation": [
+                9.055043430943178,
+                10.087309212607913,
+                3.958477570049306
+              ],
+              "ink": {
+                "wetness": 0.8487767445568338,
+                "feibai": 0.10241015595539787
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9911854905329323
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                6
+              ],
+              "end": [
+                4,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.5689744781556778,
+                "peak": 0.8769092728360003,
+                "end": 0.29633574028297005
+              },
+              "width_variation": [
+                9.237162350800675,
+                10.18944867899291,
+                3.6831828503926234
+              ],
+              "ink": {
+                "wetness": 0.8112698152450075,
+                "feibai": 0.09686226838616561
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9716268709186033
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                3,
+                3
+              ],
+              "end": [
+                6,
+                3
+              ],
+              "pressure_curve": {
+                "start": 0.6762395850595855,
+                "peak": 0.7803143135704375,
+                "end": 0.3849387173382708
+              },
+              "width_variation": [
+                8.95035008734826,
+                10.18224142650808,
+                3.816989629681296
+              ],
+              "ink": {
+                "wetness": 0.7713206784985704,
+                "feibai": 0.14670982451030712
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.963407058594758
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                2
+              ],
+              "end": [
+                5,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.6245001249260703,
+                "peak": 0.8286922646036323,
+                "end": 0.22886959670631196
+              },
+              "width_variation": [
+                9.17124494331648,
+                10.182344268616752,
+                3.768594800453412
+              ],
+              "ink": {
+                "wetness": 0.7799358271908601,
+                "feibai": 0.06808258405975481
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.834187822608054
+            }
+          ]
+        },
+        {
+          "type": "interval",
+          "rhythm": 0.5,
+          "gesture": "soft_smooth",
+          "meaning": "breath-continuation"
+        },
+        {
+          "type": "character",
+          "character": "情",
+          "Structure": {
+            "comment": "心旁柔和，橫豎分明",
+            "character_size": 1.0,
+            "connections": {},
+            "hint": {
+              "motion": "flowing",
+              "pressure": "crescendo",
+              "gesture": "press-lift-turn",
+              "emphasis": "left"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                2
+              ],
+              "end": [
+                2,
+                6
+              ],
+              "pressure_curve": {
+                "start": 0.5446902598422612,
+                "peak": 0.8965726756432644,
+                "end": 0.29222902032034914
+              },
+              "width_variation": [
+                9.306894370464997,
+                10.031483225496183,
+                3.671561943678012
+              ],
+              "ink": {
+                "wetness": 0.7645251142334094,
+                "feibai": 0.141470656029499
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.7128038319286267
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                6
+              ],
+              "end": [
+                4,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.6211574801645455,
+                "peak": 0.7870746947192041,
+                "end": 0.3641927373793818
+              },
+              "width_variation": [
+                9.066440985041622,
+                10.124251624107021,
+                4.006044069018959
+              ],
+              "ink": {
+                "wetness": 0.8392147338625288,
+                "feibai": 0.059344762204144676
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.905644895646354
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                3,
+                3
+              ],
+              "end": [
+                6,
+                3
+              ],
+              "pressure_curve": {
+                "start": 0.6908181752560175,
+                "peak": 0.8440470108456845,
+                "end": 0.25002276977654275
+              },
+              "width_variation": [
+                8.949493799885666,
+                10.143549340195344,
+                3.879675834666625
+              ],
+              "ink": {
+                "wetness": 0.805891797577838,
+                "feibai": 0.06834843356416383
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8809606350495953
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                2
+              ],
+              "end": [
+                5,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.6674035719711712,
+                "peak": 0.8146052986498296,
+                "end": 0.3110781833717303
+              },
+              "width_variation": [
+                9.200772673719607,
+                10.0247554761939,
+                3.883673093687951
+              ],
+              "ink": {
+                "wetness": 0.8201643906202855,
+                "feibai": 0.14491933600233908
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9652405287154844
+            },
+            {
+              "index": 5,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                4,
+                5
+              ],
+              "end": [
+                6,
+                4
+              ],
+              "pressure_curve": {
+                "start": 0.6611612973701501,
+                "peak": 0.8040485438353273,
+                "end": 0.26593246078045035
+              },
+              "width_variation": [
+                9.096210469594647,
+                9.994700273843955,
+                3.9212032791383944
+              ],
+              "ink": {
+                "wetness": 0.8046127027980753,
+                "feibai": 0.07608921734573341
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9888327293618235
+            }
+          ]
+        },
+        {
+          "type": "interval",
+          "rhythm": 0.5,
+          "gesture": "soft_smooth",
+          "meaning": "breath-continuation"
+        },
+        {
+          "type": "character",
+          "character": "懷",
+          "Structure": {
+            "comment": "心旁收緊，右側舒展",
+            "character_size": 1.0,
+            "connections": {},
+            "hint": {
+              "motion": "flowing",
+              "pressure": "crescendo",
+              "gesture": "press-lift-turn",
+              "emphasis": "right"
+            }
+          },
+          "strokes": [
+            {
+              "index": 1,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                2
+              ],
+              "end": [
+                2,
+                6
+              ],
+              "pressure_curve": {
+                "start": 0.6363432273613827,
+                "peak": 0.7687820876198431,
+                "end": 0.3870100505676924
+              },
+              "width_variation": [
+                9.232214096935278,
+                10.255990817005804,
+                3.7715527359182612
+              ],
+              "ink": {
+                "wetness": 0.7992362745943729,
+                "feibai": 0.11894032688176012
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.6207672620338602
+            },
+            {
+              "index": 2,
+              "rhythm": 1,
+              "stroke_type": "pie",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                2,
+                6
+              ],
+              "end": [
+                4,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.5673944985293884,
+                "peak": 0.7955331699540779,
+                "end": 0.28365690377640307
+              },
+              "width_variation": [
+                9.242699080049304,
+                10.248909477846503,
+                3.9225390916910516
+              ],
+              "ink": {
+                "wetness": 0.780500335801945,
+                "feibai": 0.1045971473936183
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9868111345331316
+            },
+            {
+              "index": 3,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                3,
+                3
+              ],
+              "end": [
+                6,
+                3
+              ],
+              "pressure_curve": {
+                "start": 0.6765915205928499,
+                "peak": 0.7686830160762604,
+                "end": 0.38124892411161326
+              },
+              "width_variation": [
+                8.986880965712944,
+                10.179722262718219,
+                3.704443623746677
+              ],
+              "ink": {
+                "wetness": 0.7653227853184646,
+                "feibai": 0.10114586410510534
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.6621622125997504
+            },
+            {
+              "index": 4,
+              "rhythm": 1,
+              "stroke_type": "shu",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                5,
+                2
+              ],
+              "end": [
+                5,
+                5
+              ],
+              "pressure_curve": {
+                "start": 0.641756242656514,
+                "peak": 0.7990322960409378,
+                "end": 0.3537745906817936
+              },
+              "width_variation": [
+                9.303867167203427,
+                10.192915874657928,
+                3.8588149087664547
+              ],
+              "ink": {
+                "wetness": 0.8038726984993388,
+                "feibai": 0.10490482141571117
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.8269740987227374
+            },
+            {
+              "index": 5,
+              "rhythm": 1,
+              "stroke_type": "heng",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                4,
+                4
+              ],
+              "end": [
+                6,
+                4
+              ],
+              "pressure_curve": {
+                "start": 0.5329264885090934,
+                "peak": 0.7172048552170213,
+                "end": 0.36995338733717265
+              },
+              "width_variation": [
+                9.083793643549264,
+                9.897334366993869,
+                3.921293681489565
+              ],
+              "ink": {
+                "wetness": 0.7564134108707719,
+                "feibai": 0.05495569741866351
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9587454459318618
+            },
+            {
+              "index": 6,
+              "rhythm": 1,
+              "stroke_type": "na",
+              "art": {
+                "emotion": "restrained elegance",
+                "ink_state": "dry-wet transition",
+                "artist_style": "wangxizhi"
+              },
+              "artist_action": "slow press-lift",
+              "start": [
+                6,
+                4
+              ],
+              "end": [
+                7,
+                6
+              ],
+              "pressure_curve": {
+                "start": 0.5754698241708047,
+                "peak": 0.8419211470950847,
+                "end": 0.3612560113052329
+              },
+              "width_variation": [
+                9.295598876550677,
+                10.129995033835973,
+                3.939785599651846
+              ],
+              "ink": {
+                "wetness": 0.8172186754380028,
+                "feibai": 0.07317829632987599
+              },
+              "gesture_trajectory": "press-lift",
+              "step": 1.9099437589343917
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

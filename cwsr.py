@@ -1,6 +1,6 @@
 
 from score_symbolic.generate_symbolic_score import render_score_pdf_with_char_left
-from real_calligraphy.generate_real_calligraphy import   render_real_calligraphy_pages_svg
+from real_calligraphy.generate_real_calligraphy import CalligraphyRenderer
 from score_json.generate_score import generate_notes_from_templates_with_lines
 from calligraphy_agent.gen_score_agent import AI_Artist
  
@@ -73,6 +73,8 @@ if __name__ == "__main__":
     import os, json
 
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+   
+
     RAW_BASE_DIR  = os.path.join(BASE_DIR, "raw_score")
 
     SHUDAO_BASE_DIR = os.path.join(BASE_DIR, "shu_dao_score")
@@ -81,9 +83,8 @@ if __name__ == "__main__":
     os.makedirs(RAW_BASE_DIR, exist_ok=True)
     os.makedirs(SHUDAO_BASE_DIR, exist_ok=True)
 
- 
     # Example usage
-    from raw_score.eaxmple_strokes   import example_strokes_characters , SCORE_METADATA
+    from raw_score.eaxmple_strokes2  import example_strokes_characters , SCORE_METADATA
     name = SCORE_METADATA.get("name", [])
     
     score_json = generate_notes_from_templates_with_lines( example_strokes_characters, SCORE_METADATA)
@@ -106,12 +107,10 @@ if __name__ == "__main__":
     ]
 
     # Base directory for saving JSONs and renders
-    AI_BASE_DIR  = os.path.join(BASE_DIR, "ai_scores")
+    AI_BASE_DIR  = os.path.join(SHUDAO_SCORE_DIR, "ai_scores")
      
     os.makedirs(AI_BASE_DIR, exist_ok=True)
-    
-
-    
+        
     for artist in artists:
         # Prefix the output filename with artist name
         
@@ -130,6 +129,7 @@ if __name__ == "__main__":
         save_score(ai_score_json, base_dir=AI_ARTIST_BASE_DIR, output_prefix=f"{artist.artist_name}_shu_dao_ai_score")
         # Render the calligraphy pages
         ai_out_path = os.path.join(AI_RENDER_DIR, f"{artist.artist_name}_shu_dao.svg")
-        render_real_calligraphy_pages_svg(ai_score_json, output=ai_out_path)
-
+        renderer = CalligraphyRenderer(ai_score_json)
+        renderer.render(output=ai_out_path, orientation="vertical")
+        
         print(f"[{artist.artist_name}] AI score and rendering done: {ai_out_path}")
