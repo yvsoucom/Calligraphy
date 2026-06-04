@@ -84,7 +84,7 @@ if __name__ == "__main__":
     os.makedirs(SHUDAO_BASE_DIR, exist_ok=True)
 
     # Example usage
-    from raw_score.eaxmple_strokes2  import example_strokes_characters , SCORE_METADATA
+    from raw_score.eaxmple_strokes  import example_strokes_characters , SCORE_METADATA
     name = SCORE_METADATA.get("name", [])
     
     score_json = generate_notes_from_templates_with_lines( example_strokes_characters, SCORE_METADATA)

@@ -83,14 +83,19 @@
                   5
                 ]
               ]
-            },
-            "hint": {
+            }
+          },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {
               "motion": "flowing",
               "pressure": "crescendo",
               "gesture": "press-lift-turn",
               "emphasis": "central"
             }
-          },
+          ],
           "strokes": [
             {
               "index": 1,
@@ -242,7 +247,7 @@
           "type": "character",
           "character": "和",
           "Structure": {
-            "comment": "左右分布，左紧右展",
+            "comment": "中宫紧收，欹正相生",
             "character_size": 1.0,
             "connections": {
               "start_start": [
@@ -275,13 +280,51 @@
                   8
                 ]
               ]
-            },
-            "hint": {
+            }
+          },
+          "composition": {
+            "type": "left-right",
+            "balance": "left-tight-right-open",
+            "components": [
+              {
+                "name": "禾",
+                "stroke_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ],
+                "region": {
+                  "x": 0.0,
+                  "y": 0.0,
+                  "w": 0.52,
+                  "h": 1.0
+                }
+              },
+              {
+                "name": "口",
+                "stroke_ids": [
+                  6,
+                  7,
+                  8
+                ],
+                "region": {
+                  "x": 0.52,
+                  "y": 0.15,
+                  "w": 0.48,
+                  "h": 0.7
+                }
+              }
+            ]
+          },
+          "hint": [
+            {
               "motion": "balanced",
               "pressure": "peak_middle",
               "gesture": "press-lift"
             }
-          },
+          ],
           "strokes": [
             {
               "index": 1,
@@ -506,14 +549,19 @@
                 0,
                 1
               ]
-            },
-            "hint": {
+            }
+          },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {
               "motion": "angular",
               "pressure": "even",
               "gesture": "sliding-flick",
               "emphasis": "left-heavy"
             }
-          },
+          ],
           "strokes": [
             {
               "index": 1,
@@ -616,9 +664,19 @@
                   6
                 ]
               ]
-            },
-            "hint": {}
+            }
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {
+              "motion": "angular",
+              "pressure": "even",
+              "gesture": "sliding-flick",
+              "emphasis": "left-heavy"
+            }
+          ],
           "strokes": [
             {
               "index": 1,

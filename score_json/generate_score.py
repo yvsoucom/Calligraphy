@@ -59,12 +59,13 @@ def generate_notes_from_templates_with_lines(stroke_templates , score_metadata):
             char_template = stroke_templates.get(char, {})
             strokes_template = char_template.get("strokes", [])
             char_structure = char_template.get("Structure", {})
-
+            char_composition = char_template.get("composition", {"type": "independent"})
+            hint_template = char_template.get("hint", {}),  # optional hints
             # build character entry
             character_entry = {
                 "type": "character",
                 "character": char,
-                "Structure": {
+                  "Structure": {
                     "comment": char_structure.get("comment", "中宫紧收，欹正相生"),
                     "character_size": char_structure.get("character_size", 1.0),
                     "connections": char_structure.get(
@@ -80,9 +81,11 @@ def generate_notes_from_templates_with_lines(stroke_templates , score_metadata):
                             "end_middle": [None, None],
                             "stroke_order": list(range(len(strokes_template)))
                         }
-                    ),
-                    "hint": char_structure.get("hint", {})  # optional hints
+                    )
                 },
+         
+                "composition": char_composition,
+                "hint": hint_template,
                 "strokes": []
             }
 

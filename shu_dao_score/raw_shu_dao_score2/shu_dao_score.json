@@ -83,14 +83,14 @@
                   3
                 ]
               ]
-            },
-            "hint": {
-              "motion": "flowing",
-              "pressure": "crescendo",
-              "gesture": "press-lift-turn",
-              "emphasis": "central"
             }
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,
@@ -244,14 +244,14 @@
           "Structure": {
             "comment": "手寫時結構開展，左右平衡",
             "character_size": 1.0,
-            "connections": {},
-            "hint": {
-              "motion": "stretching",
-              "pressure": "medium",
-              "gesture": "press-lift",
-              "emphasis": "horizontal"
-            }
+            "connections": {}
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,
@@ -343,14 +343,14 @@
           "Structure": {
             "comment": "豎橫分明，偏旁協調",
             "character_size": 1.0,
-            "connections": {},
-            "hint": {
-              "motion": "steady",
-              "pressure": "medium",
-              "gesture": "press-lift-turn",
-              "emphasis": "left"
-            }
+            "connections": {}
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,
@@ -480,14 +480,14 @@
           "Structure": {
             "comment": "中宮收緊，點畫清晰",
             "character_size": 1.0,
-            "connections": {},
-            "hint": {
-              "motion": "flowing",
-              "pressure": "crescendo",
-              "gesture": "lift-turn",
-              "emphasis": "central"
-            }
+            "connections": {}
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,
@@ -598,14 +598,14 @@
           "Structure": {
             "comment": "筆勢齊整，橫豎分明",
             "character_size": 1.0,
-            "connections": {},
-            "hint": {
-              "motion": "balanced",
-              "pressure": "medium",
-              "gesture": "press-lift",
-              "emphasis": "horizontal"
-            }
+            "connections": {}
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,
@@ -716,14 +716,14 @@
           "Structure": {
             "comment": "三口疊置，上下均衡",
             "character_size": 1.0,
-            "connections": {},
-            "hint": {
-              "motion": "stacked",
-              "pressure": "even",
-              "gesture": "press",
-              "emphasis": "vertical"
-            }
+            "connections": {}
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,
@@ -958,14 +958,14 @@
           "Structure": {
             "comment": "中宮收緊，橫線清晰",
             "character_size": 1.0,
-            "connections": {},
-            "hint": {
-              "motion": "linear",
-              "pressure": "medium",
-              "gesture": "press-lift",
-              "emphasis": "horizontal"
-            }
+            "connections": {}
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,
@@ -1096,14 +1096,14 @@
           "Structure": {
             "comment": "撇捺分明，簡潔有力",
             "character_size": 1.0,
-            "connections": {},
-            "hint": {
-              "motion": "sharp",
-              "pressure": "strong",
-              "gesture": "press-lift",
-              "emphasis": "central"
-            }
+            "connections": {}
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,
@@ -1195,14 +1195,14 @@
           "Structure": {
             "comment": "左右結構平衡，撇捺有力",
             "character_size": 1.0,
-            "connections": {},
-            "hint": {
-              "motion": "balanced",
-              "pressure": "medium",
-              "gesture": "press-lift-turn",
-              "emphasis": "central"
-            }
+            "connections": {}
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,
@@ -1465,14 +1465,14 @@
           "Structure": {
             "comment": "橫豎分明，結構穩定",
             "character_size": 1.0,
-            "connections": {},
-            "hint": {
-              "motion": "steady",
-              "pressure": "medium",
-              "gesture": "press",
-              "emphasis": "central"
-            }
+            "connections": {}
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,
@@ -1564,14 +1564,14 @@
           "Structure": {
             "comment": "偏旁清晰，結構緊湊",
             "character_size": 1.0,
-            "connections": {},
-            "hint": {
-              "motion": "compact",
-              "pressure": "medium",
-              "gesture": "press-lift-turn",
-              "emphasis": "central"
-            }
+            "connections": {}
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,
@@ -1663,14 +1663,14 @@
           "Structure": {
             "comment": "人旁與系字結構協調",
             "character_size": 1.0,
-            "connections": {},
-            "hint": {
-              "motion": "steady",
-              "pressure": "medium",
-              "gesture": "press-lift",
-              "emphasis": "left"
-            }
+            "connections": {}
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,
@@ -1762,14 +1762,14 @@
           "Structure": {
             "comment": "心旁柔和，橫豎分明",
             "character_size": 1.0,
-            "connections": {},
-            "hint": {
-              "motion": "flowing",
-              "pressure": "crescendo",
-              "gesture": "press-lift-turn",
-              "emphasis": "left"
-            }
+            "connections": {}
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,
@@ -1880,14 +1880,14 @@
           "Structure": {
             "comment": "心旁收緊，右側舒展",
             "character_size": 1.0,
-            "connections": {},
-            "hint": {
-              "motion": "flowing",
-              "pressure": "crescendo",
-              "gesture": "press-lift-turn",
-              "emphasis": "right"
-            }
+            "connections": {}
           },
+          "composition": {
+            "type": "independent"
+          },
+          "hint": [
+            {}
+          ],
           "strokes": [
             {
               "index": 1,

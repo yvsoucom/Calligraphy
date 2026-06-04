@@ -105,19 +105,24 @@ class AI_Artist:
                 if char_entry.get("type") != "character":
                     continue
 
-                structure = char_entry.setdefault("Structure", {})
+              
                 #Get existing hint from JSON, or create empty
-                structure.setdefault("hint", {})
-
+                char_entry["hint"] =  char_entry.get("hint") or {}
+        
                 # Get artist default hint
                 artist_hint = getattr(artist, "DEFAULT_HINT", self.DEFAULT_HINT.copy())
 
                 # Merge: only fill keys that do not exist yet
-                for key, value in artist_hint.items():
-                    structure["hint"].setdefault(key, value)
+                if not isinstance(char_entry.get("hint"), dict):
+                    char_entry["hint"] = {}
 
-                hint = structure["hint"]
+                    char_entry["hint"].update(
+                        {k: v for k, v in artist_hint.items() if k not in char_entry["hint"]}
+                    )
+               
 
+                hint = char_entry["hint"]
+                structure = char_entry.setdefault("Structure", {})
                 # Convert semantic hint into numeric / param values
                 pressure_curve = PRESSURE_MAP.get(hint.get("pressure", "medium"), PRESSURE_MAP["medium"])
                 motion_factor = MOTION_MAP.get(hint.get("motion", "flowing"), 1.0)
