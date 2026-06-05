@@ -7,7 +7,8 @@ from xml.etree.ElementTree import Element, SubElement, ElementTree
 class CalligraphyRenderer:
     def __init__(self, ai_score_json):
         self.ai_score_json = ai_score_json
-
+        self.category = ai_score_json.get("descriptive", {}).get("Beginning", {}).get("category", "kaishu")
+        self.style = ai_score_json.get("descriptive", {}).get("Beginning", {}).get("style", "wangxizhi")    
     # ----------------------
     # Compute layout
     # ----------------------
@@ -121,7 +122,7 @@ class CalligraphyRenderer:
                       xmlns="http://www.w3.org/2000/svg")
 
         for item in positions:
-            renderer = draw_character()
+            renderer = draw_character(category=self.category, style=self.style)
             renderer.draw_character(svg, item["x"], item["y"], item["size"], item)
  
         ElementTree(svg).write(output)

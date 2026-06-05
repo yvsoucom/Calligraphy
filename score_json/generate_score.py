@@ -19,6 +19,7 @@ def generate_notes_from_templates_with_lines(stroke_templates , score_metadata):
     if "Beginning" not in description:
         description["Beginning"] = {
             "title": "Shu Dao Score",
+            "category": "Kaishu",
             "style": "Wang Xizhi"
         }
  

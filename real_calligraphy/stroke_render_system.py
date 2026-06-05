@@ -1,0 +1,25 @@
+from real_calligraphy.stroke_registry import StrokeRegistry
+from real_calligraphy.stroke_engine import StrokeEngine
+from real_calligraphy.stroke_plugins import register_default_strokes
+
+
+class StrokeRenderSystem:
+
+    def __init__(self):
+        self.registry = StrokeRegistry()
+        self.engine = StrokeEngine()
+
+        # 👇 registration moved OUTSIDE system
+        register_default_strokes(self.registry, self.engine)
+
+    def render_stroke(self, svg_group, stroke, connections, size, **kwargs):
+
+        stroke_type = stroke.get("type")
+
+        fn = self.registry.get(stroke_type)
+
+        if fn is None:
+            print(f"⚠ Unknown stroke type: {stroke_type}")
+            return
+
+        return fn(svg_group, stroke, connections, size, **kwargs) 

@@ -14,6 +14,7 @@ SCORE_METADATA = {
     "descriptive": {
         "Beginning": {
             "title": "Shu Dao Score",
+            "category": "Kaishu",
             "style": "Wang Xizhi"
         }
     },
