@@ -454,3 +454,35 @@ class draw_stroke:
 
         # Render stroke
         self.render_ink(svg_group, samples, params=params)
+
+    def draw_heng_zhe_wan_gou(self, svg_group, stroke, connections, size, **kwargs):
+        params = self.normalize_gesture_kwargs(kwargs)
+        width_start = params.get("width_start", 2.0)
+        stroke_width = width_start
+
+        segs = getattr(stroke, "segments", [])
+        if len(segs) < 4:
+            return
+
+        pts = [map_point(seg["start"], size) for seg in segs]
+        pts.append(map_point(segs[-1]["end"], size))
+
+        # Control points for bend and hook
+        turn_cx = (pts[1][0] + pts[2][0]) / 2
+        turn_cy = pts[1][1] - stroke_width * 0.5
+
+        hook_cx = pts[3][0] - stroke_width
+        hook_cy = pts[3][1] - stroke_width * 1.2
+
+        points = [
+            pts[0],           # heng start
+            pts[1],           # zhe start
+            (turn_cx, turn_cy), # bend control
+            pts[2],           # bend end
+            pts[3],           # gou start
+            (hook_cx, hook_cy),
+            pts[4],           # gou tip
+        ]
+
+        samples = self.simulate_gesture(points, params)
+        self.render_ink(svg_group, samples, params=params)

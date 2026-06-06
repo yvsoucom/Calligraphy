@@ -27,6 +27,7 @@ def register_default_strokes(registry, engine):
         return e.draw_na(svg, stroke, conn, size, **kw)
 
     @registry.register("heng-zhe")
+    @registry.register("heng-shu")
     def _(svg, stroke, conn, size, **kw):
         return e.draw_heng_shu(svg, stroke, conn, size, **kw)
 
@@ -41,4 +42,8 @@ def register_default_strokes(registry, engine):
     @registry.register("heng-zhe-heng-gou")
     def _(svg, stroke, conn, size, **kw):
         return e.draw_heng_shu_heng_gou(svg, stroke, conn, size, **kw)
-        
+
+    @registry.register("heng-zhe-wan-gou")
+    def _(svg, stroke, conn, size, **kw):
+        return e.draw_heng_zhe_wan_gou(svg, stroke, conn, size, **kw)
+       

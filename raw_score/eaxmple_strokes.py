@@ -187,7 +187,7 @@ example_strokes_characters = {
             { "id": 1, "type": "pie", "start": [3, 5], "end": [7, 4] },
             {
                 "id": 2,
-                "type": "heng-zhe-heng-gou",
+                "type": "heng-zhe-wan-gou",
                 "segments": [
                     { "subtype": "heng", "start": [4, 4], "end": [4, 6] },
                     { "subtype": "zhe",  "start": [4, 6], "end": [7, 6] },
