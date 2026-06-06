@@ -16,7 +16,7 @@ class draw_stroke:
 
             params = self.normalize_gesture_kwargs(kwargs)
             stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
-            x, y = map_point(stroke["start"], size)
+            x, y = map_point(stroke.start, size)
             angle = radians(35)
             L = stroke_width * 2
 
@@ -46,7 +46,7 @@ class draw_stroke:
         params = self.normalize_gesture_kwargs(kwargs)
         stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
 
-        x, y = map_point(stroke["start"], size)
+        x, y = map_point(stroke.start, size)
 
         angle = radians(35)
         length = stroke_width * 4.0
@@ -125,8 +125,8 @@ class draw_stroke:
         """
         params = self.normalize_gesture_kwargs(kwargs)
         stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
-        sx, sy = map_point(stroke["start"], size)
-        ex, ey = map_point(stroke["end"], size)
+        sx, sy = map_point(stroke.start, size)
+        ex, ey = map_point(stroke.end, size)
 
         # 微提中锋（横画呼吸感）
         lift = size * 0.03
@@ -162,8 +162,8 @@ class draw_stroke:
         print(params)
         stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
 
-        sx, sy = map_point(stroke["start"], size)
-        ex, ey = map_point(stroke["end"], size)
+        sx, sy = map_point(stroke.start, size)
+        ex, ey = map_point(stroke.end, size)
 
         # Ensure top → bottom
         if sy > ey:
@@ -185,9 +185,11 @@ class draw_stroke:
         self.render_ink(svg_group, samples, params=params)
 
         # ---- optional: bottom ink pooling (gravity effect) ----
-        if params["ink"] > 0.6:
+        wetness = params.get("wetness", 0.8)
+
+        if wetness > 0.6: 
             cx, cy = ex, ey
-            r = stroke_width * (0.25 + 0.25 * params["ink"])
+            r = stroke_width * (0.25 + 0.25 *wetness)
             SubElement(
                 svg_group,
                 "circle",
@@ -195,7 +197,7 @@ class draw_stroke:
                 cy=str(cy),
                 r=str(r),
                 fill="black",
-                opacity=str(0.2 + 0.25 * params["ink"])
+                opacity=str(0.2 + 0.25 * wetness)
             )
 
     def draw_pie(
@@ -215,8 +217,8 @@ class draw_stroke:
         params = self.normalize_gesture_kwargs(kwargs)
         stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
 
-        sx, sy = map_point(stroke["start"], size)
-        ex, ey = map_point(stroke["end"], size)
+        sx, sy = map_point(stroke.start, size)
+        ex, ey = map_point(stroke.end, size)
 
         # Curvature control (acceleration bend)
         cx = sx - (sx - ex) * 0.35
@@ -254,8 +256,8 @@ class draw_stroke:
         params = self.normalize_gesture_kwargs(kwargs)
         stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
 
-        sx, sy = map_point(stroke["start"], size)
-        ex, ey = map_point(stroke["end"], size)
+        sx, sy = map_point(stroke.start, size)
+        ex, ey = map_point(stroke.end, size)
 
         # Smooth right-falling curvature
         cx = sx + (ex - sx) * 0.55
@@ -287,7 +289,8 @@ class draw_stroke:
         """
         params = self.normalize_gesture_kwargs(kwargs)
         stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
-        segs = stroke.get("segments", [])
+     
+        segs = getattr(stroke, "segments", [])
         if len(segs) < 2:
             return  # invalid stroke
 
@@ -324,7 +327,9 @@ class draw_stroke:
         """
         params = self.normalize_gesture_kwargs(kwargs)
         stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
-        segs = stroke.get("segments", [])
+      
+        segs = getattr(stroke, "segments", [])
+
         if len(segs) < 2:
             return  # invalid stroke
 
@@ -362,7 +367,8 @@ class draw_stroke:
         """
         params = self.normalize_gesture_kwargs(kwargs)
         stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing
-        segs = stroke.get("segments", [])
+     
+        segs = getattr(stroke, "segments", [])
         if len(segs) < 3:
             return
 
@@ -406,7 +412,8 @@ class draw_stroke:
         params = self.normalize_gesture_kwargs(kwargs)
         stroke_width = params.get("stroke_width", 2.0)  # fallback default if missing 
 
-        segs = stroke.get("segments", [])
+         
+        segs = getattr(stroke, "segments", [])
         if len(segs) < 4:
             return
 

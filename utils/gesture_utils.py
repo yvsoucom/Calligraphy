@@ -1,100 +1,86 @@
 class normalize_gesture:
+
     def __init__(self):
         pass
 
-    def normalize_gesture_kwargs(self,kwargs):
-        """
-        Normalize ALL stroke-related parameters into a flat, numeric form
-        usable by simulate_gesture().
-        NOTHING semantic should be lost here.
-        """
+    @staticmethod
+    def normalize_gesture_kwargs(kwargs):
+        # --------------------------
+        # 1. PRESSURE (STRING → DICT)
+        # --------------------------
+        pressure = kwargs.get("pressure_curve") or kwargs.get("pressure")
+        pressure_map = {
+            "light":  {"start": 0.5, "peak": 0.8, "end": 0.3},
+            "medium": {"start": 1.0, "peak": 1.2, "end": 0.8},
+            "heavy":  {"start": 1.5, "peak": 2.0, "end": 1.2},
+            "flowing": {"start": 0.9, "peak": 1.1, "end": 0.7},
+        }
+        if isinstance(pressure, str):
+            pressure = pressure_map.get(
+                pressure.lower(),
+                {"start": 1.0, "peak": 1.0, "end": 1.0}
+            )
+        if not isinstance(pressure, dict):
+            pressure = {"start": 1.0, "peak": 1.0, "end": 1.0}
 
-        # --------------------
-        # Pressure
-        # --------------------
-        pressure = kwargs.get("pressure_curve", {})
-        ps = float(pressure.get("start", 1.0))
-        pp = float(pressure.get("peak",  1.0))
-        pe = float(pressure.get("end",   1.0))
-
-        # --------------------
-        # Width
-        # --------------------
-        width_var = kwargs.get("width_variation", (1.0, 1.0, 1.0))
-        ws = float(width_var[0])
-        wp = float(width_var[1])
-        we = float(width_var[2])
-
-        # --------------------
-        # Ink
-        # --------------------
-        ink_cfg = kwargs.get("ink", {})
-        ink = float(ink_cfg.get("wetness", 0.8))
-        feibai = float(ink_cfg.get("feibai", 0.0))
-
-        # --------------------
-        # Gesture / Motion (semantic → numeric)
-        # --------------------
+        # --------------------------
+        # 2. GESTURE
+        # --------------------------
         gesture = kwargs.get("gesture", "press-lift")
-        motion  = kwargs.get("motion", "flowing")
-        emphasis = kwargs.get("emphasis", "central")
+        gesture_map = {"press-lift": "press-lift", "press": "press", "lift": "lift"}
+        gesture = gesture_map.get(gesture, "press-lift")
 
-        # Gesture affects pressure bias
-        if gesture == "press-heavy":
-            pp *= 1.2
-        elif gesture == "lift-fast":
-            pe *= 0.6
+        # --------------------------
+        # 3. MOTION
+        # --------------------------
+        motion = kwargs.get("motion", "flowing")
 
-        # Motion affects smoothness
-        motion_factor = {
-            "static": 0.8,
-            "controlled": 1.0,
-            "flowing": 1.15,
-            "wild": 1.3
-        }.get(motion, 1.0)
+        # --------------------------
+        # 4. INK
+        # --------------------------
+        ink = kwargs.get("ink", {})
+        if isinstance(ink, dict):
+            wetness = ink.get("wetness", 0.8)
+            feibai = ink.get("feibai", 0.0)
+        else:
+            wetness = 0.8
+            feibai = 0.0
+        ink = {"wetness": wetness, "feibai": feibai}
 
-        ws *= motion_factor
-        wp *= motion_factor
-        we *= motion_factor
+        # --------------------------
+        # 5. WIDTH VARIATION (STRING / dict → dict)
+        # --------------------------
+        width_var = kwargs.get("width_variation", {})
+        # default stroke width profile
+        default_width = {"start": 2.0, "peak": 2.4, "end": 0.8}
+        if isinstance(width_var, dict):
+            width_start = width_var.get("start", default_width["start"])
+            width_peak  = width_var.get("peak", default_width["peak"])
+            width_end   = width_var.get("end", default_width["end"])
+        else:
+            width_start = default_width["start"]
+            width_peak  = default_width["peak"]
+            width_end   = default_width["end"]
 
-        # Emphasis affects peak width
-        if emphasis == "central":
-            wp *= 1.15
-        elif emphasis == "edge":
-            ws *= 1.2
-            we *= 1.2
-
-        # --------------------
-        # Step / Rhythm
-        # --------------------
-        step = float(kwargs.get("step", 1.8))
-        step = max(0.3, step)   # safety clamp
-
-        # --------------------
-        # Final normalized output
-        # --------------------
+        # --------------------------
+        # 6. RETURN NORMALIZED RESULT
+        # --------------------------
         return {
-            # Pressure
-            "pressure_start": ps,
-            "pressure_peak":  pp,
-            "pressure_end":   pe,
+            **kwargs,
 
-            # Width
-            "width_start": ws,
-            "width_peak":  wp,
-            "width_end":   we,
-
-            # Ink
-            "ink": ink,
-            "feibai": feibai,
-
-            # Rhythm
-            "step": step,
-
-            # Semantic (kept for future use / debugging)
+            "pressure_curve": pressure,
             "gesture": gesture,
             "motion": motion,
-            "emphasis": emphasis,
-            # (additional params can be added here as needed)
-            "stroke_width": kwargs.get("stroke_width", 2.0)  # for convenience
-        } 
+            "ink": ink,
+            "width_variation": {"start": width_start, "peak": width_peak, "end": width_end},
+
+            # unpacked for fast rendering / physics
+            "pressure_start": pressure["start"],
+            "pressure_peak": pressure["peak"],
+            "pressure_end": pressure["end"],
+            "wetness": wetness,
+            "feibai": feibai,
+            "width_start": width_start,
+            "width_peak": width_peak,
+            "width_end": width_end,
+        }

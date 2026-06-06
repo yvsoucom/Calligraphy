@@ -14,9 +14,10 @@ class StrokeRenderSystem:
 
     def render_stroke(self, svg_group, stroke, connections, size, **kwargs):
 
-        stroke_type = stroke.get("type")
-
+        stroke_type = stroke.type
+        print (f"Rendering stroke of type: {stroke_type}")
         fn = self.registry.get(stroke_type)
+        print (f"Retrieved rendering function: {fn}")
 
         if fn is None:
             print(f"⚠ Unknown stroke type: {stroke_type}")

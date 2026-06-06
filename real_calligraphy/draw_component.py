@@ -10,33 +10,42 @@ class ComponentLayerRenderer:
 
     def build_components(self, item, hint):
 
-        composition = item.get("composition", None)
+        composition = item.get("composition")
 
-        if not composition:
-            composition = {
-                "components": [{
-                    "name": "root",
-                    "stroke_ids": list(range(len(item.get("strokes", [])))),
-                    "region": {"x": 0, "y": 0, "w": 1, "h": 1}
-                }]
-            }
+        raw_components = (
+            composition.get("components", [])
+            if composition
+            else []
+        )
 
-        components = []
+        if not raw_components:
+            raw_components = [{
+                "name": "root",
+                "stroke_ids": list(range(len(item.get("strokes", [])))),
+                "region": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 1,
+                    "h": 1
+                }
+            }]
 
-        for c in composition.get("components", []):
+        built_components = []
+
+        for c in raw_components:
 
             stroke_objects = [
                 Stroke(item["strokes"][i], char_hint=hint)
                 for i in c.get("stroke_ids", [])
             ]
 
-            components.append({
+            built_components.append({
                 "name": c.get("name", ""),
                 "region": c.get("region", {}),
                 "strokes": stroke_objects
             })
 
-        return components
+        return built_components
 
     def render(self, svg_group, components, base_kwargs, connections, size):
 
@@ -45,7 +54,7 @@ class ComponentLayerRenderer:
             region = comp["region"]
 
             for stroke in comp["strokes"]:
-
+                print(f"Rendering stroke {stroke }")
                 stroke_kwargs = {
                     **base_kwargs,
 

@@ -8,7 +8,7 @@ class draw_character:
 
     def __init__(self, category="kaishu", style="wangxizhi"):
         self.stroke_system = StrokeRenderSystem()
-        self.component_layer = ComponentLayerRenderer(self.stroke_system)
+        self.component_layer = ComponentLayerRenderer(self.stroke_system, category=category, style=style)
         self.category = category
         self.style = style
 
@@ -38,7 +38,7 @@ class draw_character:
         }
 
         # 🧩 DELEGATE EVERYTHING
-        components = self.component_layer.build_components(item, hint, category=self.category, style=self.style)
+        components = self.component_layer.build_components(item, hint)
 
         self.component_layer.render(
             g,

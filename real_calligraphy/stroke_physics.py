@@ -12,9 +12,13 @@ class StrokePhysics:
 
         # --------------------
         # Extract normalized params
-        # --------------------
-        ink = params["ink"]
-        feibai = params["feibai"]
+        # -------------------- 
+       
+        ink_info = params.get("ink", {})
+
+        feibai = ink_info.get("feibai", 0.0)
+     
+        ink = ink_info.get("wetness", 0.8)
 
         ps, pp, pe = (
             params["pressure_start"],

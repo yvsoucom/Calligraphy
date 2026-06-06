@@ -2,9 +2,9 @@ class Stroke:
     def __init__(self, data: dict, char_hint: dict = None):
 
         self.raw = data  # always keep original
-
+        print(f"Creating Stroke with data: {data} and char_hint: {char_hint}")
         # --- semantic layer ---
-        self.type = data.get("type")          # heng / shu / pie
+        self.type = data.get("stroke_type")          # heng / shu / pie
         self.category = data.get("category")  # kaishu / xingshu / caoshu
         self.style = data.get("style")        # angshizi etc.
 
@@ -12,6 +12,8 @@ class Stroke:
         self.start = tuple(data.get("start", (0, 0)))
         self.end = tuple(data.get("end", (0, 0)))
         self.segments = data.get("segments", [])
+
+        print(f"Stroke geometry initialized: {self.start} -> {self.end}, segments: {len(self.segments)}")
 
         # --- physics layer ---
         params = data.get("params", {})
