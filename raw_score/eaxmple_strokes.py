@@ -189,10 +189,10 @@ example_strokes_characters = {
                 "id": 2,
                 "type": "heng-zhe-wan-gou",
                 "segments": [
-                    { "subtype": "heng", "start": [4, 4], "end": [4, 6] },
-                    { "subtype": "zhe",  "start": [4, 6], "end": [7, 6] },
-                    { "subtype": "heng",  "start": [7, 6], "end": [7, 7] },
-                    { "subtype": "gou",  "start": [7, 7], "end": [7, 7] },
+                    { "subtype": "heng", "start": [4, 4], "end": [3, 6] },
+                    { "subtype": "zhe",  "start": [5, 6], "end": [7, 5] },
+                    { "subtype": "heng",  "start": [7, 5], "end": [7, 7] },
+                    { "subtype": "gou",  "start": [7, 7], "end": [6, 7] },
                 ]
             }
         ],

@@ -10,6 +10,7 @@ class draw_stroke:
     def __init__(self):
         self.normalize_gesture_kwargs = normalize_gesture().normalize_gesture_kwargs
         self.simulate_gesture = StrokePhysics().simulate_gesture
+        self.simulate_gesture_v2 = StrokePhysics().simulate_gesture_v2
         self.render_ink = SVGRenderer().render_ink  
     def draw_dian(self, svg_group, stroke, connections, size, **kwargs):
         
@@ -454,35 +455,63 @@ class draw_stroke:
 
         # Render stroke
         self.render_ink(svg_group, samples, params=params)
-
+    
     def draw_heng_zhe_wan_gou(self, svg_group, stroke, connections, size, **kwargs):
-        params = self.normalize_gesture_kwargs(kwargs)
-        width_start = params.get("width_start", 2.0)
-        stroke_width = width_start
 
+        params = self.normalize_gesture_kwargs(kwargs)
+ 
+        stroke_width = params.get("width_start", 2.5)  # 🔥 not too thin
         segs = getattr(stroke, "segments", [])
         if len(segs) < 4:
             return
 
+        # Base points
         pts = [map_point(seg["start"], size) for seg in segs]
         pts.append(map_point(segs[-1]["end"], size))
 
-        # Control points for bend and hook
-        turn_cx = (pts[1][0] + pts[2][0]) / 2
-        turn_cy = pts[1][1] - stroke_width * 0.5
+        # 起笔: slight backward touch
+        entry_dx = stroke_width * 0.6
+        entry_pt = (pts[0][0] - entry_dx, pts[0][1])
 
-        hook_cx = pts[3][0] - stroke_width
-        hook_cy = pts[3][1] - stroke_width * 1.2
+        # 转折控制点
+        turn1_cx = (pts[1][0] + pts[2][0]) / 2
+        turn1_cy = pts[1][1] - stroke_width * 0.6
 
+        # 钩控制点（甩锋）
+        # 钩控制点 — up-left
+        hook_dx = -stroke_width * 1.0  # left
+        hook_dy = -stroke_width * 1.5  # up
+        hook_cx = pts[3][0] + hook_dx
+        hook_cy = pts[3][1] + hook_dy 
+
+        # Gesture path
         points = [
-            pts[0],           # heng start
-            pts[1],           # zhe start
-            (turn_cx, turn_cy), # bend control
-            pts[2],           # bend end
-            pts[3],           # gou start
-            (hook_cx, hook_cy),
-            pts[4],           # gou tip
+            entry_pt,                # 起笔（虚）
+            pts[0],                  # 按下
+            pts[1],                  # 横
+            (turn1_cx, turn1_cy),    # 转折
+            pts[2],                  # 竖
+            pts[3],                  # 横
+            pts[3],                  # 顿（停）
+            (hook_cx, hook_cy),       # 钩势
+            pts[4]                   # 钩锋
         ]
+    
+ 
 
-        samples = self.simulate_gesture(points, params)
+        samples = self.simulate_gesture_v2(
+            size=size,
+            stroke_width=stroke_width,
+            pressure_curve=params["pressure_curve"],
+            wetness=params["wetness"],
+            feibai=params["feibai"],
+            gesture=params["gesture"],
+            points=points,
+            region=params.get("region", None),
+            connections=connections
+        )
+
+        # 🔥 DEBUG (remove later)
+        print("samples:", len(samples), samples[:2])
+
         self.render_ink(svg_group, samples, params=params)
