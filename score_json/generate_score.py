@@ -1,7 +1,8 @@
 from config import *
 import copy
+from score_json.characterLibrary import CharacterLibrary
 
-def generate_notes_from_templates_with_lines(stroke_templates , score_metadata):
+def generate_notes_from_templates_with_lines(  score_metadata):
     """
     Generate line-based Shu Dao JSON score.
     paragraph: list of strings (each string = one line)
@@ -22,7 +23,8 @@ def generate_notes_from_templates_with_lines(stroke_templates , score_metadata):
             "category": "Kaishu",
             "style": "Wang Xizhi"
         }
- 
+    category = score_metadata.get("descriptive", {}).get("Beginning", {}).get("category", "kaishu") 
+    style = score_metadata.get("descriptive", {}).get("Beginning", {}).get("style", "wangxizhi")
     # -----------------------------
     # Auto-fill optional fields
     # -----------------------------
@@ -55,9 +57,12 @@ def generate_notes_from_templates_with_lines(stroke_templates , score_metadata):
         # -----------------------------
         # Sequence: character → interval → character
         # -----------------------------
+
+       
         for charind, char in enumerate(line_chars):
 
-            char_template = stroke_templates.get(char, {})
+            char_template = CharacterLibrary().load_character(char, category=category, style=style) or {}
+            print (f"Loaded template for character '{char}':", char_template)
             strokes_template = char_template.get("strokes", [])
             char_structure = char_template.get("Structure", {})
             char_composition = char_template.get("composition", {"type": "independent"})

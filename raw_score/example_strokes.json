@@ -1,0 +1,54 @@
+ {
+    "name": "raw_shu_dao_score1", 
+    "description": "A raw score for practicing the art of Shu Dao calligraphy .",
+    "paragraph":["永和", "九年"],
+
+    "descriptive": {
+        "Beginning": {
+            "title": "Shu Dao Score",
+            "category": "Kaishu",
+            "style": "Wang Xizhi"
+        }
+    },
+    "Art/Whole": {
+        "paper": {
+            "type": "silk imitation",
+            "texture": "fine fiber",
+            "absorbency": "medium-low"
+         },
+        "layout": {
+            "direction": "top-to-bottom",
+            "line_direction": "right-to-left"
+         },
+        "brush": {
+            "type": "traditional_chinese_brush",
+            "size": 6.0
+        },
+        "ink": {
+            "type": "carbon_ink"
+        },
+        "rhythm": {
+            "time_basis": "continuous",
+            "self_rhythm_time": 100
+        },
+        "performance": {
+            "gesture_style": "controlled_fluid",
+            "motion_origin": "wrist_elbow",
+            "force_profile": "variable_controlled"
+        },
+        "pre_performance_expression": {
+            "vocalization": {
+                "type": "chanting_or_exclamation",
+                "intensity": "low_to_moderate"
+            },
+            "body_engagement": "whole_body",
+            "breath_state": "deep_regulated"
+        },
+        "performance_effect": {
+            "energy_flow": "coherent",
+            "expressiveness": "restrained_intense",
+            "momentum": "internally_driven"
+        }
+    }
+}
+ 
