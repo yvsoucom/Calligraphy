@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Lican Huang
+# SPDX-License-Identifier: MIT
+
 class Stroke:
     def __init__(self, data: dict, char_hint: dict = None):
 

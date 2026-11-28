@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Lican Huang
+# SPDX-License-Identifier: MIT
+
 class StrokeRegistry:
     def __init__(self):
         self._registry = {}

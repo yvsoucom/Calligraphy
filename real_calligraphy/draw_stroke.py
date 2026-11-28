@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Lican Huang
+# SPDX-License-Identifier: MIT
+
 from config import map_point
 from math import cos, sin, radians
 from xml.etree.ElementTree import Element, SubElement, ElementTree

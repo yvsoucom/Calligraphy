@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Lican Huang
+# SPDX-License-Identifier: MIT
+
 
 from score_symbolic.generate_symbolic_score import render_score_pdf_with_char_left
 from real_calligraphy.generate_real_calligraphy import   render_real_calligraphy_pages_svg

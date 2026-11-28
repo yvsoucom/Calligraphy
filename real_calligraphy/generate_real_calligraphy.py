@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Lican Huang
+# SPDX-License-Identifier: MIT
+
  
 from config import *
 from real_calligraphy.draw_character import draw_character

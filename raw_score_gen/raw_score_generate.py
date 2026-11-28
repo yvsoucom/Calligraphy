@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Lican Huang
+# SPDX-License-Identifier: MIT
+
 import cv2
 import numpy as np
 from skimage.morphology import skeletonize

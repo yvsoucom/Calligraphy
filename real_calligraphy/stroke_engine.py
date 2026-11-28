@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Lican Huang
+# SPDX-License-Identifier: MIT
+
 from real_calligraphy.draw_stroke import draw_stroke
 
 class StrokeEngine:

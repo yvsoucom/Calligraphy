@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Lican Huang
+# SPDX-License-Identifier: MIT
+
 from config import *
 import copy
 from score_json.characterLibrary import CharacterLibrary

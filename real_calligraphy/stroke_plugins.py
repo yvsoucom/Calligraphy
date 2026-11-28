@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Lican Huang
+# SPDX-License-Identifier: MIT
+
 def register_default_strokes(registry, engine):
 
     e = engine.engine  # draw_strokes instance

@@ -1,3 +1,6 @@
+# Copyright (c) 2026 Lican Huang
+# SPDX-License-Identifier: MIT
+
 from reportlab.lib.pagesizes import A4
 from reportlab.lib import colors
 
