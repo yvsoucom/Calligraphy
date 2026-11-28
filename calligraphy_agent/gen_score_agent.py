@@ -1,10 +1,6 @@
 # Copyright (c) 2026 Lican Huang
 # SPDX-License-Identifier: MIT
-
-import json, os
-
-import json
-import os
+import json, os 
 import copy
 import random
 from  config import  PRESSURE_MAP, MOTION_MAP, EMPHASIS_MAP, GESTURE_MAP  
