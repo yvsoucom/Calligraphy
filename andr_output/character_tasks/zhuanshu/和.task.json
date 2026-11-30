@@ -1,0 +1,213 @@
+{
+  "cwsr_schema_version": "2.0",
+  "task_type": "cross_style_notation_development",
+  "source_style": "kaishu",
+  "target_style": "zhuanshu",
+  "character": "和",
+  "source_template_path": "character_lib/kaishu/和.json",
+  "source_stroke_count": 8,
+  "source_template": {
+    "composition": {
+      "type": "left-right",
+      "balance": "left-tight-right-open",
+      "components": [
+        {
+          "name": "禾",
+          "stroke_ids": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "region": {
+            "x": 0.0,
+            "y": 0.0,
+            "w": 0.52,
+            "h": 1.0
+          }
+        },
+        {
+          "name": "口",
+          "stroke_ids": [
+            6,
+            7,
+            8
+          ],
+          "region": {
+            "x": 0.52,
+            "y": 0.15,
+            "w": 0.48,
+            "h": 0.7
+          }
+        }
+      ]
+    },
+    "strokes": [
+      {
+        "id": 1,
+        "type": "pie",
+        "start": [
+          2,
+          4
+        ],
+        "end": [
+          3,
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "type": "heng",
+        "start": [
+          4,
+          2
+        ],
+        "end": [
+          4,
+          4
+        ]
+      },
+      {
+        "id": 3,
+        "type": "shu",
+        "start": [
+          3,
+          3
+        ],
+        "end": [
+          7,
+          3
+        ]
+      },
+      {
+        "id": 4,
+        "type": "pie",
+        "start": [
+          4,
+          3
+        ],
+        "end": [
+          5,
+          2
+        ]
+      },
+      {
+        "id": 5,
+        "type": "longdian",
+        "start": [
+          4,
+          3
+        ],
+        "end": [
+          4,
+          3
+        ]
+      },
+      {
+        "id": 6,
+        "type": "shu",
+        "start": [
+          3,
+          5
+        ],
+        "end": [
+          5,
+          5
+        ]
+      },
+      {
+        "id": 7,
+        "type": "heng-shu",
+        "segments": [
+          {
+            "subtype": "heng",
+            "start": [
+              3,
+              5
+            ],
+            "end": [
+              3,
+              7
+            ]
+          },
+          {
+            "subtype": "shu",
+            "start": [
+              3,
+              7
+            ],
+            "end": [
+              5,
+              7
+            ]
+          }
+        ]
+      },
+      {
+        "id": 8,
+        "type": "heng",
+        "start": [
+          5,
+          5
+        ],
+        "end": [
+          5,
+          7
+        ]
+      }
+    ],
+    "Structure": {
+      "character_size": 1.0,
+      "connections": {
+        "start_start": [
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7
+          ]
+        ],
+        "end_start": [
+          [
+            7,
+            8
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "end_end": [
+          [
+            7,
+            8
+          ]
+        ]
+      }
+    },
+    "hint": {
+      "motion": "balanced",
+      "pressure": "peak_middle",
+      "gesture": "press-lift"
+    }
+  },
+  "instructions": [
+    "Analyze which source features remain reusable in the target script.",
+    "Identify target-style features that cannot be represented by the source template.",
+    "Propose notation extensions separately from character geometry.",
+    "Do not fabricate stroke coordinates or stroke order.",
+    "Require target-style reference evidence before accepting a reconstructed template."
+  ],
+  "candidate_target_template": null,
+  "status": "awaiting_llm_or_reference_evidence",
+  "validation": {
+    "status": "not_validated"
+  }
+}

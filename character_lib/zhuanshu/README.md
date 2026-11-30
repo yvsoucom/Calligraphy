@@ -1,0 +1,1 @@
+# zhuanshu\n\nNo character templates are supplied yet. Populate this directory only with reference-grounded, validated CWSR templates. ANDR-generated tasks are stored under `andr_output/character_tasks/zhuanshu/`.\n

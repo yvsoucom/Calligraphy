@@ -1,0 +1,47 @@
+{
+  "framework": "CWSR-ANDR",
+  "schema_version": "2.0",
+  "source_style": "kaishu",
+  "source_template_count": 4,
+  "target_styles": [
+    "kaishu",
+    "xingshu",
+    "caoshu",
+    "lishu",
+    "zhuanshu"
+  ],
+  "generated_at": null,
+  "evidence_policy": "Generated profiles and notation are unvalidated proposals.",
+  "proposals": [
+    {
+      "style": "kaishu",
+      "file": "kaishu.proposal.json",
+      "status": "not_validated",
+      "method": "rule_based_bootstrap"
+    },
+    {
+      "style": "xingshu",
+      "file": "xingshu.proposal.json",
+      "status": "not_validated",
+      "method": "rule_based_bootstrap"
+    },
+    {
+      "style": "caoshu",
+      "file": "caoshu.proposal.json",
+      "status": "not_validated",
+      "method": "rule_based_bootstrap"
+    },
+    {
+      "style": "lishu",
+      "file": "lishu.proposal.json",
+      "status": "not_validated",
+      "method": "rule_based_bootstrap"
+    },
+    {
+      "style": "zhuanshu",
+      "file": "zhuanshu.proposal.json",
+      "status": "not_validated",
+      "method": "rule_based_bootstrap"
+    }
+  ]
+}

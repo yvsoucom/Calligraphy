@@ -115,3 +115,61 @@ See the [LICENSE](LICENSE) file for the complete license terms.
 Research interests include artificial intelligence, computational knowledge representation, notation systems, and cross-domain knowledge reconstruction.
 
 For academic reference, please cite the publication listed above.
+
+## Experimental multi-style CWSR and ANDR extension
+
+This version adds an experimental five-style registry and an ANDR
+(Autonomous Notation Discovery and Reconstruction) proposal workflow.
+
+Supported style identifiers:
+
+- `kaishu` / 楷书 — existing project source style
+- `xingshu` / 行书
+- `caoshu` / 草书
+- `lishu` / 隶书
+- `zhuanshu` / 篆书
+
+The original Kaishu character library remains the only supplied character
+library. The four additional styles are represented initially by research
+profiles and character-level conversion tasks. These are not claimed to be
+historically validated character templates.
+
+### Generate bootstrap proposals (no LLM required)
+
+From the repository root:
+
+```bash
+python -m agents.expand_styles
+```
+
+The command creates `andr_output/` with one style proposal per script and
+character-level tasks based on the actual source Kaishu templates.
+
+### Enable an LLM
+
+The LLM adapter uses an OpenAI-compatible Chat Completions endpoint:
+
+```bash
+export CWSR_LLM_BASE_URL="https://api.openai.com/v1"
+export CWSR_LLM_MODEL="your-model-name"
+export CWSR_LLM_API_KEY="your-api-key"
+python -m agents.expand_styles --llm
+```
+
+Do not commit API keys. The LLM output is treated as a proposal and must be
+checked against authoritative references, real examples, and independent
+rendering or expert evaluation before it is accepted as a target-style
+character template.
+
+### Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+### Schema and evidence policy
+
+CWSR schema version `2.0` preserves the four existing representational
+dimensions: stroke, character, composition, and performance. Style-specific
+extensions are additive. Every generated proposal records its provenance
+and starts with validation status `not_validated`.

@@ -1,0 +1,48 @@
+{
+  "schema_version": "2.0",
+  "framework": "CWSR",
+  "styles": {
+    "kaishu": {
+      "name_zh": "楷书",
+      "name_en": "Regular Script",
+      "role": "baseline",
+      "status": "existing_source_style",
+      "description": "Use existing project templates as the baseline; preserve original stroke records."
+    },
+    "xingshu": {
+      "name_zh": "行书",
+      "name_en": "Running Script",
+      "role": "extension_candidate",
+      "status": "profile_only",
+      "description": "Candidate profile for studying connected writing, stroke transitions, and variable degrees of continuity."
+    },
+    "caoshu": {
+      "name_zh": "草书",
+      "name_en": "Cursive Script",
+      "role": "extension_candidate",
+      "status": "profile_only",
+      "description": "Candidate profile for studying abbreviation, highly connected forms, and expressive movement."
+    },
+    "lishu": {
+      "name_zh": "隶书",
+      "name_en": "Clerical Script",
+      "role": "extension_candidate",
+      "status": "profile_only",
+      "description": "Candidate profile for studying clerical-script structural conventions and characteristic stroke forms."
+    },
+    "zhuanshu": {
+      "name_zh": "篆书",
+      "name_en": "Seal Script",
+      "role": "extension_candidate",
+      "status": "profile_only",
+      "description": "Candidate profile for studying seal-script forms, balanced structures, and curved trajectories."
+    }
+  },
+  "shared_dimensions": [
+    "stroke",
+    "character",
+    "composition",
+    "performance"
+  ],
+  "extension_policy": "Style profiles are hypotheses for agent investigation, not validated historical rule sets."
+}

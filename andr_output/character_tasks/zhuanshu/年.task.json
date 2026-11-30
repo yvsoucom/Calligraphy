@@ -1,0 +1,122 @@
+{
+  "cwsr_schema_version": "2.0",
+  "task_type": "cross_style_notation_development",
+  "source_style": "kaishu",
+  "target_style": "zhuanshu",
+  "character": "年",
+  "source_template_path": "character_lib/kaishu/年.json",
+  "source_stroke_count": 6,
+  "source_template": {
+    "composition": {
+      "type": "independent"
+    },
+    "strokes": [
+      {
+        "id": 1,
+        "type": "pie",
+        "start": [
+          2,
+          3
+        ],
+        "end": [
+          4,
+          2
+        ]
+      },
+      {
+        "id": 2,
+        "type": "heng",
+        "start": [
+          3,
+          3
+        ],
+        "end": [
+          3,
+          7
+        ]
+      },
+      {
+        "id": 3,
+        "type": "heng",
+        "start": [
+          4,
+          3
+        ],
+        "end": [
+          4,
+          6
+        ]
+      },
+      {
+        "id": 4,
+        "type": "shu",
+        "start": [
+          4,
+          3
+        ],
+        "end": [
+          5,
+          3
+        ]
+      },
+      {
+        "id": 5,
+        "type": "heng",
+        "start": [
+          5,
+          2
+        ],
+        "end": [
+          5,
+          8
+        ]
+      },
+      {
+        "id": 6,
+        "type": "shu",
+        "start": [
+          3,
+          5
+        ],
+        "end": [
+          8,
+          5
+        ]
+      }
+    ],
+    "Structure": {
+      "comment": "横画平稳，中轴贯通",
+      "character_size": 1.0,
+      "connections": {
+        "end_start": [
+          [
+            3,
+            4
+          ],
+          [
+            5,
+            6
+          ]
+        ]
+      }
+    },
+    "hint": {
+      "motion": "angular",
+      "pressure": "even",
+      "gesture": "sliding-flick",
+      "emphasis": "left-heavy"
+    }
+  },
+  "instructions": [
+    "Analyze which source features remain reusable in the target script.",
+    "Identify target-style features that cannot be represented by the source template.",
+    "Propose notation extensions separately from character geometry.",
+    "Do not fabricate stroke coordinates or stroke order.",
+    "Require target-style reference evidence before accepting a reconstructed template."
+  ],
+  "candidate_target_template": null,
+  "status": "awaiting_llm_or_reference_evidence",
+  "validation": {
+    "status": "not_validated"
+  }
+}

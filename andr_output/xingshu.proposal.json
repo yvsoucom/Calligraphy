@@ -1,0 +1,57 @@
+{
+  "cwsr_schema_version": "2.0",
+  "notation_type": "CWSR",
+  "style": "xingshu",
+  "character": "*",
+  "levels": {
+    "stroke": {},
+    "character": {},
+    "composition": {},
+    "performance": {}
+  },
+  "payload": {
+    "style_profile": {
+      "name_zh": "行书",
+      "name_en": "Running Script",
+      "role": "extension_candidate",
+      "status": "profile_only",
+      "description": "Candidate profile for studying connected writing, stroke transitions, and variable degrees of continuity."
+    },
+    "shared_cwsr_levels": [
+      "stroke",
+      "character",
+      "composition",
+      "performance"
+    ],
+    "reusable_capabilities": [
+      "ordered stroke records",
+      "stroke types",
+      "start/end coordinates",
+      "optional stroke segments",
+      "character structure",
+      "composition",
+      "hints and performance attributes"
+    ],
+    "style_specific_requirements_to_investigate": [
+      "degree of stroke connection",
+      "joined versus lifted transitions",
+      "abbreviation conventions"
+    ],
+    "source_examples": [],
+    "candidate_rules": [],
+    "unresolved_questions": [
+      "Which rules are supported by authoritative style-specific references?",
+      "Which visual features can be inferred from images, and which require writing demonstrations?",
+      "Which CWSR extensions are necessary for faithful reconstruction?"
+    ]
+  },
+  "provenance": {
+    "method": "rule_based_bootstrap",
+    "evidence": "Existing Kaishu project source plus explicitly labelled research hypotheses.",
+    "source_template_count": 4
+  },
+  "validation": {
+    "status": "not_validated",
+    "errors": []
+  }
+}

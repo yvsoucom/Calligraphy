@@ -69,7 +69,7 @@ def generate_notes_from_templates_with_lines(  score_metadata):
             strokes_template = char_template.get("strokes", [])
             char_structure = char_template.get("Structure", {})
             char_composition = char_template.get("composition", {"type": "independent"})
-            hint_template = char_template.get("hint", {}),  # optional hints
+            hint_template = char_template.get("hint", {})  # optional hints
             # build character entry
             character_entry = {
                 "type": "character",

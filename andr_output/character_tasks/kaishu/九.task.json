@@ -1,0 +1,100 @@
+{
+  "cwsr_schema_version": "2.0",
+  "task_type": "cross_style_notation_development",
+  "source_style": "kaishu",
+  "target_style": "kaishu",
+  "character": "九",
+  "source_template_path": "character_lib/kaishu/九.json",
+  "source_stroke_count": 2,
+  "source_template": {
+    "composition": {
+      "type": "independent"
+    },
+    "strokes": [
+      {
+        "id": 1,
+        "type": "pie",
+        "start": [
+          3,
+          5
+        ],
+        "end": [
+          7,
+          4
+        ]
+      },
+      {
+        "id": 2,
+        "type": "heng-zhe-wan-gou",
+        "segments": [
+          {
+            "subtype": "heng",
+            "start": [
+              4,
+              4
+            ],
+            "end": [
+              3,
+              6
+            ]
+          },
+          {
+            "subtype": "zhe",
+            "start": [
+              5,
+              6
+            ],
+            "end": [
+              7,
+              5
+            ]
+          },
+          {
+            "subtype": "heng",
+            "start": [
+              7,
+              5
+            ],
+            "end": [
+              7,
+              7
+            ]
+          },
+          {
+            "subtype": "gou",
+            "start": [
+              7,
+              7
+            ],
+            "end": [
+              6,
+              7
+            ]
+          }
+        ]
+      }
+    ],
+    "Structure": {
+      "comment": "撇短捺势，重心偏左",
+      "character_size": 1.0
+    },
+    "hint": {
+      "motion": "angular",
+      "pressure": "even",
+      "gesture": "sliding-flick",
+      "emphasis": "left-heavy"
+    }
+  },
+  "instructions": [
+    "Analyze which source features remain reusable in the target script.",
+    "Identify target-style features that cannot be represented by the source template.",
+    "Propose notation extensions separately from character geometry.",
+    "Do not fabricate stroke coordinates or stroke order.",
+    "Require target-style reference evidence before accepting a reconstructed template."
+  ],
+  "candidate_target_template": null,
+  "status": "awaiting_llm_or_reference_evidence",
+  "validation": {
+    "status": "not_validated"
+  }
+}
