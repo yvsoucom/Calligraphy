@@ -1,0 +1,63 @@
+
+    {
+        
+        "composition": {
+        "type": "left-right",
+        "balance": "left-tight-right-open",
+        "components": [
+            {
+            "name": "禾",
+            "stroke_ids": [1,2,3,4,5],
+            "region": {
+                "x": 0.0,
+                "y": 0.0,
+                "w": 0.52,
+                "h": 1.0
+                }
+            },
+            {
+            "name": "口",
+            "stroke_ids": [6,7,8],
+            "region": {
+                "x": 0.52,
+                "y": 0.15,
+                "w": 0.48,
+                "h": 0.7
+            }
+            }
+        ]
+        },
+        "strokes": [
+            { "id": 1,"type": "pie",  "start": [2,4], "end": [3, 2] },
+            { "id": 2,"type": "heng", "start": [4, 2], "end": [4, 4] },
+            { "id": 3,"type": "shu",  "start": [3, 3], "end": [7, 3] },
+            { "id": 4,"type": "pie",  "start": [4, 3], "end": [5, 2] },
+            { "id": 5,"type": "longdian", "start": [4, 3], "end": [4, 3] },
+
+            { "id": 6,"type": "shu",  "start": [3, 5], "end": [5, 5] },
+
+            {
+                "id": 7,
+                "type": "heng-shu",
+                "segments": [
+                    { "subtype": "heng", "start": [3, 5], "end": [3, 7] },
+                    { "subtype": "shu",  "start": [3, 7], "end": [5, 7] }
+                ]
+            },
+            { "id": 8,"type": "heng", "start": [5, 5], "end": [5, 7] }
+        ],
+        "Structure": {
+            "character_size": 1.0,
+            "connections": {
+                "start_start": [[1, 3],[4,5],[6,7]],
+                "end_start": [[7, 8],[6,8]],
+                "end_end": [[7, 8]]
+            }
+            
+        },
+        "hint": {
+            "motion": "balanced",
+            "pressure": "peak_middle",
+            "gesture": "press-lift"
+            }
+    }

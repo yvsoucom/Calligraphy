@@ -1,0 +1,73 @@
+{
+  "framework": "CWSR",
+  "character": "龍",
+  "created": "2026-11-30",
+  "standard_dictionary_stroke_count": 16,
+  "stroke_count_note": "The 16-stroke count is the standard dictionary form for 龍; cursive, historical, and individual calligraphic realizations may merge, omit, or transform strokes.",
+  "styles": [
+    {
+      "style": "kaishu",
+      "task": "kaishu/龍_kaishu.task.json",
+      "annotation": "kaishu/龍_kaishu.annotation.json",
+      "status": "awaiting_reference_image_and_annotation"
+    },
+    {
+      "style": "xingshu",
+      "task": "xingshu/龍_xingshu.task.json",
+      "annotation": "xingshu/龍_xingshu.annotation.json",
+      "status": "awaiting_reference_image_and_annotation"
+    },
+    {
+      "style": "caoshu",
+      "task": "caoshu/龍_caoshu.task.json",
+      "annotation": "caoshu/龍_caoshu.annotation.json",
+      "status": "awaiting_reference_image_and_annotation"
+    },
+    {
+      "style": "lishu",
+      "task": "lishu/龍_lishu.task.json",
+      "annotation": "lishu/龍_lishu.annotation.json",
+      "status": "awaiting_reference_image_and_annotation"
+    },
+    {
+      "style": "zhuanshu",
+      "task": "zhuanshu/龍_zhuanshu.task.json",
+      "annotation": "zhuanshu/龍_zhuanshu.annotation.json",
+      "status": "awaiting_reference_image_and_annotation"
+    }
+  ],
+  "reference_candidates": {
+    "kaishu": [
+      "趙孟頫",
+      "潘伯鷹",
+      "于右任"
+    ],
+    "xingshu": [
+      "迺賢",
+      "董其昌",
+      "黃庭堅",
+      "米芾"
+    ],
+    "caoshu": [
+      "懷素",
+      "智永",
+      "康里巎巎"
+    ],
+    "lishu": [
+      "張遷碑",
+      "禮器碑",
+      "石門頌",
+      "白石神君碑"
+    ],
+    "zhuanshu": [
+      "鄧石如",
+      "吳昌碩",
+      "吳大澂",
+      "李陽冰"
+    ]
+  },
+  "source_note": "See sources.json for web-discovered 龍 examples and a CC BY-SA comparison chart. Catalogue images are not assumed reusable; confirm rights before copying.",
+  "reference_sources_file": "sources.json",
+  "overall_status": "web_sources_identified_image_download_and_rights_review_pending",
+  "next_action": "Download or obtain one rights-cleared exemplar per style, ingest it, preprocess its mask, then annotate and reconstruct each independently."
+}

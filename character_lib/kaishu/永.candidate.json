@@ -1,0 +1,126 @@
+{
+  "character": "永",
+  "source_kind": "experimental_seed_geometry",
+  "validation": {
+    "status": "not_validated",
+    "note": "Bootstrap geometry for pipeline testing; verify stroke order and coordinates against authoritative calligraphy references."
+  },
+  "composition": {
+    "type": "independent"
+  },
+  "strokes": [
+    {
+      "id": 1,
+      "type": "dian",
+      "start": [
+        2,
+        5
+      ],
+      "end": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": 2,
+      "type": "heng-zhe-gou",
+      "segments": [
+        {
+          "subtype": "heng",
+          "start": [
+            3,
+            3
+          ],
+          "end": [
+            3,
+            7
+          ]
+        },
+        {
+          "subtype": "zhe",
+          "start": [
+            3,
+            7
+          ],
+          "end": [
+            7,
+            7
+          ]
+        },
+        {
+          "subtype": "gou",
+          "start": [
+            7,
+            7
+          ],
+          "end": [
+            6,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "heng-pie",
+      "segments": [
+        {
+          "subtype": "heng",
+          "start": [
+            4,
+            3
+          ],
+          "end": [
+            4,
+            6
+          ]
+        },
+        {
+          "subtype": "pie",
+          "start": [
+            4,
+            6
+          ],
+          "end": [
+            7,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "pie",
+      "start": [
+        4,
+        5
+      ],
+      "end": [
+        8,
+        2
+      ]
+    },
+    {
+      "id": 5,
+      "type": "na",
+      "start": [
+        4,
+        5
+      ],
+      "end": [
+        8,
+        8
+      ]
+    }
+  ],
+  "Structure": {
+    "character_size": 1.0,
+    "comment": "Experimental five-stroke seed for pipeline testing."
+  },
+  "hint": {
+    "motion": "balanced",
+    "pressure": "peak_middle",
+    "gesture": "press-lift",
+    "emphasis": "central"
+  }
+}

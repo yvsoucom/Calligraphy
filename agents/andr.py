@@ -8,6 +8,7 @@ import json
 from notation.core.schema import make_document, validate_document
 from notation.core.registry import load_profiles
 from agents.knowledge_agent import KnowledgeAgent
+from notation.core.stroke_inventory import strokes_for_style
 
 SYSTEM_PROMPT = """You are a careful research assistant for CWSR calligraphy notation.
 Use only defensible knowledge. Separate established conventions, observations,
@@ -58,10 +59,14 @@ class ANDRAgent:
                     "character": source["character"],
                     "source_template_path": source["path"],
                     "source_stroke_count": source["stroke_count"],
+                    "target_style_stroke_inventory": strokes_for_style(style),
                     "source_template": source["template"],
                     "instructions": [
                         "Analyze which source features remain reusable in the target script.",
                         "Identify target-style features that cannot be represented by the source template.",
+                        "Use the supplied cross-style stroke inventory as a starting ontology, not as a claim of canonical completeness.",
+                        "For each target-style stroke, record identity, style realization, geometry, execution, and evidence separately.",
+                        "Do not assume that one renderer primitive captures every historical or stylistic realization.",
                         "Propose notation extensions separately from character geometry.",
                         "Do not fabricate stroke coordinates or stroke order.",
                         "Require target-style reference evidence before accepting a reconstructed template."
@@ -80,6 +85,13 @@ class ANDRAgent:
         existing = [x for x in knowledge["existing_templates"] if x["style"] == style]
         payload = {
             "style_profile": profile,
+            "stroke_inventory": strokes_for_style(style),
+            "stroke_inventory_policy": (
+                "Stroke identities are shared across scripts where appropriate; "
+                "their visual realization, continuity, trajectory, and execution "
+                "must be represented as style-dependent variants. Inventory entries "
+                "are research taxonomy, not validated canonical forms."
+            ),
             "shared_cwsr_levels": ["stroke", "character", "composition", "performance"],
             "reusable_capabilities": [
                 "ordered stroke records", "stroke types", "start/end coordinates",
@@ -106,6 +118,7 @@ class ANDRAgent:
                 "profile": profile,
                 "existing_cwsr_capabilities": payload["reusable_capabilities"],
                 "requirements_to_investigate": payload["style_specific_requirements_to_investigate"],
+                "stroke_inventory": payload["stroke_inventory"],
                 "available_project_evidence": [
                     {"character": x["character"], "template": x["template"]}
                     for x in knowledge["existing_templates"][:8]

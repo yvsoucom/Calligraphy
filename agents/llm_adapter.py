@@ -5,10 +5,10 @@ class LLMUnavailable(RuntimeError):
     pass
 
 class OpenAICompatibleLLM:
-    def __init__(self, base_url=None, model=None, api_key=None, timeout=90):
+    def __init__(self, base_url=None, model=None, api_key=None, api_key_env="CWSR_LLM_API_KEY", timeout=90):
         self.base_url = (base_url or os.getenv("CWSR_LLM_BASE_URL", "https://api.openai.com/v1")).rstrip("/")
         self.model = model or os.getenv("CWSR_LLM_MODEL")
-        self.api_key = api_key or os.getenv("CWSR_LLM_API_KEY")
+        self.api_key = api_key or os.getenv(api_key_env)
         self.timeout = timeout
 
     def complete_json(self, system_prompt, user_prompt):

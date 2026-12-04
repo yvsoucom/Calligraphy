@@ -1,0 +1,449 @@
+{
+  "schema_version": "1.0",
+  "framework": "CWSR",
+  "title": "Cross-style stroke and stroke-variant inventory",
+  "scope": "A structured, extensible research inventory for the five major script families. It distinguishes stroke identity from style-dependent execution and visual realization.",
+  "epistemic_status": "research_taxonomy_not_historically_validated",
+  "important_note": "The inventory is a working ontology, not a claim that every historical school or calligrapher uses an identical closed list. Style tags indicate dimensions to represent and investigate, not validated canonical shapes.",
+  "styles": {
+    "kaishu": {
+      "name_zh": "楷书",
+      "name_en": "Regular Script",
+      "focus": [
+        "separable stroke identity",
+        "stroke order",
+        "start/turn/finish morphology",
+        "controlled brush-lift transitions"
+      ]
+    },
+    "xingshu": {
+      "name_zh": "行书",
+      "name_en": "Running Script",
+      "focus": [
+        "connected and disconnected transitions",
+        "linking strokes",
+        "variable lift and continuity",
+        "context-dependent simplification"
+      ]
+    },
+    "caoshu": {
+      "name_zh": "草书",
+      "name_en": "Cursive Script",
+      "focus": [
+        "highly connected trajectories",
+        "abbreviated and variant forms",
+        "ligature-like movement",
+        "character-form identification and legibility"
+      ]
+    },
+    "lishu": {
+      "name_zh": "隶书",
+      "name_en": "Clerical Script",
+      "focus": [
+        "horizontal and vertical stroke morphology",
+        "entry and finishing gestures",
+        "wave-like or flared endings where evidenced",
+        "style-specific proportions"
+      ]
+    },
+    "zhuanshu": {
+      "name_zh": "篆书",
+      "name_en": "Seal Script",
+      "focus": [
+        "curvilinear and angular trajectories",
+        "stroke continuity and turning",
+        "structural regularity",
+        "historical form variants"
+      ]
+    }
+  },
+  "representation_fields": {
+    "identity": [
+      "stroke_id",
+      "display_name_zh",
+      "pinyin",
+      "stroke_family"
+    ],
+    "style_realization": [
+      "style",
+      "variant_name",
+      "entry_type",
+      "body_shape",
+      "turning_behavior",
+      "exit_type",
+      "continuity",
+      "confidence",
+      "evidence_refs"
+    ],
+    "geometry": [
+      "start",
+      "end",
+      "control_points",
+      "segments",
+      "bounding_box"
+    ],
+    "execution": [
+      "brush_direction",
+      "pressure_profile",
+      "speed_profile",
+      "lift_events",
+      "ink_profile"
+    ],
+    "relations": [
+      "preceding_stroke",
+      "following_stroke",
+      "joins_to",
+      "crosses",
+      "touches",
+      "overlaps"
+    ]
+  },
+  "basic_strokes": [
+    {
+      "id": "dian",
+      "name_zh": "点",
+      "pinyin": "diǎn",
+      "family": "basic",
+      "aliases": [
+        "点"
+      ],
+      "renderer": "draw_dian"
+    },
+    {
+      "id": "heng",
+      "name_zh": "横",
+      "pinyin": "héng",
+      "family": "basic",
+      "aliases": [
+        "横"
+      ],
+      "renderer": "draw_heng"
+    },
+    {
+      "id": "shu",
+      "name_zh": "竖",
+      "pinyin": "shù",
+      "family": "basic",
+      "aliases": [
+        "竖",
+        "豎"
+      ],
+      "renderer": "draw_shu"
+    },
+    {
+      "id": "pie",
+      "name_zh": "撇",
+      "pinyin": "piě",
+      "family": "basic",
+      "aliases": [
+        "撇"
+      ],
+      "renderer": "draw_pie"
+    },
+    {
+      "id": "na",
+      "name_zh": "捺",
+      "pinyin": "nà",
+      "family": "basic",
+      "aliases": [
+        "捺"
+      ],
+      "renderer": "draw_na"
+    },
+    {
+      "id": "ti",
+      "name_zh": "提",
+      "pinyin": "tí",
+      "family": "basic",
+      "aliases": [
+        "提"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "zhe",
+      "name_zh": "折",
+      "pinyin": "zhé",
+      "family": "turning",
+      "aliases": [
+        "折"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "gou",
+      "name_zh": "钩",
+      "pinyin": "gōu",
+      "family": "ending",
+      "aliases": [
+        "钩",
+        "鉤"
+      ],
+      "renderer": "draw_gou"
+    }
+  ],
+  "compound_strokes": [
+    {
+      "id": "longdian",
+      "name_zh": "长点",
+      "pinyin": "cháng diǎn",
+      "family": "compound_or_variant",
+      "aliases": [
+        "长点"
+      ],
+      "renderer": "draw_longdian"
+    },
+    {
+      "id": "hengzhe",
+      "name_zh": "横折",
+      "pinyin": "héng zhé",
+      "family": "compound",
+      "aliases": [
+        "横折"
+      ],
+      "renderer": "draw_heng_shu"
+    },
+    {
+      "id": "hengshu",
+      "name_zh": "横竖组合",
+      "pinyin": "héng shù",
+      "family": "compound",
+      "aliases": [
+        "横竖"
+      ],
+      "renderer": "draw_heng_shu"
+    },
+    {
+      "id": "henggou",
+      "name_zh": "横钩",
+      "pinyin": "héng gōu",
+      "family": "compound",
+      "aliases": [
+        "横钩"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "shugou",
+      "name_zh": "竖钩",
+      "pinyin": "shù gōu",
+      "family": "compound",
+      "aliases": [
+        "竖钩"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "shuzhe",
+      "name_zh": "竖折",
+      "pinyin": "shù zhé",
+      "family": "compound",
+      "aliases": [
+        "竖折"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "shuzhegou",
+      "name_zh": "竖折钩",
+      "pinyin": "shù zhé gōu",
+      "family": "compound",
+      "aliases": [
+        "竖折钩"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "piezhe",
+      "name_zh": "撇折",
+      "pinyin": "piě zhé",
+      "family": "compound",
+      "aliases": [
+        "撇折"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "piedian",
+      "name_zh": "撇点",
+      "pinyin": "piě diǎn",
+      "family": "compound",
+      "aliases": [
+        "撇点"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "hengpie",
+      "name_zh": "横撇",
+      "pinyin": "héng piě",
+      "family": "compound",
+      "aliases": [
+        "横撇"
+      ],
+      "renderer": "draw_heng_pie"
+    },
+    {
+      "id": "hengzhegou",
+      "name_zh": "横折钩",
+      "pinyin": "héng zhé gōu",
+      "family": "compound",
+      "aliases": [
+        "横折钩"
+      ],
+      "renderer": "draw_heng_shu_gou"
+    },
+    {
+      "id": "hengzheti",
+      "name_zh": "横折提",
+      "pinyin": "héng zhé tí",
+      "family": "compound",
+      "aliases": [
+        "横折提"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "hengzhewan",
+      "name_zh": "横折弯",
+      "pinyin": "héng zhé wān",
+      "family": "compound",
+      "aliases": [
+        "横折弯"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "hengzhewangou",
+      "name_zh": "横折弯钩",
+      "pinyin": "héng zhé wān gōu",
+      "family": "compound",
+      "aliases": [
+        "横折弯钩"
+      ],
+      "renderer": "draw_heng_zhe_wan_gou"
+    },
+    {
+      "id": "hengzhehenggou",
+      "name_zh": "横折横钩",
+      "pinyin": "héng zhé héng gōu",
+      "family": "compound",
+      "aliases": [
+        "横折横钩"
+      ],
+      "renderer": "draw_heng_shu_heng_gou"
+    },
+    {
+      "id": "hengzhepie",
+      "name_zh": "横折撇",
+      "pinyin": "héng zhé piě",
+      "family": "compound",
+      "aliases": [
+        "横折撇"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "hengzhewanpie",
+      "name_zh": "横折弯撇",
+      "pinyin": "héng zhé wān piě",
+      "family": "compound",
+      "aliases": [
+        "横折弯撇"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "shuwan",
+      "name_zh": "竖弯",
+      "pinyin": "shù wān",
+      "family": "compound",
+      "aliases": [
+        "竖弯"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "shuwangou",
+      "name_zh": "竖弯钩",
+      "pinyin": "shù wān gōu",
+      "family": "compound",
+      "aliases": [
+        "竖弯钩"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "shuzhepie",
+      "name_zh": "竖折撇",
+      "pinyin": "shù zhé piě",
+      "family": "compound",
+      "aliases": [
+        "竖折撇"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "xiegou",
+      "name_zh": "斜钩",
+      "pinyin": "xié gōu",
+      "family": "compound",
+      "aliases": [
+        "斜钩"
+      ],
+      "renderer": null
+    },
+    {
+      "id": "wogou",
+      "name_zh": "卧钩",
+      "pinyin": "wò gōu",
+      "family": "compound",
+      "aliases": [
+        "卧钩"
+      ],
+      "renderer": null
+    }
+  ],
+  "style_variant_dimensions": {
+    "kaishu": [
+      "stroke_separation",
+      "entry_and_exit_form",
+      "turning_angle",
+      "hook_geometry",
+      "pressure_and_speed"
+    ],
+    "xingshu": [
+      "connection_state",
+      "linking_trajectory",
+      "lift_or_no_lift",
+      "stroke_merging",
+      "contextual_abbreviation"
+    ],
+    "caoshu": [
+      "abbreviation_pattern",
+      "continuous_path",
+      "variant_character_form",
+      "stroke_reassignment",
+      "recognizability_constraints"
+    ],
+    "lishu": [
+      "horizontal_wave_form",
+      "entry_form",
+      "flared_or_flat_finish",
+      "stroke_width_profile",
+      "proportion"
+    ],
+    "zhuanshu": [
+      "curvature",
+      "angularity",
+      "line_uniformity",
+      "turning_radius",
+      "historical_variant"
+    ]
+  },
+  "renderer_coverage": {
+    "status": "partial",
+    "note": "A renderer name means a corresponding method exists in this repository's draw_stroke implementation. A missing renderer means the notation identity is catalogued but rendering support must be implemented or mapped.",
+    "implementation_file": "real_calligraphy/draw_stroke.py"
+  }
+}

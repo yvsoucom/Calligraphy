@@ -1,0 +1,197 @@
+{
+  "cwsr_schema_version": "2.0",
+  "notation_type": "CWSR",
+  "style": "caoshu",
+  "character": "永",
+  "levels": {
+    "stroke": {
+      "count": 5,
+      "coordinate_system": "9x9_grid"
+    },
+    "character": {
+      "composition": {
+        "type": "independent"
+      }
+    },
+    "composition": {},
+    "performance": {
+      "hint": {
+        "motion": "balanced",
+        "pressure": "peak_middle",
+        "gesture": "press-lift",
+        "emphasis": "central"
+      }
+    }
+  },
+  "payload": {
+    "composition": {
+      "type": "independent"
+    },
+    "strokes": [
+      {
+        "id": 1,
+        "type": "dian",
+        "start": [
+          2.0,
+          5.0
+        ],
+        "end": [
+          3.0,
+          5.0
+        ],
+        "stroke_type": "dian"
+      },
+      {
+        "id": 2,
+        "type": "heng-zhe-gou",
+        "segments": [
+          {
+            "subtype": "heng",
+            "start": [
+              3,
+              3
+            ],
+            "end": [
+              3,
+              7
+            ]
+          },
+          {
+            "subtype": "zhe",
+            "start": [
+              3,
+              7
+            ],
+            "end": [
+              7,
+              7
+            ]
+          },
+          {
+            "subtype": "gou",
+            "start": [
+              7,
+              7
+            ],
+            "end": [
+              6,
+              6
+            ]
+          }
+        ],
+        "stroke_type": "heng-zhe-gou",
+        "start": [
+          3.0,
+          3.0
+        ],
+        "end": [
+          6.0,
+          6.0
+        ]
+      },
+      {
+        "id": 3,
+        "type": "heng-pie",
+        "segments": [
+          {
+            "subtype": "heng",
+            "start": [
+              4,
+              3
+            ],
+            "end": [
+              4,
+              6
+            ]
+          },
+          {
+            "subtype": "pie",
+            "start": [
+              4,
+              6
+            ],
+            "end": [
+              7,
+              4
+            ]
+          }
+        ],
+        "stroke_type": "heng-pie",
+        "start": [
+          4.0,
+          3.0
+        ],
+        "end": [
+          7.0,
+          4.0
+        ]
+      },
+      {
+        "id": 4,
+        "type": "pie",
+        "start": [
+          4.0,
+          5.0
+        ],
+        "end": [
+          8.0,
+          2.0
+        ],
+        "stroke_type": "pie"
+      },
+      {
+        "id": 5,
+        "type": "na",
+        "start": [
+          4.0,
+          5.0
+        ],
+        "end": [
+          8.0,
+          8.0
+        ],
+        "stroke_type": "na"
+      }
+    ],
+    "Structure": {
+      "character_size": 1.0,
+      "comment": "Experimental five-stroke seed for pipeline testing."
+    },
+    "hint": {
+      "motion": "balanced",
+      "pressure": "peak_middle",
+      "gesture": "press-lift",
+      "emphasis": "central"
+    },
+    "style_notes": [
+      "Exploratory caoshu preview: source Kaishu stroke topology is reused.",
+      "Only rendering parameters are style-conditioned; this is not a reconstructed canonical glyph."
+    ]
+  },
+  "provenance": {
+    "method": "kaishu_seed_reused_style_render_preview",
+    "source_template": "character_lib/kaishu/永.candidate.json",
+    "llm_used": false,
+    "evidence_refs": [],
+    "notes": "Candidate output; expert/reference validation is still required."
+  },
+  "rendering": {
+    "engine": "cwsr_svg_renderer_v1",
+    "parameters": {
+      "width": 16.0,
+      "curve": 0.17,
+      "roundness": 0.92,
+      "tilt": 0.045
+    },
+    "rendered_from": "payload.strokes",
+    "note": "Rendering parameters are experimental and are not canonical style definitions."
+  },
+  "validation": {
+    "status": "not_validated",
+    "checks": [
+      "json_structure",
+      "stroke_coordinate_bounds"
+    ],
+    "warning": "Structural validation is not proof of correct stroke order or historical style authenticity."
+  }
+}

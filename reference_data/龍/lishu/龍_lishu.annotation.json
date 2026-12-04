@@ -1,0 +1,45 @@
+{
+  "schema_version": "cwsr-reference-annotation-1.0",
+  "character": "龍",
+  "style": "lishu",
+  "reference_image": null,
+  "source_metadata": {
+    "artist": null,
+    "work": null,
+    "period": null,
+    "collection": null,
+    "url": "https://www.cidianwang.com/shufa/long7945.htm",
+    "license_or_rights": null
+  },
+  "image_geometry": {
+    "crop_bbox": null,
+    "baseline": null,
+    "character_bounds": null
+  },
+  "stroke_analysis": {
+    "stroke_count": null,
+    "stroke_order": [],
+    "stroke_records": []
+  },
+  "structure": {
+    "components": [],
+    "spatial_relations": [],
+    "style_specific_observations": []
+  },
+  "performance": {
+    "trajectory_points": [],
+    "pressure_profile": null,
+    "speed_profile": null,
+    "brush_angle_profile": null,
+    "lift_and_connection_events": []
+  },
+  "validation": {
+    "status": "pending_human_annotation",
+    "reviewer": null,
+    "notes": [
+      "Web reference catalogue located; choose a specific 龍 exemplar and record its work and rights.",
+      "The catalogue image rights are not established by the listing; do not redistribute without permission.",
+      "Do not infer stroke order or brush trajectories from the catalogue listing alone."
+    ]
+  }
+}

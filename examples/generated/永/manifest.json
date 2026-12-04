@@ -1,0 +1,54 @@
+{
+  "framework": "CWSR",
+  "task": "automatic_character_notation_and_rendering",
+  "character": "永",
+  "styles": [
+    {
+      "style": "kaishu",
+      "notation": "永_kaishu.cwsr.json",
+      "svg": "永_kaishu.svg",
+      "png": "永_kaishu.png",
+      "stroke_count": 5,
+      "generation_method": "candidate_seed_geometry",
+      "validation": "not_validated"
+    },
+    {
+      "style": "xingshu",
+      "notation": "永_xingshu.cwsr.json",
+      "svg": "永_xingshu.svg",
+      "png": "永_xingshu.png",
+      "stroke_count": 5,
+      "generation_method": "kaishu_seed_reused_style_render_preview",
+      "validation": "not_validated"
+    },
+    {
+      "style": "caoshu",
+      "notation": "永_caoshu.cwsr.json",
+      "svg": "永_caoshu.svg",
+      "png": "永_caoshu.png",
+      "stroke_count": 5,
+      "generation_method": "kaishu_seed_reused_style_render_preview",
+      "validation": "not_validated"
+    },
+    {
+      "style": "lishu",
+      "notation": "永_lishu.cwsr.json",
+      "svg": "永_lishu.svg",
+      "png": "永_lishu.png",
+      "stroke_count": 5,
+      "generation_method": "kaishu_seed_reused_style_render_preview",
+      "validation": "not_validated"
+    },
+    {
+      "style": "zhuanshu",
+      "notation": "永_zhuanshu.cwsr.json",
+      "svg": "永_zhuanshu.svg",
+      "png": "永_zhuanshu.png",
+      "stroke_count": 5,
+      "generation_method": "kaishu_seed_reused_style_render_preview",
+      "validation": "not_validated"
+    }
+  ],
+  "image_generation": "SVG rendered from the generated CWSR notation; PNG conversion attempted when CairoSVG is installed.",
+  "overall_validation": "not_validated"
+}

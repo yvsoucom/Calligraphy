@@ -1,0 +1,18 @@
+{
+  "framework": "CWSR",
+  "task": "automatic_character_notation_and_rendering",
+  "character": "永",
+  "styles": [
+    {
+      "style": "kaishu",
+      "notation": "永_kaishu.cwsr.json",
+      "svg": "永_kaishu.svg",
+      "png": "永_kaishu.png",
+      "stroke_count": 5,
+      "generation_method": "source_kaishu_template",
+      "validation": "not_validated"
+    }
+  ],
+  "image_generation": "SVG rendered from the generated CWSR notation; PNG conversion attempted when CairoSVG is installed.",
+  "overall_validation": "not_validated"
+}

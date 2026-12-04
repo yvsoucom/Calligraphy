@@ -1,0 +1,40 @@
+{
+  "framework": "CWSR-ANDR",
+  "task": "reference_driven_character_reconstruction",
+  "character": "龍",
+  "style": "lishu",
+  "style_name_zh": "隶书",
+  "reference_discovery_urls": [
+    "https://www.cidianwang.com/shufa/long7945.htm",
+    "https://www.sftj.com/9F8D/"
+  ],
+  "suggested_exemplars": [
+    "張遷碑",
+    "禮器碑",
+    "石門頌",
+    "白石神君碑"
+  ],
+  "annotation_template": "龍_lishu.annotation.json",
+  "required_evidence": [
+    "specific reference image",
+    "artist/work attribution where available",
+    "rights or license status",
+    "annotated character boundary",
+    "stroke or trajectory annotations"
+  ],
+  "reference_sources_registry": "sources.json",
+  "image_ingest_command": "python -m agents.ingest_reference_image 龍 STYLE IMAGE --source-url URL --rights RIGHTS --artist ARTIST --work WORK",
+  "image_analysis_command": "python -m agents.analyze_reference_image IMAGE --output-dir reference_analysis/龍/STYLE",
+  "pipeline": [
+    "select exemplar",
+    "record provenance and rights",
+    "normalize image",
+    "annotate stroke regions/order",
+    "trace centerlines and brush behavior",
+    "construct style-specific CWSR notation",
+    "render from notation",
+    "compare with held-out exemplars"
+  ],
+  "status": "awaiting_reference_image_and_annotation",
+  "warning": "A catalogue page is not itself a verified image annotation; no authentic style output is claimed."
+}
