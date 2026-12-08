@@ -198,6 +198,21 @@ result = analyze_character_evidence(
 )
 ```
 
+
+### Geometry-to-stroke hypotheses
+
+The new `classify_moe_stroke_geometry` function derives track features (path
+length, chord length, straightness, direction, bounding dimensions, and turning
+angles) from the official MOE track points. It proposes basic labels such as
+横、竖、撇、捺、点、折、提 only when the measured geometry supports them.
+Uncertain tracks remain unclassified.
+
+These labels are explicitly `provisional_geometry_hypothesis`, carry a
+confidence value and a reason, and keep the source geometry unchanged. They
+must not be described as expert-validated or treated as historical truth. The
+classifier is a visual-analysis fallback to be compared against script-specific
+expert knowledge; it does not replace the documented sequence source.
+
 The resolver's evidence order is now: (1) reviewed character/script sequence
 knowledge, including source-backed web/catalog providers; (2) official
 character-specific ordered stroke geometry; (3) analysed exemplar figures;
