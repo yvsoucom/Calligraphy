@@ -66,12 +66,13 @@ def _sample_path(data: str, curve_steps: int = 12):
         vals = [float(v) for v in tokens[i:i + arity]]
         i += arity
         ox, oy = (x, y) if relative else (0.0, 0.0)
-        ensure_path()
+        if upper != "M":
+            ensure_path()
 
         if upper in ("M", "L", "T"):
             nx, ny = vals[0] + ox, vals[1] + oy
             if upper == "M":
-                if len(current_path) > 1:
+                if current_path:
                     subpaths.append(current_path)
                     current_path = []
                 sx, sy = nx, ny
