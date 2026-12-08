@@ -1,0 +1,152 @@
+{
+  "schema_version": "master-style-observation-profile-0.1",
+  "status": "documented_qualitative_hypotheses_pending_image_annotation_and_expert_review",
+  "rule": "These are source-grounded observation targets, not calibrated renderer parameters. Do not turn adjectives into numeric pressure/velocity claims without annotation.",
+  "profiles": [
+    {
+      "benchmark_id": "kaishu_yan_zhenqing_duobao_752",
+      "artist": "Yan Zhenqing",
+      "work": "Duobao Pagoda Stele",
+      "script": "kaishu",
+      "observations": [
+        {
+          "feature": "structure",
+          "description": "square-shaped, articulated character forms",
+          "evidence": "Smithsonian catalogue overview of Yan's standard-script stele inscriptions",
+          "confidence": "medium"
+        },
+        {
+          "feature": "turns",
+          "description": "complex, articulated turns, hooks, and dots",
+          "evidence": "Metropolitan Museum curatorial description of Yan Family Temple Stele",
+          "confidence": "medium"
+        }
+      ],
+      "unknowns": [
+        "live brush pressure",
+        "brush speed",
+        "brush angle",
+        "ink moisture"
+      ],
+      "source_urls": [
+        "https://asia.si.edu/explore-art-culture/collections/search/edanmdm:fsg_F1976.26/",
+        "https://www.metmuseum.org/art/collection/search/64029?showOnly=openAccess"
+      ]
+    },
+    {
+      "benchmark_id": "xingshu_wang_xizhi_lanting_tang_copy_tradition",
+      "artist": "Wang Xizhi",
+      "work": "Preface to the Orchid Pavilion (named copy/rubbing only)",
+      "script": "xingshu",
+      "observations": [
+        {
+          "feature": "rhythm_and_flow",
+          "description": "benchmark running-script tradition; compare connectedness, spacing, and rhythm on a specific identified witness",
+          "evidence": "National Palace Museum discussion of the lost original and surviving copies/rubbings",
+          "confidence": "medium"
+        }
+      ],
+      "unknowns": [
+        "original manuscript appearance",
+        "original brush pressure",
+        "original brush speed"
+      ],
+      "source_urls": [
+        "https://south.npm.gov.tw/english/ExhibitionsDetailE003110.aspx?Cond=44394d27-cc5d-42cf-bffa-a967969d4275&State=2&appname=Exhibition3113EN"
+      ]
+    },
+    {
+      "benchmark_id": "caoshu_sun_guoting_shupu_687",
+      "artist": "Sun Guoting",
+      "work": "Treatise on Calligraphy (Shupu)",
+      "script": "caoshu",
+      "observations": [
+        {
+          "feature": "rhythm",
+          "description": "finished writing shows both fluid/gentle passages and quick, unadorned variation",
+          "evidence": "National Palace Museum catalogue description",
+          "confidence": "medium"
+        },
+        {
+          "feature": "line_character",
+          "description": "study line-weight variation and changes in movement character without asserting measurable speed",
+          "evidence": "National Palace Museum catalogue description",
+          "confidence": "medium"
+        }
+      ],
+      "unknowns": [
+        "measured speed",
+        "measured force",
+        "brush-tip angle at each point"
+      ],
+      "source_urls": [
+        "https://digitalarchive.npm.gov.tw/Collection/Detail/14900?dep=P"
+      ]
+    },
+    {
+      "benchmark_id": "lishu_he_shaoji_zhangqian_interpretation",
+      "artist": "He Shaoji",
+      "work": "Copying the Zhang Qian Stele",
+      "script": "lishu",
+      "observations": [
+        {
+          "feature": "brush_centering",
+          "description": "centered-brush appearance across strokes",
+          "evidence": "National Palace Museum catalogue description",
+          "confidence": "high"
+        },
+        {
+          "feature": "ink",
+          "description": "dark, dense ink appearance",
+          "evidence": "National Palace Museum catalogue description",
+          "confidence": "high"
+        },
+        {
+          "feature": "stroke_variation",
+          "description": "controlled trembling/stippling quality, contributing to a powerful robust effect",
+          "evidence": "National Palace Museum catalogue description",
+          "confidence": "high"
+        },
+        {
+          "feature": "style_identity",
+          "description": "deliberate personal reinterpretation rather than faithful imitation of the Han stele",
+          "evidence": "National Palace Museum catalogue description",
+          "confidence": "high"
+        }
+      ],
+      "unknowns": [
+        "actual pressure trace",
+        "actual tremor frequency",
+        "brush moisture",
+        "paper absorption"
+      ],
+      "source_urls": [
+        "https://digitalarchive.npm.gov.tw/Collection/Detail/17545?dep=P"
+      ],
+      "rights_note": "NPM page offers 1-megapixel CC0 and 6-megapixel CC BY 4.0 image downloads; attribute the latter as specified by NPM."
+    },
+    {
+      "benchmark_id": "zhuanshu_deng_shiru_eighteenth_century",
+      "artist": "Deng Shiru",
+      "work": "Seal Script Calligraphy, Smithsonian F1993.3.1-2",
+      "script": "zhuanshu",
+      "observations": [
+        {
+          "feature": "structure_and_line",
+          "description": "annotate continuity, line consistency, character proportions, and transition forms from the actual digitized work; no detailed stroke claims until image inspection",
+          "evidence": "Smithsonian collection record identifies artist and seal-script work",
+          "confidence": "low"
+        }
+      ],
+      "unknowns": [
+        "stroke-level execution details pending high-resolution inspection",
+        "pressure",
+        "brush angle",
+        "ink moisture"
+      ],
+      "source_urls": [
+        "https://asia.si.edu/explore-art-culture/collections/search/edanmdm:fsg_F1993.3.1-2/"
+      ]
+    }
+  ]
+}
