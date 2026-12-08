@@ -74,6 +74,7 @@ class GlyphGeometryTests(unittest.TestCase):
             self.assertGreater(glyph["path_count"], 0)
             self.assertNotIn("MALFORMED", glyph["unsupported_path_commands"])
             self.assertNotIn("UNPARSED_TAIL", glyph["unsupported_path_commands"])
+            self.assertEqual(glyph["non_path_graphics_elements"], {})
         self.assertEqual(len(result["pairwise_shape_comparison"]), 15)
         for glyph in result["glyphs"]:
             self.assertGreater(glyph["shape_descriptor"]["comparison_sample_count"], 0)
