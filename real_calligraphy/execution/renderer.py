@@ -15,6 +15,7 @@ from typing import Any
 
 from real_calligraphy.semantic import validate_semantic_document
 from real_calligraphy.stroke_types import normalize_stroke_type
+from real_calligraphy.generation.layout import compile_procedural_layout
 
 _CANVAS = 512
 _MARGIN = 62
@@ -61,13 +62,13 @@ def _unit_point(x: float, y: float) -> tuple[float, float]:
 
 
 def _gesture_path(stroke_id: str, style: str, rng: random.Random,
-                  anchor_x: float, anchor_y: float) -> tuple[str, tuple[float, float]]:
+                  anchor_x: float, anchor_y: float, scale_hint: float) -> tuple[str, tuple[float, float]]:
     x1, y1, x2, y2, kind = _GESTURES.get(
         stroke_id, _GESTURES["heng"]
     )
     profile = _STYLE[style]
     # Translate and scale the action around a procedurally selected anchor.
-    scale = 0.42 + rng.random() * 0.12
+    scale = scale_hint * rng.uniform(0.96, 1.04)
     dx, dy = x2 - x1, y2 - y1
     sx, sy = anchor_x - (x1 + x2) * scale / 2, anchor_y - (y1 + y2) * scale / 2
     a = (x1 * scale + sx, y1 * scale + sy)
@@ -119,22 +120,22 @@ def render_brush_svg(
     profile = _STYLE[style]
     rng = random.Random(seed)
     count = len(document["strokes"])
-    # Golden-angle dispersion avoids a fixed grid. It is only a provisional
-    # mark-placement heuristic, not a traditional character construction rule.
-    golden = math.pi * (3.0 - math.sqrt(5.0))
+    layout = compile_procedural_layout(document)
     paths = []
     for index, stroke in enumerate(document["strokes"]):
         stroke_id = normalize_stroke_type(stroke["stroke_type"])
-        radius = profile["spread"] * math.sqrt((index + 0.5) / max(1, count))
-        angle = index * golden + rng.uniform(-0.20, 0.20)
-        anchor_x = 0.5 + radius * math.cos(angle)
-        anchor_y = 0.5 + radius * math.sin(angle)
-        path, start = _gesture_path(stroke_id, style, rng, anchor_x, anchor_y)
+        placement = layout["placements"][index]
+        # A small seeded perturbation surrounds the semantic region; it does
+        # not determine the region or imitate a reference trajectory.
+        anchor_x = max(0.08, min(0.92, placement["x"] + rng.uniform(-0.012, 0.012)))
+        anchor_y = max(0.08, min(0.92, placement["y"] + rng.uniform(-0.012, 0.012)))
+        path, start = _gesture_path(
+            stroke_id, style, rng, anchor_x, anchor_y, placement["scale"]
+        )
         role = str(stroke.get("role", "")).lower()
         principal = any(token in role for token in ("principal", "main", "主笔", "主横", "主竖"))
         width = _BASE_WIDTH * profile["width"] * (1.12 if principal else 1.0)
-        # Small pressure modulation is an illustrative rendering parameter,
-        # not a measured pressure trace.
+        # Illustrative width variation, not a measured pressure trace.
         width *= rng.uniform(0.90, 1.12)
         opacity = rng.uniform(0.88, 0.98)
         paths.append(
@@ -153,14 +154,15 @@ def render_brush_svg(
         + "</svg>"
     )
     return {
-        "renderer_version": "procedural-brush-svg-0.1",
+        "renderer_version": "procedural-brush-svg-0.2",
         "character": document["character"],
         "style": style,
         "seed": seed,
         "format": "svg",
         "svg": svg,
         "stroke_mark_count": count,
-        "layout_method": "seeded_golden_angle_dispersion_exploratory",
+        "layout_method": layout["layout_status"],
+        "layout_plan": layout,
         "brush_model": "qualitative_round_brush_mark_with_style_specific_width_and_curve",
         "generation_geometry_source": "procedural_traditional_knowledge_interpretation",
         "reference_geometry_used": False,
@@ -168,7 +170,8 @@ def render_brush_svg(
         "visual_status": "exploratory_brush_mark_study_not_character_faithful_reconstruction",
         "limitations": [
             "semantic stroke order does not specify exact stroke placement",
-            "layout dispersion is an engineering heuristic, not a traditional calligraphy rule",
+            *layout["limitations"],
+            "semantic role regions are approximate and require expert validation",
             "brush width variation is illustrative and not empirically calibrated",
             "named-model and expert review are required before claiming faithful reconstruction",
         ],
