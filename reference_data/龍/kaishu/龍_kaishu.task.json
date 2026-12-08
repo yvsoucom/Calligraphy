@@ -5,10 +5,12 @@
   "style": "kaishu",
   "style_name_zh": "楷书",
   "reference_discovery_urls": [
+    "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=1947",
     "https://www.cidianwang.com/shufa/long7945_ks1.htm",
     "https://www.sftj.com/9F8D/"
   ],
   "suggested_exemplars": [
+    "顏真卿《多寶塔碑》— National Palace Museum Song rubbing (P1947)",
     "趙孟頫",
     "潘伯鷹",
     "于右任"
@@ -35,5 +37,14 @@
     "compare with held-out exemplars"
   ],
   "status": "awaiting_reference_image_and_annotation",
-  "warning": "A catalogue page is not itself a verified image annotation; no authentic style output is claimed."
+  "warning": "The museum source is verified, but the exact folio and glyph crop still need to be identified. A rubbing is not the original brush-written surface. No authentic reconstruction is claimed.",
+  "selected_reference_candidate": {
+    "source_id": "npm-song-duobao-pagoda-rubbing",
+    "artist": "顏真卿",
+    "work": "宋拓多寶佛塔碑 冊",
+    "collection": "National Palace Museum, Taipei",
+    "source_url": "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=1947",
+    "rights": "CC0 1M-pixel download or CC BY 4.0 6M-pixel download, as documented by the museum",
+    "status": "catalogue_verified; exact 龍 folio/crop and image ingestion pending"
+  }
 }
