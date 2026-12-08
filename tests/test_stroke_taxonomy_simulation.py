@@ -21,7 +21,9 @@ class StrokeTaxonomyTests(unittest.TestCase):
     def test_style_realizations_are_explicitly_unvalidated(self):
         for style in STYLES:
             item = style_realization_template(style, "heng")
-            self.assertEqual(item["validation_status"], "requires_style_specific_reference")
+            self.assertEqual(item["validation_status"], "requires_exemplar_specific_review")
+            self.assertEqual(item["geometry_policy"], "optional_reference_derived_no_grid_required")
+            self.assertTrue(item["background_knowledge_refs"])
             self.assertTrue(item["dimensions_to_annotate"])
 
     def test_geometry_validation(self):
