@@ -39,13 +39,24 @@
     {
       "style": "lishu",
       "style_name_zh": "隸書",
+      "filename": "龍-clerical-han.svg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:龍-clerical-han.svg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/龍-clerical-han.svg",
+      "reference_tradition": "Han clerical script; Commons file metadata identifies 肥致碑 as its source exemplar",
+      "license": "Public domain, as stated on the Commons file page",
+      "evidence_status": "commons_catalogued_vector_tracing_from_named_han_inscription",
+      "caveat": "A modern SVG tracing of a glyph attributed to the Feizhi Stele (肥致碑), not the original inscription image. The Zhang Qian Stele SVG is retained as a separate alternate exemplar."
+    },
+    {
+      "style": "lishu_alternate",
+      "style_name_zh": "隸書（張遷碑參照）",
       "filename": "龍 張遷碑.svg",
       "file_page": "https://commons.wikimedia.org/wiki/File:龍_張遷碑.svg",
       "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/龍_張遷碑.svg",
       "reference_tradition": "Zhang Qian Stele (張遷碑) clerical script",
-      "license": "CC0, as stated in the Commons structured metadata",
+      "license": "CC0 1.0, as stated on the Commons file page",
       "evidence_status": "commons_catalogued_vector_tracing",
-      "caveat": "A modern vector tracing of a historical stele glyph, not the original inscription image. Retain the stele image as a separate validation source."
+      "caveat": "A modern vector tracing of a historical stele glyph, not the original inscription image; keep as an alternate comparison, not the sole Lishu reference."
     },
     {
       "style": "zhuanshu",
