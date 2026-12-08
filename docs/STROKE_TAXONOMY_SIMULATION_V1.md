@@ -15,7 +15,7 @@ The knowledge model does **not** require a fixed character grid, triangulation, 
 - `real_calligraphy/knowledge/__init__.py` exposes its public API.
 - `get_script_knowledge(style)` returns qualitative knowledge for 篆书、隶书、楷书、行书、草书.
 - `get_brushwork_knowledge()` returns shared brush-action vocabulary, including 起笔、行笔、转折、收笔, 中锋、侧锋、藏锋、露锋、提按, 方折 and 圆转.
-- `build_execution_guidance(style, stroke_type)` turns the documented knowledge into qualitative execution cues without inventing geometry.
+- `build_execution_guidance(style, stroke_type, tradition)` turns the documented knowledge into qualitative execution cues without inventing geometry, and can select a named historical subtradition such as 唐楷 or 章草.
 - `get_stroke_variants(stroke_type)` returns source-linked teaching variants such as 左点、右点、垂露竖、悬针竖 and 波磔横.
 - `list_knowledge_sources()` provides source titles, publishers, URLs, and the topics each source supports.
 
