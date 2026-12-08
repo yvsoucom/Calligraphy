@@ -10,7 +10,7 @@ The fallback never invents stroke identities or stroke order from SVG contours.
 from __future__ import annotations
 
 from copy import deepcopy
-from typing import Any, Iterable
+from typing import Any, Callable, Iterable
 
 from .analyzer import CHARACTER_KNOWLEDGE, analyze_character
 from .exemplar import _STYLE_ALIASES
@@ -39,6 +39,7 @@ def analyze_character_evidence(
     tradition: str | None = None,
     knowledge_records: dict[str, dict[str, Any]] | None = None,
     exemplar_profiles: Iterable[dict[str, Any]] | dict[str, Any] | None = None,
+    knowledge_provider: Callable[[str, str], dict[str, Any] | None] | None = None,
 ) -> dict[str, Any]:
     """Resolve character evidence, preferring documented knowledge to figures.
 
@@ -109,6 +110,59 @@ def analyze_character_evidence(
                     "simulation_ready": True,
                     "next_action": "run_semantic_brush_simulation",
                 }
+
+    # Optional web/catalog adapter is consulted before any figure fallback.
+    # The adapter must return a source-backed record; an unsourced guess is rejected.
+    if knowledge_provider is not None:
+        supplied = knowledge_provider(character, style)
+        if isinstance(supplied, dict):
+            supplied_styles = supplied.get("styles")
+            selected = supplied_styles.get(style) if isinstance(supplied_styles, dict) else supplied
+            if isinstance(selected, dict):
+                sequence = selected.get("stroke_sequence", [])
+                sources = selected.get("sources", [])
+                if sequence and sources:
+                    from real_calligraphy.semantic import make_semantic_document
+                    strokes = [
+                        {
+                            "stroke_type": item[0],
+                            "role": item[1],
+                            "semantic_label": item[2],
+                            "connection": "disconnected",
+                        }
+                        for item in sequence
+                    ]
+                    document = make_semantic_document(
+                        character, style, strokes, tradition=tradition,
+                        structure=selected.get("structure", {}),
+                        composition={"layout_policy": "infer_from_character_structure_and_exemplar",
+                                     "author_geometry_required": False},
+                    )
+                    analysis = {
+                        "analysis_version": "character-analysis-1.1",
+                        "character": character,
+                        "unicode": selected.get("unicode", supplied.get("unicode")),
+                        "stroke_count": selected.get("stroke_count", len(strokes)),
+                        "style": style,
+                        "tradition": tradition,
+                        "semantic_document": document,
+                        "sources": deepcopy(sources),
+                        "evidence_status": selected.get("evidence_status", "source_backed_web_record_requires_review"),
+                        "geometry_supplied_by_author": False,
+                        "rendering_status": "semantic_analysis_ready_for_execution",
+                    }
+                    return {
+                        "resolution_version": "character-evidence-resolution-1.0",
+                        "resolution": "web_knowledge_provider",
+                        "evidence_level": "A_or_B_source_documented",
+                        "character": character,
+                        "style": style,
+                        "analysis": analysis,
+                        "exemplar_profile": None,
+                        "stroke_sequence_inferred": False,
+                        "simulation_ready": True,
+                        "next_action": "run_semantic_brush_simulation",
+                    }
 
     profiles: list[dict[str, Any]]
     if exemplar_profiles is None:
