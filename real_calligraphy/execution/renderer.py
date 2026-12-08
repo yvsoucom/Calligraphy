@@ -354,7 +354,7 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         + joins + "".join(paths) + "</svg>"
     )
     return {
-        "renderer_version": "procedural-brush-svg-0.6",
+        "renderer_version": "procedural-brush-svg-0.7" if master_profile else "procedural-brush-svg-0.6",
         "character": document["character"],
         "style": style,
         "master_profile_id": master_profile_id,
