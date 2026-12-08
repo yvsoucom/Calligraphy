@@ -14,6 +14,7 @@ from typing import Any
 from real_calligraphy.semantic import validate_semantic_document
 from real_calligraphy.stroke_types import normalize_stroke_type
 from real_calligraphy.relational_layout import compile_procedural_layout
+from real_calligraphy.execution.master_profiles import get_master_style_profile
 
 _CANVAS = 512
 _MARGIN = 62
@@ -108,12 +109,12 @@ def _sample_topology_path(
 def _brush_footprint(
     points: list[tuple[float, float]], *, width: float, style: str,
     stroke_type: str, seed: int, connected_start: bool = False,
-    connected_end: bool = False,
+    connected_end: bool = False, profile_override: dict[str, Any] | None = None,
 ) -> str:
     """Build a seeded brush ribbon with qualitative pressure and turn response."""
     if len(points) < 2:
         raise ValueError("a brush path requires at least two sampled points")
-    profile = _STYLE[style]
+    profile = profile_override or _STYLE[style]
     rng = random.Random(seed)
     phase = rng.uniform(-math.pi, math.pi)
     taper = profile["taper"]
@@ -121,6 +122,10 @@ def _brush_footprint(
         "dian": 1.18, "pie": 0.90, "na": 1.08,
         "heng_zhe_gou": 1.04, "shu_wan_gou": 1.02,
     }.get(stroke_type, 1.0)
+    if stroke_type in {"heng", "heng_zhe", "heng_gou", "heng_zhe_gou", "heng_zhe_ti", "heng_shu"}:
+        stroke_factor *= profile.get("horizontal_width_multiplier", 1.0)
+    elif stroke_type in {"pie", "na", "heng_pie", "pie_dian", "pie_zhe", "xie_gou"}:
+        stroke_factor *= profile.get("diagonal_width_multiplier", 1.0)
     left_side, right_side = [], []
     count = len(points)
     for index, (x, y) in enumerate(points):
@@ -155,12 +160,13 @@ def _brush_footprint(
 
 
 def _turn_pool_marks(
-    points: list[tuple[float, float]], *, width: float, style: str
+    points: list[tuple[float, float]], *, width: float, style: str,
+    profile_override: dict[str, Any] | None = None,
 ) -> list[dict[str, float]]:
     """Find distinct high-curvature pauses for restrained qualitative ink pooling."""
     if len(points) < 3:
         return []
-    profile = _STYLE[style]
+    profile = profile_override or _STYLE[style]
     scores = [0.0] * len(points)
     angles = [0.0] * len(points)
     for index in range(1, len(points) - 1):
@@ -223,7 +229,8 @@ def _gesture_path(stroke_id: str, style: str, rng: random.Random,
 
 
 def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
-                     background: str = "#f7f2e7", ink: str = "#17130f") -> dict[str, Any]:
+                     background: str = "#f7f2e7", ink: str = "#17130f",
+                     master_profile_id: str | None = None) -> dict[str, Any]:
     validate_semantic_document(document)
     if not isinstance(seed, int):
         raise TypeError("seed must be an integer")
@@ -231,7 +238,15 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         if not isinstance(color, str) or not color.startswith("#") or len(color) not in (4, 7):
             raise ValueError(f"{name} must be a 3- or 6-digit hexadecimal color")
     style = document["style"]
-    profile = _STYLE[style]
+    profile = dict(_STYLE[style])
+    master_profile = None
+    if master_profile_id is not None:
+        master_profile = get_master_style_profile(master_profile_id)
+        if master_profile["script"] != style:
+            raise ValueError(
+                f"master profile {master_profile_id} is for {master_profile['script']}, not {style}"
+            )
+        profile.update(master_profile["overrides"])
     rng = random.Random(seed)
     layout = compile_procedural_layout(document)
     prepared: list[dict[str, Any]] = []
@@ -242,6 +257,12 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         commands = placement.get("path_commands")
         if commands:
             points = _sample_topology_path(commands)
+            shear = float(profile.get("rightward_shear", 0.0))
+            if shear:
+                points = [
+                    (x + ((y / _CANVAS) - 0.5) * _CANVAS * shear, y)
+                    for x, y in points
+                ]
             connected = placement.get("endpoint_connections", (False, False))
             width = _BASE_WIDTH * profile["width"] * rng.uniform(0.96, 1.04)
             outline = _brush_footprint(
@@ -249,6 +270,7 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
                 seed=seed + index * 7919,
                 connected_start=bool(connected[0]),
                 connected_end=bool(connected[1]),
+                profile_override=profile,
             )
             for point, joined in ((points[0], connected[0]), (points[-1], connected[1])):
                 if joined:
@@ -259,7 +281,7 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
                 "opacity": rng.uniform(0.93, 0.99),
                 "start": points[0],
                 "end": points[-1],
-                "turn_marks": _turn_pool_marks(points, width=width, style=style),
+                "turn_marks": _turn_pool_marks(points, width=width, style=style, profile_override=profile),
             })
         else:
             # Generic exploratory fallback for characters without a reviewed
@@ -335,6 +357,8 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         "renderer_version": "procedural-brush-svg-0.6",
         "character": document["character"],
         "style": style,
+        "master_profile_id": master_profile_id,
+        "master_profile_benchmark_id": master_profile["benchmark_id"] if master_profile else None,
         "seed": seed,
         "format": "svg",
         "svg": svg,
@@ -358,5 +382,6 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
             "local ink pooling is a qualitative curvature-triggered visual cue, not measured ink accumulation",
             "pressure, turn response, and ink wash are qualitative visual controls, not physical measurements",
             "brush pressure, bristle spread, ink loading, and tip angle are not empirically calibrated",
+            *([f"master profile {master_profile_id} is an experimental visual hypothesis, not a historical reconstruction"] if master_profile else []),
         ],
     }
