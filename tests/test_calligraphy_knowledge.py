@@ -6,6 +6,7 @@ from real_calligraphy.knowledge import (
     get_brushwork_knowledge,
     get_script_knowledge,
     list_knowledge_sources,
+    get_stroke_variants,
 )
 
 
@@ -52,6 +53,12 @@ class CalligraphyKnowledgeTests(unittest.TestCase):
         sources = list_knowledge_sources()
         self.assertIn("smithsonian_calligraphic_arts", sources)
         self.assertTrue(all(item["url"].startswith("https://") for item in sources.values()))
+
+    def test_documented_stroke_variants_are_available_without_geometry(self):
+        variants = get_stroke_variants("竖")
+        names = {item["name_zh"] for item in variants}
+        self.assertTrue({"垂露竖", "悬针竖"} <= names)
+        self.assertTrue(all(item["source_refs"] for item in variants))
 
     def test_unknown_script_is_rejected(self):
         with self.assertRaises(KeyError):
