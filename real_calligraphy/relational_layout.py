@@ -63,6 +63,7 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
     explicit_links = bool(component_ids) and all(link in component_ids for link in links)
     placements: list[dict[str, Any] | None] = [None] * len(strokes)
     unresolved: list[str] = []
+    role_resolved_count = 0
 
     if explicit_links and relation in ("left_right", "left-right", "左右"):
         grouped = {str(component_id): [] for component_id in component_ids}
@@ -84,8 +85,15 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
                 horizontal = _local_axis(tokens, "horizontal")
                 vertical = _local_axis(tokens, "vertical")
                 if horizontal is None and vertical is None:
-                    unresolved.append(f"stroke_{stroke_index + 1}_topological_role")
+                    placements[stroke_index] = {
+                        "x": component_center, "y": 0.50, "scale": 0.34,
+                        "basis": "explicit_component_order_only",
+                        "component_id": component_id,
+                        "local_role": {"horizontal": "unspecified", "vertical": "unspecified"},
+                        "confidence": "moderate",
+                    }
                     continue
+                role_resolved_count += 1
                 local_x = _HORIZONTAL_POSITION.get(horizontal, 0.50)
                 local_y = _VERTICAL_POSITION.get(vertical, 0.50)
                 x = component_center + (local_x - 0.50) * (0.30 / count)
@@ -102,7 +110,6 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
                     "confidence": "moderate",
                 }
     else:
-        unresolved.append("reviewed_component_membership_and_relation")
         for index, stroke in enumerate(strokes):
             tokens = _role_tokens(stroke.get("role")) | _role_tokens(
                 stroke.get("semantic_label")
@@ -112,6 +119,7 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
             if horizontal is None and vertical is None:
                 unresolved.append(f"stroke_{index + 1}_topological_role")
                 continue
+            role_resolved_count += 1
             placements[index] = {
                 "x": _HORIZONTAL_POSITION.get(horizontal, 0.50),
                 "y": _VERTICAL_POSITION.get(vertical, 0.50),
@@ -133,12 +141,19 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
             }
 
     levels = {item["confidence"] for item in placements if item}
-    if explicit_links and not unresolved and levels == {"moderate"}:
-        status = "component_and_topological_role_layout"
-    elif explicit_links and "very_low" not in levels:
-        status = "partial_component_role_layout"
+    if explicit_links and not unresolved:
+        status = "relational_layout_from_explicit_component_links"
+    elif not explicit_links and not unresolved and "very_low" not in levels:
+        status = "provisional_layout_from_semantic_role_regions"
     else:
         status = "partial_layout_with_explicit_uncertainty"
+    layout_detail = (
+        "component_and_topological_role_layout"
+        if explicit_links and role_resolved_count == len(strokes)
+        else "component_order_with_partial_role_evidence"
+        if explicit_links
+        else "semantic_role_regions_only"
+    )
 
     return {
         "layout_version": "semantic-relational-layout-0.2",
@@ -147,6 +162,8 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
         "structural_relation": relation,
         "placements": placements,
         "layout_status": status,
+        "layout_detail": layout_detail,
+        "role_resolved_count": role_resolved_count,
         "unresolved_requirements": unresolved,
         "geometry_used": False,
         "reference_geometry_used": False,
