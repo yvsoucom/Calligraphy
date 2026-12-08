@@ -82,10 +82,53 @@ CHARACTER_KNOWLEDGE: dict[str, dict[str, Any]] = {
             },
         ],
         "evidence_status": "stroke_count_and_order_reference_recorded; component_model_requires_expert_review",
+    },
+    "明": {
+        "unicode": "U+660E",
+        "stroke_count": 8,
+        "structure_type": "left_right",
+        "structure_note": (
+            "Two source-backed components in left-to-right order: 日 followed by 月. "
+            "Component membership is semantic knowledge; no reference outline is used "
+            "to position generated strokes."
+        ),
+        "components": [
+            {"label": "日", "description": "left component; four standard-script strokes"},
+            {"label": "月", "description": "right component; four standard-script strokes"},
+        ],
+        # Roles describe topological function, not coordinates or traced paths.
+        "stroke_sequence": [
+            ("竖", "left_boundary", "sun_left_boundary", "日"),
+            ("横折", "upper_right_turn", "sun_upper_right_turn", "日"),
+            ("横", "inner_horizontal_middle", "sun_inner_horizontal", "日"),
+            ("横", "lower_closing_horizontal", "sun_lower_closure", "日"),
+            ("撇", "left_falling_boundary", "moon_left_falling", "月"),
+            ("横折钩", "upper_right_hook", "moon_upper_right_hook", "月"),
+            ("横", "inner_horizontal_upper", "moon_inner_horizontal_upper", "月"),
+            ("横", "inner_horizontal_lower", "moon_inner_horizontal_lower", "月"),
+        ],
+        "sources": [
+            {
+                "title": "Ministry of Education, Taiwan: Standard Character Stroke Order Learning Network — 明",
+                "url": "https://stroke-order.learningweb.moe.edu.tw/dictView.jsp?ID=26126",
+                "supports": ["standard_kaishu_stroke_order", "eight_strokes"],
+            },
+            {
+                "title": "Ministry of Education, Taiwan: Revised Mandarin Dictionary — 明",
+                "url": "https://dict.revised.moe.edu.tw/dictView.jsp?ID=1483&la=0&powerMode=0",
+                "supports": ["日_radical", "four_residual_strokes", "eight_strokes_total"],
+            },
+            {
+                "title": "A Reference Grammar of Chinese, Cambridge University Press",
+                "url": "https://assets.cambridge.org/97805217/69396/excerpt/9780521769396_excerpt.pdf",
+                "supports": ["明_composed_of_left_日_then_right_月"],
+            },
+        ],
+        "evidence_status": "standard_kaishu_sequence_and_left_right_component_relation_source_documented; role_annotations_require_calligraphy_expert_review",
     }
 }
 
-
+ 
 def list_known_characters() -> list[str]:
     """List characters with explicit reviewed knowledge records."""
     return sorted(CHARACTER_KNOWLEDGE)
@@ -112,15 +155,18 @@ def analyze_character(
             "add a sourced character record before attempting reconstruction."
         )
 
-    strokes = [
-        {
+    strokes = []
+    for item in record["stroke_sequence"]:
+        stroke_type, role, label = item[:3]
+        stroke = {
             "stroke_type": stroke_type,
             "role": role,
             "semantic_label": label,
             "connection": "disconnected",
         }
-        for stroke_type, role, label in record["stroke_sequence"]
-    ]
+        if len(item) > 3:
+            stroke["component_id"] = item[3]
+        strokes.append(stroke)
     structure = {
         "structure_type": record["structure_type"],
         "description": record["structure_note"],
