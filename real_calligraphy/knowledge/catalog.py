@@ -60,6 +60,14 @@ CALLIGRAPHY_SOURCES = {
                      "center_brush", "structure", "composition"],
         "evidence_type": "university_educational_demonstration",
     },
+    "tsinghua_press_stroke_forms": {
+        "title": "楷书基本笔画教学材料",
+        "publisher": "Tsinghua University Press",
+        "url": "https://www.tup.tsinghua.edu.cn/upload/books/yz/096910-01.pdf",
+        "supports": ["point_stroke_variants", "stroke_entry_travel_exit",
+                     "lifting_pressing_turning", "stroke_shape_and_direction"],
+        "evidence_type": "university_press_textbook",
+    },
 }
 
 COMMON_BRUSHWORK = {
@@ -86,6 +94,41 @@ COMMON_BRUSHWORK = {
     "important_caveat": "These are traditional technical concepts with context-dependent use. They are not universal mandatory rules for every stroke, script, period, or calligrapher.",
 }
 
+STROKE_VARIANTS = {
+    "dian": [
+        {"name_zh": "左点", "description": "A left-leaning point form; the entry, turning action, and finish determine its character.", "source_refs": ["tsinghua_press_stroke_forms"]},
+        {"name_zh": "右点", "description": "A right-leaning point form with its own directional development.", "source_refs": ["tsinghua_press_stroke_forms"]},
+        {"name_zh": "竖点", "description": "A more vertically developed point form.", "source_refs": ["tsinghua_press_stroke_forms"]},
+        {"name_zh": "长点", "description": "An elongated point whose role depends on its position in the character.", "source_refs": ["tsinghua_press_stroke_forms"]},
+    ],
+    "heng": [
+        {"name_zh": "长横", "description": "An extended horizontal stroke whose visual role depends on the character's structure.", "source_refs": ["gpnu_brush_technique", "pku_brush_to_creation"]},
+        {"name_zh": "短横", "description": "A shorter horizontal stroke, often serving a supporting rather than principal role.", "source_refs": ["pku_brush_to_creation"]},
+        {"name_zh": "波磔横", "description": "A clerical-script horizontal with a model-dependent wave or flared finish; not a universal form of 横.", "source_refs": ["smithsonian_calligraphic_arts", "met_chinese_calligraphy", "pku_brush_to_creation"]},
+    ],
+    "shu": [
+        {"name_zh": "垂露竖", "description": "A vertical stroke with a contained, rounded finish.", "source_refs": ["tsinghua_press_stroke_forms"]},
+        {"name_zh": "悬针竖", "description": "A vertical stroke that tapers to an exposed point.", "source_refs": ["tsinghua_press_stroke_forms"]},
+        {"name_zh": "短竖", "description": "A short vertical stroke whose weight and finish depend on its structural role.", "source_refs": ["pku_brush_to_creation"]},
+    ],
+    "pie": [
+        {"name_zh": "平撇", "description": "A relatively shallow left-falling gesture.", "source_refs": ["pku_brush_to_creation"]},
+        {"name_zh": "斜撇", "description": "A diagonal left-falling gesture.", "source_refs": ["pku_brush_to_creation"]},
+        {"name_zh": "竖撇", "description": "A more vertically initiated left-falling gesture.", "source_refs": ["pku_brush_to_creation"]},
+    ],
+    "na": [
+        {"name_zh": "斜捺", "description": "A diagonal right-falling stroke with a context-dependent spreading and finish.", "source_refs": ["gpnu_brush_technique", "pku_brush_to_creation"]},
+        {"name_zh": "平捺", "description": "A flatter, more extended rightward-falling gesture.", "source_refs": ["pku_brush_to_creation"]},
+        {"name_zh": "反捺", "description": "A transformed or reversed treatment used in particular character contexts.", "source_refs": ["pku_brush_to_creation"]},
+    ],
+    "gou": [
+        {"name_zh": "竖钩", "description": "A hook emerging from a vertical movement.", "source_refs": ["gpnu_brush_technique"]},
+        {"name_zh": "弯钩", "description": "A hook developed through a curved trajectory.", "source_refs": ["gpnu_brush_technique"]},
+        {"name_zh": "斜钩", "description": "An oblique hook whose curve and finish depend on its role in the character.", "source_refs": ["gpnu_brush_technique"]},
+        {"name_zh": "卧钩", "description": "A low, curved hook with a distinct directional path.", "source_refs": ["gpnu_brush_technique"]},
+    ],
+}
+
 SCRIPT_KNOWLEDGE = {
     "zhuanshu": {
         "name_zh": "篆书",
@@ -105,7 +148,7 @@ SCRIPT_KNOWLEDGE = {
         "connection_policy": "Do not infer running-style ligatures. Preserve the stroke conventions of the selected seal-script model.",
         "structure_principles": ["balanced distribution", "coherent enclosing forms", "rhythmic repetition without mechanical uniformity"],
         "not_to_assume": ["all seal script has identical geometry", "all lines are mathematically straight", "uniform width means a pressure-free brush"],
-        "source_refs": ["smithsonian_calligraphic_arts", "met_chinese_calligraphy"],
+        "source_refs": ["smithsonian_calligraphic_arts", "met_chinese_calligraphy", "pku_brush_to_creation"],
         "validation_status": "documented_general_knowledge_requires_model_specific_validation",
     },
     "lishu": {
@@ -124,7 +167,7 @@ SCRIPT_KNOWLEDGE = {
         "connection_policy": "Keep stroke identity and separation unless the chosen exemplar explicitly supports a connection.",
         "structure_principles": ["horizontal expansion may be prominent", "balance width and vertical compression according to the exemplar", "coordinate the character's internal spacing with its horizontal rhythm"],
         "not_to_assume": ["every clerical horizontal has the same flourish", "all clerical script is wide and flat", "a fixed numeric wave is an authentic rule"],
-        "source_refs": ["smithsonian_calligraphic_arts", "met_chinese_calligraphy", "asian_art_scripts"],
+        "source_refs": ["smithsonian_calligraphic_arts", "met_chinese_calligraphy", "asian_art_scripts", "pku_brush_to_creation"],
         "validation_status": "documented_general_knowledge_requires_model_specific_validation",
     },
     "kaishu": {
@@ -143,7 +186,7 @@ SCRIPT_KNOWLEDGE = {
         "connection_policy": "Normally preserve the articulation of individual strokes; do not invent ligatures merely because endpoints are close.",
         "structure_principles": ["stable but not static center of gravity", "主笔 and supporting strokes have differentiated roles", "balance density, openness, and mutual response"],
         "not_to_assume": ["every stroke is isolated in the calligrapher's movement", "all regular-script masters use identical stroke recipes", "geometric symmetry is the goal"],
-        "source_refs": ["met_chinese_calligraphy", "asian_art_scripts", "pku_brush_to_creation"],
+        "source_refs": ["met_chinese_calligraphy", "asian_art_scripts", "pku_brush_to_creation", "pku_brush_to_creation"],
         "validation_status": "documented_general_knowledge_requires_model_specific_validation",
     },
     "xingshu": {
@@ -161,7 +204,7 @@ SCRIPT_KNOWLEDGE = {
         "connection_policy": "Represent each connection explicitly as visible, implied, or disconnected; never infer it solely from endpoint distance.",
         "structure_principles": ["balance flow with legibility", "allow responsive changes in center of gravity", "coordinate neighboring strokes through momentum and spacing"],
         "not_to_assume": ["all strokes connect", "running script is simply regular script rendered faster", "one universal connection pattern exists"],
-        "source_refs": ["met_chinese_calligraphy", "asian_art_scripts", "smithsonian_calligraphic_arts"],
+        "source_refs": ["met_chinese_calligraphy", "asian_art_scripts", "smithsonian_calligraphic_arts", "pku_brush_to_creation"],
         "validation_status": "documented_general_knowledge_requires_model_specific_validation",
     },
     "caoshu": {
