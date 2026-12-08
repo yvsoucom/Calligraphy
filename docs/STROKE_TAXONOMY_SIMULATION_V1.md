@@ -208,3 +208,36 @@ The first `龍` character record is currently enabled for **Kaishu only**. Reque
 A Palace Museum exhibition-review plate reproduces a Northern Song rubbing of Yan Zhenqing's *Duobao Pagoda Stele*. The lower-right panel on printed page 117 contains the inscription phrase `有娠是生龍象之徵`, so the target glyph `龍` is locatable in a named, documented regular-script exemplar. The page also identifies the plate as a Northern Song rubbing in the Palace Museum collection. The plate's reuse rights are not established; it is recorded for visual scholarly inspection only and is not copied into the repository. The separate National Palace Museum P1947 record provides a rights-documented image source for subsequent authorized image ingestion.
 
 The published plate describes the visual reference, but this is not yet a stroke-level expert annotation or a quantitative validation. The next renderer stage must use a rights-cleared crop and distinguish visible ink shape from the hidden brush trajectory.
+
+
+### Rights-aware IIIF retrieval for the first Kaishu exemplar
+
+The repository now includes `agents.fetch_iiif_album`, a small standard-library downloader for the National Palace Museum's P1947 *Song Rubbing of the Duobao Pagoda Stele*. It reads the museum's IIIF manifest, extracts canvas image services from Presentation API v2 or v3 structures, downloads selected pages through the IIIF Image API, and writes both the original manifest and a `provenance.json` record. It does not crop the character, generate geometry, or infer a brush trajectory.
+
+The museum's catalogue page documents two image tiers: a 1-megapixel CC0 option and a 6-megapixel CC BY 4.0 option. The downloader records the CC BY attribution and requested service URLs; before redistributing a downloaded image or derived crop, verify the actual delivered dimensions/tier and retain the applicable attribution. The recommended attribution is:
+
+> Song Rubbing of the Duobao Pagoda Stele, National Palace Museum, Taipei, CC BY 4.0 @ www.npm.gov.tw
+
+Run from the repository root:
+
+```bash
+python -m agents.fetch_iiif_album --output-dir reference_sources/npm_p1947 --size full
+```
+
+To retrieve selected album pages only:
+
+```bash
+python -m agents.fetch_iiif_album --pages 1,2 --output-dir reference_sources/npm_p1947 --size full
+```
+
+The default manifest is the museum's P1947 IIIF endpoint. The downloader supports IIIF Presentation API v2 and v3 canvas structures and uses HTTPS for image-service requests. It saves `iiif_manifest.json`, page JPEGs, and `provenance.json` under the selected output directory.
+
+The museum's published transcription contains the phrase `有娠是生龍象之徵`, which supplies a textual anchor for locating the target glyph among the album leaves. The album comprises 25 image pages. The exact page containing the glyph still needs to be identified from the downloaded images; no page number or crop is assumed in code.
+
+This retrieval stage is not visual validation. After retrieval, page identification should combine the inscription's text sequence with visual inspection. Glyph isolation may use computer vision to propose a candidate region, but the final crop must be confirmed by a human reviewer. The annotation must distinguish (1) visible ink contour, (2) inferred stroke correspondence, and (3) hypothetical hidden brush motion. A rubbing records transferred ink traces and cannot directly reveal the original brush's full 3D movement or pressure history.
+
+Run the focused manifest parser tests:
+
+```bash
+python -m unittest discover -s tests -p "test_iiif_album_downloader.py" -v
+```
