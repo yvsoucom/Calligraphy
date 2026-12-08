@@ -18,6 +18,7 @@ from .svg_inspector import inspect_svg_file
 _TOKEN = re.compile(r"[AaCcHhLlMmQqSsTtVvZz]|[-+]?(?:\d*\.)?\d+(?:[eE][-+]?\d+)?")
 _ARITY = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "T": 2, "A": 7}
 _SUPPORTED_ELEMENTS = {"svg", "g", "defs", "metadata", "title", "desc", "namedview", "path"}
+_NON_PATH_GRAPHICS = {"circle", "ellipse", "image", "line", "polygon", "polyline", "rect", "text", "use"}
 
 
 
@@ -267,7 +268,7 @@ def analyze_svg_glyph(path: str | Path, curve_steps: int = 16, source_metadata: 
             records.append({"id":node.attrib.get("id"),"metrics":metrics,
                             "fill":node.attrib.get("fill"),"stroke":node.attrib.get("stroke"),
                             "transform":node.attrib.get("transform")})
-        elif tag not in _SUPPORTED_ELEMENTS:
+        elif tag in _NON_PATH_GRAPHICS:
             non_path_elements[tag]=non_path_elements.get(tag,0)+1
         if node.attrib.get("transform"):
             transforms.append({"element":tag,"value":node.attrib["transform"]})
