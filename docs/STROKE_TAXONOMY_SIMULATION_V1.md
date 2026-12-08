@@ -313,6 +313,19 @@ The command scans every `.svg` file in `reference_sources/commons_long_svg/`, jo
 
 This is an automatic **vector-geometry analysis stage**, not yet a validated image renderer. Transforms are reported but not applied, and non-path graphics such as polygons, rectangles, circles, and referenced elements are inventoried but not geometrically sampled. The analyzer does not treat path order as stroke order, nor does it claim that contour boundaries reveal pressure or brush motion. The next reconstruction stage must use the geometric observations as visual targets while keeping expert-informed brush-action hypotheses separate.
 
+Initial CI inventory of the six committed SVGs (glyph bounding-box width divided by height):
+
+| Script/reference | Aspect ratio | Sampled contour points |
+|---|---:|---:|
+| Kaishu — Kaicheng | 1.102638 | 5,144 |
+| Xingshu | 1.047068 | 10,150 |
+| Caoshu | 0.923575 | 2,978 |
+| Lishu — Feizhi Stele attribution | 1.190482 | 2,144 |
+| Lishu — Zhang Qian Stele alternate | 1.396878 | 1,830 |
+| Zhuanshu — Shuowen seal form | 0.618128 | 2,262 |
+
+These measurements are derived from the committed vector contours, not from a reconstruction of brush movement. In particular, the two clerical-script exemplars differ substantially in overall proportion; the implementation therefore retains them as separate reference traditions rather than averaging them into one generic Lishu template. The sampled-point count measures vector-path complexity at the selected sampling resolution; it is not a stroke count.
+
 Focused tests:
 
 ```bash
