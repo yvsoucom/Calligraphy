@@ -93,6 +93,7 @@ def style_realization_template(style: str, stroke_type: str) -> dict:
         "execution": None,
         "evidence_refs": [],
         "background_knowledge_refs": list(knowledge["source_refs"]),
+        "historical_models": [item["name"] for item in knowledge.get("tradition_variants", [])],
         "knowledge_status": knowledge["validation_status"],
         "style_brushwork_emphasis": list(knowledge["brushwork_emphasis"]),
         "confidence": None,
