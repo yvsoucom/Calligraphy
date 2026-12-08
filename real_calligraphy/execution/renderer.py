@@ -1,10 +1,8 @@
-"""Procedural brush-mark SVG renderer for semantic calligraphy plans.
+"""Procedural brush SVG renderer driven by semantic stroke topology.
 
-This is an explicitly provisional visualization backend. It creates new
-spatial marks from stroke semantics and qualitative brush-action knowledge;
-it never reads reference glyph contours or copies source geometry. Because
-semantic stroke order alone does not specify exact placement, the default
-layout is an exploratory composition, not a faithful character reconstruction.
+The renderer converts component-relative topological path constraints into
+fresh SVG paths and applies qualitative brush behavior. It does not trace
+reference glyph contours or use MOE animation tracks.
 """
 from __future__ import annotations
 
@@ -21,8 +19,6 @@ _CANVAS = 512
 _MARGIN = 62
 _BASE_WIDTH = 15.0
 
-# Broad action families. These define direction and gesture, not canonical
-# coordinates for any particular Chinese character.
 _GESTURES = {
     "dian": (0.30, 0.20, 0.70, 0.78, "point"),
     "heng": (0.12, 0.48, 0.88, 0.43, "line"),
@@ -56,25 +52,36 @@ _STYLE = {
 }
 
 
-def _unit_point(x: float, y: float) -> tuple[float, float]:
+def _to_canvas(x: float, y: float) -> tuple[float, float]:
     span = _CANVAS - 2 * _MARGIN
     return _MARGIN + x * span, _MARGIN + y * span
 
 
+def _topology_path(commands: list[tuple[str, tuple[float, ...]]]) -> str:
+    parts = []
+    for command, values in commands:
+        points = [_to_canvas(values[i], values[i + 1]) for i in range(0, len(values), 2)]
+        if command == "M":
+            parts.append(f"M {points[0][0]:.2f},{points[0][1]:.2f}")
+        elif command == "L":
+            parts.append(f"L {points[0][0]:.2f},{points[0][1]:.2f}")
+        elif command == "Q":
+            parts.append(
+                f"Q {points[0][0]:.2f},{points[0][1]:.2f} "
+                f"{points[1][0]:.2f},{points[1][1]:.2f}"
+            )
+    return " ".join(parts)
+
+
 def _gesture_path(stroke_id: str, style: str, rng: random.Random,
-                  anchor_x: float, anchor_y: float, scale_hint: float) -> tuple[str, tuple[float, float]]:
-    x1, y1, x2, y2, kind = _GESTURES.get(
-        stroke_id, _GESTURES["heng"]
-    )
+                  anchor_x: float, anchor_y: float, scale_hint: float) -> str:
+    x1, y1, x2, y2, kind = _GESTURES.get(stroke_id, _GESTURES["heng"])
     profile = _STYLE[style]
-    # Translate and scale the action around a procedurally selected anchor.
     scale = scale_hint * rng.uniform(0.96, 1.04)
-    dx, dy = x2 - x1, y2 - y1
-    sx, sy = anchor_x - (x1 + x2) * scale / 2, anchor_y - (y1 + y2) * scale / 2
-    a = (x1 * scale + sx, y1 * scale + sy)
-    b = (x2 * scale + sx, y2 * scale + sy)
-    ax, ay = _unit_point(*a)
-    bx, by = _unit_point(*b)
+    sx = anchor_x - (x1 + x2) * scale / 2
+    sy = anchor_y - (y1 + y2) * scale / 2
+    ax, ay = _to_canvas(x1 * scale + sx, y1 * scale + sy)
+    bx, by = _to_canvas(x2 * scale + sx, y2 * scale + sy)
     vx, vy = bx - ax, by - ay
     length = max(1.0, math.hypot(vx, vy))
     nx, ny = -vy / length, vx / length
@@ -82,112 +89,82 @@ def _gesture_path(stroke_id: str, style: str, rng: random.Random,
     if kind in ("turn", "turn_hook"):
         corner_x, corner_y = ax + vx * 0.76, ay + vy * 0.20
         if kind == "turn_hook":
-            hook_x = bx - vx * 0.16
-            hook_y = by - vy * 0.04
-            path = (
-                f"M {ax:.2f},{ay:.2f} L {corner_x:.2f},{ay:.2f} "
-                f"Q {bx:.2f},{ay:.2f} {bx:.2f},{corner_y:.2f} "
-                f"L {bx:.2f},{hook_y:.2f} Q {bx:.2f},{by:.2f} {hook_x:.2f},{by:.2f}"
-            )
-        else:
-            path = (
-                f"M {ax:.2f},{ay:.2f} L {corner_x:.2f},{ay:.2f} "
-                f"Q {bx:.2f},{ay:.2f} {bx:.2f},{corner_y:.2f} L {bx:.2f},{by:.2f}"
-            )
-    elif kind in ("curve", "hook"):
+            hook_x, hook_y = bx - vx * 0.16, by - vy * 0.04
+            return (f"M {ax:.2f},{ay:.2f} L {corner_x:.2f},{ay:.2f} "
+                    f"Q {bx:.2f},{ay:.2f} {bx:.2f},{corner_y:.2f} "
+                    f"L {bx:.2f},{hook_y:.2f} Q {bx:.2f},{by:.2f} {hook_x:.2f},{by:.2f}")
+        return (f"M {ax:.2f},{ay:.2f} L {corner_x:.2f},{ay:.2f} "
+                f"Q {bx:.2f},{ay:.2f} {bx:.2f},{corner_y:.2f} L {bx:.2f},{by:.2f}")
+    if kind == "curve":
         cx, cy = (ax + bx) / 2 + nx * bend, (ay + by) / 2 + ny * bend
-        if kind == "hook":
-            ex = bx - vx * 0.12 + nx * length * 0.10
-            ey = by - vy * 0.12 + ny * length * 0.10
-            path = f"M {ax:.2f},{ay:.2f} Q {cx:.2f},{cy:.2f} {bx:.2f},{by:.2f} Q {bx-vx*0.04:.2f},{by-vy*0.04:.2f} {ex:.2f},{ey:.2f}"
-        else:
-            path = f"M {ax:.2f},{ay:.2f} Q {cx:.2f},{cy:.2f} {bx:.2f},{by:.2f}"
-    elif kind == "fold":
-        mx, my = ax + vx * 0.62, ay + vy * 0.62
-        path = f"M {ax:.2f},{ay:.2f} L {mx:.2f},{my:.2f} Q {mx+nx*bend:.2f},{my+ny*bend:.2f} {bx:.2f},{by:.2f}"
-    else:
-        path = f"M {ax:.2f},{ay:.2f} L {bx:.2f},{by:.2f}"
-    return path, (ax, ay)
+        return f"M {ax:.2f},{ay:.2f} Q {cx:.2f},{cy:.2f} {bx:.2f},{by:.2f}"
+    return f"M {ax:.2f},{ay:.2f} L {bx:.2f},{by:.2f}"
 
 
-def render_brush_svg(
-    document: dict[str, Any],
-    *,
-    seed: int = 42,
-    background: str = "#f7f2e7",
-    ink: str = "#17130f",
-) -> dict[str, Any]:
-    """Render provisional brush marks from semantic strokes using generated paths.
-
-    The output is intentionally labelled an exploratory rendering. Exact
-    per-stroke character placement requires reviewed spatial annotations or
-    a stronger character-specific structural solver; it is not inferred from
-    reference geometry here.
-    """
+def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
+                     background: str = "#f7f2e7", ink: str = "#17130f") -> dict[str, Any]:
     validate_semantic_document(document)
     if not isinstance(seed, int):
         raise TypeError("seed must be an integer")
     for name, color in (("background", background), ("ink", ink)):
         if not isinstance(color, str) or not color.startswith("#") or len(color) not in (4, 7):
             raise ValueError(f"{name} must be a 3- or 6-digit hexadecimal color")
-
     style = document["style"]
     profile = _STYLE[style]
     rng = random.Random(seed)
-    count = len(document["strokes"])
     layout = compile_procedural_layout(document)
     paths = []
     for index, stroke in enumerate(document["strokes"]):
         stroke_id = normalize_stroke_type(stroke["stroke_type"])
         placement = layout["placements"][index]
-        # A small seeded perturbation surrounds the semantic region; it does
-        # not determine the region or imitate a reference trajectory.
-        anchor_x = max(0.08, min(0.92, placement["x"] + rng.uniform(-0.012, 0.012)))
-        anchor_y = max(0.08, min(0.92, placement["y"] + rng.uniform(-0.012, 0.012)))
-        path, start = _gesture_path(
-            stroke_id, style, rng, anchor_x, anchor_y, placement["scale"]
-        )
+        path_commands = placement.get("path_commands")
+        if path_commands:
+            path = _topology_path(path_commands)
+        else:
+            # Generic exploratory fallback for characters without a reviewed
+            # component topology grammar. It is never presented as a resolved glyph.
+            anchor_x = rng.uniform(0.25, 0.75)
+            anchor_y = rng.uniform(0.25, 0.75)
+            path = _gesture_path(stroke_id, style, rng, anchor_x, anchor_y, 0.30)
         role = str(stroke.get("role", "")).lower()
         principal = any(token in role for token in ("principal", "main", "主笔", "主横", "主竖"))
         width = _BASE_WIDTH * profile["width"] * (1.12 if principal else 1.0)
-        # Illustrative width variation, not a measured pressure trace.
-        width *= rng.uniform(0.90, 1.12)
-        opacity = rng.uniform(0.88, 0.98)
+        width *= rng.uniform(0.94, 1.06)
+        opacity = rng.uniform(0.90, 0.98)
         paths.append(
             f'<path d="{path}" fill="none" stroke="{ink}" '
             f'stroke-width="{width:.2f}" stroke-linecap="round" '
             f'stroke-linejoin="round" opacity="{opacity:.3f}"/>'
         )
-
     label = html.escape(document["character"])
     title = html.escape(f"{label} — {style} procedural brush study")
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_CANVAS} {_CANVAS}" '
-        f'role="img" aria-label="{title}">'
-        f'<title>{title}</title><rect width="100%" height="100%" fill="{background}"/>'
-        + "".join(paths)
-        + "</svg>"
+        f'role="img" aria-label="{title}"><title>{title}</title>'
+        f'<rect width="100%" height="100%" fill="{background}"/>'
+        + "".join(paths) + "</svg>"
     )
     return {
-        "renderer_version": "procedural-brush-svg-0.2",
+        "renderer_version": "procedural-brush-svg-0.3",
         "character": document["character"],
         "style": style,
         "seed": seed,
         "format": "svg",
         "svg": svg,
-        "stroke_mark_count": count,
+        "stroke_mark_count": len(document["strokes"]),
         "layout_method": layout["layout_status"],
         "layout_plan": layout,
-        "brush_model": "qualitative_round_brush_mark_with_style_specific_width_and_curve",
-        "generation_geometry_source": "procedural_traditional_knowledge_interpretation",
+        "brush_model": "qualitative_style_specific_brush_profile",
+        "generation_geometry_source": "procedural_topological_constraints",
         "reference_geometry_used": False,
         "author_coordinates_required": False,
-        "visual_status": "exploratory_brush_mark_study_not_character_faithful_reconstruction",
+        "visual_status": (
+            "topology_constrained_exploratory_rendering"
+            if layout["layout_status"] == "topology_constrained_component_layout"
+            else "exploratory_brush_mark_study_not_character_faithful_reconstruction"
+        ),
         "limitations": [
-            "semantic stroke order does not specify exact stroke placement",
             *layout["limitations"],
-            "semantic role regions are approximate and require expert validation",
-            "brush width variation is illustrative and not empirically calibrated",
-            "named-model and expert review are required before claiming faithful reconstruction",
+            "brush footprint and pressure remain qualitative, not physically calibrated",
         ],
     }
