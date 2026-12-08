@@ -36,8 +36,8 @@
     "render from notation",
     "compare with held-out exemplars and expert review"
   ],
-  "status": "IIIF_album_downloader_added; page retrieval and exact 龍 folio identification pending",
-  "warning": "The museum source and reuse terms are documented, and a IIIF downloader is available. The exact page containing 龍 still needs to be identified from the album. A rubbing is not the original brush-written surface. No authentic reconstruction is claimed.",
+  "status": "album_page_2_identified; full_resolution_page_download_and_glyph_crop_pending",
+  "warning": "Album page 2 has been identified visually from the inscription sequence. The full-resolution IIIF image and isolated glyph crop have not yet been downloaded or verified. A rubbing is not the original brush-written surface. No authentic reconstruction is claimed.",
   "selected_reference_candidate": {
     "source_id": "npm-song-duobao-pagoda-rubbing",
     "artist": "顏真卿",
@@ -45,7 +45,10 @@
     "collection": "National Palace Museum, Taipei",
     "source_url": "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=1947",
     "rights": "CC0 1M-pixel download or CC BY 4.0 6M-pixel download, as documented by the museum",
-    "status": "catalogue_verified; exact 龍 folio/crop and image ingestion pending"
+    "status": "album_page_2_identified_from_visual_preview; full_resolution_IIIF_download_and_glyph_crop_pending",
+    "album_page": 2,
+    "page_identification": "Visually confirmed on the Wikimedia-hosted preview of the NPM P1947 IIIF album: the left-hand inscription panel contains the sequence 有娠是生龍象之徵; 龍 is visible in that passage.",
+    "page_preview_url": "https://commons.wikimedia.org/wiki/File:NPM-%E6%95%85%E5%B8%96000019_%E5%AE%8B%E6%8B%93%E5%A4%9A%E5%AF%B6%E4%BD%9B%E5%A1%94%E7%A2%91_%E5%86%8A.pdf"
   },
   "iiif_source": {
     "manifest_url": "https://digitalarchive.npm.gov.tw/opendata/Integrate/GetJson?cid=1947&dept=P&imageName=",
@@ -56,6 +59,7 @@
     "selected_page_download_example": "python -m agents.fetch_iiif_album --pages 1,2 --output-dir reference_sources/npm_p1947 --size full",
     "attribution": "Song Rubbing of the Duobao Pagoda Stele, National Palace Museum, Taipei, CC BY 4.0 @ www.npm.gov.tw",
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
-    "caveat": "The museum also documents a CC0 1-megapixel tier. The downloader records the selected CC BY attribution and the actual requested IIIF service URL; verify the delivered image dimensions and rights tier before redistributing derived files."
+    "caveat": "The museum also documents a CC0 1-megapixel tier. The downloader records the selected CC BY attribution and the actual requested IIIF service URL; verify the delivered image dimensions and rights tier before redistributing derived files.",
+    "download_target_command": "python -m agents.fetch_iiif_album --pages 2 --output-dir reference_sources/npm_p1947 --size full"
   }
 }
