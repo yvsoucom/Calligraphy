@@ -299,3 +299,22 @@ python -m unittest discover -s tests -v
 ```
 
 This stage establishes a reproducible vector-reference inventory and conservative contour metadata. It is not yet a five-style brush reconstruction engine. The next stage is image/contour comparison against source exemplars, followed by script-specific semantic stroke models whose brush actions remain separately evidenced.
+
+
+### Automatic glyph geometry analysis
+
+After the SVG downloader has retrieved the reference files, the geometric inventory can be generated without manually inspecting each SVG:
+
+```bash
+python -m agents.analyze_calligraphy_references
+```
+
+The command scans every `.svg` file in `reference_sources/commons_long_svg/` and writes `artifacts/龍_reference_analysis.json`. It samples line, quadratic Bézier, and cubic Bézier path segments; records per-path bounds and sampled contour length; and reports unsupported arc commands and unapplied SVG transforms rather than silently treating them as exact geometry. The JSON output is intended for subsequent normalized contour comparison and style-conditioned reconstruction.
+
+This is an automatic **vector-geometry analysis stage**, not yet a validated image renderer. SVGs that use arc commands or transforms are explicitly flagged. The analyzer does not treat path order as stroke order, nor does it claim that contour boundaries reveal pressure or brush motion. The next reconstruction stage must use the geometric observations as visual targets while keeping expert-informed brush-action hypotheses separate.
+
+Focused tests:
+
+```bash
+python -m unittest discover -s tests -p "test_glyph_geometry.py" -v
+```
