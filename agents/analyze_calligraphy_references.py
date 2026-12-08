@@ -32,11 +32,15 @@ def main() -> int:
     print(f"Analysed {report['glyph_count']} SVG glyph files.")
     print(f"JSON report: {args.output}")
     for glyph in report["glyphs"]:
+        descriptor = glyph["shape_descriptor"]
+        style = glyph.get("source", {}).get("style", "unclassified")
         print(
-            f"- {glyph['file']}: {glyph['path_count']} paths; "
-            f"viewBox={glyph['viewBox']}; "
+            f"- {glyph['file']} [{style}]: {glyph['path_count']} paths; "
+            f"sampled_points={descriptor['sampled_point_count']}; "
+            f"aspect_ratio={descriptor['aspect_ratio']}; "
             f"unsupported={glyph['unsupported_path_commands']}"
         )
+    print(f"Pairwise contour comparisons: {len(report['pairwise_shape_comparison'])}")
     return 0
 
 
