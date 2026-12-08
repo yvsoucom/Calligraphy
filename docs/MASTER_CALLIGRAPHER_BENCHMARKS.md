@@ -189,3 +189,29 @@ The acquisition utility is implemented and unit-tested. The source image itself
 has not yet been confirmed downloaded in this repository. Do not proceed to
 glyph crops or image-based evaluation until the manifest and image response
 have been inspected and their dimensions and page count verified.
+
+
+## He Shaoji benchmark: first annotation and renderer integration
+
+The user-supplied Smithsonian image has now been inspected. See
+`docs/HE_SHAOJI_BENCHMARK_ANNOTATION.md` for source evidence, coarse region
+boxes, image measurements, rights handling, and limitations.
+
+Added:
+- `reference_data/master_calligraphers/he_shaoji_kong_zhou_image_annotations.json`
+- `reference_data/master_calligraphers/he_shaoji_kong_zhou_render_profile.json`
+- `real_calligraphy/execution/master_profiles.py`
+
+The renderer accepts
+`render_brush_svg(document, master_profile_id="he_shaoji_kong_zhou")` for
+semantic documents whose script is `lishu`. It applies bounded qualitative
+visual controls for line weight, horizontal emphasis, diagonal width, rightward
+slant, ink wash, and turn response. A wrong-script profile is rejected. No
+reference image contour or crop coordinate is used to construct generated paths.
+
+This is a first experimental profile, not yet an optimized style model. The
+eight right-column image regions have coarse bounds and intentionally unset
+transcriptions. Until a glyph is transcribed, tightly cropped, and paired with
+reviewed Lishu semantic notation for the same character, automated image
+optimization would compare unlike forms and would not be valid. Candidate
+search and parameter acceptance therefore remain pending those prerequisites.
