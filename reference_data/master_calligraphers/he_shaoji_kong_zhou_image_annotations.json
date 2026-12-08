@@ -1,0 +1,139 @@
+{
+  "schema_version": "master-reference-annotation-0.1",
+  "benchmark_id": "lishu_he_shaoji_kong_zhou_stele_1860",
+  "source": {
+    "institution": "Smithsonian National Museum of Asian Art, Freer Gallery of Art Collection",
+    "accession": "F1982.7",
+    "image_identifier": "FS-8068_20",
+    "supplied_filename": "FS-8068_20.webp",
+    "dimensions_px": [
+      733,
+      2048
+    ],
+    "sha256": "97ba8f78cfb8204e12af93a325498f12a4e157b73daaaf56fdb1c18fe88f6a92",
+    "source_url": "https://asia.si.edu/explore-art-culture/collections/search/edanmdm:fsg_F1982.7/",
+    "rights": "Usage Conditions Apply; do not redistribute the image or derived crops without checking Smithsonian terms and permissions."
+  },
+  "annotation_policy": {
+    "coordinate_system": "pixel coordinates in supplied 733x2048 image; origin top-left",
+    "boxes": "coarse manually selected glyph-region boxes, not exact ink segmentation",
+    "character_transcription": "unset pending expert transcription; do not infer identity from crop index",
+    "stroke_order": "not annotated",
+    "brush_centerline": "not annotated",
+    "pressure_or_speed": "not measured",
+    "role": "independent visual evaluation only; never use boxes as generation paths or coordinate templates"
+  },
+  "glyph_regions": [
+    {
+      "id": "right_column_r1",
+      "ordinal": 1,
+      "bbox_xyxy": [
+        485,
+        105,
+        690,
+        285
+      ],
+      "transcription": null,
+      "status": "coarse_region_selected_transcription_pending"
+    },
+    {
+      "id": "right_column_r2",
+      "ordinal": 2,
+      "bbox_xyxy": [
+        485,
+        350,
+        690,
+        530
+      ],
+      "transcription": null,
+      "status": "coarse_region_selected_transcription_pending"
+    },
+    {
+      "id": "right_column_r3",
+      "ordinal": 3,
+      "bbox_xyxy": [
+        480,
+        565,
+        690,
+        745
+      ],
+      "transcription": null,
+      "status": "coarse_region_selected_transcription_pending"
+    },
+    {
+      "id": "right_column_r4",
+      "ordinal": 4,
+      "bbox_xyxy": [
+        480,
+        780,
+        690,
+        960
+      ],
+      "transcription": null,
+      "status": "coarse_region_selected_transcription_pending"
+    },
+    {
+      "id": "right_column_r5",
+      "ordinal": 5,
+      "bbox_xyxy": [
+        480,
+        995,
+        690,
+        1180
+      ],
+      "transcription": null,
+      "status": "coarse_region_selected_transcription_pending"
+    },
+    {
+      "id": "right_column_r6",
+      "ordinal": 6,
+      "bbox_xyxy": [
+        480,
+        1225,
+        690,
+        1410
+      ],
+      "transcription": null,
+      "status": "coarse_region_selected_transcription_pending"
+    },
+    {
+      "id": "right_column_r7",
+      "ordinal": 7,
+      "bbox_xyxy": [
+        488,
+        1490,
+        681,
+        1680
+      ],
+      "transcription": null,
+      "status": "coarse_region_selected_transcription_pending"
+    },
+    {
+      "id": "right_column_r8",
+      "ordinal": 8,
+      "bbox_xyxy": [
+        487,
+        1740,
+        680,
+        1930
+      ],
+      "transcription": null,
+      "status": "coarse_region_selected_transcription_pending"
+    }
+  ],
+  "image_level_observations": [
+    {
+      "feature": "visual_style",
+      "observation": "Bold dense strokes, emphatic horizontal forms, elongated diagonals, occasional heavy accents and irregular ink edges.",
+      "evidence": "visual inspection and Smithsonian curatorial description",
+      "confidence": "high"
+    },
+    {
+      "feature": "ink_coverage",
+      "observation": "Dark-pixel fraction within coarse selected boxes ranges approximately 0.226 to 0.329 at grayscale threshold 90.",
+      "evidence": "pixel measurement of supplied image",
+      "confidence": "medium",
+      "limitation": "Not physical ink density or brush pressure."
+    }
+  ]
+}
