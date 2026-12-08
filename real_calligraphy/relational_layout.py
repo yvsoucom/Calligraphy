@@ -106,9 +106,15 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
         bounds = _component_bounds(component_index, len(component_ids)) if explicit_links else (0.08, 0.16, 0.92, 0.84)
         role = str(stroke.get("role") or "")
         path = _pattern_path(pattern, role, bounds)
+        component_center = (
+            (component_index + 0.5) / len(component_ids)
+            if explicit_links and component_ids else 0.50
+        )
         if path:
             pattern_count += 1
             placements.append({
+                "x": component_center,
+                "y": 0.50,
                 "component_id": component_id,
                 "component_pattern": pattern,
                 "structural_role": role,
@@ -117,22 +123,65 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
                 "confidence": "provisional",
             })
         else:
-            unresolved.append(f"stroke_{index + 1}_topological_path:{role or 'unspecified'}")
-            placements.append({
-                "component_id": component_id,
-                "component_pattern": pattern,
-                "structural_role": role,
-                "path_commands": None,
-                "basis": "unresolved_topological_path",
-                "confidence": "unresolved",
-            })
+            if explicit_links:
+                placements.append({
+                    "x": component_center,
+                    "y": 0.50,
+                    "component_id": component_id,
+                    "component_pattern": pattern,
+                    "structural_role": role,
+                    "path_commands": None,
+                    "basis": "explicit_component_order_without_topology_pattern",
+                    "confidence": "moderate",
+                })
+            else:
+                tokens = set(role.lower().replace("-", "_").split("_"))
+                horizontal = (
+                    0.22 if tokens & {"left", "upper_left"}
+                    else 0.78 if tokens & {"right", "upper_right"}
+                    else 0.50
+                )
+                vertical = (
+                    0.24 if tokens & {"upper", "top", "head"}
+                    else 0.76 if tokens & {"lower", "bottom", "foot"}
+                    else 0.50
+                )
+                has_region = bool(tokens & {
+                    "left", "right", "upper", "lower", "top", "bottom",
+                    "head", "foot", "middle", "center",
+                })
+                if has_region:
+                    placements.append({
+                        "x": horizontal,
+                        "y": vertical,
+                        "component_id": component_id,
+                        "component_pattern": pattern,
+                        "structural_role": role,
+                        "path_commands": None,
+                        "basis": "semantic_role_region_only",
+                        "confidence": "low",
+                    })
+                else:
+                    unresolved.append(f"stroke_{index + 1}_placement")
+                    placements.append({
+                        "x": 0.50, "y": 0.50,
+                        "component_id": component_id,
+                        "component_pattern": pattern,
+                        "structural_role": role,
+                        "path_commands": None,
+                        "basis": "unresolved_topological_path",
+                        "confidence": "very_low",
+                    })
 
     complete = explicit_links and pattern_count == len(strokes) and not unresolved
-    status = (
-        "topology_constrained_component_layout"
-        if complete and relation in ("left_right", "left-right", "左右")
-        else "partial_layout_with_explicit_uncertainty"
-    )
+    if complete and relation in ("left_right", "left-right", "左右"):
+        status = "topology_constrained_component_layout"
+    elif explicit_links and relation in ("left_right", "left-right", "左右"):
+        status = "relational_layout_from_explicit_component_links"
+    elif not explicit_links and not unresolved:
+        status = "provisional_layout_from_semantic_role_regions"
+    else:
+        status = "partial_layout_with_explicit_uncertainty"
     return {
         "layout_version": "semantic-topology-layout-0.3",
         "character": character,
