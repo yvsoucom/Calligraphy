@@ -1,0 +1,467 @@
+{
+  "character": "龍",
+  "unicode": "U+9F8D",
+  "source_host": "Wikimedia Commons",
+  "user_agent": "CWSR-reference-research/1.1 (https://github.com/yvsoucom/Calligraphy; academic reference-glyph research)",
+  "interpretation_warning": "Historical pen trajectories, stroke order, pressure, speed, or brush-tip orientation.",
+  "downloads": [
+    {
+      "style": "kaishu",
+      "style_name_zh": "楷書",
+      "filename": "龍-kai-Kaicheng.svg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:龍-kai-Kaicheng.svg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/龍-kai-Kaicheng.svg",
+      "reference_tradition": "Kaicheng Stone Classics regular script",
+      "license": "Public domain, as stated on the Commons file page",
+      "evidence_status": "commons_catalogued_vector_glyph",
+      "local_file": "/Users/huanglican/var/vscode/python/Calligraphy/reference_sources/commons_long_svg/龍-kai-Kaicheng.svg",
+      "bytes": 19400,
+      "sha256": "7e0345256d12dc7107aa9eea741f423b335a37ac2e8d494cbf13341fd1bcbb17",
+      "svg_viewBox": "0 0 79.374998 79.375",
+      "svg_width": 300.0,
+      "svg_height": 300.0,
+      "path_element_count": 1,
+      "svg_inspection": {
+        "valid_svg_xml": true,
+        "root_attributes": {
+          "width": "300",
+          "height": "300",
+          "viewBox": "0 0 79.374998 79.375",
+          "version": "1.1",
+          "id": "svg1",
+          "{http://www.w3.org/XML/1998/namespace}space": "preserve",
+          "{http://www.inkscape.org/namespaces/inkscape}version": "1.4.3 (0d15f75, 2025-12-25)",
+          "{http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd}docname": "龍-kcsj.svg"
+        },
+        "width": 300.0,
+        "height": 300.0,
+        "viewBox": "0 0 79.374998 79.375",
+        "viewBox_numbers": [
+          0.0,
+          0.0,
+          79.374998,
+          79.375
+        ],
+        "element_counts": {
+          "svg": 1,
+          "namedview": 1,
+          "defs": 1,
+          "g": 1,
+          "path": 1
+        },
+        "path_count": 1,
+        "paths": [
+          {
+            "data_characters": 18080,
+            "command_count": 33,
+            "command_histogram": {
+              "C": 2,
+              "M": 6,
+              "Z": 1,
+              "c": 11,
+              "l": 4,
+              "m": 2,
+              "z": 7
+            },
+            "fill": null,
+            "stroke": null,
+            "transform": null
+          }
+        ],
+        "interpretation": {
+          "observed_data": "vector contour/path representation",
+          "brush_trajectory_inferred": false,
+          "stroke_order_inferred": false,
+          "pressure_inferred": false
+        }
+      },
+      "download_status": "downloaded_validated_and_inspected"
+    },
+    {
+      "style": "xingshu",
+      "style_name_zh": "行書",
+      "filename": "龍-xingshu.svg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:龍-xingshu.svg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/龍-xingshu.svg",
+      "reference_tradition": "Semi-cursive Xingshu",
+      "license": "Public domain, as stated on the Commons file page",
+      "evidence_status": "commons_catalogued_vector_glyph",
+      "local_file": "/Users/huanglican/var/vscode/python/Calligraphy/reference_sources/commons_long_svg/龍-xingshu.svg",
+      "bytes": 36031,
+      "sha256": "c6eb93d2e9956bb926a975bdeb2e4a158969fea5141c72850e9bb146497a0c3e",
+      "svg_viewBox": "0 0 79.374998 79.375",
+      "svg_width": 300.0,
+      "svg_height": 300.0,
+      "path_element_count": 1,
+      "svg_inspection": {
+        "valid_svg_xml": true,
+        "root_attributes": {
+          "width": "300",
+          "height": "300",
+          "viewBox": "0 0 79.374998 79.375",
+          "version": "1.1",
+          "id": "svg1",
+          "{http://www.w3.org/XML/1998/namespace}space": "preserve",
+          "{http://www.inkscape.org/namespaces/inkscape}version": "1.4.3 (0d15f75, 2025-12-25)",
+          "{http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd}docname": "龍-xingshu.svg"
+        },
+        "width": 300.0,
+        "height": 300.0,
+        "viewBox": "0 0 79.374998 79.375",
+        "viewBox_numbers": [
+          0.0,
+          0.0,
+          79.374998,
+          79.375
+        ],
+        "element_counts": {
+          "svg": 1,
+          "namedview": 1,
+          "defs": 1,
+          "g": 1,
+          "path": 1
+        },
+        "path_count": 1,
+        "paths": [
+          {
+            "data_characters": 34708,
+            "command_count": 322,
+            "command_histogram": {
+              "C": 4,
+              "L": 1,
+              "M": 34,
+              "c": 108,
+              "l": 4,
+              "m": 68,
+              "v": 1,
+              "z": 102
+            },
+            "fill": null,
+            "stroke": null,
+            "transform": null
+          }
+        ],
+        "interpretation": {
+          "observed_data": "vector contour/path representation",
+          "brush_trajectory_inferred": false,
+          "stroke_order_inferred": false,
+          "pressure_inferred": false
+        }
+      },
+      "download_status": "downloaded_validated_and_inspected"
+    },
+    {
+      "style": "caoshu",
+      "style_name_zh": "草書",
+      "filename": "龍-caoshu.svg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:龍-caoshu.svg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/龍-caoshu.svg",
+      "reference_tradition": "Cursive Caoshu",
+      "license": "Public domain, as stated on the Commons file page",
+      "evidence_status": "commons_catalogued_vector_glyph",
+      "caveat": "The Commons file is listed at 64 by 64 nominal dimensions; inspect its viewBox and path detail before using it for fine contour analysis.",
+      "local_file": "/Users/huanglican/var/vscode/python/Calligraphy/reference_sources/commons_long_svg/龍-caoshu.svg",
+      "bytes": 11332,
+      "sha256": "1b3af3e406db47487adc787e0c077090f48a89cade45096586782b6f13617720",
+      "svg_viewBox": null,
+      "svg_width": 64.0,
+      "svg_height": 64.0,
+      "path_element_count": 3,
+      "svg_inspection": {
+        "valid_svg_xml": true,
+        "root_attributes": {
+          "version": "1.1",
+          "width": "64",
+          "height": "64",
+          "id": "svg3138"
+        },
+        "width": 64.0,
+        "height": 64.0,
+        "viewBox": null,
+        "viewBox_numbers": null,
+        "element_counts": {
+          "svg": 1,
+          "metadata": 1,
+          "RDF": 1,
+          "Work": 1,
+          "format": 1,
+          "type": 1,
+          "title": 1,
+          "defs": 1,
+          "path": 3
+        },
+        "path_count": 3,
+        "paths": [
+          {
+            "data_characters": 3389,
+            "command_count": 29,
+            "command_histogram": {
+              "C": 9,
+              "L": 1,
+              "M": 4,
+              "c": 10,
+              "l": 1,
+              "z": 4
+            },
+            "fill": null,
+            "stroke": null,
+            "transform": null
+          },
+          {
+            "data_characters": 3613,
+            "command_count": 37,
+            "command_histogram": {
+              "C": 10,
+              "L": 1,
+              "M": 4,
+              "c": 13,
+              "l": 5,
+              "z": 4
+            },
+            "fill": null,
+            "stroke": null,
+            "transform": null
+          },
+          {
+            "data_characters": 3388,
+            "command_count": 36,
+            "command_histogram": {
+              "C": 11,
+              "L": 1,
+              "M": 5,
+              "c": 11,
+              "l": 3,
+              "z": 5
+            },
+            "fill": null,
+            "stroke": null,
+            "transform": null
+          }
+        ],
+        "interpretation": {
+          "observed_data": "vector contour/path representation",
+          "brush_trajectory_inferred": false,
+          "stroke_order_inferred": false,
+          "pressure_inferred": false
+        }
+      },
+      "download_status": "downloaded_validated_and_inspected"
+    },
+    {
+      "style": "lishu",
+      "style_name_zh": "隸書",
+      "filename": "龍-clerical-han.svg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:龍-clerical-han.svg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/龍-clerical-han.svg",
+      "reference_tradition": "Han clerical script; Commons file metadata identifies 肥致碑 as its source exemplar",
+      "license": "Public domain, as stated on the Commons file page",
+      "evidence_status": "commons_catalogued_vector_tracing_from_named_han_inscription",
+      "caveat": "A modern SVG tracing of a glyph attributed to the Feizhi Stele (肥致碑), not the original inscription image. The Zhang Qian Stele SVG is retained as a separate alternate exemplar.",
+      "local_file": "/Users/huanglican/var/vscode/python/Calligraphy/reference_sources/commons_long_svg/龍-clerical-han.svg",
+      "bytes": 8180,
+      "sha256": "cb8f2730485c0f7693b2ab1b1b9c72073432cc54a58d1ee968f0e3bc2b937ab6",
+      "svg_viewBox": "0 0 79.374998 79.375",
+      "svg_width": 300.0,
+      "svg_height": 300.0,
+      "path_element_count": 1,
+      "svg_inspection": {
+        "valid_svg_xml": true,
+        "root_attributes": {
+          "width": "300",
+          "height": "300",
+          "viewBox": "0 0 79.374998 79.375",
+          "version": "1.1",
+          "id": "svg1",
+          "{http://www.w3.org/XML/1998/namespace}space": "preserve"
+        },
+        "width": 300.0,
+        "height": 300.0,
+        "viewBox": "0 0 79.374998 79.375",
+        "viewBox_numbers": [
+          0.0,
+          0.0,
+          79.374998,
+          79.375
+        ],
+        "element_counts": {
+          "svg": 1,
+          "defs": 1,
+          "g": 1,
+          "path": 1
+        },
+        "path_count": 1,
+        "paths": [
+          {
+            "data_characters": 7719,
+            "command_count": 44,
+            "command_histogram": {
+              "C": 1,
+              "M": 6,
+              "c": 15,
+              "h": 1,
+              "l": 5,
+              "m": 5,
+              "z": 11
+            },
+            "fill": null,
+            "stroke": null,
+            "transform": null
+          }
+        ],
+        "interpretation": {
+          "observed_data": "vector contour/path representation",
+          "brush_trajectory_inferred": false,
+          "stroke_order_inferred": false,
+          "pressure_inferred": false
+        }
+      },
+      "download_status": "downloaded_validated_and_inspected"
+    },
+    {
+      "style": "lishu_alternate",
+      "style_name_zh": "隸書（張遷碑參照）",
+      "filename": "龍 張遷碑.svg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:龍_張遷碑.svg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/龍_張遷碑.svg",
+      "reference_tradition": "Zhang Qian Stele (張遷碑) clerical script",
+      "license": "CC0 1.0, as stated on the Commons file page",
+      "evidence_status": "commons_catalogued_vector_tracing",
+      "caveat": "A modern vector tracing of a historical stele glyph, not the original inscription image; keep as an alternate comparison, not the sole Lishu reference.",
+      "local_file": "/Users/huanglican/var/vscode/python/Calligraphy/reference_sources/commons_long_svg/龍 張遷碑.svg",
+      "bytes": 7883,
+      "sha256": "73459016ba2acf24146025df74ffa921c09a0b4855f0d64dd4bd5f28ed3be8bd",
+      "svg_viewBox": "0 0 158.75 158.75",
+      "svg_width": 600.0,
+      "svg_height": 600.0,
+      "path_element_count": 1,
+      "svg_inspection": {
+        "valid_svg_xml": true,
+        "root_attributes": {
+          "width": "600",
+          "height": "600",
+          "viewBox": "0 0 158.75 158.75",
+          "version": "1.1",
+          "id": "svg1",
+          "{http://www.w3.org/XML/1998/namespace}space": "preserve",
+          "{http://www.inkscape.org/namespaces/inkscape}version": "1.4.3 (0d15f75, 2025-12-25)",
+          "{http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd}docname": "龍 張遷碑.svg"
+        },
+        "width": 600.0,
+        "height": 600.0,
+        "viewBox": "0 0 158.75 158.75",
+        "viewBox_numbers": [
+          0.0,
+          0.0,
+          158.75,
+          158.75
+        ],
+        "element_counts": {
+          "svg": 1,
+          "namedview": 1,
+          "defs": 1,
+          "g": 1,
+          "path": 1
+        },
+        "path_count": 1,
+        "paths": [
+          {
+            "data_characters": 6562,
+            "command_count": 33,
+            "command_histogram": {
+              "C": 1,
+              "M": 3,
+              "Z": 1,
+              "c": 11,
+              "l": 1,
+              "m": 7,
+              "z": 9
+            },
+            "fill": null,
+            "stroke": null,
+            "transform": null
+          }
+        ],
+        "interpretation": {
+          "observed_data": "vector contour/path representation",
+          "brush_trajectory_inferred": false,
+          "stroke_order_inferred": false,
+          "pressure_inferred": false
+        }
+      },
+      "download_status": "downloaded_validated_and_inspected"
+    },
+    {
+      "style": "zhuanshu",
+      "style_name_zh": "篆書",
+      "filename": "龍-seal.svg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:龍-seal.svg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/龍-seal.svg",
+      "reference_tradition": "Shuowen seal script",
+      "license": "Public domain, as stated on the Commons file page",
+      "evidence_status": "commons_catalogued_vector_glyph",
+      "local_file": "/Users/huanglican/var/vscode/python/Calligraphy/reference_sources/commons_long_svg/龍-seal.svg",
+      "bytes": 9079,
+      "sha256": "89977b93f83432c19fe897b55a73155ff8c0a8bad7f7cb797867552f35fbbc54",
+      "svg_viewBox": "0 0 300 300",
+      "svg_width": 300.0,
+      "svg_height": 300.0,
+      "path_element_count": 1,
+      "svg_inspection": {
+        "valid_svg_xml": true,
+        "root_attributes": {
+          "viewBox": "0 0 300 300",
+          "height": "300",
+          "width": "300",
+          "id": "svg206",
+          "version": "1.1"
+        },
+        "width": 300.0,
+        "height": 300.0,
+        "viewBox": "0 0 300 300",
+        "viewBox_numbers": [
+          0.0,
+          0.0,
+          300.0,
+          300.0
+        ],
+        "element_counts": {
+          "svg": 1,
+          "metadata": 1,
+          "RDF": 1,
+          "Work": 1,
+          "format": 1,
+          "type": 1,
+          "title": 1,
+          "defs": 1,
+          "path": 1
+        },
+        "path_count": 1,
+        "paths": [
+          {
+            "data_characters": 8281,
+            "command_count": 58,
+            "command_histogram": {
+              "M": 2,
+              "c": 23,
+              "h": 4,
+              "l": 19,
+              "m": 3,
+              "v": 2,
+              "z": 5
+            },
+            "fill": null,
+            "stroke": null,
+            "transform": null
+          }
+        ],
+        "interpretation": {
+          "observed_data": "vector contour/path representation",
+          "brush_trajectory_inferred": false,
+          "stroke_order_inferred": false,
+          "pressure_inferred": false
+        }
+      },
+      "download_status": "downloaded_validated_and_inspected"
+    }
+  ]
+}
