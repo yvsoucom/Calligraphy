@@ -163,3 +163,29 @@ python -m unittest discover -s tests -p "test_brush_dynamics.py" -v
 ```
 
 This is an executable qualitative brush-action simulation, not yet a validated visual reconstruction of any historical calligrapher. Image rendering and exemplar-based image comparison remain separate stages.
+
+
+## Character-level semantic analysis (first reviewed record: 龍)
+
+The new `real_calligraphy.character` package exposes `analyze_character(character, style, tradition=None)`. It retrieves a sourced character record, builds the semantic stroke sequence, and produces a semantic notation document ready for the brush-dynamics engine. The author supplies only the character and script selection; the character's stroke sequence is retrieved from the knowledge record. No coordinates, grid, triangulation, or trajectory are requested.
+
+The first record is traditional `龍` (U+9F8D), with 16 strokes. Its stroke sequence is based on the Taiwan Ministry of Education standard stroke-order learning reference. The component description is deliberately cautious: available references differ in how they describe the character's internal composition, so the record does not force a simplistic left-right decomposition. The record is explicitly marked as requiring expert review of the component model.
+
+Example:
+
+```python
+from real_calligraphy.character import analyze_character
+from real_calligraphy.execution import simulate_brush_dynamics
+
+analysis = analyze_character("龍", "kaishu", tradition="唐楷")
+simulation = simulate_brush_dynamics(analysis["semantic_document"])
+print(analysis["stroke_count"], len(simulation["strokes"]))
+```
+
+Run:
+
+```bash
+python -m unittest discover -s tests -p "test_character_analysis.py" -v
+```
+
+This stage performs character lookup, stroke-order retrieval, semantic decomposition, and brush-action simulation. It does **not** yet produce a calligraphic image. Visual reconstruction must not be claimed until an internal geometry inference/rendering backend exists and its output has been compared with an identified exemplar. The National Palace Museum's digitized *Song Rubbing of the Duobao Pagoda Stele* record is a candidate reference source; its page identifies CC BY 4.0 image downloads. The exact character crop and image edition must still be selected and recorded before benchmarking.
