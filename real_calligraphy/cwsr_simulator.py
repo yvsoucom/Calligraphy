@@ -14,6 +14,8 @@ import math
 from typing import Dict, Iterable, List, Sequence, Tuple
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 
+from .stroke_types import normalize_stroke_type
+
 Point = Tuple[float, float]
 
 STYLE_PROFILES: Dict[str, dict] = {
@@ -47,6 +49,30 @@ def _xy(point: Sequence[float], size: int, margin: float) -> Point:
 
 
 def _raw_points(stroke: dict, size: int, margin: float) -> List[Point]:
+    # Knowledge-first documents may provide a direct trajectory. This path is
+    # independent of the legacy 1..9 row/column notation and needs no grid.
+    trajectory = stroke.get("trajectory") or stroke.get("path_points")
+    if trajectory is not None:
+        if not isinstance(trajectory, (list, tuple)) or len(trajectory) < 2:
+            raise ValueError("trajectory must contain at least two points")
+        coordinate_space = stroke.get("coordinate_space", "normalized")
+        points: List[Point] = []
+        for point in trajectory:
+            if not isinstance(point, (list, tuple)) or len(point) != 2:
+                raise ValueError("trajectory points must be (x, y) pairs")
+            x, y = float(point[0]), float(point[1])
+            if not (math.isfinite(x) and math.isfinite(y)):
+                raise ValueError("trajectory coordinates must be finite")
+            if coordinate_space == "normalized":
+                if not (0.0 <= x <= 1.0 and 0.0 <= y <= 1.0):
+                    raise ValueError("normalized trajectory coordinates must be between 0 and 1")
+                usable = size - 2 * margin
+                x, y = margin + x * usable, margin + y * usable
+            elif coordinate_space != "canvas":
+                raise ValueError("coordinate_space must be 'normalized' or 'canvas'")
+            points.append((x, y))
+        return points
+
     segments = stroke.get("segments") or []
     if segments:
         pts = [_xy(segments[0]["start"], size, margin)]
@@ -59,7 +85,11 @@ def _raw_points(stroke: dict, size: int, margin: float) -> List[Point]:
         if math.dist(a, b) < 1.0:
             # A point stroke has a short directional trajectory inferred from its
             # semantic type; the direction remains explicitly recorded as inferred.
-            kind = str(stroke.get("stroke_type", stroke.get("type", "dian"))).lower()
+            raw_kind = stroke.get("stroke_type", stroke.get("type", "dian"))
+            try:
+                kind = normalize_stroke_type(raw_kind)
+            except (KeyError, ValueError):
+                kind = str(raw_kind).lower()
             vectors = {"dian": (0.34, 0.88), "longdian": (0.56, 0.72)}
             dx, dy = vectors.get(kind, (0.18, 0.82))
             a, b = (a[0] - dx * 12, a[1] - dy * 12), (b[0] + dx * 12, b[1] + dy * 12)
@@ -103,7 +133,11 @@ def simulate_stroke(stroke: dict, style: str, size: int = 1024,
     total = max(1e-6, sum(math.dist(center[i-1], center[i]) for i in range(1, len(center))))
     p0, pm, p1 = profile["pressure"]
     samples, travelled = [], 0.0
-    kind = str(stroke.get("stroke_type", stroke.get("type", ""))).lower()
+    raw_kind = stroke.get("stroke_type", stroke.get("type", ""))
+    try:
+        kind = normalize_stroke_type(raw_kind)
+    except (KeyError, ValueError):
+        kind = str(raw_kind).lower()
     for i, point in enumerate(center):
         if i:
             travelled += math.dist(center[i-1], point)
