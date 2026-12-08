@@ -1,23 +1,37 @@
-# Procedural brush SVG renderer (prototype)
+# Procedural brush SVG renderer
 
-`render_brush_svg(document, seed=42)` creates an SVG of brush marks from
-semantic stroke types. It does not read SVG references, raster glyphs, official
-stroke tracks, or copied contours.
+`render_brush_svg(document, seed=42)` creates a deterministic SVG from semantic
+stroke paths and component topology. It does not read reference SVGs, raster
+glyphs, official animation tracks, or copied contours.
 
-The renderer creates a new spatial realization using stroke gesture families,
-script-level qualitative brush profiles, and a deterministic organic
-dispersion heuristic. It does not require author-supplied coordinates or a
-character grid.
+## Artistic brush model (v0.5)
 
-## Important limitation
+The renderer now adds three coordinated visual controls:
 
-A semantic stroke sequence records stroke identity and order, but it does not
-by itself specify the exact location and relation of every stroke. The current
-placement heuristic therefore creates an exploratory brush-mark study, not a
-faithful or necessarily legible reconstruction of the requested character.
-It must not be described as an expert calligraphy reproduction.
+- **Pressure envelope:** entry taper, fuller stroke body, local width response
+  around turns, and release taper. Connected topology endpoints retain body
+  width where required for legibility.
+- **Ink wash:** a restrained per-stroke opacity gradient provides a denser
+  central ink body and lighter edges. Its variation is seeded and reproducible.
+- **Script-specific turn treatment:** Kaishu uses articulated square pauses;
+  Xingshu uses compressed flowing turns; Caoshu uses accelerated hooked
+  gestures; Lishu uses deliberate corners; Zhuanshu favors rounded continuity.
 
-The next renderer revision should replace generic dispersion with a
-character-specific relational layout solver based on reviewed component and
-stroke-role annotations, while continuing to generate all spatial paths
-independently of reference geometry.
+The centerline still comes from semantic topology and role constraints. The
+brush footprint is generated around that line; pressure changes ribbon width,
+while ink wash changes optical density. Seeded micro-variation prevents
+perfectly mechanical uniformity without changing the character's topology.
+
+## Evidence and limitations
+
+The five turn profiles are qualitative engineering interpretations of broad
+traditional brushwork principles. They are not universal rules for every
+school, historical model, or individual stroke. The pressure envelope and ink
+gradient are visual proxies, not measured force, ink concentration, brush
+moisture, paper absorption, or bristle physics. In particular, a darker turn
+or broader stroke should not be interpreted as a historical measurement.
+
+The renderer must be calibrated against named calligraphy exemplars and expert
+review before any claim of faithful historical reconstruction. Reference
+geometry remains an independent evaluation source and is not used to generate
+the paths.
