@@ -44,11 +44,11 @@ _GESTURES = {
 }
 
 _STYLE = {
-    "kaishu": {"width": 1.00, "curve": 0.12, "spread": 0.19, "finish": "articulated", "taper": 0.24},
-    "xingshu": {"width": 0.94, "curve": 0.22, "spread": 0.22, "finish": "flowing", "taper": 0.34},
-    "caoshu": {"width": 0.90, "curve": 0.30, "spread": 0.26, "finish": "gestural", "taper": 0.42},
-    "lishu": {"width": 1.08, "curve": 0.10, "spread": 0.18, "finish": "clerical", "taper": 0.18},
-    "zhuanshu": {"width": 0.88, "curve": 0.18, "spread": 0.16, "finish": "continuous", "taper": 0.14},
+    "kaishu": {"width": 1.00, "curve": 0.12, "spread": 0.19, "finish": "articulated", "taper": 0.24, "turn": "square_pause", "turn_gain": 0.12, "pressure": 0.16, "ink": 0.12},
+    "xingshu": {"width": 0.94, "curve": 0.22, "spread": 0.22, "finish": "flowing", "taper": 0.34, "turn": "compressed_flowing", "turn_gain": 0.20, "pressure": 0.23, "ink": 0.17},
+    "caoshu": {"width": 0.90, "curve": 0.30, "spread": 0.26, "finish": "gestural", "taper": 0.42, "turn": "accelerated_hook", "turn_gain": 0.24, "pressure": 0.29, "ink": 0.22},
+    "lishu": {"width": 1.08, "curve": 0.10, "spread": 0.18, "finish": "clerical", "taper": 0.18, "turn": "deliberate_corner", "turn_gain": 0.10, "pressure": 0.19, "ink": 0.13},
+    "zhuanshu": {"width": 0.88, "curve": 0.18, "spread": 0.16, "finish": "continuous", "taper": 0.14, "turn": "rounded_continuous", "turn_gain": 0.08, "pressure": 0.09, "ink": 0.10},
 }
 
 
@@ -106,20 +106,11 @@ def _sample_topology_path(
 
 
 def _brush_footprint(
-    points: list[tuple[float, float]],
-    *,
-    width: float,
-    style: str,
-    stroke_type: str,
-    seed: int,
-    connected_start: bool = False,
+    points: list[tuple[float, float]], *, width: float, style: str,
+    stroke_type: str, seed: int, connected_start: bool = False,
     connected_end: bool = False,
 ) -> str:
-    """Build a deterministic, tapered brush ribbon around a generated centerline.
-
-    This is a qualitative visual brush model, not a physical bristle simulation.
-    Connected endpoints retain body width so adjacent semantic strokes can join.
-    """
+    """Build a seeded brush ribbon with qualitative pressure and turn response."""
     if len(points) < 2:
         raise ValueError("a brush path requires at least two sampled points")
     profile = _STYLE[style]
@@ -130,29 +121,36 @@ def _brush_footprint(
         "dian": 1.18, "pie": 0.90, "na": 1.08,
         "heng_zhe_gou": 1.04, "shu_wan_gou": 1.02,
     }.get(stroke_type, 1.0)
-    left_side: list[tuple[float, float]] = []
-    right_side: list[tuple[float, float]] = []
+    left_side, right_side = [], []
     count = len(points)
     for index, (x, y) in enumerate(points):
-        before = points[max(0, index - 1)]
-        after = points[min(count - 1, index + 1)]
+        before, after = points[max(0, index - 1)], points[min(count - 1, index + 1)]
         dx, dy = after[0] - before[0], after[1] - before[1]
         length = max(1e-6, math.hypot(dx, dy))
         nx, ny = -dy / length, dx / length
         t = index / (count - 1)
-        envelope = 0.84 + 0.16 * math.sin(math.pi * t) ** 0.55
+        turn_score = 0.0
+        if 0 < index < count - 1:
+            incoming = (x - before[0], y - before[1])
+            outgoing = (after[0] - x, after[1] - y)
+            il, ol = max(1e-6, math.hypot(*incoming)), max(1e-6, math.hypot(*outgoing))
+            cosine = max(-1.0, min(1.0,
+                (incoming[0] * outgoing[0] + incoming[1] * outgoing[1]) / (il * ol)))
+            turn_score = (1.0 - cosine) / 2.0
+        envelope = 0.86 + 0.14 * math.sin(math.pi * t) ** 0.60
         if not connected_start:
-            envelope *= min(1.0, 0.16 + 0.84 * t / max(taper, 1e-3))
+            envelope *= min(1.0, 0.12 + 0.88 * t / max(taper, 1e-3))
         if not connected_end:
-            envelope *= min(1.0, 0.16 + 0.84 * (1.0 - t) / max(taper, 1e-3))
-        modulation = 1.0 + 0.045 * math.sin(2 * math.pi * t + phase)
-        half_width = width * stroke_factor * envelope * modulation / 2
+            envelope *= min(1.0, 0.12 + 0.88 * (1.0 - t) / max(taper, 1e-3))
+        pressure_wave = 1.0 + profile["pressure"] * (
+            0.45 * math.sin(math.pi * t) + 0.18 * math.sin(2 * math.pi * t + phase))
+        turn_pressure = 1.0 + profile["turn_gain"] * turn_score
+        texture = 1.0 + 0.025 * math.sin(2 * math.pi * t + phase)
+        half_width = width * stroke_factor * envelope * pressure_wave * turn_pressure * texture / 2
         left_side.append((x + nx * half_width, y + ny * half_width))
         right_side.append((x - nx * half_width, y - ny * half_width))
     outline = left_side + list(reversed(right_side))
-    return "M " + " L ".join(
-        f"{x:.2f},{y:.2f}" for x, y in outline
-    ) + " Z"
+    return "M " + " L ".join(f"{x:.2f},{y:.2f}" for x, y in outline) + " Z"
 
 
 def _gesture_path(stroke_id: str, style: str, rng: random.Random,
@@ -230,11 +228,21 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
             })
 
     paths = []
-    for item in prepared:
+    ink_defs = []
+    for index, item in enumerate(prepared):
         if "d" in item:
-            paths.append(
-                f'<path d="{item["d"]}" fill="{ink}" opacity="{item["opacity"]:.3f}"/>'
+            gradient_id = f"ink-wash-{index}"
+            ink_strength = profile["ink"]
+            middle = min(1.0, item["opacity"] + ink_strength * 0.12)
+            edge = max(0.45, item["opacity"] - ink_strength * 0.75)
+            ink_defs.append(
+                f'<linearGradient id="{gradient_id}" x1="0" y1="0" x2="1" y2="1">'
+                f'<stop offset="0" stop-color="{ink}" stop-opacity="{edge:.3f}"/>'
+                f'<stop offset="48%" stop-color="{ink}" stop-opacity="{middle:.3f}"/>'
+                f'<stop offset="100%" stop-color="{ink}" stop-opacity="{edge:.3f}"/>'
+                f'</linearGradient>'
             )
+            paths.append(f'<path d="{item["d"]}" fill="url(#{gradient_id})"/>')
         else:
             paths.append(
                 f'<path d="{item["centerline"]}" fill="none" stroke="{ink}" '
@@ -253,10 +261,11 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_CANVAS} {_CANVAS}" '
         f'role="img" aria-label="{title}"><title>{title}</title>'
         f'<rect width="100%" height="100%" fill="{background}"/>'
+        + "<defs>" + "".join(ink_defs) + "</defs>"
         + joins + "".join(paths) + "</svg>"
     )
     return {
-        "renderer_version": "procedural-brush-svg-0.4",
+        "renderer_version": "procedural-brush-svg-0.5",
         "character": document["character"],
         "style": style,
         "seed": seed,
@@ -265,7 +274,10 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         "stroke_mark_count": len(document["strokes"]),
         "layout_method": layout["layout_status"],
         "layout_plan": layout,
-        "brush_model": "qualitative_variable_width_brush_footprint",
+        "brush_model": "qualitative_pressure_modulated_brush_with_ink_wash",
+        "pressure_model": "entry_body_turn_exit_width_modulation",
+        "ink_model": "seeded_longitudinal_wash_gradient",
+        "turn_treatment": profile["turn"],
         "generation_geometry_source": "procedural_topological_constraints",
         "reference_geometry_used": False,
         "author_coordinates_required": False,
@@ -276,7 +288,7 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         ),
         "limitations": [
             *layout["limitations"],
-            "variable-width footprint and join pads are qualitative, not physically calibrated",
+            "pressure, turn response, and ink wash are qualitative visual controls, not physical measurements",
             "brush pressure, bristle spread, ink loading, and tip angle are not empirically calibrated",
         ],
     }
