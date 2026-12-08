@@ -1,0 +1,44 @@
+import unittest
+import xml.etree.ElementTree as ET
+
+from real_calligraphy.character.analyzer import analyze_character
+from real_calligraphy.execution.renderer import render_brush_svg
+
+
+class ProceduralBrushRendererTests(unittest.TestCase):
+    def test_svg_is_well_formed_and_marks_match_semantic_strokes(self):
+        document = analyze_character("龍", "kaishu", tradition="唐楷")["semantic_document"]
+        result = render_brush_svg(document, seed=23)
+        root = ET.fromstring(result["svg"])
+        self.assertEqual(root.tag, "{http://www.w3.org/2000/svg}svg")
+        self.assertEqual(result["stroke_mark_count"], len(document["strokes"]))
+        self.assertEqual(len(root.findall("{http://www.w3.org/2000/svg}path")),
+                         len(document["strokes"]))
+        self.assertFalse(result["reference_geometry_used"])
+        self.assertEqual(result["visual_status"],
+                         "exploratory_brush_mark_study_not_character_faithful_reconstruction")
+
+    def test_seed_reproducibility_and_variation(self):
+        document = analyze_character("龍", "kaishu", tradition="唐楷")["semantic_document"]
+        first = render_brush_svg(document, seed=1)["svg"]
+        same = render_brush_svg(document, seed=1)["svg"]
+        different = render_brush_svg(document, seed=2)["svg"]
+        self.assertEqual(first, same)
+        self.assertNotEqual(first, different)
+
+    def test_five_scripts_have_distinct_profiles(self):
+        document = analyze_character("龍", "kaishu", tradition="唐楷")["semantic_document"]
+        kaishu = render_brush_svg(document, seed=3)["svg"]
+        for style in ("xingshu", "caoshu", "lishu", "zhuanshu"):
+            altered = dict(document, style=style)
+            rendered = render_brush_svg(altered, seed=3)["svg"]
+            self.assertNotEqual(kaishu, rendered)
+
+    def test_invalid_color_rejected(self):
+        document = analyze_character("龍", "kaishu", tradition="唐楷")["semantic_document"]
+        with self.assertRaises(ValueError):
+            render_brush_svg(document, ink="black")
+
+
+if __name__ == "__main__":
+    unittest.main()
