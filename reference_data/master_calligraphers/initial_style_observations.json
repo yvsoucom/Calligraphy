@@ -84,46 +84,66 @@
       ]
     },
     {
-      "benchmark_id": "lishu_he_shaoji_zhangqian_interpretation",
+      "benchmark_id": "lishu_he_shaoji_kong_zhou_stele_1860",
       "artist": "He Shaoji",
-      "work": "Copying the Zhang Qian Stele",
+      "work": "Excerpt from the Kong Zhou Stele in clerical script",
       "script": "lishu",
       "observations": [
         {
-          "feature": "brush_centering",
-          "description": "centered-brush appearance across strokes",
-          "evidence": "National Palace Museum catalogue description",
+          "feature": "character_structure",
+          "description": "compact, squat, rectangular character forms; the inspected scroll also shows strong variation in the visual density and occupied area of individual characters",
+          "evidence": "Smithsonian catalogue description plus visual inspection of user-supplied image FS-8068_20.webp",
           "confidence": "high"
         },
         {
-          "feature": "ink",
-          "description": "dark, dense ink appearance",
-          "evidence": "National Palace Museum catalogue description",
+          "feature": "character_axis",
+          "description": "rightward slant in the structure of each character, identified by the museum as a hallmark of He Shaoji's personal clerical-script style",
+          "evidence": "Smithsonian curatorial description",
           "confidence": "high"
         },
         {
-          "feature": "stroke_variation",
-          "description": "controlled trembling/stippling quality, contributing to a powerful robust effect",
-          "evidence": "National Palace Museum catalogue description",
+          "feature": "stroke_proportion",
+          "description": "emphatic horizontal strokes and elongated diagonal strokes",
+          "evidence": "Smithsonian curatorial description and visible image",
           "confidence": "high"
         },
         {
-          "feature": "style_identity",
-          "description": "deliberate personal reinterpretation rather than faithful imitation of the Han stele",
-          "evidence": "National Palace Museum catalogue description",
+          "feature": "accent_and_ink_appearance",
+          "description": "occasional heavy accents and randomly spaced wet-ink blobs that intentionally evoke chipped, weathered stone",
+          "evidence": "Smithsonian curatorial description and visible image",
+          "confidence": "high"
+        },
+        {
+          "feature": "documented_brush_handling",
+          "description": "museum reports a tightly held perpendicular brush and suspended arm",
+          "evidence": "Smithsonian curatorial description; this is documented technique, not a measured trajectory or pressure trace",
           "confidence": "high"
         }
       ],
       "unknowns": [
-        "actual pressure trace",
-        "actual tremor frequency",
-        "brush moisture",
-        "paper absorption"
+        "exact stroke sequence for each visible character",
+        "measured pressure trace",
+        "measured brush speed",
+        "brush-tip angle at each stroke position",
+        "ink moisture and paper absorption values",
+        "historical brush trajectories"
       ],
       "source_urls": [
-        "https://digitalarchive.npm.gov.tw/Collection/Detail/17545?dep=P"
+        "https://asia.si.edu/explore-art-culture/collections/search/edanmdm:fsg_F1982.7/",
+        "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/clerical-script/kong-zhou-clerical/"
       ],
-      "rights_note": "NPM page offers 1-megapixel CC0 and 6-megapixel CC BY 4.0 image downloads; attribute the latter as specified by NPM."
+      "rights_note": "Smithsonian object record states 'Usage Conditions Apply' and warns of restrictions on reusing the media. Do not redistribute the image without checking the Smithsonian Terms of Use and applicable permissions.",
+      "image_observation": {
+        "supplied_filename": "FS-8068_20.webp",
+        "image_identifier": "FS-8068_20",
+        "dimensions_px": [
+          733,
+          2048
+        ],
+        "observation_status": "visually_inspected",
+        "repository_commit_status": "not_committed",
+        "note": "The source image is supplied in the conversation. Rights restrictions must be checked before repository redistribution."
+      }
     },
     {
       "benchmark_id": "zhuanshu_deng_shiru_eighteenth_century",
