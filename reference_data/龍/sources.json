@@ -4,6 +4,18 @@
   "purpose": "Reference discovery and provenance registry for five-script reconstruction.",
   "sources": [
     {
+      "id": "dpm-duobao-plate-page117",
+      "kind": "museum_published_exhibition_plate",
+      "url": "https://www.dpm.org.cn/Uploads/File/2022/02/21/u6213032c9c5fa.pdf#page=2",
+      "source_page": "https://www.dpm.org.cn/Uploads/File/2022/02/21/u6213032c9c5fa.pdf",
+      "author": "Wang Jiantao, Palace Museum exhibition review article",
+      "work": "Tang Yan Zhenqing Duobao Pagoda Stele, Northern Song rubbing, Palace Museum collection",
+      "page_reference": "Printed page 117; four-panel plate; lower-right panel includes the phrase 有娠是生龍象之徵",
+      "license": "Not established from the publication page",
+      "permitted_use": "Visual scholarly inspection and source verification only; do not redistribute or incorporate image crops until rights are confirmed.",
+      "limitations": "Published plate is a reproduction of a rubbing, not the original brush-written surface. The 龍 glyph is visible in context but has not been isolated as a standalone crop."
+    },
+    {
       "id": "npm-song-duobao-pagoda-rubbing",
       "kind": "museum_digitized_historical_rubbing",
       "url": "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=1947",
@@ -55,6 +67,12 @@
     "kaishu": {
       "url": "https://www.cidianwang.com/shufa/long7945_ks1.htm",
       "examples": [
+        {
+          "artist": "顏真卿",
+          "work": "多寶塔感應碑（北宋拓本，故宮博物院藏；published plate, page 117）",
+          "source_id": "dpm-duobao-plate-page117",
+          "note": "The lower-right panel contains the inscription phrase 有娠是生龍象之徵, allowing the 龍 glyph to be located in a documented Yan Zhenqing regular-script rubbing."
+        },
         {
           "artist": "顏真卿",
           "work": "多寶佛塔碑 / Song Rubbing of the Duobao Pagoda Stele",
