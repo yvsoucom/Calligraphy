@@ -8,6 +8,7 @@ from .catalog import (
     build_execution_guidance,
     get_brushwork_knowledge,
     get_script_knowledge,
+    get_stroke_variants,
     list_knowledge_sources,
 )
 
@@ -19,5 +20,6 @@ __all__ = [
     "build_execution_guidance",
     "get_brushwork_knowledge",
     "get_script_knowledge",
+    "get_stroke_variants",
     "list_knowledge_sources",
 ]
