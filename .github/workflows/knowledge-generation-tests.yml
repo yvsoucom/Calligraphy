@@ -22,3 +22,28 @@ jobs:
         run: python -m pip install Pillow
       - name: Run complete unit test suite
         run: python -m unittest discover -s tests -v
+      - name: Generate artistic Ming Kaishu preview
+        run: |
+          mkdir -p artifacts/previews
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from real_calligraphy.generation import generate_character
+
+          result = generate_character("明", "kaishu", seed=42, render=True)
+          preview = result["visual_rendering"]
+          Path("artifacts/previews/ming_kaishu_seed42.svg").write_text(
+              preview["svg"], encoding="utf-8"
+          )
+          metadata = {key: value for key, value in preview.items() if key != "svg"}
+          Path("artifacts/previews/ming_kaishu_seed42.json").write_text(
+              json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8"
+          )
+          PY
+      - name: Upload artistic calligraphy preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: calligraphy-artistic-preview-ming-kaishu
+          path: artifacts/previews/
+          if-no-files-found: error
+          retention-days: 30
