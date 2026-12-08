@@ -1,0 +1,131 @@
+# Master-calligrapher benchmark and iterative simulation plan
+
+## Objective
+
+Move from generic procedural brush rendering to evidence-backed, named-work
+simulation. The first objective is not to claim exact historical reconstruction.
+It is to produce a legible character whose structure and visible brushwork are
+measurably closer to a documented exemplar and whose remaining uncertainty is
+explicit.
+
+## First benchmark set
+
+The initial reference set deliberately uses collection records with identifiable
+artists, works, dates, and curatorial descriptions:
+
+| Script | Calligrapher / work | Initial benchmark purpose |
+|---|---|---|
+| 楷书 | 颜真卿《多宝塔碑》 | articulated structure, starts, endings, turns and hooks |
+| 行书 | 王羲之《兰亭序》, using a named later copy/rubbing | stroke connection, rhythm, spacing and flow |
+| 草书 | 孙过庭《书谱》 | joining, compression, rhythm and line-weight variation |
+| 隶书 | 何绍基《临张迁碑》 | centered brushwork, dark ink, controlled tremor, personal reinterpretation |
+| 篆书 | 邓石如篆书作品 | continuity, line consistency, transitions and proportion |
+
+The exact catalogue records and caveats are in
+`reference_data/master_calligraphers/benchmark_registry.json`.
+
+### Important source distinctions
+
+- The Smithsonian's Yan Zhenqing Duobao Pagoda item is a twentieth-century
+  rubbing of an inscription dated 752, not a live brush recording.
+- The original Wang Xizhi Orchid Pavilion manuscript is lost. A Tang copy,
+  later copy, or rubbing must be identified by its actual edition and lineage.
+- Sun Guoting's *Shupu* is a surviving manuscript held by the National Palace
+  Museum; its image documents the finished writing, not measured brush force.
+- He Shaoji's Zhang Qian Stele copy is explicitly described by the National
+  Palace Museum as his own reinterpretation, not a faithful reproduction.
+- Deng Shiru's Smithsonian record identifies a late-eighteenth-century seal
+  script work.
+
+These distinctions are part of the benchmark metadata, not optional footnotes.
+
+## Data acquisition and annotation
+
+For each benchmark work:
+
+1. Resolve the institution's high-resolution image or IIIF manifest.
+2. Record the object/accession identifier, image dimensions, edition/copy
+   lineage, source URL, retrieval date, rights statement, and checksum.
+3. Select a small set of characters that are actually visible in that work.
+   Do not assume that a requested character appears in a scroll.
+4. Obtain character crops from the source image while preserving the original
+   uncropped source and crop coordinates for audit.
+5. Annotate visible structure: component proportions, occupied area, balance,
+   stroke spacing, and neighboring-stroke relations.
+6. Annotate visible stroke appearance conservatively: width profile, edge
+   character, ink density, taper, corner shape, and connection/disconnection.
+7. Keep inferred action labels (提按、顿挫、转锋、折锋、藏锋、露锋) in a
+   separate expert-interpretation layer with confidence and rationale.
+
+A static image cannot by itself establish historical pressure, speed, brush
+angle, moisture, or the exact sequence of hand actions. Store those as
+hypotheses, not observations.
+
+## Simulation architecture
+
+Separate the system into four cooperating but non-confused layers:
+
+1. **Reference evidence:** image, metadata, rights, crops, observed contours,
+   and measurable visual descriptors. This layer never supplies traced paths
+   to the generator.
+2. **Master-style knowledge profile:** documented and expert-reviewed
+   structural and brushwork tendencies for a particular artist/work/tradition.
+   Every parameter has a source, confidence, and scope.
+3. **Knowledge-driven generator:** semantic character structure, stroke
+   identities, relational topology, and brush-action events generate new paths.
+   Master profiles condition the rules and qualitative parameter ranges.
+4. **Independent evaluator:** aligns output and reference crops for comparison,
+   reports structural/visual metrics, and presents side-by-side images for
+   human review. It does not silently modify the generator.
+
+The generator must continue to work from traditional calligraphy knowledge,
+semantic notation, and explicit master-style profiles—not copied reference
+geometry.
+
+## Evaluation protocol
+
+Evaluate each candidate on the same character, script, canvas, and fixed seed.
+Keep the baseline output unchanged. Report:
+
+- structure: component size ratios, center of mass, margins, occupied area,
+  balance, and inter-component spacing;
+- stroke appearance: width-profile shape, taper, corner/turn appearance,
+  connectivity, ink density distribution, and edge texture;
+- style identity: whether a reviewer can distinguish the target master from
+  other master profiles;
+- legibility: whether the character remains recognizable;
+- evidence quality: which features are observed, documented, inferred, or
+  unknown.
+
+Image metrics are diagnostic only. They cannot decide whether brushwork is
+artistically faithful. Use blinded side-by-side expert review where possible.
+
+## Automatic iteration
+
+Run a controlled search over bounded profile parameters, not unconstrained
+random visual noise:
+
+- change one parameter family at a time (structure, pressure envelope, turn
+  behavior, ink, or texture);
+- preserve random seeds and record every candidate configuration;
+- reject candidates that damage semantic topology or character legibility;
+- rank candidates by a weighted diagnostic score plus human/expert review;
+- test the best candidate on at least one additional character before accepting
+  it as a master profile update.
+
+Never optimize against one glyph alone and then call the result a general
+calligrapher model.
+
+## First implementation milestone
+
+Start with the Kaishu benchmark and a character present in the Yan Zhenqing
+source image. Build the complete source-to-crop-to-annotation-to-render-to-
+comparison loop. Only after this loop works should the same machinery be
+instantiated for the other four scripts.
+
+## Current status
+
+The five source records have been identified, but high-resolution image
+acquisition, rights verification, character selection, and expert annotations
+are pending. The current renderer is a baseline, not yet a master-specific
+simulator.
