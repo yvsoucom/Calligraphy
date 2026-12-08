@@ -18,9 +18,16 @@ class ProceduralBrushRendererTests(unittest.TestCase):
         self.assertEqual(result["renderer_version"], "procedural-brush-svg-0.5")
         self.assertEqual(result["pressure_model"], "entry_body_turn_exit_width_modulation")
         self.assertEqual(result["ink_model"], "seeded_longitudinal_wash_gradient")
-        self.assertIn("<linearGradient", result["svg"])
         self.assertEqual(result["visual_status"],
                          "exploratory_brush_mark_study_not_character_faithful_reconstruction")
+
+    def test_topology_render_includes_ink_wash_and_pressure_profile(self):
+        document = analyze_character("明", "kaishu")["semantic_document"]
+        result = render_brush_svg(document, seed=31)
+        self.assertIn("<linearGradient", result["svg"])
+        self.assertIn('fill="url(#ink-wash-', result["svg"])
+        self.assertEqual(result["pressure_model"], "entry_body_turn_exit_width_modulation")
+        self.assertEqual(result["turn_treatment"], "square_pause")
 
     def test_seed_reproducibility_and_variation(self):
         document = analyze_character("龍", "kaishu", tradition="唐楷")["semantic_document"]
