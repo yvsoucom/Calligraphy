@@ -38,6 +38,7 @@
     "status": "pending_human_annotation",
     "reviewer": null,
     "notes": [
+      "The target glyph is visually located on album page 2: the inscription panel contains 有娠是生龍象之徵. This page identification is based on the page preview; full-resolution IIIF retrieval and exact glyph crop remain pending.",
       "Added agents.fetch_iiif_album: retrieves NPM P1947 canvas images from its IIIF manifest (Presentation API v2/v3), stores the manifest, and writes provenance.json with CC BY attribution. No image has yet been downloaded or cropped in this branch.",
       "A museum plate has been located for visual reference, but no isolated, rights-cleared glyph crop or stroke-level annotation has yet been created.",
       "Visually inspected the Palace Museum-published Northern Song rubbing plate (printed p.117, lower-right panel); the glyph 龍 is locatable in the phrase 有娠是生龍象之徵. This plate is a reproduction, and its reuse rights are not established; it is not copied into the repository.",
@@ -47,5 +48,13 @@
       "Do not infer stroke order or brush trajectories from the catalogue listing alone.",
       "The museum inscription transcription identifies the passage 有娠是生龍象之徵, providing a textual anchor for finding 龍 among the 25 album images. The exact album page and crop remain pending."
     ]
+  },
+  "reference_page": {
+    "album_page_number": 2,
+    "page_preview_source": "https://commons.wikimedia.org/wiki/File:NPM-%E6%95%85%E5%B8%96000019_%E5%AE%8B%E6%8B%93%E5%A4%9A%E5%AF%B6%E4%BD%9B%E5%A1%94%E7%A2%91_%E5%86%8A.pdf",
+    "inscription_anchor": "有娠是生龍象之徵",
+    "glyph_identified": "龍",
+    "identification_status": "visually_confirmed_from_album_page_preview",
+    "full_resolution_iiif_downloaded": false
   }
 }
