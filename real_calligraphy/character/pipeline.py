@@ -71,15 +71,17 @@ def analyze_character_evidence(
                 if not sequence or not sources:
                     result = None
                 else:
-                    strokes = [
-                        {
+                    strokes = []
+                    for item in sequence:
+                        stroke = {
                             "stroke_type": item[0],
                             "role": item[1],
                             "semantic_label": item[2],
                             "connection": "disconnected",
                         }
-                        for item in sequence
-                    ]
+                        if len(item) > 3:
+                            stroke["component_id"] = item[3]
+                        strokes.append(stroke)
                     document = make_semantic_document(
                         character, style, strokes, tradition=tradition,
                         structure=selected.get("structure", {}),
@@ -125,15 +127,17 @@ def analyze_character_evidence(
                 sources = selected.get("sources", [])
                 if sequence and sources:
                     from real_calligraphy.semantic import make_semantic_document
-                    strokes = [
-                        {
+                    strokes = []
+                    for item in sequence:
+                        stroke = {
                             "stroke_type": item[0],
                             "role": item[1],
                             "semantic_label": item[2],
                             "connection": "disconnected",
                         }
-                        for item in sequence
-                    ]
+                        if len(item) > 3:
+                            stroke["component_id"] = item[3]
+                        strokes.append(stroke)
                     document = make_semantic_document(
                         character, style, strokes, tradition=tradition,
                         structure=selected.get("structure", {}),
