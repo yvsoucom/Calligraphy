@@ -85,6 +85,7 @@ def compile_execution_plan(document: dict[str, Any]) -> dict[str, Any]:
             "order": index + 1,
             "stroke_type": stroke["stroke_type"],
             "role": stroke.get("role", "unspecified"),
+            "component_id": stroke.get("component_id"),
             "brushwork_intent": deepcopy(stroke.get("brushwork", {})),
             "connection": stroke.get("connection", "disconnected"),
             "expert_guidance": guidance,
