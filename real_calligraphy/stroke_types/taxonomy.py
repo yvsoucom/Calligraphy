@@ -82,9 +82,19 @@ def style_realization_template(style: str, stroke_type: str) -> dict:
     if style not in STYLES:
         raise KeyError(f"Unknown script style: {style}")
     stroke = get_stroke(stroke_type)
+    from ..knowledge import get_script_knowledge
+
+    knowledge = get_script_knowledge(style)
     return {
         "stroke_id": stroke["id"], "style": style,
         "dimensions_to_annotate": list(STYLE_REALIZATION_DIMENSIONS[style]),
-        "geometry": None, "execution": None, "evidence_refs": [],
-        "confidence": None, "validation_status": "requires_style_specific_reference",
+        "geometry": None,
+        "geometry_policy": "optional_reference_derived_no_grid_required",
+        "execution": None,
+        "evidence_refs": [],
+        "background_knowledge_refs": list(knowledge["source_refs"]),
+        "knowledge_status": knowledge["validation_status"],
+        "style_brushwork_emphasis": list(knowledge["brushwork_emphasis"]),
+        "confidence": None,
+        "validation_status": "requires_exemplar_specific_review",
     }
