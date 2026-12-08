@@ -75,6 +75,19 @@ both character and script. The resolver deliberately returns
 `simulation_ready=False` until semantic stroke segmentation and order have
 been independently reviewed.
 
+
+## Web-knowledge adapter
+
+`analyze_character_evidence` accepts an optional `knowledge_provider(character, style)`
+callback. It is invoked after the built-in reviewed registry and before figure
+fallback. A provider must return a record containing a non-empty
+`stroke_sequence` and source metadata in `sources`; unsourced output is not
+accepted as documented knowledge. This is an adapter contract, not a bundled
+search-engine client: connect it to an approved search/catalog service and
+preserve the source page, edition, tradition, and retrieval metadata in each
+record. A web search result alone is not proof that a sequence is authoritative;
+the extracted sequence still requires source checking and review.
+
 ## Scaling strategy
 
 - Store character/script/tradition records as data, not per-character code.
