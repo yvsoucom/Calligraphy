@@ -66,7 +66,8 @@ def analyze_character_evidence(
                 # silently injected into the built-in analyzer's global table.
                 from real_calligraphy.semantic import make_semantic_document
                 sequence = selected.get("stroke_sequence", [])
-                if not sequence:
+                sources = selected.get("sources", [])
+                if not sequence or not sources:
                     result = None
                 else:
                     strokes = [
