@@ -26,7 +26,7 @@ def _dimension(value: str | None):
 
 def inspect_svg_bytes(payload: bytes) -> dict:
     """Return conservative metadata about an SVG byte sequence."""
-    upper = payload[: min(len(payload), 65536)].upper()
+    upper = payload.upper()
     if b"<!DOCTYPE" in upper or b"<!ENTITY" in upper:
         raise ValueError("SVG with DTD/entity declarations is not accepted")
 
