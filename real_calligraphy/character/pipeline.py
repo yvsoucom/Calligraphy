@@ -40,6 +40,7 @@ def analyze_character_evidence(
     knowledge_records: dict[str, dict[str, Any]] | None = None,
     exemplar_profiles: Iterable[dict[str, Any]] | dict[str, Any] | None = None,
     knowledge_provider: Callable[[str, str], dict[str, Any] | None] | None = None,
+    geometry_provider: Callable[[str, str], dict[str, Any] | None] | None = None,
 ) -> dict[str, Any]:
     """Resolve character evidence, preferring documented knowledge to figures.
 
@@ -166,6 +167,30 @@ def analyze_character_evidence(
                         "next_action": "run_semantic_brush_simulation",
                     }
 
+    # Official source geometry is the next evidence tier. It contains ordered
+    # stroke outlines/tracks but not necessarily semantic stroke-type labels.
+    if geometry_provider is not None:
+        geometry = geometry_provider(character, style)
+        if geometry is not None:
+            if geometry.get("character") != character or not geometry.get("strokes"):
+                raise ValueError("geometry provider returned mismatched or empty character data")
+            return {
+                "resolution_version": "character-evidence-resolution-1.0",
+                "resolution": "official_geometry_reference",
+                "evidence_level": "official_source_ordered_geometry",
+                "character": character,
+                "style": style,
+                "analysis": None,
+                "reference_geometry": deepcopy(geometry),
+                "stroke_order_available": True,
+                "stroke_type_inferred": False,
+                "simulation_ready": False,
+                "next_action": (
+                    "map ordered source strokes to the script taxonomy; preserve "
+                    "source geometry and do not infer historical pressure"
+                ),
+            }
+
     profiles: list[dict[str, Any]]
     if exemplar_profiles is None:
         profiles = []
@@ -216,6 +241,7 @@ def analyze_character_batch(
     *,
     exemplar_profiles: Iterable[dict[str, Any]] | dict[str, Any] | None = None,
     knowledge_provider: Callable[[str, str], dict[str, Any] | None] | None = None,
+    geometry_provider: Callable[[str, str], dict[str, Any] | None] | None = None,
 ) -> dict[str, Any]:
     """Resolve a character collection across selected scripts without guessing."""
     requested_styles = tuple(styles)
@@ -227,6 +253,7 @@ def analyze_character_batch(
             results.append(analyze_character_evidence(
                 character, style, exemplar_profiles=exemplar_profiles,
                 knowledge_provider=knowledge_provider,
+                geometry_provider=geometry_provider,
             ))
     return {
         "batch_version": "character-evidence-batch-1.0",
