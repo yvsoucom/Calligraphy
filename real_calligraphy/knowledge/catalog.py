@@ -245,6 +245,22 @@ STRUCTURE_AND_COMPOSITION = {
 }
 
 
+def get_stroke_variants(stroke_type: str) -> list[dict]:
+    """Return documented teaching variants for a base stroke, if cataloged."""
+    aliases = {
+        "点": "dian", "dian": "dian",
+        "横": "heng", "heng": "heng",
+        "竖": "shu", "shu": "shu",
+        "撇": "pie", "pie": "pie",
+        "捺": "na", "na": "na",
+        "钩": "gou", "鉤": "gou", "gou": "gou",
+    }
+    key = aliases.get(stroke_type.strip().lower()) if isinstance(stroke_type, str) else None
+    if key is None:
+        raise KeyError(f"No stroke-variant catalog for: {stroke_type}")
+    return copy.deepcopy(STROKE_VARIANTS.get(key, []))
+
+
 def list_knowledge_sources() -> dict:
     """Return the source register with publisher, URL, and supported topics."""
     return copy.deepcopy(CALLIGRAPHY_SOURCES)
