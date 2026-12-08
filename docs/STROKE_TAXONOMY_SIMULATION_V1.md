@@ -227,12 +227,12 @@ python -m agents.fetch_iiif_album --output-dir reference_sources/npm_p1947 --siz
 To retrieve selected album pages only:
 
 ```bash
-python -m agents.fetch_iiif_album --pages 1,2 --output-dir reference_sources/npm_p1947 --size full
+python -m agents.fetch_iiif_album --pages 2 --output-dir reference_sources/npm_p1947 --size full
 ```
 
 The default manifest is the museum's P1947 IIIF endpoint. The downloader supports IIIF Presentation API v2 and v3 canvas structures and uses HTTPS for image-service requests. It saves `iiif_manifest.json`, page JPEGs, and `provenance.json` under the selected output directory.
 
-The museum's published transcription contains the phrase `有娠是生龍象之徵`, which supplies a textual anchor for locating the target glyph among the album leaves. The album comprises 25 image pages. The exact page containing the glyph still needs to be identified from the downloaded images; no page number or crop is assumed in code.
+The museum's published transcription contains the phrase `有娠是生龍象之徵`, which supplies a textual anchor for locating the target glyph among the album leaves. The album comprises 25 image pages. Visual inspection of the Wikimedia-hosted page-2 preview confirms that the inscription panel on album page 2 contains this phrase and the target glyph 龍. The full-resolution IIIF page still needs to be downloaded before creating a glyph crop.
 
 This retrieval stage is not visual validation. After retrieval, page identification should combine the inscription's text sequence with visual inspection. Glyph isolation may use computer vision to propose a candidate region, but the final crop must be confirmed by a human reviewer. The annotation must distinguish (1) visible ink contour, (2) inferred stroke correspondence, and (3) hypothetical hidden brush motion. A rubbing records transferred ink traces and cannot directly reveal the original brush's full 3D movement or pressure history.
 
@@ -241,3 +241,8 @@ Run the focused manifest parser tests:
 ```bash
 python -m unittest discover -s tests -p "test_iiif_album_downloader.py" -v
 ```
+
+
+#### Page identification result
+
+The target character has now been located on **album page 2**. The page preview shows the inscription phrase `有娠是生龍象之徵` in the left-hand panel; the glyph 龍 appears in the expected textual sequence. The page preview is a location aid, not the image asset used for rendering. The repository annotation records page 2, the transcription anchor, and the preview source. The full-resolution page image and a confirmed glyph crop remain pending.
