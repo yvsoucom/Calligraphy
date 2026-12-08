@@ -15,6 +15,10 @@ class ProceduralBrushRendererTests(unittest.TestCase):
         self.assertEqual(len(root.findall("{http://www.w3.org/2000/svg}path")),
                          len(document["strokes"]))
         self.assertFalse(result["reference_geometry_used"])
+        self.assertEqual(result["renderer_version"], "procedural-brush-svg-0.5")
+        self.assertEqual(result["pressure_model"], "entry_body_turn_exit_width_modulation")
+        self.assertEqual(result["ink_model"], "seeded_longitudinal_wash_gradient")
+        self.assertIn("<linearGradient", result["svg"])
         self.assertEqual(result["visual_status"],
                          "exploratory_brush_mark_study_not_character_faithful_reconstruction")
 
@@ -31,8 +35,9 @@ class ProceduralBrushRendererTests(unittest.TestCase):
         kaishu = render_brush_svg(document, seed=3)["svg"]
         for style in ("xingshu", "caoshu", "lishu", "zhuanshu"):
             altered = dict(document, style=style)
-            rendered = render_brush_svg(altered, seed=3)["svg"]
-            self.assertNotEqual(kaishu, rendered)
+            result = render_brush_svg(altered, seed=3)
+            self.assertNotEqual(kaishu, result["svg"])
+            self.assertTrue(result["turn_treatment"])
 
     def test_invalid_color_rejected(self):
         document = analyze_character("龍", "kaishu", tradition="唐楷")["semantic_document"]
