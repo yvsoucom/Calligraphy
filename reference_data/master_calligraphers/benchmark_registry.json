@@ -96,10 +96,19 @@
         "controlled tremor and edge variation",
         "relationship between Han clerical model and Qing personal style"
       ],
-      "image_status": "source_identified_acquisition_pending",
+      "image_status": "iiif_manifest_resolved_acquisition_pending",
       "caveats": [
-        "This benchmark is He Shaoji's Qing interpretation, not a reconstruction of the original Han calligrapher."
-      ]
+        "This benchmark is He Shaoji's Qing interpretation, not a reconstruction of the original Han calligrapher.",
+        "The catalogue page's direct download controls display a verification-code prompt; use the public IIIF manifest/image service rather than automating or bypassing the CAPTCHA."
+      ],
+      "iiif_manifest_url": "https://digitalarchive.npm.gov.tw/Integrate/GetJson?cid=17545&dept=P",
+      "object_number": "贈書000191N000000000",
+      "work_id": "贈書00019100000",
+      "image_rights": {
+        "license": "CC BY 4.0",
+        "attribution": "清何紹基臨張遷碑　軸。國立故宮博物院，台北，CC BY 4.0 @ www.npm.gov.tw",
+        "note": "The catalogue offers a 6-megapixel CC BY 4.0 download. Verify the actual IIIF response dimensions and tier."
+      }
     },
     {
       "id": "zhuanshu_deng_shiru_eighteenth_century",
