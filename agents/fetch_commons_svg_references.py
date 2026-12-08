@@ -8,14 +8,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import re
 import sys
 import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-from urllib.parse import quote
-from xml.etree import ElementTree as ET
+from urllib.parse import quote, urlparse
+
+from real_calligraphy.references import inspect_svg_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANIFEST = ROOT / "reference_data" / "龍" / "commons_svg_references.json"
@@ -24,6 +24,9 @@ DEFAULT_OUTPUT = ROOT / "reference_sources" / "commons_long_svg"
 def fetch(url: str, timeout: float, retries: int) -> bytes:
     last_error = None
     for attempt in range(retries + 1):
+        parsed = urlparse(url)
+        if parsed.scheme != "https" or parsed.hostname != "commons.wikimedia.org":
+            raise ValueError(f"Only HTTPS Wikimedia Commons downloads are allowed: {url}")
         request_url = quote(url, safe=":/?=&%")
         request = Request(
             request_url,
@@ -35,11 +38,9 @@ def fetch(url: str, timeout: float, retries: int) -> bytes:
         try:
             with urlopen(request, timeout=timeout) as response:
                 payload = response.read()
-            if b"<svg" not in payload[:8192] and b":svg" not in payload[:8192]:
-                raise ValueError(f"Response is not recognisable SVG content: {url}")
-            ET.fromstring(payload)
+            inspect_svg_bytes(payload)
             return payload
-        except (HTTPError, URLError, TimeoutError, OSError, ValueError, ET.ParseError) as exc:
+        except (HTTPError, URLError, TimeoutError, OSError, ValueError) as exc:
             last_error = exc
             if attempt < retries:
                 time.sleep(min(2 ** attempt, 8))
@@ -65,16 +66,18 @@ def main() -> int:
 
     failures = 0
     for item in data["references"]:
-        filename = item["filename"]
+        filename = Path(item["filename"]).name
         destination = args.output_dir / filename
         try:
             payload = fetch(item["download_url"], args.timeout, args.retries)
-            destination.write_bytes(payload)
-            root = ET.fromstring(payload)
-            view_box = root.attrib.get("viewBox")
-            width = root.attrib.get("width")
-            height = root.attrib.get("height")
-            paths = sum(1 for node in root.iter() if node.tag.rsplit("}", 1)[-1] == "path")
+            inspection = inspect_svg_bytes(payload)
+            temporary = destination.with_suffix(destination.suffix + ".part")
+            temporary.write_bytes(payload)
+            temporary.replace(destination)
+            view_box = inspection["viewBox"]
+            width = inspection["width"]
+            height = inspection["height"]
+            paths = inspection["path_count"]
             record = {
                 **item,
                 "local_file": str(destination),
@@ -84,7 +87,8 @@ def main() -> int:
                 "svg_width": width,
                 "svg_height": height,
                 "path_element_count": paths,
-                "download_status": "downloaded_and_xml_parsed",
+                "svg_inspection": inspection,
+                "download_status": "downloaded_validated_and_inspected",
             }
             print(f"OK {item['style']}: {destination} ({len(payload)} bytes; {paths} paths)")
         except Exception as exc:
