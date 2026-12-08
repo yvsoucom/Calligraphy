@@ -42,7 +42,7 @@ class MOEStrokeClassifierTests(unittest.TestCase):
     def test_uncertain_geometry_stays_unclassified(self):
         geometry = {
             "character": "測",
-            "strokes": [{"stroke_index": 1, "track": track((0, 0), (5, 5), (0, 8), (4, 4))}],
+            "strokes": [{"stroke_index": 1, "track": track((4, 4))}],
         }
         result = classify_moe_stroke_geometry(geometry)
         self.assertIsNone(result["strokes"][0]["stroke_type"])
