@@ -79,27 +79,29 @@
       ]
     },
     {
-      "id": "lishu_he_shaoji_zhangqian_interpretation",
+      "id": "lishu_he_shaoji_kong_zhou_stele_1860",
       "script": "lishu",
       "script_zh": "隶书",
       "calligrapher": "He Shaoji",
       "calligrapher_zh": "何绍基",
-      "work": "Copy of the Zhang Qian Stele",
-      "work_zh": "临张迁碑",
-      "date": "Qing dynasty, 19th century",
-      "institution": "National Palace Museum, Taipei",
-      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/17545?dep=P",
-      "evidence": "NPM describes centered brushwork, dark ink, trembling strokes, and a deliberate reinterpretation rather than a faithful copy.",
+      "work": "Excerpt from the Kong Zhou Stele in clerical script",
+      "work_zh": "临孔宙碑隶书节选",
+      "date": "ca. 1860–1861",
+      "institution": "Smithsonian National Museum of Asian Art, Freer Gallery of Art Collection",
+      "url": "https://asia.si.edu/explore-art-culture/collections/search/edanmdm:fsg_F1982.7/",
+      "evidence": "Smithsonian catalogue explicitly identifies He Shaoji, clerical script, ca. 1860–61, ink on paper, and describes compact squat characters, elongated diagonals, emphatic horizontals, heavy accents, wet-ink blobs imitating weathered stone, and a rightward slant characteristic of He's personal clerical style. The catalogue also describes his perpendicular brush hold and suspended arm.",
       "initial_observation_targets": [
-        "centered-brush visual character",
-        "dark ink and line density",
-        "controlled tremor and edge variation",
-        "relationship between Han clerical model and Qing personal style"
+        "compact squat and rectangular character structure",
+        "rightward character slant characteristic of this work",
+        "emphatic horizontal strokes and elongated diagonal strokes",
+        "occasional heavy accents and irregular wet-ink blobs",
+        "brush-turn and edge appearance, treated as visual observations rather than recovered motion"
       ],
-      "image_status": "iiif_manifest_resolved_acquisition_pending",
+      "image_status": "user_supplied_in_conversation_not_committed",
       "caveats": [
-        "This benchmark is He Shaoji's Qing interpretation, not a reconstruction of the original Han calligrapher.",
-        "The catalogue page's direct download controls display a verification-code prompt; use the public IIIF manifest/image service rather than automating or bypassing the CAPTCHA."
+        "This is He Shaoji's Qing-dynasty interpretation of a section of the Kong Zhou Stele, not the original Han stele or a reconstruction of its original calligrapher.",
+        "The Smithsonian states that usage conditions apply and that restrictions exist on reuse of the media. Do not redistribute the image in the repository until the applicable terms and permissions are checked.",
+        "Static image appearance does not establish exact historical stroke order, pressure, speed, brush angle, moisture, or bristle state. Museum-described brush handling is curatorial documentation, not a measurement of the individual strokes."
       ],
       "iiif_manifest_url": "https://digitalarchive.npm.gov.tw/Integrate/GetJson?cid=17545&dept=P",
       "object_number": "贈書000191N000000000",
@@ -108,6 +110,32 @@
         "license": "CC BY 4.0",
         "attribution": "清何紹基臨張遷碑　軸。國立故宮博物院，台北，CC BY 4.0 @ www.npm.gov.tw",
         "note": "The catalogue offers a 6-megapixel CC BY 4.0 download. Verify the actual IIIF response dimensions and tier."
+      },
+      "accession": "F1982.7",
+      "image": {
+        "source_image_identifier": "FS-8068_20",
+        "user_supplied_filename": "FS-8068_20.webp",
+        "inspected_dimensions_px": [
+          733,
+          2048
+        ],
+        "inspected_color_mode": "RGB",
+        "repository_path": null,
+        "note": "Image was supplied by the user in this conversation. It has not been committed to the repository."
+      },
+      "iiif_image_identifier": "FS-8068_20",
+      "iiif_download_url": "https://ids.si.edu/ids/download/id/FS-8068_20",
+      "rights": {
+        "statement": "Usage Conditions Apply",
+        "reuse_status": "restricted_or_permission_check_required",
+        "source": "Smithsonian National Museum of Asian Art object record"
+      },
+      "alternative_reference": {
+        "work": "Copy of the Zhang Qian Stele",
+        "institution": "National Palace Museum, Taipei",
+        "accession": "贈書000191N000000000",
+        "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/17545?dep=P",
+        "note": "Retain as a separate supplementary He Shaoji clerical-script reference; its CC BY 4.0 image has a specific attribution requirement."
       }
     },
     {
