@@ -52,7 +52,7 @@ def _pressure_for(style: str, stroke_id: str, phase: str) -> str:
         return "light_contact_then_establish"
     if phase == "travel":
         if style == "lishu" and stroke_id == "heng":
-            return "controlled_modulation_model_dependent_wave"
+            return "controlled_modulation; wave_flourish_only_if_exemplar_supports"
         if style == "zhuanshu":
             return "comparatively_even_contact"
         if style in ("xingshu", "caoshu"):
@@ -85,8 +85,8 @@ def simulate_brush_dynamics(document: dict[str, Any]) -> dict[str, Any]:
         guidance = build_execution_guidance(
             style, stroke_type=stroke["stroke_type"], tradition=document.get("tradition")
         )
-        # Resolve taxonomy identity where possible; retain an explicit unknown
-        # marker rather than silently assigning a false stroke class.
+        # Resolve the semantic stroke name to the stable taxonomy identity.
+        # Unknown stroke names fail explicitly rather than receiving a guessed path.
         from real_calligraphy.stroke_types import normalize_stroke_type
         stroke_id = normalize_stroke_type(stroke["stroke_type"])
         explicit = deepcopy(stroke.get("brushwork", {}))
