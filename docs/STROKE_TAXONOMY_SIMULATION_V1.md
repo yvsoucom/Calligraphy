@@ -189,3 +189,6 @@ python -m unittest discover -s tests -p "test_character_analysis.py" -v
 ```
 
 This stage performs character lookup, stroke-order retrieval, semantic decomposition, and brush-action simulation. It does **not** yet produce a calligraphic image. Visual reconstruction must not be claimed until an internal geometry inference/rendering backend exists and its output has been compared with an identified exemplar. The National Palace Museum's digitized *Song Rubbing of the Duobao Pagoda Stele* record is a candidate reference source; its page identifies CC BY 4.0 image downloads. The exact character crop and image edition must still be selected and recorded before benchmarking.
+
+
+Continuous integration installs the existing image-test dependency `Pillow` before running the complete unit-test suite. This is required by the repository's reference-image ingestion tests.
