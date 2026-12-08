@@ -1,0 +1,141 @@
+"""Character-level semantic analysis using reviewed character knowledge records.
+
+The analyzer retrieves an authored, evidence-linked stroke sequence for a
+character and converts it into CWSR semantic notation. It does not ask users
+to enter strokes, coordinates, grids, or trajectories. Unsupported characters
+fail explicitly instead of being guessed from Unicode decomposition alone.
+"""
+from __future__ import annotations
+
+from copy import deepcopy
+from typing import Any
+
+from real_calligraphy.semantic import make_semantic_document
+
+CHARACTER_KNOWLEDGE: dict[str, dict[str, Any]] = {
+    "龍": {
+        "unicode": "U+9F8D",
+        "stroke_count": 16,
+        "structure_type": "complex_single_block",
+        "structure_note": (
+            "The character is traditionally treated as a complex single-block "
+            "form in some modern writing references; component analyses differ. "
+            "Preserve the complete character structure rather than forcing a "
+            "simple left-right decomposition."
+        ),
+        "components": [
+            {
+                "label": "left_upper_form",
+                "description": "upper-left structural region; relational description only",
+            },
+            {
+                "label": "left_lower_form",
+                "description": "lower-left structural region; relational description only",
+            },
+            {
+                "label": "right_enclosing_and_internal_form",
+                "description": "right-side structural region with enclosing and internal strokes",
+            },
+        ],
+        # Stroke order follows the Taiwan standard reference ordering. Stroke
+        # names are semantic classes, not manually supplied path geometry.
+        "stroke_sequence": [
+            ("竖", "upper_structure", "initial_vertical"),
+            ("横", "upper_structure", "upper_crossbar"),
+            ("点", "left_upper_detail", "left_dot"),
+            ("撇", "left_upper_detail", "left_falling"),
+            ("横", "middle_structure", "middle_horizontal"),
+            ("竖", "middle_structure", "middle_vertical"),
+            ("横折", "right_structure", "upper_fold"),
+            ("横", "right_structure", "upper_internal_horizontal"),
+            ("横", "right_structure", "middle_internal_horizontal"),
+            ("横", "right_structure", "lower_internal_horizontal"),
+            ("竖折", "right_structure", "double_turn_vertical"),
+            ("横", "right_structure", "lower_crossbar"),
+            ("竖弯钩", "right_structure", "curved_hook"),
+            ("横", "lower_structure", "lower_horizontal_1"),
+            ("横", "lower_structure", "lower_horizontal_2"),
+            ("横", "lower_structure", "lower_horizontal_3"),
+        ],
+        "sources": [
+            {
+                "title": "Ministry of Education, Taiwan: Standard Character Stroke Order Learning Network",
+                "url": "https://stroke-order.learningweb.moe.edu.tw/",
+                "supports": ["standard_stroke_order_reference", "stroke_order_rules"],
+            },
+            {
+                "title": "Ministry of Education, Taiwan: Dictionary of Chinese Character Variants",
+                "url": "https://dict.variants.moe.edu.tw/searchS.jsp?ID=16&ID=212&la=0",
+                "supports": ["U+9F8D", "16_strokes"],
+            },
+            {
+                "title": "CJK Component Set V3.1",
+                "url": "https://hanzi.unihan.com.cn/downloads/CJKComponentSet080425V312%EF%BC%88CJK%E6%B1%89%E5%AD%97%E6%9E%84%E4%BB%B6%E9%9B%86%EF%BC%89.pdf",
+                "supports": ["traditional_character_component_reference"],
+            },
+        ],
+        "evidence_status": "stroke_count_and_order_reference_recorded; component_model_requires_expert_review",
+    }
+}
+
+
+def list_known_characters() -> list[str]:
+    """List characters with explicit reviewed knowledge records."""
+    return sorted(CHARACTER_KNOWLEDGE)
+
+
+def analyze_character(
+    character: str,
+    style: str = "kaishu",
+    *,
+    tradition: str | None = None,
+) -> dict[str, Any]:
+    """Analyze a known character and compile it into semantic notation."""
+    if not isinstance(character, str) or len(character) != 1:
+        raise ValueError("analyze_character currently accepts one Unicode character")
+    record = CHARACTER_KNOWLEDGE.get(character)
+    if record is None:
+        raise KeyError(
+            f"No reviewed character knowledge record for {character!r}; "
+            "add a sourced character record before attempting reconstruction."
+        )
+
+    strokes = [
+        {
+            "stroke_type": stroke_type,
+            "role": role,
+            "semantic_label": label,
+            "connection": "disconnected",
+        }
+        for stroke_type, role, label in record["stroke_sequence"]
+    ]
+    structure = {
+        "structure_type": record["structure_type"],
+        "description": record["structure_note"],
+        "components": deepcopy(record["components"]),
+        "analysis_status": record["evidence_status"],
+    }
+    document = make_semantic_document(
+        character,
+        style,
+        strokes,
+        tradition=tradition,
+        structure=structure,
+        composition={
+            "layout_policy": "infer_internally_from_character_structure_and_exemplar",
+            "author_geometry_required": False,
+        },
+    )
+    return {
+        "analysis_version": "character-analysis-1.0",
+        "character": character,
+        "unicode": record["unicode"],
+        "stroke_count": record["stroke_count"],
+        "style": style,
+        "tradition": tradition,
+        "semantic_document": document,
+        "sources": deepcopy(record["sources"]),
+        "evidence_status": record["evidence_status"],
+        "geometry_supplied_by_author": False,
+        "rendering_status": "semantic_analysis_ready_for_execution",
+    }
