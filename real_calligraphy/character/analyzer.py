@@ -37,8 +37,10 @@ CHARACTER_KNOWLEDGE: dict[str, dict[str, Any]] = {
                 "description": "right-side structural region with enclosing and internal strokes",
             },
         ],
-        # Stroke order follows the Taiwan standard reference ordering. Stroke
-        # names are semantic classes, not manually supplied path geometry.
+        # Stroke order follows the Taiwan Ministry of Education standard
+        # stroke-order entry for 龍 (U+9F8D), cross-checked against a
+        # Taiwan-order-reviewed secondary sequence. Stroke names are semantic
+        # classes, not manually supplied path geometry.
         "stroke_sequence": [
             ("竖", "upper_structure", "initial_vertical"),
             ("横", "upper_structure", "upper_crossbar"),
@@ -60,13 +62,18 @@ CHARACTER_KNOWLEDGE: dict[str, dict[str, Any]] = {
         "sources": [
             {
                 "title": "Ministry of Education, Taiwan: Standard Character Stroke Order Learning Network",
-                "url": "https://stroke-order.learningweb.moe.edu.tw/",
-                "supports": ["standard_stroke_order_reference", "stroke_order_rules"],
+                "url": "https://stroke-order.learningweb.moe.edu.tw/dictView.jsp?ID=40845",
+                "supports": ["龍_standard_stroke_order_animation", "standard_character_form"],
             },
             {
                 "title": "Ministry of Education, Taiwan: Dictionary of Chinese Character Variants",
                 "url": "https://dict.variants.moe.edu.tw/searchS.jsp?ID=16&ID=212&la=0",
                 "supports": ["U+9F8D", "16_strokes"],
+            },
+            {
+                "title": "Hanzi Move: 龍 stroke order (Taiwan-order-reviewed reference)",
+                "url": "https://hanzi.zzxxccvv.com/en/c/%E9%BE%8D",
+                "supports": ["16_stroke_sequence_cross_check"],
             },
             {
                 "title": "CJK Component Set V3.1",
