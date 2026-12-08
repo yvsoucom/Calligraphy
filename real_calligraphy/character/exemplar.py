@@ -49,7 +49,7 @@ def build_exemplar_profile(glyph_analysis: dict[str, Any]) -> dict[str, Any]:
 
     return {
         "profile_version": "exemplar-profile-1.0",
-        "character": source.get("character", "龍"),
+        "character": source.get("character") or glyph_analysis.get("character"),
         "file": glyph_analysis.get("file"),
         "sha256": glyph_analysis.get("sha256"),
         "script": style,
