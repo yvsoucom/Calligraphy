@@ -27,7 +27,8 @@ def main() -> int:
     args = parser.parse_args()
     if not args.input_dir.is_dir():
         parser.error(f"SVG reference directory does not exist: {args.input_dir}")
-    manifest = ROOT / "reference_data" / "龍" / "commons_svg_references.json"\n    report = analyze_reference_directory(args.input_dir, args.output, manifest)
+    manifest = ROOT / "reference_data" / "龍" / "commons_svg_references.json"
+    report = analyze_reference_directory(args.input_dir, args.output, manifest)
     print(f"Analysed {report['glyph_count']} SVG glyph files.")
     print(f"JSON report: {args.output}")
     for glyph in report["glyphs"]:
