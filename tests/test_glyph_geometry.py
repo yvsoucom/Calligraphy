@@ -74,6 +74,12 @@ class GlyphGeometryTests(unittest.TestCase):
             self.assertGreater(glyph["path_count"], 0)
             self.assertNotIn("MALFORMED", glyph["unsupported_path_commands"])
             self.assertNotIn("UNPARSED_TAIL", glyph["unsupported_path_commands"])
+        self.assertEqual(len(result["pairwise_shape_comparison"]), 15)
+        for glyph in result["glyphs"]:
+            self.assertGreater(glyph["shape_descriptor"]["comparison_sample_count"], 0)
+            self.assertTrue(glyph["normalized_contour_samples"])
+        for comparison in result["pairwise_shape_comparison"]:
+            self.assertIsNotNone(comparison["symmetric_chamfer_distance"])
 
     def test_directory_analysis_writes_json(self):
         with tempfile.TemporaryDirectory() as temp:
