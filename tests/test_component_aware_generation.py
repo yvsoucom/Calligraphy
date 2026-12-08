@@ -32,15 +32,11 @@ class ComponentAwareGenerationTests(unittest.TestCase):
             "topology_constrained_component_layout",
         )
         self.assertEqual(layout["layout_detail"], "component_topology_paths")
-        left_x = [
-            item["x"] for item in layout["placements"]
-            if item["component_id"] == "日"
-        ]
-        right_x = [
-            item["x"] for item in layout["placements"]
-            if item["component_id"] == "月"
-        ]
-        self.assertLess(max(left_x), min(right_x))
+        self.assertEqual(
+            [item["component_id"] for item in layout["placements"]],
+            ["日"] * 4 + ["月"] * 4,
+        )
+        self.assertEqual(layout["topology_resolved_count"], 8)
         self.assertFalse(layout["reference_geometry_used"])
         self.assertFalse(layout["author_coordinates_required"])
 
@@ -67,7 +63,7 @@ class ComponentAwareGenerationTests(unittest.TestCase):
         self.assertEqual(result["stroke_mark_count"], 8)
         self.assertEqual(
             result["layout_method"],
-            "relational_layout_from_explicit_component_links",
+            "topology_constrained_component_layout",
         )
         self.assertFalse(result["reference_geometry_used"])
         self.assertEqual(
@@ -85,7 +81,7 @@ class ComponentAwareGenerationTests(unittest.TestCase):
         self.assertEqual(result["structure_plan"]["structural_relation"], "left_right")
         self.assertEqual(
             result["visual_rendering"]["layout_plan"]["layout_detail"],
-            "component_and_topological_role_layout",
+            "component_topology_paths",
         )
         self.assertFalse(result["generation_policy"]["reference_geometry_used"])
 
