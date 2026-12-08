@@ -24,6 +24,10 @@ class CharacterAnalysisTests(unittest.TestCase):
         with self.assertRaisesRegex(KeyError, "No reviewed character knowledge record"):
             analyze_character("永", "kaishu")
 
+    def test_kaishu_stroke_order_is_not_reused_for_other_scripts(self):
+        with self.assertRaisesRegex(ValueError, "will not be reused"):
+            analyze_character("龍", "xingshu")
+
     def test_known_character_registry(self):
         self.assertIn("龍", list_known_characters())
 
