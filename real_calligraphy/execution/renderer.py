@@ -15,7 +15,7 @@ from typing import Any
 
 from real_calligraphy.semantic import validate_semantic_document
 from real_calligraphy.stroke_types import normalize_stroke_type
-from real_calligraphy.generation.layout import compile_procedural_layout
+from real_calligraphy.relational_layout import compile_procedural_layout
 
 _CANVAS = 512
 _MARGIN = 62
