@@ -1,0 +1,100 @@
+# Scalable character evidence pipeline
+
+## Design
+
+Character processing is character-independent at the engine level. The character
+record is data; the semantic notation and brush simulation engines are shared.
+Each request names one Unicode code point and one of the five supported scripts:
+`kaishu`, `xingshu`, `caoshu`, `lishu`, or `zhuanshu`.
+
+The resolver uses a strict evidence order:
+
+1. **Documented character knowledge.** An exact character/script record with a
+   reviewed stroke sequence is compiled into semantic notation and is eligible
+   for brush-action simulation.
+2. **Reference-figure fallback.** If no documented sequence exists, a matching
+   analysed exemplar profile may be returned as visual evidence. This profile
+   does not become a stroke sequence: SVG path order is not stroke order, and a
+   filled contour is not automatically one brush stroke.
+3. **Insufficient evidence.** If neither source is available, the resolver
+   reports what is missing. It does not fabricate a sequence.
+
+The repository's current built-in character record is traditional `龍` in
+Kaishu. Other characters and script-specific forms must be added as sourced,
+reviewed data; the architecture does not pretend that all records already
+exist.
+
+## API
+
+```python
+from real_calligraphy.character import (
+    analyze_character_evidence,
+    analyze_character_batch,
+)
+from real_calligraphy.execution import simulate_brush_dynamics
+
+result = analyze_character_evidence("龍", "kaishu", tradition="唐楷")
+if result["simulation_ready"]:
+    simulation = simulate_brush_dynamics(result["analysis"]["semantic_document"])
+
+batch = analyze_character_batch(["龍", "永"])
+```
+
+To supply additional reviewed character knowledge, pass records using this
+shape:
+
+```python
+records = {
+    "永": {
+        "unicode": "U+6C38",
+        "styles": {
+            "lishu": {
+                "stroke_count": 5,
+                "stroke_sequence": [
+                    ("点", "top", "point"),
+                    ("横", "upper", "horizontal"),
+                    ("竖", "middle", "vertical"),
+                    ("撇", "left", "left_fall"),
+                    ("捺", "lower", "right_fall"),
+                ],
+                "sources": [{"title": "Source title", "url": "https://..."}],
+                "evidence_status": "reviewed_documented_sequence",
+            }
+        },
+    }
+}
+```
+
+The example above illustrates the data contract only; it is not a claimed
+historical sequence for a particular Lishu tradition. Production records must
+cite actual authoritative sources and identify the script tradition.
+
+For the visual fallback, pass the `profiles` array returned by
+`build_exemplar_profiles` as `exemplar_profiles`. A profile is selected by
+both character and script. The resolver deliberately returns
+`simulation_ready=False` until semantic stroke segmentation and order have
+been independently reviewed.
+
+## Scaling strategy
+
+- Store character/script/tradition records as data, not per-character code.
+- Reuse the same stroke taxonomy, semantic notation, brush dynamics, and future
+  renderer for every character.
+- Support batches over arbitrary character lists and script selections.
+- Keep source URL, evidence status, tradition, and review state with each record.
+- Add character records incrementally from authoritative references; use
+  analysed figures only to fill documented gaps, not to invent historical facts.
+- Keep unsupported or variant glyphs unresolved until their evidence is adequate.
+
+The API accepts one Unicode code point per character. Grapheme sequences,
+ideographic variation sequences, and multi-code-point compatibility forms
+require explicit normalization/segmentation policy before being treated as a
+single character record.
+
+## Validation boundary
+
+A successful semantic resolution means a documented sequence is available; it
+does not by itself prove brush-action or image-rendering authenticity. Figure
+fallback means visual evidence is available; it does not mean stroke order is
+known. Quantitative visual validation must compare against an identified,
+rights-cleared reference edition and a documented evaluation rubric.
