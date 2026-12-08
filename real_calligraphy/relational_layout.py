@@ -10,15 +10,26 @@ from __future__ import annotations
 from collections import defaultdict
 from typing import Any
 
-_VERTICAL = {
-    "upper": 0.22, "top": 0.22, "head": 0.22,
-    "middle": 0.50, "center": 0.50, "central": 0.50,
-    "lower": 0.78, "bottom": 0.78, "foot": 0.78,
-}
-_HORIZONTAL = {
-    "left": 0.25, "right": 0.75,
-    "center": 0.50, "central": 0.50, "middle": 0.50,
-}
+_VERTICAL_ORDER = ("upper", "middle", "lower")
+_HORIZONTAL_ORDER = ("left", "center", "right")
+
+
+def _axis_category(tokens: set[str], axis: str) -> str | None:
+    if axis == "vertical":
+        if tokens & {"upper", "top", "head"}:
+            return "upper"
+        if tokens & {"middle", "center", "central"}:
+            return "middle"
+        if tokens & {"lower", "bottom", "foot"}:
+            return "lower"
+    else:
+        if "left" in tokens:
+            return "left"
+        if "right" in tokens:
+            return "right"
+        if tokens & {"middle", "center", "central"}:
+            return "center"
+    return None
 
 
 def _role_tokens(role: Any) -> set[str]:
@@ -75,14 +86,39 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
     else:
         # Spatial words in reviewed semantic roles provide coarse structural
         # regions. They do not specify a stroke trajectory or exact position.
+        token_sets = [
+            _role_tokens(stroke.get("role")) | _role_tokens(stroke.get("semantic_label"))
+            for stroke in strokes
+        ]
+        vertical_categories = {
+            category for tokens in token_sets
+            if (category := _axis_category(tokens, "vertical")) is not None
+        }
+        horizontal_categories = {
+            category for tokens in token_sets
+            if (category := _axis_category(tokens, "horizontal")) is not None
+        }
+
+        def relative_positions(categories: set[str], order: tuple[str, ...]) -> dict[str, float]:
+            active = [category for category in order if category in categories]
+            if len(active) <= 1:
+                return {category: 0.50 for category in active}
+            return {
+                category: (rank + 1) / (len(active) + 1)
+                for rank, category in enumerate(active)
+            }
+
+        vertical_positions = relative_positions(vertical_categories, _VERTICAL_ORDER)
+        horizontal_positions = relative_positions(horizontal_categories, _HORIZONTAL_ORDER)
+
         for index, stroke in enumerate(strokes):
-            tokens = _role_tokens(stroke.get("role")) | _role_tokens(stroke.get("semantic_label"))
-            vertical = next((value for token, value in _VERTICAL.items() if token in tokens), None)
-            horizontal = next((value for token, value in _HORIZONTAL.items() if token in tokens), None)
+            tokens = token_sets[index]
+            vertical = _axis_category(tokens, "vertical")
+            horizontal = _axis_category(tokens, "horizontal")
             if vertical is not None or horizontal is not None:
                 placements[index] = {
-                    "x": horizontal if horizontal is not None else 0.50,
-                    "y": vertical if vertical is not None else 0.50,
+                    "x": horizontal_positions.get(horizontal, 0.50),
+                    "y": vertical_positions.get(vertical, 0.50),
                     "scale": 0.43,
                     "basis": "semantic_stroke_role_region_hint",
                     "confidence": "low_to_moderate",
@@ -108,8 +144,9 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
         for rank, stroke_index in enumerate(indices):
             item = placements[stroke_index]
             centered = rank - (len(indices) - 1) / 2
-            item["x"] += centered * 0.026
-            item["y"] += centered * 0.018
+            local_spacing = 0.06 / (len(indices) + 1)
+            item["x"] += centered * local_spacing
+            item["y"] += centered * local_spacing * 0.7
 
     for index, item in enumerate(placements):
         if item is None:
