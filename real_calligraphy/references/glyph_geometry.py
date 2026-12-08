@@ -15,7 +15,7 @@ from xml.etree import ElementTree as ET
 
 from .svg_inspector import inspect_svg_file
 
-_TOKEN = re.compile(r"[AaCcHhLlMmQqSsTtVvZz]|[-+]?(?:\\d*\\.)?\\d+(?:[eE][-+]?\\d+)?")
+_TOKEN = re.compile(r"[AaCcHhLlMmQqSsTtVvZz]|[-+]?(?:\d*\.)?\d+(?:[eE][-+]?\d+)?")
 _ARITY = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "T": 2, "A": 7}
 _SUPPORTED_ELEMENTS = {"svg", "g", "defs", "metadata", "title", "desc", "namedview", "path"}
 
@@ -240,5 +240,5 @@ def analyze_reference_directory(directory: str | Path, output: str | Path | None
     if output is not None:
         target=Path(output)
         target.parent.mkdir(parents=True,exist_ok=True)
-        target.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        target.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return report
