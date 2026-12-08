@@ -221,5 +221,5 @@ def analyze_reference_directory(directory: str | Path, output: str | Path | None
     if output is not None:
         target=Path(output)
         target.parent.mkdir(parents=True,exist_ok=True)
-        target.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        target.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return report
