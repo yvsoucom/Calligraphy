@@ -246,3 +246,34 @@ python -m unittest discover -s tests -p "test_iiif_album_downloader.py" -v
 #### Page identification result
 
 The target character has now been located on **album page 2**. The page preview shows the inscription phrase `有娠是生龍象之徵` in the left-hand panel; the glyph 龍 appears in the expected textual sequence. The page preview is a location aid, not the image asset used for rendering. The repository annotation records page 2, the transcription anchor, and the preview source. The full-resolution page image and a confirmed glyph crop remain pending.
+
+
+## Initial five-script 龍 SVG reference set
+
+The repository now includes `reference_data/龍/commons_svg_references.json`, an explicit source registry for five Commons vector glyphs:
+
+| Script | File | Reference tradition |
+|---|---|---|
+| 楷書 | `龍-kai-Kaicheng.svg` | Kaicheng Stone Classics regular script |
+| 行書 | `龍-xingshu.svg` | Semi-cursive Xingshu |
+| 草書 | `龍-caoshu.svg` | Cursive Caoshu |
+| 隸書 | `龍 張遷碑.svg` | Zhang Qian Stele clerical script |
+| 篆書 | `龍-seal.svg` | Shuowen seal script |
+
+The Commons file pages identify these vector representations as public domain or CC0. The registry preserves the exact file-page URLs, download URLs, script traditions, and caveats. In particular, the Zhang Qian Stele SVG is a modern vector tracing of a historical glyph, not the original inscription image; the Caoshu SVG has a small nominal canvas and must be inspected before fine contour analysis.
+
+Fetch the five files from Wikimedia Commons:
+
+```bash
+python -m agents.fetch_commons_svg_references
+```
+
+Optional network controls:
+
+```bash
+python -m agents.fetch_commons_svg_references --timeout 45 --retries 3
+```
+
+The downloader validates the SVG XML and writes `provenance.json` containing the source metadata, file size, SHA-256 checksum, viewBox, dimensions, and path-element count. It does not infer stroke order or brush trajectories.
+
+**Interpretation boundary:** these SVGs are initial vectorized shape references. Their paths describe visible digital contours, not historical writing trajectories, stroke order, pressure, speed, or brush-tip orientation. Use them for silhouette, proportion, contour, and cross-script comparison. Historical exemplars and expert review remain necessary before making claims about authentic calligraphic execution. Keep the SVG-derived shape analysis separate from inferred brush-action hypotheses.
