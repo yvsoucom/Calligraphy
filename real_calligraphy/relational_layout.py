@@ -76,7 +76,7 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
         # Spatial words in reviewed semantic roles provide coarse structural
         # regions. They do not specify a stroke trajectory or exact position.
         for index, stroke in enumerate(strokes):
-            tokens = _role_tokens(stroke.get("role"))
+            tokens = _role_tokens(stroke.get("role")) | _role_tokens(stroke.get("semantic_label"))
             vertical = next((value for token, value in _VERTICAL.items() if token in tokens), None)
             horizontal = next((value for token, value in _HORIZONTAL.items() if token in tokens), None)
             if vertical is not None or horizontal is not None:
