@@ -14,7 +14,7 @@ from real_calligraphy.character.pipeline import (
     analyze_character_evidence,
 )
 from real_calligraphy.character.structure import compile_character_structure
-from real_calligraphy.execution import simulate_artistic_writing
+from real_calligraphy.execution import render_brush_svg, simulate_artistic_writing
 from real_calligraphy.semantic import validate_semantic_document
 
 
@@ -28,6 +28,7 @@ def generate_character(
     knowledge_provider: Callable[[str, str], dict[str, Any] | None] | None = None,
     knowledge_records: dict[str, dict[str, Any]] | None = None,
     exemplar_profiles: Iterable[dict[str, Any]] | dict[str, Any] | None = None,
+    render: bool = False,
 ) -> dict[str, Any]:
     """Generate a semantic-to-brush execution result when evidence permits.
 
@@ -89,14 +90,19 @@ def generate_character(
     execution = simulate_artistic_writing(
         document, seed=seed, variation=variation
     )
+    visual = render_brush_svg(document, seed=seed) if render else None
     return {
         **base,
         "generation_status": "knowledge_driven_execution_simulated",
         "semantic_document": document,
         "structure_plan": structure_plan,
         "artistic_execution": execution,
+        "visual_rendering": visual,
         "source_references": deepcopy(analysis.get("sources", [])),
         "evidence_status": analysis.get("evidence_status"),
-        "rendering_status": "brush_action_simulation_only_no_visual_glyph_rendered",
+        "rendering_status": (
+            visual["visual_status"] if visual is not None
+            else "brush_action_simulation_only_no_visual_glyph_rendered"
+        ),
         "calibration_status": execution.get("calibration_status"),
     }
