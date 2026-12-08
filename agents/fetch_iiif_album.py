@@ -151,7 +151,7 @@ def download_album(
     output_dir: str | Path = "reference_sources/npm_p1947",
     *,
     pages: str | None = None,
-    size: str = "max",
+    size: str = "full",
 ) -> dict[str, Any]:
     """Download selected IIIF canvases and write provenance metadata."""
     if size not in {"max", "full"}:
@@ -227,7 +227,7 @@ def main() -> int:
         "--pages",
         help="Comma-separated 1-based album page numbers; default downloads all canvases.",
     )
-    parser.add_argument("--size", choices=("max", "full"), default="max")
+    parser.add_argument("--size", choices=("max", "full"), default="full")
     args = parser.parse_args()
     try:
         result = download_album(
