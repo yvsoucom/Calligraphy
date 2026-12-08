@@ -180,6 +180,11 @@ def download_album(
         service_id = image_ids[page_number - 1]
         image_url = _safe_image_url(service_id, size)
         payload = _read_url(image_url)
+        if not payload.startswith(b"\\xff\\xd8\\xff"):
+            raise ValueError(
+                f"IIIF page {page_number} did not return JPEG data; "
+                "the service may have returned an error page or a different format."
+            )
         filename = f"page-{page_number:03d}.jpg"
         (destination / filename).write_bytes(payload)
         downloaded.append({
