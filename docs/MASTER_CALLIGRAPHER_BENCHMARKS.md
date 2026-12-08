@@ -118,10 +118,13 @@ calligrapher model.
 
 ## First implementation milestone
 
-Start with the Kaishu benchmark and a character present in the Yan Zhenqing
-source image. Build the complete source-to-crop-to-annotation-to-render-to-
-comparison loop. Only after this loop works should the same machinery be
-instantiated for the other four scripts.
+Start with the He Shaoji clerical-script benchmark. The National Palace Museum
+provides a clearly identified work, a detailed curatorial description of its
+centered brush, dark ink, and trembling strokes, and a 6-megapixel CC BY 4.0
+download option with explicit attribution. This makes it the strongest first
+test for brush and ink appearance. Then validate the same pipeline on Yan
+Zhenqing's Kaishu for articulated structure, followed by the other three
+scripts. Select only characters actually visible in each acquired source.
 
 ## Current status
 
