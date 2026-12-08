@@ -16,6 +16,7 @@ The knowledge model does **not** require a fixed character grid, triangulation, 
 - `get_script_knowledge(style)` returns qualitative knowledge for 篆书、隶书、楷书、行书、草书.
 - `get_brushwork_knowledge()` returns shared brush-action vocabulary, including 起笔、行笔、转折、收笔, 中锋、侧锋、藏锋、露锋、提按, 方折 and 圆转.
 - `build_execution_guidance(style, stroke_type)` turns the documented knowledge into qualitative execution cues without inventing geometry.
+- `get_stroke_variants(stroke_type)` returns source-linked teaching variants such as 左点、右点、垂露竖、悬针竖 and 波磔横.
 - `list_knowledge_sources()` provides source titles, publishers, URLs, and the topics each source supports.
 
 ## Evidence and attribution
@@ -28,6 +29,7 @@ The catalog uses museum and university educational material, including:
 4. Peking University Library, [中国书法——从笔法到创作](https://www.lib.pku.edu.cn/2xxzzfw/26xwgg/261xwlb/04cd93dbe62b4897a3366a90fa68d88a.htm), a university-hosted lecture by calligraphy scholar Zhu Tianshu.
 5. Guangdong Polytechnic Normal University, university teaching material on 提按、中侧、藏露.
 6. Shanghai University of Traditional Chinese Medicine, [中国汉字的书写艺术](https://hl.shutcm.edu.cn/2023/0325/c7613a165511/page.htm).
+7. Tsinghua University Press, [楷书基本笔画教学材料](https://www.tup.tsinghua.edu.cn/upload/books/yz/096910-01.pdf).
 
 These sources support general principles and terminology. They do not certify that CWSR's generated output is expert-authentic, nor do they define one universal technique for every historical period or calligrapher.
 
@@ -41,9 +43,11 @@ The five target families are treated as distinct traditions, not five parameter 
 - **行书:** continuity and selective connections while retaining substantial legibility. Connections must be explicitly represented.
 - **草书:** conventional abbreviation, transformation, and expressive continuity. Randomly joining strokes is not cursive script.
 
-A script family must also be distinguished from an individual calligrapher's personal style. A later stage should identify the historical model or exemplar family being approximated.
+A script family must also be distinguished from an individual calligrapher's personal style. The catalog records historically meaningful subtraditions where supported—for example, 大篆/小篆, 汉简/汉碑隶书, 晋楷/魏碑/唐楷, 王羲之系行书, and 章草/今草/狂草. A later stage should identify the historical model or exemplar family being approximated.
 
 ## How execution should use the knowledge
+
+The stroke vocabulary also includes source-linked teaching variants such as 左点、右点、垂露竖、悬针竖 and 波磔横. These are descriptive knowledge entries, not fixed geometric templates.
 
 The shared brush vocabulary is decomposed conceptually into approach, entry, travel, turn, exit, and lift. This is not a claim that every stroke contains six visible pauses. Each script engine selects relevant actions according to its own conventions and the selected exemplar.
 
