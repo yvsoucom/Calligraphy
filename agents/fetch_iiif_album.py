@@ -117,6 +117,11 @@ def _safe_image_url(service_id: str, size: str) -> str:
     parsed = urlparse(service_id)
     if parsed.scheme != "https" or not parsed.netloc:
         raise ValueError(f"Refusing non-HTTPS or invalid image service URL: {service_id}")
+    path = parsed.path.lower()
+    # A Presentation manifest may expose a direct image URL instead of an
+    # Image API service. Preserve that URL rather than appending API segments.
+    if path.endswith(("/default.jpg", "/default.png", ".jpg", ".jpeg", ".png", ".tif", ".tiff")):
+        return service_id
     base = service_id.removesuffix("/info.json").rstrip("/")
     return f"{base}/full/{size}/0/default.jpg"
 
