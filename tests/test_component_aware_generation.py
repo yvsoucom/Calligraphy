@@ -29,9 +29,9 @@ class ComponentAwareGenerationTests(unittest.TestCase):
         layout = compile_procedural_layout(document)
         self.assertEqual(
             layout["layout_status"],
-            "relational_layout_from_explicit_component_links",
+            "topology_constrained_component_layout",
         )
-        self.assertEqual(layout["layout_detail"], "component_and_topological_role_layout")
+        self.assertEqual(layout["layout_detail"], "component_topology_paths")
         left_x = [
             item["x"] for item in layout["placements"]
             if item["component_id"] == "日"
@@ -44,6 +44,23 @@ class ComponentAwareGenerationTests(unittest.TestCase):
         self.assertFalse(layout["reference_geometry_used"])
         self.assertFalse(layout["author_coordinates_required"])
 
+    def test_component_strokes_obey_enclosure_and_hook_relations(self):
+        document = analyze_character("明", "kaishu")["semantic_document"]
+        layout = compile_procedural_layout(document)
+        paths = layout["placements"]
+        # 日: first vertical and second top/right turn share the upper-left
+        # boundary; the final horizontal closes the lower boundary.
+        sun_left = paths[0]["path_commands"]
+        sun_turn = paths[1]["path_commands"]
+        sun_bottom = paths[3]["path_commands"]
+        self.assertEqual(sun_left[0][1], sun_turn[0][1])
+        self.assertEqual(sun_left[1][1], sun_bottom[0][1])
+        self.assertEqual(sun_turn[2][1], sun_bottom[1][1])
+        # 月: the hook terminates inward rather than behaving as a detached line.
+        moon_hook = paths[5]["path_commands"]
+        self.assertEqual(moon_hook[-1][0], "Q")
+        self.assertLess(moon_hook[-1][1][-2], moon_hook[-2][1][0])
+
     def test_render_preserves_eight_semantic_strokes(self):
         document = analyze_character("明", "kaishu")["semantic_document"]
         result = render_brush_svg(document, seed=13)
@@ -55,7 +72,7 @@ class ComponentAwareGenerationTests(unittest.TestCase):
         self.assertFalse(result["reference_geometry_used"])
         self.assertEqual(
             result["visual_status"],
-            "exploratory_brush_mark_study_not_character_faithful_reconstruction",
+            "topology_constrained_exploratory_rendering",
         )
 
     def test_end_to_end_generation_uses_component_aware_semantics(self):
