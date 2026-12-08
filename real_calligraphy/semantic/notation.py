@@ -65,6 +65,11 @@ def validate_semantic_document(document: dict[str, Any]) -> None:
             raise ValueError(
                 f"stroke {index} connection must be one of {ALLOWED_CONNECTIONS}"
             )
+        component_id = stroke.get("component_id")
+        if component_id is not None and (
+            not isinstance(component_id, str) or not component_id.strip()
+        ):
+            raise ValueError(f"stroke {index} component_id must be a non-empty string")
         brushwork = stroke.get("brushwork", {})
         if not isinstance(brushwork, dict):
             raise TypeError(f"stroke {index} brushwork must be a dictionary")
