@@ -2,6 +2,7 @@ import unittest
 
 from real_calligraphy.character import analyze_character
 from real_calligraphy.execution.renderer import render_brush_svg
+from real_calligraphy.generation import generate_character
 from real_calligraphy.relational_layout import compile_procedural_layout
 
 
@@ -56,6 +57,20 @@ class ComponentAwareGenerationTests(unittest.TestCase):
             result["visual_status"],
             "exploratory_brush_mark_study_not_character_faithful_reconstruction",
         )
+
+    def test_end_to_end_generation_uses_component_aware_semantics(self):
+        result = generate_character("明", "kaishu", seed=23, render=True)
+        self.assertEqual(
+            result["generation_status"],
+            "knowledge_driven_execution_simulated",
+        )
+        self.assertEqual(len(result["semantic_document"]["strokes"]), 8)
+        self.assertEqual(result["structure_plan"]["structural_relation"], "left_right")
+        self.assertEqual(
+            result["visual_rendering"]["layout_plan"]["layout_detail"],
+            "component_and_topological_role_layout",
+        )
+        self.assertFalse(result["generation_policy"]["reference_geometry_used"])
 
     def test_other_scripts_are_not_filled_from_kaishu(self):
         with self.assertRaises(ValueError):
