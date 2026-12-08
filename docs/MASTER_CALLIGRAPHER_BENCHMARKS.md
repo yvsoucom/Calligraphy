@@ -132,3 +132,43 @@ The five source records have been identified, but high-resolution image
 acquisition, rights verification, character selection, and expert annotations
 are pending. The current renderer is a baseline, not yet a master-specific
 simulator.
+
+## Implemented first-source acquisition utility
+
+The He Shaoji catalogue's IIIF manifest endpoint has now been resolved from the
+National Palace Museum's own **Copy IIIF** link:
+
+`https://digitalarchive.npm.gov.tw/Integrate/GetJson?cid=17545&dept=P`
+
+The catalogue identifies the work as *Copying the Zhang Qian Stele*, by He
+Shaoji, in clerical script. It describes centered-brush execution, dark ink,
+trembling strokes, and explicitly says this is He Shaoji's own interpretation,
+not a faithful copy of the Han stele. The page offers a 1-megapixel CC0 image
+and a 6-megapixel CC BY 4.0 image; the required attribution for the latter is
+recorded in the acquisition manifest.
+
+Use the new downloader:
+
+```bash
+python -m agents.fetch_master_calligrapher_reference --pages 1
+```
+
+It resolves IIIF Presentation API v2/v3 canvas image services, requests the
+maximum image size over HTTPS, uses bounded timeouts/retries and an image-size
+limit, prints progress, and writes:
+- the original IIIF manifest JSON;
+- the downloaded page image(s), with SHA-256 checksums;
+- `provenance.json`, including catalogue identity, rights, attribution,
+  retrieval URLs, and research limitations.
+
+For a slow or unreliable connection, use `--timeout 20 --retries 2`, or
+select one canvas with `--pages 1`. The script does not bypass the catalogue's
+download CAPTCHA; it uses the public IIIF manifest and image service. It also
+does not claim that a maximum-size IIIF response is necessarily the catalogue's
+6-megapixel derivative: verify actual dimensions and the applicable tier
+before redistributing the downloaded image.
+
+The acquisition utility is implemented and unit-tested. The source image itself
+has not yet been confirmed downloaded in this repository. Do not proceed to
+glyph crops or image-based evaluation until the manifest and image response
+have been inspected and their dimensions and page count verified.
