@@ -32,11 +32,11 @@ _GESTURES = {
     "ti": (0.22, 0.78, 0.78, 0.22, "line"),
     "zhe": (0.18, 0.28, 0.80, 0.72, "fold"),
     "gou": (0.50, 0.14, 0.52, 0.82, "hook"),
-    "heng_zhe": (0.12, 0.28, 0.82, 0.75, "fold"),
+    "heng_zhe": (0.12, 0.15, 0.88, 0.85, "turn"),
     "shu_zhe": (0.48, 0.12, 0.78, 0.82, "fold"),
     "heng_gou": (0.12, 0.30, 0.78, 0.72, "hook"),
     "shu_gou": (0.48, 0.12, 0.55, 0.82, "hook"),
-    "heng_zhe_gou": (0.12, 0.20, 0.78, 0.78, "hook"),
+    "heng_zhe_gou": (0.12, 0.15, 0.88, 0.82, "turn_hook"),
     "heng_zhe_ti": (0.12, 0.22, 0.78, 0.72, "fold"),
     "heng_pie": (0.12, 0.25, 0.78, 0.80, "curve"),
     "pie_dian": (0.78, 0.15, 0.25, 0.78, "curve"),
@@ -79,7 +79,22 @@ def _gesture_path(stroke_id: str, style: str, rng: random.Random,
     length = max(1.0, math.hypot(vx, vy))
     nx, ny = -vy / length, vx / length
     bend = profile["curve"] * length * rng.uniform(-0.8, 0.8)
-    if kind in ("curve", "hook"):
+    if kind in ("turn", "turn_hook"):
+        corner_x, corner_y = ax + vx * 0.76, ay + vy * 0.20
+        if kind == "turn_hook":
+            hook_x = bx - vx * 0.16
+            hook_y = by - vy * 0.04
+            path = (
+                f"M {ax:.2f},{ay:.2f} L {corner_x:.2f},{ay:.2f} "
+                f"Q {bx:.2f},{ay:.2f} {bx:.2f},{corner_y:.2f} "
+                f"L {bx:.2f},{hook_y:.2f} Q {bx:.2f},{by:.2f} {hook_x:.2f},{by:.2f}"
+            )
+        else:
+            path = (
+                f"M {ax:.2f},{ay:.2f} L {corner_x:.2f},{ay:.2f} "
+                f"Q {bx:.2f},{ay:.2f} {bx:.2f},{corner_y:.2f} L {bx:.2f},{by:.2f}"
+            )
+    elif kind in ("curve", "hook"):
         cx, cy = (ax + bx) / 2 + nx * bend, (ay + by) / 2 + ny * bend
         if kind == "hook":
             ex = bx - vx * 0.12 + nx * length * 0.10
