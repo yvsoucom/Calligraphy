@@ -13,6 +13,7 @@ from .moe_stroke import (
     make_moe_geometry_provider,
     parse_moe_stroke_xml,
 )
+from .stroke_classifier import classify_moe_stroke_geometry
 from .pipeline import (
     SUPPORTED_STYLES,
     analyze_character_batch,
@@ -35,4 +36,5 @@ __all__ = [
     "fetch_moe_character_strokes",
     "make_moe_geometry_provider",
     "parse_moe_stroke_xml",
+    "classify_moe_stroke_geometry",
 ]
