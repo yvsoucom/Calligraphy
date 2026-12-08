@@ -289,7 +289,7 @@ The downloader validates each response before saving it, restricts downloads to 
 Run the focused tests:
 
 ```bash
-python -m unittest tests.test_svg_inspector -v
+python -m unittest discover -s tests -p "test_svg_inspector.py" -v
 ```
 
 Run the complete test suite:
