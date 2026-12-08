@@ -153,6 +153,47 @@ def _brush_footprint(
     return "M " + " L ".join(f"{x:.2f},{y:.2f}" for x, y in outline) + " Z"
 
 
+
+def _turn_pool_marks(
+    points: list[tuple[float, float]], *, width: float, style: str
+) -> list[dict[str, float]]:
+    """Find distinct high-curvature pauses for restrained qualitative ink pooling."""
+    if len(points) < 3:
+        return []
+    profile = _STYLE[style]
+    scores = [0.0] * len(points)
+    angles = [0.0] * len(points)
+    for index in range(1, len(points) - 1):
+        x, y = points[index]
+        before, after = points[index - 1], points[index + 1]
+        incoming = (x - before[0], y - before[1])
+        outgoing = (after[0] - x, after[1] - y)
+        il = max(1e-6, math.hypot(*incoming))
+        ol = max(1e-6, math.hypot(*outgoing))
+        cosine = max(-1.0, min(1.0,
+            (incoming[0] * outgoing[0] + incoming[1] * outgoing[1]) / (il * ol)))
+        scores[index] = (1.0 - cosine) / 2.0
+        angles[index] = math.degrees(math.atan2(incoming[1] + outgoing[1],
+                                                incoming[0] + outgoing[0]))
+    threshold = 0.18 if style in ("kaishu", "lishu") else 0.24
+    marks: list[dict[str, float]] = []
+    min_spacing = width * 1.35
+    for index in range(1, len(points) - 1):
+        score = scores[index]
+        if score < threshold or score < scores[index - 1] or score < scores[index + 1]:
+            continue
+        x, y = points[index]
+        if marks and math.hypot(x - marks[-1]["x"], y - marks[-1]["y"]) < min_spacing:
+            if score <= marks[-1]["strength"]:
+                continue
+            marks.pop()
+        radius = width * (0.16 + profile["turn_gain"] * 0.55) * min(1.5, score * 2.0)
+        marks.append({
+            "x": x, "y": y, "radius": radius,
+            "angle": angles[index], "strength": score,
+        })
+    return marks
+
 def _gesture_path(stroke_id: str, style: str, rng: random.Random,
                   anchor_x: float, anchor_y: float, scale_hint: float) -> str:
     x1, y1, x2, y2, kind = _GESTURES.get(stroke_id, _GESTURES["heng"])
@@ -213,7 +254,13 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
                 if joined:
                     key = (round(point[0], 2), round(point[1], 2))
                     endpoint_disks[key] = max(endpoint_disks.get(key, 0.0), width * 0.49)
-            prepared.append({"d": outline, "opacity": rng.uniform(0.93, 0.99)})
+            prepared.append({
+                "d": outline,
+                "opacity": rng.uniform(0.93, 0.99),
+                "start": points[0],
+                "end": points[-1],
+                "turn_marks": _turn_pool_marks(points, width=width, style=style),
+            })
         else:
             # Generic exploratory fallback for characters without a reviewed
             # component topology grammar. It is never presented as a resolved glyph.
@@ -235,14 +282,34 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
             ink_strength = profile["ink"]
             middle = min(1.0, item["opacity"] + ink_strength * 0.12)
             edge = max(0.45, item["opacity"] - ink_strength * 0.75)
+            x1, y1 = item["start"]
+            x2, y2 = item["end"]
             ink_defs.append(
-                f'<linearGradient id="{gradient_id}" x1="0" y1="0" x2="1" y2="1">'
+                f'<linearGradient id="{gradient_id}" gradientUnits="userSpaceOnUse" '
+                f'x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}">'
                 f'<stop offset="0" stop-color="{ink}" stop-opacity="{edge:.3f}"/>'
-                f'<stop offset="48%" stop-color="{ink}" stop-opacity="{middle:.3f}"/>'
+                f'<stop offset="42%" stop-color="{ink}" stop-opacity="{middle:.3f}"/>'
                 f'<stop offset="100%" stop-color="{ink}" stop-opacity="{edge:.3f}"/>'
                 f'</linearGradient>'
             )
             paths.append(f'<path d="{item["d"]}" fill="url(#{gradient_id})"/>')
+            for mark_index, mark in enumerate(item["turn_marks"]):
+                pool_id = f"turn-pool-{index}-{mark_index}"
+                pool_opacity = min(0.34, 0.10 + mark["strength"] * profile["turn_gain"])
+                ink_defs.append(
+                    f'<radialGradient id="{pool_id}">'
+                    f'<stop offset="0" stop-color="{ink}" stop-opacity="{pool_opacity:.3f}"/>'
+                    f'<stop offset="58%" stop-color="{ink}" stop-opacity="{pool_opacity * 0.42:.3f}"/>'
+                    f'<stop offset="100%" stop-color="{ink}" stop-opacity="0"/>'
+                    f'</radialGradient>'
+                )
+                radius = mark["radius"]
+                paths.append(
+                    f'<ellipse cx="{mark["x"]:.2f}" cy="{mark["y"]:.2f}" '
+                    f'rx="{radius * 1.45:.2f}" ry="{radius:.2f}" '
+                    f'transform="rotate({mark["angle"]:.2f} {mark["x"]:.2f} {mark["y"]:.2f})" '
+                    f'fill="url(#{pool_id})"/>'
+                )
         else:
             paths.append(
                 f'<path d="{item["centerline"]}" fill="none" stroke="{ink}" '
@@ -265,7 +332,7 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         + joins + "".join(paths) + "</svg>"
     )
     return {
-        "renderer_version": "procedural-brush-svg-0.5",
+        "renderer_version": "procedural-brush-svg-0.6",
         "character": document["character"],
         "style": style,
         "seed": seed,
@@ -275,8 +342,8 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         "layout_method": layout["layout_status"],
         "layout_plan": layout,
         "brush_model": "qualitative_pressure_modulated_brush_with_ink_wash",
-        "pressure_model": "entry_body_turn_exit_width_modulation",
-        "ink_model": "seeded_longitudinal_wash_gradient",
+        "pressure_model": "entry_body_turn_exit_width_modulation_with_curvature_response",
+        "ink_model": "path_aligned_wash_with_local_turn_pooling",
         "turn_treatment": profile["turn"],
         "generation_geometry_source": "procedural_topological_constraints",
         "reference_geometry_used": False,
@@ -288,6 +355,7 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         ),
         "limitations": [
             *layout["limitations"],
+            "local ink pooling is a qualitative curvature-triggered visual cue, not measured ink accumulation",
             "pressure, turn response, and ink wash are qualitative visual controls, not physical measurements",
             "brush pressure, bristle spread, ink loading, and tip angle are not empirically calibrated",
         ],
