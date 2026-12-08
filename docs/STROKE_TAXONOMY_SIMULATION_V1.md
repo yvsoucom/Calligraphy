@@ -309,9 +309,9 @@ After the SVG downloader has retrieved the reference files, the geometric invent
 python -m agents.analyze_calligraphy_references
 ```
 
-The command scans every `.svg` file in `reference_sources/commons_long_svg/` and writes `artifacts/龍_reference_analysis.json`. It samples line, quadratic Bézier, and cubic Bézier path segments; records per-path bounds and sampled contour length; and reports unsupported arc commands and unapplied SVG transforms rather than silently treating them as exact geometry. The JSON output is intended for subsequent normalized contour comparison and style-conditioned reconstruction.
+The command scans every `.svg` file in `reference_sources/commons_long_svg/`, joins each file to `reference_data/龍/commons_svg_references.json` by exact filename, and writes `artifacts/龍_reference_analysis.json`. It samples line, quadratic Bézier, cubic Bézier, and elliptical-arc path segments; records per-path bounds and sampled contour length; records SHA-256 checksums and source metadata; and reports unapplied transforms and non-path graphic elements rather than silently treating them as analysed geometry. Smooth cubic and quadratic commands use their respective SVG control-point reflection rules.
 
-This is an automatic **vector-geometry analysis stage**, not yet a validated image renderer. SVGs that use arc commands or transforms are explicitly flagged. The analyzer does not treat path order as stroke order, nor does it claim that contour boundaries reveal pressure or brush motion. The next reconstruction stage must use the geometric observations as visual targets while keeping expert-informed brush-action hypotheses separate.
+This is an automatic **vector-geometry analysis stage**, not yet a validated image renderer. Transforms are reported but not applied, and non-path graphics such as polygons, rectangles, circles, and referenced elements are inventoried but not geometrically sampled. The analyzer does not treat path order as stroke order, nor does it claim that contour boundaries reveal pressure or brush motion. The next reconstruction stage must use the geometric observations as visual targets while keeping expert-informed brush-action hypotheses separate.
 
 Focused tests:
 
