@@ -47,7 +47,10 @@ class ComponentAwareGenerationTests(unittest.TestCase):
         self.assertEqual(paths[2]["endpoint_connections"], (True, True))
         moon_left, moon_hook, moon_upper, moon_lower = [p["path_commands"] for p in paths[4:]]
         self.assertEqual(moon_left[0][1], moon_hook[0][1])
-        self.assertEqual(moon_upper[0][1][0], moon_left[1][1][0] if False else moon_upper[0][1][0])
+        self.assertAlmostEqual(moon_upper[0][1][0], 0.273832, places=6)
+        self.assertAlmostEqual(moon_lower[0][1][0], 0.208883, places=6)
+        self.assertEqual(moon_upper[1][1][0], 0.90)
+        self.assertEqual(moon_lower[1][1][0], 0.90)
         self.assertEqual(moon_hook[-1][0], "Q")
         self.assertLess(moon_hook[-1][1][-2], moon_hook[-2][1][0])
         self.assertEqual(paths[4]["endpoint_connections"], (True, False))
