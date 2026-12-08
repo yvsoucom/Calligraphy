@@ -38,6 +38,21 @@ class GlyphGeometryTests(unittest.TestCase):
             self.assertAlmostEqual(result["aggregate_bounds"][3], 0.0, places=5)
             self.assertLess(result["aggregate_bounds"][1], -9.9)
 
+    def test_path_shape_features_and_relations_are_extracted(self):
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / "parts.svg"
+            path.write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg">'
+                '<path d="M0 0 L40 0 L40 4 L0 4 Z"/>'
+                '<path d="M5 20 L9 20 L9 60 L5 60 Z"/>'
+                '</svg>', encoding="utf-8")
+            result = analyze_svg_glyph(path)
+            self.assertEqual(len(result["path_shape_features"]), 2)
+            self.assertEqual(result["path_shape_features"][0]["shape_class"], "horizontally_elongated")
+            self.assertEqual(result["path_shape_features"][1]["shape_class"], "vertically_elongated")
+            self.assertEqual(len(result["path_spatial_relations"]), 1)
+            self.assertEqual(result["path_spatial_relations"][0]["relation"], "primarily_vertical_separation")
+
     def test_manifest_metadata_is_attached_by_exact_filename(self):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp) / "refs"
@@ -79,6 +94,9 @@ class GlyphGeometryTests(unittest.TestCase):
         for glyph in result["glyphs"]:
             self.assertGreater(glyph["shape_descriptor"]["comparison_sample_count"], 0)
             self.assertTrue(glyph["normalized_contour_samples"])
+            self.assertEqual(len(glyph["path_shape_features"]), glyph["path_count"])
+            self.assertEqual(len(glyph["path_spatial_relations"]),
+                             glyph["path_count"] * (glyph["path_count"] - 1) // 2)
         for comparison in result["pairwise_shape_comparison"]:
             self.assertIsNotNone(comparison["symmetric_chamfer_distance"])
 
