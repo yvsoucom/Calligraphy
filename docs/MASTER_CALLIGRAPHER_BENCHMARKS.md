@@ -118,20 +118,37 @@ calligrapher model.
 
 ## First implementation milestone
 
-Start with the He Shaoji clerical-script benchmark. The National Palace Museum
-provides a clearly identified work, a detailed curatorial description of its
-centered brush, dark ink, and trembling strokes, and a 6-megapixel CC BY 4.0
-download option with explicit attribution. This makes it the strongest first
-test for brush and ink appearance. Then validate the same pipeline on Yan
-Zhenqing's Kaishu for articulated structure, followed by the other three
-scripts. Select only characters actually visible in each acquired source.
+Start with He Shaoji's *Excerpt from the Kong Zhou Stele in clerical script*
+(Smithsonian accession F1982.7, ca. 1860–61). The Smithsonian explicitly
+catalogues it as clerical script and describes the compact, squat character
+structure, elongated diagonal strokes, emphatic horizontals, heavy accents,
+wet-ink blobs, and the rightward slant characteristic of He Shaoji's personal
+clerical style. The museum also documents his perpendicular brush hold and
+suspended arm. These are valuable curatorial observations, but the static
+image does not provide measured stroke trajectories or pressure curves.
+
+The user supplied the Smithsonian image `FS-8068_20.webp` in the conversation;
+its inspected dimensions are 733 × 2048 pixels. The image is not yet committed
+to this repository. The Smithsonian record states **Usage Conditions Apply**
+and warns of restrictions on reuse, so do not redistribute the image in the
+repository until the applicable terms and permissions have been checked. The
+source image may be used for local research analysis subject to those terms.
+
+The National Palace Museum's *Copy of the Zhang Qian Stele* remains a separate
+supplementary He Shaoji reference with its own CC BY 4.0 attribution terms. It
+must not be conflated with the Smithsonian object. After the He Shaoji visual
+benchmark, validate the pipeline on Yan Zhenqing's Kaishu, followed by the
+other three scripts. Select only characters actually visible in each acquired
+source.
 
 ## Current status
 
-The five source records have been identified, but high-resolution image
-acquisition, rights verification, character selection, and expert annotations
-are pending. The current renderer is a baseline, not yet a master-specific
-simulator.
+The five source records have been identified. The Smithsonian He Shaoji image
+has been supplied by the user and inspected locally, but is not committed to
+the repository; image reuse rights, character selection, and expert annotations
+remain pending. The other benchmarks still require image acquisition and
+rights verification. The current renderer is a baseline, not yet a
+master-specific simulator.
 
 ## Implemented first-source acquisition utility
 
