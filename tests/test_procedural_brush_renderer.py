@@ -15,9 +15,11 @@ class ProceduralBrushRendererTests(unittest.TestCase):
         self.assertEqual(len(root.findall("{http://www.w3.org/2000/svg}path")),
                          len(document["strokes"]))
         self.assertFalse(result["reference_geometry_used"])
-        self.assertEqual(result["renderer_version"], "procedural-brush-svg-0.5")
+        self.assertEqual(result["renderer_version"], "procedural-brush-svg-0.6")
         self.assertEqual(result["pressure_model"], "entry_body_turn_exit_width_modulation")
-        self.assertEqual(result["ink_model"], "seeded_longitudinal_wash_gradient")
+        self.assertEqual(result["ink_model"], "path_aligned_wash_with_local_turn_pooling")
+        self.assertIn('gradientUnits="userSpaceOnUse"', result["svg"])
+        self.assertIn("<radialGradient", result["svg"])
         self.assertEqual(result["visual_status"],
                          "exploratory_brush_mark_study_not_character_faithful_reconstruction")
 
