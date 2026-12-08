@@ -240,6 +240,56 @@ def _chamfer_distance(left, right):
         return total / len(source)
     return round((directed(left, right) + directed(right, left))/2.0, 6)
 
+def _path_shape_features(subpaths, glyph_bounds):
+    metrics = _path_metrics(subpaths)
+    bounds = metrics.get("bounds")
+    if not bounds or not glyph_bounds:
+        return {**metrics, "shape_class": "empty", "normalized_center": None, "normalized_bounds": None}
+    x0, y0, x1, y1 = bounds
+    width, height = x1-x0, y1-y0
+    pts = [p for sub in subpaths for p in sub]
+    cx = sum(p[0] for p in pts)/len(pts)
+    cy = sum(p[1] for p in pts)/len(pts)
+    scale = max(glyph_bounds[2]-glyph_bounds[0], glyph_bounds[3]-glyph_bounds[1]) or 1.0
+    elongation = max(width, height)/max(min(width, height), 1e-9)
+    if elongation < 1.35:
+        shape_class = "compact_or_near_square"
+    elif width > height:
+        shape_class = "horizontally_elongated"
+    else:
+        shape_class = "vertically_elongated"
+    area = 0.0
+    for sub in subpaths:
+        if len(sub) > 2:
+            area += sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(sub, sub[1:]+sub[:1]))/2.0
+    return {**metrics, "width": round(width,4), "height": round(height,4),
+        "aspect_ratio": round(width/height,6) if height else None,
+        "elongation": round(elongation,6), "shape_class": shape_class,
+        "normalized_center": [round((cx-glyph_bounds[0])/scale,6), round((cy-glyph_bounds[1])/scale,6)],
+        "normalized_bounds": [round((x0-glyph_bounds[0])/scale,6), round((y0-glyph_bounds[1])/scale,6),
+                              round((x1-glyph_bounds[0])/scale,6), round((y1-glyph_bounds[1])/scale,6)],
+        "signed_area_estimate": round(area,4),
+        "area_method": "shoelace_on_sampled_subpaths_approximation"}
+
+def _path_spatial_relations(features):
+    relations = []
+    for i, left in enumerate(features):
+        lb = left.get("normalized_bounds")
+        if not lb: continue
+        for j in range(i+1, len(features)):
+            rb = features[j].get("normalized_bounds")
+            if not rb: continue
+            ox = max(0.0, min(lb[2],rb[2])-max(lb[0],rb[0]))
+            oy = max(0.0, min(lb[3],rb[3])-max(lb[1],rb[1]))
+            gx = max(0.0, max(lb[0],rb[0])-min(lb[2],rb[2]))
+            gy = max(0.0, max(lb[1],rb[1])-min(lb[3],rb[3]))
+            relation = "bounding_boxes_overlap" if ox and oy else (
+                "primarily_horizontal_separation" if gx > gy else "primarily_vertical_separation")
+            relations.append({"path_indices":[i,j], "relation":relation,
+                "horizontal_gap":round(gx,6), "vertical_gap":round(gy,6),
+                "overlap_area":round(ox*oy,6)})
+    return relations
+
 def analyze_svg_glyph(path: str | Path, curve_steps: int = 16, source_metadata: dict | None = None) -> dict:
     """Extract contour metrics and provenance for one SVG."""
     path=Path(path)
@@ -254,6 +304,7 @@ def analyze_svg_glyph(path: str | Path, curve_steps: int = 16, source_metadata: 
     total_subpaths=0
     non_path_elements={}
     transforms=[]
+    path_subpaths=[]
     for node in root.iter():
         tag=node.tag.rsplit("}",1)[-1]
         if tag == "path":
@@ -261,6 +312,7 @@ def analyze_svg_glyph(path: str | Path, curve_steps: int = 16, source_metadata: 
             metrics=_path_metrics(subpaths)
             if metrics.get("bounds"):
                 all_bounds.append(metrics["bounds"])
+            path_subpaths.append(subpaths)
             all_sample_points.extend(point for subpath in subpaths for point in subpath)
             total_contour_length += metrics.get("sampled_length", 0.0)
             total_subpaths += metrics.get("subpath_count", 0)
@@ -277,6 +329,8 @@ def analyze_svg_glyph(path: str | Path, curve_steps: int = 16, source_metadata: 
     vb=inspection.get("viewBox_numbers")
     ratio=round(vb[2]/vb[3],6) if vb and vb[2] and vb[3] else None
     normalized_samples=_normalized_contour_samples(all_sample_points,aggregate)
+    path_features=[_path_shape_features(subpaths,aggregate) for subpaths in path_subpaths]
+    path_relations=_path_spatial_relations(path_features)
     glyph_width=(aggregate[2]-aggregate[0]) if aggregate else 0.0
     glyph_height=(aggregate[3]-aggregate[1]) if aggregate else 0.0
     glyph_aspect=round(glyph_width/glyph_height,6) if glyph_height else None
@@ -293,6 +347,8 @@ def analyze_svg_glyph(path: str | Path, curve_steps: int = 16, source_metadata: 
         "viewBox":inspection.get("viewBox"),"canvas_aspect_ratio":ratio,
         "element_counts":inspection.get("element_counts",{}),"path_count":len(records),
         "paths":records,"aggregate_bounds":aggregate,
+        "path_shape_features":path_features,
+        "path_spatial_relations":path_relations,
         "shape_descriptor":shape_descriptor,
         "normalized_contour_samples":normalized_samples,
         "unsupported_path_commands":sorted(set(unsupported)),
