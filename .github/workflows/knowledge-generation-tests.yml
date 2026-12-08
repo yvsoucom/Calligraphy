@@ -1,0 +1,22 @@
+name: Knowledge-driven generation tests
+
+on:
+  push:
+    branches:
+      - feature/stroke-taxonomy-simulation
+  pull_request:
+    branches:
+      - feature/stroke-taxonomy-simulation
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Run complete unit test suite
+        run: python -m unittest discover -s tests -v
