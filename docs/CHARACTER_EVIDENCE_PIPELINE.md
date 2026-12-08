@@ -158,6 +158,56 @@ knowledge artifact, and uploads it with the test and reference-analysis
 artifacts. The generated data file is an artifact rather than a manually
 maintained source file, so it can be refreshed from the upstream dataset.
 
+
+## Second source tier: official MOE ordered stroke geometry
+
+For characters covered by the Taiwan Ministry of Education's 2025 stroke-order
+learning site, the system can retrieve the character page
+`dictView.jsp?ID=<decimal Unicode code point>`. The page embeds XML containing
+an ordered `Stroke` sequence. Each stroke contains an `Outline` (MoveTo,
+LineTo, QuadTo, CubicTo commands) and a `Track` (ordered points, optionally
+with size values). The MOE site documents the stroke-order animation and
+provides downloadable stroke-order layouts for its supported character set.
+
+The parser in `real_calligraphy.character.moe_stroke` preserves the ordered
+outlines and track points. It does **not** automatically label every stroke
+with a detailed compound stroke type, and it does not interpret animation
+track size as historically measured brush pressure. This geometry is an
+authoritative standard-script teaching reference, not a historical rubbing or
+a measured Yan Zhenqing / Wang Xizhi brush trajectory.
+
+Use the command:
+
+```bash
+python -m agents.fetch_moe_character_strokes 永 龍 --output-dir artifacts/moe_stroke_geometry
+```
+
+Or use the API:
+
+```python
+from real_calligraphy.character import (
+    fetch_moe_character_strokes,
+    make_moe_geometry_provider,
+    analyze_character_evidence,
+)
+
+geometry = fetch_moe_character_strokes("永")
+result = analyze_character_evidence(
+    "永", "kaishu",
+    geometry_provider=make_moe_geometry_provider(),
+)
+```
+
+The resolver's evidence order is now: (1) reviewed character/script sequence
+knowledge, including source-backed web/catalog providers; (2) official
+character-specific ordered stroke geometry; (3) analysed exemplar figures;
+(4) explicit insufficient evidence. MOE geometry is returned as
+`official_geometry_reference` and is not falsely marked as simulation-ready
+until semantic stroke-type mapping is completed.
+
+The MOE site currently describes a 6,063-character standard-script corpus.
+That is a useful broad baseline, but it does not imply five-style coverage.
+
 ## Validation boundary
 
 A successful semantic resolution means a documented sequence is available; it
