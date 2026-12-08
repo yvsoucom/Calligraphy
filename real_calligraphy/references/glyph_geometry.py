@@ -212,6 +212,33 @@ def _load_manifest(manifest):
     return {item["filename"]: item for item in data.get("references", [])}
 
 
+
+def _normalized_contour_samples(points, bounds, limit=384):
+    """Return a deterministic, aspect-preserving point-cloud sample in unit coordinates."""
+    if not points or not bounds:
+        return []
+    min_x, min_y, max_x, max_y = bounds
+    scale = max(max_x-min_x, max_y-min_y)
+    if scale <= 0:
+        return []
+    stride = max(1, math.ceil(len(points)/limit))
+    selected = points[::stride][:limit]
+    return [[round((x-min_x)/scale, 6), round((y-min_y)/scale, 6)]
+            for x, y in selected]
+
+
+def _chamfer_distance(left, right):
+    """Symmetric mean nearest-neighbour distance between normalized contour samples."""
+    if not left or not right:
+        return None
+    def directed(source, target):
+        total = 0.0
+        for x, y in source:
+            nearest = min(math.hypot(x-u, y-v) for u, v in target)
+            total += nearest
+        return total / len(source)
+    return round((directed(left, right) + directed(right, left))/2.0, 6)
+
 def analyze_svg_glyph(path: str | Path, curve_steps: int = 16, source_metadata: dict | None = None) -> dict:
     """Extract contour metrics and provenance for one SVG."""
     path=Path(path)
@@ -221,6 +248,9 @@ def analyze_svg_glyph(path: str | Path, curve_steps: int = 16, source_metadata: 
     records=[]
     unsupported=[]
     all_bounds=[]
+    all_sample_points=[]
+    total_contour_length=0.0
+    total_subpaths=0
     non_path_elements={}
     transforms=[]
     for node in root.iter():
@@ -230,6 +260,9 @@ def analyze_svg_glyph(path: str | Path, curve_steps: int = 16, source_metadata: 
             metrics=_path_metrics(subpaths)
             if metrics.get("bounds"):
                 all_bounds.append(metrics["bounds"])
+            all_sample_points.extend(point for subpath in subpaths for point in subpath)
+            total_contour_length += metrics.get("sampled_length", 0.0)
+            total_subpaths += metrics.get("subpath_count", 0)
             unsupported.extend(unhandled)
             records.append({"id":node.attrib.get("id"),"metrics":metrics,
                             "fill":node.attrib.get("fill"),"stroke":node.attrib.get("stroke"),
@@ -242,11 +275,25 @@ def analyze_svg_glyph(path: str | Path, curve_steps: int = 16, source_metadata: 
                 max(b[2] for b in all_bounds),max(b[3] for b in all_bounds)] if all_bounds else None)
     vb=inspection.get("viewBox_numbers")
     ratio=round(vb[2]/vb[3],6) if vb and vb[2] and vb[3] else None
+    normalized_samples=_normalized_contour_samples(all_sample_points,aggregate)
+    glyph_width=(aggregate[2]-aggregate[0]) if aggregate else 0.0
+    glyph_height=(aggregate[3]-aggregate[1]) if aggregate else 0.0
+    glyph_aspect=round(glyph_width/glyph_height,6) if glyph_height else None
+    shape_descriptor={
+        "aspect_ratio":glyph_aspect,
+        "sampled_contour_length":round(total_contour_length,4),
+        "sampled_point_count":len(all_sample_points),
+        "subpath_count":total_subpaths,
+        "comparison_sample_count":len(normalized_samples),
+        "normalization":"uniform_scale_to_max_glyph_dimension; aspect_ratio_preserved",
+    }
     return {
         "file":path.name,"sha256":hashlib.sha256(payload).hexdigest(),"file_bytes":len(payload),
         "viewBox":inspection.get("viewBox"),"canvas_aspect_ratio":ratio,
         "element_counts":inspection.get("element_counts",{}),"path_count":len(records),
         "paths":records,"aggregate_bounds":aggregate,
+        "shape_descriptor":shape_descriptor,
+        "normalized_contour_samples":normalized_samples,
         "unsupported_path_commands":sorted(set(unsupported)),
         "non_path_graphics_elements":non_path_elements,"transforms_found":transforms,
         "source":source_metadata or {},
@@ -271,13 +318,30 @@ def analyze_reference_directory(directory: str | Path, output: str | Path | None
     for glyph in reports:
         style=glyph.get("source",{}).get("style","unclassified")
         style_groups.setdefault(style,[]).append(glyph["file"])
+    comparisons=[]
+    for index, left in enumerate(reports):
+        for right in reports[index+1:]:
+            comparisons.append({
+                "left":left["file"],
+                "right":right["file"],
+                "symmetric_chamfer_distance":_chamfer_distance(
+                    left["normalized_contour_samples"], right["normalized_contour_samples"]),
+                "aspect_ratio_difference":(
+                    round(abs(left["shape_descriptor"]["aspect_ratio"]-
+                              right["shape_descriptor"]["aspect_ratio"]),6)
+                    if left["shape_descriptor"]["aspect_ratio"] is not None and
+                       right["shape_descriptor"]["aspect_ratio"] is not None else None
+                ),
+            })
     report={
-        "schema_version":"1.1","directory":str(directory),
+        "schema_version":"1.2","directory":str(directory),
         "manifest":str(manifest) if manifest else None,"glyph_count":len(reports),
         "glyphs":reports,"style_groups":style_groups,
+        "pairwise_shape_comparison":comparisons,
         "cross_style_comparison":{
             "available":len(reports)>1,
-            "comparison_basis":"sampled visible SVG vector contours and bounds",
+            "comparison_basis":"aspect-preserving normalized contour point clouds; symmetric Chamfer distance",
+            "interpretation":"approximate vector-outline similarity only; not pixel IoU, source-image validation, or brush-motion similarity",
             "does_not_claim":"historical brush trajectories, stroke order, pressure, or tip orientation",
         },
     }
