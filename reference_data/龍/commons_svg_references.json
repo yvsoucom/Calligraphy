@@ -1,0 +1,77 @@
+{
+  "character": "龍",
+  "unicode": "U+9F8D",
+  "purpose": "Initial five-script vector reference set for semantic-to-visual CWSR development.",
+  "source_host": "Wikimedia Commons",
+  "default_license_status": "The selected Commons file pages identify the SVG representations as public domain or CC0. Preserve each file page and verify its current metadata at retrieval time.",
+  "references": [
+    {
+      "style": "kaishu",
+      "style_name_zh": "楷書",
+      "filename": "龍-kai-Kaicheng.svg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:龍-kai-Kaicheng.svg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/龍-kai-Kaicheng.svg",
+      "reference_tradition": "Kaicheng Stone Classics regular script",
+      "license": "Public domain, as stated on the Commons file page",
+      "evidence_status": "commons_catalogued_vector_glyph"
+    },
+    {
+      "style": "xingshu",
+      "style_name_zh": "行書",
+      "filename": "龍-xingshu.svg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:龍-xingshu.svg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/龍-xingshu.svg",
+      "reference_tradition": "Semi-cursive Xingshu",
+      "license": "Public domain, as stated on the Commons file page",
+      "evidence_status": "commons_catalogued_vector_glyph"
+    },
+    {
+      "style": "caoshu",
+      "style_name_zh": "草書",
+      "filename": "龍-caoshu.svg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:龍-caoshu.svg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/龍-caoshu.svg",
+      "reference_tradition": "Cursive Caoshu",
+      "license": "Public domain, as stated on the Commons file page",
+      "evidence_status": "commons_catalogued_vector_glyph",
+      "caveat": "The Commons file is listed at 64 by 64 nominal dimensions; inspect its viewBox and path detail before using it for fine contour analysis."
+    },
+    {
+      "style": "lishu",
+      "style_name_zh": "隸書",
+      "filename": "龍 張遷碑.svg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:龍_張遷碑.svg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/龍_張遷碑.svg",
+      "reference_tradition": "Zhang Qian Stele (張遷碑) clerical script",
+      "license": "CC0, as stated in the Commons structured metadata",
+      "evidence_status": "commons_catalogued_vector_tracing",
+      "caveat": "A modern vector tracing of a historical stele glyph, not the original inscription image. Retain the stele image as a separate validation source."
+    },
+    {
+      "style": "zhuanshu",
+      "style_name_zh": "篆書",
+      "filename": "龍-seal.svg",
+      "file_page": "https://commons.wikimedia.org/wiki/File:龍-seal.svg",
+      "download_url": "https://commons.wikimedia.org/wiki/Special:Redirect/file/龍-seal.svg",
+      "reference_tradition": "Shuowen seal script",
+      "license": "Public domain, as stated on the Commons file page",
+      "evidence_status": "commons_catalogued_vector_glyph"
+    }
+  ],
+  "interpretation_policy": {
+    "svg_paths_mean": "Visible vector contours or filled shapes in a particular digital representation.",
+    "svg_paths_do_not_mean": "Historical pen trajectories, stroke order, pressure, speed, or brush-tip orientation.",
+    "allowed_initial_uses": [
+      "character silhouette and proportion inspection",
+      "contour and component-relationship analysis",
+      "initial style-conditioned rendering targets",
+      "comparison across the five script families"
+    ],
+    "required_next_evidence": [
+      "inspect and preserve the exact downloaded SVG bytes",
+      "record SVG viewBox, dimensions, path count, and file checksum",
+      "compare each vector glyph with its named historical source or qualified exemplar",
+      "annotate visible contour features separately from inferred brush actions"
+    ]
+  }
+}
