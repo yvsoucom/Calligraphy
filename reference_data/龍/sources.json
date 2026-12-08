@@ -4,6 +4,21 @@
   "purpose": "Reference discovery and provenance registry for five-script reconstruction.",
   "sources": [
     {
+      "id": "npm-song-duobao-pagoda-rubbing",
+      "kind": "museum_digitized_historical_rubbing",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=1947",
+      "source_page": "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=1947",
+      "artist": "Yan Zhenqing (inscription attribution)",
+      "work": "Song Rubbing of the Duobao Pagoda Stele (宋拓多寶佛塔碑 冊)",
+      "period": "Song dynasty rubbing of the 752 Tang inscription",
+      "collection": "National Palace Museum, Taipei",
+      "catalogue_identifier": "P1947 / 故帖000019",
+      "license": "CC BY 4.0 for the 6-million-pixel image option; CC0 for the 1-million-pixel image option, as stated on the museum record",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "permitted_use": "Use the CC0 image tier without attribution or the CC BY 4.0 tier with the museum's required attribution. Preserve the source metadata.",
+      "limitations": "A historical rubbing, not the original brush-written surface. The full stele contains the character 龍 in its inscription; an exact folio and glyph crop must be identified before visual benchmarking."
+    },
+    {
       "id": "commons-five-script-comparison",
       "kind": "comparison_chart",
       "url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Chinese_character_%E9%BE%8D_-_Dragon-Syaoran.png",
@@ -40,42 +55,96 @@
     "kaishu": {
       "url": "https://www.cidianwang.com/shufa/long7945_ks1.htm",
       "examples": [
-        {"artist": "趙孟頫", "work": "真草千字文"},
-        {"artist": "潘伯鷹", "work": "臨大字陰符經"},
-        {"artist": "顏真卿", "work": "麻姑仙壇記 / 顏勤禮碑"}
+        {
+          "artist": "顏真卿",
+          "work": "多寶佛塔碑 / Song Rubbing of the Duobao Pagoda Stele",
+          "source_id": "npm-song-duobao-pagoda-rubbing",
+          "note": "Museum catalog identifies the calligrapher, regular-script style, inscription date, rubbing date, and image reuse tiers."
+        },
+        {
+          "artist": "趙孟頫",
+          "work": "真草千字文"
+        },
+        {
+          "artist": "潘伯鷹",
+          "work": "臨大字陰符經"
+        },
+        {
+          "artist": "顏真卿",
+          "work": "麻姑仙壇記 / 顏勤禮碑"
+        }
       ]
     },
     "xingshu": {
       "url": "https://www.cidianwang.com/shufa/long7945_xs1.htm",
       "examples": [
-        {"artist": "董其昌", "work": "臨米芾方圓庵記"},
-        {"artist": "黃庭堅", "work": "松風閣詩"},
-        {"artist": "米芾", "work": "龍字書法例"}
+        {
+          "artist": "董其昌",
+          "work": "臨米芾方圓庵記"
+        },
+        {
+          "artist": "黃庭堅",
+          "work": "松風閣詩"
+        },
+        {
+          "artist": "米芾",
+          "work": "龍字書法例"
+        }
       ]
     },
     "caoshu": {
       "url": "https://www.cidianwang.com/shufa/long7945_cs.htm",
       "examples": [
-        {"artist": "懷素", "work": "小草千字文"},
-        {"artist": "康里巎巎", "work": "謫龍說卷"},
-        {"artist": "智永", "work": "真草千字文"}
+        {
+          "artist": "懷素",
+          "work": "小草千字文"
+        },
+        {
+          "artist": "康里巎巎",
+          "work": "謫龍說卷"
+        },
+        {
+          "artist": "智永",
+          "work": "真草千字文"
+        }
       ]
     },
     "lishu": {
       "url": "https://www.cidianwang.com/shufa/long7945.htm",
       "examples": [
-        {"artist": "蕭嫻", "work": "臨石門頌"},
-        {"artist": "劉炳森", "work": "千字文"},
-        {"artist": "何紹基", "work": "臨漢碑"}
+        {
+          "artist": "蕭嫻",
+          "work": "臨石門頌"
+        },
+        {
+          "artist": "劉炳森",
+          "work": "千字文"
+        },
+        {
+          "artist": "何紹基",
+          "work": "臨漢碑"
+        }
       ]
     },
     "zhuanshu": {
       "url": "https://www.cidianwang.com/shufa/long7945_zs.htm",
       "examples": [
-        {"artist": "趙之謙", "work": "鐃歌冊"},
-        {"artist": "鄧石如", "work": "弟子職"},
-        {"artist": "吳大澂", "work": "李公廟碑"},
-        {"artist": "李陽冰", "work": "篆書作品例"}
+        {
+          "artist": "趙之謙",
+          "work": "鐃歌冊"
+        },
+        {
+          "artist": "鄧石如",
+          "work": "弟子職"
+        },
+        {
+          "artist": "吳大澂",
+          "work": "李公廟碑"
+        },
+        {
+          "artist": "李陽冰",
+          "work": "篆書作品例"
+        }
       ]
     }
   },
