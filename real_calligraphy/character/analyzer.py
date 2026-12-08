@@ -100,6 +100,11 @@ def analyze_character(
     """Analyze a known character and compile it into semantic notation."""
     if not isinstance(character, str) or len(character) != 1:
         raise ValueError("analyze_character currently accepts one Unicode character")
+    if style != "kaishu":
+        raise ValueError(
+            f"No exemplar-validated {style} stroke sequence exists for {character!r}; "
+            "the standard Kaishu sequence will not be reused for another script."
+        )
     record = CHARACTER_KNOWLEDGE.get(character)
     if record is None:
         raise KeyError(
