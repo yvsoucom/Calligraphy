@@ -257,10 +257,11 @@ The repository now includes `reference_data/龍/commons_svg_references.json`, an
 | 楷書 | `龍-kai-Kaicheng.svg` | Kaicheng Stone Classics regular script |
 | 行書 | `龍-xingshu.svg` | Semi-cursive Xingshu |
 | 草書 | `龍-caoshu.svg` | Cursive Caoshu |
-| 隸書 | `龍 張遷碑.svg` | Zhang Qian Stele clerical script |
+| 隸書 | `龍-clerical-han.svg` | Han clerical script; Commons metadata names 肥致碑 as exemplar |
+| 隸書（alternate） | `龍 張遷碑.svg` | Zhang Qian Stele comparison glyph |
 | 篆書 | `龍-seal.svg` | Shuowen seal script |
 
-The Commons file pages identify these vector representations as public domain or CC0. The registry preserves the exact file-page URLs, download URLs, script traditions, and caveats. In particular, the Zhang Qian Stele SVG is a modern vector tracing of a historical glyph, not the original inscription image; the Caoshu SVG has a small nominal canvas and must be inspected before fine contour analysis.
+The Commons file pages identify these vector representations as public domain or CC0. For Lishu, the primary Han-clerical vector is sourced to 肥致碑 in its Commons metadata; the Zhang Qian Stele tracing is retained as an alternate comparison. The registry preserves the exact file-page URLs, download URLs, script traditions, and caveats. These are digital vector tracings, not original inscription images. The Caoshu SVG has a small nominal 64 × 64 canvas and must be inspected before fine contour analysis.
 
 Fetch the five files from Wikimedia Commons:
 
