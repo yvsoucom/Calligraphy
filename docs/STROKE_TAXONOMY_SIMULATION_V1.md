@@ -7,7 +7,7 @@ SPDX-License-Identifier: MIT
 
 CWSR now treats documented calligraphy knowledge as the primary design input. Existing code and numerical rendering profiles are implementation artifacts, not authorities on authentic brushwork.
 
-The knowledge model does **not** require a fixed character grid, triangulation, manually measured coordinates, or a large hand-measured trajectory dataset. Geometry may be supplied by an exemplar or generated later by an agent, but it is optional and must not be confused with the calligraphic knowledge itself.
+The knowledge model does **not** require a fixed character grid, triangulation, manually measured coordinates, or a large hand-measured trajectory dataset. The renderer now accepts direct `trajectory` points in normalized 0..1 coordinates (or explicit canvas coordinates), independently of the legacy 1..9 row/column format. Geometry may be supplied by an exemplar or generated later by an agent, but it is optional and must not be confused with the calligraphic knowledge itself.
 
 ## New knowledge package
 
@@ -51,7 +51,7 @@ The stroke vocabulary also includes source-linked teaching variants such as å·¦ç
 
 The shared brush vocabulary is decomposed conceptually into approach, entry, travel, turn, exit, and lift. This is not a claim that every stroke contains six visible pauses. Each script engine selects relevant actions according to its own conventions and the selected exemplar.
 
-The current numerical profiles in `simulation/engine.py` remain provisional rendering heuristics. They are **not measured expert constants** and should not override qualitative guidance. The new `build_execution_guidance` API exposes the knowledge-based layer to simulation clients.
+The current numerical profiles in `simulation/engine.py` and `cwsr_simulator.py` remain provisional rendering heuristics. They are **not measured expert constants** and should not override qualitative guidance. The new `build_execution_guidance` API exposes the knowledge-based layer to simulation clients.
 
 ## Validation status
 
@@ -69,6 +69,7 @@ Quantitative measurements can be added when useful, but are not prerequisites fo
 Run:
 
     python -m unittest discover -s tests -p "test_calligraphy_knowledge.py" -v
+    python -m unittest discover -s tests -p "test_trajectory_rendering.py" -v
     python -m unittest discover -s tests -v
 
 The tests check source traceability, five-script knowledge coverage, qualitative execution guidance, and separation between documented principles and unvalidated generated output. They do not establish historical authenticity or physical accuracy.
