@@ -93,8 +93,8 @@ CHARACTER_KNOWLEDGE: dict[str, dict[str, Any]] = {
             "to position generated strokes."
         ),
         "components": [
-            {"label": "日", "description": "left component; four standard-script strokes"},
-            {"label": "月", "description": "right component; four standard-script strokes"},
+            {"label": "日", "description": "left component; four standard-script strokes", "layout_pattern": "rectangular_enclosure"},
+            {"label": "月", "description": "right component; four standard-script strokes", "layout_pattern": "slant_hooked_enclosure"},
         ],
         # Roles describe topological function, not coordinates or traced paths.
         "stroke_sequence": [
