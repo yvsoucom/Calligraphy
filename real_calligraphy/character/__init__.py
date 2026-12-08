@@ -10,6 +10,7 @@ from .moe_stroke import (
     character_page_url,
     extract_inline_stroke_xml,
     fetch_moe_character_strokes,
+    make_moe_geometry_provider,
     parse_moe_stroke_xml,
 )
 from .pipeline import (
@@ -32,5 +33,6 @@ __all__ = [
     "character_page_url",
     "extract_inline_stroke_xml",
     "fetch_moe_character_strokes",
+    "make_moe_geometry_provider",
     "parse_moe_stroke_xml",
 ]
