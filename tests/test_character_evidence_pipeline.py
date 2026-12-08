@@ -100,6 +100,36 @@ class CharacterEvidencePipelineTests(unittest.TestCase):
         )
         self.assertEqual(result["resolution"], "reference_figure_fallback")
 
+
+    def test_official_geometry_is_second_tier_before_generic_figure_profile(self):
+        geometry = {
+            "character": "永",
+            "stroke_count": 5,
+            "strokes": [{"stroke_index": 1, "outline": [{"type": "M", "x": 1, "y": 2}],
+                         "track": [{"x": 1, "y": 2}], "stroke_type": None}],
+            "source": {"url": "https://stroke-order.learningweb.moe.edu.tw/dictView.jsp?ID=27704"},
+        }
+        figure = {"character": "永", "script": "kaishu", "profile_status": "generic_figure"}
+        result = analyze_character_evidence(
+            "永", "kaishu",
+            geometry_provider=lambda character, style: geometry,
+            exemplar_profiles=[figure],
+        )
+        self.assertEqual(result["resolution"], "official_geometry_reference")
+        self.assertTrue(result["stroke_order_available"])
+        self.assertFalse(result["stroke_type_inferred"])
+        self.assertFalse(result["simulation_ready"])
+        self.assertEqual(result["reference_geometry"]["stroke_count"], 5)
+
+    def test_mismatched_geometry_provider_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "mismatched or empty"):
+            analyze_character_evidence(
+                "永", "kaishu",
+                geometry_provider=lambda character, style: {
+                    "character": "龍", "strokes": [{"stroke_index": 1}],
+                },
+            )
+
     def test_rejects_multiple_codepoints(self):
         with self.assertRaisesRegex(ValueError, "one Unicode code point"):
             analyze_character_evidence("龍永", "kaishu")
