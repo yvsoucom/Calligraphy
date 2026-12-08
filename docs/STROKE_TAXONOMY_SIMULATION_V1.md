@@ -192,3 +192,10 @@ This stage performs character lookup, stroke-order retrieval, semantic decomposi
 
 
 Continuous integration installs the existing image-test dependency `Pillow` before running the complete unit-test suite. This is required by the repository's reference-image ingestion tests.
+
+
+### Verified first Kaishu reference source
+
+The reference registry now includes the National Palace Museum's *Song Rubbing of the Duobao Pagoda Stele* (P1947 / 故帖000019). The museum identifies Yan Zhenqing as the calligrapher, identifies the work as regular script, and documents a CC0 1-megapixel download and a CC BY 4.0 6-megapixel download option. The annotation record preserves the source and rights information but remains pending because the exact folio and 龍 glyph crop have not yet been identified and ingested. A rubbing is evidence of a transmitted inscription, not the original brush-written surface.
+
+The 龍 stroke-count and standard-order record now points to the Taiwan Ministry of Education's specific 龍 stroke-order page (ID 40845), with a secondary sequence cross-check. This is a standard-script dictionary baseline; it must not be imposed unchanged on cursive or other historical realizations.
