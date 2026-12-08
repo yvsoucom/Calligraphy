@@ -22,18 +22,39 @@ class GlyphGeometryTests(unittest.TestCase):
             self.assertFalse(result["analysis_limits"]["brush_strokes_inferred"])
             self.assertFalse(result["analysis_limits"]["stroke_order_inferred"])
 
-    def test_arc_is_reported_as_partial_support(self):
+    def test_elliptical_arc_is_sampled(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "arc.svg"
             path.write_text(
                 '<svg xmlns="http://www.w3.org/2000/svg">'
-                '<path d="M 0 0 A 10 10 0 0 1 20 20"/>'
+                '<path d="M 0 0 A 10 10 0 0 1 20 0"/>'
                 '</svg>',
                 encoding="utf-8",
             )
             result = analyze_svg_glyph(path)
-            self.assertIn("A", result["unsupported_path_commands"])
-            self.assertTrue(result["analysis_limits"]["svg_arcs_approximated_as_endpoint_only"])
+            self.assertNotIn("A", result["unsupported_path_commands"])
+            self.assertTrue(result["analysis_limits"]["svg_arcs_sampled"])
+            self.assertEqual(result["paths"][0]["metrics"]["sampled_points"], 17)
+            self.assertAlmostEqual(result["aggregate_bounds"][3], 0.0, places=5)
+            self.assertLess(result["aggregate_bounds"][1], -9.9)
+
+    def test_manifest_metadata_is_attached_by_exact_filename(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp) / "refs"
+            folder.mkdir()
+            (folder / "glyph.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0 L1 1"/></svg>',
+                encoding="utf-8",
+            )
+            manifest = Path(temp) / "manifest.json"
+            manifest.write_text(json.dumps({
+                "references": [{"filename": "glyph.svg", "style": "kaishu",
+                                "reference_tradition": "test tradition"}]
+            }), encoding="utf-8")
+            result = analyze_reference_directory(folder, manifest=manifest)
+            self.assertEqual(result["glyphs"][0]["source"]["style"], "kaishu")
+            self.assertEqual(result["style_groups"]["kaishu"], ["glyph.svg"])
+            self.assertEqual(len(result["glyphs"][0]["sha256"]), 64)
 
     def test_directory_analysis_writes_json(self):
         with tempfile.TemporaryDirectory() as temp:
