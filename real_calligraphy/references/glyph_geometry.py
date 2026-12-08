@@ -210,7 +210,13 @@ def _load_manifest(manifest):
     if manifest is None:
         return {}
     data=json.loads(Path(manifest).read_text(encoding="utf-8"))
-    return {item["filename"]: item for item in data.get("references", [])}
+    character = data.get("character")
+    records = {}
+    for item in data.get("references", []):
+        record = dict(item)
+        record.setdefault("character", character)
+        records[item["filename"]] = record
+    return records
 
 
 
