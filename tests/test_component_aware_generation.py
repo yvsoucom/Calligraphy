@@ -64,6 +64,7 @@ class ComponentAwareGenerationTests(unittest.TestCase):
         self.assertEqual(result["brush_model"], "qualitative_variable_width_brush_footprint")
         self.assertIn('fill="#17130f"', result["svg"])
         self.assertNotIn('stroke-linecap="round"', result["svg"])
+        self.assertEqual(result["svg"].count("<circle"), 10)
         self.assertFalse(result["reference_geometry_used"])
         self.assertEqual(result["visual_status"], "topology_constrained_exploratory_rendering")
 
