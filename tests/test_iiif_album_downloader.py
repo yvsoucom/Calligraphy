@@ -55,6 +55,10 @@ class IIIFAlbumManifestTests(unittest.TestCase):
             "https://images.example.org/item/full/max/0/default.jpg",
         )
 
+    def test_preserves_direct_iiif_image_url(self):
+        direct = "https://images.example.org/item/full/full/0/default.jpg"
+        self.assertEqual(_safe_image_url(direct, "full"), direct)
+
     def test_rejects_non_https_image_service(self):
         with self.assertRaises(ValueError):
             _safe_image_url("http://images.example.org/item", "max")
