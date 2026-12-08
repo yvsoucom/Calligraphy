@@ -186,7 +186,7 @@ SCRIPT_KNOWLEDGE = {
         "connection_policy": "Normally preserve the articulation of individual strokes; do not invent ligatures merely because endpoints are close.",
         "structure_principles": ["stable but not static center of gravity", "主笔 and supporting strokes have differentiated roles", "balance density, openness, and mutual response"],
         "not_to_assume": ["every stroke is isolated in the calligrapher's movement", "all regular-script masters use identical stroke recipes", "geometric symmetry is the goal"],
-        "source_refs": ["met_chinese_calligraphy", "asian_art_scripts", "pku_brush_to_creation", "pku_brush_to_creation"],
+        "source_refs": ["met_chinese_calligraphy", "asian_art_scripts", "pku_brush_to_creation"],
         "validation_status": "documented_general_knowledge_requires_model_specific_validation",
     },
     "xingshu": {
@@ -222,7 +222,7 @@ SCRIPT_KNOWLEDGE = {
         "connection_policy": "Support intra-character and inter-character connections only when the selected cursive tradition or exemplar justifies them.",
         "structure_principles": ["evaluate the whole gesture and character sequence", "preserve rhythm and directional coherence", "legibility is judged relative to cursive conventions, not regular-script stroke separation"],
         "not_to_assume": ["randomly joining strokes creates cursive script", "cursive is merely faster regular script", "abbreviation can be invented without checking established forms"],
-        "source_refs": ["met_chinese_calligraphy", "asian_art_scripts", "smithsonian_calligraphic_arts"],
+        "source_refs": ["met_chinese_calligraphy", "asian_art_scripts", "smithsonian_calligraphic_arts", "pku_brush_to_creation"],
         "validation_status": "documented_general_knowledge_requires_model_specific_validation",
     },
 }
