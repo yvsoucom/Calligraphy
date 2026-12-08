@@ -49,6 +49,14 @@ class KnowledgeDrivenGenerationTests(unittest.TestCase):
         second = generate_character("龍", "kaishu", seed=99)
         self.assertEqual(first["artistic_execution"], second["artistic_execution"])
 
+    def test_optional_visual_rendering_returns_procedural_svg(self):
+        result = generate_character("龍", "kaishu", seed=7, render=True)
+        visual = result["visual_rendering"]
+        self.assertEqual(visual["format"], "svg")
+        self.assertIn("<svg", visual["svg"])
+        self.assertFalse(visual["reference_geometry_used"])
+        self.assertIn("exploratory_brush_mark_study", result["rendering_status"])
+
     def test_geometry_provider_is_not_part_of_generation_api(self):
         self.assertNotIn("geometry_provider", generate_character.__annotations__)
 
