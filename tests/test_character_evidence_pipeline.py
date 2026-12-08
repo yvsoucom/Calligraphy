@@ -1,0 +1,77 @@
+import unittest
+
+from real_calligraphy.character import analyze_character_evidence, analyze_character_batch
+
+
+class CharacterEvidencePipelineTests(unittest.TestCase):
+    def test_documented_character_knowledge_has_priority_over_figure_profile(self):
+        figure = {
+            "character": "龍", "script": "kaishu",
+            "profile_status": "figure_profile",
+        }
+        result = analyze_character_evidence("龍", "kaishu", exemplar_profiles=[figure])
+        self.assertEqual(result["resolution"], "documented_character_knowledge")
+        self.assertTrue(result["simulation_ready"])
+        self.assertIsNone(result["exemplar_profile"])
+        self.assertEqual(len(result["analysis"]["semantic_document"]["strokes"]), 16)
+
+    def test_other_scripts_use_figure_fallback_without_fabricating_sequence(self):
+        profile = {
+            "character": "龍", "script": "xingshu",
+            "profile_status": "visual_profile",
+            "inference_boundary": {"stroke_order_inferred": False},
+        }
+        result = analyze_character_evidence("龍", "xingshu", exemplar_profiles=[profile])
+        self.assertEqual(result["resolution"], "reference_figure_fallback")
+        self.assertFalse(result["simulation_ready"])
+        self.assertIsNone(result["analysis"])
+        self.assertFalse(result["stroke_sequence_inferred"])
+
+    def test_unknown_character_reports_insufficient_evidence(self):
+        result = analyze_character_evidence("永", "kaishu")
+        self.assertEqual(result["resolution"], "insufficient_evidence")
+        self.assertFalse(result["simulation_ready"])
+        self.assertIsNone(result["analysis"])
+
+    def test_external_documented_record_can_enable_another_script(self):
+        records = {
+            "永": {
+                "unicode": "U+6C38",
+                "styles": {
+                    "lishu": {
+                        "stroke_count": 5,
+                        "stroke_sequence": [
+                            ("点", "top", "point"),
+                            ("横", "upper", "horizontal"),
+                            ("竖", "middle", "vertical"),
+                            ("撇", "left", "left_fall"),
+                            ("捺", "lower", "right_fall"),
+                        ],
+                        "sources": [{"title": "Reviewed lishu source", "url": "https://example.org/source"}],
+                        "evidence_status": "reviewed_documented_sequence",
+                    }
+                },
+            }
+        }
+        result = analyze_character_evidence("永", "lishu", knowledge_records=records)
+        self.assertEqual(result["resolution"], "documented_character_knowledge")
+        self.assertEqual(len(result["analysis"]["semantic_document"]["strokes"]), 5)
+        self.assertEqual(result["analysis"]["style"], "lishu")
+
+    def test_batch_scales_across_characters_and_all_five_scripts(self):
+        batch = analyze_character_batch(["龍", "永"])
+        self.assertEqual(batch["character_count"], 2)
+        self.assertEqual(batch["result_count"], 10)
+        self.assertEqual(batch["requested_styles"], [
+            "kaishu", "xingshu", "caoshu", "lishu", "zhuanshu"
+        ])
+        self.assertEqual(batch["simulation_ready_count"], 1)
+        self.assertEqual(batch["unresolved_count"], 9)
+
+    def test_rejects_multiple_codepoints(self):
+        with self.assertRaisesRegex(ValueError, "one Unicode code point"):
+            analyze_character_evidence("龍永", "kaishu")
+
+
+if __name__ == "__main__":
+    unittest.main()
