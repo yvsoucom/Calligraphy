@@ -1,0 +1,94 @@
+{
+  "schema_version": "master-style-render-profile-0.1",
+  "status": "initial_experimental_profile_pending_expert_review",
+  "benchmark_id": "lishu_he_shaoji_kong_zhou_stele_1860",
+  "artist": "He Shaoji",
+  "work": "Excerpt from the Kong Zhou Stele in clerical script",
+  "script": "lishu",
+  "source_url": "https://asia.si.edu/explore-art-culture/collections/search/edanmdm:fsg_F1982.7/",
+  "evidence_summary": "Smithsonian describes compact squat characters, elongated diagonals, emphatic horizontals, occasional heavy accents, randomly spaced wet-ink blobs, a perpendicular brush hold, and a suspended arm.",
+  "observed_targets": {
+    "character_structure": [
+      "compact",
+      "squat",
+      "rightward slant"
+    ],
+    "stroke_appearance": [
+      "emphatic horizontal strokes",
+      "elongated diagonal strokes",
+      "occasional heavy accents"
+    ],
+    "ink_appearance": [
+      "dark dense ink",
+      "irregular local wet-ink marks",
+      "nonuniform edges"
+    ]
+  },
+  "renderer_overrides": {
+    "width": 1.16,
+    "curve": 0.09,
+    "spread": 0.18,
+    "taper": 0.14,
+    "turn": "deliberate_corner",
+    "turn_gain": 0.12,
+    "pressure": 0.16,
+    "ink": 0.24,
+    "horizontal_width_multiplier": 1.12,
+    "diagonal_width_multiplier": 1.04,
+    "rightward_shear": 0.035,
+    "edge_variation": 0.025
+  },
+  "parameter_interpretation": {
+    "width": "visual line-weight control; not measured pressure",
+    "horizontal_width_multiplier": "visual emphasis hypothesis; not measured force",
+    "diagonal_width_multiplier": "visual balance control; elongated diagonal form is museum-documented",
+    "rightward_shear": "small compositional bias inspired by documented rightward slant",
+    "ink": "render opacity/wash control; not physical ink concentration",
+    "pressure": "renderer envelope variation only; not recovered historical pressure"
+  },
+  "tuning_bounds": {
+    "width": [
+      1,
+      1.3
+    ],
+    "horizontal_width_multiplier": [
+      1,
+      1.25
+    ],
+    "diagonal_width_multiplier": [
+      0.95,
+      1.15
+    ],
+    "rightward_shear": [
+      0,
+      0.07
+    ],
+    "ink": [
+      0.12,
+      0.32
+    ],
+    "pressure": [
+      0.08,
+      0.24
+    ],
+    "turn_gain": [
+      0.05,
+      0.18
+    ]
+  },
+  "validation": {
+    "baseline": "generic lishu profile",
+    "optimize_against": "annotated character crops after transcription and exact crop boundaries are expert-checked",
+    "reject_if": [
+      "character legibility decreases",
+      "semantic stroke topology changes",
+      "candidate only improves one crop and fails other characters"
+    ],
+    "current_status": "starting hypotheses, not optimized or expert-approved"
+  },
+  "limitations": [
+    "A static image cannot reveal exact stroke sequence, brush trajectory, pressure trace, speed, tip angle, ink moisture, or paper absorption.",
+    "Do not claim historical reconstruction.",
+    "Never use reference crop coordinates or contours to generate strokes."
+  ]
+}
