@@ -1,0 +1,146 @@
+{
+  "schema_version": "master-calligrapher-benchmark-0.1",
+  "purpose": "Evidence-backed master-style benchmark set for character-level calligraphy simulation",
+  "policy": {
+    "generation_source": "Traditional calligraphy knowledge, reviewed semantic notation, and explicitly authored master-style parameters",
+    "reference_use": "Independent style and structure evaluation; reference images must not be traced into generated paths",
+    "no_false_reconstruction": "Do not infer historical stroke order, brush centerline, pressure, speed, tip angle, or ink moisture from static contours alone",
+    "image_rights": "Record source institution, object identifier, image rights, and permitted use before downloading or redistributing image files",
+    "style_identity": "Model a named work and documented interpretation, not an essentialized or universal personality of an artist"
+  },
+  "benchmarks": [
+    {
+      "id": "kaishu_yan_zhenqing_duobao_752",
+      "script": "kaishu",
+      "script_zh": "楷书",
+      "calligrapher": "Yan Zhenqing",
+      "calligrapher_zh": "颜真卿",
+      "work": "The Duobao Pagoda Stele",
+      "work_zh": "多宝塔碑",
+      "date": "752 inscription; extant museum item is a 20th-century rubbing",
+      "institution": "Smithsonian National Museum of Asian Art",
+      "accession": "F1976.26",
+      "url": "https://asia.si.edu/explore-art-culture/collections/search/edanmdm:fsg_F1976.26/",
+      "evidence": "Museum catalogue identifies Yan Zhenqing, standard script, inscription date 752, and the object as a later rubbing.",
+      "initial_observation_targets": [
+        "square and articulated structure",
+        "stroke starts and endings",
+        "complex turns and hooks",
+        "component spacing and visual weight"
+      ],
+      "image_status": "source_identified_acquisition_pending",
+      "caveats": [
+        "A rubbing records carved/printed contours, not live brush pressure or movement."
+      ]
+    },
+    {
+      "id": "xingshu_wang_xizhi_lanting_tang_copy_tradition",
+      "script": "xingshu",
+      "script_zh": "行书",
+      "calligrapher": "Wang Xizhi",
+      "calligrapher_zh": "王羲之",
+      "work": "Preface to the Orchid Pavilion; use an explicitly identified Tang copy or documented rubbing, never label it as the lost original",
+      "date": "Original composed 353; extant witnesses are later copies/rubbings",
+      "institution": "National Palace Museum, Taipei / Palace Museum",
+      "url": "https://south.npm.gov.tw/english/ExhibitionsDetailE003110.aspx?Cond=44394d27-cc5d-42cf-bffa-a967969d4275&State=2&appname=Exhibition3113EN",
+      "evidence": "NPM explains the original is lost and surviving evidence consists of copies and rubbings; it identifies the Dingwu edition as an important witness.",
+      "initial_observation_targets": [
+        "connection and separation between strokes",
+        "rhythm and variable spacing",
+        "character-axis changes",
+        "flow across neighboring characters"
+      ],
+      "image_status": "source_identified_acquisition_pending",
+      "caveats": [
+        "The original Wang Xizhi manuscript does not survive; copy lineage and version must be recorded."
+      ]
+    },
+    {
+      "id": "caoshu_sun_guoting_shupu_687",
+      "script": "caoshu",
+      "script_zh": "草书",
+      "calligrapher": "Sun Guoting",
+      "calligrapher_zh": "孙过庭",
+      "work": "Treatise on Calligraphy (Shupu)",
+      "work_zh": "书谱",
+      "date": "687",
+      "institution": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/14900?dep=P",
+      "evidence": "NPM describes a surviving handscroll of more than 3,000 characters and discusses its fluid, gentle, rapid, and varied brushwork.",
+      "initial_observation_targets": [
+        "stroke joining and separation",
+        "speed/rhythm proxies from written form",
+        "changes in line weight",
+        "character compression and expansion"
+      ],
+      "image_status": "source_identified_acquisition_pending",
+      "caveats": [
+        "Static image permits visual comparison only; speed and pressure remain hypotheses unless supported by other evidence."
+      ]
+    },
+    {
+      "id": "lishu_he_shaoji_zhangqian_interpretation",
+      "script": "lishu",
+      "script_zh": "隶书",
+      "calligrapher": "He Shaoji",
+      "calligrapher_zh": "何绍基",
+      "work": "Copy of the Zhang Qian Stele",
+      "work_zh": "临张迁碑",
+      "date": "Qing dynasty, 19th century",
+      "institution": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/17545?dep=P",
+      "evidence": "NPM describes centered brushwork, dark ink, trembling strokes, and a deliberate reinterpretation rather than a faithful copy.",
+      "initial_observation_targets": [
+        "centered-brush visual character",
+        "dark ink and line density",
+        "controlled tremor and edge variation",
+        "relationship between Han clerical model and Qing personal style"
+      ],
+      "image_status": "source_identified_acquisition_pending",
+      "caveats": [
+        "This benchmark is He Shaoji's Qing interpretation, not a reconstruction of the original Han calligrapher."
+      ]
+    },
+    {
+      "id": "zhuanshu_deng_shiru_eighteenth_century",
+      "script": "zhuanshu",
+      "script_zh": "篆书",
+      "calligrapher": "Deng Shiru",
+      "calligrapher_zh": "邓石如",
+      "work": "Seal Script Calligraphy",
+      "work_zh": "篆书作品（Smithsonian F1993.3.1-2）",
+      "date": "Late 18th century",
+      "institution": "Smithsonian National Museum of Asian Art",
+      "accession": "F1993.3.1-2",
+      "url": "https://asia.si.edu/explore-art-culture/collections/search/edanmdm:fsg_F1993.3.1-2/",
+      "evidence": "Museum record identifies Deng Shiru and the work as a pair of seal-script hanging scrolls.",
+      "initial_observation_targets": [
+        "line consistency and controlled modulation",
+        "rounded versus angular transitions",
+        "character proportions and spacing",
+        "stroke continuity and visual balance"
+      ],
+      "image_status": "source_identified_acquisition_pending",
+      "caveats": [
+        "Do not infer exact brush force or bristle state from the final image."
+      ]
+    }
+  ],
+  "evaluation_dimensions": [
+    "character_structure_and_component_proportions",
+    "stroke_topology_and_semantic_role_consistency",
+    "stroke_start_body_turn_exit_appearance",
+    "line_width_and_pressure_visual_proxy",
+    "ink_density_edge_and_texture",
+    "script_and_master_style_discrimination",
+    "human_expert_review"
+  ],
+  "iteration_policy": {
+    "baseline": "Keep the current knowledge-driven renderer as a baseline",
+    "one_change_at_a_time": "Change one parameter family per experiment and preserve seeds",
+    "comparison": "Render the same character and same script under baseline and candidate master profiles",
+    "scores": "Use image metrics only as diagnostics; final ranking requires expert/human review",
+    "acceptance": "Accept an iteration only if it improves target-style similarity without damaging character legibility or semantic stroke constraints",
+    "no_overfit": "Validate on more than one character and, where possible, more than one work by the same calligrapher"
+  }
+}
