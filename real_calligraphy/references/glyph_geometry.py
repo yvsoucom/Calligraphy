@@ -188,7 +188,7 @@ def analyze_svg_glyph(path: str | Path, curve_steps: int = 12) -> dict:
         "paths":records,
         "aggregate_bounds":aggregate.get("bounds"),
         "unsupported_path_commands":sorted(set(unsupported)),
-        "transform_warning":any(r["transform_present"] for r in records),
+        "transform_warning":any(bool(node.attrib.get("transform")) for node in root.iter()),
         "analysis_limits":{
             "curves_sampled_at":curve_steps,
             "svg_transforms_applied":False,
