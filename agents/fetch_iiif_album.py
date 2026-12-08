@@ -80,13 +80,14 @@ def extract_canvas_image_ids(manifest: dict[str, Any]) -> list[str]:
             continue
         # IIIF Presentation API 2: canvas.images[].resource
         annotations = _as_list(canvas.get("images"))
+        found_on_canvas = None
         for annotation in annotations:
             if isinstance(annotation, dict):
-                found = _image_service_or_id(annotation.get("resource"))
-                if found:
-                    image_ids.append(found)
+                found_on_canvas = _image_service_or_id(annotation.get("resource"))
+                if found_on_canvas:
                     break
-        if annotations and image_ids:
+        if found_on_canvas:
+            image_ids.append(found_on_canvas)
             continue
 
         # IIIF Presentation API 3: canvas.items[].items[].body
