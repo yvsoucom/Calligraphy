@@ -62,7 +62,7 @@ class ComponentAwareGenerationTests(unittest.TestCase):
         self.assertEqual(result["stroke_mark_count"], 8)
         self.assertEqual(result["layout_method"], "topology_constrained_component_layout")
         self.assertEqual(result["brush_model"], "qualitative_pressure_modulated_brush_with_ink_wash")
-        self.assertEqual(result["pressure_model"], "entry_body_turn_exit_width_modulation")
+        self.assertEqual(result["pressure_model"], "entry_body_turn_exit_width_modulation_with_curvature_response")
         self.assertEqual(result["ink_model"], "path_aligned_wash_with_local_turn_pooling")
         self.assertIn("<linearGradient", result["svg"])
         self.assertIn("<radialGradient", result["svg"])
