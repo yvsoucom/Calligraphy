@@ -196,7 +196,7 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
     rng = random.Random(seed)
     layout = compile_procedural_layout(document)
     prepared: list[dict[str, Any]] = []
-    endpoint_disks: list[tuple[float, float, float]] = []
+    endpoint_disks: dict[tuple[float, float], float] = {}
     for index, stroke in enumerate(document["strokes"]):
         stroke_id = normalize_stroke_type(stroke["stroke_type"])
         placement = layout["placements"][index]
@@ -213,7 +213,8 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
             )
             for point, joined in ((points[0], connected[0]), (points[-1], connected[1])):
                 if joined:
-                    endpoint_disks.append((point[0], point[1], width * 0.49))
+                    key = (round(point[0], 2), round(point[1], 2))
+                    endpoint_disks[key] = max(endpoint_disks.get(key, 0.0), width * 0.49)
             prepared.append({"d": outline, "opacity": rng.uniform(0.93, 0.99)})
         else:
             # Generic exploratory fallback for characters without a reviewed
@@ -244,7 +245,7 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
     # marked as connected; they close tiny raster gaps without altering order.
     joins = "".join(
         f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{radius:.2f}" fill="{ink}"/>'
-        for x, y, radius in endpoint_disks
+        for (x, y), radius in sorted(endpoint_disks.items())
     )
     label = html.escape(document["character"])
     title = html.escape(f"{label} — {style} procedural brush study")
