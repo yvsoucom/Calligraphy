@@ -120,3 +120,24 @@ python -m unittest discover -s tests -v
 ```
 
 These tests validate data structures and execution planning. They do not establish calligraphic authenticity or physical brush accuracy.
+
+
+## Famous-work reference studies and independent brush-action engine
+
+The branch now includes `real_calligraphy/knowledge/reference_works.py`, a preliminary reference-work catalog spanning all five scripts. Entries record attribution, period, documentary status, study targets, source institution, and cautions about copies, rubbings, anonymous inscriptions, and disputed attributions. It is a research index, not a claim that all reference images have been acquired or rights-cleared.
+
+Initial references include Wang Xizhi's *Orchid Pavilion Preface* (studied through identified copies/rubbings because the original is lost), Gui Changshi's 1629 cursive interpretation in the Asian Art Museum collection, Yan Zhenqing's *Duobao Pagoda Stele*, the anonymous Han *Cao Quan Stele*, and the Qin small-seal tradition. The exact image edition for the stele and seal-script studies must be selected and recorded before quantitative scoring.
+
+A new package, `real_calligraphy/execution/`, implements an independent semantic brush-action planner. It is not a wrapper around `cwsr_simulator.py`. It compiles semantic strokes into phases (凌空取势、起笔、行笔、转折、收笔、离纸), preserving explicitly supplied brushwork intent and applying script-family execution priorities. It requires no author-supplied coordinates and deliberately does not claim to render pixels yet.
+
+Run its tests:
+
+```bash
+python -m unittest discover -s tests -p "test_reference_works_and_brush_engine.py" -v
+```
+
+### Evaluation discipline
+
+The first evaluation pass should be a structured visual review against the same character or comparable character forms in a named reference edition. Review stroke identity, entry/travel/turn/exit, brush-tip and pressure intent, character balance, script-specific connections, rhythm/spacing, and historical consistency. Record each observation as (a) visible in the reference, (b) expert interpretation, or (c) implementation hypothesis. Do not compute a numeric accuracy score until reference images, character alignment, and a repeatable rubric are established. An AI self-review is useful for finding obvious mismatches, but is not a substitute for a qualified calligrapher's assessment.
+
+The independent semantic engine currently produces brush-action plans, not final rendered characters. A separate semantic-to-structure and structure-to-rendering backend remains the next major implementation stage.
