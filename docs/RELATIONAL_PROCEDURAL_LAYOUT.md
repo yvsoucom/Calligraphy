@@ -18,8 +18,11 @@ its visual form appears to contain subregions.
 
 ## Interpretation limits
 
-The generated regions are provisional placement hints, not historical brush
-trajectories or expert-validated coordinates. They improve on arbitrary
+The generated regions are provisional placement hints. Their relative positions
+are calculated from the ordered semantic categories actually present in the
+character, rather than from a fixed character grid or a set of per-character
+coordinates. They are not historical brush trajectories or expert-validated
+coordinates. They improve on arbitrary
 golden-angle dispersion by using semantic structure, but do not yet produce
 a faithful reconstruction of 龍. Exact layout remains underdetermined where
 stroke roles and component links do not contain sufficient information.
