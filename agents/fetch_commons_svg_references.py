@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch the five Commons SVG references for 龍 with provenance.
+"""Fetch the Commons SVG reference set for 龍 with provenance.
 
 The SVGs are vector glyph representations, not historical brush trajectories.
 """
