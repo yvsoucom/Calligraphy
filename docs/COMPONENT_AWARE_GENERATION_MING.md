@@ -1,53 +1,35 @@
-# Component-aware semantic generation: 明
+# Component-aware generation: 明 (Míng)
 
-## Why the first rendering was rejected
+This fixture validates a source-backed standard-script sequence for 明 and a
+provisional semantic topology interpretation of its 日/月 components.
 
-The first component-aware SVG placed eight isolated generic gesture templates
-in two broad regions. It did not encode how the strokes form the 日 enclosure
-or the hooked enclosure of 月. Correct component order by itself was therefore
-not sufficient to produce a recognizable 明.
+## What the preview tests
 
-## Semantic record
+- Eight standard-script stroke identities and their order are recorded in the
+  character knowledge record.
+- 日 is generated as a rectangular enclosure with one internal horizontal.
+- 月 is generated from a falling left boundary, a connected top/right hook,
+  and two internal horizontals.
+- Stroke endpoints explicitly marked as connected retain brush body width;
+  generated join pads close small raster gaps at those semantic junctions.
+- The renderer samples generated centerlines and constructs deterministic,
+  variable-width brush footprints. It does not use reference SVG paths, MOE
+  tracks, raster glyphs, grids, or author-entered coordinates.
 
-The standard Kaishu record contains eight ordered strokes, grouped into four
-strokes for 日 and four for 月. The left-right component relation and standard
-stroke sequence are source-backed. Fine-grained structural roles and the
-component topology labels are project annotations and remain subject to
-calligraphy-expert review.
+## Evidence and limitations
 
-The component records now declare structural patterns:
-- 日: rectangular enclosure with a left boundary, upper-right turning stroke,
-  interior horizontal, and lower closing horizontal.
-- 月: slanting left boundary, upper-right hooked enclosure, and two interior
-  horizontal strokes.
+The source-backed facts are the standard-script stroke count/order and the
+left-to-right 日/月 component relation. The detailed role labels, topology
+grammar, component proportions, endpoint-join declarations, and brush-width
+profiles are project interpretations and remain provisional pending review by
+a calligraphy expert.
 
-These labels describe topological relationships, not source paths or points.
+The variable-width footprint is a visual approximation. It is not a physical
+bristle model and does not claim calibrated pressure, brush angle, ink loading,
+paper absorption, or historical-hand reconstruction. This preview is a
+topology-constrained exploratory rendering, not an expert-validated facsimile.
 
-## Topology-constrained layout
-
-The layout compiler translates component order and stroke roles into generated
-component-relative path constraints. The renderer transforms those normalized
-constraints into fresh SVG paths and applies qualitative brush width and style
-variation.
-
-The 日 solver ensures that the first vertical and upper-right turn share the
-upper-left boundary, and that the lower horizontal connects the left and right
-boundaries. The 月 solver creates an inward hook and positions the two internal
-horizontals within its enclosure.
-
-No MOE track, SVG reference, raster glyph, or exemplar contour is used to
-generate these paths. Reference material remains independent evaluation
-evidence.
-
-## Limitations
-
-This is a topology-constrained exploratory rendering, not yet a validated
-reconstruction of a calligrapher's handwritten 明. The component proportions,
-stroke curvature, pressure, tip angle, brush loading, and script-specific
-artistic variation are still qualitative. The topology patterns require
-review by calligraphy experts and evaluation against independent references.
-
-The implementation currently covers these two declared component patterns
-for the Kaishu 明 example. It does not imply that the same stroke sequence or
-topology can be reused for Xingshu, Caoshu, Lishu, or Zhuanshu. Those scripts
-remain blocked until script-specific semantic evidence is available.
+The grammar currently covers only the declared 日 and 月 patterns. It must not
+be generalized to other characters or scripts without corresponding semantic
+and script-specific evidence. Other script sequences are not silently copied
+from Kaishu.

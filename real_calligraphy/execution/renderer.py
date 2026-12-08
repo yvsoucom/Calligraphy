@@ -1,8 +1,8 @@
 """Procedural brush SVG renderer driven by semantic stroke topology.
 
-The renderer converts component-relative topological path constraints into
-fresh SVG paths and applies qualitative brush behavior. It does not trace
-reference glyph contours or use MOE animation tracks.
+The renderer generates a centerline from component topology, then derives a
+qualitative variable-width brush footprint. It does not trace reference glyph
+contours or use MOE animation tracks.
 """
 from __future__ import annotations
 
@@ -44,11 +44,11 @@ _GESTURES = {
 }
 
 _STYLE = {
-    "kaishu": {"width": 1.00, "curve": 0.12, "spread": 0.19, "finish": "articulated"},
-    "xingshu": {"width": 0.94, "curve": 0.22, "spread": 0.22, "finish": "flowing"},
-    "caoshu": {"width": 0.90, "curve": 0.30, "spread": 0.26, "finish": "gestural"},
-    "lishu": {"width": 1.08, "curve": 0.10, "spread": 0.18, "finish": "clerical"},
-    "zhuanshu": {"width": 0.88, "curve": 0.18, "spread": 0.16, "finish": "continuous"},
+    "kaishu": {"width": 1.00, "curve": 0.12, "spread": 0.19, "finish": "articulated", "taper": 0.24},
+    "xingshu": {"width": 0.94, "curve": 0.22, "spread": 0.22, "finish": "flowing", "taper": 0.34},
+    "caoshu": {"width": 0.90, "curve": 0.30, "spread": 0.26, "finish": "gestural", "taper": 0.42},
+    "lishu": {"width": 1.08, "curve": 0.10, "spread": 0.18, "finish": "clerical", "taper": 0.18},
+    "zhuanshu": {"width": 0.88, "curve": 0.18, "spread": 0.16, "finish": "continuous", "taper": 0.14},
 }
 
 
@@ -71,6 +71,88 @@ def _topology_path(commands: list[tuple[str, tuple[float, ...]]]) -> str:
                 f"{points[1][0]:.2f},{points[1][1]:.2f}"
             )
     return " ".join(parts)
+
+
+def _sample_topology_path(
+    commands: list[tuple[str, tuple[float, ...]]], *, curve_steps: int = 12
+) -> list[tuple[float, float]]:
+    """Sample semantic line/quadratic commands for brush-footprint construction."""
+    points: list[tuple[float, float]] = []
+    current: tuple[float, float] | None = None
+    for command, values in commands:
+        if command == "M":
+            current = _to_canvas(values[0], values[1])
+            points.append(current)
+        elif command == "L":
+            current = _to_canvas(values[0], values[1])
+            points.append(current)
+        elif command == "Q":
+            if current is None:
+                raise ValueError("quadratic topology command requires a preceding move")
+            control = _to_canvas(values[0], values[1])
+            end = _to_canvas(values[2], values[3])
+            start = current
+            for step in range(1, curve_steps + 1):
+                t = step / curve_steps
+                u = 1.0 - t
+                points.append((
+                    u * u * start[0] + 2 * u * t * control[0] + t * t * end[0],
+                    u * u * start[1] + 2 * u * t * control[1] + t * t * end[1],
+                ))
+            current = end
+        else:
+            raise ValueError(f"unsupported topology command: {command}")
+    return points
+
+
+def _brush_footprint(
+    points: list[tuple[float, float]],
+    *,
+    width: float,
+    style: str,
+    stroke_type: str,
+    seed: int,
+    connected_start: bool = False,
+    connected_end: bool = False,
+) -> str:
+    """Build a deterministic, tapered brush ribbon around a generated centerline.
+
+    This is a qualitative visual brush model, not a physical bristle simulation.
+    Connected endpoints retain body width so adjacent semantic strokes can join.
+    """
+    if len(points) < 2:
+        raise ValueError("a brush path requires at least two sampled points")
+    profile = _STYLE[style]
+    rng = random.Random(seed)
+    phase = rng.uniform(-math.pi, math.pi)
+    taper = profile["taper"]
+    stroke_factor = {
+        "dian": 1.18, "pie": 0.90, "na": 1.08,
+        "heng_zhe_gou": 1.04, "shu_wan_gou": 1.02,
+    }.get(stroke_type, 1.0)
+    left_side: list[tuple[float, float]] = []
+    right_side: list[tuple[float, float]] = []
+    count = len(points)
+    for index, (x, y) in enumerate(points):
+        before = points[max(0, index - 1)]
+        after = points[min(count - 1, index + 1)]
+        dx, dy = after[0] - before[0], after[1] - before[1]
+        length = max(1e-6, math.hypot(dx, dy))
+        nx, ny = -dy / length, dx / length
+        t = index / (count - 1)
+        envelope = 0.84 + 0.16 * math.sin(math.pi * t) ** 0.55
+        if not connected_start:
+            envelope *= min(1.0, 0.16 + 0.84 * t / max(taper, 1e-3))
+        if not connected_end:
+            envelope *= min(1.0, 0.16 + 0.84 * (1.0 - t) / max(taper, 1e-3))
+        modulation = 1.0 + 0.045 * math.sin(2 * math.pi * t + phase)
+        half_width = width * stroke_factor * envelope * modulation / 2
+        left_side.append((x + nx * half_width, y + ny * half_width))
+        right_side.append((x - nx * half_width, y - ny * half_width))
+    outline = left_side + list(reversed(right_side))
+    return "M " + " L ".join(
+        f"{x:.2f},{y:.2f}" for x, y in outline
+    ) + " Z"
 
 
 def _gesture_path(stroke_id: str, style: str, rng: random.Random,
@@ -113,39 +195,67 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
     profile = _STYLE[style]
     rng = random.Random(seed)
     layout = compile_procedural_layout(document)
-    paths = []
+    prepared: list[dict[str, Any]] = []
+    endpoint_disks: list[tuple[float, float, float]] = []
     for index, stroke in enumerate(document["strokes"]):
         stroke_id = normalize_stroke_type(stroke["stroke_type"])
         placement = layout["placements"][index]
-        path_commands = placement.get("path_commands")
-        if path_commands:
-            path = _topology_path(path_commands)
+        commands = placement.get("path_commands")
+        if commands:
+            points = _sample_topology_path(commands)
+            connected = placement.get("endpoint_connections", (False, False))
+            width = _BASE_WIDTH * profile["width"] * rng.uniform(0.96, 1.04)
+            outline = _brush_footprint(
+                points, width=width, style=style, stroke_type=stroke_id,
+                seed=seed + index * 7919,
+                connected_start=bool(connected[0]),
+                connected_end=bool(connected[1]),
+            )
+            for point, joined in ((points[0], connected[0]), (points[-1], connected[1])):
+                if joined:
+                    endpoint_disks.append((point[0], point[1], width * 0.49))
+            prepared.append({"d": outline, "opacity": rng.uniform(0.93, 0.99)})
         else:
             # Generic exploratory fallback for characters without a reviewed
             # component topology grammar. It is never presented as a resolved glyph.
             anchor_x = rng.uniform(0.25, 0.75)
             anchor_y = rng.uniform(0.25, 0.75)
-            path = _gesture_path(stroke_id, style, rng, anchor_x, anchor_y, 0.30)
-        role = str(stroke.get("role", "")).lower()
-        principal = any(token in role for token in ("principal", "main", "主笔", "主横", "主竖"))
-        width = _BASE_WIDTH * profile["width"] * (1.12 if principal else 1.0)
-        width *= rng.uniform(0.94, 1.06)
-        opacity = rng.uniform(0.90, 0.98)
-        paths.append(
-            f'<path d="{path}" fill="none" stroke="{ink}" '
-            f'stroke-width="{width:.2f}" stroke-linecap="round" '
-            f'stroke-linejoin="round" opacity="{opacity:.3f}"/>'
-        )
+            centerline = _gesture_path(stroke_id, style, rng, anchor_x, anchor_y, 0.30)
+            # Preserve the prior simple SVG stroke for unsupported topology.
+            prepared.append({
+                "centerline": centerline,
+                "width": _BASE_WIDTH * profile["width"],
+                "opacity": rng.uniform(0.90, 0.98),
+            })
+
+    paths = []
+    for item in prepared:
+        if "d" in item:
+            paths.append(
+                f'<path d="{item["d"]}" fill="{ink}" opacity="{item["opacity"]:.3f}"/>'
+            )
+        else:
+            paths.append(
+                f'<path d="{item["centerline"]}" fill="none" stroke="{ink}" '
+                f'stroke-width="{item["width"]:.2f}" stroke-linecap="round" '
+                f'stroke-linejoin="round" opacity="{item["opacity"]:.3f}"/>'
+            )
+    # Join pads are derived only from semantic topology endpoints explicitly
+    # marked as connected; they close tiny raster gaps without altering order.
+    joins = "".join(
+        f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{radius:.2f}" fill="{ink}"/>'
+        for x, y, radius in endpoint_disks
+    )
     label = html.escape(document["character"])
     title = html.escape(f"{label} — {style} procedural brush study")
     svg = (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {_CANVAS} {_CANVAS}" '
         f'role="img" aria-label="{title}"><title>{title}</title>'
         f'<rect width="100%" height="100%" fill="{background}"/>'
-        + "".join(paths) + "</svg>"
+        + joins + "".join(paths) + "</svg>"
     )
     return {
-        "renderer_version": "procedural-brush-svg-0.3",
+        "renderer_version": "procedural-brush-svg-0.4",
         "character": document["character"],
         "style": style,
         "seed": seed,
@@ -154,7 +264,7 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         "stroke_mark_count": len(document["strokes"]),
         "layout_method": layout["layout_status"],
         "layout_plan": layout,
-        "brush_model": "qualitative_style_specific_brush_profile",
+        "brush_model": "qualitative_variable_width_brush_footprint",
         "generation_geometry_source": "procedural_topological_constraints",
         "reference_geometry_used": False,
         "author_coordinates_required": False,
@@ -165,6 +275,7 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         ),
         "limitations": [
             *layout["limitations"],
-            "brush footprint and pressure remain qualitative, not physically calibrated",
+            "variable-width footprint and join pads are qualitative, not physically calibrated",
+            "brush pressure, bristle spread, ink loading, and tip angle are not empirically calibrated",
         ],
     }

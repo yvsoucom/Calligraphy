@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
+
 def _component_bounds(index: int, count: int) -> tuple[float, float, float, float]:
     """Derive broad component regions from their ordered relation."""
     gap = 0.08
@@ -18,8 +19,10 @@ def _component_bounds(index: int, count: int) -> tuple[float, float, float, floa
     return left, 0.16, left + width, 0.84
 
 
-def _map_local_path(commands: list[tuple[str, tuple[float, ...]]],
-                    bounds: tuple[float, float, float, float]) -> list[tuple[str, tuple[float, ...]]]:
+def _map_local_path(
+    commands: list[tuple[str, tuple[float, ...]]],
+    bounds: tuple[float, float, float, float],
+) -> list[tuple[str, tuple[float, ...]]]:
     x0, y0, x1, y1 = bounds
     return [
         (command, tuple(
@@ -31,44 +34,53 @@ def _map_local_path(commands: list[tuple[str, tuple[float, ...]]],
     ]
 
 
-def _pattern_path(pattern: str, role: str,
-                  bounds: tuple[float, float, float, float]) -> list[tuple[str, tuple[float, ...]]] | None:
-    """Generate a stroke path from component topology and its semantic role."""
-    # Local proportions are solver parameters for a topology grammar, not
-    # traced or hand-entered glyph trajectories.
+def _pattern_path(
+    pattern: str,
+    role: str,
+    bounds: tuple[float, float, float, float],
+) -> tuple[list[tuple[str, tuple[float, ...]]], tuple[bool, bool]] | None:
+    """Generate a centerline and endpoint-join semantics from topology roles."""
     if pattern == "rectangular_enclosure":
         rules = {
-            "left_boundary": [("M", (0.14, 0.02)), ("L", (0.14, 0.98))],
-            "upper_right_turn": [
-                ("M", (0.14, 0.02)), ("L", (0.88, 0.02)), ("L", (0.88, 0.98))
-            ],
-            "inner_horizontal_middle": [
-                ("M", (0.14, 0.50)), ("L", (0.88, 0.50))
-            ],
-            "lower_closing_horizontal": [
-                ("M", (0.14, 0.98)), ("L", (0.88, 0.98))
-            ],
+            "left_boundary": (
+                [("M", (0.14, 0.02)), ("L", (0.14, 0.98))], (True, True)
+            ),
+            "upper_right_turn": (
+                [("M", (0.14, 0.02)), ("L", (0.88, 0.02)), ("L", (0.88, 0.98))],
+                (True, True),
+            ),
+            "inner_horizontal_middle": (
+                [("M", (0.14, 0.50)), ("L", (0.88, 0.50))], (True, True)
+            ),
+            "lower_closing_horizontal": (
+                [("M", (0.14, 0.98)), ("L", (0.88, 0.98))], (True, True)
+            ),
         }
     elif pattern == "slant_hooked_enclosure":
         rules = {
-            "left_falling_boundary": [
-                ("M", (0.35, 0.02)), ("Q", (0.28, 0.48, 0.12, 0.98))
-            ],
-            "upper_right_hook": [
-                ("M", (0.30, 0.02)), ("L", (0.90, 0.02)),
-                ("L", (0.90, 0.92)), ("Q", (0.88, 1.02, 0.68, 0.96))
-            ],
-            "inner_horizontal_upper": [
-                ("M", (0.28, 0.42)), ("L", (0.88, 0.42))
-            ],
-            "inner_horizontal_lower": [
-                ("M", (0.22, 0.68)), ("L", (0.88, 0.68))
-            ],
+            "left_falling_boundary": (
+                [("M", (0.35, 0.02)), ("Q", (0.28, 0.48, 0.12, 0.98))],
+                (True, False),
+            ),
+            "upper_right_hook": (
+                [("M", (0.35, 0.02)), ("L", (0.90, 0.02)),
+                 ("L", (0.90, 0.92)), ("Q", (0.88, 1.02, 0.68, 0.96))],
+                (True, False),
+            ),
+            "inner_horizontal_upper": (
+                [("M", (0.273832, 0.42)), ("L", (0.90, 0.42))], (True, True)
+            ),
+            "inner_horizontal_lower": (
+                [("M", (0.208883, 0.68)), ("L", (0.90, 0.68))], (True, True)
+            ),
         }
     else:
         return None
-    local = rules.get(role)
-    return _map_local_path(local, bounds) if local else None
+    result = rules.get(role)
+    if result is None:
+        return None
+    commands, endpoint_connections = result
+    return _map_local_path(commands, bounds), endpoint_connections
 
 
 def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
@@ -105,12 +117,13 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
         pattern = component_patterns.get(str(component_id), "")
         bounds = _component_bounds(component_index, len(component_ids)) if explicit_links else (0.08, 0.16, 0.92, 0.84)
         role = str(stroke.get("role") or "")
-        path = _pattern_path(pattern, role, bounds)
+        generated = _pattern_path(pattern, role, bounds)
         component_center = (
             (component_index + 0.5) / len(component_ids)
             if explicit_links and component_ids else 0.50
         )
-        if path:
+        if generated:
+            path, endpoint_connections = generated
             pattern_count += 1
             placements.append({
                 "x": component_center,
@@ -119,6 +132,7 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
                 "component_pattern": pattern,
                 "structural_role": role,
                 "path_commands": path,
+                "endpoint_connections": endpoint_connections,
                 "basis": "component_topology_and_stroke_role",
                 "confidence": "provisional",
             })
@@ -131,6 +145,7 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
                     "component_pattern": pattern,
                     "structural_role": role,
                     "path_commands": None,
+                    "endpoint_connections": (False, False),
                     "basis": "explicit_component_order_without_topology_pattern",
                     "confidence": "moderate",
                 })
@@ -158,6 +173,7 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
                         "component_pattern": pattern,
                         "structural_role": role,
                         "path_commands": None,
+                        "endpoint_connections": (False, False),
                         "basis": "semantic_role_region_only",
                         "confidence": "low",
                     })
@@ -169,6 +185,7 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
                         "component_pattern": pattern,
                         "structural_role": role,
                         "path_commands": None,
+                        "endpoint_connections": (False, False),
                         "basis": "unresolved_topological_path",
                         "confidence": "very_low",
                     })
@@ -183,7 +200,7 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
     else:
         status = "partial_layout_with_explicit_uncertainty"
     return {
-        "layout_version": "semantic-topology-layout-0.3",
+        "layout_version": "semantic-topology-layout-0.4",
         "character": character,
         "style": style,
         "structural_relation": relation,

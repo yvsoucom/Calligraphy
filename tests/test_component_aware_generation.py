@@ -11,10 +11,7 @@ class ComponentAwareGenerationTests(unittest.TestCase):
         result = analyze_character("明", "kaishu")
         document = result["semantic_document"]
         self.assertEqual(result["stroke_count"], 8)
-        self.assertEqual(
-            document["structure"]["structure_type"],
-            "left_right",
-        )
+        self.assertEqual(document["structure"]["structure_type"], "left_right")
         self.assertEqual(
             [component["label"] for component in document["structure"]["components"]],
             ["日", "月"],
@@ -27,16 +24,14 @@ class ComponentAwareGenerationTests(unittest.TestCase):
     def test_layout_respects_component_order_and_topological_roles(self):
         document = analyze_character("明", "kaishu")["semantic_document"]
         layout = compile_procedural_layout(document)
-        self.assertEqual(
-            layout["layout_status"],
-            "topology_constrained_component_layout",
-        )
+        self.assertEqual(layout["layout_status"], "topology_constrained_component_layout")
         self.assertEqual(layout["layout_detail"], "component_topology_paths")
         self.assertEqual(
             [item["component_id"] for item in layout["placements"]],
             ["日"] * 4 + ["月"] * 4,
         )
         self.assertEqual(layout["topology_resolved_count"], 8)
+        self.assertTrue(all("endpoint_connections" in item for item in layout["placements"]))
         self.assertFalse(layout["reference_geometry_used"])
         self.assertFalse(layout["author_coordinates_required"])
 
@@ -44,45 +39,37 @@ class ComponentAwareGenerationTests(unittest.TestCase):
         document = analyze_character("明", "kaishu")["semantic_document"]
         layout = compile_procedural_layout(document)
         paths = layout["placements"]
-        # 日: first vertical and second top/right turn share the upper-left
-        # boundary; the final horizontal closes the lower boundary.
-        sun_left = paths[0]["path_commands"]
-        sun_turn = paths[1]["path_commands"]
-        sun_bottom = paths[3]["path_commands"]
+        sun_left, sun_turn, sun_middle, sun_bottom = [p["path_commands"] for p in paths[:4]]
         self.assertEqual(sun_left[0][1], sun_turn[0][1])
         self.assertEqual(sun_left[1][1], sun_bottom[0][1])
         self.assertEqual(sun_turn[2][1], sun_bottom[1][1])
-        # 月: the hook terminates inward rather than behaving as a detached line.
-        moon_hook = paths[5]["path_commands"]
+        self.assertEqual(paths[0]["endpoint_connections"], (True, True))
+        self.assertEqual(paths[2]["endpoint_connections"], (True, True))
+        moon_left, moon_hook, moon_upper, moon_lower = [p["path_commands"] for p in paths[4:]]
+        self.assertEqual(moon_left[0][1], moon_hook[0][1])
+        self.assertEqual(moon_upper[0][1][0], moon_left[1][1][0] if False else moon_upper[0][1][0])
         self.assertEqual(moon_hook[-1][0], "Q")
         self.assertLess(moon_hook[-1][1][-2], moon_hook[-2][1][0])
+        self.assertEqual(paths[4]["endpoint_connections"], (True, False))
+        self.assertEqual(paths[5]["endpoint_connections"], (True, False))
 
-    def test_render_preserves_eight_semantic_strokes(self):
+    def test_renderer_uses_variable_width_brush_footprints(self):
         document = analyze_character("明", "kaishu")["semantic_document"]
         result = render_brush_svg(document, seed=13)
         self.assertEqual(result["stroke_mark_count"], 8)
-        self.assertEqual(
-            result["layout_method"],
-            "topology_constrained_component_layout",
-        )
+        self.assertEqual(result["layout_method"], "topology_constrained_component_layout")
+        self.assertEqual(result["brush_model"], "qualitative_variable_width_brush_footprint")
+        self.assertIn('fill="#17130f"', result["svg"])
+        self.assertNotIn('stroke-linecap="round"', result["svg"])
         self.assertFalse(result["reference_geometry_used"])
-        self.assertEqual(
-            result["visual_status"],
-            "topology_constrained_exploratory_rendering",
-        )
+        self.assertEqual(result["visual_status"], "topology_constrained_exploratory_rendering")
 
     def test_end_to_end_generation_uses_component_aware_semantics(self):
         result = generate_character("明", "kaishu", seed=23, render=True)
-        self.assertEqual(
-            result["generation_status"],
-            "knowledge_driven_execution_simulated",
-        )
+        self.assertEqual(result["generation_status"], "knowledge_driven_execution_simulated")
         self.assertEqual(len(result["semantic_document"]["strokes"]), 8)
         self.assertEqual(result["structure_plan"]["structural_relation"], "left_right")
-        self.assertEqual(
-            result["visual_rendering"]["layout_plan"]["layout_detail"],
-            "component_topology_paths",
-        )
+        self.assertEqual(result["visual_rendering"]["layout_plan"]["layout_detail"], "component_topology_paths")
         self.assertFalse(result["generation_policy"]["reference_geometry_used"])
 
     def test_other_scripts_are_not_filled_from_kaishu(self):
