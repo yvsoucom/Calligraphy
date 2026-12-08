@@ -20,6 +20,49 @@ _ARITY = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "S": 4, "Q": 4, "T": 2, "A": 7
 _SUPPORTED_ELEMENTS = {"svg", "g", "defs", "metadata", "title", "desc", "namedview", "path"}
 
 
+
+def _sample_arc(x1, y1, rx, ry, rotation, large_arc, sweep, x2, y2, steps):
+    """Sample an SVG elliptical arc using the SVG endpoint-to-center conversion."""
+    rx, ry = abs(rx), abs(ry)
+    if rx == 0 or ry == 0 or (x1 == x2 and y1 == y2):
+        return [(x2, y2)]
+    phi = math.radians(rotation % 360.0)
+    cos_phi, sin_phi = math.cos(phi), math.sin(phi)
+    dx, dy = (x1 - x2) / 2.0, (y1 - y2) / 2.0
+    xp = cos_phi * dx + sin_phi * dy
+    yp = -sin_phi * dx + cos_phi * dy
+    scale = xp*xp/(rx*rx) + yp*yp/(ry*ry)
+    if scale > 1:
+        factor = math.sqrt(scale)
+        rx, ry = rx*factor, ry*factor
+    numerator = max(0.0, rx*rx*ry*ry-rx*rx*yp*yp-ry*ry*xp*xp)
+    denominator = rx*rx*yp*yp+ry*ry*xp*xp
+    coefficient = 0.0 if denominator == 0 else math.sqrt(numerator/denominator)
+    if bool(large_arc) == bool(sweep):
+        coefficient = -coefficient
+    cxp = coefficient * (rx * yp / ry)
+    cyp = coefficient * (-ry * xp / rx)
+    cx = cos_phi*cxp - sin_phi*cyp + (x1+x2)/2.0
+    cy = sin_phi*cxp + cos_phi*cyp + (y1+y2)/2.0
+
+    ux, uy = (xp-cxp)/rx, (yp-cyp)/ry
+    vx, vy = (-xp-cxp)/rx, (-yp-cyp)/ry
+    theta = math.atan2(uy, ux)
+    delta = math.atan2(ux*vy-uy*vx, ux*vx+uy*vy)
+    if not sweep and delta > 0:
+        delta -= 2*math.pi
+    elif sweep and delta < 0:
+        delta += 2*math.pi
+    points = []
+    for index in range(1, steps+1):
+        angle = theta + delta*index/steps
+        px = rx*math.cos(angle)
+        py = ry*math.sin(angle)
+        points.append((cx+cos_phi*px-sin_phi*py,
+                       cy+sin_phi*px+cos_phi*py))
+    points[-1] = (x2, y2)
+    return points
+
 def _sample_path(data: str, curve_steps: int = 16):
     """Sample M/L/H/V/C/S/Q/T commands; report arcs and malformed tails."""
     tokens = _TOKEN.findall(data.replace(",", " "))
@@ -135,9 +178,10 @@ def _sample_path(data: str, curve_steps: int = 16):
                       u**3*y+3*u*u*t*c1y+3*u*t*t*c2y+t**3*ny)
             x,y,previous_control,previous_curve_kind=nx,ny,(c2x,c2y),"S"
         elif upper == "A":
-            unsupported.append("A")
-            nx,ny=vals[5]+ox,vals[6]+oy
-            point(nx,ny)
+            rx,ry,rotation,large_arc,sweep,nx,ny=vals
+            nx,ny=nx+ox,ny+oy
+            for arc_point in _sample_arc(x,y,rx,ry,rotation,int(large_arc),int(sweep),nx,ny,curve_steps):
+                point(*arc_point)
             x,y=nx,ny
             previous_control=None
             previous_curve_kind=None
@@ -208,7 +252,7 @@ def analyze_svg_glyph(path: str | Path, curve_steps: int = 16, source_metadata: 
         "source":source_metadata or {},
         "analysis_limits":{
             "curves_sampled_at":curve_steps,"svg_transforms_applied":False,
-            "svg_arcs_approximated_as_endpoint_only":"A" in unsupported,
+            "svg_arcs_sampled":True,
             "non_path_graphics_analysed":False,"brush_strokes_inferred":False,
             "stroke_order_inferred":False,"pressure_inferred":False,"tip_orientation_inferred":False,
         },
