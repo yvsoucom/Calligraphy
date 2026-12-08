@@ -68,6 +68,38 @@ class CharacterEvidencePipelineTests(unittest.TestCase):
         self.assertEqual(batch["simulation_ready_count"], 1)
         self.assertEqual(batch["unresolved_count"], 9)
 
+
+    def test_web_knowledge_provider_runs_before_figure_fallback(self):
+        calls = []
+        def provider(character, style):
+            calls.append((character, style))
+            return {
+                "unicode": "U+6C38",
+                "stroke_count": 1,
+                "stroke_sequence": [("点", "top", "point")],
+                "sources": [{"title": "Authoritative source", "url": "https://example.org/authoritative"}],
+                "evidence_status": "source_documented",
+            }
+        figure = {"character": "永", "script": "lishu", "profile_status": "visual"}
+        result = analyze_character_evidence(
+            "永", "lishu", knowledge_provider=provider, exemplar_profiles=[figure]
+        )
+        self.assertEqual(calls, [("永", "lishu")])
+        self.assertEqual(result["resolution"], "web_knowledge_provider")
+        self.assertTrue(result["simulation_ready"])
+
+    def test_unsourced_web_provider_result_is_not_accepted_as_documented(self):
+        figure = {"character": "永", "script": "lishu", "profile_status": "visual"}
+        result = analyze_character_evidence(
+            "永", "lishu",
+            knowledge_provider=lambda character, style: {
+                "stroke_sequence": [("点", "top", "point")],
+                "sources": [],
+            },
+            exemplar_profiles=[figure],
+        )
+        self.assertEqual(result["resolution"], "reference_figure_fallback")
+
     def test_rejects_multiple_codepoints(self):
         with self.assertRaisesRegex(ValueError, "one Unicode code point"):
             analyze_character_evidence("龍永", "kaishu")
