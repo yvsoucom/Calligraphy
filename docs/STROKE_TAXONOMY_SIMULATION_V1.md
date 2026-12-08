@@ -201,3 +201,10 @@ The reference registry now includes the National Palace Museum's *Song Rubbing o
 The 龍 stroke-count and standard-order record now points to the Taiwan Ministry of Education's specific 龍 stroke-order page (ID 40845), with a secondary sequence cross-check. This is a standard-script dictionary baseline; it must not be imposed unchanged on cursive or other historical realizations.
 
 The first `龍` character record is currently enabled for **Kaishu only**. Requests for Xingshu, Caoshu, Lishu, or Zhuanshu are rejected until a separate script-specific stroke sequence and exemplar record have been reviewed. The 16-stroke standard-script sequence is not silently reused for scripts that transform or merge strokes.
+
+
+### First visual source inspection
+
+A Palace Museum exhibition-review plate reproduces a Northern Song rubbing of Yan Zhenqing's *Duobao Pagoda Stele*. The lower-right panel on printed page 117 contains the inscription phrase `有娠是生龍象之徵`, so the target glyph `龍` is locatable in a named, documented regular-script exemplar. The page also identifies the plate as a Northern Song rubbing in the Palace Museum collection. The plate's reuse rights are not established; it is recorded for visual scholarly inspection only and is not copied into the repository. The separate National Palace Museum P1947 record provides a rights-documented image source for subsequent authorized image ingestion.
+
+The published plate describes the visual reference, but this is not yet a stroke-level expert annotation or a quantitative validation. The next renderer stage must use a rights-cleared crop and distinguish visible ink shape from the hidden brush trajectory.
