@@ -104,6 +104,60 @@ ideographic variation sequences, and multi-code-point compatibility forms
 require explicit normalization/segmentation policy before being treated as a
 single character record.
 
+
+## First large-scale source: CNS11643
+
+The repository now includes an importer for the Taiwan government's CNS11643
+Full Character Library. The official dataset describes a properties archive
+containing per-character stroke-order data and a separate mapping archive
+mapping CNS codes to Unicode. The importer reads:
+
+- `Properties.zip` → `CNS_strokes_sequence.txt`
+- `MapingTables.zip` → the `CNS2UNICODE_Unicode*` tables
+
+Official source: https://data.gov.tw/dataset/5961
+Official properties archive: https://data.cns11643.gov.tw/opendata/Properties.zip
+Official mapping archive: https://data.cns11643.gov.tw/opendata/MapingTables.zip
+
+The sequence field uses only five broad codes: 1=横, 2=竖, 3=撇,
+4=点, 5=折. It is therefore a useful large-scale standard-script sequence
+baseline, not a complete compound-stroke taxonomy, brush-motion model, or
+database for all five historical scripts. The importer records this as
+`stroke_type_resolution="coarse_five_class"`. It never claims to recover
+brush trajectories.
+
+If multiple CNS codes map to the same Unicode character with conflicting
+stroke sequences, the character is retained with all sequence variants and
+marked ambiguous. The provider will not silently choose one. The importer
+also does not reinterpret this Taiwan standard-script sequence as Xingshu,
+Caoshu, Lishu, or Zhuanshu order.
+
+### Import and use
+
+```bash
+python -m agents.import_cns11643_stroke_data \
+  --properties-zip /path/to/Properties.zip \
+  --mapping-zip /path/to/MapingTables.zip \
+  --output artifacts/cns11643_character_knowledge.json
+```
+
+```python
+from real_calligraphy.character import (
+    load_cns11643_dataset,
+    make_cns11643_knowledge_provider,
+    analyze_character_evidence,
+)
+
+dataset = load_cns11643_dataset("artifacts/cns11643_character_knowledge.json")
+provider = make_cns11643_knowledge_provider(dataset)
+result = analyze_character_evidence("永", "kaishu", knowledge_provider=provider)
+```
+
+GitHub Actions downloads the two official archives, builds the Unicode-indexed
+knowledge artifact, and uploads it with the test and reference-analysis
+artifacts. The generated data file is an artifact rather than a manually
+maintained source file, so it can be refreshed from the upstream dataset.
+
 ## Validation boundary
 
 A successful semantic resolution means a documented sequence is available; it
