@@ -141,3 +141,25 @@ python -m unittest discover -s tests -p "test_reference_works_and_brush_engine.p
 The first evaluation pass should be a structured visual review against the same character or comparable character forms in a named reference edition. Review stroke identity, entry/travel/turn/exit, brush-tip and pressure intent, character balance, script-specific connections, rhythm/spacing, and historical consistency. Record each observation as (a) visible in the reference, (b) expert interpretation, or (c) implementation hypothesis. Do not compute a numeric accuracy score until reference images, character alignment, and a repeatable rubric are established. An AI self-review is useful for finding obvious mismatches, but is not a substitute for a qualified calligrapher's assessment.
 
 The independent semantic engine currently produces brush-action plans, not final rendered characters. A separate semantic-to-structure and structure-to-rendering backend remains the next major implementation stage.
+
+
+## Qualitative brush-dynamics simulation
+
+The independent execution layer now includes `simulate_brush_dynamics`. It converts semantic stroke records and the documented script knowledge catalog into an ordered event sequence: preparation, entry, travel, optional turning, exit, and release. Each event records contact state, qualitative pressure intent, tip-control intent, direction class, connection semantics, and a relative action-clock interval.
+
+The simulation is intentionally not a coordinate renderer. Authors do not provide grids, points, triangulations, or trajectories; no such geometry is fabricated by this module. Relative action weights are deterministic engineering units for sequencing only. They are not measured brush speeds or historical constants. The output is marked as qualitative and requires review against named exemplars.
+
+The five script profiles are deliberately differentiated but conservative:
+- **Kaishu:** measured tempo and distinct articulation.
+- **Lishu:** measured tempo with model-dependent horizontal modulation; no automatic wave-tail is imposed on every horizontal.
+- **Zhuanshu:** deliberate, continuous line control.
+- **Xingshu:** flowing tempo with explicit disconnected, implied, or visible connection semantics.
+- **Caoshu:** gesture-driven tempo, while abbreviation and continuity remain subject to the selected cursive convention.
+
+Run the focused tests with:
+
+```bash
+python -m unittest discover -s tests -p "test_brush_dynamics.py" -v
+```
+
+This is an executable qualitative brush-action simulation, not yet a validated visual reconstruction of any historical calligrapher. Image rendering and exemplar-based image comparison remain separate stages.
