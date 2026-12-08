@@ -23,6 +23,21 @@ jobs:
         run: python -m pip install Pillow
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Download official CNS11643 open data
+        run: |
+          mkdir -p /tmp/cns11643
+          curl --fail --location --retry 3 --retry-delay 2 --connect-timeout 20 --max-time 300 \
+            https://data.cns11643.gov.tw/opendata/Properties.zip \
+            --output /tmp/cns11643/Properties.zip
+          curl --fail --location --retry 3 --retry-delay 2 --connect-timeout 20 --max-time 300 \
+            https://data.cns11643.gov.tw/opendata/MapingTables.zip \
+            --output /tmp/cns11643/MapingTables.zip
+      - name: Import CNS11643 character stroke-order knowledge
+        run: |
+          python -m agents.import_cns11643_stroke_data \
+            --properties-zip /tmp/cns11643/Properties.zip \
+            --mapping-zip /tmp/cns11643/MapingTables.zip \
+            --output artifacts/cns11643_character_knowledge.json
       - name: Analyse committed calligraphy references
         run: python -m agents.analyze_calligraphy_references
       - name: Upload reference analysis report
@@ -32,5 +47,6 @@ jobs:
           path: |
             artifacts/龍_reference_analysis.json
             artifacts/龍_exemplar_profiles.json
+            artifacts/cns11643_character_knowledge.json
           if-no-files-found: error
           retention-days: 30
