@@ -1,75 +1,122 @@
-# CWSR knowledge-driven calligraphy foundation
+# CWSR semantic, expert-knowledge-driven notation
 
 Copyright (c) 2026 Lican Huang  
 SPDX-License-Identifier: MIT
 
-## Design decision
+## Primary design decision
 
-CWSR now treats documented calligraphy knowledge as the primary design input. Existing code and numerical rendering profiles are implementation artifacts, not authorities on authentic brushwork.
+**Trajectory coordinates are not required author input.** CWSR's primary authoring representation is semantic: the writer specifies the character, script, stroke identities, brushwork intentions, stroke relationships, and structural/compositional knowledge.
 
-The knowledge model does **not** require a fixed character grid, triangulation, manually measured coordinates, or a large hand-measured trajectory dataset. The renderer now accepts direct `trajectory` points in normalized 0..1 coordinates (or explicit canvas coordinates), independently of the legacy 1..9 row/column format. Geometry may be supplied by an exemplar or generated later by an agent, but it is optional and must not be confused with the calligraphic knowledge itself.
+The author does not need to supply a grid, triangulation, measured points, or a trajectory for every stroke. The execution backend is responsible for any geometric realization it can infer from the semantic notation, script conventions, and a selected historical/exemplar model.
 
-## New knowledge package
+This is an important separation:
 
-- `real_calligraphy/knowledge/catalog.py` contains an evidence-aware knowledge catalog.
-- `real_calligraphy/knowledge/__init__.py` exposes its public API.
-- `get_script_knowledge(style)` returns qualitative knowledge for 篆书、隶书、楷书、行书、草书.
-- `get_brushwork_knowledge()` returns shared brush-action vocabulary, including 起笔、行笔、转折、收笔, 中锋、侧锋、藏锋、露锋、提按, 方折 and 圆转.
-- `build_execution_guidance(style, stroke_type, tradition)` turns the documented knowledge into qualitative execution cues without inventing geometry, and can select a named historical subtradition such as 唐楷 or 章草.
-- `get_stroke_variants(stroke_type)` returns source-linked teaching variants such as 左点、右点、垂露竖、悬针竖 and 波磔横.
-- `list_knowledge_sources()` provides source titles, publishers, URLs, and the topics each source supports.
+- **Knowledge and notation:** what the stroke is, how it should be written, and how it relates to the character.
+- **Execution planning:** expert-informed brush-action guidance derived from the knowledge catalog.
+- **Geometric realization:** an implementation responsibility of a future rendering backend, not a requirement imposed on the author.
+- **Validation:** compare the result with identified exemplars and expert assessment; do not label a heuristic result as authentic by default.
 
-## Evidence and attribution
+## Semantic API
 
-The catalog uses museum and university educational material, including:
+The new package `real_calligraphy.semantic` exposes:
+
+- `make_semantic_document(...)`: create a semantic character record without coordinates.
+- `validate_semantic_document(document)`: validate semantic content and reject accidental geometry fields.
+- `compile_execution_plan(document)`: combine the semantic record with the expert-knowledge catalog and produce an ordered brush-action plan.
+
+Example:
+
+```python
+from real_calligraphy.semantic import (
+    make_semantic_document,
+    compile_execution_plan,
+)
+
+document = make_semantic_document(
+    character="十",
+    style="kaishu",
+    tradition="唐楷",
+    strokes=[
+        {
+            "stroke_type": "横",
+            "role": "主笔",
+            "brushwork": {
+                "entry": "藏锋",
+                "travel": "中锋行笔",
+                "exit": "回锋",
+            },
+        },
+        {
+            "stroke_type": "竖",
+            "role": "supporting",
+            "brushwork": {
+                "travel": "中锋行笔",
+                "exit": "提笔出锋",
+            },
+        },
+    ],
+    structure={
+        "relationship": "横竖相交",
+        "balance": "稳定而有变化",
+    },
+)
+
+plan = compile_execution_plan(document)
+```
+
+No trajectory, point list, grid cell, or triangulated mesh appears in this author-facing notation.
+
+## What is and is not implemented
+
+Implemented now:
+
+1. Geometry-independent semantic character and stroke records.
+2. Validation of five script identifiers and semantic stroke records.
+3. Explicit stroke roles, brushwork intentions, connection semantics, structure, and composition fields.
+4. Compilation into ordered, source-linked expert-guidance operations.
+5. Tests proving that semantic records work without coordinates and reject embedded trajectory data.
+
+**Not yet implemented:** a complete backend that can infer historically accurate geometry and render an arbitrary character from semantic notation alone. The current compiler returns an execution plan, not a finished image. A renderer still needs a character-structure model, stroke placement inference, and style/exemplar-specific realization rules. This limitation is explicit rather than hidden behind invented coordinates.
+
+## Optional low-level geometry
+
+The existing renderer's trajectory input remains available as an advanced backend interface for imported exemplars, manually authored motion capture, or debugging. It is not part of the primary semantic notation and is not required for normal knowledge authoring. The legacy 1–9 coordinate format remains for backward compatibility.
+
+## Knowledge sources and evidence status
+
+The evidence-aware catalog in `real_calligraphy/knowledge/catalog.py` records source titles, publishers, URLs, supported topics, and evidence types. It includes museum and university educational references, including:
 
 1. Smithsonian National Museum of Asian Art, [China's Calligraphic Arts](https://asia-archive.si.edu/learn/chinas-calligraphic-arts/).
 2. The Metropolitan Museum of Art, [Chinese Calligraphy](https://www.metmuseum.org/ja/essays/chinese-calligraphy).
-3. Asian Art Museum Education, [Five Basic Scripts](https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf).
-4. Peking University Library, [中国书法——从笔法到创作](https://www.lib.pku.edu.cn/2xxzzfw/26xwgg/261xwlb/04cd93dbe62b4897a3366a90fa68d88a.htm), a university-hosted lecture by calligraphy scholar Zhu Tianshu.
-5. Guangdong Polytechnic Normal University, university teaching material on 提按、中侧、藏露.
+3. Asian Art Museum Education, [An Introduction to Chinese Calligraphy: Scripts](https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf).
+4. Peking University Library, [中国书法——从笔法到创作](https://www.lib.pku.edu.cn/2xxzzfw/26xwgg/261xwlb/04cd93dbe62b4897a3366a90fa68d88a.htm).
+5. Guangdong Polytechnic Normal University, teaching material on 提按、中侧、藏露.
 6. Shanghai University of Traditional Chinese Medicine, [中国汉字的书写艺术](https://hl.shutcm.edu.cn/2023/0325/c7613a165511/page.htm).
 7. Tsinghua University Press, [楷书基本笔画教学材料](https://www.tup.tsinghua.edu.cn/upload/books/yz/096910-01.pdf).
 
-These sources support general principles and terminology. They do not certify that CWSR's generated output is expert-authentic, nor do they define one universal technique for every historical period or calligrapher.
+These sources provide documented principles and terminology. They do not certify generated CWSR output as expert-authentic. A source-backed general principle, a computational interpretation, and an experimentally generated hypothesis must remain distinguishable.
 
 ## Five script families
 
-The five target families are treated as distinct traditions, not five parameter settings of one renderer:
+CWSR treats 篆书、隶书、楷书、行书、草书 as distinct script families, with historical subtraditions where documented. A script family must not be confused with an individual calligrapher's personal style. The selected tradition or exemplar should constrain the realization.
 
-- **篆书:** controlled continuity, balanced forms, and model-dependent rounded turns. Historical seal-script forms are diverse; small seal is not the whole category.
-- **隶书:** characteristic horizontal emphasis and selected wave-like or flared endings, without adding a flourish to every horizontal.
-- **楷书:** clearly articulated strokes and deliberate entry, travel, turns, and exits, with living variation rather than rigid polygons.
-- **行书:** continuity and selective connections while retaining substantial legibility. Connections must be explicitly represented.
-- **草书:** conventional abbreviation, transformation, and expressive continuity. Randomly joining strokes is not cursive script.
+## Next engineering stage
 
-A script family must also be distinguished from an individual calligrapher's personal style. The catalog records historically meaningful subtraditions where supported—for example, 大篆/小篆, 汉简/汉碑隶书, 晋楷/魏碑/唐楷, 王羲之系行书, and 章草/今草/狂草. A later stage should identify the historical model or exemplar family being approximated.
-
-## How execution should use the knowledge
-
-The stroke vocabulary also includes source-linked teaching variants such as 左点、右点、垂露竖、悬针竖 and 波磔横. These are descriptive knowledge entries, not fixed geometric templates.
-
-The shared brush vocabulary is decomposed conceptually into approach, entry, travel, turn, exit, and lift. This is not a claim that every stroke contains six visible pauses. Each script engine selects relevant actions according to its own conventions and the selected exemplar.
-
-The current numerical profiles in `simulation/engine.py` and `cwsr_simulator.py` remain provisional rendering heuristics. They are **not measured expert constants** and should not override qualitative guidance. The new `build_execution_guidance` API exposes the knowledge-based layer to simulation clients.
-
-## Validation status
-
-Knowledge entries distinguish documented general knowledge from exemplar-specific validation. A generated realization remains unvalidated until compared with an identified reference and reviewed. The next development stage should add:
-
-1. model-specific stroke variants and transformation rules;
-2. notation records for brush actions, stroke relationships, character structure, and composition;
-3. a renderer adapter that consumes these records;
-4. side-by-side exemplar review and expert feedback.
-
-Quantitative measurements can be added when useful, but are not prerequisites for representing or executing the knowledge.
+1. Add semantic character-component relationships and stroke-order conventions.
+2. Build an automatic character-structure planner that infers relative placement from semantic relationships, without asking users for grid coordinates.
+3. Build script- and exemplar-specific stroke realization rules.
+4. Connect the execution plan to a renderer that internally generates geometry.
+5. Validate with identified historical exemplars and qualified calligraphy reviewers.
 
 ## Tests
 
 Run:
 
-    python -m unittest discover -s tests -p "test_calligraphy_knowledge.py" -v
-    python -m unittest discover -s tests -p "test_trajectory_rendering.py" -v
-    python -m unittest discover -s tests -v
+```bash
+python -m unittest discover -s tests -p "test_semantic_notation.py" -v
+python -m unittest discover -s tests -p "test_calligraphy_knowledge.py" -v
+python -m unittest discover -s tests -p "test_stroke_taxonomy_simulation.py" -v
+python -m unittest discover -s tests -v
+```
 
-The tests check source traceability, five-script knowledge coverage, qualitative execution guidance, and separation between documented principles and unvalidated generated output. They do not establish historical authenticity or physical accuracy.
+These tests validate data structures and execution planning. They do not establish calligraphic authenticity or physical brush accuracy.
