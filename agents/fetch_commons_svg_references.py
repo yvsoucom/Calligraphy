@@ -14,6 +14,7 @@ import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from urllib.parse import quote
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,8 +24,9 @@ DEFAULT_OUTPUT = ROOT / "reference_sources" / "commons_long_svg"
 def fetch(url: str, timeout: float, retries: int) -> bytes:
     last_error = None
     for attempt in range(retries + 1):
+        request_url = quote(url, safe=":/?=&%")
         request = Request(
-            url,
+            request_url,
             headers={
                 "User-Agent": "CWSR-reference-research/1.0 (academic research; contact via repository)",
                 "Accept": "image/svg+xml,application/xml,text/xml,*/*",
