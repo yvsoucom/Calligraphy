@@ -56,6 +56,25 @@ class GlyphGeometryTests(unittest.TestCase):
             self.assertEqual(result["style_groups"]["kaishu"], ["glyph.svg"])
             self.assertEqual(len(result["glyphs"][0]["sha256"]), 64)
 
+    def test_committed_five_script_reference_set_is_analyzable(self):
+        root = Path(__file__).resolve().parents[1]
+        reference_dir = root / "reference_sources" / "commons_long_svg"
+        manifest = root / "reference_data" / "龍" / "commons_svg_references.json"
+        if not reference_dir.is_dir() or not manifest.is_file():
+            self.skipTest("Committed SVG reference set is not present")
+        result = analyze_reference_directory(reference_dir, manifest=manifest)
+        self.assertEqual(result["glyph_count"], 6)
+        self.assertIn("kaishu", result["style_groups"])
+        self.assertIn("xingshu", result["style_groups"])
+        self.assertIn("caoshu", result["style_groups"])
+        self.assertIn("lishu", result["style_groups"])
+        self.assertIn("zhuanshu", result["style_groups"])
+        for glyph in result["glyphs"]:
+            self.assertEqual(glyph["source"].get("filename"), glyph["file"])
+            self.assertGreater(glyph["path_count"], 0)
+            self.assertNotIn("MALFORMED", glyph["unsupported_path_commands"])
+            self.assertNotIn("UNPARSED_TAIL", glyph["unsupported_path_commands"])
+
     def test_directory_analysis_writes_json(self):
         with tempfile.TemporaryDirectory() as temp:
             folder = Path(temp) / "refs"
