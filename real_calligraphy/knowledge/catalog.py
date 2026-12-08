@@ -278,13 +278,26 @@ def get_brushwork_knowledge() -> dict:
     return copy.deepcopy(COMMON_BRUSHWORK)
 
 
-def build_execution_guidance(style: str, stroke_type: str | None = None) -> dict:
+def build_execution_guidance(
+    style: str,
+    stroke_type: str | None = None,
+    tradition: str | None = None,
+) -> dict:
     """Translate script knowledge into qualitative cues, without inventing geometry."""
     script = get_script_knowledge(style)
+    variants = script.get("tradition_variants", [])
+    selected = None
+    if tradition is not None:
+        selected = next((item for item in variants if item["name"] == tradition), None)
+        if selected is None:
+            raise KeyError(f"Unknown {script['name_zh']} tradition: {tradition}")
     phases = copy.deepcopy(COMMON_BRUSHWORK["movement_phases"]["phases"])
     return {
         "style": style,
         "style_name_zh": script["name_zh"],
+        "tradition": tradition,
+        "tradition_notes": selected["notes"] if selected else None,
+        "available_traditions": [item["name"] for item in variants],
         "stroke_type": stroke_type,
         "brushwork_emphasis": script["brushwork_emphasis"],
         "stroke_behavior": script["stroke_behavior"],
