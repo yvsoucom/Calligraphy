@@ -28,8 +28,9 @@ class ComponentAwareGenerationTests(unittest.TestCase):
         layout = compile_procedural_layout(document)
         self.assertEqual(
             layout["layout_status"],
-            "component_and_topological_role_layout",
+            "relational_layout_from_explicit_component_links",
         )
+        self.assertEqual(layout["layout_detail"], "component_and_topological_role_layout")
         left_x = [
             item["x"] for item in layout["placements"]
             if item["component_id"] == "日"
@@ -48,7 +49,7 @@ class ComponentAwareGenerationTests(unittest.TestCase):
         self.assertEqual(result["stroke_mark_count"], 8)
         self.assertEqual(
             result["layout_method"],
-            "component_and_topological_role_layout",
+            "relational_layout_from_explicit_component_links",
         )
         self.assertFalse(result["reference_geometry_used"])
         self.assertEqual(
