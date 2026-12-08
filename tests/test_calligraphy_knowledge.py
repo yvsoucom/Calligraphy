@@ -60,6 +60,13 @@ class CalligraphyKnowledgeTests(unittest.TestCase):
         self.assertTrue({"垂露竖", "悬针竖"} <= names)
         self.assertTrue(all(item["source_refs"] for item in variants))
 
+    def test_tradition_specific_guidance_can_be_selected(self):
+        guidance = build_execution_guidance("kaishu", tradition="唐楷")
+        self.assertEqual(guidance["tradition"], "唐楷")
+        self.assertTrue(guidance["tradition_notes"])
+        with self.assertRaises(KeyError):
+            build_execution_guidance("kaishu", tradition="invented-style")
+
     def test_unknown_script_is_rejected(self):
         with self.assertRaises(KeyError):
             get_script_knowledge("unknown")
