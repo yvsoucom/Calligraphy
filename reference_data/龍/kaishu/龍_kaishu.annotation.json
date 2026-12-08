@@ -9,7 +9,8 @@
     "period": "Song dynasty rubbing of the Tang-dynasty 752 inscription",
     "collection": "National Palace Museum, Taipei",
     "url": "https://digitalarchive.npm.gov.tw/Collection/Detail?dep=P&id=1947",
-    "license_or_rights": "Museum documents CC0 1M-pixel and CC BY 4.0 6M-pixel download options; selected image tier and attribution to be recorded at ingestion."
+    "license_or_rights": "The museum documents a CC0 1-megapixel tier and a CC BY 4.0 6-megapixel tier. The IIIF downloader records requested image-service URLs and preserves attribution; verify delivered dimensions/tier before redistribution.",
+    "iiif_manifest_url": "https://digitalarchive.npm.gov.tw/opendata/Integrate/GetJson?cid=1947&dept=P&imageName="
   },
   "image_geometry": {
     "crop_bbox": null,
@@ -37,12 +38,14 @@
     "status": "pending_human_annotation",
     "reviewer": null,
     "notes": [
+      "Added agents.fetch_iiif_album: retrieves NPM P1947 canvas images from its IIIF manifest (Presentation API v2/v3), stores the manifest, and writes provenance.json with CC BY attribution. No image has yet been downloaded or cropped in this branch.",
       "A museum plate has been located for visual reference, but no isolated, rights-cleared glyph crop or stroke-level annotation has yet been created.",
       "Visually inspected the Palace Museum-published Northern Song rubbing plate (printed p.117, lower-right panel); the glyph 龍 is locatable in the phrase 有娠是生龍象之徵. This plate is a reproduction, and its reuse rights are not established; it is not copied into the repository.",
       "Selected a museum-catalogued Song rubbing of Yan Zhenqing's Duobao Pagoda Stele (NPM P1947); exact folio and 龍 glyph crop are not yet identified or ingested.",
       "Web reference catalogue located; choose a specific 龍 exemplar and record its work and rights.",
       "The catalogue image rights are not established by the listing; do not redistribute without permission.",
-      "Do not infer stroke order or brush trajectories from the catalogue listing alone."
+      "Do not infer stroke order or brush trajectories from the catalogue listing alone.",
+      "The museum inscription transcription identifies the passage 有娠是生龍象之徵, providing a textual anchor for finding 龍 among the 25 album images. The exact album page and crop remain pending."
     ]
   }
 }
