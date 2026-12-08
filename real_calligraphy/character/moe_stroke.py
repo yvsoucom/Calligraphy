@@ -135,6 +135,23 @@ def parse_moe_stroke_xml(xml_text: str, expected_character: str) -> dict[str, An
     }
 
 
+def make_moe_geometry_provider(fetcher=None):
+    """Create an on-demand geometry provider for the evidence resolver.
+
+    The default fetcher performs a read-only request to the official MOE site.
+    Tests and offline workflows can inject a deterministic fetcher.
+    """
+    if fetcher is None:
+        fetcher = fetch_moe_character_strokes
+
+    def provider(character: str, style: str) -> dict[str, Any] | None:
+        if style != "kaishu":
+            return None
+        return fetcher(character)
+
+    return provider
+
+
 def fetch_moe_character_strokes(character: str, *, timeout: float = 25.0) -> dict[str, Any] | None:
     """Fetch one character's official MOE stroke animation data (read-only GET)."""
     url = character_page_url(character)
