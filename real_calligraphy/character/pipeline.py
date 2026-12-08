@@ -149,6 +149,7 @@ def analyze_character_evidence(
                         "semantic_document": document,
                         "sources": deepcopy(sources),
                         "evidence_status": selected.get("evidence_status", "source_backed_web_record_requires_review"),
+                        "stroke_type_resolution": selected.get("stroke_type_resolution", "source_recorded_not_classified"),
                         "geometry_supplied_by_author": False,
                         "rendering_status": "semantic_analysis_ready_for_execution",
                     }
