@@ -278,3 +278,24 @@ python -m agents.fetch_commons_svg_references --timeout 45 --retries 3
 The downloader validates the SVG XML and writes `provenance.json` containing the source metadata, file size, SHA-256 checksum, viewBox, dimensions, and path-element count. It does not infer stroke order or brush trajectories.
 
 **Interpretation boundary:** these SVGs are initial vectorized shape references. Their paths describe visible digital contours, not historical writing trajectories, stroke order, pressure, speed, or brush-tip orientation. Use them for silhouette, proportion, contour, and cross-script comparison. Historical exemplars and expert review remain necessary before making claims about authentic calligraphic execution. Keep the SVG-derived shape analysis separate from inferred brush-action hypotheses.
+
+
+### SVG contour inspection utility
+
+The initial SVG references are now paired with `real_calligraphy.references.inspect_svg_bytes` and `inspect_svg_file`. These functions validate the XML root and report dimensions, viewBox, element counts, path count, path command histograms, fills, strokes, and transforms. They explicitly mark brush trajectory, stroke order, and pressure as **not inferred**.
+
+The downloader validates each response before saving it, restricts downloads to HTTPS Wikimedia Commons URLs, writes files atomically, and records inspection metadata and SHA-256 checksums in its provenance file.
+
+Run the focused tests:
+
+```bash
+python -m unittest tests.test_svg_inspector -v
+```
+
+Run the complete test suite:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+This stage establishes a reproducible vector-reference inventory and conservative contour metadata. It is not yet a five-style brush reconstruction engine. The next stage is image/contour comparison against source exemplars, followed by script-specific semantic stroke models whose brush actions remain separately evidenced.
