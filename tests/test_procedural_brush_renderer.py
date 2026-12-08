@@ -61,6 +61,7 @@ class ProceduralBrushRendererTests(unittest.TestCase):
         self.assertNotEqual(baseline["svg"], master["svg"])
         self.assertEqual(master["master_profile_benchmark_id"],
                          "lishu_he_shaoji_kong_zhou_stele_1860")
+        self.assertEqual(master["renderer_version"], "procedural-brush-svg-0.7")
         self.assertFalse(master["reference_geometry_used"])
         self.assertIn("experimental visual hypothesis", " ".join(master["limitations"]))
 
