@@ -213,6 +213,7 @@ def analyze_character_batch(
     styles: Iterable[str] = SUPPORTED_STYLES,
     *,
     exemplar_profiles: Iterable[dict[str, Any]] | dict[str, Any] | None = None,
+    knowledge_provider: Callable[[str, str], dict[str, Any] | None] | None = None,
 ) -> dict[str, Any]:
     """Resolve a character collection across selected scripts without guessing."""
     requested_styles = tuple(styles)
@@ -222,7 +223,8 @@ def analyze_character_batch(
     for character in characters:
         for style in requested_styles:
             results.append(analyze_character_evidence(
-                character, style, exemplar_profiles=exemplar_profiles
+                character, style, exemplar_profiles=exemplar_profiles,
+                knowledge_provider=knowledge_provider,
             ))
     return {
         "batch_version": "character-evidence-batch-1.0",
