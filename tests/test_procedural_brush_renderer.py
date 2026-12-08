@@ -16,10 +16,9 @@ class ProceduralBrushRendererTests(unittest.TestCase):
                          len(document["strokes"]))
         self.assertFalse(result["reference_geometry_used"])
         self.assertEqual(result["renderer_version"], "procedural-brush-svg-0.6")
-        self.assertEqual(result["pressure_model"], "entry_body_turn_exit_width_modulation")
+        self.assertEqual(result["pressure_model"], "entry_body_turn_exit_width_modulation_with_curvature_response")
         self.assertEqual(result["ink_model"], "path_aligned_wash_with_local_turn_pooling")
         self.assertIn('gradientUnits="userSpaceOnUse"', result["svg"])
-        self.assertIn("<radialGradient", result["svg"])
         self.assertEqual(result["visual_status"],
                          "exploratory_brush_mark_study_not_character_faithful_reconstruction")
 
@@ -28,6 +27,9 @@ class ProceduralBrushRendererTests(unittest.TestCase):
         result = render_brush_svg(document, seed=31)
         self.assertIn("<linearGradient", result["svg"])
         self.assertIn('fill="url(#ink-wash-', result["svg"])
+        self.assertIn('gradientUnits="userSpaceOnUse"', result["svg"])
+        self.assertIn("<radialGradient", result["svg"])
+        self.assertIn("<ellipse", result["svg"])
         self.assertEqual(result["pressure_model"], "entry_body_turn_exit_width_modulation")
         self.assertEqual(result["turn_treatment"], "square_pause")
 
