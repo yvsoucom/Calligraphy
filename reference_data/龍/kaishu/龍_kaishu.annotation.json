@@ -37,6 +37,8 @@
     "status": "pending_human_annotation",
     "reviewer": null,
     "notes": [
+      "A museum plate has been located for visual reference, but no isolated, rights-cleared glyph crop or stroke-level annotation has yet been created.",
+      "Visually inspected the Palace Museum-published Northern Song rubbing plate (printed p.117, lower-right panel); the glyph 龍 is locatable in the phrase 有娠是生龍象之徵. This plate is a reproduction, and its reuse rights are not established; it is not copied into the repository.",
       "Selected a museum-catalogued Song rubbing of Yan Zhenqing's Duobao Pagoda Stele (NPM P1947); exact folio and 龍 glyph crop are not yet identified or ingested.",
       "Web reference catalogue located; choose a specific 龍 exemplar and record its work and rights.",
       "The catalogue image rights are not established by the listing; do not redistribute without permission.",
