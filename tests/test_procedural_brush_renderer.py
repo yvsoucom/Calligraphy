@@ -50,6 +50,28 @@ class ProceduralBrushRendererTests(unittest.TestCase):
             self.assertNotEqual(kaishu, result["svg"])
             self.assertTrue(result["turn_treatment"])
 
+
+    def test_he_shaoji_master_profile_is_applied_only_to_lishu(self):
+        document = analyze_character("明", "kaishu")["semantic_document"]
+        document = dict(document, style="lishu")
+        baseline = render_brush_svg(document, seed=23)
+        master = render_brush_svg(
+            document, seed=23, master_profile_id="he_shaoji_kong_zhou"
+        )
+        self.assertNotEqual(baseline["svg"], master["svg"])
+        self.assertEqual(master["master_profile_benchmark_id"],
+                         "lishu_he_shaoji_kong_zhou_stele_1860")
+        self.assertFalse(master["reference_geometry_used"])
+        self.assertIn("experimental visual hypothesis", " ".join(master["limitations"]))
+
+    def test_master_profile_rejects_wrong_script_and_unknown_id(self):
+        document = analyze_character("明", "kaishu")["semantic_document"]
+        with self.assertRaises(ValueError):
+            render_brush_svg(document, master_profile_id="he_shaoji_kong_zhou")
+        document = dict(document, style="lishu")
+        with self.assertRaises(ValueError):
+            render_brush_svg(document, master_profile_id="unknown_master")
+
     def test_invalid_color_rejected(self):
         document = analyze_character("龍", "kaishu", tradition="唐楷")["semantic_document"]
         with self.assertRaises(ValueError):
