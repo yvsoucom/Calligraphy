@@ -22,11 +22,18 @@ The user supplied `FS-8068_20.webp` (733 × 2048 pixels). Its SHA-256 is
 `97ba8f78cfb8204e12af93a325498f12a4e157b73daaaf56fdb1c18fe88f6a92`.
 
 The JSON annotation file selects eight coarse regions from the rightmost
-column, top to bottom. Bounding boxes are navigation aids, not tight ink
-segmentation. Character transcription is intentionally null pending expert
-verification. We must not treat ordinal crop IDs as character identities.
-The measured dark-pixel fraction in these coarse boxes is only an image
-statistic; it is not physical ink density or pressure.
+column, top to bottom. A National Palace Museum transcription of the reverse
+side of the original Kong Zhou Stele begins
+"□（門）生鉅鹿癭陶□□（張雲）字子平", which provisionally matches the first
+eight visible glyphs in this He Shaoji copy: 門、生、鉅、鹿、癭、陶、張、雲.
+This is a separate rubbing of the original stele, not the same physical He
+Shaoji scroll; the correspondence is recorded as provisional and must be
+checked glyph-by-glyph by an expert. See
+https://digitalarchive.npm.gov.tw/Collection/Detail/34658?dep=P .
+
+Bounding boxes are navigation aids, not tight ink segmentation. The measured
+dark-pixel fraction in these coarse boxes is only an image statistic; it is
+not physical ink density or pressure.
 
 The image and derived crops are not included in Git because the Smithsonian
 record states "Usage Conditions Apply" and warns of restrictions on media reuse.
