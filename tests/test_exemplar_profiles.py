@@ -63,6 +63,22 @@ class ExemplarProfileTests(unittest.TestCase):
         self.assertEqual(collection["coverage"], ["caoshu", "kaishu", "lishu", "xingshu", "zhuanshu"])
         self.assertIn("no_stroke_sequence_claim", collection["validation_status"])
 
+    def test_committed_svg_references_build_all_five_profiles(self):
+        from pathlib import Path
+        from real_calligraphy.references import analyze_reference_directory
+        root = Path(__file__).resolve().parents[1]
+        reference_dir = root / "reference_sources" / "commons_long_svg"
+        manifest = root / "reference_data" / "龍" / "commons_svg_references.json"
+        if not reference_dir.is_dir() or not manifest.is_file():
+            self.skipTest("Committed SVG reference set is not present")
+        report = analyze_reference_directory(reference_dir, manifest=manifest)
+        profiles = build_exemplar_profiles(report)
+        self.assertEqual(profiles["profile_count"], 6)
+        self.assertEqual(profiles["character"], "龍")
+        self.assertEqual(profiles["coverage"], ["caoshu", "kaishu", "lishu", "xingshu", "zhuanshu"])
+        for profile in profiles["profiles"]:
+            self.assertFalse(profile["inference_boundary"]["svg_path_equals_brush_stroke"])
+
     def test_unknown_style_fails_explicitly(self):
         with self.assertRaisesRegex(ValueError, "no supported script style"):
             build_exemplar_profile(make_glyph("unknown"))
