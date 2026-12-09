@@ -63,6 +63,7 @@ def generate_character(
             "geometry_role": "independent_evaluation_only",
             "unverified_script_sequence_reused": False,
             "master_profile_id": master_profile_id,
+            "master_profile_overrides": deepcopy(master_profile_overrides),
         },
     }
 
