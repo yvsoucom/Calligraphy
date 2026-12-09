@@ -18,6 +18,11 @@ def main(argv=None):
     k.add_argument("--validation",choices=["unreviewed","reviewed","verified","disputed","not_applicable"],default="unreviewed")
     q=s.add_parser("search-knowledge"); q.add_argument("query"); q.add_argument("--category")
     q.add_argument("--verified-only",action="store_true"); q.add_argument("--limit",type=int,default=20)
+
+    x=s.add_parser("extract-knowledge"); x.add_argument("--query",required=True)
+    x.add_argument("--limit",type=int,default=100); x.add_argument("--persist",action="store_true")
+    z=s.add_parser("reason"); z.add_argument("--query",required=True); z.add_argument("--limit",type=int,default=5)
+    z.add_argument("--verified-only",action="store_true")
     a=p.parse_args(argv); db=DialogueStore(a.db)
     if a.cmd=="record":
         result=db.record_exchange(a.human,a.assistant,topics=a.topic,privacy=a.privacy)
@@ -32,6 +37,21 @@ def main(argv=None):
     elif a.cmd=="search-knowledge":
         print(json.dumps(db.search_knowledge(a.query,category=a.category,
           include_unverified=not a.verified_only,limit=a.limit),ensure_ascii=False,indent=2))
+
+    elif a.cmd=="extract-knowledge":
+        from layer1_intelligence.knowledge.extractor import KnowledgeExtractor
+        agent=KnowledgeExtractor(db)
+        candidates=agent.extract_for_query(a.query,limit=a.limit)
+        if a.persist:
+            persisted=agent.persist_candidates(candidates)
+            print(json.dumps({"candidates":len(candidates),"persisted":len(persisted),
+                              "validation_status":"unreviewed"},ensure_ascii=False,indent=2))
+        else:
+            print(json.dumps(candidates,ensure_ascii=False,indent=2))
+    elif a.cmd=="reason":
+        from layer1_intelligence.knowledge.retriever import EvidenceRetriever
+        result=EvidenceRetriever(db).explain(a.query,limit=a.limit,verified_only=a.verified_only)
+        print(json.dumps(result,ensure_ascii=False,indent=2))
     return 0
 
 if __name__=="__main__": raise SystemExit(main())
