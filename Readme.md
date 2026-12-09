@@ -64,7 +64,7 @@ The benchmark data lives in `benchmarks/kuai_xue_shi_qing.json`.
 
 ## First authored notation instance: 《快雪時晴帖》
 
-The first authored Layer-2 instance is stored in `instances/kuai_xue_shi_qing_master.json`. It fixes the 24-character main text, character order, separate four-character inscription, and one-page scope. Editorial phrase groups are not treated as the historical lineation; the four-line count is confirmed by the catalogue, while exact character-to-line breaks remain to be transcribed from the reference image.
+The first authored Layer-2 instance is stored in `layer2_notation/instances/kuai_xue_shi_qing_master.json`. It fixes the 24-character main text, character order, separate four-character inscription, and one-page scope. Editorial phrase groups are not treated as the historical lineation; the four-line count is confirmed by the catalogue, while exact character-to-line breaks remain to be transcribed from the reference image.
 
 Five script-specific page-instance drafts are stored alongside it:
 
@@ -82,7 +82,7 @@ Initial institutional reference sources for 楷書、行書、草書、隸書、
 
 ## First 24-character symbolic score: 《快雪時晴帖》
 
-The first CWSR symbolic score is stored at `scores/kuai_xue_shi_qing_xingshu_symbol_score.json`. It records the 24-character main text in order, keeps the four-character inscription `山陰張侯` separate, and provides a compact symbol legend plus provisional phrase-level rhythm cues.
+The first CWSR symbolic score is stored at `layer2_notation/scores/kuai_xue_shi_qing_xingshu_symbol_score.json`. It records the 24-character main text in order, keeps the four-character inscription `山陰張侯` separate, and provides a compact symbol legend plus provisional phrase-level rhythm cues.
 
 **Important:** the six phrase groups are editorial reading groups, not the historical line breaks. The source is confirmed as four lines, but exact character-to-line mapping and character-specific stroke sequences remain pending transcription and review against the reference image. The phrase rhythm is an interpretation proposal, not a claim about Wang Xizhi's actual timing or brush actions. Empty stroke sequences are deliberate: the score does not invent historical stroke evidence.
 
@@ -91,9 +91,9 @@ Render the score as SVG (standard library only), or export PDF/PNG/JPG with the 
     python -m tools.render_symbol_score --formats svg pdf png
     python -m tools.render_symbol_score --formats svg jpg
 
-The default output directory is `outputs/scores`. The renderer lays out the six editorial phrase groups for readability and labels them explicitly; this is a notation study sheet, not a reconstruction of the original page layout.
+The default output directory is `layer2_notation/output/scores`. The renderer lays out the six editorial phrase groups for readability and labels them explicitly; this is a notation study sheet, not a reconstruction of the original page layout.
 
-Score data: `scores/kuai_xue_shi_qing_xingshu_symbol_score.json`  
+Score data: `layer2_notation/scores/kuai_xue_shi_qing_xingshu_symbol_score.json`  
 Renderer: `tools/render_symbol_score.py`
 
 ## Quick start: generate performance variants

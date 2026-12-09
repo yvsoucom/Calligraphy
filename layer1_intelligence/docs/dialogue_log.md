@@ -465,3 +465,50 @@ Notation-system development defines and evolves the language; notation authoring
 - [IMPLEMENTED] Save this curated discussion summary in this consolidated dialogue log.
 - [OPEN] Define detailed data models, agent interfaces, versioning workflow, and tests for both modules.
 - [OPEN] Connect notation-authoring outputs to Layer 2 while preserving system-version references and provenance.
+
+
+---
+
+## 2026-12-10 — Move Scores, Generated Score Output, and Notation Instances into Layer 2
+
+**Record type:** Curated discussion summary
+
+### User requirement
+
+The user requested moving the score-output resources and the `instances/` directory into `layer2_notation/`, and asked to save this discussion.
+
+### Architectural rationale
+
+Scores and authored notation instances are Layer-2 artifacts: they express calligraphic content using a notation system. They should be located with the notation definition rather than at repository root. Layer 1 researches notation systems and authors artifacts through its authoring workflow, while Layer 2 owns the resulting notation definition and canonical notation data. Layer 3 consumes these artifacts for interpretation and implementation.
+
+### Decisions
+
+- [ACCEPTED] Move the repository's tracked `scores/` directory to `layer2_notation/scores/`.
+- [ACCEPTED] Move the root `instances/` directory to `layer2_notation/instances/`.
+- [ACCEPTED] Store generated score-sheet output under `layer2_notation/output/scores/`; this is a generated-output location and need not exist in Git until files are produced.
+- [ACCEPTED] Keep the renderer source code in `tools/`; update its default input score and output directory to the new Layer-2 locations.
+- [ACCEPTED] Update tests and current documentation references to the new paths. Preserve earlier dialogue entries as historical records.
+- [ACCEPTED] Keep benchmark source definitions under `benchmarks/`; they describe benchmark provenance and generation rather than being authored score instances.
+- [ACCEPTED] Save this discussion in the same consolidated dialogue log.
+
+### Target Layer-2 layout
+
+```text
+layer2_notation/
+├── __init__.py
+├── notation.json
+├── scores/
+│   └── ...
+├── instances/
+│   └── ...
+└── output/
+    └── scores/       # generated files; created when rendering
+```
+
+### Implementation status
+
+- [IMPLEMENTED] Move the tracked score and instance trees without changing their file contents.
+- [IMPLEMENTED] Update the renderer defaults, tests, root README, and architecture guide.
+- [IMPLEMENTED] Add Layer-2 directory guidance and save this record.
+- [OPEN] Run the full test suite locally or in CI after pulling the commit; file relocation alone is not test validation.
+- [OPEN] Future notation-authoring workflows should write canonical authored artifacts into `layer2_notation/instances/` or `layer2_notation/scores/`, with notation-system version and provenance retained.
