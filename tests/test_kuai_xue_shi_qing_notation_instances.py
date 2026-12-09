@@ -39,7 +39,8 @@ class KuaiXueShiQingNotationInstanceTests(unittest.TestCase):
 
     def test_unverified_historical_layout_is_not_claimed(self):
         master = self.load_json("kuai_xue_shi_qing_master.json")
-        self.assertEqual(master["source_layout"]["original_lineation_status"], "not_transcribed_from_reference_image")
+        self.assertEqual(master["source_layout"]["original_line_count"], 4)
+        self.assertEqual(master["source_layout"]["original_lineation_status"], "four_line_count_confirmed; per_character_line_breaks_not_transcribed")
         self.assertIn("Do not treat editorial phrase groups as historical lines", master["source_layout"]["rule"])
 
 
