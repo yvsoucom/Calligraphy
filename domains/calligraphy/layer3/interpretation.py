@@ -1,3 +1,7 @@
+# Copyright (c) 2025-2026 Lican Huang
+# Licensed under the MIT License.
+# See the LICENSE file in the project root for details.
+
 """Knowledge-assisted Layer-3 interpretation and performer variation.
 
 A Layer-2 score remains the source of composition and constraints. This module
