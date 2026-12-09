@@ -1,9 +1,9 @@
 # Copyright (c) 2026 Lican Huang
 # SPDX-License-Identifier: MIT
 
-from real_calligraphy.stroke_registry import StrokeRegistry
-from real_calligraphy.stroke_engine import StrokeEngine
-from real_calligraphy.stroke_plugins import register_default_strokes
+from layer3_implementation.real_calligraphy.stroke_registry import StrokeRegistry
+from layer3_implementation.real_calligraphy.stroke_engine import StrokeEngine
+from layer3_implementation.real_calligraphy.stroke_plugins import register_default_strokes
 
 
 class StrokeRenderSystem:

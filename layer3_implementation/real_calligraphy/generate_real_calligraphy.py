@@ -3,7 +3,7 @@
 
  
 from config import *
-from real_calligraphy.draw_character import draw_character
+from layer3_implementation.real_calligraphy.draw_character import draw_character
 from xml.etree.ElementTree import Element, SubElement, ElementTree
  
  

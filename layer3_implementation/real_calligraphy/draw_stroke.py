@@ -5,8 +5,8 @@ from config import map_point
 from math import cos, sin, radians
 from xml.etree.ElementTree import Element, SubElement, ElementTree
 from utils.gesture_utils import normalize_gesture
-from real_calligraphy.stroke_physics import StrokePhysics
-from real_calligraphy.svg_renderer import SVGRenderer
+from layer3_implementation.real_calligraphy.stroke_physics import StrokePhysics
+from layer3_implementation.real_calligraphy.svg_renderer import SVGRenderer
 
 class draw_stroke: 
     
