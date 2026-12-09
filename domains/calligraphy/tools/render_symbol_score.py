@@ -57,7 +57,7 @@ def render_svg(score: dict) -> str:
         rhythm = rhythms[group_id]
         parts.append(_text(520, row_y + 4, rhythm["symbols"], 27, "bold", "#344b53"))
         parts.append(_text(700, row_y + 2, rhythm["interpretation"], 13, fill="#514c43"))
-        parts.append('<line x1="60" y1="250" x2="1130" y2="250" stroke="#ded6c8"/>')
+        parts.append(f'<line x1="60" y1="{row_y + 45}" x2="1130" y2="{row_y + 45}" stroke="#ded6c8"/>')
         row_y += 86
 
     parts.append(_text(60, 742, "Separate inscription (not part of the 24-character main text):  山陰張侯", 17, "bold"))
