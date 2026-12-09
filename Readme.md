@@ -7,17 +7,15 @@ License: MIT
 
 ## Overview
 
-Calligraphy Writing Score Representation (CWSR) represents calligraphy as both a structured visual work and a temporal performance process. It is not limited to the static appearance of written characters: it also describes how strokes, characters, lines and compositions unfold through gesture, rhythm and expression.
+Calligraphy Writing Score Representation (CWSR) represents calligraphy as both a structured visual work and a temporal performance process. It describes not only the appearance of written characters, but also how strokes, characters, lines and compositions unfold through gesture, rhythm and expression.
 
-CWSR builds on the score-mediated relationship among calligraphy, music and performance developed in the Shu Dao paper. This repository develops that foundation into a more explicit five-level notation model and a Layer-3 interpretation prototype.
+CWSR develops the score-mediated relationship among calligraphy, music and performance into a five-level notation model and a Layer-3 interpretation prototype.
 
 ## Three interacting dimensions
 
 - **Structure:** what is written and how strokes, characters, lines, pages and whole works are organized.
 - **Rhythm:** duration, pace, acceleration, deceleration, pauses, continuity and temporal grouping.
 - **Performance:** brush gesture, entry, pressure intention, turning, lifting, ink behavior and artistic expression.
-
-These dimensions interact at every level. A score expresses performance intentions; it is not itself a device-specific motor-control trace.
 
 ## Five-level hierarchy
 
@@ -27,46 +25,52 @@ These dimensions interact at every level. A score expresses performance intentio
 4. **Page — 章法:** relationships among lines, margins, density, blank space and page-wide visual movement.
 5. **Whole work — 全篇章法:** overall artistic arc, opening, development, climax, resolution, inscription, signature and seals.
 
-The five-script scope includes 楷书、行书、草书、隶书、篆书. Shared stroke families provide a common index, while script-specific variants and execution rules require their own evidence and validation.
+The five-script scope includes 楷书、行书、草书、隶书、篆书. Shared stroke families provide a common index; script-specific forms and execution rules require their own evidence and validation.
 
 ## Three-layer architecture
 
 - **Layer 1 — Intelligence:** discover, retrieve, compare, refine and validate calligraphic knowledge.
 - **Layer 2 — Notation:** define symbols, grammar and human-readable scores. Coordinates and device calibration are not mandatory.
-- **Layer 3 — Interpretation and implementation:** translate scores into timed performance events, brush actions, geometry and rendering.
+- **Layer 3 — Interpretation and implementation:** interpret scores with domain knowledge, infer explicitly unspecified details, and generate detailed performance instances.
 
-The same score may admit different valid human or machine performances. Physical execution requires a separate device-specific calibration stage.
+The same score may admit multiple valid performances, just as musicians interpret the same musical score differently. Each performance retains the same score identity and constraints, while a performer profile changes permitted dimensions such as tempo, dynamics, gesture and ink semantics. Inferred details carry provenance and confidence; missing knowledge is reported rather than fabricated.
 
-## Quick start
+## Quick start: generate performance variants
 
-Compile the existing geometry-based character example:
+    from domains.calligraphy.layer3.interpretation import (
+        interpret_score, generate_performance_variants
+    )
 
-```bash
-python -m domains.calligraphy.layer3.cli examples/notation/shi_kaishu.source.json -o examples/notation/shi_kaishu.machine.json
-```
+    score = {
+        "score_id": "dragon-kaishu-study-01",
+        "notation_version": "0.2.0",
+        "script": "kaishu",
+        "hierarchy_level": "character",
+        "content": "龍",
+        "constraints": {"preserve_character": True},
+        "events": [
+            {"symbol": "↓", "beats": 0.5},
+            {"action": "move", "symbol": "→", "beats": 1.0},
+            {"symbol": "↑", "beats": 0.25}
+        ]
+    }
 
-Compile a symbolic rhythm/performance score:
+    performance = interpret_score(score, performer_profile="restrained")
+    variants = generate_performance_variants(score)
 
-```python
-from domains.calligraphy.layer3.performance import compile_performance
+The initial profiles are restrained, expressive and free_flowing. They are illustrative computational styles, not replicas of historical calligraphers. The bundled knowledge rules are provisional and generic; they are intended to be replaced or extended by evidence-backed Layer-1 knowledge.
 
-score = {
-    "scope": "character",
-    "events": [
-        {"action": "press", "symbol": "↓", "beats": 0.5, "dynamics": "heavy"},
-        {"action": "move", "symbol": "→", "beats": 1.0, "pace": "moderate"},
-        {"action": "pause", "symbol": "∥", "beats": 0.5},
-        {"action": "lift", "symbol": "↑", "beats": 0.25}
-    ]
-}
-result = compile_performance(score, tempo_bpm=60)
-```
+## Existing geometry compiler
 
-Run tests:
+Compile the supplied geometry-based character example:
 
-```bash
-python -m unittest discover -s tests -v
-```
+    python -m domains.calligraphy.layer3.cli examples/notation/shi_kaishu.source.json -o examples/notation/shi_kaishu.machine.json
+
+This compiler expands supplied stroke paths into ordered machine instructions, normalized and pixel coordinates, pressure/speed samples, brush settings, provenance and limitations. It is distinct from the symbolic score interpreter.
+
+## Tests
+
+    python -m unittest discover -s tests -v
 
 ## Publication
 
@@ -74,14 +78,8 @@ Lican Huang. *Shu Dao: A Calligraphy Score Framework Linking Calligraphy, Music,
 
 https://arxiv.org/abs/2606.00001
 
-## Repository contents
+## License and author
 
-The repository contains the CWSR research implementation, notation definitions, Layer-1 knowledge and dialogue prototypes, machine interpretation code, examples and tests.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-
-## Author
+MIT. See LICENSE.
 
 **Lican Huang**
