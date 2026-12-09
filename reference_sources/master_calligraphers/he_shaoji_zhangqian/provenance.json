@@ -1,0 +1,42 @@
+{
+  "schema_version": "calligraphy-reference-acquisition-0.1",
+  "source": {
+    "institution": "National Palace Museum, Taipei",
+    "catalogue_id": "17545",
+    "object_number": "贈書000191N000000000",
+    "work_id": "贈書00019100000",
+    "title_zh": "清何紹基臨張遷碑　軸",
+    "title_en": "Copying the Zhang Qian Stele",
+    "artist": "He Shaoji (何紹基)",
+    "script": "clerical script (隸書)",
+    "catalogue_url": "https://digitalarchive.npm.gov.tw/Collection/Detail/17545?dep=P",
+    "manifest_url": "https://digitalarchive.npm.gov.tw/Integrate/GetJson?cid=17545&dept=P",
+    "catalogue_note": "The museum describes this as He Shaoji's personal reinterpretation, not a faithful copy of the Han stele."
+  },
+  "rights": {
+    "license": "CC BY 4.0",
+    "attribution": "清何紹基臨張遷碑　軸。國立故宮博物院，台北，CC BY 4.0 @ www.npm.gov.tw",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "note": "The catalogue page offers a 6-megapixel CC BY 4.0 download. This script requests the IIIF maximum image; verify delivered dimensions and tier before redistribution."
+  },
+  "retrieval": {
+    "requested_size": "max",
+    "retrieved_utc": null,
+    "downloaded_canvases": [
+      {
+        "canvas_number": 1,
+        "file": "page-001.jpg",
+        "image_service": "https://iiifod.npm.gov.tw/iiif/2/A2B%2FA2B000191N000000000PAA",
+        "image_url": "https://iiifod.npm.gov.tw/iiif/2/A2B%2FA2B000191N000000000PAA/full/max/0/default.jpg",
+        "bytes": 759231,
+        "sha256": "e87f2ddc781e6387edeb6c634cd7e00815ba7b034ec0c86ff0fff4c56dbbc305"
+      }
+    ]
+  },
+  "research_limits": [
+    "The source is He Shaoji's Qing-period interpretation, not the Han original.",
+    "The image records a finished work, not a live brush-motion trace.",
+    "Do not infer exact pressure, speed, brush angle, or moisture from contours alone.",
+    "Reference imagery is for independent evaluation, never direct path tracing."
+  ]
+}
