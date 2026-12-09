@@ -12,5 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-      - name: Run Layer 1 dialogue and knowledge tests
+      - name: Run Layer 1 dialogue store tests
         run: python -m unittest discover -s tests -p "test_layer1_dialogue_store.py" -v
+      - name: Run Layer 1 knowledge agent tests
+        run: python -m unittest discover -s tests -p "test_layer1_knowledge_agents.py" -v
