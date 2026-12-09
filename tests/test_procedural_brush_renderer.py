@@ -73,6 +73,24 @@ class ProceduralBrushRendererTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             render_brush_svg(document, master_profile_id="unknown_master")
 
+
+    def test_he_shaoji_men_lishu_uses_double_door_topology(self):
+        from real_calligraphy.character.pipeline import analyze_character_evidence
+        evidence = analyze_character_evidence("門", "lishu")
+        self.assertTrue(evidence["simulation_ready"])
+        document = evidence["analysis"]["semantic_document"]
+        result = render_brush_svg(
+            document, seed=42, master_profile_id="he_shaoji_kong_zhou"
+        )
+        root = ET.fromstring(result["svg"])
+        self.assertEqual(result["stroke_mark_count"], 8)
+        self.assertEqual(result["layout_method"],
+                         "topology_constrained_character_layout")
+        self.assertEqual(result["visual_status"],
+                         "topology_constrained_exploratory_rendering")
+        self.assertEqual(len(root.findall("{http://www.w3.org/2000/svg}path")), 8)
+        self.assertFalse(result["reference_geometry_used"])
+
     def test_invalid_color_rejected(self):
         document = analyze_character("龍", "kaishu", tradition="唐楷")["semantic_document"]
         with self.assertRaises(ValueError):
