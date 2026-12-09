@@ -1,5 +1,5 @@
 import unittest
-from domains.calligraphy.layer3.instance import compile_instance, NotationValidationError
+from layer3.instance import compile_instance, NotationValidationError
 
 class MachineNotationTests(unittest.TestCase):
     def setUp(self):
