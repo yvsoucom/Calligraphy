@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INSTANCE_DIR = ROOT / "domains" / "calligraphy" / "instances"
+INSTANCE_DIR = ROOT / "instances"
 SCRIPTS = ("kaishu", "xingshu", "caoshu", "lishu", "zhuanshu")
 
 

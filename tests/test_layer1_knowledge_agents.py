@@ -36,7 +36,14 @@ class Layer1KnowledgeAgentTests(unittest.TestCase):
         second = extractor.persist_candidates(candidates)
         self.assertEqual(len(first), len(candidates))
         self.assertEqual(second, [])
-        self.assertEqual(len(self.store.search_knowledge("notation")), len(candidates))
+        # Search each candidate by its own complete content. A shared query such as
+        # "notation" is not expected to match candidates that do not contain it.
+        found_ids = {
+            item["knowledge_id"]
+            for candidate in candidates
+            for item in self.store.search_knowledge(candidate["content"])
+        }
+        self.assertEqual(found_ids, {candidate["knowledge_id"] for candidate in candidates})
 
     def test_retriever_returns_traceable_evidence(self):
         extractor = KnowledgeExtractor(self.store, min_chars=30)

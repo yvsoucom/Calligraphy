@@ -119,7 +119,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--score",
-        default="domains/calligraphy/scores/kuai_xue_shi_qing_xingshu_symbol_score.json",
+        default="scores/kuai_xue_shi_qing_xingshu_symbol_score.json",
         help="Path to a CWSR symbolic score JSON file.",
     )
     parser.add_argument("--output-dir", default="outputs/scores")

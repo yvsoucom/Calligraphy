@@ -344,3 +344,42 @@ layer1_intelligence/
 - [IMPLEMENTED] Package paths and current code/documentation references are updated on `research/three-layer-agi`.
 - [OPEN] Run Layer-1 tests and the full suite after pulling the branch; do not treat the rename itself as test validation.
 
+
+
+---
+
+## 2026-12-10 — Diagnose and Repair the 33-Test Regression
+
+**Record type:** Curated discussion summary
+
+### User request
+
+The user reported a local test summary of 33 tests with one failure and three errors, asked whether ChatGPT could investigate and fix the problems directly, and requested that this discussion be saved in the project's consolidated dialogue log.
+
+### Evidence inspected
+
+The GitHub Actions run for commit `994fb052fc7c0113fd875aea9c26bd2f1401d4fa` was inspected, including its job steps and complete job log. The workflow failed in `test_layer1_knowledge_agents.py` before reaching the later test step.
+
+The concrete CI failure was in `test_persistence_is_idempotent`: the test persisted three extracted knowledge candidates, then searched only for the word `notation` and expected that search to return all three. This expectation was invalid because a lexical search returns only records containing the query; not every extracted candidate contains that word. The extractor's deterministic IDs and second persistence pass already indicated idempotent behavior.
+
+A separate stale path was found in `test_kuai_xue_shi_qing_notation_instances.py`. It still referenced the removed `domains/calligraphy/instances/` directory, while the repository now stores those files under root-level `instances/`. This stale path explains the three errors in the user's 33-test local run.
+
+The SVG renderer's command-line default score path also still referenced the removed `domains/calligraphy/` prefix.
+
+### Repairs prepared
+
+- [IMPLEMENTED] Correct the idempotency test to retrieve each candidate by its own complete content and compare the resulting knowledge IDs with the expected candidate IDs. This tests persistence without assuming that an unrelated broad search term matches every record.
+- [IMPLEMENTED] Change the Wang Xizhi notation-instance test fixture path to root-level `instances/`.
+- [IMPLEMENTED] Change the score renderer's default input path to root-level `scores/`.
+- [IMPLEMENTED] Replace the selective CI test steps with one complete command: `python -m unittest discover -s tests -v`. This makes CI run the full suite instead of only selected Layer-1 and Layer-3 tests.
+
+### Validation status
+
+- [VALIDATED] The GitHub Actions log identifies the exact knowledge-agent test failure and its assertion.
+- [IMPLEMENTED] The repository edits above are prepared for commit on `research/three-layer-agi`.
+- [OPEN] The full suite must run in GitHub Actions after the repair commit; do not claim all 33 tests pass until that run completes successfully.
+- [OPEN] The user's local Mac environment must pull the repaired branch and rerun the suite to confirm the same result locally.
+
+### Agreed workflow
+
+When the user reports a test failure and asks for direct help, inspect the actual traceback or CI logs, distinguish a faulty test expectation from a production-code defect, repair all identified stale references, run the broadest available test suite, and record the diagnosis and status in this same chronological dialogue log.
