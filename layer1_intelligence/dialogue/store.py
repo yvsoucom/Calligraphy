@@ -68,7 +68,7 @@ class DialogueStore:
             raise ValueError("content must be text and topics must be a list")
 
     def record_message(self, *, exchange_id, speaker, content, provenance=None,
-                       project="Calligraphy / three-layer AGI research", topics=(),
+                       project="general research", topics=(),
                        in_reply_to=None, source_refs=(), validation_status="unreviewed",
                        privacy="internal", timestamp=None, record_id=None):
         r={"record_id":record_id or str(uuid.uuid4()),"exchange_id":exchange_id,
@@ -85,7 +85,7 @@ class DialogueStore:
                r["validation_status"],r["privacy"],utc_now()))
         return r
 
-    def record_exchange(self,human_message,assistant_response,*,project="Calligraphy / three-layer AGI research",
+    def record_exchange(self,human_message,assistant_response,*,project="general research",
                         topics=(),source_refs=(),privacy="internal"):
         """Atomically save both sides of one human–assistant exchange."""
         eid=str(uuid.uuid4())
