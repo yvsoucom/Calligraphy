@@ -374,7 +374,10 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         "author_coordinates_required": False,
         "visual_status": (
             "topology_constrained_exploratory_rendering"
-            if layout["layout_status"] == "topology_constrained_component_layout"
+            if layout["layout_status"] in (
+                "topology_constrained_component_layout",
+                "topology_constrained_character_layout",
+            )
             else "exploratory_brush_mark_study_not_character_faithful_reconstruction"
         ),
         "limitations": [
