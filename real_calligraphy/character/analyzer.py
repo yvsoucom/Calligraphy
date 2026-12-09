@@ -16,6 +16,7 @@ CHARACTER_KNOWLEDGE: dict[str, dict[str, Any]] = {
 
     "門": {
         "unicode": "U+9580",
+        "style": "lishu",
         "stroke_count": 8,
         "structure_type": "single_block_enclosure",
         "structure_note": (
@@ -210,6 +211,8 @@ def analyze_character(
     if not isinstance(character, str) or len(character) != 1:
         raise ValueError("analyze_character currently accepts one Unicode character")
     record = CHARACTER_KNOWLEDGE.get(character)
+    if character == "門" and style != "lishu":
+        raise ValueError("the current 門 record is Lishu-specific; no other script sequence is registered")
     if style != "kaishu" and not (character == "門" and style == "lishu"):
         raise ValueError(
             f"No exemplar-validated {style} stroke sequence exists for {character!r}; "
