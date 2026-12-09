@@ -47,7 +47,7 @@ class KnowledgeDrivenGenerationTests(unittest.TestCase):
 
     def test_he_shaoji_men_lishu_has_explicit_script_specific_knowledge(self):
         result = generate_character(
-            "門", "lishu", tradition="Han clerical-script convention",
+            "門", "lishu",
             seed=42, render=True,
             master_profile_id="he_shaoji_kong_zhou",
         )
