@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.10"
       - name: Install test dependency
-        run: python -m pip install Pillow
+        run: python -m pip install Pillow CairoSVG
       - name: Run complete unit test suite
         run: python -m unittest discover -s tests -v
       - name: Generate artistic Ming Kaishu and He Shaoji Lishu previews
@@ -54,10 +54,19 @@ jobs:
               json.dumps(he_metadata, ensure_ascii=False, indent=2), encoding="utf-8"
           )
           PY
-      - name: Upload artistic calligraphy preview
+      - name: Run 48-trial He Shaoji profile optimization
+        run: |
+          python agents/optimize_master_profile.py \\
+            --reference-image reference_sources/master_calligraphers/he_shaoji_kong_zhou/FS-8068_20.jpg \\
+            --annotations reference_data/master_calligraphers/he_shaoji_kong_zhou_image_annotations.json \\
+            --output-dir artifacts/he_shaoji_men_tuning \\
+            --trials 48 --seed 42
+      - name: Upload artistic calligraphy preview and optimization results
         uses: actions/upload-artifact@v4
         with:
           name: calligraphy-artistic-previews-ming-and-he-shaoji
-          path: artifacts/previews/
+          path: |
+            artifacts/previews/
+            artifacts/he_shaoji_men_tuning/
           if-no-files-found: error
           retention-days: 30
