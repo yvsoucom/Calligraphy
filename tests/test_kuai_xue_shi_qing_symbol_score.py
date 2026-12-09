@@ -22,7 +22,7 @@ class KuaiXueShiQingSymbolScoreTests(unittest.TestCase):
         content = self.score["content"]
         self.assertEqual(content["character_count"], 24)
         self.assertEqual(len(content["characters_in_order"]), 24)
-        self.assertEqual("".join(content["characters_in_order"]), "羲之頓首先雪時晴佳想安善未果為結力不次王羲之頓首")
+        self.assertEqual("".join(content["characters_in_order"]), "羲之頓首快雪時晴佳想安善未果為結力不次王羲之頓首")
 
     def test_inscription_is_separate(self):
         inscription = self.score["content"]["separate_inscription"]
