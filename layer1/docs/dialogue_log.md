@@ -214,3 +214,31 @@ ChatGPT does not have background access to append every future conversation auto
 - Add a Layer-1 dialogue-to-knowledge extraction routine.
 - Decide whether extracted knowledge should be stored as structured JSON, Markdown topic files, or both, while keeping the number of files manageable.
 - Add links from extracted knowledge records back to the relevant dialogue sections.
+
+
+---
+
+## 2026-12-10 — Repository Root Layout: Remove the Redundant `domains/` Directory
+
+**Record type:** Curated discussion summary
+
+### User requirement
+
+The user questioned why a `domains/` directory was introduced, requested removing it, moving the Calligraphy subdirectories to the repository root, and asked to save this discussion.
+
+### Rationale
+
+This repository is dedicated to Calligraphy. The previous `domains/calligraphy/` nesting was intended for a multi-domain repository, but that abstraction is unnecessary here and duplicates the repository's identity.
+
+### Decisions
+
+- [ACCEPTED] The repository root is the Calligraphy domain root.
+- [ACCEPTED] Move `benchmarks/`, `instances/`, `knowledge/`, `layer1/`, `layer2/`, `layer3/`, `scores/`, and `tools/` directly under the repository root.
+- [ACCEPTED] Keep the pre-existing `layer1_intelligence/` at root; it contains the Layer-1 agent implementation and is distinct from `layer1/` domain resources.
+- [ACCEPTED] Remove the redundant `domains/` and `domains/calligraphy/` package directories.
+- [ACCEPTED] Update Python imports, command examples, tests, and architecture documentation to use root-level paths.
+- [ACCEPTED] Continue using this single chronological dialogue log for substantive discussions.
+
+### Migration record
+
+The directory move was committed on branch `research/three-layer-agi`. Python test imports and the root README and architecture document were updated. The historical entries above retain the paths used at the time of those discussions; current paths are root-relative.
