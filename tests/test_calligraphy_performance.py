@@ -1,6 +1,6 @@
 import unittest
 
-from domains.calligraphy.layer3.performance import (
+from layer3.performance import (
     compile_performance, PerformanceNotationError
 )
 
