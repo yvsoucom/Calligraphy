@@ -26,11 +26,17 @@
     },
     "timestamp": {
       "type": "string",
-      "format": "date-time"
+      "format": "date",
+      "description": "Calendar date of the exchange. Use a date-time only if the actual time and timezone are reliably known."
     },
     "speaker": {
       "type": "string",
-      "enum": ["human", "assistant", "system", "tool"]
+      "enum": [
+        "human",
+        "assistant",
+        "system",
+        "tool"
+      ]
     },
     "content": {
       "type": "string"
@@ -53,25 +59,42 @@
     },
     "topics": {
       "type": "array",
-      "items": { "type": "string" },
+      "items": {
+        "type": "string"
+      },
       "uniqueItems": true
     },
     "in_reply_to": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "description": "record_id of the message this record responds to, when applicable."
     },
     "source_refs": {
       "type": "array",
-      "items": { "type": "string" }
+      "items": {
+        "type": "string"
+      }
     },
     "validation_status": {
       "type": "string",
-      "enum": ["unreviewed", "reviewed", "verified", "disputed", "not_applicable"],
+      "enum": [
+        "unreviewed",
+        "reviewed",
+        "verified",
+        "disputed",
+        "not_applicable"
+      ],
       "default": "unreviewed"
     },
     "privacy": {
       "type": "string",
-      "enum": ["public", "internal", "redacted"],
+      "enum": [
+        "public",
+        "internal",
+        "redacted"
+      ],
       "default": "internal"
     }
   }
