@@ -1,0 +1,95 @@
+{
+  "catalog_id": "cwsr-five-script-reference-catalog-001",
+  "version": "0.1.0",
+  "purpose": "Curated institutional reference starting points for authoring script-specific knowledge. These sources support style-level study; they do not automatically validate every character form or stroke rule.",
+  "scripts": {
+    "kaishu": {
+      "name_zh": "楷書",
+      "reference_works": [
+        {
+          "title": "Record of the Magu Immortal's Altar",
+          "artist": "Yan Zhenqing",
+          "institution": "National Palace Museum, Taipei",
+          "url": "https://theme.npm.edu.tw/Calligraphy11206/en/page-2",
+          "evidence_scope": "regular-script exemplar; NPM identifies it as a major surviving regular-script example by Yan Zhenqing",
+          "validation_status": "institutional_reference_located"
+        },
+        {
+          "title": "Copy of Yan Zhenqing's Self-composed Gaoshen",
+          "artist": "Qian Feng, after Yan Zhenqing",
+          "institution": "National Palace Museum, Taipei",
+          "url": "https://theme.npm.edu.tw/Calligraphy11401/en/page-2",
+          "evidence_scope": "later study of Yan-style regular script; useful for brush and structure comparison, not a direct Tang original",
+          "validation_status": "institutional_reference_located"
+        }
+      ]
+    },
+    "xingshu": {
+      "name_zh": "行書",
+      "reference_works": [
+        {
+          "title": "Timely Clearing after Snowfall (快雪時晴帖)",
+          "artist": "Traditionally attributed to Wang Xizhi",
+          "institution": "National Palace Museum, Taipei",
+          "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P",
+          "evidence_scope": "primary source work for this benchmark; catalogue classifies it as running script and describes four lines, 28 characters",
+          "validation_status": "primary_benchmark_reference"
+        }
+      ]
+    },
+    "caoshu": {
+      "name_zh": "草書",
+      "reference_works": [
+        {
+          "title": "Autobiography (自敘帖)",
+          "artist": "Huaisu",
+          "institution": "National Palace Museum, Taipei",
+          "url": "https://theme.npm.edu.tw/selection/Article.aspx?lang=2&sNo=04001004",
+          "evidence_scope": "wild-cursive exemplar; NPM describes rounded, energetic strokes and a cursive tradition",
+          "validation_status": "institutional_reference_located"
+        }
+      ]
+    },
+    "lishu": {
+      "name_zh": "隸書",
+      "reference_works": [
+        {
+          "title": "Homecoming Ode Transcribed in Clerical Script",
+          "artist": "Shen Du",
+          "institution": "National Palace Museum, Taipei",
+          "url": "https://theme.npm.edu.tw/Calligraphy11401/en/page-2",
+          "evidence_scope": "clerical-script exemplar; useful for studying Shen Du's character structures and brush treatment",
+          "validation_status": "institutional_reference_located"
+        },
+        {
+          "title": "Ink Rubbing with Ranked among the Three Officials and Greatly Auspicious Inscriptions",
+          "artist": "Anonymous, Han dynasty",
+          "institution": "National Palace Museum, Taipei",
+          "url": "https://theme.npm.edu.tw/Calligraphy11401/en/page-2",
+          "evidence_scope": "Han clerical-script inscription; primary historical context for clerical forms",
+          "validation_status": "institutional_reference_located"
+        }
+      ]
+    },
+    "zhuanshu": {
+      "name_zh": "篆書",
+      "reference_works": [
+        {
+          "title": "Flowing with Grace: The Story of Seal-Script Calligraphy",
+          "institution": "National Palace Museum, Taipei",
+          "url": "https://www.npm.gov.tw/Exhibition-Content.aspx?l=2&sno=04011063",
+          "evidence_scope": "institutional overview of large and small seal script, brush methods and structural variation; specific exemplar selection remains pending",
+          "validation_status": "institutional_reference_located"
+        }
+      ]
+    }
+  },
+  "authoring_rules": [
+    "Use references to author script-specific character structures and stroke sequences; do not copy a generic five-script profile into every character.",
+    "Record the exact work, artist, institution, URL, and the scope of the evidence used.",
+    "Separate observed features from inferred features; attach confidence and validation status to inferences.",
+    "A style-level description does not validate a character-specific stroke order or connection.",
+    "Do not label newly generated script variants as historical reproductions."
+  ],
+  "status": "reference_catalog_started; character_level_transcription_not_started"
+}
