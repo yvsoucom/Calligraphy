@@ -18,7 +18,7 @@ CHARACTER_KNOWLEDGE: dict[str, dict[str, Any]] = {
         "unicode": "U+9580",
         "style": "lishu",
         "stroke_count": 8,
-        "structure_type": "single_block_enclosure",
+        "structure_type": "enclosing",
         "structure_note": (
             "A paired-door enclosure derived from the traditional semantic form "
             "of two facing door leaves. The left half is written before the right "
