@@ -86,7 +86,7 @@ The notation indexes 楷书、行书、草书、隶书、篆书. Shared stroke f
 
 ## Layer 1 implementation layout
 
-Layer 1 is a single package, not split between `layer1_intelligence/` and `layer1_intelligence/`:
+The sole Layer-1 implementation package is `layer1_intelligence/`:
 
 - `layer1_intelligence/docs/` — architecture documentation and curated dialogue history.
 - `layer1_intelligence/dialogue/` — persistent dialogue records, CLI, schema, and JSONL import/export.
