@@ -91,6 +91,21 @@ class ProceduralBrushRendererTests(unittest.TestCase):
         self.assertEqual(len(root.findall("{http://www.w3.org/2000/svg}path")), 8)
         self.assertFalse(result["reference_geometry_used"])
 
+
+    def test_master_profile_overrides_are_bounded(self):
+        document = analyze_character("明", "kaishu")["semantic_document"]
+        document = dict(document, style="lishu")
+        with self.assertRaises(ValueError):
+            render_brush_svg(
+                document, master_profile_id="he_shaoji_kong_zhou",
+                master_profile_overrides={"width": 2.0},
+            )
+        with self.assertRaises(ValueError):
+            render_brush_svg(
+                document, master_profile_id="he_shaoji_kong_zhou",
+                master_profile_overrides={"unreviewed_parameter": 0.5},
+            )
+
     def test_invalid_color_rejected(self):
         document = analyze_character("龍", "kaishu", tradition="唐楷")["semantic_document"]
         with self.assertRaises(ValueError):
