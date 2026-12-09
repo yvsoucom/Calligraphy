@@ -7,111 +7,81 @@ License: MIT
 
 ## Overview
 
-Calligraphy Writing Score Representation (CWSR) is a structured computational framework for representing East Asian calligraphy as an ordered writing process rather than merely a static visual artifact.
+Calligraphy Writing Score Representation (CWSR) represents calligraphy as both a structured visual work and a temporal performance process. It is not limited to the static appearance of written characters: it also describes how strokes, characters, lines and compositions unfold through gesture, rhythm and expression.
 
-Traditional digital representations of calligraphy primarily preserve the final appearance of written characters. CWSR aims to represent the underlying writing process, including individual brush strokes, their execution order, spatial relationships, trajectories, and performance characteristics.
+CWSR builds on the score-mediated relationship among calligraphy, music and performance developed in the Shu Dao paper. This repository develops that foundation into a more explicit five-level notation model and a Layer-3 interpretation prototype.
 
-By encoding calligraphy as structured and interpretable notation, CWSR provides a foundation for computational analysis, visualization, reconstruction, and AI-assisted generation.
+## Three interacting dimensions
 
-## Research Motivation
+- **Structure:** what is written and how strokes, characters, lines, pages and whole works are organized.
+- **Rhythm:** duration, pace, acceleration, deceleration, pauses, continuity and temporal grouping.
+- **Performance:** brush gesture, entry, pressure intention, turning, lifting, ink behavior and artistic expression.
 
-Calligraphy combines visual structure, motor execution, spatial organization, and temporal dynamics.
+These dimensions interact at every level. A score expresses performance intentions; it is not itself a device-specific motor-control trace.
 
-A digital image can preserve the final appearance of a character, but it does not necessarily describe how that character was written.
+## Five-level hierarchy
 
-CWSR addresses this limitation by introducing a structured representation of the writing process.
+1. **Stroke — 笔画:** stroke form, entry, movement, turning, pressure intention and ending.
+2. **Character — 字法:** stroke order, structure, proportion, balance, spacing and intra-character rhythm.
+3. **Line — 行气:** relationships among successive characters, continuity, spacing and line rhythm.
+4. **Page — 章法:** relationships among lines, margins, density, blank space and page-wide visual movement.
+5. **Whole work — 全篇章法:** overall artistic arc, opening, development, climax, resolution, inscription, signature and seals.
 
-The framework is designed to connect:
+The five-script scope includes 楷书、行书、草书、隶书、篆书. Shared stroke families provide a common index, while script-specific variants and execution rules require their own evidence and validation.
 
-- Calligraphic knowledge
-- Stroke-level structure and execution
-- Spatial composition
-- Temporal and rhythmic characteristics
-- Computational interpretation
-- AI-based analysis and generation
+## Three-layer architecture
 
-## Core Representation
+- **Layer 1 — Intelligence:** discover, retrieve, compare, refine and validate calligraphic knowledge.
+- **Layer 2 — Notation:** define symbols, grammar and human-readable scores. Coordinates and device calibration are not mandatory.
+- **Layer 3 — Interpretation and implementation:** translate scores into timed performance events, brush actions, geometry and rendering.
 
-CWSR organizes calligraphic information at multiple levels:
+The same score may admit different valid human or machine performances. Physical execution requires a separate device-specific calibration stage.
 
-1. **Stroke level:** Individual brush strokes and their attributes.
-2. **Character level:** Stroke ordering, geometric relationships, and character structure.
-3. **Composition level:** Spatial organization, balance, and layout.
-4. **Performance level:** Writing trajectories, pressure, pacing, and dynamic execution.
+## Quick start
 
-Depending on the implementation, a CWSR representation can encode:
+Compile the existing geometry-based character example:
 
-- Stroke type
-- Execution sequence
-- Spatial coordinates
-- Brush trajectory
-- Brush pressure
-- Movement and pacing
-- Character composition
-- Relationships between strokes
+```bash
+python -m domains.calligraphy.layer3.cli examples/notation/shi_kaishu.source.json -o examples/notation/shi_kaishu.machine.json
+```
 
-## Research Objectives
+Compile a symbolic rhythm/performance score:
 
-The project explores how structured notation can support:
+```python
+from domains.calligraphy.layer3.performance import compile_performance
 
-- Computational representation of calligraphic writing
-- Analysis of stroke structures and writing processes
-- Visualization and reconstruction
-- AI-assisted calligraphy generation
-- Translation between visual, structural, and executable representations
-- Future integration with robotic writing systems
+score = {
+    "scope": "character",
+    "events": [
+        {"action": "press", "symbol": "↓", "beats": 0.5, "dynamics": "heavy"},
+        {"action": "move", "symbol": "→", "beats": 1.0, "pace": "moderate"},
+        {"action": "pause", "symbol": "∥", "beats": 0.5},
+        {"action": "lift", "symbol": "↑", "beats": 0.25}
+    ]
+}
+result = compile_performance(score, tempo_bpm=60)
+```
 
-## Relationship to the Universal Notation Hypothesis
+Run tests:
 
-CWSR is also a practical example of a broader research direction: representing domain knowledge through structured notation that can be interpreted and processed by computational systems.
-
-The same underlying calligraphic knowledge may be represented in different forms for different purposes:
-
-- Visual representations for appearance and recognition
-- CWSR for structured writing processes
-- Teaching representations for human learning
-- Robotic control representations for physical execution
-
-These representations can preserve different aspects of the same domain knowledge.
-
-CWSR provides a concrete research example for investigating how structured notation can connect human knowledge, computational models, and physical realization.
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## Publication
 
-Lican Huang.
-
-*Shu Dao: A Calligraphy Score Framework Linking Calligraphy, Music, and Performance.*
-
-arXiv:2606.00001, 2026.
+Lican Huang. *Shu Dao: A Calligraphy Score Framework Linking Calligraphy, Music, and Performance.* arXiv:2606.00001, 2026.
 
 https://arxiv.org/abs/2606.00001
 
-## Repository Contents
+## Repository contents
 
-This repository contains the CWSR research implementation, supporting source code, examples, and related documentation.
-
-The precise organization and capabilities of each module are described in their respective directories.
-
-## Installation
-
-Installation requirements and instructions depend on the implementation and dependencies included in this repository.
-
-Please consult the project configuration files and individual module documentation.
-
-## Usage
-
-See the examples and documentation included in this repository for instructions on creating, interpreting, and processing CWSR representations.
+The repository contains the CWSR research implementation, notation definitions, Layer-1 knowledge and dialogue prototypes, machine interpretation code, examples and tests.
 
 ## License
 
-This project is licensed under the MIT License.
-
-See the [LICENSE](LICENSE) file for the complete license terms.
+MIT. See [LICENSE](LICENSE).
 
 ## Author
 
 **Lican Huang**
-
-Research interests include artificial intelligence, computational knowledge representation, notation systems, and cross-domain knowledge reconstruction.
-
-For academic reference, please cite the publication listed above.
