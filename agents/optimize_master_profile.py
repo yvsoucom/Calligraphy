@@ -140,6 +140,7 @@ def optimize(
         metrics = _score(reference, candidate_mask)
         record = {
             "trial": index,
+            "candidate_file": f"candidate_{index:03d}.svg",
             "seed": seed,
             "parameters": overrides,
             **metrics,
@@ -178,7 +179,7 @@ def optimize(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     (output_dir / "best_candidate.svg").write_text(
-        (output_dir / f"candidate_{results.index(results[0]):03d}.svg").read_text(encoding="utf-8"),
+        (output_dir / results[0]["candidate_file"]).read_text(encoding="utf-8"),
         encoding="utf-8",
     )
     return summary
