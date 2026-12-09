@@ -23,3 +23,7 @@ dist/
 # Temporary files
 *.tmp
 *.log
+# Layer 1 local knowledge database (never commit private dialogue DB)
+data/layer1/*.sqlite3
+data/layer1/*.sqlite3-shm
+data/layer1/*.sqlite3-wal
