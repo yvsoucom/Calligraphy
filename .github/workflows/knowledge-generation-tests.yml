@@ -22,7 +22,7 @@ jobs:
         run: python -m pip install Pillow
       - name: Run complete unit test suite
         run: python -m unittest discover -s tests -v
-      - name: Generate artistic Ming Kaishu preview
+      - name: Generate artistic Ming Kaishu and He Shaoji Lishu previews
         run: |
           mkdir -p artifacts/previews
           python - <<'PY'
@@ -39,11 +39,25 @@ jobs:
           Path("artifacts/previews/ming_kaishu_seed42.json").write_text(
               json.dumps(metadata, ensure_ascii=False, indent=2), encoding="utf-8"
           )
+
+          he = generate_character(
+              "門", "lishu", tradition="Han clerical-script convention",
+              seed=42, render=True,
+              master_profile_id="he_shaoji_kong_zhou",
+          )
+          he_preview = he["visual_rendering"]
+          Path("artifacts/previews/he_shaoji_men_lishu_seed42.svg").write_text(
+              he_preview["svg"], encoding="utf-8"
+          )
+          he_metadata = {key: value for key, value in he_preview.items() if key != "svg"}
+          Path("artifacts/previews/he_shaoji_men_lishu_seed42.json").write_text(
+              json.dumps(he_metadata, ensure_ascii=False, indent=2), encoding="utf-8"
+          )
           PY
       - name: Upload artistic calligraphy preview
         uses: actions/upload-artifact@v4
         with:
-          name: calligraphy-artistic-preview-ming-kaishu
+          name: calligraphy-artistic-previews-ming-and-he-shaoji
           path: artifacts/previews/
           if-no-files-found: error
           retention-days: 30
