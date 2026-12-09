@@ -542,3 +542,32 @@ The package contains executable calligraphy-generation and rendering components:
 - [IMPLEMENTED] Move the package tree and update identified import paths.
 - [IMPLEMENTED] Update the Layer-3 architecture description and save this discussion.
 - [OPEN] Run the complete test suite and exercise the real calligraphy generation entry points after pulling the branch; the relocation is not itself test validation.
+
+
+---
+
+## 2026-12-10 — Organize Raw Scores and Authoring Resources by Layer
+
+**Record type:** Curated discussion summary
+
+### User requirement
+
+Move `raw_score/` into `layer2_notation/`; move `raw_score_gen/`, `reference_data/`, and `reference_resources/` into `layer1_intelligence/notation_authoring/`; and save this discussion.
+
+### Decisions
+
+- [ACCEPTED] Store raw/source score data under `layer2_notation/raw_score/`, distinct from authored scores and generated output.
+- [ACCEPTED] Store raw score extraction utilities under `layer1_intelligence/notation_authoring/raw_score_gen/` because extraction is an authoring input workflow.
+- [ACCEPTED] Place authoring reference data/resources under `layer1_intelligence/notation_authoring/` when those directories are present.
+- [ACCEPTED] Update affected Python imports, file paths, package documentation, and this chronological dialogue log.
+
+### Repository-state qualification
+
+At the inspected branch HEAD, `raw_score/` and `raw_score_gen/` exist and are moved. No root-level `reference_data/` or `reference_resources/` directory exists in the remote branch tree, so no such content can be moved in this commit. If those directories exist only in the local working tree, they must be pushed or supplied for a follow-up move.
+
+### Implementation status
+
+- [IMPLEMENTED] Relocate the two existing directories and update their known code references.
+- [IMPLEMENTED] Save this discussion and document the new ownership boundaries.
+- [OPEN] Verify full test suite and end-to-end raw-score extraction after pull.
+- [OPEN] Move `reference_data/` and `reference_resources/` when their contents are available in the remote branch.

@@ -79,7 +79,7 @@ if __name__ == "__main__":
     CALLI_FIGURE_DIR = os.path.join(BASE_DIR, "calligraphyFigures")
     os.makedirs(CALLI_FIGURE_DIR, exist_ok=True)  
 
-    RAW_BASE_DIR  = os.path.join(BASE_DIR, "raw_score")
+    RAW_BASE_DIR  = os.path.join(BASE_DIR, "layer2_notation", "raw_score")
 
     SHUDAO_BASE_DIR = os.path.join(BASE_DIR, "shu_dao_score")
 
@@ -87,7 +87,7 @@ if __name__ == "__main__":
     os.makedirs(RAW_BASE_DIR, exist_ok=True)
     os.makedirs(SHUDAO_BASE_DIR, exist_ok=True)
 
-    from raw_score_gen.raw_score_generate import extract_strokes
+    from layer1_intelligence.notation_authoring.raw_score_gen.raw_score_generate import extract_strokes
     examplestrokes= extract_strokes(os.path.join(CALLI_FIGURE_DIR, "934675221.jpg"), grid_size=9, debug=False)
     print("Extracted strokes (mapped to grid):", examplestrokes)
      

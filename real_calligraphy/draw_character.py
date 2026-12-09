@@ -4,8 +4,8 @@
 from config import *
 from xml.etree.ElementTree import SubElement
 
-from layer3_implementation.real_calligraphy.stroke_render_system import StrokeRenderSystem
-from layer3_implementation.real_calligraphy.draw_component import ComponentLayerRenderer
+from real_calligraphy.stroke_render_system import StrokeRenderSystem
+from real_calligraphy.draw_component import ComponentLayerRenderer
 
 class draw_character:
 

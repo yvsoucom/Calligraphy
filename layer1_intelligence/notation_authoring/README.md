@@ -17,3 +17,8 @@ This package uses a notation system; it does not independently redefine that sys
 ## Planned interfaces
 
 Detailed authoring models, agents, import/export workflows, and tests remain to be designed. This directory establishes the package boundary only.
+
+## Supporting resources and extraction
+
+- `raw_score_gen/` — image-based raw stroke extraction utilities used as an input to score authoring. Their output is preliminary extracted data, not validated notation or historically authoritative stroke transcription.
+- `reference_data/` and `reference_resources/` are intended locations for authoring references when those directories are present in the repository.

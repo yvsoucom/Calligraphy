@@ -29,7 +29,7 @@ The five-script scope includes 楷书、行书、草书、隶书、篆书. Share
 
 ## Three-layer architecture
 
-The implementation packages are named `layer1_intelligence/`, `layer2_notation/`, and `layer3_implementation/` to make each layer's role explicit.
+The implementation packages are named `layer1_intelligence/`, `layer2_notation/`, and `layer3_implementation/` to make each layer's role explicit. Raw/source score files live under `layer2_notation/raw_score/`; score-extraction utilities and authoring references belong under `layer1_intelligence/notation_authoring/`.
 
 - **Layer 1 — Intelligence:** one `layer1_intelligence/` package for dialogue capture, evidence-backed knowledge, notation-system development, notation authoring, and documentation. Notation-system development evolves the notation language; notation authoring uses an adopted version to create concrete scores and instances.
 - **Layer 2 — Notation (`layer2_notation/`):** define symbols, grammar and human-readable scores. Coordinates and device calibration are not mandatory.

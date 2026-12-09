@@ -5,6 +5,7 @@ Layer 2 owns the canonical notation definition and authored notation artifacts u
 ## Contents
 
 - `notation.json` — notation vocabulary and structural definition.
+- `raw_score/` — source/raw score data used as input to notation authoring and downstream processing.
 - `scores/` — symbolic calligraphy scores authored with the notation system.
 - `instances/` — concrete, versioned notation instances, including page and script-specific drafts.
 - `output/scores/` — generated renderings of scores (SVG, PDF, PNG, JPG). This directory is created by the renderer when needed and generated files are not canonical score sources.
