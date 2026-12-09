@@ -1,1 +1,0 @@
-"""Calligraphy domain adapter."""
