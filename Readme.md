@@ -62,7 +62,7 @@ The benchmark data lives in `domains/calligraphy/benchmarks/kuai_xue_shi_qing.js
 
 ## First authored notation instance: 《快雪時晴帖》
 
-The first authored Layer-2 instance is stored in `domains/calligraphy/instances/kuai_xue_shi_qing_master.json`. It fixes the 24-character main text, character order, separate four-character inscription, and one-page scope. Editorial phrase groups are not treated as the historical lineation; the original line layout remains untranscribed pending direct inspection of the reference image.
+The first authored Layer-2 instance is stored in `domains/calligraphy/instances/kuai_xue_shi_qing_master.json`. It fixes the 24-character main text, character order, separate four-character inscription, and one-page scope. Editorial phrase groups are not treated as the historical lineation; the four-line count is confirmed by the catalogue, while exact character-to-line breaks remain to be transcribed from the reference image.
 
 Five script-specific page-instance drafts are stored alongside it:
 
