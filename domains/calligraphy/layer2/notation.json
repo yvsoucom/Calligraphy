@@ -1,20 +1,8 @@
 {
-  "notation_name": "Calligraphy Stroke Notation",
-  "notation_version": "0.1.0",
+  "notation_name": "CWSR — Calligraphy Writing Score Representation",
+  "notation_version": "0.2.0",
   "domain": "chinese_calligraphy",
-  "purpose": "Describe a character as an ordered sequence of semantically typed brush strokes.",
-  "coordinate_system": {
-    "unit": "normalized",
-    "origin": "top_left",
-    "x_range": [
-      0,
-      1
-    ],
-    "y_range": [
-      0,
-      1
-    ]
-  },
+  "purpose": "Represent both the structural organization and the temporal, gestural and expressive performance of calligraphy. Layer 2 is a human-readable score; it does not require coordinates or machine calibration.",
   "scripts": [
     "kaishu",
     "xingshu",
@@ -22,6 +10,84 @@
     "lishu",
     "zhuanshu"
   ],
+  "hierarchy": [
+    {
+      "level": 1,
+      "id": "stroke",
+      "name_zh": "笔画",
+      "scope": "stroke form, brush entry, movement, turning, pressure intention and ending"
+    },
+    {
+      "level": 2,
+      "id": "character",
+      "name_zh": "字法",
+      "scope": "stroke order, structure, proportion, balance, spacing and intra-character rhythm"
+    },
+    {
+      "level": 3,
+      "id": "line",
+      "name_zh": "行气",
+      "scope": "character sequence, continuity, spacing, size variation and line rhythm"
+    },
+    {
+      "level": 4,
+      "id": "page",
+      "name_zh": "章法",
+      "scope": "relationships among lines, margins, columns, density, blank space and page-wide visual movement"
+    },
+    {
+      "level": 5,
+      "id": "whole_work",
+      "name_zh": "全篇章法",
+      "scope": "overall artistic arc, opening, development, climax, resolution, inscription, signature and seals"
+    }
+  ],
+  "dimensions": {
+    "structure": {
+      "description": "What is written and how its parts are organized.",
+      "applies_to": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    "rhythm": {
+      "description": "Temporal relationships: duration, pace, acceleration, deceleration, pause, continuity and grouping.",
+      "applies_to": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    "performance": {
+      "description": "How the score is embodied: brush gesture, pressure intention, entry, turning, lift, ink behavior and expression.",
+      "applies_to": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    }
+  },
+  "scripts_notes": {
+    "shared_stroke_families": [
+      "dian",
+      "heng",
+      "shu",
+      "pie",
+      "na",
+      "ti",
+      "zhe",
+      "gou",
+      "compound"
+    ],
+    "principle": "Shared families are a cross-script index only. Stroke forms, variants, connections and conventions must be specified and validated separately for each script."
+  },
   "stroke_types": [
     {
       "id": "dian",
@@ -69,40 +135,141 @@
       "name_en": "compound"
     }
   ],
-  "stroke_fields": {
-    "required": [
-      "order",
-      "type",
-      "path"
-    ],
-    "optional": [
-      "name",
-      "pressure",
-      "speed",
-      "brush_angle",
-      "connection",
-      "notes"
+  "visual_symbols": {
+    "note": "A compact draft symbol vocabulary. Symbols express score intentions, not fixed physical measurements. The legend is normative; glyph rendering may vary by font.",
+    "symbols": [
+      {
+        "glyph": "●",
+        "id": "accent",
+        "meaning": "emphasized attack or moment"
+      },
+      {
+        "glyph": "│",
+        "id": "beat",
+        "meaning": "beat or marked temporal boundary"
+      },
+      {
+        "glyph": "·",
+        "id": "short_pause",
+        "meaning": "brief pause"
+      },
+      {
+        "glyph": "∥",
+        "id": "long_pause",
+        "meaning": "held pause or separation"
+      },
+      {
+        "glyph": "→",
+        "id": "continuity",
+        "meaning": "continue or connect"
+      },
+      {
+        "glyph": "↑",
+        "id": "lift",
+        "meaning": "lift or release"
+      },
+      {
+        "glyph": "↓",
+        "id": "press",
+        "meaning": "press or increase force"
+      },
+      {
+        "glyph": "↗",
+        "id": "accelerate",
+        "meaning": "accelerate"
+      },
+      {
+        "glyph": "↘",
+        "id": "decelerate",
+        "meaning": "decelerate"
+      },
+      {
+        "glyph": "≈",
+        "id": "sustain",
+        "meaning": "sustain or maintain"
+      },
+      {
+        "glyph": "◇",
+        "id": "transition",
+        "meaning": "turn or transition"
+      },
+      {
+        "glyph": "◎",
+        "id": "focus",
+        "meaning": "expressive focus"
+      }
     ]
   },
-  "brush_model": {
-    "pressure_range": [
-      0,
-      1
+  "performance_vocabulary": {
+    "actions": [
+      "enter",
+      "press",
+      "move",
+      "accelerate",
+      "decelerate",
+      "turn",
+      "pause",
+      "lift",
+      "connect",
+      "finish"
     ],
-    "speed_range": [
-      0,
-      1
+    "dynamics": [
+      "very_light",
+      "light",
+      "medium",
+      "heavy",
+      "very_heavy"
     ],
-    "angle_degrees": [
-      0,
-      180
+    "pace": [
+      "very_slow",
+      "slow",
+      "moderate",
+      "quick",
+      "very_quick"
     ],
-    "note": "Normalized abstract controls, not physical calibration."
+    "ink_states": [
+      "wet",
+      "moist",
+      "dry",
+      "flying_white"
+    ],
+    "expression": [
+      "calm",
+      "restrained",
+      "lively",
+      "vigorous",
+      "solemn",
+      "free"
+    ]
+  },
+  "score_instance_guidance": {
+    "required": [
+      "script",
+      "hierarchy_level",
+      "content"
+    ],
+    "optional": [
+      "character",
+      "stroke_type",
+      "rhythm",
+      "performance",
+      "structure",
+      "source"
+    ],
+    "rule": "A score may describe any hierarchy level. Higher-level scores may contain nested lower-level units. Coordinates, pressure curves, speed curves and device parameters belong to Layer 3, not mandatory Layer-2 fields."
+  },
+  "machine_boundary": {
+    "layer2": "Human-readable symbolic score and semantic intentions.",
+    "layer3": "Interpretation into timed events, brush-action profiles, geometry and device-specific execution.",
+    "uncertainty": "Underspecified performance details must be marked as inferred, with provenance and confidence; they must not be silently presented as historical facts."
   },
   "validation_rules": [
-    "Stroke order is consecutive from 1.",
-    "Stroke types must use the declared vocabulary.",
-    "Path coordinates use the normalized unit square.",
+    "Use one of the five declared script identifiers.",
+    "Use the five hierarchy levels with distinct meanings; line-level 行气 is not page-level 章法.",
+    "Rhythm and performance may be specified at every hierarchy level.",
+    "Visual symbols must follow the declared legend.",
+    "Layer-2 scores must not require normalized coordinates or device-specific calibration.",
+    "Script-specific stroke variants require evidence and validation; do not infer that all scripts share identical stroke execution.",
     "Instances retain source provenance and validation status."
   ]
 }
