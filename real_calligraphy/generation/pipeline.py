@@ -30,6 +30,7 @@ def generate_character(
     exemplar_profiles: Iterable[dict[str, Any]] | dict[str, Any] | None = None,
     render: bool = False,
     master_profile_id: str | None = None,
+    master_profile_overrides: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Generate a semantic-to-brush execution result when evidence permits.
 
@@ -93,7 +94,10 @@ def generate_character(
         document, seed=seed, variation=variation
     )
     visual = (
-        render_brush_svg(document, seed=seed, master_profile_id=master_profile_id)
+        render_brush_svg(
+            document, seed=seed, master_profile_id=master_profile_id,
+            master_profile_overrides=master_profile_overrides,
+        )
         if render else None
     )
     return {
