@@ -44,6 +44,30 @@ class KnowledgeDrivenGenerationTests(unittest.TestCase):
         self.assertEqual(result["semantic_document"]["style"], "lishu")
         self.assertEqual(len(result["artistic_execution"]["strokes"]), 2)
 
+
+    def test_he_shaoji_men_lishu_has_explicit_script_specific_knowledge(self):
+        result = generate_character(
+            "門", "lishu", tradition="Han clerical-script convention",
+            seed=42, render=True,
+            master_profile_id="he_shaoji_kong_zhou",
+        )
+        self.assertEqual(result["generation_status"],
+                         "knowledge_driven_execution_simulated")
+        self.assertEqual(len(result["semantic_document"]["strokes"]), 8)
+        self.assertEqual(result["semantic_document"]["style"], "lishu")
+        self.assertEqual(result["evidence_status"],
+                         "canonical_eight_stroke_order_and_general_lishu_brush_conventions_source_documented; He_Shaoji_specific_sequence_and_role_annotations_unverified")
+        self.assertEqual(result["visual_rendering"]["master_profile_id"],
+                         "he_shaoji_kong_zhou")
+        self.assertFalse(result["visual_rendering"]["reference_geometry_used"])
+        self.assertEqual(result["visual_rendering"]["layout_method"],
+                         "topology_constrained_character_layout")
+
+    def test_he_shaoji_men_does_not_claim_other_script_knowledge(self):
+        result = generate_character("門", "kaishu")
+        self.assertEqual(result["generation_status"],
+                         "blocked_insufficient_script_specific_semantic_evidence")
+
     def test_same_seed_is_reproducible(self):
         first = generate_character("龍", "kaishu", seed=99)
         second = generate_character("龍", "kaishu", seed=99)
