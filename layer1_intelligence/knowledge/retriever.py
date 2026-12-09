@@ -26,11 +26,21 @@ class EvidenceRetriever:
 
     def retrieve(self, query, *, limit=10, verified_only=False, include_dialogue=True):
         qtokens = _tokens(query)
-        knowledge = self.store.search_knowledge(
-            query, include_unverified=not verified_only, limit=max(limit * 5, limit)
-        )
+        # The underlying store performs substring matching. Query each token and
+        # merge by stable ID so multi-word queries do not require an exact phrase.
+        candidate_limit = max(limit * 10, limit)
+        knowledge_by_id = {}
+        dialogue_by_id = {}
+        for token in sorted(qtokens):
+            for item in self.store.search_knowledge(
+                token, include_unverified=not verified_only, limit=candidate_limit
+            ):
+                knowledge_by_id[item["knowledge_id"]] = item
+            if include_dialogue:
+                for record in self.store.search_dialogue(token, limit=candidate_limit):
+                    dialogue_by_id[record["record_id"]] = record
         ranked = []
-        for item in knowledge:
+        for item in knowledge_by_id.values():
             score = self._score(qtokens, item["title"] + " " + item["content"])
             if score > 0:
                 ranked.append({
@@ -45,7 +55,7 @@ class EvidenceRetriever:
                     "score": round(score, 4),
                 })
         if include_dialogue:
-            for record in self.store.search_dialogue(query, limit=max(limit * 5, limit)):
+            for record in dialogue_by_id.values():
                 score = self._score(qtokens, record["content"])
                 if score > 0:
                     ranked.append({
