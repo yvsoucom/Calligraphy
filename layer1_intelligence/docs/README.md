@@ -68,3 +68,13 @@ Do not use `IMPLEMENTED` as a synonym for `VALIDATED`.
 ### Open questions
 ...
 ```
+
+
+## Notation-system development and notation authoring
+
+These are separate Layer-1 responsibilities:
+
+- `notation_system_develop/` researches, designs, compares, validates, and versions notation systems. It changes the definition of the notation language only through an explicit, reviewed specification revision.
+- `notation_authoring/` creates and edits concrete scores and notation instances using an identified notation-system version. Each authored artifact should retain its system/version reference and provenance.
+
+The first module develops the language; the second uses the language. Feedback from authoring can propose a system improvement, but must not silently rewrite the governing specification.

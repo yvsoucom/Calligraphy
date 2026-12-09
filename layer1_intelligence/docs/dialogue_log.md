@@ -429,3 +429,39 @@ layer3_implementation/
 
 - [IMPLEMENTED] Package moves and current import/documentation updates are committed on `research/three-layer-agi`.
 - [OPEN] Run the complete test suite after the rename; the rename itself is not test validation.
+
+
+---
+
+## 2026-12-10 — Add Notation-System Development and Notation Authoring to Layer 1
+
+**Record type:** Curated discussion summary
+
+### User requirement
+
+The user requested two new responsibility-specific directories inside the unified `layer1_intelligence/` package: `notation_system_develop/` and `notation_authoring/`, and asked to save this discussion.
+
+### Architectural distinction
+
+The two modules are related but have different responsibilities:
+
+- **`notation_system_develop/` — notation-system research and development:** investigate requirements and use cases; compare and evolve notation designs; define or revise notation concepts, vocabularies, grammars, constraints, and validation criteria; record design rationale, alternatives, and version changes. Its primary output is a notation-system specification or a proposed revision to one.
+- **`notation_authoring/` — notation production:** use an adopted notation system to create, edit, organize, and validate concrete notation documents and instances, including scores and notation data. Its primary output is an authored notation artifact that conforms to a selected notation-system version.
+
+Notation-system development defines and evolves the language; notation authoring uses that language to create scores and other instances. Authoring feedback may identify limitations and propose changes, but should not silently change the governing notation specification.
+
+### Decisions
+
+- [ACCEPTED] Add both directories under `layer1_intelligence/`, alongside the existing `dialogue/`, `knowledge/`, and `docs/` packages.
+- [ACCEPTED] Keep notation-system development distinct from concrete notation authoring.
+- [ACCEPTED] Keep Layer 1 responsible for research, design, and authoring workflows; the canonical notation definition and authored score data remain in Layer 2 (currently `layer2_notation/` and the repository's notation-instance resources).
+- [ACCEPTED] Preserve traceability between an authored notation artifact and the notation-system version it follows.
+- [PROVISIONAL] Future agents and APIs may be added inside these packages when their workflows are specified; this change establishes package boundaries, not a completed autonomous notation-development or authoring engine.
+
+### Implementation status
+
+- [IMPLEMENTED] Add package markers and README files for both new directories.
+- [IMPLEMENTED] Update the Layer-1 architecture documentation and repository overview to describe the two responsibilities.
+- [IMPLEMENTED] Save this curated discussion summary in this consolidated dialogue log.
+- [OPEN] Define detailed data models, agent interfaces, versioning workflow, and tests for both modules.
+- [OPEN] Connect notation-authoring outputs to Layer 2 while preserving system-version references and provenance.

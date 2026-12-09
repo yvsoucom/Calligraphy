@@ -4,7 +4,7 @@ This repository is the first domain-specific experimental implementation in the 
 
 ## Layer responsibilities
 
-- **Layer 1 — Agent and Knowledge:** one `layer1_intelligence/` package that discovers, retrieves, compares, refines, and validates domain knowledge. Its `dialogue/` module records and searches exchanges; its `knowledge/` module extracts candidate knowledge and retrieves evidence; its `docs/` directory preserves architecture and research history.
+- **Layer 1 — Intelligence:** the `layer1_intelligence/` package coordinates dialogue, evidence-backed knowledge, notation-system development, and notation authoring. `dialogue/` preserves research exchanges; `knowledge/` extracts and retrieves evidence; `notation_system_develop/` researches and evolves notation specifications; `notation_authoring/` creates concrete notation artifacts that conform to a selected specification; `docs/` preserves architecture and research history.
 - **Layer 2 — Notation:** define the human-readable score vocabulary and score instances. The notation in `layer2_notation/notation.json` represents structure, rhythm and performance at five levels: stroke (笔画), character (字法), line (行气), page (章法), and whole work (全篇章法). Coordinates and device calibration are not mandatory.
 - **Layer 3 — Interpretation and implementation:** consume Layer-1 knowledge and Layer-2 scores; resolve underspecified details; generate one or more machine-level performance instances. Layer 3 does not silently rewrite the source score or claim inferred details are historical facts.
 
@@ -91,5 +91,7 @@ The sole Layer-1 implementation package is `layer1_intelligence/`:
 - `layer1_intelligence/docs/` — architecture documentation and curated dialogue history.
 - `layer1_intelligence/dialogue/` — persistent dialogue records, CLI, schema, and JSONL import/export.
 - `layer1_intelligence/knowledge/` — knowledge extraction and evidence retrieval.
+- `layer1_intelligence/notation_system_develop/` — research, design, comparison, validation criteria, and version evolution for notation systems.
+- `layer1_intelligence/notation_authoring/` — creation and editing of concrete notation scores and instances against an adopted notation-system version.
 
 The modules preserve source IDs, provenance, privacy, and validation status. Extracted candidates remain unverified until explicit review. The local SQLite database is not committed and does not imply automatic access to ChatGPT conversations.

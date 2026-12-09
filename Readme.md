@@ -31,7 +31,7 @@ The five-script scope includes 楷书、行书、草书、隶书、篆书. Share
 
 The implementation packages are named `layer1_intelligence/`, `layer2_notation/`, and `layer3_implementation/` to make each layer's role explicit.
 
-- **Layer 1 — Agent and Knowledge:** one `layer1_intelligence/` package for dialogue capture, research context, knowledge extraction, evidence retrieval, and documentation.
+- **Layer 1 — Intelligence:** one `layer1_intelligence/` package for dialogue capture, evidence-backed knowledge, notation-system development, notation authoring, and documentation. Notation-system development evolves the notation language; notation authoring uses an adopted version to create concrete scores and instances.
 - **Layer 2 — Notation (`layer2_notation/`):** define symbols, grammar and human-readable scores. Coordinates and device calibration are not mandatory.
 - **Layer 3 — Interpretation and implementation (`layer3_implementation/`):** interpret scores with domain knowledge, infer explicitly unspecified details, and generate detailed performance instances.
 
@@ -153,6 +153,8 @@ All Layer-1 documentation and executable intelligence live in one package:
 - `layer1_intelligence/docs/` — architecture notes and the consolidated research dialogue log.
 - `layer1_intelligence/dialogue/` — SQLite dialogue store, CLI, JSONL import/export, and schema.
 - `layer1_intelligence/knowledge/` — conservative knowledge extraction and evidence-based retrieval.
+- `layer1_intelligence/notation_system_develop/` — research and evolution of notation specifications, vocabularies, grammars, and validation criteria.
+- `layer1_intelligence/notation_authoring/` — authoring and validation of concrete notation scores and instances against a specified notation-system version.
 
 Run the Layer-1 tests with:
 
