@@ -124,7 +124,7 @@ def optimize(
     for index, values in enumerate(selected):
         overrides = dict(zip(keys, values))
         generated = generate_character(
-            "門", "lishu", tradition="Han clerical-script convention",
+            "門", "lishu",
             seed=seed, render=True,
             master_profile_id="he_shaoji_kong_zhou",
             master_profile_overrides=overrides,
