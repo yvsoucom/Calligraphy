@@ -3,7 +3,7 @@
 
 
 from score_symbolic.generate_symbolic_score import render_score_pdf_with_char_left
-from real_calligraphy.generate_real_calligraphy import   render_real_calligraphy_pages_svg
+from layer3_implementation.real_calligraphy.generate_layer3_implementation.real_calligraphy import   render_layer3_implementation.real_calligraphy_pages_svg
 from score_json.generate_score import generate_notes_from_templates_with_lines
 from calligraphy_agent.gen_score_agent import AI_Artist
  

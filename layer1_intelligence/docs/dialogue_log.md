@@ -512,3 +512,33 @@ layer2_notation/
 - [IMPLEMENTED] Add Layer-2 directory guidance and save this record.
 - [OPEN] Run the full test suite locally or in CI after pulling the commit; file relocation alone is not test validation.
 - [OPEN] Future notation-authoring workflows should write canonical authored artifacts into `layer2_notation/instances/` or `layer2_notation/scores/`, with notation-system version and provenance retained.
+
+
+---
+
+## 2026-12-10 — Move the Real Calligraphy Engine into Layer 3
+
+**Record type:** Curated discussion summary
+
+### User requirement
+
+The user requested moving the existing `real_calligraphy/` package into `layer3_implementation/` and saving this discussion.
+
+### Architectural rationale
+
+The package contains executable calligraphy-generation and rendering components: character/component renderers, stroke dispatch and plugins, brush/stroke physics, and SVG ink rendering. These are implementation mechanisms that interpret and realize calligraphic actions. They are therefore Layer-3 resources, not a separate root-level subsystem and not part of the Layer-2 notation vocabulary or score data.
+
+### Decisions
+
+- [ACCEPTED] Relocate the package to `layer3_implementation/real_calligraphy/`.
+- [ACCEPTED] Keep its internal module structure and behavior unchanged apart from package import paths.
+- [ACCEPTED] Update internal imports and external entry points (`cwsr.py` and `rawscoregen.py`) to use `layer3_implementation.real_calligraphy`.
+- [ACCEPTED] Add a package marker and document the rendering/simulation package as part of Layer 3.
+- [ACCEPTED] Preserve the single chronological dialogue log and record this architectural move here.
+- [ACCEPTED] Do not retain a duplicate root-level `real_calligraphy/` directory or compatibility shim.
+
+### Implementation status
+
+- [IMPLEMENTED] Move the package tree and update identified import paths.
+- [IMPLEMENTED] Update the Layer-3 architecture description and save this discussion.
+- [OPEN] Run the complete test suite and exercise the real calligraphy generation entry points after pulling the branch; the relocation is not itself test validation.

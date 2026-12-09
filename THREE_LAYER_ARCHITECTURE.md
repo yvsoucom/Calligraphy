@@ -8,6 +8,8 @@ This repository is the first domain-specific experimental implementation in the 
 - **Layer 2 — Notation:** define the human-readable score vocabulary and score instances. The notation definition in `layer2_notation/notation.json`, authored scores in `layer2_notation/scores/`, and notation instances in `layer2_notation/instances/` represent structure, rhythm and performance at five levels: stroke (笔画), character (字法), line (行气), page (章法), and whole work (全篇章法). Generated score-sheet files are written to `layer2_notation/output/scores/`. Coordinates and device calibration are not mandatory.
 - **Layer 3 — Interpretation and implementation:** consume Layer-1 knowledge and Layer-2 scores; resolve underspecified details; generate one or more machine-level performance instances. Layer 3 does not silently rewrite the source score or claim inferred details are historical facts.
 
+  The reusable brush-action, stroke-physics, character-rendering and SVG-rendering package is `layer3_implementation/real_calligraphy/`. It is the concrete rendering/simulation backend called by Layer-3 workflows; it does not own notation definitions or authored scores.
+
 ## Five-level CWSR structure
 
 | Level | Chinese term | Main concern |
