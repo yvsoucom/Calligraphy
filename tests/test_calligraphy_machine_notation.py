@@ -1,5 +1,5 @@
 import unittest
-from layer3.instance import compile_instance, NotationValidationError
+from layer3_implementation.instance import compile_instance, NotationValidationError
 
 class MachineNotationTests(unittest.TestCase):
     def setUp(self):

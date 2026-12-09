@@ -29,9 +29,11 @@ The five-script scope includes 楷书、行书、草书、隶书、篆书. Share
 
 ## Three-layer architecture
 
+The implementation packages are named `layer1_intelligence/`, `layer2_notation/`, and `layer3_implementation/` to make each layer's role explicit.
+
 - **Layer 1 — Agent and Knowledge:** one `layer1_intelligence/` package for dialogue capture, research context, knowledge extraction, evidence retrieval, and documentation.
-- **Layer 2 — Notation:** define symbols, grammar and human-readable scores. Coordinates and device calibration are not mandatory.
-- **Layer 3 — Interpretation and implementation:** interpret scores with domain knowledge, infer explicitly unspecified details, and generate detailed performance instances.
+- **Layer 2 — Notation (`layer2_notation/`):** define symbols, grammar and human-readable scores. Coordinates and device calibration are not mandatory.
+- **Layer 3 — Interpretation and implementation (`layer3_implementation/`):** interpret scores with domain knowledge, infer explicitly unspecified details, and generate detailed performance instances.
 
 The same score may admit multiple valid performances, just as musicians interpret the same musical score differently. Each performance retains the same score identity and constraints, while a performer profile changes permitted dimensions such as tempo, dynamics, gesture and ink semantics. Inferred details carry provenance and confidence; missing knowledge is reported rather than fabricated.
 
@@ -96,7 +98,7 @@ Renderer: `tools/render_symbol_score.py`
 
 ## Quick start: generate performance variants
 
-    from layer3.interpretation import (
+    from layer3_implementation.interpretation import (
         interpret_score, generate_performance_variants
     )
 
@@ -123,7 +125,7 @@ The initial profiles are restrained, expressive and free_flowing. They are illus
 
 Compile the supplied geometry-based character example:
 
-    python -m layer3.cli examples/notation/shi_kaishu.source.json -o examples/notation/shi_kaishu.machine.json
+    python -m layer3_implementation.cli examples/notation/shi_kaishu.source.json -o examples/notation/shi_kaishu.machine.json
 
 This compiler expands supplied stroke paths into ordered machine instructions, normalized and pixel coordinates, pressure/speed samples, brush settings, provenance and limitations. It is distinct from the symbolic score interpreter.
 

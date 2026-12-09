@@ -4,7 +4,7 @@
 
 import unittest
 
-from layer3.interpretation import (
+from layer3_implementation.interpretation import (
     interpret_score, generate_performance_variants, ScoreInterpretationError
 )
 

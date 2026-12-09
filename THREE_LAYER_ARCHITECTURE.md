@@ -5,7 +5,7 @@ This repository is the first domain-specific experimental implementation in the 
 ## Layer responsibilities
 
 - **Layer 1 — Agent and Knowledge:** one `layer1_intelligence/` package that discovers, retrieves, compares, refines, and validates domain knowledge. Its `dialogue/` module records and searches exchanges; its `knowledge/` module extracts candidate knowledge and retrieves evidence; its `docs/` directory preserves architecture and research history.
-- **Layer 2 — Notation:** define the human-readable score vocabulary and score instances. The notation in layer2/notation.json represents structure, rhythm and performance at five levels: stroke (笔画), character (字法), line (行气), page (章法), and whole work (全篇章法). Coordinates and device calibration are not mandatory.
+- **Layer 2 — Notation:** define the human-readable score vocabulary and score instances. The notation in layer2_notation/layer2_notation/notation.json represents structure, rhythm and performance at five levels: stroke (笔画), character (字法), line (行气), page (章法), and whole work (全篇章法). Coordinates and device calibration are not mandatory.
 - **Layer 3 — Interpretation and implementation:** consume Layer-1 knowledge and Layer-2 scores; resolve underspecified details; generate one or more machine-level performance instances. Layer 3 does not silently rewrite the source score or claim inferred details are historical facts.
 
 ## Five-level CWSR structure
@@ -20,7 +20,7 @@ This repository is the first domain-specific experimental implementation in the 
 
 Each level has three interacting dimensions: **structure** (what is written and how parts relate), **rhythm** (duration, pace, acceleration, deceleration, pause and continuity), and **performance** (gesture, brush action, dynamics, ink intention and expression).
 
-The score symbols in notation.json express semantic intentions, not physical measurements. For example, ↓ indicates pressure intention, → continuity, ↗ acceleration, ∥ a held pause and ↑ lift.
+The score symbols in layer2_notation/notation.json express semantic intentions, not physical measurements. For example, ↓ indicates pressure intention, → continuity, ↗ acceleration, ∥ a held pause and ↑ lift.
 
 ## Layer-3 interpretation pipeline
 
@@ -34,7 +34,7 @@ The bundled knowledge and performer profiles are provisional/illustrative. They 
 
 ## Generate multiple performances from one score
 
-    from layer3.interpretation import (
+    from layer3_implementation.interpretation import (
         interpret_score, generate_performance_variants
     )
 
@@ -63,7 +63,7 @@ Three initial computational profiles are provided: restrained, expressive and fr
 
 The existing geometry compiler remains available:
 
-    python -m layer3.cli examples/notation/shi_kaishu.source.json -o examples/notation/shi_kaishu.machine.json
+    python -m layer3_implementation.cli examples/notation/shi_kaishu.source.json -o examples/notation/shi_kaishu.machine.json
 
 It compiles supplied stroke paths into normalized and pixel coordinates, pressure/speed samples, brush settings, provenance and limitations. It does not infer authentic geometry from a symbolic score or an image.
 

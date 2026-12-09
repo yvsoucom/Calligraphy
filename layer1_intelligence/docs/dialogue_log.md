@@ -383,3 +383,49 @@ The SVG renderer's command-line default score path also still referenced the rem
 ### Agreed workflow
 
 When the user reports a test failure and asks for direct help, inspect the actual traceback or CI logs, distinguish a faulty test expectation from a production-code defect, repair all identified stale references, run the broadest available test suite, and record the diagnosis and status in this same chronological dialogue log.
+
+---
+
+## 2026-12-10 — Rename Layer 2 and Layer 3 Implementation Packages
+
+**Record type:** Curated discussion summary
+
+### User requirement
+
+The user requested renaming the root-level `layer2/` directory to `layer2_notation/`, renaming `layer3/` to `layer3_implementation/`, and saving this discussion.
+
+### Rationale
+
+The architectural layer numbers describe responsibilities, while the package names should make those responsibilities explicit in Python imports and repository navigation. The new names distinguish the human-readable notation system from the interpretation/compiler implementation that turns notation into machine-oriented performance instances.
+
+### Decisions
+
+- [ACCEPTED] Rename `layer2/` to `layer2_notation/`; retain its contents, including `notation.json`.
+- [ACCEPTED] Rename `layer3/` to `layer3_implementation/`; retain its CLI, geometry compiler, symbolic performance interpreter, knowledge adapter, and performer profiles.
+- [ACCEPTED] Update Python imports, module invocation examples, tests, and architecture documentation to use `layer3_implementation`.
+- [ACCEPTED] Update the architecture documentation to point to `layer2_notation/notation.json`.
+- [ACCEPTED] Do not keep duplicate old-name directories or compatibility shims.
+- [ACCEPTED] Preserve earlier dialogue entries as historical records; this entry supersedes their old directory names for the current repository layout.
+
+### Target layout
+
+```text
+layer2_notation/
+├── __init__.py
+└── notation.json
+
+layer3_implementation/
+├── __init__.py
+├── cli.py
+├── instance.py
+├── interpretation.py
+├── knowledge.py
+├── performance.py
+└── performers/
+    └── profiles.json
+```
+
+### Implementation status
+
+- [IMPLEMENTED] Package moves and current import/documentation updates are committed on `research/three-layer-agi`.
+- [OPEN] Run the complete test suite after the rename; the rename itself is not test validation.
