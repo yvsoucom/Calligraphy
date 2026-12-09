@@ -56,6 +56,35 @@ def _pattern_path(
                 [("M", (0.14, 0.98)), ("L", (0.88, 0.98))], (True, True)
             ),
         }
+    elif pattern == "double_door_enclosure":
+        rules = {
+            "left_leaf_outer_vertical": (
+                [("M", (0.12, 0.06)), ("L", (0.12, 0.94))], (False, False)
+            ),
+            "left_leaf_upper_turn": (
+                [("M", (0.12, 0.06)), ("L", (0.46, 0.06)), ("L", (0.46, 0.94))],
+                (True, False),
+            ),
+            "left_leaf_inner_upper": (
+                [("M", (0.12, 0.38)), ("L", (0.46, 0.38))], (False, False)
+            ),
+            "left_leaf_inner_lower_primary_wave": (
+                [("M", (0.12, 0.66)), ("L", (0.46, 0.66))], (False, False)
+            ),
+            "right_leaf_inner_vertical": (
+                [("M", (0.56, 0.18)), ("L", (0.56, 0.86))], (False, False)
+            ),
+            "right_leaf_upper_horizontal": (
+                [("M", (0.56, 0.06)), ("L", (0.90, 0.06))], (False, True)
+            ),
+            "right_leaf_inner_horizontal": (
+                [("M", (0.56, 0.38)), ("L", (0.90, 0.38))], (False, False)
+            ),
+            "right_leaf_outer_hooked_boundary": (
+                [("M", (0.90, 0.06)), ("L", (0.90, 0.88)),
+                 ("Q", (0.90, 0.98, 0.78, 0.94))], (True, False)
+            ),
+        }
     elif pattern == "slant_hooked_enclosure":
         rules = {
             "left_falling_boundary": (
@@ -193,6 +222,8 @@ def compile_procedural_layout(document: dict[str, Any]) -> dict[str, Any]:
     complete = explicit_links and pattern_count == len(strokes) and not unresolved
     if complete and relation in ("left_right", "left-right", "左右"):
         status = "topology_constrained_component_layout"
+    elif complete:
+        status = "topology_constrained_character_layout"
     elif explicit_links and relation in ("left_right", "left-right", "左右"):
         status = "relational_layout_from_explicit_component_links"
     elif not explicit_links and not unresolved:
