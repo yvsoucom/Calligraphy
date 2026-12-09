@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yvsoucom/Calligraphy/blob/research/three-layer-agi/layer1_intelligence/dialogue/dialogue_schema.json",
+  "title": "Layer 1 Human-AI Dialogue Record",
+  "description": "One append-only message record from a human-AI exchange.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "exchange_id",
+    "timestamp",
+    "speaker",
+    "content",
+    "provenance",
+    "project"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "exchange_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Shared identifier linking messages belonging to one exchange."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "speaker": {
+      "type": "string",
+      "enum": ["human", "assistant", "system", "tool"]
+    },
+    "content": {
+      "type": "string"
+    },
+    "provenance": {
+      "type": "string",
+      "enum": [
+        "human",
+        "assistant",
+        "published_source",
+        "ai_inference",
+        "ai_generated",
+        "human_corrected",
+        "tool_output"
+      ]
+    },
+    "project": {
+      "type": "string",
+      "default": "Calligraphy / three-layer AGI research"
+    },
+    "topics": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "in_reply_to": {
+      "type": ["string", "null"],
+      "description": "record_id of the message this record responds to, when applicable."
+    },
+    "source_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": ["unreviewed", "reviewed", "verified", "disputed", "not_applicable"],
+      "default": "unreviewed"
+    },
+    "privacy": {
+      "type": "string",
+      "enum": ["public", "internal", "redacted"],
+      "default": "internal"
+    }
+  }
+}
