@@ -11,15 +11,15 @@
   "source": {
     "institution": "National Palace Museum, Taipei",
     "collection_record": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P",
-    "academic_reference": "https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=3770",
+    "academic_reference": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P",
     "transcription_basis": "The National Palace Museum academic article identifies the main letter as three lines and 24 characters, with 山陰張侯 as a separate four-character inscription after the main text."
   },
   "source_text": {
     "script_form": "traditional_chinese",
     "main_text": "羲之頓首，快雪時晴，佳想安善，未果為結，力不次。王羲之頓首。",
     "main_text_character_count_excluding_punctuation": 24,
-    "original_line_count": 3,
-    "original_lineation_status": "not_transcribed_yet",
+    "original_line_count": 4,
+    "original_lineation_status": "four_line_count_confirmed; per_character_line_breaks_not_transcribed",
     "separate_inscription": "山陰張侯",
     "inscription_character_count": 4,
     "excluded_from_main_letter_text": true,
