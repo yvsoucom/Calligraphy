@@ -29,6 +29,7 @@ def generate_character(
     knowledge_records: dict[str, dict[str, Any]] | None = None,
     exemplar_profiles: Iterable[dict[str, Any]] | dict[str, Any] | None = None,
     render: bool = False,
+    master_profile_id: str | None = None,
 ) -> dict[str, Any]:
     """Generate a semantic-to-brush execution result when evidence permits.
 
@@ -60,6 +61,7 @@ def generate_character(
             "reference_geometry_used": False,
             "geometry_role": "independent_evaluation_only",
             "unverified_script_sequence_reused": False,
+            "master_profile_id": master_profile_id,
         },
     }
 
@@ -90,7 +92,10 @@ def generate_character(
     execution = simulate_artistic_writing(
         document, seed=seed, variation=variation
     )
-    visual = render_brush_svg(document, seed=seed) if render else None
+    visual = (
+        render_brush_svg(document, seed=seed, master_profile_id=master_profile_id)
+        if render else None
+    )
     return {
         **base,
         "generation_status": "knowledge_driven_execution_simulated",
