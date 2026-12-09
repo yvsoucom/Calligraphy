@@ -6,11 +6,11 @@ import json
 import unittest
 from pathlib import Path
 
-from domains.calligraphy.tools.render_symbol_score import render_svg
+from tools.render_symbol_score import render_svg
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCORE_PATH = ROOT / "domains/calligraphy/scores/kuai_xue_shi_qing_xingshu_symbol_score.json"
+SCORE_PATH = ROOT / "scores/kuai_xue_shi_qing_xingshu_symbol_score.json"
 
 
 class KuaiXueShiQingSymbolScoreTests(unittest.TestCase):
