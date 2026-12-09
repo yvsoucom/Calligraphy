@@ -1,0 +1,108 @@
+{
+  "notation_name": "Calligraphy Stroke Notation",
+  "notation_version": "0.1.0",
+  "domain": "chinese_calligraphy",
+  "purpose": "Describe a character as an ordered sequence of semantically typed brush strokes.",
+  "coordinate_system": {
+    "unit": "normalized",
+    "origin": "top_left",
+    "x_range": [
+      0,
+      1
+    ],
+    "y_range": [
+      0,
+      1
+    ]
+  },
+  "scripts": [
+    "kaishu",
+    "xingshu",
+    "caoshu",
+    "lishu",
+    "zhuanshu"
+  ],
+  "stroke_types": [
+    {
+      "id": "dian",
+      "name_zh": "点",
+      "name_en": "dot"
+    },
+    {
+      "id": "heng",
+      "name_zh": "横",
+      "name_en": "horizontal"
+    },
+    {
+      "id": "shu",
+      "name_zh": "竖",
+      "name_en": "vertical"
+    },
+    {
+      "id": "pie",
+      "name_zh": "撇",
+      "name_en": "left_falling"
+    },
+    {
+      "id": "na",
+      "name_zh": "捺",
+      "name_en": "right_falling"
+    },
+    {
+      "id": "ti",
+      "name_zh": "提",
+      "name_en": "rising"
+    },
+    {
+      "id": "zhe",
+      "name_zh": "折",
+      "name_en": "turn"
+    },
+    {
+      "id": "gou",
+      "name_zh": "钩",
+      "name_en": "hook"
+    },
+    {
+      "id": "compound",
+      "name_zh": "复合笔画",
+      "name_en": "compound"
+    }
+  ],
+  "stroke_fields": {
+    "required": [
+      "order",
+      "type",
+      "path"
+    ],
+    "optional": [
+      "name",
+      "pressure",
+      "speed",
+      "brush_angle",
+      "connection",
+      "notes"
+    ]
+  },
+  "brush_model": {
+    "pressure_range": [
+      0,
+      1
+    ],
+    "speed_range": [
+      0,
+      1
+    ],
+    "angle_degrees": [
+      0,
+      180
+    ],
+    "note": "Normalized abstract controls, not physical calibration."
+  },
+  "validation_rules": [
+    "Stroke order is consecutive from 1.",
+    "Stroke types must use the declared vocabulary.",
+    "Path coordinates use the normalized unit square.",
+    "Instances retain source provenance and validation status."
+  ]
+}
