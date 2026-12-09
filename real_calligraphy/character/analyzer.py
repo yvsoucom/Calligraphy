@@ -215,7 +215,7 @@ def analyze_character(
         raise ValueError("the current 門 record is Lishu-specific; no other script sequence is registered")
     if style != "kaishu" and not (character == "門" and style == "lishu"):
         raise ValueError(
-            f"No exemplar-validated {style} stroke sequence exists for {character!r}; "
+            f"No source-backed script-specific {style} stroke sequence exists for {character!r}; "
             "the standard Kaishu sequence will not be reused for another script."
         )
     if record is None:
