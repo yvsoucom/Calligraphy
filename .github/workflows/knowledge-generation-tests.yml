@@ -56,11 +56,7 @@ jobs:
           PY
       - name: Run 48-trial He Shaoji profile optimization
         run: |
-          python agents/optimize_master_profile.py \\
-            --reference-image reference_sources/master_calligraphers/he_shaoji_kong_zhou/FS-8068_20.jpg \\
-            --annotations reference_data/master_calligraphers/he_shaoji_kong_zhou_image_annotations.json \\
-            --output-dir artifacts/he_shaoji_men_tuning \\
-            --trials 48 --seed 42
+          python agents/optimize_master_profile.py --reference-image reference_sources/master_calligraphers/he_shaoji_kong_zhou/FS-8068_20.jpg --annotations reference_data/master_calligraphers/he_shaoji_kong_zhou_image_annotations.json --output-dir artifacts/he_shaoji_men_tuning --trials 48 --seed 42
       - name: Upload artistic calligraphy preview and optimization results
         uses: actions/upload-artifact@v4
         with:
