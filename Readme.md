@@ -60,6 +60,20 @@ https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=3770
 
 The benchmark data lives in `domains/calligraphy/benchmarks/kuai_xue_shi_qing.json`.
 
+## First authored notation instance: 《快雪時晴帖》
+
+The first authored Layer-2 instance is stored in `domains/calligraphy/instances/kuai_xue_shi_qing_master.json`. It fixes the 24-character main text, character order, separate four-character inscription, and one-page scope. Editorial phrase groups are not treated as the historical lineation; the original line layout remains untranscribed pending direct inspection of the reference image.
+
+Five script-specific page-instance drafts are stored alongside it:
+
+- `kuai_xue_shi_qing_kaishu.json`
+- `kuai_xue_shi_qing_xingshu.json`
+- `kuai_xue_shi_qing_caoshu.json`
+- `kuai_xue_shi_qing_lishu.json`
+- `kuai_xue_shi_qing_zhuanshu.json`
+
+Each instance references the master text and preserves the separate inscription. These are authored notation drafts, not finished stroke scores or historical reconstructions. Stroke-level forms, character construction, lineation, page layout, rhythm and brush performance remain explicitly marked for evidence-backed authoring.
+
 ## Quick start: generate performance variants
 
     from domains.calligraphy.layer3.interpretation import (
