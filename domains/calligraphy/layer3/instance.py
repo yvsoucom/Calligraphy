@@ -106,4 +106,4 @@ def load_description(path):
 def save_instance(instance, path):
     with open(path, "w", encoding="utf-8") as handle:
         json.dump(instance, handle, ensure_ascii=False, indent=2)
-        handle.write("\\n")
+        handle.write("\n")
