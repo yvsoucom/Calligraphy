@@ -4,7 +4,7 @@
 
 import unittest
 
-from domains.calligraphy.layer3.interpretation import (
+from layer3.interpretation import (
     interpret_score, generate_performance_variants, ScoreInterpretationError
 )
 
