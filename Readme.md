@@ -35,6 +35,31 @@ The five-script scope includes 楷书、行书、草书、隶书、篆书. Share
 
 The same score may admit multiple valid performances, just as musicians interpret the same musical score differently. Each performance retains the same score identity and constraints, while a performer profile changes permitted dimensions such as tempo, dynamics, gesture and ink semantics. Inferred details carry provenance and confidence; missing knowledge is reported rather than fabricated.
 
+## First cross-script page benchmark: 《快雪時晴帖》
+
+The repository includes a one-page benchmark based on Wang Xizhi's traditionally attributed 《快雪時晴帖》. The National Palace Museum's academic description identifies the main letter as three lines and 24 characters, with **山陰張侯** as a separate four-character inscription. The benchmark keeps these two text components separate and records that the original lineation still needs transcription from the reference image.
+
+The same fixed text is used to create five Layer-2 page-score drafts: 楷書、行書、草書、隸書、篆書. These are new script interpretations, not claims to reproduce historical versions. Each script has a separate design brief; script-specific stroke knowledge and page layouts remain marked as unvalidated until supported by references and review.
+
+Load the benchmark and build the five score drafts:
+
+    from domains.calligraphy.benchmarks.kuai_xue_shi_qing import (
+        load_benchmark, build_five_script_scores
+    )
+
+    benchmark = load_benchmark()
+    scores = build_five_script_scores(benchmark)
+    for script, score in scores.items():
+        print(script, score["score_id"], score["validation_status"])
+
+Benchmark source record:
+https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P
+
+Academic source:
+https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=3770
+
+The benchmark data lives in `domains/calligraphy/benchmarks/kuai_xue_shi_qing.json`.
+
 ## Quick start: generate performance variants
 
     from domains.calligraphy.layer3.interpretation import (
