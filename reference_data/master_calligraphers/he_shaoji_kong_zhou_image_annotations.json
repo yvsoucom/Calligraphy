@@ -36,7 +36,16 @@
       "transcription": "門",
       "status": "coarse_region_selected_transcription_pending",
       "transcription_source": "National Palace Museum transcription of the Kong Zhou Stele back-side inscription; cross-reference, not a direct transcription supplied by the Smithsonian",
-      "transcription_confidence": "provisional_cross_source_match"
+      "transcription_confidence": "provisional_cross_source_match_visual_inspection_consistent",
+      "tight_ink_bbox_xyxy": [
+        492,
+        119,
+        677,
+        295
+      ],
+      "tight_bbox_method": "thresholded_dark_ink_extent_from_supplied_733x2048_image_at_grayscale_threshold_140",
+      "crop_note": "Tight threshold-derived ink extent for independent evaluation only; never use these coordinates to position generated strokes.",
+      "ink_extent_aspect_ratio": 1.0511
     },
     {
       "id": "right_column_r2",
