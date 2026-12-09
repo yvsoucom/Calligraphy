@@ -571,3 +571,34 @@ At the inspected branch HEAD, `raw_score/` and `raw_score_gen/` exist and are mo
 - [IMPLEMENTED] Save this discussion and document the new ownership boundaries.
 - [OPEN] Verify full test suite and end-to-end raw-score extraction after pull.
 - [OPEN] Move `reference_data/` and `reference_resources/` when their contents are available in the remote branch.
+
+
+---
+
+## 2026-12-10 — Move Symbolic Score Development into Layer 1
+
+**Record type:** Curated discussion summary
+
+### User requirement
+
+Move the root-level `score_symbolic/` package into `layer1_intelligence/notation_system_develop/` and save this discussion.
+
+### Architectural rationale
+
+The package contains compact symbolic mappings for rhythm, gesture, pressure, layout, brush/ink and performance concepts, together with helpers for rendering symbolic score representations. In this repository it is a notation-design and notation-representation development tool. It therefore belongs with Layer-1 notation-system research rather than at repository root.
+
+This move does not transfer ownership of the adopted notation specification or canonical authored scores: those remain in Layer 2. Layer 1 may experiment with symbols and score layouts; an explicitly reviewed and versioned notation definition is maintained in `layer2_notation/notation.json`, and authored score data remains in `layer2_notation/scores/` and `layer2_notation/instances/`.
+
+### Decisions
+
+- [ACCEPTED] Move `score_symbolic/` to `layer1_intelligence/notation_system_develop/score_symbolic/`.
+- [ACCEPTED] Preserve the existing two modules and their behavior; add a package marker.
+- [ACCEPTED] Update known entry-point imports in `cwsr.py` and `rawscoregen.py` to the new package path.
+- [ACCEPTED] Document the boundary between symbolic notation development in Layer 1 and canonical notation/score artifacts in Layer 2.
+- [ACCEPTED] Preserve this decision in the single chronological dialogue log.
+
+### Implementation status
+
+- [IMPLEMENTED] Relocate the two tracked Python modules and add the package marker.
+- [IMPLEMENTED] Update the known import sites and Layer-1 architecture documentation.
+- [OPEN] Run the full test suite and exercise the symbolic PDF-generation entry points after pulling the commit; relocation is not test validation.

@@ -153,7 +153,7 @@ All Layer-1 documentation and executable intelligence live in one package:
 - `layer1_intelligence/docs/` — architecture notes and the consolidated research dialogue log.
 - `layer1_intelligence/dialogue/` — SQLite dialogue store, CLI, JSONL import/export, and schema.
 - `layer1_intelligence/knowledge/` — conservative knowledge extraction and evidence-based retrieval.
-- `layer1_intelligence/notation_system_develop/` — research and evolution of notation specifications, vocabularies, grammars, and validation criteria.
+- `layer1_intelligence/notation_system_develop/` — research and evolution of notation specifications, vocabularies, grammars, and validation criteria; `score_symbolic/` develops compact symbolic representations and score-rendering conventions.
 - `layer1_intelligence/notation_authoring/` — authoring and validation of concrete notation scores and instances against a specified notation-system version.
 
 Run the Layer-1 tests with:
