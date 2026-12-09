@@ -1,0 +1,129 @@
+{
+  "benchmark_id": "kuai-xue-shi-qing-five-script-page-01",
+  "title_zh": "快雪時晴帖",
+  "title_en": "Timely Clearing After Snowfall",
+  "attribution": {
+    "person": "Wang Xizhi (traditional attribution)",
+    "period": "Eastern Jin; surviving witness generally identified as a Tang-dynasty copy",
+    "attribution_status": "traditional_attribution",
+    "note": "This benchmark uses the work as a source text and compositional reference. The five script versions are new interpretations, not historical reproductions."
+  },
+  "source": {
+    "institution": "National Palace Museum, Taipei",
+    "collection_record": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P",
+    "academic_reference": "https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=3770",
+    "transcription_basis": "The National Palace Museum academic article identifies the main letter as three lines and 24 characters, with 山陰張侯 as a separate four-character inscription after the main text."
+  },
+  "source_text": {
+    "script_form": "traditional_chinese",
+    "main_text": "羲之頓首，快雪時晴，佳想安善，未果為結，力不次。王羲之頓首。",
+    "main_text_character_count_excluding_punctuation": 24,
+    "original_line_count": 3,
+    "original_lineation_status": "not_transcribed_yet",
+    "separate_inscription": "山陰張侯",
+    "inscription_character_count": 4,
+    "excluded_from_main_letter_text": true,
+    "punctuation_is_editorial": true
+  },
+  "benchmark_scope": {
+    "page_count": 1,
+    "hierarchy_level": "page",
+    "hierarchy_name_zh": "章法",
+    "fixed_across_variants": [
+      "main_text",
+      "separate_inscription",
+      "textual_order",
+      "one_page_scope"
+    ],
+    "variable_across_variants": [
+      "script-specific stroke forms",
+      "character construction and proportion",
+      "line arrangement and 行氣",
+      "page composition and blank-space treatment",
+      "rhythm and brush-performance interpretation"
+    ],
+    "machine_geometry_policy": "No coordinates or device-specific values are authored in this Layer-2 benchmark. Layer 3 may add geometry only with explicit provenance and validation status."
+  },
+  "scripts": {
+    "kaishu": {
+      "name_zh": "楷書",
+      "name_en": "Regular script",
+      "design_brief": "Clear character boundaries, deliberate stroke completion, stable character structure and measured page rhythm.",
+      "knowledge_status": "to_be_evidence_checked"
+    },
+    "xingshu": {
+      "name_zh": "行書",
+      "name_en": "Running script",
+      "design_brief": "Preserve readable character forms while allowing connected movement, varied spacing and continuous line energy.",
+      "knowledge_status": "to_be_evidence_checked"
+    },
+    "caoshu": {
+      "name_zh": "草書",
+      "name_en": "Cursive script",
+      "design_brief": "Use script-appropriate simplification and connections while preserving textual order and legibility constraints defined by the selected cursive tradition.",
+      "knowledge_status": "requires_script_specific_reference"
+    },
+    "lishu": {
+      "name_zh": "隸書",
+      "name_en": "Clerical script",
+      "design_brief": "Emphasize clerical-script stroke construction, horizontal expansion and an appropriate page rhythm; do not reuse regular-script stroke execution by default.",
+      "knowledge_status": "requires_script_specific_reference"
+    },
+    "zhuanshu": {
+      "name_zh": "篆書",
+      "name_en": "Seal script",
+      "design_brief": "Use a documented seal-script tradition, balanced structural organization and coherent rounded or tradition-specific stroke treatment.",
+      "knowledge_status": "requires_script_specific_reference"
+    }
+  },
+  "score_template": {
+    "notation_version": "0.2.0",
+    "hierarchy_level": "page",
+    "events": [
+      {
+        "action": "enter",
+        "beats": 0.5,
+        "notes": "Begin the page performance."
+      },
+      {
+        "action": "move",
+        "beats": 1,
+        "notes": "First line-group temporal span; detailed lineation remains to be transcribed."
+      },
+      {
+        "action": "move",
+        "beats": 1,
+        "notes": "Middle line-group temporal span; detailed lineation remains to be transcribed."
+      },
+      {
+        "action": "move",
+        "beats": 1,
+        "notes": "Final line-group temporal span; detailed lineation remains to be transcribed."
+      },
+      {
+        "action": "pause",
+        "beats": 0.5,
+        "notes": "Separate the main letter from the addressee inscription."
+      },
+      {
+        "action": "finish",
+        "beats": 0.5,
+        "notes": "Complete the page."
+      }
+    ],
+    "constraints": {
+      "preserve_main_text_exactly": true,
+      "preserve_textual_order": true,
+      "preserve_separate_inscription": true,
+      "one_page_only": true,
+      "do_not_claim_historical_reconstruction": true
+    }
+  },
+  "status": {
+    "benchmark_definition": "draft",
+    "five_script_scores": "generated_from_template_pending_review",
+    "script_specific_stroke_knowledge": "not_yet_validated",
+    "page_layouts": "not_yet_rendered",
+    "performance_simulations": "not_yet_generated"
+  }
+}
