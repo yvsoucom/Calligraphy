@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 from copy import deepcopy
+from pathlib import Path
 
 from .knowledge import KnowledgeAdapter
 from .performance import (
@@ -21,20 +22,17 @@ SYMBOL_ACTIONS = {
     "↘": "decelerate", "·": "pause", "∥": "pause", "◇": "turn",
     "●": "press", "≈": "move"
 }
-PROFILES = {
-    "restrained": {
-        "tempo_factor": 0.85, "dynamics_style": "restrained",
-        "gesture_style": "measured", "ink_style": "even"
-    },
-    "expressive": {
-        "tempo_factor": 1.15, "dynamics_style": "contrasting",
-        "gesture_style": "lively", "ink_style": "varied"
-    },
-    "free_flowing": {
-        "tempo_factor": 1.3, "dynamics_style": "light",
-        "gesture_style": "connected", "ink_style": "varied"
-    }
-}
+def _load_profiles():
+    path = Path(__file__).parent / "performers" / "profiles.json"
+    with path.open(encoding="utf-8") as handle:
+        document = json.load(handle)
+    profiles = document.get("profiles", {})
+    if not isinstance(profiles, dict) or not profiles:
+        raise RuntimeError("performer profile file must contain a non-empty profiles object")
+    return profiles
+
+
+PROFILES = _load_profiles()
 
 
 class ScoreInterpretationError(ValueError):
