@@ -25,9 +25,17 @@
       "description": "Shared identifier linking messages belonging to one exchange."
     },
     "timestamp": {
-      "type": "string",
-      "format": "date",
-      "description": "Calendar date of the exchange. Use a date-time only if the actual time and timezone are reliably known."
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "string",
+          "format": "date"
+        }
+      ],
+      "description": "ISO 8601 timestamp or date if exact time is unavailable."
     },
     "speaker": {
       "type": "string",
