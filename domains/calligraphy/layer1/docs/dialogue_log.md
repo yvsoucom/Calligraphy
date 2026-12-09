@@ -1,0 +1,216 @@
+# Calligraphy Research Dialogue Log
+
+This is the consolidated historical record for substantive research discussions about the Calligraphy project. It is intended to help Layer 1 recover project context and extract reusable knowledge.
+
+**Record policy:** Entries below are curated summaries of the available discussions, not verbatim transcripts. User requirements, assistant proposals, agreed decisions, implementation status, and unresolved questions are kept distinct.
+
+---
+
+## 2026-12-09 — Three-Layer Architecture and Calligraphy as a Domain Project
+
+**Record type:** Curated discussion summary
+
+### User requirements
+
+- Keep the current repository focused on the specific domain of Chinese calligraphy.
+- Treat this project as a domain implementation that a broader UNH-AGI project may later call through a hub.
+- Establish three layers and make Layer 2 notation simple and human-authorable.
+- Let Layer 3 translate a Layer-2 notation instance into a detailed machine-executable instance.
+
+### Discussion and proposals
+
+The project was framed as a calligraphy-specific research and implementation environment. The three layers have distinct responsibilities:
+
+1. **Layer 1 — Agent and knowledge layer:** discovers, retrieves, compares, organizes, validates, and authors calligraphy knowledge and notation.
+2. **Layer 2 — Notation layer:** provides a compact symbolic representation that humans can author and understand.
+3. **Layer 3 — Interpretation and implementation layer:** interprets a Layer-2 score, adds justified domain knowledge, and produces detailed performance instructions or machine-oriented representations.
+
+The broader UNH-AGI system may later use a hub to select and invoke this calligraphy domain project. The current repository should not be burdened with solving all-domain AGI.
+
+### Decisions
+
+- [ACCEPTED] Keep this repository domain-specific to calligraphy.
+- [ACCEPTED] Use the three-layer architecture as the organizing principle.
+- [ACCEPTED] Keep Layer 2 human-readable and relatively simple.
+- [ACCEPTED] Layer 3 may add interpretation needed for simulation, but must distinguish source notation from inferred implementation details.
+- [PROVISIONAL] The broader UNH-AGI hub will later call this project as a domain capability.
+
+### Open questions
+
+- Define a stable interface between a future UNH-AGI hub and this domain project.
+- Define how Layer 1 knowledge is versioned, validated, and exposed to Layer 3.
+
+---
+
+## 2026-12-09 — Five Scripts, Stroke Knowledge, and Five-Level Composition
+
+**Record type:** Curated discussion summary
+
+### User requirements
+
+- Establish stroke types and their symbols for all five major scripts: 楷书、行书、草书、隶书、篆书.
+- Describe stroke sequences at character level.
+- Extend notation beyond individual characters to lines and whole pages.
+- Include rhythm and performance, not only static geometry.
+- Make the simulation approach scalable across Chinese characters.
+- Prefer traditional calligraphy knowledge and human artistic practice; geometric data may be used for comparison, not treated as the sole source of how a person writes.
+
+### Discussion and proposals
+
+The notation model was organized into five levels:
+
+1. Stroke — 笔画
+2. Character — 字法
+3. Line — 行气
+4. Page — 章法
+5. Whole work — 全篇章法
+
+Three dimensions apply across these levels:
+
+- **Structure:** stroke form and order, character structure, line relations, page composition, and whole-work organization.
+- **Rhythm:** duration, pace, acceleration, deceleration, pauses, continuity, and grouping.
+- **Performance:** brush gesture, entry, pressure intention, turning, lifting, ink behavior, and expression.
+
+Shared stroke families (点、横、竖、撇、捺、提、折、钩、复合) can serve as a cross-script index. They must not imply that a stroke has the same detailed form or execution in every script. Each script needs its own evidence-backed variants and rules.
+
+A human writer does not follow a coordinate trace mechanically. Geometric traces can help analyze and compare a result, while the simulation should represent traditional stroke knowledge, gesture, rhythm, and controlled artistic variation.
+
+The user also compared calligraphy performance to music: a score should support interpretation and performance rather than merely store a static picture. The same score may admit multiple valid performances, with performer profiles controlling permitted expressive variation.
+
+### Decisions
+
+- [ACCEPTED] Cover 楷书、行书、草书、隶书、篆书.
+- [ACCEPTED] Use the five-level hierarchy: stroke, character, line, page, whole work.
+- [ACCEPTED] Treat structure, rhythm, and performance as dimensions throughout the hierarchy.
+- [ACCEPTED] Keep script-specific stroke forms distinct; a shared stroke-family index is not a universal execution recipe.
+- [ACCEPTED] Use geometric data as an analysis/comparison aid, not as the only model of human calligraphic writing.
+- [PROVISIONAL] Treat score-to-performance variation analogously to different musical interpretations of a score.
+
+### Open questions
+
+- Build a source-backed stroke taxonomy for each script.
+- Define the Layer-2 symbolic grammar and its validation rules.
+- Define how Layer 3 maps symbolic actions to brush dynamics and geometry without presenting inferred details as historical facts.
+
+---
+
+## 2026-12-09 — Layer 2 Symbolic Score and Layer 3 Interpretation
+
+**Record type:** Curated discussion summary
+
+### User requirements
+
+- Layer 2 should be simple enough for a human to author.
+- Layer 3 should enrich a notation instance with calligraphy knowledge so that it can be simulated.
+- Preserve the distinction between symbolic notation and machine-level geometry.
+- Support different performances of the same score.
+
+### Discussion and proposals
+
+The design separates the authored score from its executable interpretation:
+
+- Layer 2 records the visible text, script, structural relations, symbolic rhythm/performance cues, and explicit constraints.
+- Layer 3 interprets those symbols using knowledge, evidence, and a selected performer profile.
+- Detailed geometry, timing, pressure, speed, brush model, and rendering hints belong to the machine-oriented interpretation/instance, not necessarily to the human-authored score.
+- Missing information may be inferred for a simulation, but such inferences need provenance and confidence labels.
+- A performer profile can vary expression while preserving the score's identity and constraints.
+
+### Decisions
+
+- [ACCEPTED] Keep the Layer-2 score independent of mandatory coordinates and pressure curves.
+- [ACCEPTED] Layer 3 is an interpreter/compiler, not merely a renderer of the score.
+- [ACCEPTED] Preserve provenance and confidence for inferred details.
+- [PROVISIONAL] The current restrained, expressive, and free-flowing profiles are illustrative profiles, not historical replicas.
+
+### Related implementation
+
+- `domains/calligraphy/layer3/instance.py` — geometry-oriented machine instance compiler.
+- `domains/calligraphy/layer3/performance.py` — timing/performance compiler.
+- `domains/calligraphy/layer3/knowledge.py` — provisional generic action semantics.
+- `domains/calligraphy/layer3/interpretation.py` — score interpretation and performer-profile variation.
+- `domains/calligraphy/layer3/performers/profiles.json` — illustrative performer profiles.
+
+### Open questions
+
+- Connect symbolic score interpretation to detailed geometry compilation.
+- Replace generic provisional defaults with script- and stroke-specific evidence.
+- Define validation tests for score constraints and permitted performance variants.
+
+---
+
+## 2026-12-09 — Wang Xizhi's 《快雪時晴帖》 as a Short Cross-Level Example
+
+**Record type:** Curated discussion summary
+
+### User requirements
+
+- Choose a famous calligraphy work that is short enough to implement as a practical example.
+- Use 24 characters associated with Wang Xizhi and create a symbolic score.
+- Keep the score suitable for future interpretation and performance by the three-layer system.
+- Consider a visual score sheet such as PDF or image output.
+
+### Discussion and source scope
+
+《快雪時晴帖》 was selected as the example. The main letter text is represented as 24 characters, while the separate inscription `山陰張侯` is treated as four additional characters and not part of the main-text count.
+
+The work is traditionally attributed to Wang Xizhi; the surviving witness is generally described as a Tang-dynasty copy. The National Palace Museum, Taipei, is the cited institutional reference:
+
+- https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P
+
+The museum record supports the work's identification and general historical context. The exact character-to-line mapping still requires direct transcription from the reference image. Editorial phrase grouping must not be mistaken for original manuscript lineation.
+
+### Decisions
+
+- [ACCEPTED] Use the 24-character main text as the first compact symbolic-score example.
+- [ACCEPTED] Keep `山陰張侯` as a separate inscription.
+- [ACCEPTED] Label editorial phrase grouping and rhythm cues as editorial/provisional.
+- [ACCEPTED] Do not fabricate character-level stroke sequences or claim a historical reconstruction before transcription and validation.
+- [OPEN] Transcribe exact manuscript lineation and character-level stroke information from a suitable reference image.
+
+### Related implementation
+
+- `domains/calligraphy/scores/kuai_xue_shi_qing_xingshu_symbol_score.json` — 24-character Layer-2 symbolic-score draft.
+- `domains/calligraphy/tools/render_symbol_score.py` — SVG and optional PDF/PNG/JPG score-sheet renderer.
+- `tests/test_kuai_xue_shi_qing_symbol_score.py` — validation tests for text, inscription, editorial grouping, and the absence of fabricated stroke sequences.
+
+### Current implementation status
+
+- [IMPLEMENTED] A JSON draft contains the 24-character sequence, separate inscription, symbol legend, six editorial phrase groups, and explicit transcription placeholders.
+- [IMPLEMENTED] A renderer and tests have been added to the repository.
+- [OPEN] Python tests have not been confirmed as run in the repository environment.
+- [OPEN] The character-level stroke sequences and exact manuscript lineation remain untranscribed.
+- [OPEN] The generated score sheet is an editorial study layout, not a reconstruction of the original manuscript page.
+
+---
+
+## 2026-12-10 — Research Dialogue Documentation in Layer 1
+
+**Record type:** Curated discussion summary
+
+### User requirements
+
+- Store substantive ChatGPT research discussions inside the GitHub project.
+- Put the documentation directory under Layer 1 so Layer-1 agents can consult it as project context.
+- Keep the organization simple and avoid creating too many small files.
+- Make the dialogue history useful for knowledge extraction.
+
+### Decisions
+
+- [ACCEPTED] Store documentation under `domains/calligraphy/layer1/docs/`.
+- [ACCEPTED] Use one consolidated chronological file, `dialogue_log.md`, rather than one file per conversation.
+- [ACCEPTED] Use a small `README.md` to explain the recording format, status vocabulary, and how Layer 1 should learn from the log.
+- [ACCEPTED] Preserve the dialogue log as historical context; extract validated reusable knowledge separately into Layer 1's structured knowledge area.
+- [ACCEPTED] Clearly distinguish user requirements, assistant proposals, agreed decisions, implemented work, validated results, and open questions.
+- [ACCEPTED] Label reconstructed summaries as summaries, not verbatim transcripts.
+
+### Future recording workflow
+
+When the user asks to save a substantive discussion, append a dated section to this file. Do not create a new file for each discussion. Include the important requirements, decisions, corrections, implementation references, evidence, and open questions.
+
+ChatGPT does not have background access to append every future conversation automatically. Saving requires an explicit request or authorization during an active session.
+
+### Open questions
+
+- Add a Layer-1 dialogue-to-knowledge extraction routine.
+- Decide whether extracted knowledge should be stored as structured JSON, Markdown topic files, or both, while keeping the number of files manageable.
+- Add links from extracted knowledge records back to the relevant dialogue sections.
