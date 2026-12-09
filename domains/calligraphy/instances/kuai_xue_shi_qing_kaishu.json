@@ -116,7 +116,9 @@
         ],
         "punctuation_after": "。"
       }
-    ]
+    ],
+    "original_line_count": 4,
+    "original_lineation_status": "four_line_count_confirmed; per_character_line_breaks_not_transcribed"
   },
   "design_intention": "Clear stroke separation, legible character construction, deliberate completion; proportions and page rhythm remain to be authored from references.",
   "notation": {
@@ -152,7 +154,7 @@
   },
   "provenance": {
     "master_instance_id": "kuai-xue-shi-qing-master-text-001",
-    "reference_status": "requires_script_specific_references",
+    "reference_status": "official_source_record_found; exact_line_breaks_and_script_variant_references_still_required",
     "validation_status": "draft_not_yet_script_validated"
   }
 }
