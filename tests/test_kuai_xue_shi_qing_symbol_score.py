@@ -36,7 +36,7 @@ class KuaiXueShiQingSymbolScoreTests(unittest.TestCase):
 
     def test_phrase_groups_are_explicitly_editorial(self):
         self.assertEqual(len(self.score["editorial_groups"]), 6)
-        self.assertIn("NOT", self.score["score_notation"]["line_and_page"]["lineation"])
+        self.assertEqual(self.score["score_notation"]["line_and_page"]["lineation"], "unassigned_pending_source_image_transcription")
 
     def test_svg_export_contains_all_24_characters_and_disclaimer(self):
         svg = render_svg(self.score)
