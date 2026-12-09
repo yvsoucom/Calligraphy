@@ -1,4 +1,4 @@
-# Layer 1 Dialogue Recorder and Knowledge Store
+# Layer 1 Dialogue Recorder
 
 A persistent Layer 1 component implemented with Python's standard library and SQLite.
 
@@ -16,7 +16,7 @@ A persistent Layer 1 component implemented with Python's standard library and SQ
 From the repository root:
 
 ```bash
-python -m layer1_intelligence.dialogue.cli import-jsonl layer1_intelligence/dialogue/dialogue_log.jsonl
+python -m layer1.dialogue.cli import-jsonl layer1/dialogue/dialogue_log.jsonl
 ```
 
 Default database: `data/layer1/knowledge.sqlite3`. It is ignored by Git so private local dialogue is not accidentally committed. Global option `--db PATH` goes before the subcommand.
@@ -24,7 +24,7 @@ Default database: `data/layer1/knowledge.sqlite3`. It is ignored by Git so priva
 ## Record an exchange
 
 ```bash
-python -m layer1_intelligence.dialogue.cli record \
+python -m layer1.dialogue.cli record \
   --human "Your instruction" \
   --assistant "The assistant response" \
   --topic notation --topic calligraphy
@@ -35,20 +35,20 @@ Records are internal by default. Mark content public only after reviewing it.
 ## Search dialogue
 
 ```bash
-python -m layer1_intelligence.dialogue.cli search-dialogue "notation"
+python -m layer1.dialogue.cli search-dialogue "notation"
 ```
 
 ## Add and search knowledge
 
 ```bash
-python -m layer1_intelligence.dialogue.cli add-knowledge \
+python -m layer1.dialogue.cli add-knowledge \
   --title "Notation/implementation separation" \
   --content "A notation definition is independent of any one interpreter." \
   --category principle --provenance ai_inference \
   --source-record-id RECORD_ID
 
-python -m layer1_intelligence.dialogue.cli search-knowledge "notation"
-python -m layer1_intelligence.dialogue.cli search-knowledge "notation" --verified-only
+python -m layer1.dialogue.cli search-knowledge "notation"
+python -m layer1.dialogue.cli search-knowledge "notation" --verified-only
 ```
 
 Only mark knowledge verified after explicit review or validation. The Python API also provides `update_knowledge_validation(knowledge_id, status)`.
@@ -56,8 +56,8 @@ Only mark knowledge verified after explicit review or validation. The Python API
 ## JSONL export/import
 
 ```bash
-python -m layer1_intelligence.dialogue.cli export-jsonl data/layer1/dialogue-export.jsonl
-python -m layer1_intelligence.dialogue.cli import-jsonl data/layer1/dialogue-export.jsonl
+python -m layer1.dialogue.cli export-jsonl data/layer1/dialogue-export.jsonl
+python -m layer1.dialogue.cli import-jsonl data/layer1/dialogue-export.jsonl
 ```
 
 Use `--public-only` on export to exclude internal and redacted records.
@@ -86,20 +86,20 @@ heuristic, not an LLM and not a substitute for expert review.
 Preview candidates without saving:
 
 ```bash
-python -m layer1_intelligence.dialogue.cli extract-knowledge --query "notation"
+python -m layer1.dialogue.cli extract-knowledge --query "notation"
 ```
 
 Persist candidates explicitly:
 
 ```bash
-python -m layer1_intelligence.dialogue.cli extract-knowledge --query "notation" --persist
+python -m layer1.dialogue.cli extract-knowledge --query "notation" --persist
 ```
 
 Retrieve prior evidence:
 
 ```bash
-python -m layer1_intelligence.dialogue.cli reason --query "notation interpreter"
-python -m layer1_intelligence.dialogue.cli reason --query "notation interpreter" --verified-only
+python -m layer1.dialogue.cli reason --query "notation interpreter"
+python -m layer1.dialogue.cli reason --query "notation interpreter" --verified-only
 ```
 
 The retriever ranks stored knowledge and dialogue by transparent lexical

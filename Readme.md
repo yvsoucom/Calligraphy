@@ -29,7 +29,7 @@ The five-script scope includes 楷书、行书、草书、隶书、篆书. Share
 
 ## Three-layer architecture
 
-- **Layer 1 — Intelligence:** discover, retrieve, compare, refine and validate calligraphic knowledge.
+- **Layer 1 — Agent and Knowledge:** one `layer1/` package for dialogue capture, research context, knowledge extraction, evidence retrieval, and documentation.
 - **Layer 2 — Notation:** define symbols, grammar and human-readable scores. Coordinates and device calibration are not mandatory.
 - **Layer 3 — Interpretation and implementation:** interpret scores with domain knowledge, infer explicitly unspecified details, and generate detailed performance instances.
 
@@ -142,3 +142,20 @@ https://arxiv.org/abs/2606.00001
 MIT. See LICENSE.
 
 **Lican Huang**
+
+
+## Layer 1 package
+
+All Layer-1 documentation and executable intelligence live in one package:
+
+- `layer1/docs/` — architecture notes and the consolidated research dialogue log.
+- `layer1/dialogue/` — SQLite dialogue store, CLI, JSONL import/export, and schema.
+- `layer1/knowledge/` — conservative knowledge extraction and evidence-based retrieval.
+
+Run the Layer-1 tests with:
+
+    python -m unittest discover -s tests -p "test_layer1_dialogue_store.py" -v
+    python -m unittest discover -s tests -p "test_layer1_knowledge_agents.py" -v
+
+CLI example: `python -m layer1.dialogue.cli search-dialogue "notation"`.
+The SQLite database defaults to `data/layer1/knowledge.sqlite3` and remains local/ignored. The committed JSONL file is an explicit seed/archive, not automatic ChatGPT capture.

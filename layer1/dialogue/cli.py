@@ -39,7 +39,7 @@ def main(argv=None):
           include_unverified=not a.verified_only,limit=a.limit),ensure_ascii=False,indent=2))
 
     elif a.cmd=="extract-knowledge":
-        from layer1_intelligence.knowledge.extractor import KnowledgeExtractor
+        from layer1.knowledge.extractor import KnowledgeExtractor
         agent=KnowledgeExtractor(db)
         candidates=agent.extract_for_query(a.query,limit=a.limit)
         if a.persist:
@@ -49,7 +49,7 @@ def main(argv=None):
         else:
             print(json.dumps(candidates,ensure_ascii=False,indent=2))
     elif a.cmd=="reason":
-        from layer1_intelligence.knowledge.retriever import EvidenceRetriever
+        from layer1.knowledge.retriever import EvidenceRetriever
         result=EvidenceRetriever(db).explain(a.query,limit=a.limit,verified_only=a.verified_only)
         print(json.dumps(result,ensure_ascii=False,indent=2))
     return 0

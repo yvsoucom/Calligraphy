@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/yvsoucom/Calligraphy/blob/research/three-layer-agi/layer1_intelligence/dialogue/dialogue_schema.json",
+  "$id": "https://github.com/yvsoucom/Calligraphy/blob/research/three-layer-agi/layer1/dialogue/dialogue_schema.json",
   "title": "Layer 1 Human-AI Dialogue Record",
   "description": "One append-only message record from a human-AI exchange.",
   "type": "object",

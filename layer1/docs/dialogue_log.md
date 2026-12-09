@@ -242,3 +242,55 @@ This repository is dedicated to Calligraphy. The previous `domains/calligraphy/`
 ### Migration record
 
 The directory move was committed on branch `research/three-layer-agi`. Python test imports and the root README and architecture document were updated. The historical entries above retain the paths used at the time of those discussions; current paths are root-relative.
+
+---
+
+## 2026-12-10 — Unify Layer-1 Documentation and Intelligence Implementation
+
+**Record type:** Curated discussion summary
+
+### User requirement
+
+The user requested merging `layer1/` with `layer1_intelligence/` and saving this discussion.
+
+### Discussion and rationale
+
+The two directories represented different aspects of the same architectural layer: `layer1/` contained documentation and research context, while `layer1_intelligence/` contained the dialogue recorder, SQLite persistence, knowledge extraction, and evidence retrieval. Keeping them separate made Layer 1 appear to be two systems and split its documentation from its implementation.
+
+The repository is specifically the Calligraphy domain implementation. Layer 1 should therefore be one coherent package, with subdirectories organized by responsibility rather than by the earlier distinction between documentation and executable intelligence.
+
+### Decisions
+
+- [ACCEPTED] Consolidate both directories into one root-level `layer1/` package.
+- [ACCEPTED] Keep `layer1/docs/` for architecture guidance and the curated chronological dialogue log.
+- [ACCEPTED] Move the dialogue recorder, CLI, schema, and JSONL seed/archive to `layer1/dialogue/`.
+- [ACCEPTED] Move knowledge extraction and evidence retrieval to `layer1/knowledge/`.
+- [ACCEPTED] Update Python imports, CLI commands, tests, documentation, and schema references to use `layer1`.
+- [ACCEPTED] Remove `layer1_intelligence/` after moving its contents; do not keep a second package or compatibility shim.
+- [ACCEPTED] Preserve provenance, validation status, privacy controls, and the limitation that repository code cannot automatically capture ChatGPT website conversations.
+
+### Target package structure
+
+```text
+layer1/
+├── __init__.py
+├── docs/
+│   ├── README.md
+│   └── dialogue_log.md
+├── dialogue/
+│   ├── __init__.py
+│   ├── README.md
+│   ├── cli.py
+│   ├── dialogue_log.jsonl
+│   ├── dialogue_schema.json
+│   └── store.py
+└── knowledge/
+    ├── __init__.py
+    ├── extractor.py
+    └── retriever.py
+```
+
+### Implementation status
+
+- [IMPLEMENTED] The package consolidation and reference updates are committed on `research/three-layer-agi`.
+- [OPEN] Run the Layer-1 unit tests and the full test suite in the local project or CI after pulling the branch.
