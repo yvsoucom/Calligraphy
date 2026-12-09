@@ -124,8 +124,8 @@
   },
   "source_layout": {
     "page_count": 1,
-    "original_line_count": 3,
-    "original_lineation_status": "not_transcribed_from_reference_image",
+    "original_line_count": 4,
+    "original_lineation_status": "four_line_count_confirmed; per_character_line_breaks_not_transcribed",
     "rule": "Do not treat editorial phrase groups as historical lines. A later source-layout transcription must record the reference image and validation."
   },
   "notation_instance": {
@@ -174,8 +174,8 @@
   "provenance": {
     "reference_institution": "National Palace Museum, Taipei",
     "collection_record": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P",
-    "academic_reference": "https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=3770",
-    "transcription_note": "The 24-character main letter and four-character separate inscription are recorded separately according to the cited museum description.",
+    "academic_reference": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P",
+    "transcription_note": "The official collection record gives the transcription and describes the work as four lines and 28 characters. The 24-character letter text and four-character recipient inscription are stored separately; exact line-to-character mapping remains to be transcribed from the source image.",
     "validation_status": "text segmentation draft; verify transcription and layout against the high-resolution source before treating as final"
   }
 }
