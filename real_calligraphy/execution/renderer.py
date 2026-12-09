@@ -230,7 +230,8 @@ def _gesture_path(stroke_id: str, style: str, rng: random.Random,
 
 def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
                      background: str = "#f7f2e7", ink: str = "#17130f",
-                     master_profile_id: str | None = None) -> dict[str, Any]:
+                     master_profile_id: str | None = None,
+                     master_profile_overrides: dict[str, float] | None = None) -> dict[str, Any]:
     validate_semantic_document(document)
     if not isinstance(seed, int):
         raise TypeError("seed must be an integer")
@@ -241,7 +242,9 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
     profile = dict(_STYLE[style])
     master_profile = None
     if master_profile_id is not None:
-        master_profile = get_master_style_profile(master_profile_id)
+        master_profile = get_master_style_profile(
+            master_profile_id, overrides=master_profile_overrides
+        )
         if master_profile["script"] != style:
             raise ValueError(
                 f"master profile {master_profile_id} is for {master_profile['script']}, not {style}"
@@ -359,6 +362,7 @@ def render_brush_svg(document: dict[str, Any], *, seed: int = 42,
         "style": style,
         "master_profile_id": master_profile_id,
         "master_profile_benchmark_id": master_profile["benchmark_id"] if master_profile else None,
+        "master_profile_parameters": dict(profile) if master_profile else None,
         "seed": seed,
         "format": "svg",
         "svg": svg,
