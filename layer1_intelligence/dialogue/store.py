@@ -15,7 +15,7 @@ def utc_now():
 
 class DialogueStore:
     """SQLite is the source of truth; JSONL is the portable import/export format."""
-    def __init__(self, db_path="data/layer1/knowledge.sqlite3"):
+    def __init__(self, db_path="data/layer1_intelligence/knowledge.sqlite3"):
         self.db_path=Path(db_path)
         self.db_path.parent.mkdir(parents=True,exist_ok=True)
         self._init_db()

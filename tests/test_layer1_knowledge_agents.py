@@ -2,9 +2,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from layer1.dialogue.store import DialogueStore
-from layer1.knowledge.extractor import KnowledgeExtractor
-from layer1.knowledge.retriever import EvidenceRetriever
+from layer1_intelligence.dialogue.store import DialogueStore
+from layer1_intelligence.knowledge.extractor import KnowledgeExtractor
+from layer1_intelligence.knowledge.retriever import EvidenceRetriever
 
 
 class Layer1KnowledgeAgentTests(unittest.TestCase):

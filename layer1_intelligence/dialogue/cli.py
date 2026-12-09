@@ -4,7 +4,7 @@ from .store import DialogueStore
 
 def main(argv=None):
     p=argparse.ArgumentParser(description="Layer 1 dialogue and knowledge store")
-    p.add_argument("--db",default="data/layer1/knowledge.sqlite3")
+    p.add_argument("--db",default="data/layer1_intelligence/knowledge.sqlite3")
     s=p.add_subparsers(dest="cmd",required=True)
     r=s.add_parser("record"); r.add_argument("--human",required=True); r.add_argument("--assistant",required=True)
     r.add_argument("--topic",action="append",default=[]); r.add_argument("--privacy",choices=["public","internal","redacted"],default="internal")
@@ -39,7 +39,7 @@ def main(argv=None):
           include_unverified=not a.verified_only,limit=a.limit),ensure_ascii=False,indent=2))
 
     elif a.cmd=="extract-knowledge":
-        from layer1.knowledge.extractor import KnowledgeExtractor
+        from layer1_intelligence.knowledge.extractor import KnowledgeExtractor
         agent=KnowledgeExtractor(db)
         candidates=agent.extract_for_query(a.query,limit=a.limit)
         if a.persist:
@@ -49,7 +49,7 @@ def main(argv=None):
         else:
             print(json.dumps(candidates,ensure_ascii=False,indent=2))
     elif a.cmd=="reason":
-        from layer1.knowledge.retriever import EvidenceRetriever
+        from layer1_intelligence.knowledge.retriever import EvidenceRetriever
         result=EvidenceRetriever(db).explain(a.query,limit=a.limit,verified_only=a.verified_only)
         print(json.dumps(result,ensure_ascii=False,indent=2))
     return 0

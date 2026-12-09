@@ -294,3 +294,53 @@ layer1/
 
 - [IMPLEMENTED] The package consolidation and reference updates are committed on `research/three-layer-agi`.
 - [OPEN] Run the Layer-1 unit tests and the full test suite in the local project or CI after pulling the branch.
+
+---
+
+## 2026-12-10 — Rename the Unified Layer-1 Package to `layer1_intelligence/`
+
+**Record type:** Curated discussion summary
+
+### User requirement
+
+The user requested renaming the unified `layer1/` package to `layer1_intelligence/` and saving this discussion.
+
+### Rationale and clarification
+
+The preceding consolidation decision remains in effect: documentation, dialogue persistence, and knowledge agents belong in one package. This change revises only the package name, not the unified architecture or its internal responsibilities. The name `layer1_intelligence` makes the agent/knowledge implementation explicit and distinguishes the executable package from the abstract architectural layer called Layer 1.
+
+### Decisions
+
+- [ACCEPTED] Use `layer1_intelligence/` as the sole Layer-1 implementation package.
+- [ACCEPTED] Keep the internal subdirectories `docs/`, `dialogue/`, and `knowledge/`.
+- [ACCEPTED] Move the entire former `layer1/` package, including its research dialogue log, into `layer1_intelligence/`.
+- [ACCEPTED] Update Python imports, module invocation examples, database defaults, `.gitignore`, tests, and architecture documentation to use `layer1_intelligence` paths.
+- [ACCEPTED] Do not retain a duplicate `layer1/` package or compatibility shim.
+- [ACCEPTED] Preserve earlier dialogue entries as historical records; append this correction rather than rewriting prior decisions.
+
+### Target structure
+
+```text
+layer1_intelligence/
+├── __init__.py
+├── docs/
+│   ├── README.md
+│   └── dialogue_log.md
+├── dialogue/
+│   ├── README.md
+│   ├── __init__.py
+│   ├── cli.py
+│   ├── dialogue_log.jsonl
+│   ├── dialogue_schema.json
+│   └── store.py
+└── knowledge/
+    ├── __init__.py
+    ├── extractor.py
+    └── retriever.py
+```
+
+### Implementation status
+
+- [IMPLEMENTED] Package paths and current code/documentation references are updated on `research/three-layer-agi`.
+- [OPEN] Run Layer-1 tests and the full suite after pulling the branch; do not treat the rename itself as test validation.
+

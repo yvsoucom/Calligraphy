@@ -1,6 +1,6 @@
 import tempfile, unittest
 from pathlib import Path
-from layer1.dialogue.store import DialogueStore
+from layer1_intelligence.dialogue.store import DialogueStore
 
 class DialogueStoreTests(unittest.TestCase):
     def setUp(self):
