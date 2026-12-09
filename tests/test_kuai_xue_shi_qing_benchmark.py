@@ -4,7 +4,7 @@
 
 import unittest
 
-from domains.calligraphy.benchmarks.kuai_xue_shi_qing import (
+from benchmarks.kuai_xue_shi_qing import (
     SUPPORTED_SCRIPTS,
     BenchmarkError,
     build_five_script_scores,
