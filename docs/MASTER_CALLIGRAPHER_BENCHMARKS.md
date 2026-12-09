@@ -215,3 +215,20 @@ transcriptions. Until a glyph is transcribed, tightly cropped, and paired with
 reviewed Lishu semantic notation for the same character, automated image
 optimization would compare unlike forms and would not be valid. Candidate
 search and parameter acceptance therefore remain pending those prerequisites.
+
+
+## First He Shaoji character model: 門
+
+The first character-level Lishu model is now documented in
+`docs/HE_SHAOJI_MEN_LISHU_MODEL.md`. It uses the Ministry of Education's
+canonical eight-stroke writing convention and general traditional Lishu
+brushwork knowledge, while explicitly avoiding claims that this is He
+Shaoji's recovered historical stroke sequence.
+
+The semantic analyzer supports `analyze_character("門", "lishu")`; the
+relational compiler provides a `double_door_enclosure` grammar; and the
+renderer accepts the He Shaoji profile. CI is configured to generate a seeded
+SVG preview. The local bounded evaluator
+`agents/optimize_master_profile.py` ranks candidates against the separately
+supplied image crop. It is a visual proxy, not an automatic historical or
+expert-quality acceptance mechanism.
