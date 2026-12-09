@@ -1,0 +1,529 @@
+{
+  "score_id": "kuai-xue-shi-qing-xingshu-symbol-score-001",
+  "title_zh": "快雪時晴帖",
+  "title_en": "Timely Clearing After Snowfall",
+  "author": "Lican Huang",
+  "license": "MIT",
+  "layer": 2,
+  "notation_name": "CWSR — Calligraphy Writing Score Representation",
+  "notation_version": "0.2.0",
+  "score_version": "0.1.0",
+  "script": "xingshu",
+  "script_name_zh": "行書",
+  "score_kind": "symbolic_text_score",
+  "historical_scope": {
+    "attribution": "Traditionally attributed to Wang Xizhi",
+    "surviving_witness": "Generally described as a Tang-dynasty copy",
+    "source_institution": "National Palace Museum, Taipei",
+    "source_url": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P",
+    "source_line_count": 4,
+    "source_lineation_status": "four_line_count_confirmed; exact character-to-line mapping not yet transcribed",
+    "historical_reconstruction_claim": false
+  },
+  "content": {
+    "main_text": "羲之頓首，快雪時晴，佳想安善，未果為結，力不次。王羲之頓首。",
+    "characters_in_order": [
+      "羲",
+      "之",
+      "頓",
+      "首",
+      "快",
+      "雪",
+      "時",
+      "晴",
+      "佳",
+      "想",
+      "安",
+      "善",
+      "未",
+      "果",
+      "為",
+      "結",
+      "力",
+      "不",
+      "次",
+      "王",
+      "羲",
+      "之",
+      "頓",
+      "首"
+    ],
+    "character_count": 24,
+    "separate_inscription": {
+      "text": "山陰張侯",
+      "characters_in_order": [
+        "山",
+        "陰",
+        "張",
+        "侯"
+      ],
+      "character_count": 4,
+      "not_part_of_main_text": true
+    },
+    "punctuation_is_editorial": true
+  },
+  "editorial_groups": [
+    {
+      "id": "G1",
+      "text": "羲之頓首",
+      "start_index": 1,
+      "end_index": 4,
+      "punctuation_after": "，"
+    },
+    {
+      "id": "G2",
+      "text": "快雪時晴",
+      "start_index": 5,
+      "end_index": 8,
+      "punctuation_after": "，"
+    },
+    {
+      "id": "G3",
+      "text": "佳想安善",
+      "start_index": 9,
+      "end_index": 12,
+      "punctuation_after": "，"
+    },
+    {
+      "id": "G4",
+      "text": "未果為結",
+      "start_index": 13,
+      "end_index": 16,
+      "punctuation_after": "，"
+    },
+    {
+      "id": "G5",
+      "text": "力不次",
+      "start_index": 17,
+      "end_index": 19,
+      "punctuation_after": "。"
+    },
+    {
+      "id": "G6",
+      "text": "王羲之頓首",
+      "start_index": 20,
+      "end_index": 24,
+      "punctuation_after": "。"
+    }
+  ],
+  "symbol_legend": [
+    {
+      "glyph": "●",
+      "id": "accent",
+      "meaning_zh": "着重点／强调",
+      "meaning_en": "emphasized attack or moment"
+    },
+    {
+      "glyph": "│",
+      "id": "beat",
+      "meaning_zh": "节拍／时间界标",
+      "meaning_en": "beat or temporal boundary"
+    },
+    {
+      "glyph": "·",
+      "id": "short_pause",
+      "meaning_zh": "短暂停顿",
+      "meaning_en": "brief pause"
+    },
+    {
+      "glyph": "∥",
+      "id": "long_pause",
+      "meaning_zh": "较长停顿／分隔",
+      "meaning_en": "held pause or separation"
+    },
+    {
+      "glyph": "→",
+      "id": "continuity",
+      "meaning_zh": "连续／承接",
+      "meaning_en": "continue or connect"
+    },
+    {
+      "glyph": "↑",
+      "id": "lift",
+      "meaning_zh": "提笔／释放",
+      "meaning_en": "lift or release"
+    },
+    {
+      "glyph": "↓",
+      "id": "press",
+      "meaning_zh": "按笔／加力意向",
+      "meaning_en": "press or increase force"
+    },
+    {
+      "glyph": "↗",
+      "id": "accelerate",
+      "meaning_zh": "加速",
+      "meaning_en": "accelerate"
+    },
+    {
+      "glyph": "↘",
+      "id": "decelerate",
+      "meaning_zh": "减速",
+      "meaning_en": "decelerate"
+    },
+    {
+      "glyph": "≈",
+      "id": "sustain",
+      "meaning_zh": "延续／保持",
+      "meaning_en": "sustain or maintain"
+    },
+    {
+      "glyph": "◇",
+      "id": "transition",
+      "meaning_zh": "转折／转换",
+      "meaning_en": "turn or transition"
+    },
+    {
+      "glyph": "◎",
+      "id": "focus",
+      "meaning_zh": "表现重心",
+      "meaning_en": "expressive focus"
+    }
+  ],
+  "score_notation": {
+    "notation_policy": "The score preserves character identity and order. Per-character stroke sequences and historical brush actions are intentionally left unfilled until transcribed from the reference or supported by script-specific evidence.",
+    "phrase_level_interpretive_rhythm": [
+      {
+        "group_id": "G1",
+        "symbols": "● → │ ≈",
+        "interpretation": "Opening phrase; connected but measured. Interpretive proposal, not historical timing."
+      },
+      {
+        "group_id": "G2",
+        "symbols": "→ ↗ │ ↘",
+        "interpretation": "A gentle forward movement followed by settling. Interpretive proposal."
+      },
+      {
+        "group_id": "G3",
+        "symbols": "→ │ ≈",
+        "interpretation": "Maintain continuity across the phrase. Interpretive proposal."
+      },
+      {
+        "group_id": "G4",
+        "symbols": "→ ◇ ↘ │",
+        "interpretation": "A transition and slight deceleration toward the phrase end. Interpretive proposal."
+      },
+      {
+        "group_id": "G5",
+        "symbols": "· → ↘",
+        "interpretation": "Shortened phrase with a light release. Interpretive proposal."
+      },
+      {
+        "group_id": "G6",
+        "symbols": "∥ ● → │ ↑",
+        "interpretation": "Closing signature phrase, separated from the preceding letter text. Interpretive proposal."
+      }
+    ],
+    "characters": [
+      {
+        "index": 1,
+        "character": "羲",
+        "group_id": "G1",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 2,
+        "character": "之",
+        "group_id": "G1",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 3,
+        "character": "頓",
+        "group_id": "G1",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 4,
+        "character": "首",
+        "group_id": "G1",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 5,
+        "character": "快",
+        "group_id": "G2",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 6,
+        "character": "雪",
+        "group_id": "G2",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 7,
+        "character": "時",
+        "group_id": "G2",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 8,
+        "character": "晴",
+        "group_id": "G2",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 9,
+        "character": "佳",
+        "group_id": "G3",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 10,
+        "character": "想",
+        "group_id": "G3",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 11,
+        "character": "安",
+        "group_id": "G3",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 12,
+        "character": "善",
+        "group_id": "G3",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 13,
+        "character": "未",
+        "group_id": "G4",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 14,
+        "character": "果",
+        "group_id": "G4",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 15,
+        "character": "為",
+        "group_id": "G4",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 16,
+        "character": "結",
+        "group_id": "G4",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 17,
+        "character": "力",
+        "group_id": "G5",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 18,
+        "character": "不",
+        "group_id": "G5",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 19,
+        "character": "次",
+        "group_id": "G5",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 20,
+        "character": "王",
+        "group_id": "G6",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 21,
+        "character": "羲",
+        "group_id": "G6",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 22,
+        "character": "之",
+        "group_id": "G6",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 23,
+        "character": "頓",
+        "group_id": "G6",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      },
+      {
+        "index": 24,
+        "character": "首",
+        "group_id": "G6",
+        "character_score": "[character-level score to be authored]",
+        "stroke_sequence_status": "not_transcribed",
+        "stroke_sequence": [],
+        "structure_status": "not_transcribed",
+        "rhythm_status": "phrase_level_interpretation_only",
+        "performance_status": "not_transcribed",
+        "evidence_status": "requires_character-specific xingshu exemplar and review"
+      }
+    ],
+    "line_and_page": {
+      "lineation": "unassigned_pending_source_image_transcription",
+      "page_layout": "not_authored",
+      "rule": "Editorial phrase groups are not historical lines. Do not infer line breaks from the phrase grouping."
+    },
+    "performance": {
+      "status": "interpretive_rhythm_sketch_only",
+      "historical_timing_claim": false,
+      "brush_actions": "not_transcribed",
+      "pressure": "not_transcribed",
+      "ink_behavior": "not_transcribed",
+      "note": "Symbolic timing suggestions are an editable interpretation layer, not a claim about Wang Xizhi's actual performance."
+    }
+  },
+  "provenance": {
+    "master_instance_id": "kuai-xue-shi-qing-master-text-001",
+    "benchmark_id": "kuai-xue-shi-qing-five-script-page-01",
+    "source_url": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P",
+    "validation_status": "text_and_symbol_grammar_draft; character strokes and historical lineation pending source-image transcription",
+    "authored_by": "Lican Huang",
+    "last_updated": "2026-12-09"
+  }
+}
