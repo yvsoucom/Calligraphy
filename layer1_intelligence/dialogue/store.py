@@ -1,6 +1,7 @@
 """SQLite-backed dialogue and knowledge persistence (Python standard library only)."""
 from __future__ import annotations
 import json, sqlite3, uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -26,8 +27,17 @@ class DialogueStore:
         c.execute("PRAGMA busy_timeout=30000")
         return c
 
+    @contextmanager
+    def _connection(self):
+        c=self._connect()
+        try:
+            with c:
+                yield c
+        finally:
+            c.close()
+
     def _init_db(self):
-        with self._connect() as c:
+        with self._connection() as c:
             c.executescript("""
             CREATE TABLE IF NOT EXISTS dialogue_records(
               record_id TEXT PRIMARY KEY, exchange_id TEXT NOT NULL, timestamp TEXT NOT NULL,
@@ -67,7 +77,7 @@ class DialogueStore:
            "in_reply_to":in_reply_to,"source_refs":list(source_refs),
            "validation_status":validation_status,"privacy":privacy}
         self._validate(r)
-        with self._connect() as c:
+        with self._connection() as c:
             c.execute("""INSERT INTO dialogue_records VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)""",
               (r["record_id"],r["exchange_id"],r["timestamp"],r["speaker"],r["content"],
                r["provenance"],r["project"],json.dumps(r["topics"],ensure_ascii=False),
@@ -79,13 +89,15 @@ class DialogueStore:
                         topics=(),source_refs=(),privacy="internal"):
         """Atomically save both sides of one human–assistant exchange."""
         eid=str(uuid.uuid4())
+        topic_list=list(topics)
+        source_list=list(source_refs)
         h={"record_id":str(uuid.uuid4()),"exchange_id":eid,"timestamp":utc_now(),
            "speaker":"human","content":human_message,"provenance":"human","project":project,
-           "topics":list(topics),"in_reply_to":None,"source_refs":list(source_refs),
+           "topics":topic_list,"in_reply_to":None,"source_refs":source_list,
            "validation_status":"unreviewed","privacy":privacy}
         a={"record_id":str(uuid.uuid4()),"exchange_id":eid,"timestamp":utc_now(),
            "speaker":"assistant","content":assistant_response,"provenance":"assistant","project":project,
-           "topics":list(topics),"in_reply_to":h["record_id"],"source_refs":list(source_refs),
+           "topics":topic_list,"in_reply_to":h["record_id"],"source_refs":source_list,
            "validation_status":"unreviewed","privacy":privacy}
         self._validate(h); self._validate(a)
         with self._connect() as c:
@@ -134,6 +146,17 @@ class DialogueStore:
               (kid,title,content,category,provenance,json.dumps(r["source_record_ids"]),
                json.dumps(r["source_refs"]),confidence,validation_status,privacy,now,now))
         return r
+
+    def update_knowledge_validation(self,knowledge_id,status):
+        """Change validation state only through an explicit reviewer action."""
+        if status not in VALIDATION:
+            raise ValueError("Invalid validation status")
+        with self._connection() as c:
+            cur=c.execute("UPDATE knowledge_items SET validation_status=?,updated_at=? WHERE knowledge_id=?",
+                          (status,utc_now(),knowledge_id))
+            if cur.rowcount == 0:
+                raise KeyError(f"Unknown knowledge_id: {knowledge_id}")
+        return status
 
     def search_knowledge(self,query,*,category=None,include_unverified=True,limit=50):
         q="%"+query+"%"; clauses=["(title LIKE ? OR content LIKE ? OR category LIKE ?)"]; params=[q,q,q]
