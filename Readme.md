@@ -37,7 +37,7 @@ The same score may admit multiple valid performances, just as musicians interpre
 
 ## First cross-script page benchmark: 《快雪時晴帖》
 
-The repository includes a one-page benchmark based on Wang Xizhi's traditionally attributed 《快雪時晴帖》. The National Palace Museum's academic description identifies the main letter as three lines and 24 characters, with **山陰張侯** as a separate four-character inscription. The benchmark keeps these two text components separate and records that the original lineation still needs transcription from the reference image.
+The repository includes a one-page benchmark based on Wang Xizhi's traditionally attributed 《快雪時晴帖》. The National Palace Museum catalogue describes the work as four lines and 28 characters overall: 24 characters in the letter text and the separate four-character inscription **山陰張侯**. The exact character-to-line mapping still needs transcription from the reference image. The benchmark keeps these two text components separate, records the confirmed four-line count, and leaves exact character-to-line breaks pending image transcription.
 
 The same fixed text is used to create five Layer-2 page-score drafts: 楷書、行書、草書、隸書、篆書. These are new script interpretations, not claims to reproduce historical versions. Each script has a separate design brief; script-specific stroke knowledge and page layouts remain marked as unvalidated until supported by references and review.
 
