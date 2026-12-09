@@ -74,6 +74,10 @@ Five script-specific page-instance drafts are stored alongside it:
 
 Each instance references the master text and preserves the separate inscription. These are authored notation drafts, not finished stroke scores or historical reconstructions. Stroke-level forms, character construction, lineation, page layout, rhythm and brush performance remain explicitly marked for evidence-backed authoring.
 
+## Script-specific reference catalog
+
+Initial institutional reference sources for 楷書、行書、草書、隸書、篆書 are catalogued in `domains/calligraphy/knowledge/script_reference_catalog.json`. The catalog identifies exemplar works and the scope each source can support. It is a research index, not yet a validated character/stroke library: each character form and stroke sequence must still be transcribed and checked against the selected exemplar.
+
 ## Quick start: generate performance variants
 
     from domains.calligraphy.layer3.interpretation import (
