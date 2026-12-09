@@ -1,0 +1,158 @@
+{
+  "instance_id": "kuai-xue-shi-qing-caoshu-page-001",
+  "master_instance_id": "kuai-xue-shi-qing-master-text-001",
+  "benchmark_id": "kuai-xue-shi-qing-five-script-page-01",
+  "notation_version": "0.2.0",
+  "layer": 2,
+  "script": "caoshu",
+  "script_name_zh": "草書",
+  "script_name_en": "Cursive script",
+  "hierarchy_level": "page",
+  "page_count": 1,
+  "content": {
+    "main_text": "羲之頓首，快雪時晴，佳想安善，未果為結，力不次。王羲之頓首。",
+    "characters_in_order": [
+      "羲",
+      "之",
+      "頓",
+      "首",
+      "快",
+      "雪",
+      "時",
+      "晴",
+      "佳",
+      "想",
+      "安",
+      "善",
+      "未",
+      "果",
+      "為",
+      "結",
+      "力",
+      "不",
+      "次",
+      "王",
+      "羲",
+      "之",
+      "頓",
+      "首"
+    ],
+    "character_count": 24,
+    "separate_inscription": {
+      "text": "山陰張侯",
+      "characters_in_order": [
+        "山",
+        "陰",
+        "張",
+        "侯"
+      ],
+      "character_count": 4,
+      "relation": "separate_inscription_not_part_of_main_letter_text"
+    },
+    "editorial_phrase_groups": [
+      {
+        "group_id": "p1",
+        "text": "羲之頓首",
+        "character_indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "punctuation_after": "，"
+      },
+      {
+        "group_id": "p2",
+        "text": "快雪時晴",
+        "character_indices": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "punctuation_after": "，"
+      },
+      {
+        "group_id": "p3",
+        "text": "佳想安善",
+        "character_indices": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "punctuation_after": "，"
+      },
+      {
+        "group_id": "p4",
+        "text": "未果為結",
+        "character_indices": [
+          13,
+          14,
+          15,
+          16
+        ],
+        "punctuation_after": "，"
+      },
+      {
+        "group_id": "p5",
+        "text": "力不次",
+        "character_indices": [
+          17,
+          18,
+          19
+        ],
+        "punctuation_after": "。"
+      },
+      {
+        "group_id": "p6",
+        "text": "王羲之頓首",
+        "character_indices": [
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "punctuation_after": "。"
+      }
+    ]
+  },
+  "design_intention": "Use a named cursive tradition and validated character forms; simplification and connections must be sourced character by character.",
+  "notation": {
+    "stroke_level": {
+      "status": "not_authored",
+      "reason": "Requires script-specific character reference and stroke-order evidence."
+    },
+    "character_level": {
+      "status": "text_segmentation_only",
+      "required_next": "Author stroke sequence, component structure, proportion and balance for each character."
+    },
+    "line_level": {
+      "status": "not_authored",
+      "required_next": "Author lineation, continuity, spacing and line rhythm after choosing a documented layout."
+    },
+    "page_level": {
+      "status": "composition_brief_only",
+      "required_next": "Author columns, margins, density, blank space and inscription placement."
+    },
+    "rhythm": {
+      "status": "not_authored"
+    },
+    "performance": {
+      "status": "not_authored"
+    }
+  },
+  "constraints": {
+    "preserve_master_text": true,
+    "preserve_character_order": true,
+    "preserve_separate_inscription": true,
+    "one_page_only": true,
+    "do_not_claim_historical_reconstruction": true
+  },
+  "provenance": {
+    "master_instance_id": "kuai-xue-shi-qing-master-text-001",
+    "reference_status": "requires_script_specific_references",
+    "validation_status": "draft_not_yet_script_validated"
+  }
+}
