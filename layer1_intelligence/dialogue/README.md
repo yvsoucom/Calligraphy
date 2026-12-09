@@ -1,32 +1,77 @@
-# Layer 1 Dialogue Records
+# Layer 1 Dialogue Recorder and Knowledge Store
 
-This directory stores the human–AI dialogue evidence used by Layer 1 (Intelligence and Knowledge).
+A persistent Layer 1 component implemented with Python's standard library and SQLite.
 
-## Files
+## Design
 
-- `dialogue_log.jsonl`: append-only conversation-turn records. Each non-empty line is one valid JSON object.
-- `dialogue_schema.json`: JSON Schema for validating each record.
+- SQLite is the local source of truth for dialogue and extracted knowledge.
+- JSONL is the portable import/export and archival format.
+- Each exchange stores the human message and assistant response separately, linked by an exchange ID. Both records are committed atomically.
+- Knowledge items retain provenance, source dialogue record IDs/references, optional confidence, privacy, and validation status.
+- AI-inferred/generated knowledge is unverified by default. Verification is an explicit reviewer action.
+- JSONL imports are idempotent by record ID.
 
-## Recording rules
+## Import the initial conversation snapshot
 
-1. Preserve the user's message and the assistant's response as separate records, in their original order.
-2. Use the same `exchange_id` for the user/assistant pair.
-3. Record the timestamp, speaker, content, project context, and provenance.
-4. Do not silently rewrite historical records. Corrections should be added as new records with an explicit correction or supersession relationship.
-5. Keep source references and attachments as references/URLs or repository paths; do not pretend that an inaccessible attachment has been archived.
-6. Do not store passwords, access tokens, private keys, or other secrets. Sensitive personal information should be omitted or redacted.
-7. Treat dialogue as evidence, not automatically as verified knowledge. Knowledge extracted from it must retain provenance and a validation status.
+From the repository root:
 
-## Append a future exchange
+```bash
+python -m layer1_intelligence.dialogue.cli import-jsonl layer1_intelligence/dialogue/dialogue_log.jsonl
+```
 
-Append one JSON object per line to `dialogue_log.jsonl`. Add the user's message first and the assistant's response second. Validate each object against `dialogue_schema.json`.
+Default database: `data/layer1/knowledge.sqlite3`. It is ignored by Git so private local dialogue is not accidentally committed. Global option `--db PATH` goes before the subcommand.
 
-This repository file does **not** automatically capture future ChatGPT conversations. Automatic capture requires a future application/agent integration that explicitly writes each turn to this log. Until then, records must be exported or appended deliberately.
+## Record an exchange
 
-## Provenance values
+```bash
+python -m layer1_intelligence.dialogue.cli record \
+  --human "Your instruction" \
+  --assistant "The assistant response" \
+  --topic notation --topic calligraphy
+```
 
-Use clear provenance labels such as `human`, `assistant`, `published_source`, `ai_inference`, `ai_generated`, and `human_corrected`. A dialogue record's provenance identifies who said it; it does not establish factual correctness.
+Records are internal by default. Mark content public only after reviewing it.
 
-## Privacy and publication
+## Search dialogue
 
-This is a research record. Before publishing the repository or sharing logs, review them for personal data, confidential material, and content that the participants did not intend to make public.
+```bash
+python -m layer1_intelligence.dialogue.cli search-dialogue "notation"
+```
+
+## Add and search knowledge
+
+```bash
+python -m layer1_intelligence.dialogue.cli add-knowledge \
+  --title "Notation/implementation separation" \
+  --content "A notation definition is independent of any one interpreter." \
+  --category principle --provenance ai_inference \
+  --source-record-id RECORD_ID
+
+python -m layer1_intelligence.dialogue.cli search-knowledge "notation"
+python -m layer1_intelligence.dialogue.cli search-knowledge "notation" --verified-only
+```
+
+Only mark knowledge verified after explicit review or validation. The Python API also provides `update_knowledge_validation(knowledge_id, status)`.
+
+## JSONL export/import
+
+```bash
+python -m layer1_intelligence.dialogue.cli export-jsonl data/layer1/dialogue-export.jsonl
+python -m layer1_intelligence.dialogue.cli import-jsonl data/layer1/dialogue-export.jsonl
+```
+
+Use `--public-only` on export to exclude internal and redacted records.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -p "test_layer1_dialogue_store.py" -v
+```
+
+## Automatic capture limitation
+
+This repository code cannot access ChatGPT's private conversation stream and does not automatically capture chats from this website. It provides a recorder API and CLI. The future Layer 1 application/agent must call `DialogueStore.record_exchange()` for each permitted interaction, or conversations must be explicitly exported/imported. No background capture is claimed.
+
+## Privacy
+
+Do not record passwords, API keys, access tokens, private keys, or other secrets. Review/redact sensitive personal or confidential material before export or publication. SQLite is plaintext unless the host filesystem provides encryption; this implementation does not encrypt the database. Keep original dialogue separate from extracted knowledge.
