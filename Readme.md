@@ -78,6 +78,22 @@ Each instance references the master text and preserves the separate inscription.
 
 Initial institutional reference sources for 楷書、行書、草書、隸書、篆書 are catalogued in `domains/calligraphy/knowledge/script_reference_catalog.json`. The catalog identifies exemplar works and the scope each source can support. It is a research index, not yet a validated character/stroke library: each character form and stroke sequence must still be transcribed and checked against the selected exemplar.
 
+## First 24-character symbolic score: 《快雪時晴帖》
+
+The first CWSR symbolic score is stored at `domains/calligraphy/scores/kuai_xue_shi_qing_xingshu_symbol_score.json`. It records the 24-character main text in order, keeps the four-character inscription `山陰張侯` separate, and provides a compact symbol legend plus provisional phrase-level rhythm cues.
+
+**Important:** the six phrase groups are editorial reading groups, not the historical line breaks. The source is confirmed as four lines, but exact character-to-line mapping and character-specific stroke sequences remain pending transcription and review against the reference image. The phrase rhythm is an interpretation proposal, not a claim about Wang Xizhi's actual timing or brush actions. Empty stroke sequences are deliberate: the score does not invent historical stroke evidence.
+
+Render the score as SVG (standard library only), or export PDF/PNG/JPG with the optional `cairosvg` package (and `Pillow` for JPG):
+
+    python -m domains.calligraphy.tools.render_symbol_score --formats svg pdf png
+    python -m domains.calligraphy.tools.render_symbol_score --formats svg jpg
+
+The default output directory is `outputs/scores`. The renderer lays out the six editorial phrase groups for readability and labels them explicitly; this is a notation study sheet, not a reconstruction of the original page layout.
+
+Score data: `domains/calligraphy/scores/kuai_xue_shi_qing_xingshu_symbol_score.json`  
+Renderer: `domains/calligraphy/tools/render_symbol_score.py`
+
 ## Quick start: generate performance variants
 
     from domains.calligraphy.layer3.interpretation import (
