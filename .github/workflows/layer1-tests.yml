@@ -1,0 +1,16 @@
+name: Layer 1 tests
+on:
+  push:
+    branches: [research/three-layer-agi]
+  pull_request:
+    branches: [research/three-layer-agi]
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Run Layer 1 dialogue and knowledge tests
+        run: python -m unittest discover -s tests -p "test_layer1_dialogue_store.py" -v
