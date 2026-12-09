@@ -602,3 +602,32 @@ This move does not transfer ownership of the adopted notation specification or c
 - [IMPLEMENTED] Relocate the two tracked Python modules and add the package marker.
 - [IMPLEMENTED] Update the known import sites and Layer-1 architecture documentation.
 - [OPEN] Run the full test suite and exercise the symbolic PDF-generation entry points after pulling the commit; relocation is not test validation.
+
+
+---
+
+## 2026-12-10 — Verify and Complete the Real Calligraphy Backend Move into Layer 3
+
+**Record type:** Curated discussion summary
+
+### User requirement
+
+The user again requested moving `real_calligraphy/` into `layer3_implementation/` and saving this discussion.
+
+### Repository inspection and correction
+
+Inspection of the actual branch tree showed that the package was still at repository root, despite an earlier discussion-log entry describing the move as implemented. The earlier entry therefore did not match the committed tree. This entry records the correction and supersedes that earlier implementation-status claim.
+
+### Decisions
+
+- [ACCEPTED] The brush-action, stroke-physics, character/component rendering, and SVG rendering modules belong in `layer3_implementation/real_calligraphy/`.
+- [ACCEPTED] Update imports inside the package and external entry points to the fully qualified `layer3_implementation.real_calligraphy` package.
+- [ACCEPTED] Add a package marker and keep the package separate from Layer-1 notation development and Layer-2 score data.
+- [ACCEPTED] Do not retain a root-level `real_calligraphy/` duplicate or compatibility shim.
+
+### Implementation status
+
+- [IMPLEMENTED] Move the tracked Python modules into Layer 3.
+- [OPEN] Correct all internal and external import paths and verify them with the full test suite.
+- [IMPLEMENTED] Save this correction in the consolidated dialogue log.
+- [OPEN] Exercise character/stroke rendering after pulling the commit; relocation is not test validation.

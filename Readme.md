@@ -33,7 +33,7 @@ The implementation packages are named `layer1_intelligence/`, `layer2_notation/`
 
 - **Layer 1 — Intelligence:** one `layer1_intelligence/` package for dialogue capture, evidence-backed knowledge, notation-system development, notation authoring, and documentation. Notation-system development evolves the notation language; notation authoring uses an adopted version to create concrete scores and instances.
 - **Layer 2 — Notation (`layer2_notation/`):** define symbols, grammar and human-readable scores. Coordinates and device calibration are not mandatory.
-- **Layer 3 — Interpretation and implementation (`layer3_implementation/`):** interpret scores with domain knowledge, infer explicitly unspecified details, and generate detailed performance instances.
+- **Layer 3 — Interpretation and implementation (`layer3_implementation/`):** interpret scores with domain knowledge, infer explicitly unspecified details, generate detailed performance instances, and realize brush/stroke behavior through `layer3_implementation/real_calligraphy/`.
 
 The same score may admit multiple valid performances, just as musicians interpret the same musical score differently. Each performance retains the same score identity and constraints, while a performer profile changes permitted dimensions such as tempo, dynamics, gesture and ink semantics. Inferred details carry provenance and confidence; missing knowledge is reported rather than fabricated.
 
