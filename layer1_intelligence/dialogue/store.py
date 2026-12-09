@@ -63,7 +63,7 @@ class DialogueStore:
                        privacy="internal", timestamp=None, record_id=None):
         r={"record_id":record_id or str(uuid.uuid4()),"exchange_id":exchange_id,
            "timestamp":timestamp or utc_now(),"speaker":speaker,"content":content,
-           "provenance":provenance or speaker,"project":project,"topics":list(topics),
+           "provenance":provenance or (speaker if speaker in {"human","assistant"} else "tool_output"),"project":project,"topics":list(topics),
            "in_reply_to":in_reply_to,"source_refs":list(source_refs),
            "validation_status":validation_status,"privacy":privacy}
         self._validate(r)
@@ -77,13 +77,24 @@ class DialogueStore:
 
     def record_exchange(self,human_message,assistant_response,*,project="Calligraphy / three-layer AGI research",
                         topics=(),source_refs=(),privacy="internal"):
+        """Atomically save both sides of one human–assistant exchange."""
         eid=str(uuid.uuid4())
-        h=self.record_message(exchange_id=eid,speaker="human",content=human_message,
-                              provenance="human",project=project,topics=topics,
-                              source_refs=source_refs,privacy=privacy)
-        a=self.record_message(exchange_id=eid,speaker="assistant",content=assistant_response,
-                              provenance="assistant",project=project,topics=topics,
-                              source_refs=source_refs,privacy=privacy,in_reply_to=h["record_id"])
+        h={"record_id":str(uuid.uuid4()),"exchange_id":eid,"timestamp":utc_now(),
+           "speaker":"human","content":human_message,"provenance":"human","project":project,
+           "topics":list(topics),"in_reply_to":None,"source_refs":list(source_refs),
+           "validation_status":"unreviewed","privacy":privacy}
+        a={"record_id":str(uuid.uuid4()),"exchange_id":eid,"timestamp":utc_now(),
+           "speaker":"assistant","content":assistant_response,"provenance":"assistant","project":project,
+           "topics":list(topics),"in_reply_to":h["record_id"],"source_refs":list(source_refs),
+           "validation_status":"unreviewed","privacy":privacy}
+        self._validate(h); self._validate(a)
+        with self._connect() as c:
+            for r in (h,a):
+                c.execute("INSERT INTO dialogue_records VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                  (r["record_id"],r["exchange_id"],r["timestamp"],r["speaker"],r["content"],
+                   r["provenance"],r["project"],json.dumps(r["topics"],ensure_ascii=False),
+                   r["in_reply_to"],json.dumps(r["source_refs"],ensure_ascii=False),
+                   r["validation_status"],r["privacy"],utc_now()))
         return [h,a]
 
     @staticmethod
