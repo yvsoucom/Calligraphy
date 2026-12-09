@@ -1,3 +1,7 @@
+# Copyright (c) 2025-2026 Lican Huang
+# Licensed under the MIT License.
+# See the LICENSE file in the project root for details.
+
 """Knowledge access for Layer-3 interpretation.
 
 Layer 3 consumes knowledge; it does not author or validate the knowledge base.
