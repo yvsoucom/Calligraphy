@@ -75,3 +75,42 @@ This repository code cannot access ChatGPT's private conversation stream and doe
 ## Privacy
 
 Do not record passwords, API keys, access tokens, private keys, or other secrets. Review/redact sensitive personal or confidential material before export or publication. SQLite is plaintext unless the host filesystem provides encryption; this implementation does not encrypt the database. Keep original dialogue separate from extracted knowledge.
+
+## Knowledge extraction and evidence-based retrieval
+
+The deterministic baseline extractor proposes candidate statements from recorded
+dialogue. It preserves source record IDs and marks every extracted item as
+`ai_inference` with `unreviewed` validation status. It is a conservative
+heuristic, not an LLM and not a substitute for expert review.
+
+Preview candidates without saving:
+
+```bash
+python -m layer1_intelligence.dialogue.cli extract-knowledge --query "notation"
+```
+
+Persist candidates explicitly:
+
+```bash
+python -m layer1_intelligence.dialogue.cli extract-knowledge --query "notation" --persist
+```
+
+Retrieve prior evidence:
+
+```bash
+python -m layer1_intelligence.dialogue.cli reason --query "notation interpreter"
+python -m layer1_intelligence.dialogue.cli reason --query "notation interpreter" --verified-only
+```
+
+The retriever ranks stored knowledge and dialogue by transparent lexical
+overlap. Its output includes source record IDs and validation status. It
+returns evidence rather than presenting an unsupported generated conclusion.
+`--verified-only` restricts the knowledge store to verified items; original
+dialogue may still appear unless retrieval is configured through the Python API
+with `include_dialogue=False`.
+
+New tests:
+
+```bash
+python -m unittest discover -s tests -p "test_layer1_knowledge_agents.py" -v
+```
