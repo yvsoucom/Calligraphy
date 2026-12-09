@@ -102,3 +102,31 @@ A static scan cannot supply measured pressure, speed, brush angle, or ink
 moisture. Image similarity is a visual objective, not historical motion
 recovery. No image-derived coordinates or contours may be fed back into
 generation paths.
+
+
+## Bounded visual tuning prototype
+
+A local tuning harness is available at `agents/optimize_master_profile.py`.
+It requires Pillow and CairoSVG; install CairoSVG if it is not already present:
+
+```bash
+python -m pip install CairoSVG
+python agents/optimize_master_profile.py \
+  --reference-image /path/to/FS-8068_20.webp \
+  --trials 48 \
+  --seed 42
+```
+
+The harness reads the tight evaluation crop from the annotation JSON, renders
+seeded candidates from semantic notation, rasterizes each SVG, and ranks them
+using a simple weighted proxy: silhouette IoU, row/column ink projection
+similarity, and aspect-ratio similarity. Parameter values are constrained to
+the declared bounds in `master_profiles.py`. It saves candidate SVGs and
+`optimization_results.json` locally. The source image is not copied into the
+repository.
+
+This is a **ranking prototype**, not an automatic acceptance system. It does
+not measure stroke-order correctness, historical pressure, brush speed, or
+expert calligraphic quality. The generated topology is still a provisional
+semantic model; the highest-scoring candidate must be reviewed for legibility,
+structure, and style identity, and then checked on additional characters.
