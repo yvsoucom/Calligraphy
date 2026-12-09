@@ -4,11 +4,11 @@ This repository is the first domain-specific experimental implementation in the 
 
 ## Layer responsibilities
 
-- **Layer 1 — Intelligence:** dialogue records, knowledge extraction, evidence retrieval, and future research/notation agents that discover, compare and validate calligraphic knowledge.
-- **Layer 2 — Notation:** `domains/calligraphy/layer2/notation.json` defines a human-readable score vocabulary. It represents structure, rhythm and performance across five levels: stroke (笔画), character (字法), line (行气), page (章法), and whole work (全篇章法). It does not require coordinates, numeric pressure curves or device calibration.
-- **Layer 3 — Interpreter/engine:** interprets symbolic scores into machine-level timed events and, where geometry is supplied, brush trajectories and rendering instructions.
+- **Layer 1 — Intelligence:** discover, retrieve, compare, refine and validate domain knowledge. It authors evidence-backed knowledge records.
+- **Layer 2 — Notation:** define the human-readable score vocabulary and score instances. The notation in domains/calligraphy/layer2/notation.json represents structure, rhythm and performance at five levels: stroke (笔画), character (字法), line (行气), page (章法), and whole work (全篇章法). Coordinates and device calibration are not mandatory.
+- **Layer 3 — Interpretation and implementation:** consume Layer-1 knowledge and Layer-2 scores; resolve underspecified details; generate one or more machine-level performance instances. Layer 3 does not silently rewrite the source score or claim inferred details are historical facts.
 
-## CWSR's five-level structure
+## Five-level CWSR structure
 
 | Level | Chinese term | Main concern |
 |---|---|---|
@@ -18,59 +18,67 @@ This repository is the first domain-specific experimental implementation in the 
 | Page | 章法 | Relationships among lines, margins, density, blank space and page-wide movement |
 | Whole work | 全篇章法 | Overall artistic arc, opening, development, climax, resolution, inscription and seals |
 
-Each level can carry three interacting dimensions:
+Each level has three interacting dimensions: **structure** (what is written and how parts relate), **rhythm** (duration, pace, acceleration, deceleration, pause and continuity), and **performance** (gesture, brush action, dynamics, ink intention and expression).
 
-1. **Structure:** what is written and how its parts relate.
-2. **Rhythm:** duration, pace, acceleration, deceleration, pause, continuity and grouping.
-3. **Performance:** gesture, brush action, dynamics, ink intention and expression.
+The score symbols in notation.json express semantic intentions, not physical measurements. For example, ↓ indicates pressure intention, → continuity, ↗ acceleration, ∥ a held pause and ↑ lift.
 
-The visual symbol legend in `notation.json` is a first formalized vocabulary. For example, `↓` indicates pressure intention, `→` continuity, `↗` acceleration, `∥` a held pause and `↑` lift. These are score semantics, not physical measurements.
+## Layer-3 interpretation pipeline
 
-## Compile a machine notation instance
+1. **Score interpretation:** validate the script and hierarchy, parse symbolic events, and preserve score identity and constraints.
+2. **Knowledge-assisted resolution:** query the read-only knowledge adapter. Explicit score values take precedence; omitted values may be inferred from available rules.
+3. **Performer interpretation:** apply a performer profile to vary tempo, dynamics, gesture and ink semantics without changing the score's required content or constraints.
+4. **Performance instance generation:** emit ordered events, timing, inference records, provenance, unresolved fields and a reproducibility hash.
+5. **Simulation and evaluation (next implementation stage):** map semantic actions to brush trajectories, geometry, ink behavior and rendering, then evaluate score fidelity and calligraphic plausibility.
 
-From the repository root:
+The bundled knowledge and performer profiles are provisional/illustrative. They are scaffolding for the adapter and variation mechanism, not expert-validated descriptions of the five scripts or historical calligraphers. Missing rules remain unresolved and are reported. The current interpreter does not generate geometry.
 
-```bash
-python -m domains.calligraphy.layer3.cli examples/notation/shi_kaishu.source.json -o examples/notation/shi_kaishu.machine.json
-```
+## Generate multiple performances from one score
 
-This geometry compiler expands supplied stroke paths into ordered machine instructions, normalized and pixel coordinates, pressure/speed samples, brush settings, provenance and limitations.
+    from domains.calligraphy.layer3.interpretation import (
+        interpret_score, generate_performance_variants
+    )
 
-## Compile a symbolic performance score
+    score = {
+        "score_id": "dragon-kaishu-study-01",
+        "notation_version": "0.2.0",
+        "script": "kaishu",
+        "hierarchy_level": "character",
+        "content": "龍",
+        "constraints": {"preserve_character": True},
+        "events": [
+            {"symbol": "↓", "beats": 0.5},
+            {"action": "move", "symbol": "→", "beats": 1.0},
+            {"symbol": "↑", "beats": 0.25}
+        ]
+    }
 
-Layer 2 can specify rhythm without geometry. Layer 3 converts relative beats into a timed, hardware-neutral event sequence:
+    one_performance = interpret_score(score, performer_profile="restrained")
+    variants = generate_performance_variants(score)
 
-```python
-from domains.calligraphy.layer3.performance import compile_performance
+All variants retain the same source score ID and score hash, while receiving distinct performance IDs. The same score/profile/knowledge/tempo combination produces a deterministic result. Inferred values are marked in each event with their knowledge status, confidence and source records.
 
-score = {
-    "scope": "character",
-    "events": [
-        {"action": "press", "symbol": "↓", "beats": 0.5, "dynamics": "heavy"},
-        {"action": "move", "symbol": "→", "beats": 1.0, "pace": "moderate"},
-        {"action": "pause", "symbol": "∥", "beats": 0.5},
-        {"action": "lift", "symbol": "↑", "beats": 0.25}
-    ]
-}
-machine_performance = compile_performance(score, tempo_bpm=60)
-```
+Three initial computational profiles are provided: restrained, expressive and free_flowing. They are illustrative controls, not imitations of named artists.
 
-The result contains event order, relative beats, start/end times, semantic dynamics and expression intentions. A device adapter may later map these intentions to calibrated pressure, velocity, ink and brush trajectories.
+## Geometry compiler
+
+The existing geometry compiler remains available:
+
+    python -m domains.calligraphy.layer3.cli examples/notation/shi_kaishu.source.json -o examples/notation/shi_kaishu.machine.json
+
+It compiles supplied stroke paths into normalized and pixel coordinates, pressure/speed samples, brush settings, provenance and limitations. It does not infer authentic geometry from a symbolic score or an image.
 
 ## Script coverage
 
-The notation indexes five scripts—楷书、行书、草书、隶书、篆书—with shared stroke families as a cross-script vocabulary. This does **not** assume identical stroke forms or execution rules across scripts. Script-specific variants and rules must be supported by references or expert review and retain provenance.
+The notation indexes 楷书、行书、草书、隶书、篆书. Shared stroke families are a cross-script index only. Script-specific variants and rules must be supported by evidence or expert review and retain provenance.
 
 ## Tests
 
-```bash
-python -m unittest discover -s tests -v
-```
+    python -m unittest discover -s tests -v
 
 ## Current boundaries
 
-- The performance interpreter resolves symbolic timing; it is not yet a physical brush simulator.
-- The geometry compiler compiles supplied geometry; it does not infer authentic geometry from an image.
-- Dynamics and pace are semantic intentions until calibrated against a writing device or expert-recorded performance.
-- Generated or inferred knowledge must retain provenance, confidence and validation status.
-- Different performers may realize the same score differently while preserving its structural and expressive constraints.
+- Knowledge retrieval is currently a local adapter over a supplied dictionary; Layer-1 integration is an extension point.
+- Bundled action defaults are generic and provisional, not historically authoritative or script-specific.
+- Performer profiles demonstrate controlled variation; they are not validated models of real calligraphers.
+- Semantic timing and brush intentions are not yet physical simulation. Geometry, ink dynamics, rendering and device calibration remain separate implementation stages.
+- Different performances may vary only within the score's constraints; source score content and constraints are retained unchanged.
