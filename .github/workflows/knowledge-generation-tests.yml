@@ -41,7 +41,7 @@ jobs:
           )
 
           he = generate_character(
-              "門", "lishu", tradition="Han clerical-script convention",
+              "門", "lishu",
               seed=42, render=True,
               master_profile_id="he_shaoji_kong_zhou",
           )
