@@ -116,5 +116,64 @@ class NotationResearchTests(unittest.TestCase):
 
 
 
+    def test_unified_agent_routes_notation_and_creates_proposal(self):
+        from layer1_intelligence.notation_system_develop.notation_system_agent import (
+            AgentRequest, NotationSystemAgent,
+        )
+        class Provider:
+            def search(self, query):
+                return [SourceRecord(title="Exemplar", uri="https://example.org/exemplar")]
+        class Reader:
+            def read(self, source):
+                return "A source passage to inspect."
+        class Reasoner:
+            def synthesize(self, question, source_texts):
+                return {"notation_proposals": [{
+                    "title": "Add rhythm annotation",
+                    "rationale": "Represent timing variation explicitly.",
+                    "proposed_change": "Add a rhythm event token.",
+                    "validation_plan": ["schema validation", "render comparison"],
+                }]}
+        with tempfile.TemporaryDirectory() as directory:
+            request = AgentRequest(
+                instruction="Research calligraphy notation rhythm and propose improvements",
+                target_system="CWSR", evidence_store=str(Path(directory) / "evidence.jsonl"),
+            )
+            result = NotationSystemAgent(
+                providers=[Provider()], reader=Reader(), reasoning_backend=Reasoner()
+            ).run(request)
+        self.assertEqual(result.plan.task, "notation")
+        self.assertEqual(result.notation_proposals[0]["status"], "PROPOSED")
+        self.assertEqual(result.status, "COMPLETED_WITH_REVIEW_REQUIRED")
+
+    def test_unified_agent_routes_code_review(self):
+        from layer1_intelligence.notation_system_develop.notation_system_agent import (
+            AgentRequest, NotationSystemAgent,
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "module.py"
+            path.write_text("def f():\\n    return 1\\n", encoding="utf-8")
+            result = NotationSystemAgent().run(AgentRequest(
+                instruction="Review code", target_path="module.py",
+                repository_root=directory,
+            ))
+        self.assertEqual(result.plan.task, "code-review")
+        self.assertEqual(result.code_review["proposal"]["status"], "PROPOSED")
+
+    def test_unified_agent_patch_route_only_returns_diff(self):
+        from layer1_intelligence.notation_system_develop.notation_system_agent import (
+            AgentRequest, NotationSystemAgent,
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "module.py"
+            path.write_text("value = 1\\n", encoding="utf-8")
+            result = NotationSystemAgent().run(AgentRequest(
+                instruction="Draft patch", target_path="module.py",
+                replacement_text="value = 2\\n", repository_root=directory,
+            ))
+            self.assertIn("-value = 1", result.patch_draft)
+            self.assertEqual(path.read_text(encoding="utf-8"), "value = 1\\n")
+
+
 if __name__ == "__main__":
     unittest.main()
