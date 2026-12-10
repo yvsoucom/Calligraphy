@@ -1,0 +1,64 @@
+{
+  "script_id": "xingshu",
+  "name_zh": "行书",
+  "name_en": "Running script",
+  "profile_version": "0.1.0",
+  "status": "PROVISIONAL_SOURCE_SUPPORTED",
+  "overall_tendency": "A semi-cursive continuum between clearly legible forms and more fluid cursive movement; strokes may be abbreviated, connected, or linked while retaining substantial character recognizability.",
+  "stroke_realization": [
+    {
+      "id": "xingshu_lianbi",
+      "family": "compound",
+      "name_zh": "连笔与牵丝",
+      "description": "A movement may connect adjacent stroke units; distinguish an actual inked connector from an implied movement trace.",
+      "review_status": "SOURCE_SUPPORTED"
+    },
+    {
+      "id": "xingshu_jianbi",
+      "family": "compound",
+      "name_zh": "简笔与省变",
+      "description": "A stroke or component may be condensed or simplified; record the source form and the observed realization separately.",
+      "review_status": "SOURCE_SUPPORTED"
+    },
+    {
+      "id": "xingshu_heng_shu_flexible",
+      "family": [
+        "heng",
+        "shu"
+      ],
+      "name_zh": "横竖的行书化",
+      "description": "Basic directional families remain useful, but their endpoints, curvature, and continuity may be modified by running movement.",
+      "review_status": "PROVISIONAL"
+    },
+    {
+      "id": "xingshu_dian_ti_transition",
+      "family": [
+        "dian",
+        "ti"
+      ],
+      "name_zh": "点提的承接",
+      "description": "Dots and rising gestures may function as transitions into following movements; do not infer a connector unless visible or documented.",
+      "review_status": "PROVISIONAL"
+    }
+  ],
+  "connections": {
+    "within_character": "Connections and condensed strokes are common possibilities, not mandatory at every junction.",
+    "between_characters": "A connector may occur; record whether it is inked, implied, or absent."
+  },
+  "performance_focus": [
+    "movement continuity",
+    "variable tempo",
+    "selective brush lift",
+    "transition and echo",
+    "legibility-preserving abbreviation"
+  ],
+  "taxonomy_cautions": [
+    "Running script is not simply regular script written faster.",
+    "Do not classify every touching pair as a deliberate ligature; inspect the exemplar."
+  ],
+  "evidence": [
+    "met_chinese_calligraphy",
+    "aam_five_scripts_pdf",
+    "smithsonian_understanding_characters"
+  ]
+}
