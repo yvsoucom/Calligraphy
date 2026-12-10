@@ -14,9 +14,18 @@ This package is responsible for creating, editing, organizing, and validating co
 
 This package uses a notation system; it does not independently redefine that system. If authoring reveals a limitation, it may submit a documented proposal to `notation_system_develop/`. Any accepted system change must be versioned, and existing artifacts must retain the version against which they were authored.
 
-## Planned interfaces
+## Score authoring
 
-Detailed authoring models, agents, import/export workflows, and tests remain to be designed. This directory establishes the package boundary only.
+- score_authoring.py converts a provenance-bearing source score into two synchronized Layer-2 artifacts: canonical machine-readable CWSR JSON and a human-readable PDF with notation symbols.
+- JSON is authoritative. PDF is a generated view for reading, review, printing, and annotation.
+- The authoring tool validates character count, editorial grouping, and stable symbol IDs. Unknown stroke, line-layout, page-composition, and performance details remain explicitly untranscribed.
+- Default example: the 24-character main letter text of Wang Xizhi's Kuai Xue Shi Qing Tie (快雪時晴帖). The four-character recipient inscription 山陰張侯 remains separate.
+
+Run from the repository root:
+
+    python -m layer1_intelligence.notation_authoring.score_authoring
+
+Optional arguments: --input, --symbols, --output-dir, and --output-stem. The PDF renderer requires ReportLab. Both outputs are written under layer2_notation/notation_instance/scores/ by default.
 
 ## Supporting resources and extraction
 
