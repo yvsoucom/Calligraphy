@@ -1,0 +1,61 @@
+{
+  "script_id": "lishu",
+  "name_zh": "隶书",
+  "name_en": "Clerical script",
+  "profile_version": "0.1.0",
+  "status": "PROVISIONAL_SOURCE_SUPPORTED",
+  "overall_tendency": "Often horizontally expansive and comparatively flattened, with distinctive horizontal stroke shaping and characteristic flared endings in many canonical examples. Forms vary by period and stele/model.",
+  "stroke_realization": [
+    {
+      "id": "lishu_heng_bochu",
+      "family": "heng",
+      "name_zh": "蚕头雁尾式横画",
+      "description": "A horizontal may show a shaped entry and a flared or wave-like terminal treatment; this is a characteristic pattern in many examples, not a mandatory form for every horizontal.",
+      "review_status": "SOURCE_SUPPORTED"
+    },
+    {
+      "id": "lishu_shu_prominent",
+      "family": "shu",
+      "name_zh": "隶书竖画",
+      "description": "Vertical/downward strokes may carry strong visual weight and clear directional presence; exact profile depends on the exemplar.",
+      "review_status": "SOURCE_SUPPORTED"
+    },
+    {
+      "id": "lishu_pie_na_expansive",
+      "family": [
+        "pie",
+        "na"
+      ],
+      "name_zh": "隶书撇捺",
+      "description": "Diagonal strokes may contribute to the broad, horizontally balanced character silhouette; annotate actual angle and terminal form from the source.",
+      "review_status": "PROVISIONAL"
+    },
+    {
+      "id": "lishu_zhe_angular",
+      "family": "zhe",
+      "name_zh": "隶书折角",
+      "description": "Direction changes may appear comparatively angular; do not impose a single corner geometry across different clerical traditions.",
+      "review_status": "SOURCE_SUPPORTED"
+    }
+  ],
+  "connections": {
+    "within_character": "Stroke units are generally distinguishable; transitions and overlaps must be observed from the model.",
+    "between_characters": "Do not assume running/cursive ligatures as a default."
+  },
+  "performance_focus": [
+    "horizontal expansion",
+    "entry and flared finish",
+    "controlled angular turns",
+    "broad character balance",
+    "measured rhythm"
+  ],
+  "taxonomy_cautions": [
+    "The 'silkworm head and wild goose tail' label describes a recognizable pattern, not every lishu horizontal.",
+    "Different stele traditions and modern interpretations may diverge."
+  ],
+  "evidence": [
+    "met_chinese_calligraphy",
+    "aam_five_scripts_pdf",
+    "csuohio_calligraphy_scripts"
+  ]
+}
