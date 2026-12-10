@@ -1,0 +1,60 @@
+{
+  "script_id": "caoshu",
+  "name_zh": "草书",
+  "name_en": "Cursive script",
+  "profile_version": "0.1.0",
+  "status": "PROVISIONAL_SOURCE_SUPPORTED",
+  "overall_tendency": "Strong abbreviation and transformation of stroke/component forms, with continuous movement and possible links across character boundaries. Reading depends on script conventions and trained recognition.",
+  "stroke_realization": [
+    {
+      "id": "caoshu_jianhua",
+      "family": "compound",
+      "name_zh": "草书简化笔势",
+      "description": "Multiple conventional stroke or component actions may be compressed into a reduced cursive form; identify the character-specific convention before assigning a reading.",
+      "review_status": "SOURCE_SUPPORTED"
+    },
+    {
+      "id": "caoshu_lianxu",
+      "family": "compound",
+      "name_zh": "连续运笔",
+      "description": "A sequence may be executed as a continuous brush movement across normally distinct stroke units; preserve segmentation as analytical metadata, not necessarily visible breaks.",
+      "review_status": "SOURCE_SUPPORTED"
+    },
+    {
+      "id": "caoshu_lianzi",
+      "family": "compound",
+      "name_zh": "跨字连绵",
+      "description": "Movement may connect adjacent characters. Mark character boundaries independently from the continuous physical trace.",
+      "review_status": "SOURCE_SUPPORTED"
+    },
+    {
+      "id": "caoshu_jiegou_bianyi",
+      "family": "compound",
+      "name_zh": "草法结构变形",
+      "description": "Character components may be highly transformed or abbreviated under established cursive conventions; variants require character-specific reference evidence.",
+      "review_status": "SOURCE_SUPPORTED"
+    }
+  ],
+  "connections": {
+    "within_character": "Continuous and abbreviated execution is a defining possibility; logical stroke units may not correspond to separate pen lifts.",
+    "between_characters": "Cross-character linkage is possible and should be explicitly represented when observed."
+  },
+  "performance_focus": [
+    "continuous gesture",
+    "acceleration and deceleration",
+    "turning momentum",
+    "variable pressure intention",
+    "ink depletion and expressive continuity"
+  ],
+  "taxonomy_cautions": [
+    "Never generate cursive forms by arbitrarily deleting strokes from kaishu.",
+    "A cursive form must be tied to a recognized character convention or a reviewed exemplar.",
+    "Do not equate visual connectivity with a single uninterrupted physical stroke without evidence."
+  ],
+  "evidence": [
+    "met_chinese_calligraphy",
+    "aam_five_scripts_pdf",
+    "smithsonian_understanding_characters",
+    "csuohio_calligraphy_scripts"
+  ]
+}
