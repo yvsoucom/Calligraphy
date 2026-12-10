@@ -1452,3 +1452,41 @@ Obtain the museum's high-resolution image of the actual letter page (the page co
 6. Keep unobservable timing, pressure, speed, and physical brush dynamics marked unknown unless independently evidenced.
 
 No stroke transcription is claimed complete or validated by this session.
+
+
+## 2026-12-11 — User-Supplied Manuscript Image Identifies the 快雪時晴帖 Text Panel
+
+**Record type:** User-provided source image and evidence clarification.
+
+### User clarification
+
+The user supplied an image file, `wxzkuaixue.webp`, and identified the **right-hand manuscript panel** as the location of the 24-character main text of 王羲之《快雪時晴帖》. The user asked that this discussion be saved.
+
+### Image inspection
+
+- [IMPLEMENTED] Opened and inspected the uploaded 600 × 449 image.
+- [IMPLEMENTED] Confirmed that the right-hand, darker manuscript panel contains the calligraphic letter text. The separate recipient inscription `山陰張侯` is also visible in the manuscript area and remains excluded from the 24-character main-text count.
+- [OPEN] The supplied whole-leaf image is too small for reliable character-by-character stroke segmentation, stroke order, fine brush direction, or movement analysis. It is a useful locator and layout reference, not a sufficient high-resolution transcription source.
+- [OPEN] The precise four-line character mapping still requires inspection of the high-resolution manuscript image and direct recording of character positions.
+
+### Institutional source cross-check
+
+The National Palace Museum, Taipei, official collection record was checked again:
+
+- Collection record: https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P
+- The museum's transcription reads: `羲之頓首。快雪時晴。佳想安善。未果為結。力不次。王羲之頓首。山陰張侯。`
+- The record identifies the work as 行書 and offers a 1-megapixel CC0 image and a 6-megapixel CC BY 4.0 image.
+- The museum description states that the surviving work is a Tang-dynasty tracing copy and describes the original composition as four lines with 28 characters. This count includes the four-character recipient inscription `山陰張侯`; the project's 24-character main-text scope excludes that inscription.
+- Required attribution when using the 6-megapixel image: `晉王羲之快雪時晴帖 冊。國立故宮博物院，台北，CC BY 4.0 @ www.npm.gov.tw`
+
+### Decisions and status
+
+- [ACCEPTED] Treat the right-hand manuscript panel in the user-supplied image as the locator for the 24-character letter text.
+- [ACCEPTED] Keep the 24-character main text separate from the four-character recipient inscription `山陰張侯`.
+- [ACCEPTED] Use the museum's official transcription as a textual cross-check, but use the manuscript image itself for visual transcription.
+- [ACCEPTED] Preserve the distinction between the museum's 28-character total and the project's 24-character main-text scope.
+- [OPEN] Obtain or inspect the 6-megapixel image of the correct manuscript leaf before recording detailed stroke units, sequence, or brush-performance annotations.
+- [OPEN] Do not fill the score's stroke arrays or claim stroke transcription complete based only on this 600 × 449 whole-leaf image.
+- [OPEN] Once the high-resolution source is available, record the four original lines, character positions, source crops, stroke segmentation, uncertainty, and provenance in the score data and regenerate its PDF.
+
+No character-level stroke transcription or expert validation is claimed by this entry.
