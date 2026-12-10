@@ -190,7 +190,7 @@ def render_human_pdf(score: dict[str, Any], output_path: Path) -> None:
             para(phrase.get("symbols", "—"), symbol_style),
             para(phrase.get("interpretation", "Not authored."), small),
         ])
-    table = Table(rows, colWidths=[18 * mm, 30 * mm, 42 * mm, 95 * mm], repeatRows=1)
+    table = Table(rows, colWidths=[16 * mm, 24 * mm, 36 * mm, 91 * mm], repeatRows=1)
     table.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#E9E5DC")),
         ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#A9A49A")),
