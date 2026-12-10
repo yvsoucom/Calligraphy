@@ -1787,3 +1787,62 @@ The score update was committed to branch `research/three-layer-agi`. The dialogu
 - [OPEN] Do not mark the stroke inventory as complete or validated until this review is done.
 
 This update records source-supported calligraphic group information. It does not claim a complete stroke-by-stroke transcription.
+
+
+## 2026-12-11 — Separate General Stroke Knowledge from the Wang Xizhi 快雪時晴帖 Style Exemplar
+
+**Record type:** User-authorized reference-source organization and web-based knowledge retrieval.
+
+### User request
+
+The user asked to save the latest uploaded 快雪時晴帖 image under `layer1_intelligence/notation_authoring/reference_source/`, retrieve standard stroke types and character-component/stroke-order knowledge from the web, use the uploaded manuscript as a Wang Xizhi style variant, and save this discussion.
+
+### Accepted architecture
+
+- [ACCEPTED] Keep general stroke and character knowledge independent from any single calligrapher or manuscript.
+- [ACCEPTED] Store reusable basic stroke families, compound forms, character-structure features, and conventional stroke-order principles in `layer1_intelligence/notation_authoring/reference_source/standard_stroke_knowledge.json`.
+- [ACCEPTED] Store source provenance and scope in `sources.json`.
+- [ACCEPTED] Store the 快雪時晴帖 image and its metadata under `reference_source/wang_xizhi/kuai_xue_shi_qing/`.
+- [ACCEPTED] Treat the uploaded manuscript as an exemplar-specific style reference. It supplies witness-specific forms, abbreviations, joins, proportions, and visual rhythm; it does not redefine the universal stroke taxonomy.
+- [ACCEPTED] Preserve the distinction between standard-script conventions, script-specific knowledge, direct observations from the witness, knowledge-based inferences, and inferred brush-performance parameters.
+
+### Web research
+
+- [IMPLEMENTED] Retrieved the Taiwan Ministry of Education's 17 conventional stroke-order principles and its FAQ explaining accepted stroke-order variants:
+  - https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1
+  - https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=47&la=1
+- [IMPLEMENTED] Retrieved Yale University Press's introductory reference to the traditional eight basic stroke families:
+  - https://drupal.yalebooks.yale.edu/sites/default/files/files/Media/9780300057713_Bjorksten_Learn%20to%20Write%20Chinese/978030057713_Excerpt.pdf
+- [IMPLEMENTED] Retrieved Columbia University's introductory stroke and brush-movement resource:
+  - https://afe.easia.columbia.edu/special/china_1000bce_calligraphy.htm
+- [IMPLEMENTED] Retrieved the Smithsonian National Museum of Asian Art's explanation that 行書 may condense strokes and connect characters, while 草書 may abbreviate strokes more extensively:
+  - https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/lesson-plans/understanding-chinese-characters/
+- [IMPLEMENTED] Retrieved Cleveland State University Pressbooks' warning that actual calligraphic stroke order may differ from regular-script order:
+  - https://pressbooks.ulib.csuohio.edu/intro-to-chinese-calligraphy/chapter/introduction-to-scripts-skills/
+
+### Files added
+
+- [IMPLEMENTED] `layer1_intelligence/notation_authoring/reference_source/README.md`
+- [IMPLEMENTED] `layer1_intelligence/notation_authoring/reference_source/standard_stroke_knowledge.json`
+- [IMPLEMENTED] `layer1_intelligence/notation_authoring/reference_source/sources.json`
+- [IMPLEMENTED] `layer1_intelligence/notation_authoring/reference_source/wang_xizhi/kuai_xue_shi_qing/README.md`
+- [IMPLEMENTED] `layer1_intelligence/notation_authoring/reference_source/wang_xizhi/kuai_xue_shi_qing/source_metadata.json`
+
+The structured stroke baseline includes eight broad basic families, illustrative compound forms, character-structure features, conventional order principles, script adaptation cautions, and an annotation model. It is explicitly provisional and not an exhaustive expert-validated stroke dictionary.
+
+### Uploaded image status
+
+- [OPEN] The current turn's image attachment was not available as a retrievable file payload to the repository file-transfer tools. Therefore the image bytes have **not** been committed and no claim is made that the upload was saved.
+- [OPEN] Re-upload the exact image as a file attachment. Then copy it unchanged into the Wang Xizhi exemplar directory, record its exact filename, dimensions, license/attribution, and SHA-256 checksum, and commit it.
+- [ACCEPTED] Do not substitute an internet image or a previous upload for the exact current attachment without the user's authorization.
+
+### Research and transcription constraints
+
+- [ACCEPTED] Standard stroke types and conventional order are a knowledge baseline, not proof of the actual stroke sequence in 快雪時晴帖.
+- [ACCEPTED] The general rules may be used to propose candidate components and candidate order; departures in 行書/草書 must be recorded from the exemplar or reliable specialist sources.
+- [ACCEPTED] For every character occurrence, distinguish visible ink units, editorial segmentation, conventional candidate sequence, witness-specific variant, and inferred brush motion.
+- [ACCEPTED] Preserve alternative readings and uncertainty where a static image does not determine stroke boundaries or temporal order.
+- [OPEN] Build character-level component/stroke reference records for the 24 main-text occurrences and compare them with the witness after the image bytes are available.
+- [OPEN] Expert review is required before ambiguous witness-specific sequences are marked validated.
+
+This entry records the architecture and web-research framework. It does not claim that the uploaded image has been committed or that the 24-character witness transcription is complete.
