@@ -2,11 +2,11 @@
 from .research_models import CodeOptimizationProposal, EvidenceRecord, NotationChangeProposal, SourceRecord
 from .research_workflow import discover_sources, record_evidence
 from .research_agents import EvidenceSynthesizer, NotationProposalAgent, NotationResearchAgent, ResearchPlanner
-from .notation_system_agent import AgentRequest, AgentResult, NotationSystemAgent
+from .notation_system_agent import AgentPlan, AgentRequest, AgentResult, AgentRouter, NotationSystemAgent
 
 __all__ = [
     "CodeOptimizationProposal", "EvidenceRecord", "NotationChangeProposal", "SourceRecord",
     "discover_sources", "record_evidence", "EvidenceSynthesizer", "NotationProposalAgent",
     "NotationResearchAgent", "ResearchPlanner", "AgentRequest", "AgentResult",
-    "NotationSystemAgent",
+    "NotationSystemAgent", "AgentPlan", "AgentRouter",
 ]
