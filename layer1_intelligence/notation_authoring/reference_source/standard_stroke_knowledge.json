@@ -1,0 +1,279 @@
+{
+  "schema_version": "1.0.0",
+  "title": "General Chinese Calligraphy Stroke and Character Knowledge",
+  "status": "PROVISIONAL_SOURCE_SUPPORTED",
+  "scope": "Reusable reference baseline across kaishu, xingshu, caoshu, lishu, zhuanshu. Script-specific realizations must be stored separately.",
+  "basic_stroke_families": [
+    {
+      "id": "dian",
+      "name": "點",
+      "pinyin": "diǎn",
+      "family": "dot",
+      "description": "Dot-like mark; direction, shape, and finish vary by script and context."
+    },
+    {
+      "id": "heng",
+      "name": "橫",
+      "pinyin": "héng",
+      "family": "horizontal",
+      "description": "Predominantly horizontal movement; includes short, long, rising, and context-shaped variants."
+    },
+    {
+      "id": "shu",
+      "name": "竖",
+      "pinyin": "shù",
+      "family": "vertical",
+      "description": "Predominantly vertical movement; includes straight, curved, and hooked variants."
+    },
+    {
+      "id": "pie",
+      "name": "撇",
+      "pinyin": "piě",
+      "family": "left-falling",
+      "description": "Stroke moving generally down and left; length and curvature vary."
+    },
+    {
+      "id": "na",
+      "name": "捺",
+      "pinyin": "nà",
+      "family": "right-falling",
+      "description": "Stroke moving generally down and right; includes slanting and flatter forms."
+    },
+    {
+      "id": "ti",
+      "name": "提",
+      "pinyin": "tí",
+      "family": "rising",
+      "description": "Stroke rising toward the right; may also function as the finishing segment of a compound form."
+    },
+    {
+      "id": "zhe",
+      "name": "折",
+      "pinyin": "zhé",
+      "family": "turning",
+      "description": "A directional turn within a continuous stroke event."
+    },
+    {
+      "id": "gou",
+      "name": "鉤",
+      "pinyin": "gōu",
+      "family": "hook",
+      "description": "Hooked termination attached to a preceding stroke movement."
+    }
+  ],
+  "compound_stroke_patterns": [
+    {
+      "id": "hengzhe",
+      "name": "橫折",
+      "segments": [
+        "heng",
+        "zhe"
+      ]
+    },
+    {
+      "id": "hengzhegou",
+      "name": "橫折鉤",
+      "segments": [
+        "heng",
+        "zhe",
+        "gou"
+      ]
+    },
+    {
+      "id": "shuzhe",
+      "name": "豎折",
+      "segments": [
+        "shu",
+        "zhe"
+      ]
+    },
+    {
+      "id": "shuzhegou",
+      "name": "豎折鉤",
+      "segments": [
+        "shu",
+        "zhe",
+        "gou"
+      ]
+    },
+    {
+      "id": "henggou",
+      "name": "橫鉤",
+      "segments": [
+        "heng",
+        "gou"
+      ]
+    },
+    {
+      "id": "shugou",
+      "name": "豎鉤",
+      "segments": [
+        "shu",
+        "gou"
+      ]
+    },
+    {
+      "id": "hengzheti",
+      "name": "橫折提",
+      "segments": [
+        "heng",
+        "zhe",
+        "ti"
+      ]
+    },
+    {
+      "id": "shuwan",
+      "name": "豎彎",
+      "segments": [
+        "shu",
+        "zhe"
+      ]
+    },
+    {
+      "id": "shuwangou",
+      "name": "豎彎鉤",
+      "segments": [
+        "shu",
+        "zhe",
+        "gou"
+      ]
+    },
+    {
+      "id": "xiegou",
+      "name": "斜鉤",
+      "segments": [
+        "diagonal",
+        "gou"
+      ]
+    },
+    {
+      "id": "wogou",
+      "name": "臥鉤",
+      "segments": [
+        "curved-horizontal",
+        "gou"
+      ]
+    },
+    {
+      "id": "pie dian",
+      "name": "撇點",
+      "segments": [
+        "pie",
+        "dian"
+      ]
+    }
+  ],
+  "character_structure_features": [
+    "component_identity_and_radical",
+    "component_order_and_adjacency",
+    "left_right_or_top_bottom_relation",
+    "enclosure_and_internal_components",
+    "center_axis_and_balance",
+    "component_proportion",
+    "stroke_density_and_spacing",
+    "white_space_distribution",
+    "opening_closure_and_containment",
+    "script_specific_abbreviation_or_transformation"
+  ],
+  "conventional_standard_script_order_principles": [
+    {
+      "id": "left_to_right",
+      "rule": "左到右",
+      "description": "Write left-side components before right-side components."
+    },
+    {
+      "id": "top_to_bottom",
+      "rule": "上到下",
+      "description": "Write upper components before lower components."
+    },
+    {
+      "id": "horizontal_before_vertical",
+      "rule": "先橫後豎",
+      "description": "Horizontal strokes commonly precede crossing vertical strokes."
+    },
+    {
+      "id": "pie_before_na",
+      "rule": "先撇後捺",
+      "description": "Left-falling strokes commonly precede right-falling strokes."
+    },
+    {
+      "id": "outside_before_inside",
+      "rule": "先外後內",
+      "description": "Enclosing components commonly precede their interior."
+    },
+    {
+      "id": "inside_before_closing",
+      "rule": "先內後封",
+      "description": "The final closing stroke of an enclosure commonly comes after interior strokes."
+    },
+    {
+      "id": "center_before_sides",
+      "rule": "先中間後兩邊",
+      "description": "Some symmetrical forms are written center first, then side elements."
+    },
+    {
+      "id": "bottom_horizontal_last",
+      "rule": "底橫最後",
+      "description": "A bottom horizontal stroke commonly finishes the character."
+    },
+    {
+      "id": "upper_left_dot_first",
+      "rule": "左上點先",
+      "description": "Upper-left/top dots commonly precede later components."
+    },
+    {
+      "id": "upper_right_dot_last",
+      "rule": "右上點後",
+      "description": "Some upper-right or interior dots are written late."
+    }
+  ],
+  "script_adaptation": {
+    "kaishu": "Use conventional stroke identities and standard order as a baseline; preserve distinct articulation.",
+    "xingshu": "Allow context-sensitive simplification, linking, altered segmentation, and sequence variation. Verify against exemplars.",
+    "caoshu": "Allow conventionalized abbreviation and extensive consolidation; character-specific cursive forms require specialist references.",
+    "lishu": "Record clerical-specific stroke shaping and proportions, including exemplar-dependent horizontal and terminal forms.",
+    "zhuanshu": "Record seal-script-specific forms and distinguish large-seal from small-seal traditions."
+  },
+  "annotation_model": {
+    "observation_fields": [
+      "visible_ink_unit",
+      "image_region",
+      "candidate_stroke_family",
+      "observed_connection",
+      "source_sequence_if_known"
+    ],
+    "inference_fields": [
+      "candidate_component",
+      "conventional_order_reference",
+      "candidate_sequence",
+      "reasoning"
+    ],
+    "uncertainty_fields": [
+      "alternatives",
+      "confidence",
+      "review_status",
+      "unresolved_questions"
+    ],
+    "provenance_fields": [
+      "source_id",
+      "source_url",
+      "source_scope",
+      "accessed_date"
+    ]
+  },
+  "limitations": [
+    "The eight basic families are a teaching/indexing abstraction, not an exhaustive historical taxonomy.",
+    "Compound forms and terminology vary across pedagogical traditions and script systems.",
+    "General standard-script rules do not determine the exact stroke order of every character.",
+    "Calligraphic order may vary by script, hand, exemplar, character variant, and writing context.",
+    "Static images do not directly reveal every pen lift, temporal order, pressure change, or hidden brush movement."
+  ],
+  "sources": [
+    "moe_tw_stroke_order_2025",
+    "yale_basic_strokes_excerpt",
+    "columbia_asia_for_educators",
+    "smithsonian_scripts",
+    "csu_calligraphy_pressbooks"
+  ],
+  "updated": "2026-12-11"
+}
