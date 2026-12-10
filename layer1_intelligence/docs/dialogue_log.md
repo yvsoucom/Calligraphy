@@ -826,3 +826,48 @@ Extend Layer 1 `notation_system_develop` so it can discover knowledge from multi
 ### Validation boundary
 
 The initial provider interfaces and record-management code are implemented in the repository. No external web provider, LLM agent, source-page ingestion, automated code modification, test execution, or end-to-end research cycle is claimed as completed or validated.
+
+
+---
+
+## 2026-12-11 — Implement the Six-Stage Research and Optimization Workflow
+
+**Record type:** Implementation record and architecture confirmation.
+
+### User requirement
+
+Continue the previously agreed implementation roadmap automatically through the six stages and save this discussion in the existing consolidated dialogue log.
+
+### Decisions
+
+- [ACCEPTED] Implement a configurable external web-search adapter, while keeping credentials outside the repository.
+- [ACCEPTED] Add bounded source-page retrieval with HTTP(S)-only validation, redirect checks, timeouts, content-type restrictions, and maximum response size.
+- [ACCEPTED] Add research planning and orchestration interfaces that can accept multiple search providers, a document reader, a persistent evidence store, and an optional reasoning backend.
+- [ACCEPTED] Keep a deterministic no-LLM fallback that explicitly reports `NEEDS_REVIEW`; it must not invent factual synthesis.
+- [ACCEPTED] Convert reviewed reasoning output into notation-change proposals that remain `PROPOSED` until reviewed and validated.
+- [ACCEPTED] Add read-only Python code-review heuristics and unified-diff patch drafting. These functions must not write or silently modify production source files.
+- [ACCEPTED] Add a CLI for local-catalog/web discovery and evidence-recording research runs.
+- [ACCEPTED] Preserve the distinction between implementation and validation. No test or end-to-end success may be claimed without actual execution.
+
+### Six-stage implementation record
+
+- [IMPLEMENTED] **1. Web discovery:** configurable Brave Search API adapter using `BRAVE_SEARCH_API_KEY`; no hard-coded token.
+- [IMPLEMENTED] **2. Source reading:** bounded public HTML/plain-text reader, redirect validation, URL checks, timeout and byte limits.
+- [IMPLEMENTED] **3. Agent orchestration:** research planner, research agent, pluggable reasoning-backend protocol, and report structure.
+- [IMPLEMENTED] **4. Evidence synthesis/proposals:** evidence is recorded with source provenance; optional reasoning output can be converted into explicit notation proposals. The default fallback does not generate claims.
+- [IMPLEMENTED] **5. Code review/patch proposals:** lightweight AST review and unified-diff generation, with no automatic source write.
+- [IMPLEMENTED] **6. CLI, tests, documentation:** add a command-line entry point, extend unit tests, document setup and safety boundaries, and append this record.
+
+### Open work and limitations
+
+- [OPEN] Configure a valid Brave API key and verify live web requests in the user's environment.
+- [OPEN] Connect a real reasoning/LLM backend; no provider credentials or model dependency are assumed.
+- [OPEN] Add scholarly and museum APIs, PDF/image/OCR ingestion, licensing review, and source-quality scoring.
+- [OPEN] Add domain-specific notation schema, five-script, score compatibility, and Layer-3 rendering tests.
+- [OPEN] Execute the newly added and full repository test suites in a real project environment.
+
+### Validation status
+
+- [IMPLEMENTED] Source files, CLI, documentation, and test cases have been committed to the feature branch.
+- [OPEN] Tests have not been executed by this GitHub editing workflow. The web adapter has not been live-tested because no API key was supplied.
+- [ACCEPTED] No patch is automatically applied to application source code, and no Layer-2 canonical notation specification is silently replaced.
