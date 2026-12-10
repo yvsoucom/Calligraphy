@@ -1233,3 +1233,53 @@ Optional flags: --input, --symbols, --output-dir, and --output-stem.
 - [OPEN] Add automated unit tests and PDF visual regression checks.
 
 No PDF runtime-generation or visual inspection is claimed until the command is run in the user's local checkout.
+
+
+## 2026-12-11 — Separate Score Symbol Generation from General Score Authoring
+
+**Record type:** User-authorized module rename, authoring workflow addition, and architecture decision.
+
+### User requirement
+
+The user requested renaming the existing `score_authoring.py` module to `score_symbol.py`, adding a new `score_authoring.py` workflow that takes these two Layer-2 files as references:
+
+- `layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.json`
+- `layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.pdf`
+
+The user also requested that this discussion be saved.
+
+### Accepted separation of responsibilities
+
+- [ACCEPTED] `score_symbol.py` is the focused generator for the existing Wang Xizhi 24-character 快雪時晴帖 symbol-score example.
+- [ACCEPTED] `score_authoring.py` is the general reference-based authoring workflow, beginning with the Shu Dao raw-score pair.
+- [ACCEPTED] Keep the raw Shu Dao JSON and PDF unchanged as source references. Write authoring outputs into a separate `authored_shu_dao_score1/` directory.
+- [ACCEPTED] JSON is the machine-readable source snapshot and provenance record; the generated PDF is a human-readable review copy.
+- [ACCEPTED] Preserve the raw JSON as an unreviewed source snapshot. Record paths and SHA-256 hashes for both reference files.
+- [ACCEPTED] The PDF is a visual reference for human inspection. The authoring script checks that it exists and records its hash, but does not parse it or claim visual verification.
+- [ACCEPTED] Do not automatically promote source claims about attribution, stroke order, structure, line layout, rhythm, materials, or performance to validated facts. Require comparison with the source PDF/image and domain review.
+
+### Implementation record
+
+- [IMPLEMENTED] Rename the Wang Xizhi-specific module to `layer1_intelligence/notation_authoring/score_symbol.py`.
+- [IMPLEMENTED] Add a new `layer1_intelligence/notation_authoring/score_authoring.py` that reads the Shu Dao JSON/PDF references, checks basic JSON structure, summarizes recorded lines/characters/strokes, and creates a separate provenance-aware authoring package.
+- [IMPLEMENTED] Set default output directory to `layer2_notation/notation_instance/shu_dao_score/authored_shu_dao_score1/`.
+- [IMPLEMENTED] Generate a JSON package retaining the complete source JSON snapshot and a PDF review copy with recorded character/stroke counts and review cautions.
+- [IMPLEMENTED] Update the Layer-1 notation-authoring README with both module responsibilities and commands.
+- [IMPLEMENTED] Save this discussion in the consolidated dialogue log.
+
+### Commands
+
+    python -m layer1_intelligence.notation_authoring.score_symbol
+    python -m layer1_intelligence.notation_authoring.score_authoring
+
+The general authoring workflow also accepts `--source-json`, `--source-pdf`, `--output-dir`, and `--output-stem`.
+
+### Validation status and limitations
+
+- [IMPLEMENTED] Confirm the referenced raw JSON exists and contains two line records and four character records (永、和、九、年) with recorded stroke annotations.
+- [IMPLEMENTED] Confirm the referenced PDF exists in the same source directory and can be retrieved as a binary file.
+- [OPEN] Run both Python modules in the local checkout with ReportLab installed.
+- [OPEN] Visually compare the raw JSON annotations against `shu_dao_score.pdf`; no such comparison is claimed here.
+- [OPEN] Review source claims and annotations with calligraphy-domain evidence before marking any part validated or registering the resulting notation instance.
+
+No runtime test execution, PDF rendering inspection, historical verification, or formal registration is claimed by this record.
