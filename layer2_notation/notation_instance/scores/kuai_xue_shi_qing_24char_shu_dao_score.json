@@ -88,6 +88,28 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "complex upper 羊-like component with lower 戈-related structure",
+            "candidate_stroke_families": [
+              "horizontal",
+              "vertical",
+              "dot",
+              "left-falling",
+              "right-falling",
+              "turning and hook"
+            ],
+            "conventional_sequence_note": "Repeated character occurrence; do not copy the first occurrence's form or sequence.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -118,6 +140,25 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "single flowing component",
+            "candidate_stroke_families": [
+              "dot",
+              "horizontal-turning/left-falling",
+              "sweeping right-falling"
+            ],
+            "conventional_sequence_note": "Repeated character may be written differently; compare this occurrence independently with index 2.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -148,6 +189,28 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "屯-related left component + 頁-related right component",
+            "candidate_stroke_families": [
+              "horizontal",
+              "vertical",
+              "turning",
+              "hook",
+              "dot",
+              "left-falling"
+            ],
+            "conventional_sequence_note": "Repeated occurrence; compare independently with index 3.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -178,6 +241,26 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "upper 丷-like marks + 自-related lower enclosure",
+            "candidate_stroke_families": [
+              "dot",
+              "horizontal",
+              "vertical",
+              "left-falling"
+            ],
+            "conventional_sequence_note": "Repeated occurrence; compare independently with index 4.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -208,6 +291,28 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "忄-related left component + 夬-related right component",
+            "candidate_stroke_families": [
+              "dot",
+              "vertical",
+              "horizontal",
+              "turning-hook",
+              "left-falling",
+              "right-falling"
+            ],
+            "conventional_sequence_note": "The heart-side dots/vertical may be linked or abbreviated in 行書; inspect the witness.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -238,6 +343,27 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "雨-related upper component + 彐-related lower component",
+            "candidate_stroke_families": [
+              "dot",
+              "horizontal",
+              "vertical",
+              "turning",
+              "hook"
+            ],
+            "conventional_sequence_note": "The compact upper rain component may be highly abbreviated; do not count visible dots mechanically.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -268,6 +394,27 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "日-related left component + 寺-related right component",
+            "candidate_stroke_families": [
+              "horizontal",
+              "vertical",
+              "turning",
+              "dot",
+              "hook"
+            ],
+            "conventional_sequence_note": "Component sequence is conventional reference only; script-specific joining remains open.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -298,6 +445,27 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "日-related left component + 青-related right component",
+            "candidate_stroke_families": [
+              "horizontal",
+              "vertical",
+              "dot",
+              "left-falling",
+              "turning"
+            ],
+            "conventional_sequence_note": "The right component may be compressed in 行書; exact internal event segmentation remains open.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -328,6 +496,26 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "亻-related left component + 圭-related right component",
+            "candidate_stroke_families": [
+              "left-falling",
+              "vertical",
+              "horizontal",
+              "vertical"
+            ],
+            "conventional_sequence_note": "The two 土-like units may be compressed or linked; compare against the source form.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -358,6 +546,27 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "相-related upper component + 心-related lower component",
+            "candidate_stroke_families": [
+              "horizontal",
+              "vertical",
+              "left-falling",
+              "dot",
+              "hook"
+            ],
+            "conventional_sequence_note": "The lower 心 is especially susceptible to running-script simplification and linking.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -388,6 +597,27 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "宀-related upper component + 女-related lower component",
+            "candidate_stroke_families": [
+              "dot",
+              "horizontal-turning",
+              "left-falling",
+              "horizontal",
+              "turning"
+            ],
+            "conventional_sequence_note": "The roof and 女 components are a structural guide, not a witness stroke-order transcription.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -418,6 +648,27 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "羊-related upper component + 言-related lower component",
+            "candidate_stroke_families": [
+              "dot",
+              "horizontal",
+              "vertical",
+              "left-falling",
+              "turning"
+            ],
+            "conventional_sequence_note": "Complex component compression is possible; verify the visible exemplar before segmentation.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -448,6 +699,26 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "crossed horizontal strokes + central vertical + lower spreading strokes",
+            "candidate_stroke_families": [
+              "horizontal",
+              "vertical",
+              "left-falling",
+              "right-falling"
+            ],
+            "conventional_sequence_note": "The relative order of horizontal/vertical actions can differ in 行書; do not assume 楷書 order.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -478,6 +749,27 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "田-related upper enclosure + 木-related lower component",
+            "candidate_stroke_families": [
+              "horizontal",
+              "vertical",
+              "turning",
+              "left-falling",
+              "right-falling"
+            ],
+            "conventional_sequence_note": "The enclosing upper form and lower 木 may be connected or compressed.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -508,6 +800,28 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "complex conventional component; multiple historical/printed analyses exist",
+            "candidate_stroke_families": [
+              "dot",
+              "turning",
+              "hook",
+              "horizontal",
+              "left-falling",
+              "right-falling"
+            ],
+            "conventional_sequence_note": "Do not impose a modern component decomposition on the manuscript without paleographic review.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -538,6 +852,28 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "糸-related left component + 吉-related right component",
+            "candidate_stroke_families": [
+              "dot",
+              "left-falling",
+              "turning",
+              "horizontal",
+              "vertical",
+              "hook"
+            ],
+            "conventional_sequence_note": "The 糸 component and right-side 吉 may be compressed; stroke count is not inferred.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -568,6 +904,25 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "single component",
+            "candidate_stroke_families": [
+              "horizontal-turning",
+              "hook",
+              "left-falling"
+            ],
+            "conventional_sequence_note": "The visible cursive form may merge the turn and hook into a continuous movement.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -598,6 +953,26 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "single component",
+            "candidate_stroke_families": [
+              "horizontal",
+              "left-falling",
+              "vertical",
+              "dot"
+            ],
+            "conventional_sequence_note": "The order of the final strokes may be adapted in running script.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -628,6 +1003,27 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "冫-related left component + 欠-related right component",
+            "candidate_stroke_families": [
+              "dot",
+              "lift",
+              "left-falling",
+              "turning",
+              "right-falling"
+            ],
+            "conventional_sequence_note": "The two ice dots and 欠 component may be abbreviated or connected.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -658,6 +1054,24 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "three horizontal strokes + one vertical stroke",
+            "candidate_stroke_families": [
+              "horizontal",
+              "vertical"
+            ],
+            "conventional_sequence_note": "Running-script sequence may differ from the regular-script sequence; the cited textbook documents such reversals in examples.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -688,6 +1102,28 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "complex upper 羊-like component with lower 戈-related structure",
+            "candidate_stroke_families": [
+              "horizontal",
+              "vertical",
+              "dot",
+              "left-falling",
+              "right-falling",
+              "turning and hook"
+            ],
+            "conventional_sequence_note": "Repeated character occurrence; do not copy the first occurrence's form or sequence.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -718,6 +1154,25 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "single flowing component",
+            "candidate_stroke_families": [
+              "dot",
+              "horizontal-turning/left-falling",
+              "sweeping right-falling"
+            ],
+            "conventional_sequence_note": "Repeated character may be written differently; compare this occurrence independently with index 2.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -748,6 +1203,28 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "屯-related left component + 頁-related right component",
+            "candidate_stroke_families": [
+              "horizontal",
+              "vertical",
+              "turning",
+              "hook",
+              "dot",
+              "left-falling"
+            ],
+            "conventional_sequence_note": "Repeated occurrence; compare independently with index 3.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         },
         {
@@ -778,6 +1255,26 @@
             "character_structure": "not_transcribed",
             "rhythm": "not_transcribed",
             "performance": "not_transcribed"
+          },
+          "knowledge_guided_stroke_analysis": {
+            "status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+            "script": "行書",
+            "component_reference": "upper 丷-like marks + 自-related lower enclosure",
+            "candidate_stroke_families": [
+              "dot",
+              "horizontal",
+              "vertical",
+              "left-falling"
+            ],
+            "conventional_sequence_note": "Repeated occurrence; compare independently with index 4.",
+            "source_witness_observation": "visual_form_present_in_uploaded_1280x958_whole_leaf_image; fine stroke segmentation not yet established",
+            "sequence_status": "NOT_TRANSCRIBED_FROM_WITNESS",
+            "confidence": "low_to_moderate; structural reference only",
+            "provenance": [
+              "Uploaded source image: 1280px-晉王羲之快雪時晴帖.webp (1280x958), right-hand manuscript panel",
+              "Chinese Writing and Calligraphy, chapter on Running and Cursive Styles, pp. 143-144",
+              "National Palace Museum, Taipei, object record and transcription"
+            ]
           }
         }
       ]
@@ -785,7 +1282,7 @@
   ],
   "score_metadata": {
     "score_id": "kuai-xue-shi-qing-24char-shu-dao-format",
-    "score_version": "0.1.0",
+    "score_version": "0.2.0",
     "notation_format": "legacy Shu Dao score JSON structure",
     "reference_schema": "layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.json",
     "reference_role": "schema and authoring-rule reference only",
@@ -842,7 +1339,12 @@
       "Do not copy the Shu Dao example's characters, paper, brush, ink, rhythm, or performance values as facts about 快雪時晴帖.",
       "Editorial phrase groups are not historical line breaks.",
       "Do not invent stroke order, stroke geometry, character structure, page layout, rhythm, pressure, speed, ink behavior, or performance.",
-      "Populate stroke and performance fields only after evidence-backed transcription from the source witness."
-    ]
+      "Populate stroke and performance fields only after evidence-backed transcription from the source witness.",
+      "Knowledge-guided component and stroke-family references may support interpretation but must not be presented as observed manuscript strokes.",
+      "Do not derive the witness's 行書 stroke order directly from 楷書 stroke order; running-script sequence, consolidation, and linking may differ.",
+      "Repeated occurrences of the same character must be inspected independently because running-script forms can vary within one work."
+    ],
+    "knowledge_guided_annotation_status": "PROVISIONAL_KNOWLEDGE_GUIDED_REFERENCE",
+    "knowledge_guided_annotation_note": "Added component-level structural references and candidate stroke-family categories for all 24 main-text character occurrences. These are research aids, not observed stroke segmentation, exact stroke counts, or validated running-script stroke order. Existing strokes arrays remain empty until direct witness transcription."
   }
 }
