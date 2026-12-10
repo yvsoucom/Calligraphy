@@ -85,8 +85,6 @@ class NotationResearchTests(unittest.TestCase):
         self.assertEqual(proposal.validation_results, ["unit test passed"])
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
     def test_research_agent_records_inspected_source(self):
@@ -115,3 +113,8 @@ if __name__ == "__main__":
         from layer1_intelligence.notation_system_develop.source_adapters import _validate_public_url
         with self.assertRaises(ValueError):
             _validate_public_url("http://127.0.0.1/private")
+
+
+
+if __name__ == "__main__":
+    unittest.main()
