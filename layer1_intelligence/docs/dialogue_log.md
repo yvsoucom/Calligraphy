@@ -1846,3 +1846,37 @@ The structured stroke baseline includes eight broad basic families, illustrative
 - [OPEN] Expert review is required before ambiguous witness-specific sequences are marked validated.
 
 This entry records the architecture and web-research framework. It does not claim that the uploaded image has been committed or that the 24-character witness transcription is complete.
+
+
+## 2026-12-11 — Retrieve Standard Stroke Data for the 快雪時晴帖 Characters
+
+**User request:** While waiting for the image-upload limit to reset, retrieve web-based standard stroke types and orders for all characters in the 24-character main text, place the material under Layer 1 notation-authoring reference sources, and save this discussion.
+
+### Research findings
+
+- [IMPLEMENTED] Identified the upstream Make Me a Hanzi dataset: https://github.com/skishore/makemeahanzi
+  - `graphics.txt` contains per-character stroke outlines and median paths in source order for more than 9,000 simplified and traditional characters.
+  - `dictionary.txt` contains character decomposition and component information.
+  - The two files have different license terms: graphics under the Arphic Public License; dictionary under LGPL-3.0-or-later with applicable Unihan notices.
+- [IMPLEMENTED] Confirmed from Hanzi Writer documentation that its stroke-order data derives from Make Me a Hanzi: https://github.com/chanind/hanzi-writer
+- [IMPLEMENTED] Confirmed that the graphics dataset supplies stroke geometry and sequence, not necessarily semantic stroke names such as 橫、豎、撇、捺. Semantic stroke-type labels must be classified separately and reviewed.
+- [IMPLEMENTED] Confirmed the official National Palace Museum text and classification for 快雪時晴帖: https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P
+
+### Files added
+
+- [IMPLEMENTED] `layer1_intelligence/notation_authoring/reference_source/character_stroke_data/README.md`
+- [IMPLEMENTED] `layer1_intelligence/notation_authoring/reference_source/character_stroke_data/kuai_xue_shi_qing_character_manifest.json`
+- [IMPLEMENTED] `layer1_intelligence/notation_authoring/reference_source/character_stroke_data/extract_make_me_a_hanzi.py`
+
+The manifest records all 24 character occurrences and the unique-character set. The extraction script will read the upstream JSONL datasets and produce each character's stroke geometry, median paths, standard dataset order, and available component decomposition. It explicitly leaves semantic stroke types unclassified for a separate review step.
+
+### Important status and limitations
+
+- [IMPLEMENTED] Created a reproducible extraction pipeline and character manifest.
+- [OPEN] The full upstream `graphics.txt` and `dictionary.txt` have not yet been downloaded and processed in this session. Therefore no claim is made that all 24 characters' stroke arrays have already been retrieved.
+- [OPEN] Check coverage for rare/traditional characters such as 羲 and 頓; missing entries must be reported, not substituted.
+- [ACCEPTED] Dataset stroke order is a conventional/font-derived baseline, not the actual historical sequence in the Wang Xizhi witness.
+- [ACCEPTED] Semantic stroke-family names require separate classification from geometry; character decomposition and stroke-to-component mapping require dictionary evidence.
+- [ACCEPTED] The uploaded image remains pending re-upload because the current upload quota is exhausted. When available, preserve its exact bytes in `reference_source/wang_xizhi/kuai_xue_shi_qing/` and analyze it as the witness-specific style variant.
+
+This discussion and implementation status are recorded here. No image upload, full dataset extraction, or witness transcription is claimed complete.
