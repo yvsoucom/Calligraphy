@@ -1490,3 +1490,39 @@ The National Palace Museum, Taipei, official collection record was checked again
 - [OPEN] Once the high-resolution source is available, record the four original lines, character positions, source crops, stroke segmentation, uncertainty, and provenance in the score data and regenerate its PDF.
 
 No character-level stroke transcription or expert validation is claimed by this entry.
+
+
+## 2026-12-11 — Alternative High-Resolution Sources for 快雪時晴帖
+
+**Record type:** User request for alternative source access and source comparison.
+
+### User requirement
+
+The user reported being unable to download the National Palace Museum's 6-megapixel image and asked for other candidate sources for the 24-character 快雪時晴帖 transcription. The user also requested that this discussion be saved.
+
+### Alternative source located
+
+- Wikimedia Commons file page: https://commons.wikimedia.org/wiki/File:晉王羲之快雪時晴帖.png
+- The file page reports an original PNG image of 2,831 × 2,119 pixels (about 13 MB), and identifies the subject as *Timely Clearing after Snowfall*, after Wang Xizhi. It is marked CC0 on the file page.
+- This is the preferred alternative to try first because it is a single image, larger than the user's uploaded 600 × 449 whole-leaf locator image, and directly identified as the 快雪時晴帖.
+- Wikimedia Commons album PDF: https://commons.wikimedia.org/wiki/File:NPM-故書000141_晉王羲之快雪時晴帖_冊.pdf
+- The PDF file page reports a 66-page PDF containing 20 original-resolution images obtained from the National Palace Museum's IIIF Image API, together with metadata. This is a secondary access route if the single PNG cannot be downloaded or if the correct leaf must be selected from the album.
+- National Palace Museum official collection record remains the institutional reference: https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P
+
+### Decisions and source hierarchy
+
+- [ACCEPTED] Try the 2,831 × 2,119 Wikimedia Commons PNG as the next candidate for direct visual transcription.
+- [ACCEPTED] If needed, use the Commons 66-page album PDF to locate the relevant original-resolution leaf image; verify the page/leaf before transcribing.
+- [ACCEPTED] Retain the National Palace Museum record as the institutional catalog and textual authority.
+- [ACCEPTED] Record the source actually used, its dimensions, license/attribution, and image/page/crop references in the project.
+- [ACCEPTED] Do not treat a secondary reproduction or a whole-album cover/decorative leaf as the manuscript page. Confirm that the image shows the same right-hand manuscript panel containing the letter text and the separate inscription 山陰張侯.
+- [ACCEPTED] If using the Commons PNG, preserve the CC0 information shown on its file page and cite the museum catalog as the institutional object record. If using the museum-derived PDF, preserve the National Palace Museum CC BY 4.0 attribution stated on that PDF's file page.
+- [OPEN] Download and visually inspect the candidate image/PDF in the working environment.
+- [OPEN] Confirm whether the candidate provides enough detail for individual character crops and stroke segmentation.
+- [OPEN] No character-level stroke transcription is claimed complete by this source-search discussion.
+
+### Source references checked
+
+- Wikimedia Commons single-image file page: https://commons.wikimedia.org/wiki/File:晉王羲之快雪時晴帖.png
+- Wikimedia Commons museum-derived album PDF: https://commons.wikimedia.org/wiki/File:NPM-故書000141_晉王羲之快雪時晴帖_冊.pdf
+- National Palace Museum collection record: https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P
