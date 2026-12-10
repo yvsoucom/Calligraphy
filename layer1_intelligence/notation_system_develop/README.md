@@ -68,11 +68,33 @@ class MyWebSearchProvider:
 - [IMPLEMENTED] Provider interfaces and local catalog discovery.
 - [IMPLEMENTED] De-duplicated multi-provider discovery and append-only JSONL evidence recording.
 - [IMPLEMENTED] Explicit review/acceptance and implementation/validation gates.
-- [OPEN] Concrete web-search and page-reading adapters.
-- [OPEN] Scholarly and museum-source adapters, document/PDF/image ingestion, OCR/transcription, and source licensing checks.
-- [OPEN] LLM/reasoning-agent orchestration for question decomposition, evidence synthesis, alternative comparison, and code review.
-- [OPEN] Automated schema, regression, cross-script, and rendering validation.
-- [OPEN] Versioned notation-spec publishing and a proposal dashboard/CLI.
+- [IMPLEMENTED] Configurable Brave Search adapter using BRAVE_SEARCH_API_KEY; no credential is stored in the repository.
+- [IMPLEMENTED] Bounded HTTP(S) HTML/plain-text reader with URL checks, redirect validation, timeouts, content-type checks, and byte limits.
+- [IMPLEMENTED] Research planner, orchestration agent, evidence synthesizer interface, and notation proposal generator.
+- [IMPLEMENTED] Read-only Python heuristic review and unified-diff patch drafting; no source file is changed by these tools.
+- [IMPLEMENTED] CLI for local/web source search and research/evidence recording.
+- [OPEN] Connect a production reasoning backend; the default synthesizer intentionally does not invent factual claims.
+- [OPEN] Scholarly/museum APIs, PDF/image ingestion, OCR/transcription, and license-policy automation.
+- [OPEN] Automated schema, regression, cross-script, rendering validation, and versioned notation-spec publishing.
+
+## Web search and source reading
+
+Set `BRAVE_SEARCH_API_KEY` in the shell environment, then run:
+
+```bash
+python -m layer1_intelligence.notation_system_develop.cli search "Wang Xizhi running script" --web
+python -m layer1_intelligence.notation_system_develop.cli research "Compare running-script stroke rhythm in selected exemplars" --web
+```
+
+The CLI also searches the committed local five-script catalog when it exists. Research evidence is appended to `research_data/evidence.jsonl`. Web retrieval is bounded and rejects non-public destinations; it is not a guarantee that a source is trustworthy, licensed for reuse, or historically authoritative.
+
+## Research agents and code proposals
+
+`NotationResearchAgent` orchestrates provider discovery, bounded source reading, provenance-aware evidence recording, and synthesis. An application may inject a `ReasoningBackend`; without one, the default synthesis explicitly returns `NEEDS_REVIEW` and does not manufacture claims. `NotationProposalAgent` converts reviewed synthesis output into unaccepted proposals.
+
+`review_python_file` performs limited AST heuristics. `create_patch_draft` creates a unified diff string only. Neither tool writes source files. Apply a patch only through a separately reviewed, explicit workflow, then run tests and record the actual results.
+
+`IMPLEMENTED` means code exists; it does not mean the full workflow has been validated.
 
 ## Existing symbolic score development
 
