@@ -1,0 +1,213 @@
+{
+  "schema_version": "1.0.0",
+  "work": "快雪時晴帖",
+  "main_text": "羲之頓首快雪時晴佳想安善未果為結力不次王羲之頓首",
+  "recipient_inscription": "山陰張侯",
+  "occurrences": [
+    {
+      "index": 1,
+      "character": "羲",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 2,
+      "character": "之",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 3,
+      "character": "頓",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 4,
+      "character": "首",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 5,
+      "character": "快",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 6,
+      "character": "雪",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 7,
+      "character": "時",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 8,
+      "character": "晴",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 9,
+      "character": "佳",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 10,
+      "character": "想",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 11,
+      "character": "安",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 12,
+      "character": "善",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 13,
+      "character": "未",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 14,
+      "character": "果",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 15,
+      "character": "為",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 16,
+      "character": "結",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 17,
+      "character": "力",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 18,
+      "character": "不",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 19,
+      "character": "次",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    },
+    {
+      "index": 20,
+      "character": "王",
+      "occurrence": 1,
+      "standard_data_status": "TO_BE_EXTRACTED",
+      "witness_variant_status": "PENDING_MANUSCRIPT_IMAGE",
+      "notes": "Standard dataset sequence is a baseline only; not the historical Wang Xizhi sequence."
+    }
+  ],
+  "unique_characters": [
+    "羲",
+    "之",
+    "頓",
+    "首",
+    "快",
+    "雪",
+    "時",
+    "晴",
+    "佳",
+    "想",
+    "安",
+    "善",
+    "未",
+    "果",
+    "為",
+    "結",
+    "力",
+    "不",
+    "次",
+    "王"
+  ],
+  "data_source": {
+    "project": "Make Me a Hanzi",
+    "repository": "https://github.com/skishore/makemeahanzi",
+    "files": [
+      "graphics.txt",
+      "dictionary.txt"
+    ],
+    "graphics_scope": "Per-character stroke vector outlines and median paths in conventional writing order.",
+    "dictionary_scope": "Character decomposition and component-to-stroke mapping; separate license terms apply.",
+    "graphics_license": "Arphic Public License (ARPHICPL.TXT)",
+    "dictionary_license": "LGPL-3.0-or-later with applicable Unihan notices",
+    "caveat": "The graphic dataset supplies stroke geometry/order but generally does not provide semantic stroke-family labels such as 橫/豎/撇/捺. Those labels require a separate classification step. Coverage for rare or historical characters must be checked individually."
+  },
+  "policy": [
+    "Extract each exact traditional character separately; do not silently substitute simplified forms.",
+    "Preserve source stroke index as the dataset's baseline order.",
+    "Derive candidate stroke-family labels from geometry only as inferred annotations, never as source-provided labels.",
+    "Character decomposition and component stroke membership must be traced to dictionary data and its own license.",
+    "Keep Wang Xizhi witness-specific forms and sequence in a separate layer; do not overwrite the standard baseline.",
+    "Mark missing characters as unavailable rather than guessing."
+  ],
+  "status": "MANIFEST_CREATED_DATA_EXTRACTION_PENDING",
+  "updated": "2026-12-11"
+}
