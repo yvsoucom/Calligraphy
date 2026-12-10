@@ -1,0 +1,67 @@
+{
+  "script_id": "kaishu",
+  "name_zh": "楷书",
+  "name_en": "Regular script",
+  "profile_version": "0.1.0",
+  "status": "PROVISIONAL_SOURCE_SUPPORTED",
+  "overall_tendency": "Clearly articulated, individually legible strokes integrated into a balanced character structure. Treat this as a broad script tendency, not a rigid execution template.",
+  "stroke_realization": [
+    {
+      "id": "kaishu_dian_articulated",
+      "family": "dian",
+      "name_zh": "楷书点的起收",
+      "description": "A dot is treated as a deliberately shaped, self-contained stroke; its entry, body, and finish may be visibly differentiated.",
+      "review_status": "SOURCE_SUPPORTED"
+    },
+    {
+      "id": "kaishu_heng_shu_clear",
+      "family": [
+        "heng",
+        "shu"
+      ],
+      "name_zh": "楷书横竖分明",
+      "description": "Horizontal and vertical strokes are generally clearly articulated, with controlled direction and distinct endpoints.",
+      "review_status": "SOURCE_SUPPORTED"
+    },
+    {
+      "id": "kaishu_pie_na_controlled",
+      "family": [
+        "pie",
+        "na"
+      ],
+      "name_zh": "楷书撇捺",
+      "description": "Falling strokes are modeled as distinct directional gestures with controlled taper or finish; exact form depends on exemplar and school.",
+      "review_status": "PROVISIONAL"
+    },
+    {
+      "id": "kaishu_zhe_gou_articulated",
+      "family": [
+        "zhe",
+        "gou"
+      ],
+      "name_zh": "楷书折钩",
+      "description": "Turns and hooks are explicit changes of direction or terminal gestures, represented as ordered sub-actions where needed.",
+      "review_status": "PROVISIONAL"
+    }
+  ],
+  "connections": {
+    "within_character": "Usually preserve clearly identifiable stroke units; local joins or implied continuity are exemplar-dependent.",
+    "between_characters": "Do not assume cursive-style ligatures."
+  },
+  "performance_focus": [
+    "entry",
+    "press-and-lift modulation",
+    "turning",
+    "stroke completion",
+    "balanced spacing"
+  ],
+  "taxonomy_cautions": [
+    "Do not force one universal stroke count or one fixed brush sequence for every kaishu exemplar.",
+    "Specific dot, horizontal, vertical, hook, and compound forms need exemplar-level annotation."
+  ],
+  "evidence": [
+    "met_chinese_calligraphy",
+    "aam_five_scripts_pdf",
+    "smithsonian_understanding_characters"
+  ]
+}
