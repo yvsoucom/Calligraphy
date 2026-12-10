@@ -62,6 +62,8 @@ class NotationChangeProposal:
     compatibility_impact: str = "unknown"
     validation_plan: List[str] = field(default_factory=list)
     status: str = "PROPOSED"
+    reviewer: str = ""
+    validation_results: List[str] = field(default_factory=list)
     proposal_id: str = field(default_factory=lambda: str(uuid4()))
     created_at: str = field(default_factory=utc_now)
 
@@ -84,6 +86,7 @@ class CodeOptimizationProposal:
     tests_required: List[str] = field(default_factory=list)
     risk: str = "unknown"
     status: str = "PROPOSED"
+    validation_results: List[str] = field(default_factory=list)
     proposal_id: str = field(default_factory=lambda: str(uuid4()))
     created_at: str = field(default_factory=utc_now)
 

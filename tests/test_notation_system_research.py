@@ -1,0 +1,89 @@
+# Copyright (c) 2025-2026 Lican Huang
+# Licensed under the MIT License.
+# See the LICENSE file in the project root for details.
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from layer1_intelligence.notation_system_develop.optimization import (
+    accept_notation_proposal, mark_code_implemented, mark_code_validated,
+    review_code_optimization,
+)
+from layer1_intelligence.notation_system_develop.research_models import (
+    CodeOptimizationProposal, NotationChangeProposal, SourceRecord,
+)
+from layer1_intelligence.notation_system_develop.research_workflow import (
+    JsonlResearchStore, discover_sources, record_evidence,
+)
+from layer1_intelligence.notation_system_develop.source_adapters import LocalCatalogSearch
+
+
+class StaticProvider:
+    def __init__(self, sources):
+        self.sources = sources
+
+    def search(self, query):
+        return self.sources
+
+
+class NotationResearchTests(unittest.TestCase):
+    def test_local_catalog_search(self):
+        with tempfile.TemporaryDirectory() as directory:
+            catalog = Path(directory) / "catalog.json"
+            catalog.write_text(json.dumps({"scripts": {"xingshu": {
+                "name_zh": "行書", "reference_works": [{
+                    "title": "Timely Clearing after Snowfall",
+                    "artist": "Wang Xizhi", "institution": "Museum",
+                    "url": "https://example.org/work",
+                    "evidence_scope": "running-script exemplar",
+                }]
+            }}}), encoding="utf-8")
+            results = LocalCatalogSearch(str(catalog)).search("Wang Xizhi")
+            self.assertEqual(len(results), 1)
+            self.assertEqual(results[0].metadata["script"], "xingshu")
+
+    def test_discovery_deduplicates_sources(self):
+        source = SourceRecord(title="Work", uri="https://example.org/work")
+        found = discover_sources("work", [StaticProvider([source]), StaticProvider([source])])
+        self.assertEqual(len(found), 1)
+
+    def test_evidence_is_appended_as_jsonl(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "evidence.jsonl"
+            source = SourceRecord(title="Work", uri="https://example.org/work")
+            store = JsonlResearchStore(str(path))
+            record_evidence("What is observed?", "A visible feature", source, store)
+            row = json.loads(path.read_text(encoding="utf-8").splitlines()[0])
+            self.assertEqual(row["record_type"], "evidence")
+            self.assertEqual(row["record"]["source"]["title"], "Work")
+
+    def test_notation_acceptance_records_validation(self):
+        proposal = NotationChangeProposal(
+            title="Add rhythm token", rationale="Improve expressiveness",
+            proposed_change="Add token R", target_system="CWSR",
+            validation_plan=["schema", "render"],
+        )
+        accept_notation_proposal(
+            proposal, reviewer="human reviewer",
+            validation_results=["schema passed", "render reviewed"],
+        )
+        self.assertEqual(proposal.status, "ACCEPTED")
+        self.assertEqual(len(proposal.validation_results), 2)
+
+    def test_code_optimization_validation_is_explicit(self):
+        proposal = CodeOptimizationProposal(
+            target_path="module.py", problem="Repeated computation",
+            proposed_improvement="Cache stable lookup",
+            expected_benefit="Reduce repeated work", tests_required=["unit test"],
+        )
+        review_code_optimization(proposal)
+        mark_code_implemented(proposal)
+        mark_code_validated(proposal, test_results=["unit test passed"])
+        self.assertEqual(proposal.status, "VALIDATED")
+        self.assertEqual(proposal.validation_results, ["unit test passed"])
+
+
+if __name__ == "__main__":
+    unittest.main()

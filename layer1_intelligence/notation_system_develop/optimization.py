@@ -29,6 +29,8 @@ def accept_notation_proposal(
         raise ValueError("A reviewer identity is required")
     if not validation_results or not proposal.validation_plan:
         raise ValueError("Validation plan and results are required")
+    proposal.reviewer = reviewer
+    proposal.validation_results = [str(item) for item in validation_results]
     proposal.status = "ACCEPTED"
     return proposal
 
@@ -61,5 +63,6 @@ def mark_code_validated(
         raise ValueError("Only implemented code proposals can be validated")
     if not test_results:
         raise ValueError("Validation requires recorded test results")
+    proposal.validation_results = [str(item) for item in test_results]
     proposal.status = "VALIDATED"
     return proposal
