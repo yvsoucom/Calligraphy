@@ -26,17 +26,18 @@ This package uses a notation system; it does not independently redefine that sys
 
 ## General score authoring
 
-- `score_authoring.py` is the general reference-based authoring workflow.
-- Its default inputs are both references in `layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/`: `shu_dao_score.json` (machine-readable raw score) and `shu_dao_score.pdf` (visual reference).
-- It creates a separate working package under `layer2_notation/notation_instance/shu_dao_score/authored_shu_dao_score1/`, with a JSON provenance package and a PDF review copy. It does not overwrite the raw references.
-- The raw JSON is preserved in the authored package with SHA-256 provenance. The PDF is recorded and hashed as a visual reference; the script checks that it exists but does not parse or certify its contents.
-- Source annotations remain `UNREVIEWED` until compared with the PDF and reviewed. Historical attribution, stroke order, structure, line layout, rhythm, and performance claims must not be treated as validated merely because they appear in the raw JSON.
+- `score_authoring.py` authors **Wang Xizhi's 快雪時晴帖** as the example score.
+- Its reference is `layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.json`. This file is used only to follow the established Shu Dao score schema and authoring conventions (`descriptive`, `paragraph`, `Art/Whole`, `lines`, `Zhangfa`, `sequence`, `character`, `interval`, `Structure`, `composition`, `hint`, and `strokes`). Its sample text and example-specific paper, brush, ink, rhythm, and performance values are not copied as facts.
+- The authoring output is a new JSON score and a human-readable PDF in `layer2_notation/notation_instance/scores/`. The raw Shu Dao reference is never overwritten.
+- The 24-character main text is authored as 快雪時晴帖. The recipient inscription 山陰張侯 is kept separate. Six editorial phrase groups are explicitly not treated as historical line breaks.
+- The source is reported as four lines, but exact character-to-line mapping remains untranscribed. The JSON uses one sequence container only to satisfy the baseline data shape; it is not a historical line assignment.
+- Stroke sequence, geometry, character structure, page layout, rhythm, brush, ink, and performance fields remain explicitly untranscribed until supported by source-witness evidence. Do not copy defaults from the Shu Dao sample as if they described 快雪時晴帖.
 
 Run from the repository root:
 
     python -m layer1_intelligence.notation_authoring.score_authoring
 
-Optional arguments: `--source-json`, `--source-pdf`, `--output-dir`, and `--output-stem`. Both workflows require ReportLab for PDF generation.
+Optional arguments: `--reference-json`, `--output-dir`, and `--output-stem`. ReportLab is required for PDF generation.
 
 ## Supporting resources and extraction
 
