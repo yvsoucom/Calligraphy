@@ -1908,3 +1908,48 @@ This discussion and implementation status are recorded here. No image upload, fu
 - [ACCEPTED] Do not modify the protected `master` or `human-baseline-0.1` branches. This inventory was made against `research/three-layer-agi`.
 
 This entry records a repository inventory and preliminary data-quality review. It does not claim that any new external dataset was imported, that the unidentified image was identified, or that the character templates have been validated.
+
+
+## 2026-12-11 — Research Taiwan and Other Large-Scale Stroke-Order Resources
+
+**User request:** Search for resources, especially Taiwan sources, that provide Chinese characters' stroke types and stroke sequences, and save the discussion.
+
+### Sources identified
+
+1. **Taiwan Ministry of Education — Learning Program for Stroke Order of Chinese Characters**
+   - https://stroke-order.learningweb.moe.edu.tw/
+   - Official site documents 6,063 standard-script character stroke-order animations and downloadable SVG stroke-order layouts.
+   - Search supports individual or multiple characters, pronunciation, stroke count, and radical.
+   - Official site describes the scope as standard script (楷書), not running/cursive manuscript transcription.
+   - Copyright terms: animation and whole-character stroke order are under CC BY-NC-ND Taiwan 3.0; other uses require written permission. Do not copy these assets into a potentially commercial repository without permission.
+   - References: https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=28 ; https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=33&la=1
+
+2. **Taiwan CNS11643 Full Character Library — Government Open Data**
+   - https://data.gov.tw/en/datasets/5961
+   - Official dataset description says the package contains character fonts, attribute data, and character-code mappings; attributes include pronunciation, radical, stroke count, components, and stroke order.
+   - A secondary technical inventory identifies source files `CNS_strokes_sequence.txt`, `CNS_stroke.txt`, `CNS_radical.txt`, and `CNS2UNICODE.txt`, and describes 94,917 character sequences encoded using five broad categories: 1=橫, 2=豎, 3=撇, 4=點, 5=折. This count and exact file semantics still require verification against the downloaded government archive.
+   - Reported license: Taiwan Government Open Data License; confirm the specific archive's current license and attribution notice before redistribution.
+   - Secondary source inventory: https://github.com/MarkAtwood/spec-csdl/blob/main/DATA_SOURCES.md
+
+3. **Make Me a Hanzi**
+   - https://github.com/skishore/makemeahanzi
+   - Stroke geometry and median paths for thousands of CJK characters, with PRC-standard sequence. Useful for geometry, but sequence conventions may differ from Taiwan CNS11643. License and notices must accompany any derived data as required.
+
+4. **KanjiVG**
+   - https://github.com/KanjiVG/kanjivg
+   - Provides stroke paths and explicit stroke-type labels for Japanese kanji conventions. Useful as supplementary classification evidence only; do not silently treat Japanese stroke order as Taiwan/Chinese order. CC BY-SA obligations apply to its data.
+
+### Recommended Layer-1 source strategy
+
+- [ACCEPTED] Use Taiwan CNS11643 as the primary candidate for Taiwan-standard character sequence and broad five-family stroke coding, subject to direct archive verification.
+- [ACCEPTED] Use Make Me a Hanzi for available stroke paths/medians, with its PRC sequence retained as a separately labelled source.
+- [ACCEPTED] Use KanjiVG only as supplementary stroke-type evidence, preserving its Japanese provenance and license.
+- [ACCEPTED] Use Taiwan MOE's online search and SVG layouts as visual verification references; do not redistribute its restricted assets without permission.
+- [ACCEPTED] Preserve source-specific variants rather than collapsing Taiwan, PRC, and Japanese conventions into one unqualified "standard".
+- [ACCEPTED] The standard 楷書 data are a conventional baseline, not evidence of actual 行書/草書 brush-event sequence in 快雪時晴帖.
+- [OPEN] Download and inspect the CNS11643 government archive; verify exact coverage of all unique characters in the 24-character main text, encoding, code-to-Unicode mapping, missing characters, variants, and license.
+- [OPEN] Crosswalk the CNS five broad codes to the project's richer semantic stroke taxonomy only where defensible; the five-code scheme does not by itself distinguish every compound stroke subtype.
+- [OPEN] Compare Taiwan sequence with Make Me a Hanzi/PRC order and flag differences rather than overwrite one source with another.
+- [OPEN] After the source baseline is established, compare each standard character record with the 快雪時晴帖 manuscript witness when the exact image is re-uploaded.
+
+This entry records web research and a proposed source strategy. It does not claim that any government archive has been downloaded, imported, or validated, nor that manuscript-specific 行書 stroke sequences have been transcribed.
