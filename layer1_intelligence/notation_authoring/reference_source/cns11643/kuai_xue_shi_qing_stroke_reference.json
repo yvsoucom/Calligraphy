@@ -1,0 +1,523 @@
+{
+  "dataset": "CNS11643 Taiwan Full Character Library — extracted character stroke-order reference",
+  "dataset_version": "source snapshot at commit 27a0ea7451215a4b4e5bad0fa1640977630e4b00",
+  "source": {
+    "publisher": "Taiwan Ministry of Digital Affairs / CNS11643 Full Character Library",
+    "official_dataset": "https://data.gov.tw/dataset/5961",
+    "official_site": "https://www.cns11643.gov.tw/",
+    "mirror_repository": "https://github.com/yintzuyuan/CNS11643-OpenData",
+    "mirror_commit": "27a0ea7451215a4b4e5bad0fa1640977630e4b00",
+    "license": "Taiwan Open Government Data License, Version 1.0",
+    "attribution": "Source: Ministry of Digital Affairs, CNS11643 Full Character Library, https://www.cns11643.gov.tw/"
+  },
+  "scope": {
+    "work": "Wang Xizhi, 快雪時晴帖",
+    "main_text": "羲之頓首快雪時晴佳想安善未果為結力不次王羲之頓首",
+    "occurrence_count": 24,
+    "unique_character_count": 20,
+    "covered_unique_characters": 20,
+    "missing_characters": []
+  },
+  "code_mapping": {
+    "1": "橫",
+    "2": "豎",
+    "3": "撇",
+    "4": "點",
+    "5": "折"
+  },
+  "records": [
+    {
+      "character": "羲",
+      "cns_code": "1-7172",
+      "unicode": "U+7FB2",
+      "stroke_count": 16,
+      "sequence": "4311213123415543",
+      "stroke_types": [
+        "點",
+        "撇",
+        "橫",
+        "橫",
+        "豎",
+        "橫",
+        "撇",
+        "橫",
+        "豎",
+        "撇",
+        "點",
+        "橫",
+        "折",
+        "折",
+        "點",
+        "撇"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "之",
+      "cns_code": "1-4466",
+      "unicode": "U+4E4B",
+      "stroke_count": 4,
+      "sequence": "4134",
+      "stroke_types": [
+        "點",
+        "橫",
+        "撇",
+        "點"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "頓",
+      "cns_code": "1-6761",
+      "unicode": "U+9813",
+      "stroke_count": 13,
+      "sequence": "1525132511134",
+      "stroke_types": [
+        "橫",
+        "折",
+        "豎",
+        "折",
+        "橫",
+        "撇",
+        "豎",
+        "折",
+        "橫",
+        "橫",
+        "橫",
+        "撇",
+        "點"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "首",
+      "cns_code": "1-537B",
+      "unicode": "U+9996",
+      "stroke_count": 9,
+      "sequence": "431325111",
+      "stroke_types": [
+        "點",
+        "撇",
+        "橫",
+        "撇",
+        "豎",
+        "折",
+        "橫",
+        "橫",
+        "橫"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "快",
+      "cns_code": "1-4A38",
+      "unicode": "U+5FEB",
+      "stroke_count": 7,
+      "sequence": "4245134",
+      "stroke_types": [
+        "點",
+        "豎",
+        "點",
+        "折",
+        "橫",
+        "撇",
+        "點"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "雪",
+      "cns_code": "1-5D7B",
+      "unicode": "U+96EA",
+      "stroke_count": 11,
+      "sequence": "14524434511",
+      "stroke_types": [
+        "橫",
+        "點",
+        "折",
+        "豎",
+        "點",
+        "點",
+        "撇",
+        "點",
+        "折",
+        "橫",
+        "橫"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "時",
+      "cns_code": "1-556B",
+      "unicode": "U+6642",
+      "stroke_count": 10,
+      "sequence": "2511121154",
+      "stroke_types": [
+        "豎",
+        "折",
+        "橫",
+        "橫",
+        "橫",
+        "豎",
+        "橫",
+        "橫",
+        "折",
+        "點"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "晴",
+      "cns_code": "1-5F5D",
+      "unicode": "U+6674",
+      "stroke_count": 12,
+      "sequence": "251111213511",
+      "stroke_types": [
+        "豎",
+        "折",
+        "橫",
+        "橫",
+        "橫",
+        "橫",
+        "豎",
+        "橫",
+        "撇",
+        "折",
+        "橫",
+        "橫"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "佳",
+      "cns_code": "1-4B6F",
+      "unicode": "U+4F73",
+      "stroke_count": 8,
+      "sequence": "32121121",
+      "stroke_types": [
+        "撇",
+        "豎",
+        "橫",
+        "豎",
+        "橫",
+        "橫",
+        "豎",
+        "橫"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "想",
+      "cns_code": "1-6377",
+      "unicode": "U+60F3",
+      "stroke_count": 13,
+      "sequence": "1234251114544",
+      "stroke_types": [
+        "橫",
+        "豎",
+        "撇",
+        "點",
+        "豎",
+        "折",
+        "橫",
+        "橫",
+        "橫",
+        "點",
+        "折",
+        "點",
+        "點"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "安",
+      "cns_code": "1-4778",
+      "unicode": "U+5B89",
+      "stroke_count": 6,
+      "sequence": "445531",
+      "stroke_types": [
+        "點",
+        "點",
+        "折",
+        "折",
+        "撇",
+        "橫"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "善",
+      "cns_code": "1-6143",
+      "unicode": "U+5584",
+      "stroke_count": 12,
+      "sequence": "431121431251",
+      "stroke_types": [
+        "點",
+        "撇",
+        "橫",
+        "橫",
+        "豎",
+        "橫",
+        "點",
+        "撇",
+        "橫",
+        "豎",
+        "折",
+        "橫"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "未",
+      "cns_code": "1-465C",
+      "unicode": "U+672A",
+      "stroke_count": 5,
+      "sequence": "11234",
+      "stroke_types": [
+        "橫",
+        "橫",
+        "豎",
+        "撇",
+        "點"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "果",
+      "cns_code": "1-4E2A",
+      "unicode": "U+679C",
+      "stroke_count": 8,
+      "sequence": "25111234",
+      "stroke_types": [
+        "豎",
+        "折",
+        "橫",
+        "橫",
+        "橫",
+        "豎",
+        "撇",
+        "點"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "為",
+      "cns_code": "1-5233",
+      "unicode": "U+70BA",
+      "stroke_count": 9,
+      "sequence": "435554444",
+      "stroke_types": [
+        "點",
+        "撇",
+        "折",
+        "折",
+        "折",
+        "點",
+        "點",
+        "點",
+        "點"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "結",
+      "cns_code": "1-6138",
+      "unicode": "U+7D50",
+      "stroke_count": 12,
+      "sequence": "554444121251",
+      "stroke_types": [
+        "折",
+        "折",
+        "點",
+        "點",
+        "點",
+        "點",
+        "橫",
+        "豎",
+        "橫",
+        "豎",
+        "折",
+        "橫"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "力",
+      "cns_code": "1-4430",
+      "unicode": "U+529B",
+      "stroke_count": 2,
+      "sequence": "53",
+      "stroke_types": [
+        "折",
+        "撇"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "不",
+      "cns_code": "1-4462",
+      "unicode": "U+4E0D",
+      "stroke_count": 4,
+      "sequence": "1324",
+      "stroke_types": [
+        "橫",
+        "撇",
+        "豎",
+        "點"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "次",
+      "cns_code": "1-4839",
+      "unicode": "U+6B21",
+      "stroke_count": 6,
+      "sequence": "113534",
+      "stroke_types": [
+        "橫",
+        "橫",
+        "撇",
+        "折",
+        "撇",
+        "點"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    },
+    {
+      "character": "王",
+      "cns_code": "1-455E",
+      "unicode": "U+738B",
+      "stroke_count": 4,
+      "sequence": "1121",
+      "stroke_types": [
+        "橫",
+        "橫",
+        "豎",
+        "橫"
+      ],
+      "source_system": "CNS11643 Taiwan character stroke-order data"
+    }
+  ],
+  "occurrences": [
+    {
+      "position": 1,
+      "character": "羲",
+      "reference_key": "羲"
+    },
+    {
+      "position": 2,
+      "character": "之",
+      "reference_key": "之"
+    },
+    {
+      "position": 3,
+      "character": "頓",
+      "reference_key": "頓"
+    },
+    {
+      "position": 4,
+      "character": "首",
+      "reference_key": "首"
+    },
+    {
+      "position": 5,
+      "character": "快",
+      "reference_key": "快"
+    },
+    {
+      "position": 6,
+      "character": "雪",
+      "reference_key": "雪"
+    },
+    {
+      "position": 7,
+      "character": "時",
+      "reference_key": "時"
+    },
+    {
+      "position": 8,
+      "character": "晴",
+      "reference_key": "晴"
+    },
+    {
+      "position": 9,
+      "character": "佳",
+      "reference_key": "佳"
+    },
+    {
+      "position": 10,
+      "character": "想",
+      "reference_key": "想"
+    },
+    {
+      "position": 11,
+      "character": "安",
+      "reference_key": "安"
+    },
+    {
+      "position": 12,
+      "character": "善",
+      "reference_key": "善"
+    },
+    {
+      "position": 13,
+      "character": "未",
+      "reference_key": "未"
+    },
+    {
+      "position": 14,
+      "character": "果",
+      "reference_key": "果"
+    },
+    {
+      "position": 15,
+      "character": "為",
+      "reference_key": "為"
+    },
+    {
+      "position": 16,
+      "character": "結",
+      "reference_key": "結"
+    },
+    {
+      "position": 17,
+      "character": "力",
+      "reference_key": "力"
+    },
+    {
+      "position": 18,
+      "character": "不",
+      "reference_key": "不"
+    },
+    {
+      "position": 19,
+      "character": "次",
+      "reference_key": "次"
+    },
+    {
+      "position": 20,
+      "character": "王",
+      "reference_key": "王"
+    },
+    {
+      "position": 21,
+      "character": "羲",
+      "reference_key": "羲"
+    },
+    {
+      "position": 22,
+      "character": "之",
+      "reference_key": "之"
+    },
+    {
+      "position": 23,
+      "character": "頓",
+      "reference_key": "頓"
+    },
+    {
+      "position": 24,
+      "character": "首",
+      "reference_key": "首"
+    }
+  ]
+}
