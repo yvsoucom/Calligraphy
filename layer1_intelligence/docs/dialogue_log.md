@@ -1580,3 +1580,50 @@ Relevant references:
 7. Update the notation JSON and PDF only with provenance-bearing annotations; leave unsupported performance details unknown.
 
 This entry records the agreed research method. It does not claim that the 24 characters have already been transcribed or that their stroke sequences have been validated.
+
+
+## 2026-12-11 — First Knowledge-Guided Stroke Reference Pass for All 24 Characters
+
+**Record type:** User-authorized first-pass annotation and implementation.
+
+### User request
+
+The user approved beginning the character-by-character stroke research for all 24 main-text characters in 快雪時晴帖 and asked that this discussion be saved.
+
+### Source inspection and research
+
+- [IMPLEMENTED] Re-opened the exact current 24-character JSON score before editing.
+- [IMPLEMENTED] Inspected the uploaded 1280 × 958 image, including a crop of the right-hand manuscript panel. It clearly locates the letter text and separate recipient inscription, but is still a whole-leaf image with limited pixels per character.
+- [IMPLEMENTED] Consulted *Chinese Writing and Calligraphy*, chapter on Running and Cursive Styles (pp. 143–144). It explicitly explains that running-script stroke order can depart from regular-script order, and that strokes may be linked or consolidated.
+- [IMPLEMENTED] Consulted the National Palace Museum object transcription and a specialist discussion of 快雪時晴帖's text and script.
+- [ACCEPTED] Use standard character components and stroke-family knowledge as a reference layer, not as a substitute for the manuscript's actual brush traces.
+
+### First-pass JSON changes
+
+Updated `layer2_notation/notation_instance/scores/kuai_xue_shi_qing_24char_shu_dao_score.json`:
+
+- [IMPLEMENTED] Added a `knowledge_guided_stroke_analysis` record to each of the 24 main-text character occurrences.
+- [IMPLEMENTED] Added provisional component references and candidate stroke-family categories for each occurrence.
+- [IMPLEMENTED] Added cautions against mechanically transferring 楷書 order to 行書, and against assuming identical forms for repeated characters.
+- [IMPLEMENTED] Added source/provenance references, confidence labels, and explicit `NOT_TRANSCRIBED_FROM_WITNESS` sequence status.
+- [IMPLEMENTED] Increased score version to 0.2.0 and recorded the scope and limitations in score metadata.
+- [ACCEPTED] Left all original `strokes` arrays empty. No exact stroke count, witness segmentation, or historical brush sequence has been invented.
+
+### Important limitation
+
+This is a **knowledge-guided reference pass**, not a completed visual transcription. The component descriptions and candidate stroke families are provisional structural aids. The uploaded whole-leaf image does not yet support reliable detailed segmentation for every character. A larger image or individual high-resolution character crops, followed by expert review for ambiguous cases, are still needed before stroke events can be entered as witness observations or marked validated.
+
+### Next steps
+
+1. Obtain character-level crops from the best available source image.
+2. Map the exact four manuscript lines and each character's position.
+3. Compare each visible character with the provisional component/stroke-family references.
+4. Record observed stroke events and plausible order alternatives separately from knowledge-based expectations.
+5. Add confidence and evidence for each event; leave obscured or ambiguous details unresolved.
+6. Regenerate the PDF after the witness-level annotations are sufficiently complete.
+
+### Commit
+
+- Score JSON: `c3fdae89faad66b76f5b618a41c2f3cb00896707`
+
+No complete stroke-order transcription or expert validation is claimed by this entry.
