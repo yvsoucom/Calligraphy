@@ -1,0 +1,70 @@
+{
+  "sources": [
+    {
+      "id": "met_chinese_calligraphy",
+      "title": "Chinese Calligraphy",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/zh/essays/chinese-calligraphy",
+      "supports": [
+        "historical development of seal, clerical, running, cursive, and regular scripts",
+        "brush-based articulation in regular script",
+        "abbreviation and linking in running and cursive scripts",
+        "clerical wave-like diagonal stroke effects"
+      ],
+      "limitations": "Broad historical and stylistic overview; does not define a complete per-script stroke inventory."
+    },
+    {
+      "id": "aam_five_scripts_pdf",
+      "title": "Five Basic Scripts",
+      "publisher": "Asian Art Museum Education Department",
+      "url": "https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf",
+      "supports": [
+        "seal script careful straight lines",
+        "clerical script angular strokes and sweeping horizontal extensions",
+        "regular script clearly defined strokes",
+        "running-script joining tendencies",
+        "cursive abbreviation and character linking"
+      ],
+      "limitations": "Introductory teaching resource; visual characteristics are general tendencies, not universal rules."
+    },
+    {
+      "id": "smithsonian_china_calligraphic_arts",
+      "title": "China's Calligraphic Arts",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/",
+      "supports": [
+        "seal script symmetrical structures and thin even lines",
+        "clerical script prominent down strokes",
+        "script distinctions and historical development"
+      ],
+      "limitations": "Museum overview; not a technical stroke-by-stroke manual."
+    },
+    {
+      "id": "smithsonian_understanding_characters",
+      "title": "Understanding Chinese Characters: Chinese Scripts Styles",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/lesson-plans/understanding-chinese-characters/",
+      "supports": [
+        "small-seal script regularization",
+        "clerical script more angular than small-seal script",
+        "running script stroke condensation and character linking",
+        "cursive script abbreviation and continuous brush movement",
+        "standard script balanced and clearly legible"
+      ],
+      "limitations": "Educational overview; descriptions must be treated as broad tendencies."
+    },
+    {
+      "id": "csuohio_calligraphy_scripts",
+      "title": "Introduction to Chinese Scripts and Basic Writing Skills",
+      "publisher": "Cleveland State University Pressbooks",
+      "url": "https://pressbooks.ulib.csuohio.edu/intro-to-chinese-calligraphy/chapter/introduction-to-scripts-skills/",
+      "supports": [
+        "clerical script flat proportions and silkworm-head/wild-goose-tail motif",
+        "running-script connections",
+        "cursive stroke simplification and reduced brush lifts",
+        "regular-script distinct strokes"
+      ],
+      "limitations": "Introductory textbook chapter; individual calligraphers and historical periods vary."
+    }
+  ]
+}
