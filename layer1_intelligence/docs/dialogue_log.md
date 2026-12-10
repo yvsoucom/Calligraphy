@@ -631,3 +631,69 @@ Inspection of the actual branch tree showed that the package was still at reposi
 - [OPEN] Correct all internal and external import paths and verify them with the full test suite.
 - [IMPLEMENTED] Save this correction in the consolidated dialogue log.
 - [OPEN] Exercise character/stroke rendering after pulling the commit; relocation is not test validation.
+
+
+---
+
+## 2026-12-10 — Review Root-Level Files and Directories for Three-Layer Placement
+
+**Record type:** Curated architecture review; no structural changes authorized.
+
+### User requirement
+
+Review the repository's root directories and files, recommend where each belongs in the three-layer architecture, do not update or reorganize the project, and save this discussion.
+
+### Review baseline
+
+- Branch: `research/three-layer-agi`
+- Reviewed commit: `5b6f3d715ccc72222eba7b6cc65d5bb7f2904499`
+- The review concerns the committed tree at that revision. It is an architectural classification, not a code audit or runtime validation.
+
+### Root-level review and recommendations
+
+| Current root item | Recommendation | Rationale / qualification |
+|---|---|---|
+| `.github/` | Keep at repository root | Repository-wide automation and CI configuration. |
+| `.gitignore` | Keep at repository root | Applies across the complete repository. |
+| `LICENSE` | Keep at repository root | Repository-wide licensing. |
+| `Readme.md` | Keep at repository root | Project entry point and overview. |
+| `THREE_LAYER_ARCHITECTURE.md` | Keep at repository root | Cross-layer architecture overview. |
+| `layer1_intelligence/` | Keep | Correct home for dialogue, knowledge, notation-system development and notation authoring. |
+| `layer2_notation/` | Keep | Correct home for canonical notation, raw/source scores, authored scores and notation instances. |
+| `layer3_implementation/` | Keep | Correct home for interpretation, performance, performers and concrete rendering/simulation. |
+| `benchmarks/` | Keep as shared repository-level benchmark package | Contains benchmark definition/data and builder code used to compare the notation workflow. Layer-specific benchmark logic may be split only if it becomes independently substantial. |
+| `calligraphyFigures/` | PROVISIONAL: Layer-1 reference resources, e.g. `layer1_intelligence/knowledge/reference_data/` | The current JPG is source/reference material for stroke extraction and knowledge authoring; preserve provenance and source attribution. |
+| `calligraphy_agent/` | PROVISIONAL: Layer-1 agent package, likely under `layer1_intelligence/notation_authoring/agents/` or a broader Layer-1 agents package | Current `gen_score_agent.py` contains an AI artist/score-enrichment component. Confirm whether it authors notation or generates performance parameters before final placement. |
+| `character_lib/` | PROVISIONAL: Layer-2 character notation data, under a dedicated character-library/data subdirectory | Current contents are character JSON templates (currently only a kaishu folder). They are authored domain notation data, not rendering code. Keep evidence and validation metadata with each entry. |
+| `examples/` | Classify per example; notation source examples belong with Layer-2 examples/instances | Current `examples/notation/shi_kaishu.source.json` is a concrete notation example with script, notation version, stroke sequence and provenance. Avoid a generic examples directory becoming a second canonical data store. |
+| `fonts/` | PROVISIONAL: Layer-3 rendering assets, e.g. `layer3_implementation/assets/fonts/` | Fonts are runtime/rendering dependencies. Keep licenses and attribution for each font. |
+| `knowledge/` | PROVISIONAL: consolidate into `layer1_intelligence/knowledge/` | Current `script_reference_catalog.json` is an evidence/reference catalog used to develop script-specific notation knowledge. |
+| `score_json/` | PROVISIONAL: Layer-1 notation-authoring implementation | `generate_score.py` builds score JSON from character templates; `characterLibrary.py` is coupled to that authoring workflow. Its output artifacts belong in Layer 2, not alongside the generator code. |
+| `shu_dao_score/` | Split by artifact role, not move as one directory | Source/canonical score JSON belongs in Layer 2 scores or instances. Generated PDF/SVG renderings belong in a generated-output location associated with Layer 3. Retain provenance and avoid treating rendered files as canonical scores. |
+| `tests/` | Keep at repository root | Cross-layer integration tests belong in a repository-wide test suite; organize by layer or subsystem within it as coverage grows. |
+| `tools/` | Keep shared developer tools at root; move layer-specific tools only when justified | Current `render_symbol_score.py` is closely related to symbolic notation development and could live under Layer-1 notation-system development tools. |
+| `utils/` | Avoid a miscellaneous catch-all; classify each utility | Current `gesture_utils.py` normalizes pressure, gesture, motion, ink and width parameters for execution/rendering, so its responsibility is Layer 3. |
+| `config.py` | OPEN: decompose by responsibility; do not keep as a long-term mixed global configuration | It currently mixes page/render constants, stroke and gesture vocabularies, brush/paper/ink hints, layout values and rendering mappings. Canonical notation vocabulary belongs in Layer 2; evidence-backed calligraphy semantics/rules belong in Layer-1 knowledge; runtime/render settings belong in Layer 3. |
+| `fonts.py` | PROVISIONAL: Layer-3 rendering support | Registers PDF/CJK and TrueType fonts; it is a rendering dependency, not a notation definition. |
+| `cwsr.py` | Keep only as a thin root-level compatibility/application entry point, if needed | It currently orchestrates score generation and PDF/SVG rendering across layers. The actual responsibilities should remain in their owning packages; avoid allowing the root script to become a second implementation layer. |
+| `rawscoregen.py` | OPEN: migrate authoring workflow to Layer 1; optionally retain a thin compatibility entry point temporarily | It extracts strokes from a reference image and invokes score authoring/rendering. Extraction/authoring belongs in Layer 1; generated raw/source score data belongs in Layer 2; physical rendering belongs in Layer 3. |
+
+### Architectural decisions and status
+
+- [ACCEPTED] The three layer packages remain the only canonical homes for Layer-1 intelligence, Layer-2 notation artifacts, and Layer-3 interpretation/implementation.
+- [ACCEPTED] Repository-wide metadata, documentation, CI, tests and genuinely shared benchmarks may remain at root.
+- [ACCEPTED] Classify data and code by responsibility; do not move a mixed directory wholesale when it contains source notation and generated renderings.
+- [PROVISIONAL] Move the root reference image and script reference catalog into Layer-1 knowledge/reference resources with explicit provenance.
+- [PROVISIONAL] Move character JSON templates into a Layer-2 character-data location; assess the current authoring library code separately.
+- [PROVISIONAL] Consolidate score-generation agents and authoring utilities under Layer 1.
+- [PROVISIONAL] Consolidate font registration, font assets and gesture-normalization helpers under Layer 3.
+- [OPEN] Decompose the legacy root `config.py` into notation specification, domain knowledge and runtime/render configuration without duplicating authoritative definitions.
+- [OPEN] Separate `shu_dao_score/` canonical JSON from generated PDF/SVG artifacts.
+- [OPEN] Decide whether `cwsr.py` and `rawscoregen.py` remain as thin compatibility entry points after package-level APIs are established.
+- [OPEN] Confirm provenance, licensing and validation status for all reference images, fonts and character templates before relocation.
+- [ACCEPTED] No source files, directories, imports, configuration, tests or generated artifacts were moved or modified as part of this review. Only this discussion record is appended to the log.
+
+### Validation status
+
+- [VALIDATED] Root-level inventory and nested paths were inspected from the Git tree at the reviewed commit.
+- [OPEN] No tests, runtime imports, rendering workflows or generated outputs were executed as part of this architecture-only review.
