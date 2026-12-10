@@ -1076,3 +1076,67 @@ The user requested that CWSR taxonomy and symbols be developed under `layer2_not
 - [IMPLEMENTED] Registry files and references have been committed to the working branch.
 - [OPEN] JSON parsing/schema validation and repository test suite have not been executed in a Python checkout.
 - [OPEN] No formal registration or expert validation is claimed.
+
+
+## 2026-12-11 — Establish Initial Script-Specific Stroke Taxonomies for the Five Scripts
+
+**Record type:** User-authorized research and implementation record.
+
+### User requirement
+
+The user approved proceeding from the shared CWSR stroke-family index to separate stroke taxonomies for 楷书、行书、草书、隶书、篆书, and requested that this discussion be saved.
+
+### Research basis
+
+The initial profiles use broad script-characteristic descriptions from museum and educational references:
+
+- The Metropolitan Museum of Art, *Chinese Calligraphy*: https://www.metmuseum.org/zh/essays/chinese-calligraphy
+- Asian Art Museum Education Department, *Five Basic Scripts*: https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf
+- Smithsonian National Museum of Asian Art, *China's Calligraphic Arts*: https://asia-archive.si.edu/learn/chinas-calligraphic-arts/
+- Smithsonian National Museum of Asian Art, *Understanding Chinese Characters — Chinese Scripts Styles*: https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/lesson-plans/understanding-chinese-characters/
+- Cleveland State University Pressbooks, *Introduction to Chinese Scripts and Basic Writing Skills*: https://pressbooks.ulib.csuohio.edu/intro-to-chinese-calligraphy/chapter/introduction-to-scripts-skills/
+
+These sources support general distinctions among scripts. They do not provide exhaustive, authoritative stroke dictionaries. The implementation therefore records qualitative tendencies and explicit limitations rather than presenting a complete historical inventory.
+
+### Decisions
+
+- [ACCEPTED] Maintain a separate profile for each of the five scripts rather than merging their forms into one shared stroke list.
+- [ACCEPTED] Retain the nine shared stroke families only as cross-script indexes.
+- [ACCEPTED] Record script-specific realizations, connection behavior, performance focus, and cautions in separate profile files.
+- [ACCEPTED] Distinguish observed/recognized script tendencies from exact exemplar-level stroke variants.
+- [ACCEPTED] Keep large-seal and small-seal traditions distinguishable; do not collapse them into one generic seal-script execution.
+- [ACCEPTED] Do not generate cursive forms by mechanically deleting regular-script strokes.
+- [ACCEPTED] Separate logical stroke segmentation from continuous physical brush movement in running and cursive scripts.
+- [ACCEPTED] Do not infer exact brush paths, stroke order, stroke count, or calibrated physical dynamics from broad stylistic descriptions.
+- [ACCEPTED] Keep each profile provisional until representative exemplars and expert review support more detailed claims.
+
+### Implementation record
+
+- [IMPLEMENTED] Add `taxonomy/sources.json` with five institutional/educational references and their evidentiary scope.
+- [IMPLEMENTED] Add `taxonomy/scripts/kaishu.json`.
+- [IMPLEMENTED] Add `taxonomy/scripts/xingshu.json`.
+- [IMPLEMENTED] Add `taxonomy/scripts/caoshu.json`.
+- [IMPLEMENTED] Add `taxonomy/scripts/lishu.json`.
+- [IMPLEMENTED] Add `taxonomy/scripts/zhuanshu.json`.
+- [IMPLEMENTED] Link the five profiles and source register from `taxonomy/taxonomy.json`; increment taxonomy version to 0.2.0.
+- [IMPLEMENTED] Document profile status, evidence boundaries, and file organization in `taxonomy/README.md`.
+- [IMPLEMENTED] Save this discussion in the consolidated dialogue log.
+
+### Profile coverage
+
+- **楷书:** distinct articulation of strokes, controlled entry/turn/finish, balanced character structure.
+- **行书:** selective abbreviation, movement continuity, possible stroke and character connections.
+- **草书:** conventional abbreviation/transformation, continuous movement, possible cross-character linkage; requires character-specific convention evidence.
+- **隶书:** flattened proportions, characteristic horizontal shaping and flared endings in many exemplars, prominent directional strokes.
+- **篆书:** relatively even line quality, rounded turns, balanced/symmetrical organization in many exemplars; large-seal and small-seal traditions remain distinct.
+
+These are broad descriptive tendencies, not universal rules for every calligrapher or historical example.
+
+### Validation status
+
+- [IMPLEMENTED] Five separate script profiles and a source register are committed.
+- [IMPLEMENTED] Main taxonomy references the five profiles and records their provisional scope.
+- [OPEN] JSON parse checks and repository tests have not yet been run in a Python checkout.
+- [OPEN] No profile is marked expert-reviewed or fully validated.
+- [OPEN] Build exemplar-level stroke inventories from specific authoritative works, beginning with a carefully selected model for each script.
+- [OPEN] Add source image/folio identifiers and annotation coordinates only when the reference image and rights/provenance are recorded.
