@@ -1185,3 +1185,51 @@ The user asked to extend the taxonomy and symbols beyond stroke forms toward cha
 - [OPEN] Obtain expert review for specialized terms and distinguish descriptive annotation from historically attested terminology.
 
 No expert validation, formal registration, or runtime test execution is claimed by this record.
+
+
+## 2026-12-11 — Add Layer-1 Score Authoring for Wang Xizhi's 24-Character Kuai Xue Shi Qing Example
+
+**Record type:** User-authorized authoring workflow and example-instance implementation.
+
+### User requirement
+
+The user requested a score_authoring.py module under layer1_intelligence/notation_authoring/, using 24 characters from Wang Xizhi as the example, and producing two synchronized output forms in Layer 2: machine-readable JSON and human-readable PDF or image with CWSR symbols. The user also requested that this discussion be saved.
+
+### Accepted architecture
+
+- [ACCEPTED] Score authoring belongs in Layer 1 because it creates and validates notation instances.
+- [ACCEPTED] The resulting authored score instance belongs in Layer 2 under notation_instance.
+- [ACCEPTED] Produce two synchronized forms: canonical machine-readable JSON and a human-readable PDF rendering with characters, symbol annotations, status labels, and a symbol legend.
+- [ACCEPTED] JSON is the source of truth. PDF is a generated view for human reading, review, printing, and annotation; it must be reproducible from the JSON.
+- [ACCEPTED] Use the existing 24-character main-text transcription of 快雪時晴帖 (Kuai Xue Shi Qing Tie), traditionally attributed to Wang Xizhi. The separate four-character recipient inscription 山陰張侯 is not included in the 24-character main text.
+- [ACCEPTED] Preserve the distinction between the surviving later copy and Wang Xizhi's original hand. The example is a notation study of the surviving witness, not a claim to reconstruct the original brush performance.
+- [ACCEPTED] Keep editorial phrase groups distinct from historical line breaks. The source is described as four lines, but exact character-to-line mapping remains pending source-image transcription.
+- [ACCEPTED] Do not fabricate stroke order, character structure, page 章法, pressure, speed, ink behavior, or historical timing where they have not been transcribed or supported by evidence.
+- [ACCEPTED] Phrase-level symbol sequences may be recorded as interpretive proposals, clearly labeled as such.
+
+### Implementation record
+
+- [IMPLEMENTED] Add layer1_intelligence/notation_authoring/score_authoring.py with input validation, notation-version metadata, canonical symbol-registry integration, JSON output, and a ReportLab-based human-readable PDF renderer.
+- [IMPLEMENTED] Define the default 24-character example from the existing 快雪時晴帖 行書 score, retaining the four-character recipient inscription as separate metadata.
+- [IMPLEMENTED] Define default outputs under layer2_notation/notation_instance/scores/: kuai_xue_shi_qing_24char_cwsr.json and kuai_xue_shi_qing_24char_cwsr.pdf.
+- [IMPLEMENTED] Add a version-pinned machine-readable example JSON with all canonical symbol IDs and explicit untranscribed/interpretive status fields.
+- [IMPLEMENTED] Update the Layer-1 notation-authoring README with the workflow and command.
+- [IMPLEMENTED] Update the Layer-2 notation-instance README to define JSON as canonical and PDF as its generated human-readable rendering.
+- [IMPLEMENTED] Save this discussion in the consolidated dialogue log.
+
+### Usage
+
+    python -m layer1_intelligence.notation_authoring.score_authoring
+
+Optional flags: --input, --symbols, --output-dir, and --output-stem.
+
+### Validation status and open work
+
+- [IMPLEMENTED] Define checks for exactly 24 main-text characters, the expected six editorial groups, and canonical symbol IDs.
+- [IMPLEMENTED] Include notation, taxonomy, and symbol-registry version metadata in the output.
+- [OPEN] Run the authoring command in a local checkout with ReportLab installed; inspect the generated PDF for CJK and symbol-glyph coverage.
+- [OPEN] Compare the output against the high-resolution National Palace Museum source image and transcribe exact character-to-line mapping.
+- [OPEN] Add exemplar-backed character structure, stroke segmentation, page 章法, and performance annotations in later authoring iterations.
+- [OPEN] Add automated unit tests and PDF visual regression checks.
+
+No PDF runtime-generation or visual inspection is claimed until the command is run in the user's local checkout.
