@@ -697,3 +697,41 @@ Review the repository's root directories and files, recommend where each belongs
 
 - [VALIDATED] Root-level inventory and nested paths were inspected from the Git tree at the reviewed commit.
 - [OPEN] No tests, runtime imports, rendering workflows or generated outputs were executed as part of this architecture-only review.
+
+
+---
+
+## 2026-12-10 — Move Unambiguous Root Resources into Their Owning Layers
+
+**Record type:** Curated architecture decision and implementation record.
+
+### User requirement
+
+Move the root-level files and directories whose ownership in the three-layer architecture is clear, leave ambiguous or mixed resources untouched, and save this discussion.
+
+### Decisions
+
+- [ACCEPTED] Move the script reference catalog into `layer1_intelligence/knowledge/`.
+- [ACCEPTED] Move the reference image used by the raw-score extraction workflow into `layer1_intelligence/knowledge/reference_data/`.
+- [ACCEPTED] Move the score-generation agent into `layer1_intelligence/agents/`.
+- [ACCEPTED] Move score-generation and character-library access code into `layer1_intelligence/notation_authoring/score_json/`; its authored character data belongs in Layer 2.
+- [ACCEPTED] Move character JSON templates into `layer2_notation/character_library/`.
+- [ACCEPTED] Move the concrete notation example into `layer2_notation/examples/notation/`.
+- [ACCEPTED] Move font registration code and font assets into Layer 3, where rendering consumes them.
+- [ACCEPTED] Move gesture-parameter normalization into Layer 3.
+- [ACCEPTED] Update the known import paths and the reference-image path used by `rawscoregen.py`.
+- [ACCEPTED] Keep `config.py`, `cwsr.py`, `rawscoregen.py`, `benchmarks/`, `tests/`, `tools/`, and the mixed `shu_dao_score/` untouched for now. Their responsibilities are mixed, cross-layer, or not sufficiently separated for a safe wholesale move.
+- [ACCEPTED] Do not move or split any uncertain resource merely to eliminate a root directory.
+
+### Implementation status
+
+- [IMPLEMENTED] Relocate only the items listed above and update their identified import/path dependencies.
+- [IMPLEMENTED] Preserve source JSON/image/font file contents during relocation.
+- [IMPLEMENTED] Record this decision in the single consolidated dialogue log.
+- [OPEN] Run the full test suite and exercise score authoring, font registration, reference-image extraction and rendering after pulling the commit.
+- [OPEN] Review `config.py` separately and split its notation vocabulary, domain knowledge and runtime/render settings by ownership.
+- [OPEN] Split `shu_dao_score/` by artifact type only after confirming which JSON files are canonical source scores and which are generated outputs.
+
+### Validation boundary
+
+This commit records filesystem relocation and import-path updates. It does not claim runtime or test validation.

@@ -3,7 +3,7 @@
 
 from config import *
 import copy
-from score_json.characterLibrary import CharacterLibrary
+from .characterLibrary import CharacterLibrary
 
 def generate_notes_from_templates_with_lines(  score_metadata):
     """

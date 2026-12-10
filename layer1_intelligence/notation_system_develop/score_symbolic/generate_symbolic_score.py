@@ -3,7 +3,7 @@
 
 from config import *
  
-from score_symbolic.draw_symbol import *
+from layer1_intelligence.notation_system_develop.score_symbolic.draw_symbol import *
 from reportlab.pdfgen import canvas
 
 

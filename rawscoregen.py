@@ -3,8 +3,8 @@
 
 
 from layer3_implementation.real_calligraphy.generate_real_calligraphy import render_real_calligraphy_pages_svg
-from score_json.generate_score import generate_notes_from_templates_with_lines
-from calligraphy_agent.gen_score_agent import AI_Artist
+from layer1_intelligence.notation_authoring.score_json.generate_score import generate_notes_from_templates_with_lines
+from layer1_intelligence.agents.gen_score_agent import AI_Artist
  
 from config import *
 from reportlab.pdfgen import canvas
@@ -12,7 +12,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 import json, os
-from fonts import register_fonts
+from layer3_implementation.fonts import register_fonts
 register_fonts()
  
 def save_pdf_from_json(json_data, pdf_file_path):
@@ -75,7 +75,7 @@ if __name__ == "__main__":
     import os, json
 
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    CALLI_FIGURE_DIR = os.path.join(BASE_DIR, "calligraphyFigures")
+    CALLI_FIGURE_DIR = os.path.join(BASE_DIR, "layer1_intelligence", "knowledge", "reference_data")
     os.makedirs(CALLI_FIGURE_DIR, exist_ok=True)  
 
     RAW_BASE_DIR  = os.path.join(BASE_DIR, "layer2_notation", "raw_score")

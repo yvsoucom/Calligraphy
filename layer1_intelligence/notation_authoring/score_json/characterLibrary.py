@@ -9,7 +9,7 @@ class CharacterLibrary:
 
     def __init__(self, base_dir="character_lib"):
          
-        self.base_dir=Path(__file__).parent.parent / "character_lib"
+        self.base_dir=Path(__file__).resolve().parents[3] / "layer2_notation" / "character_library"
 
     def load_character(
         self,

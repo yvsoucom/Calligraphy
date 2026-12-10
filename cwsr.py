@@ -4,9 +4,9 @@
 
 from layer1_intelligence.notation_system_develop.score_symbolic.generate_symbolic_score import render_score_pdf_with_char_left
 from layer3_implementation.real_calligraphy.generate_real_calligraphy import CalligraphyRenderer
-from score_json.generate_score import generate_notes_from_templates_with_lines
+from layer1_intelligence.notation_authoring.score_json.generate_score import generate_notes_from_templates_with_lines
  
-from calligraphy_agent.gen_score_agent import AI_Artist
+from layer1_intelligence.agents.gen_score_agent import AI_Artist
  
 from config import *
 from reportlab.pdfgen import canvas
@@ -14,7 +14,7 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 import json, os
-from fonts import register_fonts
+from layer3_implementation.fonts import register_fonts
 register_fonts()
  
 def save_pdf_from_json(json_data, pdf_file_path):

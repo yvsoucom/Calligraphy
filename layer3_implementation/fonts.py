@@ -23,7 +23,7 @@ def register_fonts():
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Build path to the fonts folder
-font_path = os.path.join(BASE_DIR, "fonts", "DejaVuSans.ttf")
+font_path = os.path.join(BASE_DIR, "assets", "fonts", "DejaVuSans.ttf")
 
 # Register font
 pdfmetrics.registerFont(TTFont('DejaVuSans', font_path))
