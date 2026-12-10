@@ -1,5 +1,6 @@
-# Copyright (c) 2026 Lican Huang
-# SPDX-License-Identifier: MIT
+# Copyright (c) 2025-2026 Lican Huang
+# Licensed under the MIT License.
+# See the LICENSE file in the project root for details.
 
 
 from layer3_implementation.real_calligraphy.generate_real_calligraphy import render_real_calligraphy_pages_svg
@@ -74,13 +75,13 @@ if __name__ == "__main__":
       # Save JSON for reference
     import os, json
 
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    CALLI_FIGURE_DIR = os.path.join(BASE_DIR, "layer1_intelligence", "knowledge", "reference_data")
+    PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    CALLI_FIGURE_DIR = os.path.join(PROJECT_ROOT, "layer1_intelligence", "knowledge", "reference_data")
     os.makedirs(CALLI_FIGURE_DIR, exist_ok=True)  
 
-    RAW_BASE_DIR  = os.path.join(BASE_DIR, "layer2_notation", "raw_score")
+    RAW_BASE_DIR  = os.path.join(PROJECT_ROOT, "layer2_notation", "raw_score")
 
-    SHUDAO_BASE_DIR = os.path.join(BASE_DIR, "shu_dao_score")
+    SHUDAO_BASE_DIR = os.path.join(PROJECT_ROOT, "layer2_notation", "shu_dao_score")
 
 
     os.makedirs(RAW_BASE_DIR, exist_ok=True)

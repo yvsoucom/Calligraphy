@@ -74,7 +74,7 @@ def setup_dirs():
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
     raw_base_dir = os.path.join(BASE_DIR, os.path.join("layer2_notation", "raw_score"))
-    shudao_base_dir = os.path.join(BASE_DIR, "shu_dao_score")
+    shudao_base_dir = os.path.join(BASE_DIR, "layer2_notation", "shu_dao_score")
 
     os.makedirs(raw_base_dir, exist_ok=True)
     os.makedirs(shudao_base_dir, exist_ok=True)

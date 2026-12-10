@@ -20,5 +20,6 @@ Detailed authoring models, agents, import/export workflows, and tests remain to 
 
 ## Supporting resources and extraction
 
-- `raw_score_gen/` — image-based raw stroke extraction utilities used as an input to score authoring. Their output is preliminary extracted data, not validated notation or historically authoritative stroke transcription.
+- `raw_score_gen/` — image-based raw stroke extraction utilities used as an input to score authoring.
+- `rawscoregen.py` — the Layer-1 orchestration entry point for reference-image extraction and score-authoring workflows. Their output is preliminary extracted data, not validated notation or historically authoritative stroke transcription.
 - `reference_data/` and `reference_resources/` are intended locations for authoring references when those directories are present in the repository.

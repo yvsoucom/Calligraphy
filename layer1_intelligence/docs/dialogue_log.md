@@ -735,3 +735,38 @@ Move the root-level files and directories whose ownership in the three-layer arc
 ### Validation boundary
 
 This commit records filesystem relocation and import-path updates. It does not claim runtime or test validation.
+
+
+---
+
+## 2026-12-10 — Move Raw Score Generator and Shu Dao Score Directory into Their Layers
+
+**Record type:** Accepted architecture decision and implementation record.
+
+### User requirement
+
+Move the root-level `rawscoregen.py` into Layer 1 notation authoring, move the complete `shu_dao_score/` directory into Layer 2 notation, and save this discussion.
+
+### Decisions
+
+- [ACCEPTED] Move `rawscoregen.py` to `layer1_intelligence/notation_authoring/rawscoregen.py`. It orchestrates reference-image stroke extraction and score-authoring work, so it belongs to Layer 1.
+- [ACCEPTED] Move the complete `shu_dao_score/` directory to `layer2_notation/shu_dao_score/`, preserving its existing nested organization and file contents.
+- [ACCEPTED] Preserve the existing JSON, PDF and SVG artifacts together during this relocation. The current request is a directory relocation, not a redesign or deletion of generated renderings. Their future lifecycle and separation policy can be reviewed independently.
+- [ACCEPTED] Update filesystem paths in the moved generator and the root `cwsr.py` orchestration script so generated Shu Dao artifacts resolve under Layer 2.
+- [ACCEPTED] Keep the canonical root entry-point set smaller; do not retain a duplicate root `rawscoregen.py` wrapper.
+
+### Implementation status
+
+- [IMPLEMENTED] Move `rawscoregen.py` to `layer1_intelligence/notation_authoring/rawscoregen.py`.
+- [IMPLEMENTED] Move all tracked files under `shu_dao_score/` to `layer2_notation/shu_dao_score/` without changing their file contents.
+- [IMPLEMENTED] Update the moved generator's project-root calculation and its reference-image, raw-score and Shu Dao output paths.
+- [IMPLEMENTED] Update `cwsr.py` to write Shu Dao score artifacts under `layer2_notation/shu_dao_score/`.
+- [IMPLEMENTED] Update the root README and notation-authoring README to reflect the new ownership and entry-point location.
+- [IMPLEMENTED] Record this discussion in this consolidated dialogue log.
+
+### Validation status
+
+- [OPEN] Run the full test suite and execute both the Layer-1 raw-score generation workflow and the `cwsr.py` Shu Dao score workflow after pulling the commit.
+- [OPEN] Search for any remaining hard-coded references to the old root paths and update any additional callers discovered during integration testing.
+
+The relocation itself does not imply that runtime workflows or tests have been validated.
