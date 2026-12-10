@@ -770,3 +770,59 @@ Move the root-level `rawscoregen.py` into Layer 1 notation authoring, move the c
 - [OPEN] Search for any remaining hard-coded references to the old root paths and update any additional callers discovered during integration testing.
 
 The relocation itself does not imply that runtime workflows or tests have been validated.
+
+
+---
+
+## 2026-12-11 — Evolve Notation System Development into an Evidence-Driven Research and Optimization Subsystem
+
+**Record type:** Accepted architecture direction and initial implementation record.
+
+### User requirement
+
+Extend Layer 1 `notation_system_develop` so it can discover knowledge from multiple sources, including web and other external resources, compare and evaluate that knowledge, develop and optimize notation systems and their implementation code, and work in the iterative research style used in ChatGPT discussions. Save this discussion.
+
+### Accepted architecture
+
+- [ACCEPTED] `notation_system_develop` is an active research-and-evolution subsystem, not merely a folder for notation definitions.
+- [ACCEPTED] Its workflow is: research question → source discovery → source inspection → evidence extraction → comparison and gap analysis → notation/code proposals → validation → explicit adoption.
+- [ACCEPTED] Support multiple pluggable source types: curated local catalogs, institutional collections, scholarly publications, books, web search, user-provided documents/images, and future connected knowledge services.
+- [ACCEPTED] Preserve provenance for every source and extracted claim: identity, URL/location, publisher, access date, evidence scope, licensing information where known, and limitations.
+- [ACCEPTED] Separate observation, inference, opinion, and unknown. A web search result or general style description is a research lead, not proof of a character-specific stroke form or historical technique.
+- [ACCEPTED] Compare alternative notation designs and record supporting evidence, contradictions, trade-offs, rejected alternatives, and confidence.
+- [ACCEPTED] Treat notation-system optimization and software-code optimization as related but distinct workflows with separate proposals and validation criteria.
+- [ACCEPTED] Agents may research, analyze, draft, compare, recommend, and prepare changes; they must not silently replace an active notation specification or modify production code without a reviewable proposal and explicit implementation step.
+- [ACCEPTED] A notation-system change must be versioned and validated before adoption into Layer 2. Historical scores retain the notation version under which they were authored.
+- [ACCEPTED] Code status must distinguish PROPOSED, UNDER_REVIEW, IMPLEMENTED, and VALIDATED. Implementation alone is not proof of correctness.
+- [ACCEPTED] External search and document access are provider adapters. API credentials, rate limits, licensing and service-specific rules do not belong in the research core.
+
+### Layer boundaries
+
+- Layer 1 discovers and evaluates knowledge, develops notation concepts, and proposes notation/code improvements.
+- Layer 2 stores adopted notation specifications, vocabularies/grammars, authored scores and notation instances.
+- Layer 3 interprets notation and executes or renders performance.
+- Evidence and rationale remain traceable from a Layer-2 adopted specification back to Layer-1 research records.
+
+### Initial implementation
+
+- [IMPLEMENTED] Add typed records for sources, evidence, notation-change proposals, and code-optimization proposals.
+- [IMPLEMENTED] Add provider interfaces for multi-source search and document reading.
+- [IMPLEMENTED] Add a local adapter for the existing five-script institutional reference catalog.
+- [IMPLEMENTED] Add multi-provider source discovery with duplicate suppression.
+- [IMPLEMENTED] Add append-only JSONL evidence recording.
+- [IMPLEMENTED] Add explicit review/acceptance and implementation/validation gates.
+- [IMPLEMENTED] Expand this package README with the research workflow, architecture boundaries, example interface, and implementation roadmap.
+- [IMPLEMENTED] Save this discussion in the single consolidated dialogue log.
+
+### Open implementation work
+
+- [OPEN] Implement a real web-search adapter and source-page reader, with source URL and access metadata.
+- [OPEN] Add scholarly database, museum collection, PDF, image and user-supplied-document adapters.
+- [OPEN] Add agent orchestration for research planning, evidence synthesis, contradiction detection, notation comparison, and code review.
+- [OPEN] Add code analysis/patch proposal workflow with human approval before writes.
+- [OPEN] Add notation-schema/version compatibility tests, cross-script tests, rendering tests, and expert-review records.
+- [OPEN] Add a durable proposal/evidence query interface and CLI.
+
+### Validation boundary
+
+The initial provider interfaces and record-management code are implemented in the repository. No external web provider, LLM agent, source-page ingestion, automated code modification, test execution, or end-to-end research cycle is claimed as completed or validated.
