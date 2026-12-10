@@ -1,0 +1,848 @@
+{
+  "descriptive": {
+    "Beginning": {
+      "title": "快雪時晴帖",
+      "category": "Xingshu",
+      "style": "Traditionally attributed to Wang Xizhi"
+    },
+    "work_identity": {
+      "title_en": "Timely Clearing After Snowfall",
+      "author_attribution": "traditionally attributed to Wang Xizhi",
+      "witness_note": "The surviving witness is a later copy; this score does not reconstruct Wang Xizhi's original hand.",
+      "source_institution": "National Palace Museum, Taipei",
+      "source_url": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P"
+    }
+  },
+  "paragraph": [
+    "羲之頓首快雪時晴佳想安善未果為結力不次王羲之頓首"
+  ],
+  "Art/Whole": {
+    "paper": {
+      "type": "not_transcribed",
+      "texture": "not_transcribed",
+      "absorbency": "not_transcribed"
+    },
+    "layout": {
+      "direction": "not_transcribed",
+      "line_direction": "not_transcribed"
+    },
+    "brush": {
+      "type": "not_transcribed",
+      "size": "not_transcribed"
+    },
+    "ink": {
+      "type": "not_transcribed"
+    },
+    "rhythm": {
+      "time_basis": "not_transcribed",
+      "self_rhythm_time": "not_transcribed"
+    },
+    "performance": {
+      "gesture_style": "not_transcribed",
+      "motion_origin": "not_transcribed",
+      "force_profile": "not_transcribed"
+    },
+    "pre_performance_expression": {
+      "vocalization": {
+        "type": "not_transcribed",
+        "intensity": "not_transcribed"
+      },
+      "body_engagement": "not_transcribed",
+      "breath_state": "not_transcribed"
+    },
+    "performance_effect": {
+      "energy_flow": "not_transcribed",
+      "expressiveness": "not_transcribed",
+      "momentum": "not_transcribed"
+    },
+    "annotation_status": "not_transcribed_from_source_witness"
+  },
+  "lines": [
+    {
+      "line_number": 1,
+      "Zhangfa": {
+        "line_direction": "not_transcribed",
+        "rhythm_beats": "not_transcribed",
+        "gesture": "not_transcribed",
+        "annotation_status": "container_only_lineation_unresolved"
+      },
+      "sequence": [
+        {
+          "type": "character",
+          "character": "羲",
+          "character_index": 1,
+          "editorial_group": "G1",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "之",
+          "character_index": 2,
+          "editorial_group": "G1",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "頓",
+          "character_index": 3,
+          "editorial_group": "G1",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "首",
+          "character_index": 4,
+          "editorial_group": "G1",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "快",
+          "character_index": 5,
+          "editorial_group": "G2",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "雪",
+          "character_index": 6,
+          "editorial_group": "G2",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "時",
+          "character_index": 7,
+          "editorial_group": "G2",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "晴",
+          "character_index": 8,
+          "editorial_group": "G2",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "佳",
+          "character_index": 9,
+          "editorial_group": "G3",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "想",
+          "character_index": 10,
+          "editorial_group": "G3",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "安",
+          "character_index": 11,
+          "editorial_group": "G3",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "善",
+          "character_index": 12,
+          "editorial_group": "G3",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "未",
+          "character_index": 13,
+          "editorial_group": "G4",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "果",
+          "character_index": 14,
+          "editorial_group": "G4",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "為",
+          "character_index": 15,
+          "editorial_group": "G4",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "結",
+          "character_index": 16,
+          "editorial_group": "G4",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "力",
+          "character_index": 17,
+          "editorial_group": "G5",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "不",
+          "character_index": 18,
+          "editorial_group": "G5",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "次",
+          "character_index": 19,
+          "editorial_group": "G5",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "王",
+          "character_index": 20,
+          "editorial_group": "G6",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "羲",
+          "character_index": 21,
+          "editorial_group": "G6",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "之",
+          "character_index": 22,
+          "editorial_group": "G6",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "頓",
+          "character_index": 23,
+          "editorial_group": "G6",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        },
+        {
+          "type": "interval",
+          "rhythm": "not_transcribed",
+          "gesture": "not_transcribed",
+          "meaning": "inter-character interval; visual/rhythmic value not transcribed",
+          "annotation_status": "not_transcribed"
+        },
+        {
+          "type": "character",
+          "character": "首",
+          "character_index": 24,
+          "editorial_group": "G6",
+          "Structure": {
+            "comment": "not transcribed from the source witness",
+            "annotation_status": "not_transcribed",
+            "connections": {}
+          },
+          "composition": {
+            "type": "not_transcribed"
+          },
+          "hint": [],
+          "strokes": [],
+          "annotation_status": {
+            "stroke_sequence": "not_transcribed",
+            "stroke_geometry": "not_transcribed",
+            "character_structure": "not_transcribed",
+            "rhythm": "not_transcribed",
+            "performance": "not_transcribed"
+          }
+        }
+      ]
+    }
+  ],
+  "score_metadata": {
+    "score_id": "kuai-xue-shi-qing-24char-shu-dao-format",
+    "score_version": "0.1.0",
+    "notation_format": "legacy Shu Dao score JSON structure",
+    "reference_schema": "layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.json",
+    "reference_role": "schema and authoring-rule reference only",
+    "main_text_character_count": 24,
+    "separate_recipient_inscription": {
+      "text": "山陰張侯",
+      "character_count": 4,
+      "part_of_main_text": false
+    },
+    "editorial_groups": [
+      {
+        "id": "G1",
+        "text": "羲之頓首",
+        "start_index": 1,
+        "end_index": 4
+      },
+      {
+        "id": "G2",
+        "text": "快雪時晴",
+        "start_index": 5,
+        "end_index": 8
+      },
+      {
+        "id": "G3",
+        "text": "佳想安善",
+        "start_index": 9,
+        "end_index": 12
+      },
+      {
+        "id": "G4",
+        "text": "未果為結",
+        "start_index": 13,
+        "end_index": 16
+      },
+      {
+        "id": "G5",
+        "text": "力不次",
+        "start_index": 17,
+        "end_index": 19
+      },
+      {
+        "id": "G6",
+        "text": "王羲之頓首",
+        "start_index": 20,
+        "end_index": 24
+      }
+    ],
+    "source_line_count": 4,
+    "source_lineation_status": "four_line_count_reported; exact character-to-line mapping not transcribed",
+    "storage_note": "The single lines[] entry is a sequence container required by the baseline data shape, not a historical line assignment.",
+    "authoring_status": "DRAFT_UNTRANSCRIBED_DETAILS",
+    "rules": [
+      "Use the Shu Dao raw JSON as the structural reference for descriptive, paragraph, Art/Whole, lines, Zhangfa, sequence, character, interval, Structure, composition, hint, and strokes fields.",
+      "Do not copy the Shu Dao example's characters, paper, brush, ink, rhythm, or performance values as facts about 快雪時晴帖.",
+      "Editorial phrase groups are not historical line breaks.",
+      "Do not invent stroke order, stroke geometry, character structure, page layout, rhythm, pressure, speed, ink behavior, or performance.",
+      "Populate stroke and performance fields only after evidence-backed transcription from the source witness."
+    ]
+  }
+}
