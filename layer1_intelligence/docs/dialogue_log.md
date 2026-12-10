@@ -1880,3 +1880,31 @@ The manifest records all 24 character occurrences and the unique-character set. 
 - [ACCEPTED] The uploaded image remains pending re-upload because the current upload quota is exhausted. When available, preserve its exact bytes in `reference_source/wang_xizhi/kuai_xue_shi_qing/` and analyze it as the witness-specific style variant.
 
 This discussion and implementation status are recorded here. No image upload, full dataset extraction, or witness transcription is claimed complete.
+
+
+## 2026-12-11 — Inventory Existing Feature-Branch Data Relevant to Character Stroke Research
+
+**User request:** Inspect the current `research/three-layer-agi` feature branch for datasets and data assets that could support the 快雪時晴帖 / CWSR work, and save this discussion.
+
+### Existing assets identified
+
+- [IMPLEMENTED] `benchmarks/kuai_xue_shi_qing.json` and `benchmarks/kuai_xue_shi_qing.py`: a one-page, five-script benchmark definition, including the 24-character main text, separate inscription, fixed/variable dimensions, script design briefs, and explicit non-historical-reconstruction constraints. This is a useful benchmark specification, not a measured or validated dataset.
+- [IMPLEMENTED] `layer1_intelligence/knowledge/script_reference_catalog.json`: institutional exemplar references for 楷書、行書、草書、隸書、篆書. Useful for sourcing script-specific examples; its own status says character-level transcription has not started.
+- [IMPLEMENTED] `layer1_intelligence/notation_authoring/reference_source/standard_stroke_knowledge.json`, `sources.json`, and `character_stroke_data/kuai_xue_shi_qing_character_manifest.json`: provisional stroke-family knowledge, source register, and 24 occurrence manifest.
+- [IMPLEMENTED] `layer2_notation/notation_instance/character_library/kaishu/`: four existing character templates for 九、和、年、永. These contain manually authored stroke types, approximate coordinates, structural/component descriptions, and hints. They can inform the schema and Layer-3 renderer, but are only four 楷書 examples and must not be treated as a complete or externally validated standard.
+- [IMPLEMENTED] `layer2_notation/notation_instance/raw_score/example_strokes.json` and `layer2_notation/notation_instance/examples/notation/shi_kaishu.source.json`: small illustrative score/source examples. Useful as format examples, not a general-purpose stroke dataset.
+- [IMPLEMENTED] `layer2_notation/notation_instance/instances/kuai_xue_shi_qing_{kaishu,xingshu,caoshu,lishu,zhuanshu}.json` plus the master instance: five-script benchmark instances. These are authored design/notation instances awaiting evidence review, not five historical source transcriptions.
+- [IMPLEMENTED] `layer2_notation/notation_instance/scores/kuai_xue_shi_qing_24char_cwsr.json`, `..._shu_dao_score.json`, and `..._xingshu_symbol_score.json`: three representations of the 24-character work. The Shu Dao score explicitly leaves unsupported stroke, geometry, rhythm, and performance fields untranscribed.
+- [IMPLEMENTED] `layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/ai_scores/`: JSON/PDF/SVG score artifacts labelled Wang Xizhi, Yan Zhenqing, and Zhao Mengfu. Inspection of the Wang and Yan JSONs shows synthetic-looking numeric pressure/width/ink/gesture parameters and reused sample content. They should be treated as legacy generated score examples, not authentic measured artist datasets or reliable artist-specific ground truth, until provenance and generation method are established.
+- [IMPLEMENTED] `layer1_intelligence/knowledge/reference_data/934675221.jpg`: an existing image asset of unknown identity/provenance from its filename alone. Do not use it as the 快雪時晴帖 witness until visually inspected and matched.
+- [IMPLEMENTED] `layer3_implementation/assets/fonts/`: font assets that may help rendering and comparison, subject to their individual font licenses. Fonts are not stroke-order evidence.
+
+### Data-quality observations
+
+- [OPEN] The benchmark JSON has an internal line-count inconsistency: its transcription-basis prose says three lines, while `original_line_count` is 4 and the score metadata records four lines. Resolve this against the National Palace Museum catalogue before using lineation as ground truth; per-character line breaks remain untranscribed.
+- [ACCEPTED] Reuse existing assets according to their evidence scope. Do not promote illustrative templates, generated scores, or proposed five-script variants into validated historical data.
+- [ACCEPTED] The most useful immediate local seed data are the four 楷書 character templates, the benchmark and its five script instances, the 24-character score representations, and the institutional script-reference catalog.
+- [OPEN] Next data work: inventory and validate the existing JSON schemas; verify provenance of the four character templates and the legacy AI score artifacts; inspect the unidentified JPG; then import/extract Make Me a Hanzi data with its licensing notices and coverage report for all 24 characters. Keep standard dataset order separate from witness-specific 行書 segmentation and sequence.
+- [ACCEPTED] Do not modify the protected `master` or `human-baseline-0.1` branches. This inventory was made against `research/three-layer-agi`.
+
+This entry records a repository inventory and preliminary data-quality review. It does not claim that any new external dataset was imported, that the unidentified image was identified, or that the character templates have been validated.
