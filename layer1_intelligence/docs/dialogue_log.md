@@ -1992,3 +1992,33 @@ Directory: `layer1_intelligence/notation_authoring/reference_source/cns11643/`
 - [ACCEPTED] No changes were made to `master` or `human-baseline-0.1`.
 
 This work imports the full three relevant source tables and creates a complete 20-character / 24-occurrence extraction for the target text. It does not claim expert validation or historical manuscript transcription.
+
+
+## 2026-12-11 — Why Preserve the Full CNS11643 Source Snapshot?
+
+**User question:** Why keep a CNS11643 source snapshot? Is the whole dataset needed? Save this discussion.
+
+### Clarification
+
+A **source snapshot** is a fixed, provenance-tracked copy of upstream source tables at a known source revision. It is not the same thing as the extracted working data for one calligraphy work.
+
+The files already imported under `layer1_intelligence/notation_authoring/reference_source/cns11643/source_snapshot/` are the full contents of the three relevant upstream attribute/mapping tables retrieved for this work:
+- `CNS_strokes_sequence.txt`
+- `CNS_stroke.txt`
+- `CNS2UNICODE_Unicode_BMP.txt`
+
+This does **not** mean that every asset in the entire CNS11643 distribution (for example, all font packages or unrelated tables) has been imported. The imported files are the full source tables needed for the current character-sequence and code-mapping workflow.
+
+### Decisions and rationale
+
+- [ACCEPTED] Preserve the complete relevant source tables as a reproducible reference, rather than retaining only the 20 unique characters used in 快雪時晴帖.
+- [ACCEPTED] Keep the extracted `kuai_xue_shi_qing_stroke_reference.json` as a compact, task-specific working dataset containing 24 occurrences and 20 unique characters.
+- [ACCEPTED] Do not load or process the full source tables for every score-generation or simulation operation. Query or extract only the characters required by a task.
+- [ACCEPTED] Keep source provenance, source revision, license, and attribution with the snapshot so later users can reproduce and audit extracted records.
+- [ACCEPTED] The snapshot should remain unchanged when new target-specific extractions are made; updates to upstream data should be recorded as a new source revision or snapshot, not silently overwrite the old one.
+
+### Scope and limitations
+
+The CNS11643 source is useful as a broad Taiwan-standard conventional stroke-sequence reference. Its five numeric categories (橫、豎、撇、點、折) do not provide a complete detailed taxonomy of compound stroke forms, geometry, brush trajectories, rhythm, or historical brush-event timing. It is not a transcription of Wang Xizhi's 行書 in 快雪時晴帖.
+
+**Conclusion:** Keep the full relevant CNS11643 source-table snapshot for reuse and reproducibility, and keep per-work extracted records for efficient practical use. The complete upstream CNS11643 distribution is not required in this repository unless a later feature needs its additional assets or tables.
