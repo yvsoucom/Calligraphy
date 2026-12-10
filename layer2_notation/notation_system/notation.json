@@ -274,14 +274,14 @@
   ],
   "taxonomy_registry": {
     "path": "taxonomy/taxonomy.json",
-    "version": "0.1.0",
+    "version": "0.3.0",
     "status": "PROVISIONAL",
     "description": "Canonical CWSR classification taxonomy; shared stroke families are indexes, and script-specific variants require evidence and review."
   },
   "symbol_registry": {
     "path": "taxonomy/symbols.json",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "status": "PROVISIONAL",
-    "description": "Canonical semantic symbol IDs, glyphs, scopes, and score syntax."
+    "description": "Canonical semantic symbol IDs and glyphs for structure, rhythm, performance, and multi-scale composition."
   }
 }
