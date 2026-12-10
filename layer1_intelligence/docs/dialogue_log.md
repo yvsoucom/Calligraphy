@@ -913,3 +913,60 @@ The user requested a single agent route, in the style of issuing natural-languag
 - [OPEN] Add explicit task-plan approval and resumable multi-step execution for long-running research sessions.
 - [OPEN] Add persisted research-session state so an agent can continue a previous investigation and cite earlier evidence/proposals.
 - [ACCEPTED] The current deterministic router is a functional first route, not yet a fully autonomous general-purpose AGI agent. Specialist tools remain bounded and reviewable.
+
+---
+
+## 2026-12-11 — Make the Layer-1 Agent Work Like ChatGPT: User Gives Goals, Agent Does the Work
+
+**Record type:** User requirement clarification and revised architecture direction.
+
+### User clarification
+
+The user clarified that they do not want to implement or manage the detailed research and optimization workflow themselves. They want to interact with the system as they interact with ChatGPT/OpenAI: give the agent a natural-language instruction or goal, and have the agent work out the details and carry out the task. The user should not need to specify internal stages, choose individual tools, write implementation plans, or coordinate specialist components.
+
+### Accepted direction
+
+- [ACCEPTED] Make one conversational, general-purpose entry point the normal interface to Layer 1. The user states the desired outcome in ordinary language.
+- [ACCEPTED] The agent, not the user, is responsible for understanding the request, identifying the relevant project context, decomposing the task, selecting tools and sources, planning the work, and coordinating specialist capabilities.
+- [ACCEPTED] The agent should independently perform the necessary research, inspect evidence, compare alternatives, develop or revise notation, modify project code and documentation when appropriate, run relevant tests, diagnose failures, fix problems, and verify the resulting work.
+- [ACCEPTED] The agent should preserve continuity across tasks by consulting the repository, prior dialogue log, existing decisions, evidence, and previous implementation state. It should append substantive discussions and implementation outcomes to this consolidated log.
+- [ACCEPTED] The agent should report completed work, changed files, evidence, test results, limitations, and any remaining decisions in clear language. It must distinguish work actually executed from recommendations or proposed work.
+- [ACCEPTED] The agent should ask the user a concise question only when essential information is missing, a material decision cannot safely be inferred, or an action has significant external, destructive, irreversible, privacy, licensing, or financial consequences. Routine implementation details should be decided by the agent.
+- [ACCEPTED] The user provides goals and constraints; the agent owns the detailed workflow. Specialist agents, APIs, providers, and internal planning structures are implementation details and should not become a burden on the user.
+- [ACCEPTED] Retain evidence provenance, uncertainty labels, project architecture boundaries, and test/validation discipline. Autonomy must not mean inventing evidence or claiming unperformed tests.
+- [ACCEPTED] For ordinary authorized repository work, the agent should be able to make the required code and documentation changes directly rather than stopping at a proposal or diff. Preserve the user's existing branch and repository safety constraints; seek approval for consequential actions that are not clearly authorized.
+
+### Illustrative interaction
+
+A user instruction may be as simple as:
+
+> Research the five calligraphy scripts, improve the notation system, implement the necessary changes, run the tests, compare the results, fix any problems, and save the discussion.
+
+The agent should determine the appropriate sequence and details itself. The user should not have to enumerate the six research stages, name the relevant Python modules, specify each test, or tell the agent how to coordinate its internal capabilities.
+
+### Consequences for the current implementation
+
+The existing `NotationSystemAgent` and its specialist workflows are a starting foundation, not the completed user experience. The current deterministic routing, optional backend protocols, and proposal-only patch workflow do not yet satisfy the full requirement.
+
+The next implementation should evolve the unified route into a model-driven, tool-using execution agent with:
+1. Natural-language goal understanding and context retrieval.
+2. Autonomous task decomposition and adaptive planning.
+3. Tool selection and execution across repository files, web research, domain knowledge, code editing, and tests.
+4. Iterative observation, evaluation, debugging, and correction.
+5. Persistent task/session context and evidence/provenance tracking.
+6. Direct completion of authorized project work, with approval checkpoints only where genuinely necessary.
+7. Automatic recording of substantive decisions and outcomes in this dialogue log.
+
+A capable model/provider should be configurable rather than hard-coded. Credentials must remain outside the repository. The architecture should not depend on the user manually wiring each specialist workflow.
+
+### Status
+
+- [ACCEPTED] The user's intended interaction model is goal-oriented delegation to one capable agent, similar to ChatGPT.
+- [ACCEPTED] The agent is responsible for detailed planning and execution; the user is not expected to implement the agent's internal workflow.
+- [OPEN] Implement the model-driven execution loop, repository editing and test tools, persistent sessions, and approval policy.
+- [OPEN] Validate the complete experience with end-to-end tasks in the Calligraphy repository.
+
+### Validation boundary
+
+This entry records the clarified requirement and revised direction only. It does not claim that the current agent already performs autonomous end-to-end implementation or that the future execution loop has been implemented or tested.
+
