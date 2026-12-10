@@ -1,6 +1,6 @@
 {
   "registry_name": "CWSR Symbol Registry",
-  "registry_version": "0.1.0",
+  "registry_version": "0.2.0",
   "notation_name": "CWSR — Calligraphy Writing Score Representation",
   "notation_version": "0.2.0",
   "status": "PROVISIONAL",
@@ -13,22 +13,498 @@
     "Unknown or unsupported symbols must be rejected or preserved as extensions, never silently reinterpreted."
   ],
   "symbols": [
-    {"id": "accent", "glyph": "●", "category": "rhythm_expression", "meaning_zh": "强调", "meaning_en": "emphasized attack or moment", "scope": ["stroke", "character", "line", "page", "whole_work"]},
-    {"id": "beat", "glyph": "│", "category": "rhythm", "meaning_zh": "节拍或时间界标", "meaning_en": "beat or marked temporal boundary", "scope": ["stroke", "character", "line", "page", "whole_work"]},
-    {"id": "short_pause", "glyph": "·", "category": "rhythm", "meaning_zh": "短暂停顿", "meaning_en": "brief pause", "scope": ["stroke", "character", "line", "page", "whole_work"]},
-    {"id": "long_pause", "glyph": "∥", "category": "rhythm_structure", "meaning_zh": "较长停顿或分隔", "meaning_en": "held pause or separation", "scope": ["stroke", "character", "line", "page", "whole_work"]},
-    {"id": "continuity", "glyph": "→", "category": "performance_structure", "meaning_zh": "连贯或承接", "meaning_en": "continue or connect", "scope": ["stroke", "character", "line", "page", "whole_work"]},
-    {"id": "lift", "glyph": "↑", "category": "performance", "meaning_zh": "提笔或释放", "meaning_en": "lift or release", "scope": ["stroke", "character"]},
-    {"id": "press", "glyph": "↓", "category": "performance", "meaning_zh": "按压意图", "meaning_en": "press or increase pressure intention", "scope": ["stroke", "character"]},
-    {"id": "accelerate", "glyph": "↗", "category": "rhythm", "meaning_zh": "加速", "meaning_en": "accelerate", "scope": ["stroke", "character", "line", "page", "whole_work"]},
-    {"id": "decelerate", "glyph": "↘", "category": "rhythm", "meaning_zh": "减速", "meaning_en": "decelerate", "scope": ["stroke", "character", "line", "page", "whole_work"]},
-    {"id": "sustain", "glyph": "≈", "category": "rhythm_performance", "meaning_zh": "持续或保持", "meaning_en": "sustain or maintain", "scope": ["stroke", "character", "line", "page", "whole_work"]},
-    {"id": "transition", "glyph": "◇", "category": "structure_performance", "meaning_zh": "转折或过渡", "meaning_en": "turn or transition", "scope": ["stroke", "character", "line", "page", "whole_work"]},
-    {"id": "focus", "glyph": "◎", "category": "expression", "meaning_zh": "表现重点", "meaning_en": "expressive focus", "scope": ["character", "line", "page", "whole_work"]},
-    {"id": "group_open", "glyph": "⟦", "category": "structure", "meaning_zh": "符号组或乐句组开始", "meaning_en": "begin a grouped score unit", "scope": ["character", "line", "page", "whole_work"], "paired_with": "group_close"},
-    {"id": "group_close", "glyph": "⟧", "category": "structure", "meaning_zh": "符号组或乐句组结束", "meaning_en": "end a grouped score unit", "scope": ["character", "line", "page", "whole_work"], "paired_with": "group_open"},
-    {"id": "line_boundary", "glyph": "/", "category": "structure", "meaning_zh": "行界标记", "meaning_en": "line boundary in an editorial or symbolic score", "scope": ["line", "page", "whole_work"], "caution": "Does not claim to reproduce historical manuscript lineation unless source-verified."},
-    {"id": "section_boundary", "glyph": "//", "category": "structure", "meaning_zh": "篇章分段界标", "meaning_en": "section boundary in a score", "scope": ["page", "whole_work"]}
+    {
+      "id": "accent",
+      "glyph": "●",
+      "category": "rhythm_expression",
+      "meaning_zh": "强调",
+      "meaning_en": "emphasized attack or moment",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "beat",
+      "glyph": "│",
+      "category": "rhythm",
+      "meaning_zh": "节拍或时间界标",
+      "meaning_en": "beat or marked temporal boundary",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "short_pause",
+      "glyph": "·",
+      "category": "rhythm",
+      "meaning_zh": "短暂停顿",
+      "meaning_en": "brief pause",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "long_pause",
+      "glyph": "∥",
+      "category": "rhythm_structure",
+      "meaning_zh": "较长停顿或分隔",
+      "meaning_en": "held pause or separation",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "continuity",
+      "glyph": "→",
+      "category": "performance_structure",
+      "meaning_zh": "连贯或承接",
+      "meaning_en": "continue or connect",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "lift",
+      "glyph": "↑",
+      "category": "performance",
+      "meaning_zh": "提笔或释放",
+      "meaning_en": "lift or release",
+      "scope": [
+        "stroke",
+        "character"
+      ]
+    },
+    {
+      "id": "press",
+      "glyph": "↓",
+      "category": "performance",
+      "meaning_zh": "按压意图",
+      "meaning_en": "press or increase pressure intention",
+      "scope": [
+        "stroke",
+        "character"
+      ]
+    },
+    {
+      "id": "accelerate",
+      "glyph": "↗",
+      "category": "rhythm",
+      "meaning_zh": "加速",
+      "meaning_en": "accelerate",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "decelerate",
+      "glyph": "↘",
+      "category": "rhythm",
+      "meaning_zh": "减速",
+      "meaning_en": "decelerate",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "sustain",
+      "glyph": "≈",
+      "category": "rhythm_performance",
+      "meaning_zh": "持续或保持",
+      "meaning_en": "sustain or maintain",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "transition",
+      "glyph": "◇",
+      "category": "structure_performance",
+      "meaning_zh": "转折或过渡",
+      "meaning_en": "turn or transition",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "focus",
+      "glyph": "◎",
+      "category": "expression",
+      "meaning_zh": "表现重点",
+      "meaning_en": "expressive focus",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "group_open",
+      "glyph": "⟦",
+      "category": "structure",
+      "meaning_zh": "符号组或乐句组开始",
+      "meaning_en": "begin a grouped score unit",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "paired_with": "group_close"
+    },
+    {
+      "id": "group_close",
+      "glyph": "⟧",
+      "category": "structure",
+      "meaning_zh": "符号组或乐句组结束",
+      "meaning_en": "end a grouped score unit",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "paired_with": "group_open"
+    },
+    {
+      "id": "line_boundary",
+      "glyph": "/",
+      "category": "structure",
+      "meaning_zh": "行界标记",
+      "meaning_en": "line boundary in an editorial or symbolic score",
+      "scope": [
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "caution": "Does not claim to reproduce historical manuscript lineation unless source-verified."
+    },
+    {
+      "id": "section_boundary",
+      "glyph": "//",
+      "category": "structure",
+      "meaning_zh": "篇章分段界标",
+      "meaning_en": "section boundary in a score",
+      "scope": [
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "center_axis",
+      "glyph": "↕",
+      "category": "structure",
+      "meaning_zh": "中轴",
+      "meaning_en": "central axis, shift, or axis relation",
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ]
+    },
+    {
+      "id": "balance",
+      "glyph": "⚖",
+      "category": "structure",
+      "meaning_zh": "平衡",
+      "meaning_en": "perceived structural or compositional balance",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "proportion",
+      "glyph": "∶",
+      "category": "structure",
+      "meaning_zh": "比例",
+      "meaning_en": "relative proportion between components or units",
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ]
+    },
+    {
+      "id": "white_space",
+      "glyph": "□",
+      "category": "structure",
+      "meaning_zh": "留白",
+      "meaning_en": "intentional blank or negative space",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "density",
+      "glyph": "▦",
+      "category": "structure_rhythm",
+      "meaning_zh": "疏密",
+      "meaning_en": "relative visual density or openness",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "alignment",
+      "glyph": "≡",
+      "category": "structure",
+      "meaning_zh": "对齐",
+      "meaning_en": "alignment or shared compositional axis",
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ]
+    },
+    {
+      "id": "contrast",
+      "glyph": "≠",
+      "category": "structure_expression",
+      "meaning_zh": "对比",
+      "meaning_en": "contrast between adjacent or grouped units",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "echo",
+      "glyph": "↭",
+      "category": "structure_rhythm",
+      "meaning_zh": "呼应",
+      "meaning_en": "visual or gestural echo between units",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "variation",
+      "glyph": "∿",
+      "category": "structure_rhythm",
+      "meaning_zh": "变化",
+      "meaning_en": "intentional variation in form, scale, direction, or pace",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "cluster",
+      "glyph": "⌒",
+      "category": "structure",
+      "meaning_zh": "聚合",
+      "meaning_en": "grouping or clustering of characters or components",
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ]
+    },
+    {
+      "id": "spread",
+      "glyph": "⇔",
+      "category": "structure",
+      "meaning_zh": "舒展",
+      "meaning_en": "expansion or spreading of spatial arrangement",
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ]
+    },
+    {
+      "id": "compress",
+      "glyph": "⇄",
+      "category": "structure",
+      "meaning_zh": "收束",
+      "meaning_en": "compression or gathering of spatial arrangement",
+      "scope": [
+        "character",
+        "line",
+        "page"
+      ]
+    },
+    {
+      "id": "visual_flow",
+      "glyph": "⤴",
+      "category": "structure_rhythm",
+      "meaning_zh": "视觉流向",
+      "meaning_en": "directional visual movement across a composition",
+      "scope": [
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "cadence",
+      "glyph": "⌁",
+      "category": "rhythm",
+      "meaning_zh": "节律收束",
+      "meaning_en": "cadence or phrase-like rhythmic closure",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "suspension",
+      "glyph": "…",
+      "category": "rhythm",
+      "meaning_zh": "悬停",
+      "meaning_en": "suspension or held expectation",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "release",
+      "glyph": "↟",
+      "category": "rhythm_performance",
+      "meaning_zh": "释放",
+      "meaning_en": "release after tension, pressure, or pause",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "brush_turn",
+      "glyph": "↻",
+      "category": "performance",
+      "meaning_zh": "转锋",
+      "meaning_en": "turning or redirecting brush movement",
+      "scope": [
+        "stroke",
+        "character"
+      ]
+    },
+    {
+      "id": "brush_gesture",
+      "glyph": "⌁",
+      "category": "performance",
+      "meaning_zh": "笔势",
+      "meaning_en": "gesture or movement intention; interpret by category and token id",
+      "scope": [
+        "stroke",
+        "character",
+        "line"
+      ]
+    },
+    {
+      "id": "ink_wet",
+      "glyph": "●",
+      "category": "performance",
+      "meaning_zh": "润",
+      "meaning_en": "wet or rich ink condition",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page"
+      ]
+    },
+    {
+      "id": "ink_dry",
+      "glyph": "░",
+      "category": "performance",
+      "meaning_zh": "枯",
+      "meaning_en": "dry or depleted ink condition",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page"
+      ]
+    },
+    {
+      "id": "ink_flying_white",
+      "glyph": "╱",
+      "category": "performance",
+      "meaning_zh": "飞白",
+      "meaning_en": "flying-white effect when supported by the exemplar",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page"
+      ]
+    },
+    {
+      "id": "expression_peak",
+      "glyph": "✦",
+      "category": "expression",
+      "meaning_zh": "表现峰值",
+      "meaning_en": "local expressive peak or emphasis",
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    }
   ],
   "syntax": {
     "token_form": "Use stable symbol id in machine data; render its glyph in visual scores.",
@@ -36,7 +512,10 @@
     "line_boundary": "/ separates score lines only when the instance explicitly adopts this editorial convention.",
     "section_boundary": "// separates larger score sections.",
     "duration": "A symbol does not imply a fixed duration. Optional beats or duration values belong to the score event.",
-    "unknown_symbol": "Reject in strict validation, or preserve under an explicitly namespaced extension."
+    "unknown_symbol": "Reject in strict validation, or preserve under an explicitly namespaced extension.",
+    "level_scope": "Every symbol/event should be attached to an explicit hierarchy level and, where relevant, a target unit. A page-level symbol must not be interpreted as a stroke command.",
+    "parameter_rule": "Qualitative labels are the default. Numeric duration, pressure, speed, dimensions, and geometry are optional instance parameters with units, provenance, and uncertainty.",
+    "ambiguity_rule": "Glyphs may be visually reused only when their stable symbol IDs and categories disambiguate meaning; parsers must never identify semantics from glyph shape alone."
   },
   "compatibility": {
     "legacy_location": "notation.json:visual_symbols",
