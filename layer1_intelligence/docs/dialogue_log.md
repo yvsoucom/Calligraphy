@@ -1727,3 +1727,63 @@ The user approved continuing the character-by-character transcription and asked 
 6. Seek expert 行書/草書 review before marking ambiguous transcriptions validated.
 
 This update records source discovery and score provenance. It does not claim that the original-resolution image has been retrieved or that any new stroke-level transcription is complete.
+
+
+## 2026-12-11 — Review of 1920 × 1437 快雪時晴帖 Image and Source-Supported Stroke Groups
+
+**Record type:** User-uploaded higher-resolution image, visual inspection, calligraphic source verification, and score update.
+
+### User request and source
+
+The user uploaded `晉王羲之快雪時晴帖.webp` and asked whether stroke types and sequences can be found from this image and calligraphic knowledge, and asked to save the discussion.
+
+- [IMPLEMENTED] Opened and inspected the exact uploaded file at 1920 × 1437 pixels.
+- [IMPLEMENTED] Enlarged the right-hand manuscript panel and inspected approximate vertical-column crops.
+- [IMPLEMENTED] Confirmed that the source image is substantially larger than the earlier 1280 × 958 upload.
+- [OPEN] The image is still a whole-leaf reproduction. Approximate column crops are not individual-character crops, and seals, aging, low contrast, and connected ink traces make exact segmentation uncertain.
+
+### Institutional source findings
+
+The National Palace Museum record explicitly identifies the work as 行書 and transcribes the full text:
+`羲之頓首。快雪時晴。佳想安善。未果為結。力不次。王羲之頓首。山陰張侯。`
+
+The museum describes the surviving witness as a fine Tang-dynasty tracing copy, with four lines and 28 characters. It states that `頓首` and `果為` exhibit connected cursive brushwork, while the work overall is mainly 行書 and also retains disciplined 楷法. It describes the manner as dignified and unhurried, with fluent and elegant expression.
+
+Primary institutional source:
+https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P
+
+Supporting sources:
+- HKU Chinese Calligraphy exhibit: https://learning.hku.hk/ccch9051/group-24/exhibits/show/chinesecalligraphydevelopment/item/37
+- Palace Museum, Beijing, description of mixed 楷/行/草 and connected brushwork: https://www.dpm.org.cn/lemmas/242518.html
+
+### Accepted interpretation
+
+- [ACCEPTED] Do not classify the whole work as pure cursive. Use the museum's overall classification 行書.
+- [ACCEPTED] Record the museum-supported cursive connected groups `頓首` and `果為` separately from the overall script classification.
+- [ACCEPTED] The two occurrences of `頓首` must be reviewed independently; catalog-level group evidence does not prove that both occurrences have identical glyph forms or identical stroke segmentation.
+- [ACCEPTED] Use 楷法 as a comparative structural reference, not as a substitute for the actual 行書/連筆草書 sequence.
+- [ACCEPTED] Use traditional calligraphy knowledge to propose stroke families and candidate orders, but only enter exact stroke sequences when supported by the visible witness or reliable specialist analysis.
+- [ACCEPTED] Separate visible ink events from inferred brush direction, pen lifts, pressure, speed, and timing.
+- [ACCEPTED] Preserve ambiguous joins and alternative segmentations; do not force a unique sequence where the source does not determine one.
+
+### Score JSON update
+
+- [IMPLEMENTED] Updated `layer2_notation/notation_instance/scores/kuai_xue_shi_qing_24char_shu_dao_score.json` to version `0.4.0`.
+- [IMPLEMENTED] Recorded source image dimensions, approximate inspected column regions, the museum's overall 行書 classification, and its specific evidence for connected cursive `頓首` and `果為`.
+- [IMPLEMENTED] Added source-supported group evidence to the relevant character occurrences in the 24-character score.
+- [IMPLEMENTED] Kept exact individual stroke arrays and stroke sequence fields untranscribed because those details have not yet been reliably segmented from character-level crops.
+- [IMPLEMENTED] Added explicit next actions and uncertainty policy to the global witness review.
+
+### Commit
+
+The score update was committed to branch `research/three-layer-agi`. The dialogue log records the method, source findings, and the distinction between catalog-supported group connections and not-yet-transcribed stroke events.
+
+### Remaining work
+
+- [OPEN] Produce individually verified crops and bounding boxes for each of the 24 character occurrences.
+- [OPEN] Transcribe the visible stroke units and their plausible order one character at a time.
+- [OPEN] Compare stroke types and candidate sequences with traditional character references and specialist calligraphy sources.
+- [OPEN] Obtain expert review of the connected cursive groups and ambiguous character forms.
+- [OPEN] Do not mark the stroke inventory as complete or validated until this review is done.
+
+This update records source-supported calligraphic group information. It does not claim a complete stroke-by-stroke transcription.
