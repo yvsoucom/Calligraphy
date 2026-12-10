@@ -1,0 +1,45 @@
+{
+  "registry_name": "CWSR Symbol Registry",
+  "registry_version": "0.1.0",
+  "notation_name": "CWSR — Calligraphy Writing Score Representation",
+  "notation_version": "0.2.0",
+  "status": "PROVISIONAL",
+  "purpose": "Define stable semantic tokens and their visual glyphs for compact, human-readable calligraphy scores.",
+  "design_rules": [
+    "The token id is the stable machine identifier; a glyph is its human-facing rendering.",
+    "Glyphs express semantic intentions, not fixed physical measurements.",
+    "A symbol may be combined with explicit text or a scoped score event.",
+    "The same symbol retains the same core meaning across scripts; interpretation may be refined by script-specific knowledge.",
+    "Unknown or unsupported symbols must be rejected or preserved as extensions, never silently reinterpreted."
+  ],
+  "symbols": [
+    {"id": "accent", "glyph": "●", "category": "rhythm_expression", "meaning_zh": "强调", "meaning_en": "emphasized attack or moment", "scope": ["stroke", "character", "line", "page", "whole_work"]},
+    {"id": "beat", "glyph": "│", "category": "rhythm", "meaning_zh": "节拍或时间界标", "meaning_en": "beat or marked temporal boundary", "scope": ["stroke", "character", "line", "page", "whole_work"]},
+    {"id": "short_pause", "glyph": "·", "category": "rhythm", "meaning_zh": "短暂停顿", "meaning_en": "brief pause", "scope": ["stroke", "character", "line", "page", "whole_work"]},
+    {"id": "long_pause", "glyph": "∥", "category": "rhythm_structure", "meaning_zh": "较长停顿或分隔", "meaning_en": "held pause or separation", "scope": ["stroke", "character", "line", "page", "whole_work"]},
+    {"id": "continuity", "glyph": "→", "category": "performance_structure", "meaning_zh": "连贯或承接", "meaning_en": "continue or connect", "scope": ["stroke", "character", "line", "page", "whole_work"]},
+    {"id": "lift", "glyph": "↑", "category": "performance", "meaning_zh": "提笔或释放", "meaning_en": "lift or release", "scope": ["stroke", "character"]},
+    {"id": "press", "glyph": "↓", "category": "performance", "meaning_zh": "按压意图", "meaning_en": "press or increase pressure intention", "scope": ["stroke", "character"]},
+    {"id": "accelerate", "glyph": "↗", "category": "rhythm", "meaning_zh": "加速", "meaning_en": "accelerate", "scope": ["stroke", "character", "line", "page", "whole_work"]},
+    {"id": "decelerate", "glyph": "↘", "category": "rhythm", "meaning_zh": "减速", "meaning_en": "decelerate", "scope": ["stroke", "character", "line", "page", "whole_work"]},
+    {"id": "sustain", "glyph": "≈", "category": "rhythm_performance", "meaning_zh": "持续或保持", "meaning_en": "sustain or maintain", "scope": ["stroke", "character", "line", "page", "whole_work"]},
+    {"id": "transition", "glyph": "◇", "category": "structure_performance", "meaning_zh": "转折或过渡", "meaning_en": "turn or transition", "scope": ["stroke", "character", "line", "page", "whole_work"]},
+    {"id": "focus", "glyph": "◎", "category": "expression", "meaning_zh": "表现重点", "meaning_en": "expressive focus", "scope": ["character", "line", "page", "whole_work"]},
+    {"id": "group_open", "glyph": "⟦", "category": "structure", "meaning_zh": "符号组或乐句组开始", "meaning_en": "begin a grouped score unit", "scope": ["character", "line", "page", "whole_work"], "paired_with": "group_close"},
+    {"id": "group_close", "glyph": "⟧", "category": "structure", "meaning_zh": "符号组或乐句组结束", "meaning_en": "end a grouped score unit", "scope": ["character", "line", "page", "whole_work"], "paired_with": "group_open"},
+    {"id": "line_boundary", "glyph": "/", "category": "structure", "meaning_zh": "行界标记", "meaning_en": "line boundary in an editorial or symbolic score", "scope": ["line", "page", "whole_work"], "caution": "Does not claim to reproduce historical manuscript lineation unless source-verified."},
+    {"id": "section_boundary", "glyph": "//", "category": "structure", "meaning_zh": "篇章分段界标", "meaning_en": "section boundary in a score", "scope": ["page", "whole_work"]}
+  ],
+  "syntax": {
+    "token_form": "Use stable symbol id in machine data; render its glyph in visual scores.",
+    "grouping": "⟦ ... ⟧ groups related events or editorial phrase units.",
+    "line_boundary": "/ separates score lines only when the instance explicitly adopts this editorial convention.",
+    "section_boundary": "// separates larger score sections.",
+    "duration": "A symbol does not imply a fixed duration. Optional beats or duration values belong to the score event.",
+    "unknown_symbol": "Reject in strict validation, or preserve under an explicitly namespaced extension."
+  },
+  "compatibility": {
+    "legacy_location": "notation.json:visual_symbols",
+    "rule": "The symbol registry in this directory is canonical. The legacy visual_symbols field is retained temporarily for compatibility and must be synchronized until consumers migrate."
+  }
+}
