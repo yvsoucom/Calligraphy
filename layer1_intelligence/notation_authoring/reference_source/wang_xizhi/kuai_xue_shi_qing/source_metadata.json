@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "work_title": "快雪時晴帖",
+  "attributed_author": "王羲之",
+  "witness_description": "Surviving Tang-dynasty tracing/copy traditionally attributed to Wang Xizhi; do not describe as the autograph original.",
+  "script_classification": {
+    "institutional": "行書",
+    "note": "Some catalog and specialist descriptions identify selected connected groups as cursive/草書-like; preserve source attribution."
+  },
+  "source_institution": "National Palace Museum, Taipei",
+  "collection_record": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P",
+  "uploaded_image": {
+    "filename": null,
+    "width_px": null,
+    "height_px": null,
+    "sha256": null,
+    "repository_path": null,
+    "status": "PENDING_REUPLOAD"
+  },
+  "scope": {
+    "main_text_characters": 24,
+    "recipient_inscription": "山陰張侯",
+    "recipient_inscription_character_count": 4
+  },
+  "license": {
+    "status": "VERIFY_FOR_EXACT_UPLOADED_FILE",
+    "license": null,
+    "attribution": null
+  },
+  "transcription_status": "NOT_TRANSCRIBED",
+  "notes": [
+    "The image is an exemplar/style variant reference, not a general stroke taxonomy source.",
+    "Exact stroke units, sequence, pen lifts, pressure, speed, and brush angle must not be invented."
+  ]
+}
