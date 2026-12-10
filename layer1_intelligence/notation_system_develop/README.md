@@ -101,3 +101,35 @@ The CLI also searches the committed local five-script catalog when it exists. Re
 - `score_symbolic/` contains compact-symbol mappings and PDF score-layout/rendering helpers.
 - These helpers are exploratory implementation, not the canonical notation specification.
 - Adopted notation definitions belong in `layer2_notation/`; authored scores and instances remain there as well.
+
+
+## Unified agent route
+
+Use `NotationSystemAgent` as the single entry point for the capabilities in this package. Submit one natural-language instruction; the router selects research, notation development, code review, or patch drafting. An application can inject a task-routing backend and a reasoning backend to provide model-driven planning and synthesis. Without those backends, deterministic conservative routing is used and synthesis remains explicitly marked for review.
+
+Python interface:
+
+```python
+from layer1_intelligence.notation_system_develop.notation_system_agent import (
+    AgentRequest, NotationSystemAgent,
+)
+
+agent = NotationSystemAgent()
+result = agent.run(AgentRequest(
+    instruction="Research rhythm notation for running script and propose improvements",
+    task="auto",
+    use_web=True,
+    target_system="CWSR",
+))
+```
+
+CLI interface:
+
+```bash
+export BRAVE_SEARCH_API_KEY="your-key"
+python -m layer1_intelligence.notation_system_develop.cli agent \
+  "Research Wang Xizhi running-script rhythm and propose notation improvements" \
+  --task auto --web --target-system CWSR
+```
+
+For code review, provide `--target-path`; for a patch draft, also provide `--replacement-file`. Patch output is a diff for human review only. The agent does not write source files, accept notation proposals, or claim tests passed. All workflows return an execution plan and review-required status.
