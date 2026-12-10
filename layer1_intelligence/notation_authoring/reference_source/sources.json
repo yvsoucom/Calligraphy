@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "id": "moe_tw_stroke_order_2025",
+      "title": "Basic Rules of Stroke Order",
+      "publisher": "Taiwan Ministry of Education",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1",
+      "supports": [
+        "17 conventional stroke-order principles",
+        "character component ordering"
+      ],
+      "limitations": "Standard character-form guidance; not an exact transcription of historical xingshu or caoshu."
+    },
+    {
+      "id": "moe_tw_stroke_order_faq",
+      "title": "Frequently Asked Questions",
+      "publisher": "Taiwan Ministry of Education",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=47&la=1",
+      "supports": [
+        "stroke-order variants",
+        "reasons for sequence variation",
+        "acknowledgment of accepted alternatives"
+      ],
+      "limitations": "Pedagogical standardization; not an exemplar-specific historical sequence."
+    },
+    {
+      "id": "yale_basic_strokes_excerpt",
+      "title": "Learn to Write Chinese — The Basic Strokes (excerpt)",
+      "publisher": "Yale University Press",
+      "url": "https://drupal.yalebooks.yale.edu/sites/default/files/files/Media/9780300057713_Bjorksten_Learn%20to%20Write%20Chinese/978030057713_Excerpt.pdf",
+      "supports": [
+        "traditional eight basic stroke families",
+        "basic stroke pedagogy"
+      ],
+      "limitations": "Introductory instructional taxonomy."
+    },
+    {
+      "id": "columbia_asia_for_educators",
+      "title": "Asia for Educators: Calligraphy",
+      "publisher": "Columbia University",
+      "url": "https://afe.easia.columbia.edu/special/china_1000bce_calligraphy.htm",
+      "supports": [
+        "basic stroke families",
+        "brush movement explanation"
+      ],
+      "limitations": "Introductory teaching resource."
+    },
+    {
+      "id": "smithsonian_scripts",
+      "title": "Understanding Chinese Characters — Chinese Scripts",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/lesson-plans/understanding-chinese-characters/",
+      "supports": [
+        "xingshu stroke condensation and character linking",
+        "caoshu abbreviation and continuous brush movement",
+        "script distinctions"
+      ],
+      "limitations": "Broad script characteristics, not stroke-by-stroke dictionaries."
+    },
+    {
+      "id": "csu_calligraphy_pressbooks",
+      "title": "Introduction to Chinese Scripts and Basic Writing Skills",
+      "publisher": "Cleveland State University Pressbooks",
+      "url": "https://pressbooks.ulib.csuohio.edu/intro-to-chinese-calligraphy/chapter/introduction-to-scripts-skills/",
+      "supports": [
+        "character composition",
+        "general stroke-order rules",
+        "warning that calligraphic stroke order may differ from regular writing"
+      ],
+      "limitations": "Introductory learning resource; consult character-specific and specialist sources."
+    },
+    {
+      "id": "asian_art_scripts",
+      "title": "Five Basic Scripts",
+      "publisher": "Asian Art Museum Education Department",
+      "url": "https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf",
+      "supports": [
+        "distinctions among seal, clerical, standard, running, and cursive scripts"
+      ],
+      "limitations": "Broad script comparison."
+    }
+  ],
+  "accessed_date": "2026-12-11"
+}
