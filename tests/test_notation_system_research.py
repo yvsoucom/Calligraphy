@@ -104,10 +104,10 @@ class NotationResearchTests(unittest.TestCase):
         from layer1_intelligence.notation_system_develop.patch_proposals import create_patch_draft
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "sample.py"
-            path.write_text("value = 1\\n", encoding="utf-8")
-            patch = create_patch_draft(directory, "sample.py", "value = 2\\n")
+            path.write_text("value = 1\n", encoding="utf-8")
+            patch = create_patch_draft(directory, "sample.py", "value = 2\n")
             self.assertIn("-value = 1", patch)
-            self.assertEqual(path.read_text(encoding="utf-8"), "value = 1\\n")
+            self.assertEqual(path.read_text(encoding="utf-8"), "value = 1\n")
 
     def test_safe_reader_rejects_local_addresses(self):
         from layer1_intelligence.notation_system_develop.source_adapters import _validate_public_url
@@ -152,7 +152,7 @@ class NotationResearchTests(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "module.py"
-            path.write_text("def f():\\n    return 1\\n", encoding="utf-8")
+            path.write_text("def f():\n    return 1\n", encoding="utf-8")
             result = NotationSystemAgent().run(AgentRequest(
                 instruction="Review code", target_path="module.py",
                 repository_root=directory,
@@ -166,13 +166,13 @@ class NotationResearchTests(unittest.TestCase):
         )
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "module.py"
-            path.write_text("value = 1\\n", encoding="utf-8")
+            path.write_text("value = 1\n", encoding="utf-8")
             result = NotationSystemAgent().run(AgentRequest(
                 instruction="Draft patch", target_path="module.py",
-                replacement_text="value = 2\\n", repository_root=directory,
+                replacement_text="value = 2\n", repository_root=directory,
             ))
             self.assertIn("-value = 1", result.patch_draft)
-            self.assertEqual(path.read_text(encoding="utf-8"), "value = 1\\n")
+            self.assertEqual(path.read_text(encoding="utf-8"), "value = 1\n")
 
 
 if __name__ == "__main__":
