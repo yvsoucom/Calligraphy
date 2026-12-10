@@ -1953,3 +1953,42 @@ This entry records a repository inventory and preliminary data-quality review. I
 - [OPEN] After the source baseline is established, compare each standard character record with the 快雪時晴帖 manuscript witness when the exact image is re-uploaded.
 
 This entry records web research and a proposed source strategy. It does not claim that any government archive has been downloaded, imported, or validated, nor that manuscript-specific 行書 stroke sequences have been transcribed.
+
+
+## 2026-12-11 — Import CNS11643 Stroke-Order Data for 快雪時晴帖
+
+**User request:** Download the Taiwan CNS11643 stroke-order data, add the files to the Calligraphy feature branch, and save this discussion.
+
+### Source and provenance
+
+- [IMPLEMENTED] Retrieved the CNS11643 attribute tables from the public mirror https://github.com/yintzuyuan/CNS11643-OpenData at source commit `27a0ea7451215a4b4e5bad0fa1640977630e4b00`.
+- [ACCEPTED] The mirror identifies the Taiwan government open-data dataset as its source. The authoritative dataset page is https://data.gov.tw/dataset/5961 and the official CNS11643 site is https://www.cns11643.gov.tw/.
+- [ACCEPTED] The official dataset is licensed under Taiwan Government Open Data License, Version 1.0. The official portal also lists OFL-1.1 as a separate option for font files; the imported files here are attribute/mapping data, not font software.
+- [IMPLEMENTED] Preserved source attribution and the source mirror commit in the new README and JSON metadata.
+
+### Files added to the feature branch
+
+Directory: `layer1_intelligence/notation_authoring/reference_source/cns11643/`
+
+- [IMPLEMENTED] `source_snapshot/CNS_strokes_sequence.txt` — full upstream CNS stroke-sequence attribute table.
+- [IMPLEMENTED] `source_snapshot/CNS_stroke.txt` — full upstream stroke-count attribute table.
+- [IMPLEMENTED] `source_snapshot/CNS2UNICODE_Unicode_BMP.txt` — CNS-to-Unicode BMP mapping table used to resolve the target characters.
+- [IMPLEMENTED] `kuai_xue_shi_qing_stroke_reference.json` — extracted target-work reference, including CNS code, Unicode, stroke count, numeric sequence, five broad stroke labels, and all 24 character occurrences.
+- [IMPLEMENTED] `README.md` — provenance, license, code mapping, limitations, and status.
+
+### Extraction result
+
+- [IMPLEMENTED] All 20 unique traditional characters in the 24-character main text were found in the CNS mapping and stroke-sequence tables; no target character is missing.
+- [IMPLEMENTED] The 24 occurrences are preserved in original text order, including repeated characters.
+- [IMPLEMENTED] Every extracted sequence length matches the corresponding CNS stroke-count entry (20 of 20).
+- [IMPLEMENTED] Numeric codes are decoded as 1=橫, 2=豎, 3=撇, 4=點, 5=折, following the CNS11643 attribute-data documentation.
+- [ACCEPTED] These five categories are broad labels only; they do not fully classify compound strokes such as 橫折鉤, and the source has no stroke geometry or brush-motion trajectories.
+
+### Interpretation boundaries
+
+- [ACCEPTED] CNS11643 data is a Taiwan-standard conventional stroke-order reference. It is not Wang Xizhi's actual brush-event sequence and must not be presented as a transcription of 快雪時晴帖.
+- [ACCEPTED] Keep CNS11643 sequence, Make Me a Hanzi geometry/sequence, and witness-specific 行書 observations as separate source layers with explicit provenance.
+- [OPEN] Independently review semantic stroke-type expansion and compare standard sequences against the manuscript image when the exact image can be re-uploaded.
+- [ACCEPTED] No changes were made to `master` or `human-baseline-0.1`.
+
+This work imports the full three relevant source tables and creates a complete 20-character / 24-occurrence extraction for the target text. It does not claim expert validation or historical manuscript transcription.
