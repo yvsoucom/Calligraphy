@@ -4,12 +4,10 @@ This directory contains the controlled classification vocabulary and semantic sy
 
 ## Files
 
-- `taxonomy.json` — scripts, five composition levels, three dimensions, stroke-family index, character/line/page/whole-work categories, rhythm and performance vocabularies, and evidence policy.
-- `symbols.json` — stable symbol IDs, display glyphs, meanings, scopes, and compact score syntax.
+- `taxonomy.json` — five scripts, five composition levels, three dimensions, stroke-family index, multi-scale structure/rhythm/performance vocabularies, and evidence policy.
+- `symbols.json` — stable semantic IDs, display glyphs, scopes, and score syntax.
 
-## Core model
-
-CWSR classifies calligraphy at five levels:
+## Five composition levels
 
 1. Stroke — 笔画
 2. Character — 字法
@@ -17,36 +15,37 @@ CWSR classifies calligraphy at five levels:
 4. Page — 章法
 5. Whole work — 全篇章法
 
-Structure (结构), rhythm (节奏), and performance (表现) apply at every level. The five script identifiers are kaishu (楷书), xingshu (行书), caoshu (草书), lishu (隶书), and zhuanshu (篆书).
+Structure (结构), rhythm (节奏), and performance (表现) apply at every level. The line-level concept 行气 concerns the flow and relations within a line; page-level 章法 concerns the arrangement of lines, columns, blank space, and overall page composition.
 
-## Taxonomy policy
+## Multi-scale taxonomy
 
-The nine shared stroke families are cross-script indexes only. They do not assert identical forms or brush execution across scripts. Script-specific variants remain open until supported by sources or expert review. Descriptive character and composition categories are an organizing vocabulary, not a claim that every historical work follows a fixed formula.
+- **Character:** component topology, proportion, center axis, opening/closure, white-space distribution, density, balance, stroke grouping, local rhythm, brush gesture, and ink expression.
+- **Line:** character sequence, line axis, inter-character spacing, size/orientation variation, continuity and discontinuity, grouping, pulse, tempo curve, ink sequence, and transfer of gesture.
+- **Page / 章法:** column order and shape, margins, density map, blank-space network, visual center, balance, inscription/signature/seal placement, page-wide rhythm, visual route, and energy.
+- **Whole work:** format, textual architecture, section sequence, opening/development/climax/resolution where appropriate, inscription relationships, macro-rhythm, expressive development, and coherence.
+
+These are descriptive dimensions, not mandatory formulas. A work may not exhibit every category. Interpretations should account for format, script, period, school, calligrapher, and exemplar.
+
+## Rhythm and performance
+
+Rhythm is modeled at all five levels: stroke, character, line, page, and whole work. Its vocabulary includes tempo, duration, accent, pause, continuity, grouping, density, momentum, cadence, suspension, and release.
+
+Performance describes intended or inferred brush action and expression: gesture, entry, pressure intention, speed intention, brush orientation, turning, lifting, connection, ink condition, and expressive quality. Terms such as pressure and speed are qualitative unless an instance explicitly supplies measured values and units. Layer 2 is not a device-control protocol; Layer 3 interprets scores into execution.
 
 ## Symbol policy
 
-Machine data should use stable symbol IDs; visual score sheets render the associated glyphs. Symbols express semantic intentions rather than calibrated physical values. Grouping and line-boundary marks are editorial score notation and must not be mistaken for source manuscript layout unless verified.
+Machine data must use stable symbol IDs; glyphs are visual renderings only. A symbol/event must carry a hierarchy scope and target unit where relevant. Glyph reuse is permitted only when IDs/categories disambiguate the meaning. Symbols do not imply fixed duration, force, speed, or coordinates.
+
+Grouping and line-boundary marks are editorial score notation. They must not be mistaken for historical manuscript layout unless verified from the source. Numeric parameters are optional instance-level values with units, provenance, and uncertainty.
+
+## Five script profiles
+
+The `scripts/` directory contains separate qualitative profiles for kaishu, xingshu, caoshu, lishu, and zhuanshu. Shared stroke families are cross-script indexes only. Specific forms and performance conventions require exemplar evidence; large-seal and small-seal traditions must remain distinguishable.
 
 ## Status and versioning
 
-Both registries are provisional version 0.1.0 and correspond to CWSR notation version 0.2.0. They are working definitions, not formally registered releases. Changes should be versioned and existing notation instances must retain the version they were authored against.
+- Taxonomy: **0.3.0**, provisional.
+- Symbol registry: **0.2.0**, provisional.
+- CWSR notation system: **0.2.0**.
 
-## Script-specific stroke profiles
-
-The `scripts/` directory contains five separate qualitative profiles:
-
-- `scripts/kaishu.json` — 楷书
-- `scripts/xingshu.json` — 行书
-- `scripts/caoshu.json` — 草书
-- `scripts/lishu.json` — 隶书
-- `scripts/zhuanshu.json` — 篆书
-
-Each profile describes script tendencies, stroke-family realization patterns, connection behavior, performance focus, and cautions. These are initial source-supported profiles, not exhaustive stroke inventories. A concrete variant must be tied to a script and a documented exemplar or convention. Do not infer stroke order, exact brush paths, or calibrated dynamics from broad stylistic descriptions.
-
-`sources.json` records the institutional and educational references used. The profiles deliberately distinguish broad tendencies from rules: individual periods, schools, calligraphers, and exemplars can differ. Large-seal and small-seal traditions must not be conflated.
-
-### Evidence status
-
-- `SOURCE_SUPPORTED` means the broad tendency is supported by a cited overview.
-- `PROVISIONAL` means the proposed descriptive category still needs exemplar-level review.
-- No profile is marked expert-reviewed or fully validated.
+These are working definitions, not formally registered or expert-validated releases. Existing notation instances must retain the notation-system version against which they were authored.
