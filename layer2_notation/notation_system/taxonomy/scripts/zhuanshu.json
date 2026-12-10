@@ -1,0 +1,66 @@
+{
+  "script_id": "zhuanshu",
+  "name_zh": "篆书",
+  "name_en": "Seal script",
+  "profile_version": "0.1.0",
+  "status": "PROVISIONAL_SOURCE_SUPPORTED",
+  "overall_tendency": "Many seal-script exemplars favor even, controlled line weight, rounded turns, and balanced or symmetrical organization. Large-seal and small-seal traditions are not interchangeable.",
+  "stroke_realization": [
+    {
+      "id": "zhuanshu_yuan_zhuan",
+      "family": "zhe",
+      "name_zh": "圆转",
+      "description": "Turns are often expressed as rounded continuous transitions rather than abrupt angular corners in canonical small-seal examples.",
+      "review_status": "SOURCE_SUPPORTED"
+    },
+    {
+      "id": "zhuanshu_junyun",
+      "family": [
+        "heng",
+        "shu"
+      ],
+      "name_zh": "匀称线条",
+      "description": "Horizontal and vertical trajectories often maintain relatively even line weight and controlled curvature; observed deviations must be retained.",
+      "review_status": "SOURCE_SUPPORTED"
+    },
+    {
+      "id": "zhuanshu_quxian",
+      "family": [
+        "dian",
+        "pie",
+        "na"
+      ],
+      "name_zh": "曲线化笔画",
+      "description": "Basic family labels may map to curved or elongated trajectories rather than modern regular-script stroke shapes; classify by observed path and exemplar.",
+      "review_status": "PROVISIONAL"
+    },
+    {
+      "id": "zhuanshu_duicheng",
+      "family": "compound",
+      "name_zh": "对称与均衡构形",
+      "description": "Stroke paths contribute to balanced and often symmetrical character organization; symmetry is a tendency, not a universal constraint.",
+      "review_status": "SOURCE_SUPPORTED"
+    }
+  ],
+  "connections": {
+    "within_character": "Line paths may flow through rounded transitions; preserve visible stroke segmentation only where supported by the exemplar or writing method.",
+    "between_characters": "Do not assume cursive ligatures."
+  },
+  "performance_focus": [
+    "even line quality",
+    "centered controlled movement",
+    "rounded turns",
+    "steady rhythm",
+    "spatial symmetry and balance"
+  ],
+  "taxonomy_cautions": [
+    "Specify large-seal or small-seal tradition where known; do not collapse them into one undifferentiated style.",
+    "Some seal-script exemplars derive from carved or cast inscriptions; do not assume brush-performance details from the final trace alone."
+  ],
+  "evidence": [
+    "met_chinese_calligraphy",
+    "smithsonian_china_calligraphic_arts",
+    "aam_five_scripts_pdf",
+    "smithsonian_understanding_characters"
+  ]
+}
