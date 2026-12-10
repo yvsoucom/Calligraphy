@@ -1,10 +1,13 @@
 {
   "taxonomy_name": "CWSR Calligraphy Taxonomy",
-  "taxonomy_version": "0.1.0",
+  "taxonomy_version": "0.2.0",
   "notation_name": "CWSR — Calligraphy Writing Score Representation",
   "notation_version": "0.2.0",
   "status": "PROVISIONAL",
-  "language": ["zh-Hans", "en"],
+  "language": [
+    "zh-Hans",
+    "en"
+  ],
   "purpose": "Provide a hierarchical, script-aware classification of calligraphic content and performance concepts for human-readable CWSR scores.",
   "principles": [
     "Classify observable or intentionally described calligraphic concepts without prescribing one universal execution for all scripts.",
@@ -14,39 +17,179 @@
     "Do not encode device-specific coordinates, pressure curves, or calibrated motion as mandatory taxonomy fields."
   ],
   "scripts": [
-    {"id": "kaishu", "name_zh": "楷书", "name_en": "Regular script", "coverage": "INDEXED; variants require evidence"},
-    {"id": "xingshu", "name_zh": "行书", "name_en": "Running script", "coverage": "INDEXED; variants require evidence"},
-    {"id": "caoshu", "name_zh": "草书", "name_en": "Cursive script", "coverage": "INDEXED; variants require evidence"},
-    {"id": "lishu", "name_zh": "隶书", "name_en": "Clerical script", "coverage": "INDEXED; variants require evidence"},
-    {"id": "zhuanshu", "name_zh": "篆书", "name_en": "Seal script", "coverage": "INDEXED; variants require evidence"}
+    {
+      "id": "kaishu",
+      "name_zh": "楷书",
+      "name_en": "Regular script",
+      "coverage": "INDEXED; variants require evidence"
+    },
+    {
+      "id": "xingshu",
+      "name_zh": "行书",
+      "name_en": "Running script",
+      "coverage": "INDEXED; variants require evidence"
+    },
+    {
+      "id": "caoshu",
+      "name_zh": "草书",
+      "name_en": "Cursive script",
+      "coverage": "INDEXED; variants require evidence"
+    },
+    {
+      "id": "lishu",
+      "name_zh": "隶书",
+      "name_en": "Clerical script",
+      "coverage": "INDEXED; variants require evidence"
+    },
+    {
+      "id": "zhuanshu",
+      "name_zh": "篆书",
+      "name_en": "Seal script",
+      "coverage": "INDEXED; variants require evidence"
+    }
   ],
   "composition_levels": [
-    {"id": "stroke", "level": 1, "name_zh": "笔画", "scope": ["stroke family", "script-specific form", "brush entry", "path intention", "turning", "ending", "connection"]},
-    {"id": "character", "level": 2, "name_zh": "字法", "scope": ["stroke or component order", "component topology", "proportion", "balance", "spacing", "enclosure", "character rhythm"]},
-    {"id": "line", "level": 3, "name_zh": "行气", "scope": ["character sequence", "inter-character relation", "continuity", "spacing", "size and orientation variation", "line rhythm"]},
-    {"id": "page", "level": 4, "name_zh": "章法", "scope": ["line arrangement", "columns", "margins", "density", "blank space", "visual movement", "page balance"]},
-    {"id": "whole_work", "level": 5, "name_zh": "全篇章法", "scope": ["overall organization", "opening", "development", "climax", "resolution", "inscription", "signature", "seals", "work-wide coherence"]}
+    {
+      "id": "stroke",
+      "level": 1,
+      "name_zh": "笔画",
+      "scope": [
+        "stroke family",
+        "script-specific form",
+        "brush entry",
+        "path intention",
+        "turning",
+        "ending",
+        "connection"
+      ]
+    },
+    {
+      "id": "character",
+      "level": 2,
+      "name_zh": "字法",
+      "scope": [
+        "stroke or component order",
+        "component topology",
+        "proportion",
+        "balance",
+        "spacing",
+        "enclosure",
+        "character rhythm"
+      ]
+    },
+    {
+      "id": "line",
+      "level": 3,
+      "name_zh": "行气",
+      "scope": [
+        "character sequence",
+        "inter-character relation",
+        "continuity",
+        "spacing",
+        "size and orientation variation",
+        "line rhythm"
+      ]
+    },
+    {
+      "id": "page",
+      "level": 4,
+      "name_zh": "章法",
+      "scope": [
+        "line arrangement",
+        "columns",
+        "margins",
+        "density",
+        "blank space",
+        "visual movement",
+        "page balance"
+      ]
+    },
+    {
+      "id": "whole_work",
+      "level": 5,
+      "name_zh": "全篇章法",
+      "scope": [
+        "overall organization",
+        "opening",
+        "development",
+        "climax",
+        "resolution",
+        "inscription",
+        "signature",
+        "seals",
+        "work-wide coherence"
+      ]
+    }
   ],
   "dimensions": {
-    "structure": {"id": "structure", "name_zh": "结构", "description": "Identity, form, order, grouping, spatial relations, and composition."},
-    "rhythm": {"id": "rhythm", "name_zh": "节奏", "description": "Duration, pace, acceleration, deceleration, pause, continuity, grouping, and temporal contrast."},
-    "performance": {"id": "performance", "name_zh": "表现", "description": "Brush gesture, entry, pressure intention, movement, turning, lift, ink behavior, and expressive character."}
+    "structure": {
+      "id": "structure",
+      "name_zh": "结构",
+      "description": "Identity, form, order, grouping, spatial relations, and composition."
+    },
+    "rhythm": {
+      "id": "rhythm",
+      "name_zh": "节奏",
+      "description": "Duration, pace, acceleration, deceleration, pause, continuity, grouping, and temporal contrast."
+    },
+    "performance": {
+      "id": "performance",
+      "name_zh": "表现",
+      "description": "Brush gesture, entry, pressure intention, movement, turning, lift, ink behavior, and expressive character."
+    }
   },
   "stroke_taxonomy": {
     "shared_families": [
-      {"id": "dian", "name_zh": "点", "name_en": "dot"},
-      {"id": "heng", "name_zh": "横", "name_en": "horizontal"},
-      {"id": "shu", "name_zh": "竖", "name_en": "vertical"},
-      {"id": "pie", "name_zh": "撇", "name_en": "left-falling"},
-      {"id": "na", "name_zh": "捺", "name_en": "right-falling"},
-      {"id": "ti", "name_zh": "提", "name_en": "rising"},
-      {"id": "zhe", "name_zh": "折", "name_en": "turn"},
-      {"id": "gou", "name_zh": "钩", "name_en": "hook"},
-      {"id": "compound", "name_zh": "复合笔画", "name_en": "compound stroke"}
+      {
+        "id": "dian",
+        "name_zh": "点",
+        "name_en": "dot"
+      },
+      {
+        "id": "heng",
+        "name_zh": "横",
+        "name_en": "horizontal"
+      },
+      {
+        "id": "shu",
+        "name_zh": "竖",
+        "name_en": "vertical"
+      },
+      {
+        "id": "pie",
+        "name_zh": "撇",
+        "name_en": "left-falling"
+      },
+      {
+        "id": "na",
+        "name_zh": "捺",
+        "name_en": "right-falling"
+      },
+      {
+        "id": "ti",
+        "name_zh": "提",
+        "name_en": "rising"
+      },
+      {
+        "id": "zhe",
+        "name_zh": "折",
+        "name_en": "turn"
+      },
+      {
+        "id": "gou",
+        "name_zh": "钩",
+        "name_en": "hook"
+      },
+      {
+        "id": "compound",
+        "name_zh": "复合笔画",
+        "name_en": "compound stroke"
+      }
     ],
     "script_specific_variants": {
-      "status": "OPEN",
-      "rule": "A family is an index, not a claim that its form, construction, stroke order, or execution is identical across scripts. Add a variant only with a stable identifier, definition, script scope, source or expert provenance, and review status."
+      "status": "PROVISIONAL_SOURCE_SUPPORTED",
+      "rule": "Use the script profile files as qualitative starting points. Each concrete stroke form must be attached to a script, family, exemplar or convention, and evidence record. Do not infer exact stroke order, count, brush path, or physical dynamics from general style descriptions.",
+      "coverage": "Initial qualitative profiles exist for all five scripts; exhaustive variant inventories remain OPEN."
     },
     "descriptive_attributes": [
       "form",
@@ -64,45 +207,166 @@
   },
   "character_taxonomy": {
     "structural_relations": [
-      {"id": "single_component", "name_zh": "独体"},
-      {"id": "left_right", "name_zh": "左右结构"},
-      {"id": "top_bottom", "name_zh": "上下结构"},
-      {"id": "left_middle_right", "name_zh": "左中右结构"},
-      {"id": "top_middle_bottom", "name_zh": "上中下结构"},
-      {"id": "surrounding", "name_zh": "包围结构"},
-      {"id": "semi_surrounding", "name_zh": "半包围结构"},
-      {"id": "interlocking_or_overlapping", "name_zh": "穿插或交叠"}
+      {
+        "id": "single_component",
+        "name_zh": "独体"
+      },
+      {
+        "id": "left_right",
+        "name_zh": "左右结构"
+      },
+      {
+        "id": "top_bottom",
+        "name_zh": "上下结构"
+      },
+      {
+        "id": "left_middle_right",
+        "name_zh": "左中右结构"
+      },
+      {
+        "id": "top_middle_bottom",
+        "name_zh": "上中下结构"
+      },
+      {
+        "id": "surrounding",
+        "name_zh": "包围结构"
+      },
+      {
+        "id": "semi_surrounding",
+        "name_zh": "半包围结构"
+      },
+      {
+        "id": "interlocking_or_overlapping",
+        "name_zh": "穿插或交叠"
+      }
     ],
     "status": "GENERAL_DESCRIPTIVE_INDEX; script- and character-specific analysis requires review"
   },
   "line_taxonomy": {
-    "relations": ["continuity", "discontinuity", "echo", "contrast", "alignment", "spacing", "size_variation", "orientation_variation"],
+    "relations": [
+      "continuity",
+      "discontinuity",
+      "echo",
+      "contrast",
+      "alignment",
+      "spacing",
+      "size_variation",
+      "orientation_variation"
+    ],
     "status": "PROVISIONAL_DESCRIPTIVE_VOCABULARY"
   },
   "page_taxonomy": {
-    "relations": ["column_alignment", "column_spacing", "margin", "density", "blank_space", "visual_balance", "directional_flow"],
+    "relations": [
+      "column_alignment",
+      "column_spacing",
+      "margin",
+      "density",
+      "blank_space",
+      "visual_balance",
+      "directional_flow"
+    ],
     "status": "PROVISIONAL_DESCRIPTIVE_VOCABULARY"
   },
   "whole_work_taxonomy": {
-    "phases": ["opening", "development", "climax", "resolution"],
-    "other_elements": ["text_body", "inscription", "signature", "seal", "overall_coherence"],
+    "phases": [
+      "opening",
+      "development",
+      "climax",
+      "resolution"
+    ],
+    "other_elements": [
+      "text_body",
+      "inscription",
+      "signature",
+      "seal",
+      "overall_coherence"
+    ],
     "status": "ANALYTICAL_FRAMEWORK; not a mandatory formula for every work"
   },
   "rhythm_taxonomy": {
-    "temporal_events": ["duration", "steady_pace", "acceleration", "deceleration", "brief_pause", "held_pause", "continuity", "grouping", "emphasis"],
-    "pace_scale": ["very_slow", "slow", "moderate", "quick", "very_quick"],
+    "temporal_events": [
+      "duration",
+      "steady_pace",
+      "acceleration",
+      "deceleration",
+      "brief_pause",
+      "held_pause",
+      "continuity",
+      "grouping",
+      "emphasis"
+    ],
+    "pace_scale": [
+      "very_slow",
+      "slow",
+      "moderate",
+      "quick",
+      "very_quick"
+    ],
     "status": "SEMANTIC; numeric timing is optional and belongs to a score instance when needed"
   },
   "performance_taxonomy": {
-    "action_phases": ["enter", "press", "move", "turn", "pause", "lift", "connect", "finish"],
-    "dynamic_scale": ["very_light", "light", "medium", "heavy", "very_heavy"],
-    "ink_states": ["wet", "moist", "dry", "flying_white"],
-    "expression": ["calm", "restrained", "lively", "vigorous", "solemn", "free"],
+    "action_phases": [
+      "enter",
+      "press",
+      "move",
+      "turn",
+      "pause",
+      "lift",
+      "connect",
+      "finish"
+    ],
+    "dynamic_scale": [
+      "very_light",
+      "light",
+      "medium",
+      "heavy",
+      "very_heavy"
+    ],
+    "ink_states": [
+      "wet",
+      "moist",
+      "dry",
+      "flying_white"
+    ],
+    "expression": [
+      "calm",
+      "restrained",
+      "lively",
+      "vigorous",
+      "solemn",
+      "free"
+    ],
     "status": "SEMANTIC VOCABULARY; script-specific meanings require evidence and expert review"
   },
   "evidence_policy": {
-    "statuses": ["PROPOSED", "SOURCE_SUPPORTED", "EXPERT_REVIEWED", "VALIDATED", "REJECTED"],
-    "required_for_script_variant": ["variant_id", "script", "definition", "source_or_expert", "provenance", "review_status"],
+    "statuses": [
+      "PROPOSED",
+      "SOURCE_SUPPORTED",
+      "EXPERT_REVIEWED",
+      "VALIDATED",
+      "REJECTED"
+    ],
+    "required_for_script_variant": [
+      "variant_id",
+      "script",
+      "definition",
+      "source_or_expert",
+      "provenance",
+      "review_status"
+    ],
     "rule": "Do not promote an editorial or inferred category to a historical or authoritative fact without supporting evidence and review."
+  },
+  "script_profiles": {
+    "status": "PROVISIONAL_SOURCE_SUPPORTED",
+    "directory": "scripts/",
+    "source_register": "sources.json",
+    "profile_files": {
+      "kaishu": "scripts/kaishu.json",
+      "xingshu": "scripts/xingshu.json",
+      "caoshu": "scripts/caoshu.json",
+      "lishu": "scripts/lishu.json",
+      "zhuanshu": "scripts/zhuanshu.json"
+    },
+    "description": "Initial source-backed qualitative profiles of script-specific stroke realization and execution tendencies. These are not exhaustive stroke dictionaries or universal rules."
   }
 }
