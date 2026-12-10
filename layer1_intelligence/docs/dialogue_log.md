@@ -1677,3 +1677,53 @@ The user approved proceeding from the provisional knowledge-guided references to
 - [OPEN] Have ambiguous readings reviewed by an experienced 行書 reader before marking them validated.
 
 No complete 24-character stroke inventory, exact stroke order, or physical brush-performance reconstruction is claimed by this update.
+
+
+## 2026-12-11 — Locate Original-Resolution Witness and Prepare Character-Level Cropping
+
+**Record type:** User-authorized continuation of the 24-character visual transcription.
+
+### User request
+
+The user approved continuing the character-by-character transcription and asked that this discussion be saved.
+
+### Source retrieval and inspection
+
+- [IMPLEMENTED] Reopened the uploaded `1280px-晉王羲之快雪時晴帖.webp` (1280 × 958 px) and inspected an enlarged crop of the right-hand manuscript panel.
+- [IMPLEMENTED] Located and inspected the Wikimedia Commons file page for `晉王羲之快雪時晴帖.png`.
+- [VERIFIED] The Commons page lists an original image of 2,831 × 2,119 px, 12.98 MB, under CC0 1.0. The page identifies the work as a Tang-dynasty calligraphic work after Wang Xizhi in the National Palace Museum collection.
+- [VERIFIED] A Commons album PDF is also available. Its file page describes a 66-page PDF containing 20 original-resolution images from the National Palace Museum IIIF image service and metadata. The PDF metadata carries the museum's CC BY 4.0 attribution.
+- [OPEN] The original PNG download was attempted, but the file could not be retrieved into the working environment during this session. The album PDF was not downloaded or visually inspected at page level. Therefore no new high-resolution character crops were created in this session.
+
+### Script classification and source distinctions
+
+- The National Palace Museum open-data record classifies the object as 行書.
+- Patrick Siu's specialist commentary describes the manuscript as written partly in 行書 and partly in 草書.
+- [ACCEPTED] Preserve these descriptions with their source attribution. Do not assume that every character belongs to one script category before character-level examination.
+- The specialist commentary also notes the joining of 果 and 為. This remains a provisional pair-level observation, not a complete stroke segmentation or sequence.
+
+### Score update
+
+- [IMPLEMENTED] Updated `layer2_notation/notation_instance/scores/kuai_xue_shi_qing_24char_shu_dao_score.json` to version `0.3.1`.
+- [IMPLEMENTED] Added the verified Commons original-image candidate, its pixel dimensions, file size, CC0 license, and explicit retrieval status.
+- [IMPLEMENTED] Added the Commons album PDF candidate and its reported 20 original-resolution images, with the NPM CC BY 4.0 attribution note.
+- [IMPLEMENTED] Added a source-attributed script-classification note preserving the museum's 行書 classification and the secondary source's mixed 行書/草書 description.
+- [ACCEPTED] Do not fill stroke arrays or claim character-level transcription until the original-resolution image or adequate crops are available and inspected.
+
+### References
+
+- Wikimedia Commons single image: https://commons.wikimedia.org/wiki/File:晉王羲之快雪時晴帖.png
+- Wikimedia Commons album PDF: https://commons.wikimedia.org/wiki/File:NPM-故書000141_晉王羲之快雪時晴帖_冊.pdf
+- National Palace Museum open-data record: https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P
+- Patrick Siu commentary: https://patricksiu.org/kuai-xue-shi-qing-tie-%E5%BF%AB%E9%9B%AA%E6%99%82%E6%99%B4%E5%B8%96/
+
+### Remaining work
+
+1. Retrieve the Commons original PNG or the NPM IIIF album PDF.
+2. Verify the correct leaf and crop the manuscript panel at original resolution.
+3. Index the 24 main-text occurrences in their true vertical-column order, reading right to left.
+4. Annotate visible stroke units, order, and joins separately from conventional knowledge-based candidate sequences.
+5. Preserve uncertainty where the traced/copy witness or image does not reveal a unique segmentation or physical brush movement.
+6. Seek expert 行書/草書 review before marking ambiguous transcriptions validated.
+
+This update records source discovery and score provenance. It does not claim that the original-resolution image has been retrieved or that any new stroke-level transcription is complete.
