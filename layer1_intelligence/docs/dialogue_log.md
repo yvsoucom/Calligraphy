@@ -1337,3 +1337,64 @@ Optional arguments: `--reference-json`, `--output-dir`, and `--output-stem`.
 - [OPEN] Add automated tests for the schema reference, 24-character count, separate inscription, and untranscribed states.
 
 This correction supersedes the preceding interpretation that treated Shu Dao as the work being authored. No runtime execution, PDF visual inspection, or historical validation is claimed.
+
+
+## 2026-12-11 — Exemplar-Based Transcription of Character Stroke Types and Sequences
+
+**Record type:** User-authorized research requirement and open implementation task.
+
+### User requirement
+
+The user clarified that the 24-character 快雪時晴帖 score is not complete merely because its text and baseline score structure have been authored. The project still needs to research and fill in the stroke types and stroke sequences for each individual character, together with the relevant character-level details. The user requested that this discussion be saved.
+
+### Scope
+
+The immediate target is the 24-character main text of 王羲之《快雪時晴帖》, treated as an 行書 exemplar study of the surviving witness. The separate inscription 山陰張侯 remains outside the 24-character main-text count.
+
+For **each of the 24 characters**, the next transcription phase should investigate and record, where the source supports it:
+
+1. Character identity and its exact location in the source witness, including line and character position once directly transcribed.
+2. Visible stroke units and their script-appropriate stroke types or variants.
+3. The observed stroke sequence/order, while distinguishing logical stroke segmentation from uninterrupted physical brush movement.
+4. Stroke form and direction, including entry, travel, turns, joins, lift, and finish when these can be reliably observed.
+5. Character structure: components and their relations, proportions, axis, balance, opening/closure, density, and white-space organization.
+6. Character-level rhythm and performance evidence, such as continuity, pauses, speed or pressure intention, brush orientation, and ink behavior, only where observable or responsibly inferable.
+7. Provenance for every annotation: source URL or collection identifier, image/page and crop reference, annotator or method, confidence, and review status.
+
+### Evidence and transcription rules
+
+- [ACCEPTED] Use the actual 快雪時晴帖 source witness as the primary exemplar for transcribing its visible 行書 forms; do not substitute a modern font or a generic character dictionary as if it represented the historical exemplar.
+- [ACCEPTED] Consult authoritative calligraphy references and other exemplars to help identify terminology and possible stroke conventions, but keep comparative evidence distinct from direct observations of this work.
+- [ACCEPTED] Do not mechanically derive 行書 stroke order or segmentation from 楷書 rules. Running-script abbreviation, joining, and continuous brush movement may change how strokes are segmented and interpreted.
+- [ACCEPTED] Distinguish a visible/observed fact from an editorial segmentation, a convention-based interpretation, and an implementation inference.
+- [ACCEPTED] Where the witness does not establish a detail, retain an explicit unknown or not_transcribed state rather than filling a plausible-looking value.
+- [ACCEPTED] Preserve uncertainty and legitimate alternative readings; expert review may be needed to resolve ambiguous segmentation or sequence.
+- [ACCEPTED] Do not claim that the transcription reconstructs Wang Xizhi's original physical brush performance. It describes an evidence-based reading of the surviving witness.
+- [ACCEPTED] Keep source notation and observed evidence separate from Layer-3 simulation parameters. Any inferred geometry, timing, pressure, speed, or brush dynamics must carry provenance and confidence.
+
+### Proposed per-character annotation record
+
+The authoring data should be able to represent, at minimum:
+
+- character_id and the character itself;
+- source_witness_id, source_line, source_position, and image/crop reference;
+- ordered stroke_events, each with a stable event ID, an observed or interpreted stroke type, sequence index, visible form/direction, and connection/continuity relation;
+- segmentation_status and sequence_status;
+- character-structure annotations;
+- rhythm/performance annotations with observation-versus-inference labels;
+- evidence references, confidence, reviewer notes, and validation status.
+
+This is a proposed data requirement, not a claim that the current JSON schema or authoring program already implements all these fields.
+
+### Implementation status and next work
+
+- [IMPLEMENTED] The current 24-character score provides the text, the baseline Shu Dao-compatible field hierarchy, separate inscription metadata, and explicit placeholders for details not yet transcribed.
+- [OPEN] Obtain and use a sufficiently clear, rights- and provenance-documented image of the 快雪時晴帖 witness.
+- [OPEN] Map the exact four manuscript lines and the position of each of the 24 main-text characters directly from that image.
+- [OPEN] Annotate stroke types and stroke sequences character by character, recording ambiguous or continuous movements explicitly.
+- [OPEN] Add source-linked character crops or image-region references so every annotation can be checked against the witness.
+- [OPEN] Extend the score schema and authoring workflow only as needed to store these annotations without losing compatibility with the existing Shu Dao reference structure.
+- [OPEN] Review the transcriptions with reliable calligraphy scholarship or a qualified practitioner; do not mark them validated before review.
+- [OPEN] After transcription, update the JSON and regenerate the PDF so that the human-readable score displays the evidence-backed character details and clearly marks unresolved items.
+
+No character-level stroke inventory or sequence is claimed to have been completed or validated by this discussion.
