@@ -14,18 +14,29 @@ This package is responsible for creating, editing, organizing, and validating co
 
 This package uses a notation system; it does not independently redefine that system. If authoring reveals a limitation, it may submit a documented proposal to `notation_system_develop/`. Any accepted system change must be versioned, and existing artifacts must retain the version against which they were authored.
 
-## Score authoring
+## Score symbol generation
 
-- score_authoring.py converts a provenance-bearing source score into two synchronized Layer-2 artifacts: canonical machine-readable CWSR JSON and a human-readable PDF with notation symbols.
-- JSON is authoritative. PDF is a generated view for reading, review, printing, and annotation.
-- The authoring tool validates character count, editorial grouping, and stable symbol IDs. Unknown stroke, line-layout, page-composition, and performance details remain explicitly untranscribed.
-- Default example: the 24-character main letter text of Wang Xizhi's Kuai Xue Shi Qing Tie (快雪時晴帖). The four-character recipient inscription 山陰張侯 remains separate.
+- `score_symbol.py` generates the Wang Xizhi 24-character 快雪時晴帖 CWSR symbol-score example.
+- Its JSON output is canonical; its PDF is a synchronized human-readable view.
+- Run from the repository root:
+
+    python -m layer1_intelligence.notation_authoring.score_symbol
+
+- Optional arguments: `--input`, `--symbols`, `--output-dir`, and `--output-stem`. The PDF renderer requires ReportLab.
+
+## General score authoring
+
+- `score_authoring.py` is the general reference-based authoring workflow.
+- Its default inputs are both references in `layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/`: `shu_dao_score.json` (machine-readable raw score) and `shu_dao_score.pdf` (visual reference).
+- It creates a separate working package under `layer2_notation/notation_instance/shu_dao_score/authored_shu_dao_score1/`, with a JSON provenance package and a PDF review copy. It does not overwrite the raw references.
+- The raw JSON is preserved in the authored package with SHA-256 provenance. The PDF is recorded and hashed as a visual reference; the script checks that it exists but does not parse or certify its contents.
+- Source annotations remain `UNREVIEWED` until compared with the PDF and reviewed. Historical attribution, stroke order, structure, line layout, rhythm, and performance claims must not be treated as validated merely because they appear in the raw JSON.
 
 Run from the repository root:
 
     python -m layer1_intelligence.notation_authoring.score_authoring
 
-Optional arguments: --input, --symbols, --output-dir, and --output-stem. The PDF renderer requires ReportLab. Both outputs are written under layer2_notation/notation_instance/scores/ by default.
+Optional arguments: `--source-json`, `--source-pdf`, `--output-dir`, and `--output-stem`. Both workflows require ReportLab for PDF generation.
 
 ## Supporting resources and extraction
 
