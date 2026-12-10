@@ -136,7 +136,7 @@
     }
   ],
   "visual_symbols": {
-    "note": "A compact draft symbol vocabulary. Symbols express score intentions, not fixed physical measurements. The legend is normative; glyph rendering may vary by font.",
+    "note": "Legacy compatibility copy. The canonical symbol registry is taxonomy/symbols.json; keep this field synchronized until consumers migrate.",
     "symbols": [
       {
         "glyph": "●",
@@ -271,5 +271,17 @@
     "Layer-2 scores must not require normalized coordinates or device-specific calibration.",
     "Script-specific stroke variants require evidence and validation; do not infer that all scripts share identical stroke execution.",
     "Instances retain source provenance and validation status."
-  ]
+  ],
+  "taxonomy_registry": {
+    "path": "taxonomy/taxonomy.json",
+    "version": "0.1.0",
+    "status": "PROVISIONAL",
+    "description": "Canonical CWSR classification taxonomy; shared stroke families are indexes, and script-specific variants require evidence and review."
+  },
+  "symbol_registry": {
+    "path": "taxonomy/symbols.json",
+    "version": "0.1.0",
+    "status": "PROVISIONAL",
+    "description": "Canonical semantic symbol IDs, glyphs, scopes, and score syntax."
+  }
 }
