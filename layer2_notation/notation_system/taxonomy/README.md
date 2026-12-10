@@ -30,3 +30,23 @@ Machine data should use stable symbol IDs; visual score sheets render the associ
 ## Status and versioning
 
 Both registries are provisional version 0.1.0 and correspond to CWSR notation version 0.2.0. They are working definitions, not formally registered releases. Changes should be versioned and existing notation instances must retain the version they were authored against.
+
+## Script-specific stroke profiles
+
+The `scripts/` directory contains five separate qualitative profiles:
+
+- `scripts/kaishu.json` — 楷书
+- `scripts/xingshu.json` — 行书
+- `scripts/caoshu.json` — 草书
+- `scripts/lishu.json` — 隶书
+- `scripts/zhuanshu.json` — 篆书
+
+Each profile describes script tendencies, stroke-family realization patterns, connection behavior, performance focus, and cautions. These are initial source-supported profiles, not exhaustive stroke inventories. A concrete variant must be tied to a script and a documented exemplar or convention. Do not infer stroke order, exact brush paths, or calibrated dynamics from broad stylistic descriptions.
+
+`sources.json` records the institutional and educational references used. The profiles deliberately distinguish broad tendencies from rules: individual periods, schools, calligraphers, and exemplars can differ. Large-seal and small-seal traditions must not be conflated.
+
+### Evidence status
+
+- `SOURCE_SUPPORTED` means the broad tendency is supported by a cited overview.
+- `PROVISIONAL` means the proposed descriptive category still needs exemplar-level review.
+- No profile is marked expert-reviewed or fully validated.
