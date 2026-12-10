@@ -871,3 +871,45 @@ Continue the previously agreed implementation roadmap automatically through the 
 - [IMPLEMENTED] Source files, CLI, documentation, and test cases have been committed to the feature branch.
 - [OPEN] Tests have not been executed by this GitHub editing workflow. The web adapter has not been live-tested because no API key was supplied.
 - [ACCEPTED] No patch is automatically applied to application source code, and no Layer-2 canonical notation specification is silently replaced.
+
+
+---
+
+## 2026-12-11 — Add One Unified Agent Route for Layer-1 Research and Optimization
+
+**Record type:** Accepted architecture decision and implementation record.
+
+### User requirement
+
+The user requested a single agent route, in the style of issuing natural-language instructions through ChatGPT, so that the previously implemented research and optimization functions are coordinated through one agent. The user also requested that this discussion be saved.
+
+### Accepted design
+
+- [ACCEPTED] Provide one public entry point, `NotationSystemAgent`, for Layer-1 notation research and optimization.
+- [ACCEPTED] Accept a natural-language instruction and route it to the appropriate specialist workflow.
+- [ACCEPTED] Support four initial routes: general research; notation research and proposal generation; Python code review; and unified-diff patch drafting.
+- [ACCEPTED] Keep specialist components modular. The unified agent coordinates existing search providers, page readers, evidence storage, synthesis, proposal generation, code review and patch drafting rather than duplicating their implementations.
+- [ACCEPTED] Permit optional task-routing and reasoning backends. A connected model may interpret the request, plan subtasks, synthesize evidence, and prepare proposals; deterministic routing remains available when no model is configured.
+- [ACCEPTED] Return an explicit execution plan, outputs, limitations, and review-required status for each request.
+- [ACCEPTED] Do not silently apply code patches, adopt notation proposals, or modify canonical Layer-2 notation.
+- [ACCEPTED] Preserve source provenance and uncertainty. If no reasoning backend is connected, report that synthesis needs review rather than generating unsupported conclusions.
+
+### Implementation record
+
+- [IMPLEMENTED] Add `notation_system_agent.py` with `AgentRequest`, `AgentPlan`, `AgentResult`, `AgentRouter`, and `NotationSystemAgent`.
+- [IMPLEMENTED] Route research tasks through provider discovery, page reading, evidence recording, and synthesis.
+- [IMPLEMENTED] Route notation-development tasks through the research workflow and optional notation-proposal generation.
+- [IMPLEMENTED] Route code-review tasks through read-only Python inspection and code-optimization proposal creation.
+- [IMPLEMENTED] Route patch-drafting tasks through unified-diff generation without writing to the target file.
+- [IMPLEMENTED] Make the CLI a single `agent` command that accepts natural-language instructions and task constraints.
+- [IMPLEMENTED] Export the unified agent API from the package and document Python and CLI usage.
+- [IMPLEMENTED] Add unit tests for notation routing/proposal creation, code-review routing, and non-mutating patch drafting.
+- [IMPLEMENTED] Save this discussion in the existing consolidated dialogue log.
+
+### Validation boundary and remaining work
+
+- [OPEN] Execute the new and full test suites in a real checkout; this GitHub editing workflow does not run Python tests.
+- [OPEN] Connect a real routing/reasoning model to make intent interpretation, multi-step planning, evidence comparison, and proposal drafting model-driven.
+- [OPEN] Add explicit task-plan approval and resumable multi-step execution for long-running research sessions.
+- [OPEN] Add persisted research-session state so an agent can continue a previous investigation and cite earlier evidence/proposals.
+- [ACCEPTED] The current deterministic router is a functional first route, not yet a fully autonomous general-purpose AGI agent. Specialist tools remain bounded and reviewable.
