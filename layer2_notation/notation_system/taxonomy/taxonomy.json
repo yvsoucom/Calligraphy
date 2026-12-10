@@ -1,6 +1,6 @@
 {
   "taxonomy_name": "CWSR Calligraphy Taxonomy",
-  "taxonomy_version": "0.2.0",
+  "taxonomy_version": "0.3.0",
   "notation_name": "CWSR — Calligraphy Writing Score Representation",
   "notation_version": "0.2.0",
   "status": "PROVISIONAL",
@@ -14,7 +14,8 @@
     "Keep the five scripts distinct while allowing shared cross-script indexes.",
     "Apply structure, rhythm, and performance dimensions at every composition level.",
     "Separate source-supported facts, expert-reviewed conventions, editorial descriptions, and computational inferences.",
-    "Do not encode device-specific coordinates, pressure curves, or calibrated motion as mandatory taxonomy fields."
+    "Do not encode device-specific coordinates, pressure curves, or calibrated motion as mandatory taxonomy fields.",
+    "Describe calligraphy as a multi-scale composition and performance, from character construction through line flow and page-level zhangfa to whole-work development."
   ],
   "scripts": [
     {
@@ -240,7 +241,98 @@
         "name_zh": "穿插或交叠"
       }
     ],
-    "status": "GENERAL_DESCRIPTIVE_INDEX; script- and character-specific analysis requires review"
+    "status": "PROVISIONAL_DESCRIPTIVE_TAXONOMY; validate per script and exemplar",
+    "structural_features": [
+      {
+        "id": "component_proportion",
+        "name_zh": "部件比例",
+        "description": "Relative width, height, scale, and visual weight of components."
+      },
+      {
+        "id": "center_axis",
+        "name_zh": "中轴",
+        "description": "Central tendency, axis shift, and intentional asymmetry."
+      },
+      {
+        "id": "opening_closure",
+        "name_zh": "开合",
+        "description": "Openness, enclosure, and internal spatial organization."
+      },
+      {
+        "id": "white_space",
+        "name_zh": "布白",
+        "description": "Distribution and shape of internal and surrounding negative space."
+      },
+      {
+        "id": "stroke_density",
+        "name_zh": "笔画疏密",
+        "description": "Relative concentration and openness of strokes."
+      },
+      {
+        "id": "cross_component_echo",
+        "name_zh": "部件呼应",
+        "description": "Visual and directional correspondence among components."
+      },
+      {
+        "id": "gravity_balance",
+        "name_zh": "重心",
+        "description": "Perceived center of mass, stability, tilt, and counterbalance."
+      },
+      {
+        "id": "component_interpenetration",
+        "name_zh": "穿插避让",
+        "description": "Interlocking, overlap, avoidance, and spatial accommodation."
+      }
+    ],
+    "rhythm_features": [
+      {
+        "id": "intra_character_pulse",
+        "name_zh": "字内节拍",
+        "description": "Relative emphasis and pacing among strokes or components."
+      },
+      {
+        "id": "stroke_grouping",
+        "name_zh": "笔组",
+        "description": "Grouping of strokes into perceptual or gestural units."
+      },
+      {
+        "id": "pause_and_release",
+        "name_zh": "顿挫",
+        "description": "Local hesitation, pause, release, and continuation."
+      },
+      {
+        "id": "accent_distribution",
+        "name_zh": "轻重分布",
+        "description": "Distribution of emphasis across the character."
+      }
+    ],
+    "performance_features": [
+      {
+        "id": "brush_gesture",
+        "name_zh": "笔势",
+        "description": "Intended gesture and directional energy across strokes."
+      },
+      {
+        "id": "pressure_intention",
+        "name_zh": "提按",
+        "description": "Qualitative pressure intention, not calibrated force."
+      },
+      {
+        "id": "brush_orientation",
+        "name_zh": "锋向",
+        "description": "Intended brush-tip orientation and relation to movement."
+      },
+      {
+        "id": "ink_effect",
+        "name_zh": "墨韵",
+        "description": "Qualitative ink and moisture effects within the character."
+      },
+      {
+        "id": "expressive_tension",
+        "name_zh": "势态",
+        "description": "Tension, ease, restraint, and vitality."
+      }
+    ]
   },
   "line_taxonomy": {
     "relations": [
@@ -251,9 +343,101 @@
       "alignment",
       "spacing",
       "size_variation",
-      "orientation_variation"
+      "orientation_variation",
+      "lean_and_counterlean",
+      "character_clustering",
+      "inter_character_connection",
+      "visual_pulse",
+      "line_axis_shift",
+      "line_ending"
     ],
-    "status": "PROVISIONAL_DESCRIPTIVE_VOCABULARY"
+    "status": "PROVISIONAL_DESCRIPTIVE_VOCABULARY",
+    "structure_features": [
+      {
+        "id": "character_sequence",
+        "name_zh": "字序与行列",
+        "description": "Order and placement of characters within a line."
+      },
+      {
+        "id": "line_axis",
+        "name_zh": "行轴",
+        "description": "Vertical, tilted, curved, or shifting line trajectory."
+      },
+      {
+        "id": "inter_character_spacing",
+        "name_zh": "字距",
+        "description": "Relative intervals and local spacing patterns."
+      },
+      {
+        "id": "character_scale_sequence",
+        "name_zh": "字形大小变化",
+        "description": "Relative character scale and its progression."
+      },
+      {
+        "id": "character_orientation",
+        "name_zh": "字势方向",
+        "description": "Orientation and directional relation among neighboring characters."
+      },
+      {
+        "id": "linkage_pattern",
+        "name_zh": "连带关系",
+        "description": "Visible or implied links between characters; distinguish ink connection from compositional continuity."
+      },
+      {
+        "id": "line_start_end",
+        "name_zh": "行首行尾",
+        "description": "Opening and closure behavior of a line."
+      }
+    ],
+    "rhythm_features": [
+      {
+        "id": "line_pulse",
+        "name_zh": "行内节拍",
+        "description": "Recurring or irregular accents across a line."
+      },
+      {
+        "id": "tempo_curve",
+        "name_zh": "速度曲线",
+        "description": "Qualitative changes of pace across successive characters."
+      },
+      {
+        "id": "pause_grouping",
+        "name_zh": "停连分组",
+        "description": "Phrase-like grouping, pauses, and continuation."
+      },
+      {
+        "id": "density_wave",
+        "name_zh": "疏密节律",
+        "description": "Alternation of dense and open intervals."
+      },
+      {
+        "id": "momentum",
+        "name_zh": "行气动势",
+        "description": "Accumulation, release, and redirection of visual-temporal energy."
+      }
+    ],
+    "performance_features": [
+      {
+        "id": "continuous_gesture",
+        "name_zh": "连续笔势",
+        "description": "Gesture continuity across stroke and character boundaries."
+      },
+      {
+        "id": "lift_connect_pattern",
+        "name_zh": "提按连断",
+        "description": "Pattern of lifting, connecting, and separating."
+      },
+      {
+        "id": "ink_sequence",
+        "name_zh": "墨色序列",
+        "description": "Changes in wetness, dryness, and ink concentration."
+      },
+      {
+        "id": "energy_transfer",
+        "name_zh": "势能传递",
+        "description": "Perceived transfer of movement and emphasis from one character to the next."
+      }
+    ]
   },
   "page_taxonomy": {
     "relations": [
@@ -263,9 +447,100 @@
       "density",
       "blank_space",
       "visual_balance",
-      "directional_flow"
+      "directional_flow",
+      "column_length_variation",
+      "inter_column_echo",
+      "visual_anchor",
+      "open_area",
+      "compression_and_release"
     ],
-    "status": "PROVISIONAL_DESCRIPTIVE_VOCABULARY"
+    "status": "PROVISIONAL_DESCRIPTIVE_VOCABULARY; zhangfa varies by format, tradition, and work",
+    "structure_features": [
+      {
+        "id": "column_order",
+        "name_zh": "行列次序",
+        "description": "Arrangement and reading order of columns or lines."
+      },
+      {
+        "id": "column_shape",
+        "name_zh": "行列形态",
+        "description": "Relative length, curvature, inclination, and spacing of columns."
+      },
+      {
+        "id": "margin_frame",
+        "name_zh": "边界与留白",
+        "description": "Margins, edges, and intentional open areas."
+      },
+      {
+        "id": "density_map",
+        "name_zh": "疏密布局",
+        "description": "Distribution of visual density across the page."
+      },
+      {
+        "id": "visual_center",
+        "name_zh": "视觉重心",
+        "description": "Page-level center of gravity and its displacement."
+      },
+      {
+        "id": "white_space_network",
+        "name_zh": "虚实关系",
+        "description": "Relationships among written areas and blank spaces."
+      },
+      {
+        "id": "seal_inscription_placement",
+        "name_zh": "题款钤印位置",
+        "description": "Placement and scale relations of inscription, signature, and seals."
+      },
+      {
+        "id": "overall_balance",
+        "name_zh": "整体平衡",
+        "description": "Tension, counterweight, and compositional balance across the sheet."
+      }
+    ],
+    "rhythm_features": [
+      {
+        "id": "page_density_rhythm",
+        "name_zh": "全页疏密节奏",
+        "description": "Large-scale alternation of dense and open regions."
+      },
+      {
+        "id": "column_rhythm",
+        "name_zh": "行列节奏",
+        "description": "Variation in column length, spacing, and visual weight."
+      },
+      {
+        "id": "visual_route",
+        "name_zh": "视觉行进路线",
+        "description": "Suggested path of attention across the page."
+      },
+      {
+        "id": "pause_areas",
+        "name_zh": "停驻空间",
+        "description": "Areas where blank space creates a visual pause."
+      },
+      {
+        "id": "compositional_accents",
+        "name_zh": "章法重音",
+        "description": "Dominant and subordinate areas that structure attention."
+      }
+    ],
+    "performance_features": [
+      {
+        "id": "page_wide_energy",
+        "name_zh": "通篇气势",
+        "description": "Perceived energy and gesture carried across the page."
+      },
+      {
+        "id": "ink_balance",
+        "name_zh": "墨色呼应",
+        "description": "Distribution and interaction of ink effects across lines."
+      },
+      {
+        "id": "gesture_scale",
+        "name_zh": "运笔尺度",
+        "description": "Qualitative change in gesture scale across the composition."
+      }
+    ]
   },
   "whole_work_taxonomy": {
     "phases": [
@@ -279,9 +554,73 @@
       "inscription",
       "signature",
       "seal",
-      "overall_coherence"
+      "overall_coherence",
+      "format",
+      "genre",
+      "historical_context"
     ],
-    "status": "ANALYTICAL_FRAMEWORK; not a mandatory formula for every work"
+    "status": "ANALYTICAL_FRAMEWORK; optional and not a mandatory formula for every work",
+    "structure_features": [
+      {
+        "id": "work_format",
+        "name_zh": "幅式",
+        "description": "Scroll, album leaf, hanging format, handscroll, or other documented format."
+      },
+      {
+        "id": "textual_architecture",
+        "name_zh": "文本结构",
+        "description": "Textual divisions and their relation to visual composition."
+      },
+      {
+        "id": "section_sequence",
+        "name_zh": "段落布局",
+        "description": "Organization and relation of sections or compositional units."
+      },
+      {
+        "id": "inscription_relationship",
+        "name_zh": "题跋关系",
+        "description": "Relationship of main text, inscription, signature, and seals."
+      },
+      {
+        "id": "work_coherence",
+        "name_zh": "全篇统一",
+        "description": "Coherence and variation across the complete work."
+      }
+    ],
+    "rhythm_features": [
+      {
+        "id": "macro_tempo_arc",
+        "name_zh": "整体节奏弧线",
+        "description": "Large-scale pacing and temporal development."
+      },
+      {
+        "id": "tension_arc",
+        "name_zh": "气势起伏",
+        "description": "Accumulation, contrast, release, and resolution."
+      },
+      {
+        "id": "sectional_pause",
+        "name_zh": "篇章停顿",
+        "description": "Compositional pauses between sections or visual episodes."
+      }
+    ],
+    "performance_features": [
+      {
+        "id": "work_wide_expression",
+        "name_zh": "整体表现",
+        "description": "Consistent or deliberately changing expressive character."
+      },
+      {
+        "id": "material_continuity",
+        "name_zh": "墨与笔的贯通",
+        "description": "Work-wide continuity of brush and ink character."
+      },
+      {
+        "id": "expressive_development",
+        "name_zh": "表现发展",
+        "description": "Evolution of gesture, energy, and expressive intensity."
+      }
+    ]
   },
   "rhythm_taxonomy": {
     "temporal_events": [
@@ -293,7 +632,12 @@
       "held_pause",
       "continuity",
       "grouping",
-      "emphasis"
+      "emphasis",
+      "pulse",
+      "cadence",
+      "suspension",
+      "release",
+      "syncopation"
     ],
     "pace_scale": [
       "very_slow",
@@ -302,17 +646,38 @@
       "quick",
       "very_quick"
     ],
-    "status": "SEMANTIC; numeric timing is optional and belongs to a score instance when needed"
+    "status": "SEMANTIC; numeric timing is optional and belongs to a score instance when needed",
+    "levels": [
+      "stroke",
+      "character",
+      "line",
+      "page",
+      "whole_work"
+    ],
+    "dimensions": [
+      "tempo",
+      "duration",
+      "accent",
+      "pause",
+      "continuity",
+      "grouping",
+      "density",
+      "momentum"
+    ],
+    "encoding_rule": "Use qualitative labels by default. Numeric time, beat ratios, and tempo values are optional score-instance data and must not be inferred from an image alone."
   },
   "performance_taxonomy": {
     "action_phases": [
       "enter",
       "press",
       "move",
+      "accelerate",
+      "decelerate",
       "turn",
       "pause",
       "lift",
       "connect",
+      "release",
       "finish"
     ],
     "dynamic_scale": [
@@ -336,7 +701,77 @@
       "solemn",
       "free"
     ],
-    "status": "SEMANTIC VOCABULARY; script-specific meanings require evidence and expert review"
+    "status": "SEMANTIC VOCABULARY; script-specific meanings require evidence and expert review",
+    "dimensions": [
+      {
+        "id": "gesture",
+        "name_zh": "笔势",
+        "values": [
+          "enter",
+          "move",
+          "turn",
+          "lift",
+          "connect",
+          "finish"
+        ]
+      },
+      {
+        "id": "pressure_intention",
+        "name_zh": "提按",
+        "values": [
+          "very_light",
+          "light",
+          "medium",
+          "heavy",
+          "very_heavy"
+        ]
+      },
+      {
+        "id": "speed_intention",
+        "name_zh": "速度意图",
+        "values": [
+          "very_slow",
+          "slow",
+          "moderate",
+          "quick",
+          "very_quick"
+        ]
+      },
+      {
+        "id": "brush_orientation",
+        "name_zh": "锋向",
+        "values": [
+          "upright",
+          "inclined",
+          "turning",
+          "variable",
+          "unspecified"
+        ]
+      },
+      {
+        "id": "ink_condition",
+        "name_zh": "墨态",
+        "values": [
+          "wet",
+          "moist",
+          "dry",
+          "flying_white"
+        ]
+      },
+      {
+        "id": "expressive_quality",
+        "name_zh": "表现气质",
+        "values": [
+          "calm",
+          "restrained",
+          "lively",
+          "vigorous",
+          "solemn",
+          "free"
+        ]
+      }
+    ],
+    "encoding_rule": "Performance labels describe intended or inferred qualitative action. They are not measured force, velocity, brush angle, or device commands; Layer 3 may interpret them with explicit profiles and uncertainty."
   },
   "evidence_policy": {
     "statuses": [
@@ -368,5 +803,10 @@
       "zhuanshu": "scripts/zhuanshu.json"
     },
     "description": "Initial source-backed qualitative profiles of script-specific stroke realization and execution tendencies. These are not exhaustive stroke dictionaries or universal rules."
+  },
+  "symbol_registry": {
+    "path": "symbols.json",
+    "version": "0.2.0",
+    "status": "PROVISIONAL"
   }
 }
