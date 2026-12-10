@@ -12,7 +12,7 @@
       "source_institution": "National Palace Museum, Taipei",
       "source_url": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P"
     },
-    "score_version": "0.3.1"
+    "score_version": "0.4.0"
   },
   "paragraph": [
     "羲之頓首快雪時晴佳想安善未果為結力不次王羲之頓首"
@@ -113,9 +113,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -167,9 +171,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -224,9 +232,16 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ],
+            "calligraphic_group": "頓首",
+            "connection_evidence": "National Palace Museum catalog reports 頓首 as connected cursive brushwork; exact occurrence-specific stroke sequence remains untranscribed.",
+            "evidence_status": "CATALOG_SUPPORTED"
           }
         },
         {
@@ -279,9 +294,16 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ],
+            "calligraphic_group": "頓首",
+            "connection_evidence": "National Palace Museum catalog reports 頓首 as connected cursive brushwork; exact occurrence-specific stroke sequence remains untranscribed.",
+            "evidence_status": "CATALOG_SUPPORTED"
           }
         },
         {
@@ -336,9 +358,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -392,9 +418,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -448,9 +478,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -504,9 +538,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -559,9 +597,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -615,9 +657,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -671,9 +717,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -727,9 +777,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -782,9 +836,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -838,14 +896,21 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image.",
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
             "pair_relation": {
               "relation": "reported_joining_between_果_and_為",
               "status": "PROVISIONAL_SECONDARY_SOURCE_SUPPORTED",
               "note": "Specialist commentary reports that 果 and 為 are joined. Exact stroke-level connection is not transcribed."
-            }
+            },
+            "source_dimensions_px": [
+              1920,
+              1437
+            ],
+            "calligraphic_group": "果為",
+            "connection_evidence": "National Palace Museum catalog reports 果為 as connected cursive brushwork; exact stroke sequence remains untranscribed.",
+            "evidence_status": "CATALOG_SUPPORTED"
           }
         },
         {
@@ -900,14 +965,21 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image.",
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
             "pair_relation": {
               "relation": "reported_joining_between_果_and_為",
               "status": "PROVISIONAL_SECONDARY_SOURCE_SUPPORTED",
               "note": "Specialist commentary reports that 果 and 為 are joined. Exact stroke-level connection is not transcribed."
-            }
+            },
+            "source_dimensions_px": [
+              1920,
+              1437
+            ],
+            "calligraphic_group": "果為",
+            "connection_evidence": "National Palace Museum catalog reports 果為 as connected cursive brushwork; exact stroke sequence remains untranscribed.",
+            "evidence_status": "CATALOG_SUPPORTED"
           }
         },
         {
@@ -962,9 +1034,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -1016,9 +1092,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -1071,9 +1151,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -1127,9 +1211,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -1180,9 +1268,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -1237,9 +1329,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -1291,9 +1387,13 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ]
           }
         },
         {
@@ -1348,9 +1448,16 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ],
+            "calligraphic_group": "頓首",
+            "connection_evidence": "National Palace Museum catalog reports 頓首 as connected cursive brushwork; exact occurrence-specific stroke sequence remains untranscribed.",
+            "evidence_status": "CATALOG_SUPPORTED"
           }
         },
         {
@@ -1403,9 +1510,16 @@
             ]
           },
           "visual_witness_review": {
-            "source_image": "1280px-晉王羲之快雪時晴帖.webp",
-            "status": "CHARACTER_IDENTIFIED; INDIVIDUAL_STROKE_REVIEW_PENDING",
-            "note": "The character is part of the 24-character main-text transcription and is present in the right-hand manuscript panel. Individual stroke boundaries and order are not yet reliably resolved from the whole-leaf image."
+            "source_image": "晉王羲之快雪時晴帖.webp",
+            "status": "CHARACTER_OCCURRENCE_LOCATED; STROKE_EVENTS_NOT_YET_TRANSCRIBED",
+            "note": "Character occurrence is anchored to the National Palace Museum transcription and the uploaded 1920x1437 whole-leaf image. Individual ink events, segmentation, and exact sequence still require character-level crop review.",
+            "source_dimensions_px": [
+              1920,
+              1437
+            ],
+            "calligraphic_group": "頓首",
+            "connection_evidence": "National Palace Museum catalog reports 頓首 as connected cursive brushwork; exact occurrence-specific stroke sequence remains untranscribed.",
+            "evidence_status": "CATALOG_SUPPORTED"
           }
         }
       ]
@@ -1479,15 +1593,15 @@
     "knowledge_guided_annotation_note": "Added component-level structural references and candidate stroke-family categories for all 24 main-text character occurrences. These are research aids, not observed stroke segmentation, exact stroke counts, or validated running-script stroke order. Existing strokes arrays remain empty until direct witness transcription."
   },
   "witness_review": {
-    "version": "0.3.1",
-    "source_image": "1280px-晉王羲之快雪時晴帖.webp",
+    "version": "0.4.0",
+    "source_image": "晉王羲之快雪時晴帖.webp",
     "image_dimensions_px": [
-      1280,
-      958
+      1920,
+      1437
     ],
     "inspected_region": "right-hand dark manuscript panel",
-    "review_status": "PARTIAL_VISUAL_REVIEW_HIGH_RESOLUTION_SOURCE_IDENTIFIED",
-    "source_text_crosscheck": "羲之頓首快雪時晴佳想安善未果為結力不次王羲之頓首",
+    "review_status": "SOURCE_AND_SCRIPT_FEATURES_REVIEWED; STROKE_EVENT_TRANSCRIPTION_PENDING",
+    "source_text_crosscheck": "羲之頓首。快雪時晴。佳想安善。未果為結。力不次。王羲之頓首。山陰張侯。",
     "scope_note": "The 24 main-text characters exclude the separate recipient inscription 山陰張侯.",
     "lineation_note": "Institutional and specialist descriptions report four lines/rows and 28 total characters. Exact character-to-line positions are not assigned from this whole-leaf image because seals, wear, and low character resolution make a reliable mapping uncertain.",
     "image_limitations": [
@@ -1546,6 +1660,103 @@
       "museum_catalog": "National Palace Museum open-data record classifies the work as 行書.",
       "secondary_commentary": "Patrick Siu describes the manuscript as partly 行書 and partly 草書.",
       "handling": "Preserve both source descriptions. Do not assign every character to one script category without character-level examination."
-    }
+    },
+    "inspected_region_px": {
+      "x": 980,
+      "y": 260,
+      "width": 680,
+      "height": 950
+    },
+    "source_supported_script_description": {
+      "overall": "行書",
+      "special_cursive_connections": [
+        "頓首",
+        "果為"
+      ],
+      "additional_character": "regular-script (楷法) discipline is also noted in the museum's description",
+      "pace_and_manner": "museum describes a dignified, unhurried manner with fluent, elegant expression",
+      "evidence": "National Palace Museum object record",
+      "source_url": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P",
+      "status": "INSTITUTIONAL_CATALOG_DESCRIPTION"
+    },
+    "visual_review": {
+      "main_text_panel": "right-hand dark manuscript panel",
+      "columns": "Four vertical lines/rows are described by the museum; the main text and separate recipient inscription must be distinguished.",
+      "crop_regions_px": [
+        {
+          "label": "rightmost_main_text_column",
+          "x": 1430,
+          "y": 260,
+          "width": 195,
+          "height": 930
+        },
+        {
+          "label": "middle_main_text_column",
+          "x": 1250,
+          "y": 260,
+          "width": 200,
+          "height": 930
+        },
+        {
+          "label": "left_main_text_column",
+          "x": 1080,
+          "y": 260,
+          "width": 200,
+          "height": 930
+        }
+      ],
+      "limitation": "These are approximate column crops, not verified individual character bounding boxes. Red seals, aging, and joins obscure parts of the ink traces."
+    },
+    "stroke_transcription_policy": [
+      "Use the manuscript as primary evidence for visible stroke forms and joins.",
+      "Use traditional character and calligraphy knowledge to propose stroke families and candidate sequences.",
+      "Do not substitute regular-script dictionary order for the manuscript's running/cursive sequence.",
+      "Only record an exact stroke order when the visible trace or a reliable specialist transcription supports it.",
+      "Separate visible ink events from inferred pen lifts, brush direction, pressure, speed, and timing."
+    ],
+    "verified_script_observations": [
+      {
+        "characters": [
+          "頓",
+          "首"
+        ],
+        "character_indices": [
+          3,
+          4
+        ],
+        "relation": "connected cursive brushwork reported by the National Palace Museum",
+        "status": "CATALOG_SUPPORTED; exact stroke segmentation pending"
+      },
+      {
+        "characters": [
+          "果",
+          "為"
+        ],
+        "character_indices": [
+          14,
+          15
+        ],
+        "relation": "connected cursive brushwork reported by the National Palace Museum",
+        "status": "CATALOG_SUPPORTED; exact stroke segmentation pending"
+      },
+      {
+        "characters": [
+          "頓",
+          "首"
+        ],
+        "character_indices": [
+          23,
+          24
+        ],
+        "relation": "second occurrence of the closing formula; compare independently; museum notes 頓首 as connected cursive brushwork",
+        "status": "CATALOG_SUPPORTED; occurrence-specific form review pending"
+      }
+    ],
+    "next_actions": [
+      "Transcribe visible stroke events from each character crop.",
+      "Compare candidate stroke families and sequences with traditional character references.",
+      "Keep alternate readings for ambiguous joins.",
+      "Seek specialist review for the cursive 頓首 and 果為 connections."
+    ]
   }
 }
