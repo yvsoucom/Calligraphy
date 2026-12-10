@@ -1398,3 +1398,57 @@ This is a proposed data requirement, not a claim that the current JSON schema or
 - [OPEN] After transcription, update the JSON and regenerate the PDF so that the human-readable score displays the evidence-backed character details and clearly marks unresolved items.
 
 No character-level stroke inventory or sequence is claimed to have been completed or validated by this discussion.
+
+
+## 2026-12-11 — Begin Evidence-Based Stroke Transcription for the 24 Characters of 快雪時晴帖
+
+**Record type:** User-authorized research and implementation continuation.
+
+### User request
+
+The user approved proceeding with the character-by-character transcription of stroke types, stroke sequences, and associated details for all 24 main-text characters, and requested that this discussion be saved.
+
+### Primary source located
+
+The National Palace Museum, Taipei, official collection record was located and checked:
+
+- Collection record: https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P
+- Open-data record: https://digitalarchive.npm.gov.tw/opendata/Pub/Detail?dep=P&id=19&mode=full
+- IIIF viewer: https://digitalarchive.npm.gov.tw/Integrate/IIIFViewer?dep=P&id=19&imageName=
+- IIIF manifest endpoint listed by the museum's open-data record: https://digitalarchive.npm.gov.tw/opendata/Integrate/GetJson?cid=19&dept=P&imageName=
+
+The museum record identifies the work as 行書, gives the main text and separate inscription, and offers a 1-megapixel CC0 image and a 6-megapixel image under CC BY 4.0. The museum's required attribution for the higher-resolution image is:
+
+晉王羲之快雪時晴帖 冊。國立故宮博物院，台北，CC BY 4.0 @ www.npm.gov.tw
+
+A Wikimedia Commons PDF assembled from the museum's IIIF images was also located as a possible access route:
+https://upload.wikimedia.org/wikipedia/commons/3/31/NPM-%E6%95%85%E6%9B%B8000141_%E6%99%89%E7%8E%8B%E7%BE%B2%E4%B9%8B%E5%BF%AB%E9%9B%AA%E6%99%B4%E5%B8%96_%E5%86%8A.pdf
+
+### Research decisions
+
+- [ACCEPTED] Use the National Palace Museum's own witness image as the primary visual source for stroke transcription.
+- [ACCEPTED] Record the museum's object identifier, image identifier/leaf, image coordinates or crop reference, and image license/attribution with the annotation data.
+- [ACCEPTED] Use the 6-megapixel CC BY 4.0 image where possible for close inspection; preserve the museum attribution in project documentation and generated artifacts.
+- [ACCEPTED] Do not treat a text transcription or low-resolution textual description as sufficient evidence for exact stroke segmentation, stroke order, or brush movement.
+- [ACCEPTED] Comparative rubbings or later copies may be consulted as secondary evidence, but must be identified as separate witnesses and never silently substituted for the museum's primary witness.
+- [ACCEPTED] Continue to distinguish visible stroke marks, editorial stroke segmentation, inferred movement, and machine-simulation parameters.
+
+### Work performed in this session
+
+- [IMPLEMENTED] Re-read the current 24-character JSON score on branch research/three-layer-agi and confirmed that all 24 character records still have empty stroke arrays and explicit not-transcribed statuses.
+- [IMPLEMENTED] Located and checked the National Palace Museum collection record and its image licensing/download information.
+- [OPEN] The museum image/IIIF manifest could not be retrieved into the working environment during this session. The available web text and PDF search metadata are not a substitute for direct visual inspection of the correct manuscript image.
+- [OPEN] No character-level stroke type, stroke order, geometry, or brush-performance annotation has been filled in during this session. This is deliberate: writing plausible stroke data without inspecting the source image would fabricate evidence.
+
+### Required next action
+
+Obtain the museum's high-resolution image of the actual letter page (the page containing the 24-character main text, not the later colophons, seals, album decorations, or other leaves) and make it available in the working session. Then:
+
+1. Identify the correct image/leaf and confirm the 24-character text region.
+2. Record exact manuscript lineation and character positions from the image.
+3. Annotate each character's visible stroke units and defensible sequence, with uncertainty where needed.
+4. Attach image-region references and evidence metadata to every annotation.
+5. Update the JSON authoring schema and generated PDF only after the image-based transcription is completed.
+6. Keep unobservable timing, pressure, speed, and physical brush dynamics marked unknown unless independently evidenced.
+
+No stroke transcription is claimed complete or validated by this session.
