@@ -87,3 +87,31 @@ class NotationResearchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_research_agent_records_inspected_source(self):
+        from layer1_intelligence.notation_system_develop.research_agents import NotationResearchAgent
+        class Provider:
+            def search(self, query):
+                return [SourceRecord(title="Reference", uri="https://example.org/reference")]
+        class Reader:
+            def read(self, source):
+                return "Visible source text for review."
+        report = NotationResearchAgent([Provider()], Reader()).run("Inspect a reference")
+        self.assertEqual(len(report.inspected), 1)
+        self.assertEqual(report.evidence[0].evidence_kind, "unknown")
+        self.assertEqual(report.synthesis["status"], "NEEDS_REVIEW")
+
+    def test_patch_draft_does_not_modify_source(self):
+        from layer1_intelligence.notation_system_develop.patch_proposals import create_patch_draft
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "sample.py"
+            path.write_text("value = 1\\n", encoding="utf-8")
+            patch = create_patch_draft(directory, "sample.py", "value = 2\\n")
+            self.assertIn("-value = 1", patch)
+            self.assertEqual(path.read_text(encoding="utf-8"), "value = 1\\n")
+
+    def test_safe_reader_rejects_local_addresses(self):
+        from layer1_intelligence.notation_system_develop.source_adapters import _validate_public_url
+        with self.assertRaises(ValueError):
+            _validate_public_url("http://127.0.0.1/private")
