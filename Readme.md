@@ -78,7 +78,7 @@ Each instance references the master text and preserves the separate inscription.
 
 ## Script-specific reference catalog
 
-Initial institutional reference sources for 楷書、行書、草書、隸書、篆書 are catalogued in `knowledge/script_reference_catalog.json`. The catalog identifies exemplar works and the scope each source can support. It is a research index, not yet a validated character/stroke library: each character form and stroke sequence must still be transcribed and checked against the selected exemplar.
+Initial institutional reference sources for 楷書、行書、草書、隸書、篆書 are catalogued in `layer1_intelligence/knowledge/script_reference_catalog.json`. The catalog identifies exemplar works and the scope each source can support. It is a research index, not yet a validated character/stroke library: each character form and stroke sequence must still be transcribed and checked against the selected exemplar.
 
 ## First 24-character symbolic score: 《快雪時晴帖》
 
