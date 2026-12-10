@@ -1140,3 +1140,48 @@ These are broad descriptive tendencies, not universal rules for every calligraph
 - [OPEN] No profile is marked expert-reviewed or fully validated.
 - [OPEN] Build exemplar-level stroke inventories from specific authoritative works, beginning with a carefully selected model for each script.
 - [OPEN] Add source image/folio identifiers and annotation coordinates only when the reference image and rights/provenance are recorded.
+
+
+## 2026-12-11 — Extend CWSR Taxonomy to Character, Line, Page Zhangfa, Rhythm, and Performance
+
+**Record type:** User-authorized taxonomy and symbol-registry extension.
+
+### User requirement
+
+The user asked to extend the taxonomy and symbols beyond stroke forms toward character structure, line composition, page-level 章法, rhythm, and performance, and to save this discussion in the consolidated dialogue log.
+
+### Accepted design decisions
+
+- [ACCEPTED] Preserve the five-level hierarchy: stroke (笔画), character (字法), line (行气), page (章法), and whole work (全篇章法).
+- [ACCEPTED] Apply structure (结构), rhythm (节奏), and performance (表现) at every level, but define level-appropriate meanings rather than reusing one undifferentiated vocabulary.
+- [ACCEPTED] Character structure covers component topology, proportion, center axis, opening/closure, white space, density, balance, interlocking/avoidance, and component relations.
+- [ACCEPTED] Line structure covers character sequence, line axis, inter-character spacing, size/orientation variation, continuity, linkage, line opening/ending, and visual flow.
+- [ACCEPTED] Page-level 章法 covers column order and shape, margins, density, blank-space networks, visual center, balance, directional movement, and the placement/relationship of inscription, signature, and seals.
+- [ACCEPTED] Whole-work analysis may describe format, textual architecture, section sequence, macro-rhythm, expressive development, and coherence. Opening/development/climax/resolution are optional analytical descriptors, not a universal formula.
+- [ACCEPTED] Rhythm is multi-scale: local stroke/character pulse, line tempo and grouping, page density/visual cadence, and whole-work pacing and expressive arc.
+- [ACCEPTED] Performance describes qualitative brush gesture, entry, pressure intention, speed intention, brush orientation, turning, lifting, connection, ink condition, and expressive quality.
+- [ACCEPTED] Keep semantic score notation separate from physical execution. Layer 2 describes intended or inferred performance; Layer 3 may interpret it into movement, geometry, and device-specific execution.
+- [ACCEPTED] Symbols use stable machine IDs; glyphs are display forms. Each event must be scoped to a hierarchy level and target unit where relevant. Glyphs alone must not determine semantics.
+- [ACCEPTED] Numeric duration, pressure, speed, and geometry remain optional instance-level parameters with units, provenance, and uncertainty. They are not implied by semantic glyphs.
+- [ACCEPTED] Treat all new vocabularies as provisional descriptive categories; do not claim historical authority or expert validation without exemplar evidence and review.
+
+### Implementation record
+
+- [IMPLEMENTED] Expand `taxonomy.json` with detailed structure, rhythm, and performance features for character, line, page, and whole-work levels.
+- [IMPLEMENTED] Expand the rhythm taxonomy with multi-level dimensions including tempo, duration, accent, pause, continuity, grouping, density, momentum, cadence, suspension, and release.
+- [IMPLEMENTED] Expand the performance taxonomy with gesture, pressure intention, speed intention, brush orientation, ink condition, and expressive quality.
+- [IMPLEMENTED] Increment taxonomy version from 0.2.0 to 0.3.0.
+- [IMPLEMENTED] Expand `symbols.json` with symbols for axis, balance, proportion, white space, density, alignment, contrast, echo, variation, grouping, expansion/compression, visual flow, cadence, suspension, release, brush action, ink state, and expressive peak.
+- [IMPLEMENTED] Increment symbol registry version from 0.1.0 to 0.2.0.
+- [IMPLEMENTED] Update the taxonomy README to explain the five levels, page-level 章法, rhythm/performance semantics, symbol policy, and version status.
+- [IMPLEMENTED] Update the registry versions referenced by `notation.json`.
+- [IMPLEMENTED] Append this discussion to the consolidated dialogue log.
+
+### Validation and limitations
+
+- [OPEN] Parse all changed JSON files and check symbol-ID uniqueness, glyph/ID ambiguity handling, valid scopes, and taxonomy registry version references.
+- [OPEN] Run repository tests and inspect consumers/renderers for assumptions about the old symbol count or old taxonomy fields.
+- [OPEN] Validate the categories against representative calligraphic works in all five scripts, including different formats and traditions.
+- [OPEN] Obtain expert review for specialized terms and distinguish descriptive annotation from historically attested terminology.
+
+No expert validation, formal registration, or runtime test execution is claimed by this record.
