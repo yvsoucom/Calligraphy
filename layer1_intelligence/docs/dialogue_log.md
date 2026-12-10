@@ -1627,3 +1627,53 @@ This is a **knowledge-guided reference pass**, not a completed visual transcript
 - Score JSON: `c3fdae89faad66b76f5b618a41c2f3cb00896707`
 
 No complete stroke-order transcription or expert validation is claimed by this entry.
+
+
+## 2026-12-11 — First Visual Review of the 24 快雪時晴帖 Characters
+
+**Record type:** User-authorized continuation, source-image inspection, and partial score update.
+
+### User request
+
+The user approved proceeding from the provisional knowledge-guided references to visual review of each of the 24 main-text character occurrences, and asked that this discussion be saved.
+
+### Source image inspected
+
+- [IMPLEMENTED] Reopened the user-uploaded `1280px-晉王羲之快雪時晴帖.webp` (1280 × 958 pixels).
+- [IMPLEMENTED] Inspected an enlarged crop of the right-hand dark manuscript panel and examined vertical strips across the visible writing area.
+- [IMPLEMENTED] Cross-checked the text against the National Palace Museum transcription and a specialist calligraphy commentary.
+- [OPEN] The whole-leaf image does not provide enough pixels per character for reliable individual stroke boundaries, stroke order, or detailed brush trajectory. Seals, aging, and low contrast further obscure parts of the writing. The attempted strip crops are visual indexing aids only; they are not accepted as verified character crops or stroke segmentation.
+
+### Source-supported findings
+
+- The National Palace Museum and specialist descriptions identify the work as four lines/rows and 28 characters in total. The 24-character main-text scope excludes the separate recipient inscription `山陰張侯`.
+- The specialist commentary discusses three possible punctuation readings; punctuation is therefore editorial and must not be encoded as historical lineation.
+- The specialist commentary specifically notes that `果` and `為` are joined together in the work. This is recorded as a pair-level, secondary-source-supported linking observation, not as a complete stroke-event analysis.
+- References:
+  - National Palace Museum collection record: https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P
+  - Specialist commentary: https://patricksiu.org/kuai-xue-shi-qing-tie-%E5%BF%AB%E9%9B%AA%E6%99%82%E6%99%B4%E5%B8%96/
+  - HKU Chinese Calligraphy exhibit, 28 characters in four rows: https://learning.hku.hk/ccch9051/group-24/exhibits/show/chinesecalligraphydevelopment/item/37
+
+### Score update
+
+- [IMPLEMENTED] Updated `layer2_notation/notation_instance/scores/kuai_xue_shi_qing_24char_shu_dao_score.json` to version `0.3.0`.
+- [IMPLEMENTED] Added a global `witness_review` section recording image identity, dimensions, inspected region, scope, limitations, source cross-check, and next review actions.
+- [IMPLEMENTED] Added a `visual_witness_review` record to each of the 24 character occurrences. Each is explicitly marked as identified in the main-text transcription but awaiting individual stroke review.
+- [IMPLEMENTED] Added the reported `果`–`為` joining relation to character indices 14 and 15 with secondary-source provenance and provisional status.
+- [ACCEPTED] Keep all existing `strokes` arrays empty until stroke events can be defensibly segmented from adequate source crops.
+- [ACCEPTED] Do not infer exact four-line character positions from evenly divided crop windows or editorial punctuation.
+- [ACCEPTED] Preserve the separation between conventional stroke knowledge, direct visual observations, secondary commentary, and inferred brush movement.
+
+### Commit
+
+- Score JSON update: `e1b7d375cebb6752045c7c4ea7dbcc0739fbd4d8`
+
+### Remaining work
+
+- [OPEN] Obtain original-resolution manuscript image data or sufficiently detailed crops of the correct leaf.
+- [OPEN] Verify the exact line/column assignment and crop coordinates for all 24 main-text characters.
+- [OPEN] Transcribe each character's visible stroke units, sequence, and joins with uncertainty labels.
+- [OPEN] Use conventional character stroke knowledge only as a comparison baseline; do not substitute it for the witness-specific 行書 form.
+- [OPEN] Have ambiguous readings reviewed by an experienced 行書 reader before marking them validated.
+
+No complete 24-character stroke inventory, exact stroke order, or physical brush-performance reconstruction is claimed by this update.
