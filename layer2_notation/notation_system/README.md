@@ -9,3 +9,7 @@ This directory contains the abstract, reusable notation-system definition: symbo
 - Reviewed, validated, frozen releases belong in `../registered_notation/`.
 
 A notation instance should identify the notation-system name and version it conforms to. Do not silently change the interpretation of previously authored instances when this working specification evolves.
+
+## Taxonomy and symbol registry
+
+The controlled CWSR classification and symbol vocabulary are maintained in [`taxonomy/`](taxonomy/): `taxonomy.json` defines the calligraphy taxonomy and `symbols.json` defines stable semantic symbol IDs and their display glyphs. These registries are provisional and versioned independently. The legacy `visual_symbols` field in `notation.json` remains temporarily for compatibility.
