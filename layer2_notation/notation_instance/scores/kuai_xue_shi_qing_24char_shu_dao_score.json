@@ -12,7 +12,7 @@
       "source_institution": "National Palace Museum, Taipei",
       "source_url": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P"
     },
-    "score_version": "0.3.0"
+    "score_version": "0.3.1"
   },
   "paragraph": [
     "羲之頓首快雪時晴佳想安善未果為結力不次王羲之頓首"
@@ -1479,21 +1479,22 @@
     "knowledge_guided_annotation_note": "Added component-level structural references and candidate stroke-family categories for all 24 main-text character occurrences. These are research aids, not observed stroke segmentation, exact stroke counts, or validated running-script stroke order. Existing strokes arrays remain empty until direct witness transcription."
   },
   "witness_review": {
-    "version": "0.3.0",
+    "version": "0.3.1",
     "source_image": "1280px-晉王羲之快雪時晴帖.webp",
     "image_dimensions_px": [
       1280,
       958
     ],
     "inspected_region": "right-hand dark manuscript panel",
-    "review_status": "PARTIAL_VISUAL_REVIEW",
+    "review_status": "PARTIAL_VISUAL_REVIEW_HIGH_RESOLUTION_SOURCE_IDENTIFIED",
     "source_text_crosscheck": "羲之頓首快雪時晴佳想安善未果為結力不次王羲之頓首",
     "scope_note": "The 24 main-text characters exclude the separate recipient inscription 山陰張侯.",
     "lineation_note": "Institutional and specialist descriptions report four lines/rows and 28 total characters. Exact character-to-line positions are not assigned from this whole-leaf image because seals, wear, and low character resolution make a reliable mapping uncertain.",
     "image_limitations": [
       "Whole-leaf view; pixels per character are limited.",
       "Seals and surface aging obscure or overlap parts of the ink traces.",
-      "The image supports character identification and broad layout review, but not a reliable complete stroke-by-stroke segmentation or physical brush-motion reconstruction."
+      "The image supports character identification and broad layout review, but not a reliable complete stroke-by-stroke segmentation or physical brush-motion reconstruction.",
+      "A 2,831 × 2,119 pixel Commons original is listed, but retrieval into the working environment failed during this session; no new high-resolution character crops were produced."
     ],
     "confirmed_or_reported_calligraphic_observations": [
       {
@@ -1513,10 +1514,38 @@
       }
     ],
     "next_review_actions": [
-      "Acquire a higher-resolution crop of the manuscript panel or use the original-resolution image from the museum-derived IIIF album.",
-      "Create and verify individual character crops against the four-line source layout.",
-      "Transcribe visible stroke units and sequence separately from conventional knowledge-based candidate sequences.",
-      "Record ambiguous joins and alternate segmentations without forcing a single reading."
-    ]
+      "Retrieve the verified 2,831 × 2,119 Commons original or the NPM IIIF album PDF into the working environment.",
+      "Confirm the manuscript leaf and crop the complete calligraphy panel at original resolution.",
+      "Index all 24 main-text character occurrences in their true right-to-left vertical-column order.",
+      "Transcribe visible stroke units and possible connections separately from knowledge-based candidate stroke order.",
+      "Compare NPM's 行書 classification with secondary descriptions of mixed 行書/草書 character forms without prematurely forcing a single script label."
+    ],
+    "additional_source_candidates": [
+      {
+        "title": "Wikimedia Commons original scan: 晉王羲之快雪時晴帖.png",
+        "url": "https://commons.wikimedia.org/wiki/File:晉王羲之快雪時晴帖.png",
+        "dimensions_px": [
+          2831,
+          2119
+        ],
+        "file_size_mb": 12.98,
+        "license": "CC0 1.0",
+        "verification": "File page inspected; original file link identified. Download into working environment not completed.",
+        "status": "HIGH_RESOLUTION_SOURCE_IDENTIFIED_NOT_DOWNLOADED"
+      },
+      {
+        "title": "Wikimedia Commons album PDF",
+        "url": "https://commons.wikimedia.org/wiki/File:NPM-故書000141_晉王羲之快雪時晴帖_冊.pdf",
+        "pages": 66,
+        "description": "Album PDF metadata states it includes 20 original-resolution images from the National Palace Museum IIIF image service.",
+        "license_note": "The album metadata states National Palace Museum CC BY 4.0 attribution for the source images.",
+        "status": "ALTERNATIVE_PENDING_RETRIEVAL"
+      }
+    ],
+    "script_classification_note": {
+      "museum_catalog": "National Palace Museum open-data record classifies the work as 行書.",
+      "secondary_commentary": "Patrick Siu describes the manuscript as partly 行書 and partly 草書.",
+      "handling": "Preserve both source descriptions. Do not assign every character to one script category without character-level examination."
+    }
   }
 }
