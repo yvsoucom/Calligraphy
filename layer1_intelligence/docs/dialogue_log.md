@@ -1033,3 +1033,46 @@ layer2_notation/
 
 The relocation preserves the existing data; it does not claim that all workflows or tests have been runtime-validated.
 
+
+## 2026-12-11 — Develop the CWSR Taxonomy and Semantic Symbol Registry
+
+**Record type:** Accepted taxonomy direction and implementation record.
+
+### User requirement
+
+The user requested that CWSR taxonomy and symbols be developed under `layer2_notation/notation_system/taxonomy/` and that this discussion be added to the consolidated dialogue log.
+
+### Design decisions
+
+- [ACCEPTED] Treat the taxonomy as the controlled classification of calligraphic concepts, and the symbol registry as the formal semantic vocabulary used to express those concepts in scores.
+- [ACCEPTED] Cover the five scripts: 楷书 (`kaishu`), 行书 (`xingshu`), 草书 (`caoshu`), 隶书 (`lishu`), and 篆书 (`zhuanshu`).
+- [ACCEPTED] Organize content at five levels: 笔画 (`stroke`), 字法 (`character`), 行气 (`line`), 章法 (`page`), and 全篇章法 (`whole_work`).
+- [ACCEPTED] Apply structure (结构), rhythm (节奏), and performance (表现) dimensions at every level.
+- [ACCEPTED] Keep the nine shared stroke families—点、横、竖、撇、捺、提、折、钩、复合—as cross-script indexes only. Script-specific variants must have separate definitions, evidence/provenance, and review status.
+- [ACCEPTED] Include descriptive vocabularies for character structure, line relations, page composition, whole-work organization, rhythm, and brush performance without imposing one universal composition formula.
+- [ACCEPTED] Use stable symbol IDs as machine identifiers and glyphs as visual renderings. Symbols express semantic intentions, not fixed physical measurements.
+- [ACCEPTED] Distinguish editorial grouping and line-boundary symbols from historically verified manuscript layout.
+- [ACCEPTED] Keep taxonomy and symbol registries versioned and provisional until source review and validation. Existing notation instances must retain the notation-system version against which they were authored.
+
+### Implementation record
+
+- [IMPLEMENTED] Add `layer2_notation/notation_system/taxonomy/README.md`.
+- [IMPLEMENTED] Add `layer2_notation/notation_system/taxonomy/taxonomy.json` with script indexes, five composition levels, three dimensions, shared stroke families, descriptive composition vocabularies, and evidence policy.
+- [IMPLEMENTED] Add `layer2_notation/notation_system/taxonomy/symbols.json` with stable IDs, glyphs, meanings, scopes, and compact grouping/line-boundary syntax.
+- [IMPLEMENTED] Link the two registries from `layer2_notation/notation_system/notation.json` and document them in the notation-system README.
+- [IMPLEMENTED] Retain the existing `visual_symbols` field in `notation.json` as a temporary compatibility copy; the new symbol registry is canonical and the compatibility copy must remain synchronized until consumers migrate.
+- [IMPLEMENTED] Save this discussion in the consolidated dialogue log.
+
+### Current taxonomy boundaries
+
+- [PROVISIONAL] The five script entries establish coverage/indexing, not expert-validated script-specific stroke inventories.
+- [OPEN] Build detailed stroke variants separately for each script from authoritative references and expert review.
+- [PROVISIONAL] Character, line, page, and whole-work categories are descriptive organizing vocabularies; they are not mandatory rules for every work.
+- [OPEN] Add schema validation and migrate score renderers/consumers to read the canonical symbol registry.
+- [OPEN] Validate the taxonomy against representative notation instances for all five scripts.
+
+### Validation status
+
+- [IMPLEMENTED] Registry files and references have been committed to the working branch.
+- [OPEN] JSON parsing/schema validation and repository test suite have not been executed in a Python checkout.
+- [OPEN] No formal registration or expert validation is claimed.
