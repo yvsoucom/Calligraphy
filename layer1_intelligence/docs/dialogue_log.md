@@ -970,3 +970,66 @@ A capable model/provider should be configurable rather than hard-coded. Credenti
 
 This entry records the clarified requirement and revised direction only. It does not claim that the current agent already performs autonomous end-to-end implementation or that the future execution loop has been implemented or tested.
 
+---
+
+## 2026-12-11 — Reorganize Layer 2 into Notation System, Instances, and Registered Notation
+
+**Record type:** Accepted architecture decision and implementation record.
+
+### User requirement
+
+The user requested reorganizing `layer2_notation/` into three subdirectories — `notation_system/`, `notation_instance/`, and `registered_notation/` — moving all existing Layer-2 subdirectories under `notation_instance/`, and saving this discussion.
+
+### Decisions
+
+- [ACCEPTED] Divide Layer 2 into three clear responsibilities:
+  1. `notation_system/` defines the reusable notation system: symbols, vocabulary, grammar, structure, rhythm/performance semantics, constraints, and specification versions.
+  2. `notation_instance/` stores concrete notation data authored or collected using a notation system: character libraries, examples, instances, raw/source scores, symbolic scores, and Shu Dao scores.
+  3. `registered_notation/` stores formally reviewed, validated, and registered releases of notation systems. It is not a location for ordinary drafts or individual authored works.
+- [ACCEPTED] Move all six existing Layer-2 subdirectories — `character_library/`, `examples/`, `instances/`, `raw_score/`, `scores/`, and `shu_dao_score/` — under `notation_instance/`, preserving their nested contents.
+- [ACCEPTED] Move the former root-level `notation.json` into `notation_system/notation.json`, because it defines the notation system rather than a particular authored score.
+- [ACCEPTED] Keep the Layer-2 package `README.md` and `__init__.py` at the root.
+- [ACCEPTED] Create a README in each of the three subdirectories to define ownership and lifecycle. `registered_notation/` begins as a documented placeholder; no release is claimed to be registered.
+- [ACCEPTED] A concrete notation instance should identify the notation-system name and version it conforms to. Changes to the working specification must not silently alter the meaning of existing instances.
+- [ACCEPTED] Update known code, tests, and documentation paths to the new structure.
+
+### Implementation record
+
+- [IMPLEMENTED] Create `notation_system/`, `notation_instance/`, and `registered_notation/`.
+- [IMPLEMENTED] Relocate all six existing Layer-2 subtrees into `notation_instance/` by preserving their Git tree objects and file contents.
+- [IMPLEMENTED] Relocate `notation.json` to `notation_system/notation.json`.
+- [IMPLEMENTED] Add root and subdirectory README documentation explaining the three responsibilities and the draft-to-registration lifecycle.
+- [IMPLEMENTED] Update known path references in `cwsr.py`, `layer1_intelligence/notation_authoring/rawscoregen.py`, the relevant notation-instance and symbolic-score tests, `tools/render_symbol_score.py`, the root README, and `THREE_LAYER_ARCHITECTURE.md`.
+- [IMPLEMENTED] Save this discussion in the existing consolidated dialogue log.
+
+### Resulting structure
+
+```text
+layer2_notation/
+├── README.md
+├── __init__.py
+├── notation_system/
+│   ├── README.md
+│   └── notation.json
+├── notation_instance/
+│   ├── README.md
+│   ├── character_library/
+│   ├── examples/
+│   ├── instances/
+│   ├── raw_score/
+│   ├── scores/
+│   └── shu_dao_score/
+└── registered_notation/
+    └── README.md
+```
+
+### Validation status
+
+- [VALIDATED] The new directory and file paths were fetched successfully from the updated branch.
+- [VALIDATED] Known code and test path references listed above point to the new locations.
+- [OPEN] Run the full test suite and exercise score generation, raw-score extraction, and symbolic-score rendering after pulling the branch.
+- [OPEN] Search the entire local working tree for any remaining old Layer-2 paths not covered by the inspected files.
+- [OPEN] Define the exact registration manifest and validation policy when the first notation-system release is ready.
+
+The relocation preserves the existing data; it does not claim that all workflows or tests have been runtime-validated.
+
