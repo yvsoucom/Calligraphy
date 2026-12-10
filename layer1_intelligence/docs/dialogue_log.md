@@ -1283,3 +1283,57 @@ The general authoring workflow also accepts `--source-json`, `--source-pdf`, `--
 - [OPEN] Review source claims and annotations with calligraphy-domain evidence before marking any part validated or registering the resulting notation instance.
 
 No runtime test execution, PDF rendering inspection, historical verification, or formal registration is claimed by this record.
+
+
+## 2026-12-11 — Correction: Shu Dao JSON Is the Schema Reference; 快雪時晴帖 Is the Authored Work
+
+**Record type:** User clarification and corrective implementation.
+
+### Corrected requirement
+
+The earlier interpretation was wrong. The user clarified that `layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.json` is a reference for the established Shu Dao score format and authoring rules. The target work to author is Wang Xizhi's **快雪時晴帖**, using its 24-character main text. The workflow must generate a new JSON score and PDF for 快雪時晴帖. The Shu Dao sample is not the subject and must not be copied as the authored content.
+
+### Baseline source-code inspection
+
+Inspected the repository baseline:
+- `cwsr.py`: JSON save and PDF orchestration.
+- `layer1_intelligence/notation_authoring/score_json/generate_score.py`: construction of descriptive, paragraph, Art/Whole, lines, Zhangfa, sequence, character, interval, Structure, composition, hint, and stroke fields.
+- `layer1_intelligence/notation_authoring/score_json/characterLibrary.py`: character-template lookup; missing templates do not provide stroke data.
+- `layer1_intelligence/notation_system_develop/score_symbolic/generate_symbolic_score.py`: Shu Dao PDF layout and rendering behavior.
+- `layer1_intelligence/notation_system_develop/score_symbolic/draw_symbol.py`: baseline rhythm, gesture, layout, brush, and ink symbol helpers.
+
+### Accepted rules
+
+- [ACCEPTED] Use the Shu Dao JSON as a structural/schema reference only.
+- [ACCEPTED] Author 快雪時晴帖 as the target, with exactly 24 main-text characters.
+- [ACCEPTED] Keep 山陰張侯 as a separate four-character recipient inscription.
+- [ACCEPTED] Keep six editorial phrase groups separate from historical line breaks. The source is reported as four lines, but exact character-to-line mapping remains untranscribed.
+- [ACCEPTED] Preserve the baseline field hierarchy: descriptive, paragraph, Art/Whole, lines, Zhangfa, sequence, character, interval, Structure, composition, hint, and strokes.
+- [ACCEPTED] Do not copy sample-specific Shu Dao paper, brush, ink, rhythm, gesture, or performance values as facts about 快雪時晴帖.
+- [ACCEPTED] Do not invent stroke order, geometry, character structure, page layout, rhythm, pressure, or performance. Mark unknown details as not transcribed.
+- [ACCEPTED] Keep the raw Shu Dao reference unchanged.
+
+### Corrective implementation
+
+- [IMPLEMENTED] Replace the incorrect Shu Dao-subject packaging workflow in `score_authoring.py` with a 快雪時晴帖 authoring workflow that reads and validates the Shu Dao JSON schema reference.
+- [IMPLEMENTED] Build the 24-character score using the baseline field hierarchy and explicit untranscribed states.
+- [IMPLEMENTED] Generate a human-readable PDF for 快雪時晴帖, not a report about the Shu Dao sample.
+- [IMPLEMENTED] Set default outputs to `layer2_notation/notation_instance/scores/kuai_xue_shi_qing_24char_shu_dao_score.json` and the matching PDF.
+- [IMPLEMENTED] Correct the Layer-1 README to explain the distinction and the command.
+- [IMPLEMENTED] Save this correction in the consolidated dialogue log.
+
+### Command
+
+    python -m layer1_intelligence.notation_authoring.score_authoring
+
+Optional arguments: `--reference-json`, `--output-dir`, and `--output-stem`.
+
+### Validation status
+
+- [IMPLEMENTED] Inspect the Shu Dao JSON and baseline generator/renderer source files.
+- [IMPLEMENTED] Confirm the reference contains the expected field hierarchy and character-record shape.
+- [OPEN] Run the module locally and inspect the generated JSON/PDF.
+- [OPEN] Transcribe line mapping, character structure, stroke segmentation, page 章法, rhythm, and performance from the source witness before adding detailed annotations.
+- [OPEN] Add automated tests for the schema reference, 24-character count, separate inscription, and untranscribed states.
+
+This correction supersedes the preceding interpretation that treated Shu Dao as the work being authored. No runtime execution, PDF visual inspection, or historical validation is claimed.
