@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INSTANCE_DIR = ROOT / "layer2_notation/instances"
+INSTANCE_DIR = ROOT / "layer2_notation/notation_instance/instances"
 SCRIPTS = ("kaishu", "xingshu", "caoshu", "lishu", "zhuanshu")
 
 

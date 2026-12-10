@@ -73,8 +73,8 @@ def setup_dirs():
 
     BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-    raw_base_dir = os.path.join(BASE_DIR, os.path.join("layer2_notation", "raw_score"))
-    shudao_base_dir = os.path.join(BASE_DIR, "layer2_notation", "shu_dao_score")
+    raw_base_dir = os.path.join(BASE_DIR, os.path.join("layer2_notation", "notation_instance", "raw_score"))
+    shudao_base_dir = os.path.join(BASE_DIR, "layer2_notation", "notation_instance", "shu_dao_score")
 
     os.makedirs(raw_base_dir, exist_ok=True)
     os.makedirs(shudao_base_dir, exist_ok=True)
@@ -197,7 +197,7 @@ def generate_ai_scores(
   
 
 def load_score_metadata_from_json(json_file):
-    json_path = os.path.join( os.path.dirname(os.path.abspath(__file__)), os.path.join("layer2_notation", "raw_score", json_file))
+    json_path = os.path.join( os.path.dirname(os.path.abspath(__file__)), os.path.join("layer2_notation", "notation_instance", "raw_score", json_file))
 
     with open(json_path, "r", encoding="utf-8") as f:
         score_metadata = json.load(f)

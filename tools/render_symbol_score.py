@@ -119,10 +119,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--score",
-        default="layer2_notation/scores/kuai_xue_shi_qing_xingshu_symbol_score.json",
+        default="layer2_notation/notation_instance/scores/kuai_xue_shi_qing_xingshu_symbol_score.json",
         help="Path to a CWSR symbolic score JSON file.",
     )
-    parser.add_argument("--output-dir", default="layer2_notation/output/scores")
+    parser.add_argument("--output-dir", default="layer2_notation/notation_instance/output/scores")
     parser.add_argument("--formats", nargs="+", choices=["svg", "pdf", "png", "jpg"],
                         default=["svg", "pdf", "png"])
     args = parser.parse_args()

@@ -5,7 +5,7 @@ This repository is the first domain-specific experimental implementation in the 
 ## Layer responsibilities
 
 - **Layer 1 — Intelligence:** the `layer1_intelligence/` package coordinates dialogue, evidence-backed knowledge, notation-system development, and notation authoring. `dialogue/` preserves research exchanges; `knowledge/` extracts and retrieves evidence; `notation_system_develop/` researches and evolves notation specifications and contains `score_symbolic/` for symbolic vocabulary/score-rendering development; `notation_authoring/` creates concrete notation artifacts that conform to a selected specification and contains score-extraction utilities/reference materials; `docs/` preserves architecture and research history.
-- **Layer 2 — Notation:** define the human-readable score vocabulary and score instances. The notation definition in `layer2_notation/notation.json`, raw/source score data in `layer2_notation/raw_score/`, authored scores in `layer2_notation/scores/`, and notation instances in `layer2_notation/instances/` represent structure, rhythm and performance at five levels: stroke (笔画), character (字法), line (行气), page (章法), and whole work (全篇章法). Generated score-sheet files are written to `layer2_notation/output/scores/`. Coordinates and device calibration are not mandatory.
+- **Layer 2 — Notation:** define the human-readable score vocabulary and score instances. The notation definition in `layer2_notation/notation_system/notation.json`, raw/source score data in `layer2_notation/notation_instance/raw_score/`, authored scores in `layer2_notation/notation_instance/scores/`, and notation instances in `layer2_notation/notation_instance/instances/` represent structure, rhythm and performance at five levels: stroke (笔画), character (字法), line (行气), page (章法), and whole work (全篇章法). Generated score-sheet files are written to `layer2_notation/notation_instance/output/scores/`. Coordinates and device calibration are not mandatory.
 - **Layer 3 — Interpretation and implementation:** consume Layer-1 knowledge and Layer-2 scores; resolve underspecified details; generate one or more machine-level performance instances. Layer 3 does not silently rewrite the source score or claim inferred details are historical facts.
 
   The reusable brush-action, stroke-physics, character-rendering and SVG-rendering package is `layer3_implementation/real_calligraphy/`. It is the concrete rendering/simulation backend called by Layer-3 workflows; it does not own notation definitions or authored scores.
@@ -22,7 +22,7 @@ This repository is the first domain-specific experimental implementation in the 
 
 Each level has three interacting dimensions: **structure** (what is written and how parts relate), **rhythm** (duration, pace, acceleration, deceleration, pause and continuity), and **performance** (gesture, brush action, dynamics, ink intention and expression).
 
-The score symbols in `layer2_notation/notation.json` express semantic intentions, not physical measurements. For example, ↓ indicates pressure intention, → continuity, ↗ acceleration, ∥ a held pause and ↑ lift.
+The score symbols in `layer2_notation/notation_system/notation.json` express semantic intentions, not physical measurements. For example, ↓ indicates pressure intention, → continuity, ↗ acceleration, ∥ a held pause and ↑ lift.
 
 ## Layer-3 interpretation pipeline
 

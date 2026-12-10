@@ -1,17 +1,38 @@
 # Layer 2 — Notation
 
-Layer 2 owns the canonical notation definition and authored notation artifacts used by the Calligraphy project.
+Layer 2 contains the notation-system definition, authored notation instances, and formally registered notation releases. It is the human-readable interchange layer between Layer-1 intelligence and Layer-3 interpretation.
 
-## Contents
+## Three subdirectories
 
-- `notation.json` — notation vocabulary and structural definition.
-- `raw_score/` — source/raw score data used as input to notation authoring and downstream processing.
-- `scores/` — symbolic calligraphy scores authored with the notation system.
-- `instances/` — concrete, versioned notation instances, including page and script-specific drafts.
-- `output/scores/` — generated renderings of scores (SVG, PDF, PNG, JPG). This directory is created by the renderer when needed and generated files are not canonical score sources.
+- `notation_system/` — the abstract notation system: symbols, vocabulary, grammar, structural rules, constraints, and versioned specification. The current canonical definition is `notation_system/notation.json`.
+- `notation_instance/` — concrete authored or source notation data: character libraries, examples, notation instances, raw/source scores, symbolic scores, and Shu Dao score artifacts. Generated renderings are outputs associated with these instances, not notation-system definitions.
+- `registered_notation/` — formally registered, reviewed, and released versions of notation systems. A registered release is an immutable/versioned adoption record, distinct from an editable working specification and from a score authored with that specification.
 
-## Boundaries
+## Current organization
 
-Layer 1 (`layer1_intelligence/`) researches and evolves notation systems and provides notation-authoring workflows. The resulting canonical specification and authored notation data live here in Layer 2. Layer 3 (`layer3_implementation/`) interprets these artifacts and produces machine-oriented performance instances; it must not silently modify the source notation.
+```text
+layer2_notation/
+├── notation_system/
+│   ├── README.md
+│   └── notation.json
+├── notation_instance/
+│   ├── README.md
+│   ├── character_library/
+│   ├── examples/
+│   ├── instances/
+│   ├── raw_score/
+│   ├── scores/
+│   └── shu_dao_score/
+└── registered_notation/
+    └── README.md
+```
 
-Keep authored source JSON separate from generated visual output. Preserve notation-system identifiers/versions, provenance, and validation status in each authored artifact.
+The root `README.md` and `__init__.py` remain at the package root. Existing content is relocated without changing its meaning or data. Code and documentation references should use the new paths.
+
+## Lifecycle
+
+1. Layer 1 researches and develops a notation-system specification.
+2. The working specification is maintained in `notation_system/`.
+3. Concrete works are authored as notation instances in `notation_instance/`, each identifying the notation-system version it uses.
+4. A reviewed and validated specification may be registered in `registered_notation/`. Registration must not silently rewrite existing notation instances.
+5. Layer 3 interprets a notation instance using its declared system version and relevant domain knowledge.
