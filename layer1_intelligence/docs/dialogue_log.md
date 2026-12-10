@@ -1526,3 +1526,57 @@ The user reported being unable to download the National Palace Museum's 6-megapi
 - Wikimedia Commons single-image file page: https://commons.wikimedia.org/wiki/File:晉王羲之快雪時晴帖.png
 - Wikimedia Commons museum-derived album PDF: https://commons.wikimedia.org/wiki/File:NPM-故書000141_晉王羲之快雪時晴帖_冊.pdf
 - National Palace Museum collection record: https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P
+
+
+## 2026-12-11 — Combine Traditional Stroke Knowledge with Witness-Based 行書 Transcription
+
+**Record type:** User-provided image, research-method decision, and transcription requirements.
+
+### User request and supplied source
+
+The user supplied a larger image file, `1280px-晉王羲之快雪時晴帖.webp`, and asked whether stroke types and stroke order for the 24-character main text could be obtained from calligraphic knowledge, and requested that the discussion be saved.
+
+The uploaded image is 1280 × 958 pixels. The right-hand dark manuscript panel is the 快雪時晴帖 letter text; the recipient inscription `山陰張侯` is visible separately and remains outside the 24-character main-text count. The image is a whole-leaf view, not a character-level scan.
+
+### Research finding: knowledge can guide, but cannot replace, transcription
+
+Authoritative and educational sources consulted explain that 行書 (running/semi-cursive script) may abbreviate or condense individual strokes and may connect strokes or characters through linking movements. Therefore, the stroke order and segmentation of a running-script character cannot simply be copied from a 楷書 dictionary sequence.
+
+Relevant references:
+- Smithsonian National Museum of Asian Art, Running Script: https://asia-archive.si.edu/learn/chinas-calligraphic-arts/running-script/
+- The Metropolitan Museum of Art, Chinese Calligraphy: https://www.metmuseum.org/zh/essays/chinese-calligraphy
+- Taiwan Ministry of Education, Standard Character Stroke Order Learning Network, basic stroke-order principles: https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=23&la=0
+- Taipei calligraphy teaching resource, Calligraphy and Stroke Order: https://calligraphy.tp.edu.tw/book/files/%E4%BA%94%E4%B8%8B%E6%9B%B8%E6%B3%95%E6%95%99%E6%9D%90-2017-1-18.pdf
+- *Chinese Writing and Calligraphy*, discussion of running-style stroke-order variation and linking: https://sumipainting.cz/file/25/chinese-writing-and-calligraphy.pdf
+
+### Accepted method
+
+- [ACCEPTED] Use traditional calligraphic knowledge to propose and explain likely stroke families, character components, conventional stroke sequences, and 行書-specific abbreviations or linking patterns.
+- [ACCEPTED] Use 楷書 stroke-order references as comparative structural evidence only, not as an automatic transcription of the 行書 witness.
+- [ACCEPTED] For each of the 24 characters, distinguish (a) source-visible ink forms, (b) editorial segmentation into stroke events, (c) knowledge-based interpretation of stroke type/order, and (d) inferred brush movement.
+- [ACCEPTED] Record alternative plausible segmentations or sequence readings when the static image does not determine a unique answer.
+- [ACCEPTED] Treat a connecting trace as evidence of continuity only when it is visibly supported; do not assume every adjacent stroke is connected.
+- [ACCEPTED] Keep inferred pressure, speed, timing, brush angle, and physical gesture separate from what the image directly shows.
+- [ACCEPTED] Attach confidence, evidence source, and review status to each annotation. Use statuses such as `observed`, `knowledge_inferred`, `ambiguous`, and `not_transcribed`.
+- [ACCEPTED] Use calligraphy references and character dictionaries to explain conventions, while retaining the 快雪時晴帖 manuscript as the primary witness for the actual written forms.
+- [OPEN] A qualified 行書 practitioner or calligraphy scholar should review ambiguous character segmentation and sequence before any transcription is marked validated.
+
+### Image assessment
+
+- [IMPLEMENTED] Inspected the uploaded 1280 × 958 whole-leaf image and isolated the right-hand manuscript panel for visual inspection.
+- [IMPLEMENTED] Confirmed that this upload provides a larger view than the earlier 600 × 449 locator image.
+- [OPEN] The whole-leaf image still has limited pixels per character and visible seals, aging, and surface marks. Obtain individual high-resolution crops or a larger source if needed for detailed stroke segmentation.
+- [OPEN] Exact four-line mapping and character positions must be transcribed from the manuscript panel, not inferred from editorial phrase groups.
+- [OPEN] No complete 24-character stroke inventory or validated stroke sequence is claimed by this discussion.
+
+### Proposed workflow for the 24 characters
+
+1. Establish the exact character sequence and manuscript line/position from the witness.
+2. Identify the character's conventional components and basic stroke families from reliable references.
+3. Inspect the witness and record visible forms, joins, abbreviations, and possible brush continuities.
+4. Compare the witness with the knowledge-based candidate sequence; document every deviation from ordinary 楷書 order where evidence supports it.
+5. Mark uncertain segmentation or order as ambiguous and preserve alternatives.
+6. Have difficult cases reviewed by a knowledgeable 行書 reader.
+7. Update the notation JSON and PDF only with provenance-bearing annotations; leave unsupported performance details unknown.
+
+This entry records the agreed research method. It does not claim that the 24 characters have already been transcribed or that their stroke sequences have been validated.
