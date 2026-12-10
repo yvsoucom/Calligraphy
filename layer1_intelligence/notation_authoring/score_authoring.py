@@ -223,7 +223,7 @@ def render_score_pdf(score: dict[str, Any], output_path: Path) -> None:
     doc = SimpleDocTemplate(str(output_path), pagesize=A4, rightMargin=15*mm, leftMargin=15*mm, topMargin=15*mm, bottomMargin=15*mm)
     story = [
         Paragraph("快雪時晴帖 — Shu Dao Format Score", title),
-        Paragraph("Wang Xizhi (traditional attribution) · 行書 · 24 main-text characters", body),
+        Paragraph("Wang Xizhi (traditional attribution) - Xingshu - 24 main-text characters", body),
         Spacer(1, 3*mm),
         Paragraph("This score follows the field structure of the Shu Dao raw-score JSON. It is a draft notation record, not a reconstruction of the original brush performance.", small),
         Spacer(1, 3*mm),
