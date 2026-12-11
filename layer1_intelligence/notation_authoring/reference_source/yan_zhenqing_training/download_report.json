@@ -1,0 +1,40 @@
+{
+  "corpus_id": "yan-zhenqing-kaishu-study-001",
+  "retrieved_at_utc": "2026-12-11T19:44:30.774658+00:00",
+  "records": [
+    {
+      "work_id": "duobao_pagoda_stele",
+      "status": "downloaded",
+      "source_page": "https://asia-archive.si.edu/object/F1976.26/",
+      "retrieval_url": "https://ids.si.edu/ids/deliveryService?id=FS-5763_04&max=1200",
+      "local_path": "images/duobao_pagoda_stele/duobao_pagoda_stele.jpg",
+      "content_type": "image/jpeg",
+      "bytes": 251995,
+      "sha256": "b88221fa24084d059bb9956fab7a144b8f003e173dc40cc82df8967fa8067707",
+      "license": "CC0 1.0 stated on the Smithsonian object page; verify the individual media record at retrieval.",
+      "attribution": "The Duobao Pagoda Stele in standard script, Freer Gallery of Art Collection, Smithsonian National Museum of Asian Art, F1976.26."
+    },
+    {
+      "work_id": "yan_family_temple_stele_met",
+      "status": "downloaded",
+      "source_page": "https://www.metmuseum.org/art/collection/search/64029?showOnly=openAccess",
+      "retrieval_url": "https://images.metmuseum.org/CRDImages/as/original/1977_375_14a_d_sf.JPG",
+      "local_path": "images/yan_family_temple_stele_met/yan_family_temple_stele_met.jpg",
+      "content_type": "image/jpeg",
+      "bytes": 9238599,
+      "sha256": "cddd29cfe88163bb2c4e57b95632cf8d013c5b687418f08fdb891248063941fd",
+      "license": "Public Domain / The Met Open Access",
+      "attribution": "Yan Zhenqing, Yan Family Temple Stele, 20th-century rubbing of a stele dated 780, The Metropolitan Museum of Art, 1977.375.14a–d, Open Access Public Domain."
+    },
+    {
+      "work_id": "magu_altar_song_rubbing",
+      "status": "skipped_rights_or_review_pending",
+      "source_page": "https://www.artmuseum.cuhk.edu.hk/zh/collections/results/detail/8454"
+    },
+    {
+      "work_id": "yan_qinli_stele",
+      "status": "skipped_rights_or_review_pending",
+      "source_page": "https://asia.si.edu/explore-art-culture/collections/search/edanmdm%3Afsg_F1980.31.1a-d/"
+    }
+  ]
+}
