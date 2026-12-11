@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Style exemplars for comparative study; not alternate historical versions of Wang Xizhi's 快雪時晴帖.",
+  "download_status": "metadata_added_binary_download_pending",
+  "items": [
+    {
+      "id": "yan_zhenqing_duobao_pagoda",
+      "script": "kaishu",
+      "master": "顏真卿",
+      "master_latin": "Yan Zhenqing",
+      "work": "多寶塔碑 / Duobao Pagoda Stele",
+      "object_type": "stone-stele rubbing",
+      "institution": "The Metropolitan Museum of Art",
+      "object_number": "1977.375.13",
+      "source_page": "https://www.metmuseum.org/art/collection/search/64028",
+      "download_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/64028/1686093/main-image",
+      "local_filename": "Yan_Zhenqing_Duobao_Pagoda_Met.jpg",
+      "license": "Public Domain (The Met Open Access)",
+      "attribution": "The Metropolitan Museum of Art, object 1977.375.13, Open Access Public Domain.",
+      "cross_reference": "Smithsonian record F1976.26 identifies Yan Zhenqing as the calligrapher of the Duobao Pagoda Stele: https://asia.si.edu/explore-art-culture/collections/search/edanmdm%3Afsg_F1976.26/",
+      "limitations": "A later rubbing of the stele, not an autograph manuscript by Yan Zhenqing."
+    },
+    {
+      "id": "huaisu_autobiography",
+      "script": "caoshu",
+      "master": "懷素",
+      "master_latin": "Huaisu",
+      "work": "自敘帖 / Autobiography",
+      "date": "777",
+      "object_type": "handscroll",
+      "institution": "National Palace Museum, Taipei",
+      "source_page": "https://commons.wikimedia.org/wiki/File:唐懷素自敘帖_卷.png",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/0/05/%E5%94%90%E6%87%B7%E7%B4%A0%E8%87%AA%E6%95%98%E5%B8%96_%E5%8D%B7.png",
+      "local_filename": "Huaisu_Autobiography.png",
+      "license": "CC0 / Public Domain Mark as stated on Wikimedia Commons file page",
+      "attribution": "Huaisu, 自敘帖, National Palace Museum, Taipei; Wikimedia Commons file 唐懷素自敘帖 卷.png.",
+      "limitations": "A separate Huaisu cursive work; not 快雪時晴帖."
+    },
+    {
+      "id": "he_shaoji_clerical",
+      "script": "lishu",
+      "master": "何紹基",
+      "master_latin": "He Shaoji",
+      "work": "清何紹基隸書橫幅 / Calligraphy in Clerical Script",
+      "date": "1871",
+      "object_type": "hanging horizontal calligraphy",
+      "institution": "National Palace Museum, Taipei",
+      "object_number": "贈書000260 / 31713",
+      "source_page": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/31713?dep=P&mode=full",
+      "download_url": "https://commons.wikimedia.org/wiki/File:NPM-%E8%B4%88%E6%9B%B8000260_%E6%B8%85%E4%BD%95%E7%B4%B9%E5%9F%BA%E9%9A%B8%E6%9B%B8_%E6%A9%AB%E5%B9%85.pdf",
+      "local_filename": "He_Shaoji_Clerical_Script.pdf",
+      "license": "National Palace Museum offers 1MP CC0 and 6MP CC BY 4.0 image options; choose and preserve the applicable attribution.",
+      "attribution": "清何紹基隸書橫幅。國立故宮博物院，台北，CC BY 4.0 @ www.npm.gov.tw",
+      "limitations": "The source PDF link is a Wikimedia Commons mirror of the NPM item; prefer the official NPM download page if the mirror is unavailable."
+    },
+    {
+      "id": "deng_shiru_seal_script",
+      "script": "zhuanshu",
+      "master": "鄧石如",
+      "master_latin": "Deng Shiru",
+      "work": "《荀子》古文篆書軸 / Ancient prose from the Xunzi",
+      "date": "1796",
+      "object_type": "hanging scroll",
+      "institution": "The Palace Museum, Beijing",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Ancient_prose_from_the_Xunzi,_in_seal_script.jpg",
+      "download_url": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Ancient_prose_from_the_Xunzi%2C_in_seal_script.jpg",
+      "local_filename": "Deng_Shiru_Xunzi_Seal_Script.jpg",
+      "license": "Public Domain Mark as stated on Wikimedia Commons file page",
+      "attribution": "Deng Shiru, Ancient prose from the Xunzi, Palace Museum, Beijing; Wikimedia Commons file.",
+      "limitations": "A separate seal-script work; not 快雪時晴帖."
+    }
+  ]
+}
