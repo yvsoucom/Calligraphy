@@ -2180,3 +2180,29 @@ The first pilot is 顏真卿 (Yan Zhenqing), 楷書. Institutional sources locat
 - [OPEN] After clarification, compare the feature branch with the confirmed target, inspect the changes and pull-request state, then merge using a normal non-force GitHub merge path if eligible.
 
 **Current status:** No merge has been performed. The user has been asked whether `master` is the intended target.
+
+
+## 2026-12-12 — Clarified Merge Target: `research/three-layer-agi` to `master`
+
+**User clarification:** The intended operation is to merge `research/three-layer-agi` into `master`, and save this discussion.
+
+### Repository comparison
+
+- [VERIFIED] The repository's default branch is `master`; there is no `main` branch.
+- [VERIFIED] At comparison time, `research/three-layer-agi` was 225 commits ahead of `master` and 3 commits behind it. The branches had diverged.
+- [VERIFIED] The comparison reported 155 changed files, including the three-layer architecture, Layer-1 intelligence and source references, Layer-2 notation, Layer-3 implementation, tests and documentation.
+
+### Pull request
+
+- [CREATED] Opened pull request #1: https://github.com/yvsoucom/Calligraphy/pull/1
+- Base: `master`; head: `research/three-layer-agi`.
+- [VERIFIED] GitHub reports `mergeable: false` and `mergeable_state: dirty`, indicating merge conflicts. No pull-request workflow runs were returned for the head commit at the time checked.
+- [NOT MERGED] The merge operation was not executed because GitHub reports the pull request is not mergeable. No force update or overwrite was attempted.
+
+### Safety and next action
+
+- [ACCEPTED] Preserve the existing `master` history and the feature branch; do not force-push or replace either branch.
+- [OPEN] Resolve the conflicts by bringing the three newer `master` commits into the feature branch and reconciling affected files, then rerun tests and recheck PR mergeability before merging.
+- [OPEN] The current connected GitHub actions did not expose a direct conflict-resolution workflow for this multi-file divergence. Manual conflict resolution in a local checkout (or a GitHub editor/agent workflow) is required before the PR can be merged.
+
+**Current status:** PR #1 is open but blocked by merge conflicts. The feature branch has not been merged into `master`.
