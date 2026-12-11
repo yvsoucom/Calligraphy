@@ -37,11 +37,17 @@ The implementation packages are named `layer1_intelligence/`, `layer2_notation/`
 
 The same score may admit multiple valid performances, just as musicians interpret the same musical score differently. Each performance retains the same score identity and constraints, while a performer profile changes permitted dimensions such as tempo, dynamics, gesture and ink semantics. Inferred details carry provenance and confidence; missing knowledge is reported rather than fabricated.
 
-## First cross-script page benchmark: 《快雪時晴帖》
+## Master-based calligraphy learning
 
-The repository includes a one-page benchmark based on Wang Xizhi's traditionally attributed 《快雪時晴帖》. The National Palace Museum catalogue describes the work as four lines and 28 characters overall: 24 characters in the letter text and the separate four-character inscription **山陰張侯**. The exact character-to-line mapping still needs transcription from the reference image. The benchmark keeps these two text components separate, records the confirmed four-line count, and leaves exact character-to-line breaks pending image transcription.
+The main project direction is to learn calligraphy from famous masters and authentic, well-documented works, then write arbitrary new text in a selected learned style. The system should study varied exemplars, derive evidence-backed knowledge of strokes, character construction, rhythm and composition, practise on diverse material, and generalize to unseen text—analogous to human learning. It must not merely convert one fixed text across five scripts or claim to reproduce a master's actual hand.
 
-The same fixed text is used to create five Layer-2 page-score drafts: 楷書、行書、草書、隸書、篆書. These are new script interpretations, not claims to reproduce historical versions. Each script has a separate design brief; script-specific stroke knowledge and page layouts remain marked as unvalidated until supported by references and review.
+The initial study directions include 顏真卿 and 歐陽詢 for 楷書, 王羲之 for 行書, 懷素 and 張旭 for 草書, 何紹基 and Han stele exemplars for 隸書, and 鄧石如 for 篆書. Master-specific profiles remain distinct; one artist is not treated as representative of an entire script.
+
+The detailed phased roadmap, corpus policy, training/evaluation progression and acceptance criteria are in `layer1_intelligence/docs/calligraphy_learning_roadmap.md`.
+
+## Historical case study: 《快雪時晴帖》
+
+Wang Xizhi's traditionally attributed 快雪時晴帖 remains an important historical 行楷/行書 source-witness study and one sample for learning and evaluating the Wang Xizhi style profile. The National Palace Museum catalogue records 24 main-text characters and the separate four-character inscription 山陰張侯. This work is no longer the fixed text to be recreated in all five scripts. The other masters' works are independent learning exemplars, not alternate versions of 快雪時晴帖.
 
 Load the benchmark and build the five score drafts:
 
