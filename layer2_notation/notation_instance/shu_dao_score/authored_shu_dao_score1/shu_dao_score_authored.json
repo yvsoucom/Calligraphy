@@ -1,0 +1,883 @@
+{
+  "package_id": "shu-dao-score-authored-reference-package",
+  "package_version": "0.1.0",
+  "artifact_type": "provenance_aware_calligraphy_score_authoring_package",
+  "status": "DRAFT_REQUIRES_VISUAL_AND_DOMAIN_REVIEW",
+  "notation_system": {
+    "name": "CWSR",
+    "version": "0.3.0",
+    "taxonomy_version": "0.3.0",
+    "symbol_registry_version": "0.2.0",
+    "binding_status": "provisional_reference; confirm compatibility before registration"
+  },
+  "source_references": [
+    {
+      "role": "machine_readable_raw_score",
+      "path": "layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.json",
+      "sha256": "56c14cfff6eb9d692cd437dfd1695bcda82e573383f00c335847e858dcd057cb",
+      "format": "JSON",
+      "handling": "Preserved verbatim under source_snapshot; contents are unreviewed source annotations."
+    },
+    {
+      "role": "visual_reference",
+      "path": "layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.pdf",
+      "sha256": "10c80e4857ea1d86169efb20030e6a6a7cf2a1f8c529d8a4ecdedb355d0e2283",
+      "format": "PDF",
+      "handling": "Reference for human visual inspection; not parsed or independently verified by this script."
+    }
+  ],
+  "source_summary": {
+    "line_count": 2,
+    "character_count": 4,
+    "characters": [
+      {
+        "character": "永",
+        "line_number": 1,
+        "stroke_count_recorded": 5,
+        "structure_recorded": true,
+        "composition_recorded": true,
+        "hint_recorded": true
+      },
+      {
+        "character": "和",
+        "line_number": 1,
+        "stroke_count_recorded": 8,
+        "structure_recorded": true,
+        "composition_recorded": true,
+        "hint_recorded": true
+      },
+      {
+        "character": "九",
+        "line_number": 2,
+        "stroke_count_recorded": 2,
+        "structure_recorded": true,
+        "composition_recorded": true,
+        "hint_recorded": true
+      },
+      {
+        "character": "年",
+        "line_number": 2,
+        "stroke_count_recorded": 6,
+        "structure_recorded": true,
+        "composition_recorded": true,
+        "hint_recorded": true
+      }
+    ]
+  },
+  "review_policy": {
+    "raw_annotations_status": "UNREVIEWED",
+    "stroke_order_and_segmentation": "must be checked against the source PDF/image",
+    "character_structure_and_connections": "must be checked against the source PDF/image",
+    "line_layout_and_zhangfa": "must be checked against the source PDF/image",
+    "rhythm_and_performance": "treat as proposed interpretations unless independently evidenced",
+    "historical_attribution_and_material_claims": "require independent provenance; do not infer from this JSON",
+    "unknowns": "retain explicit unknown or review-needed values; do not fabricate missing data"
+  },
+  "source_snapshot": {
+    "descriptive": {
+      "Beginning": {
+        "title": "Shu Dao Score",
+        "category": "Kaishu",
+        "style": "Wang Xizhi"
+      }
+    },
+    "paragraph": [
+      "永和",
+      "九年"
+    ],
+    "Art/Whole": {
+      "paper": {
+        "type": "silk imitation",
+        "texture": "fine fiber",
+        "absorbency": "medium-low"
+      },
+      "layout": {
+        "direction": "top-to-bottom",
+        "line_direction": "right-to-left"
+      },
+      "brush": {
+        "type": "traditional_chinese_brush",
+        "size": 6.0
+      },
+      "ink": {
+        "type": "carbon_ink"
+      },
+      "rhythm": {
+        "time_basis": "continuous",
+        "self_rhythm_time": 100
+      },
+      "performance": {
+        "gesture_style": "controlled_fluid",
+        "motion_origin": "wrist_elbow",
+        "force_profile": "variable_controlled"
+      },
+      "pre_performance_expression": {
+        "vocalization": {
+          "type": "chanting_or_exclamation",
+          "intensity": "low_to_moderate"
+        },
+        "body_engagement": "whole_body",
+        "breath_state": "deep_regulated"
+      },
+      "performance_effect": {
+        "energy_flow": "coherent",
+        "expressiveness": "restrained_intense",
+        "momentum": "internally_driven"
+      }
+    },
+    "lines": [
+      {
+        "line_number": 1,
+        "Zhangfa": {
+          "line_direction": "vertical",
+          "rhythm_beats": 2,
+          "gesture": "smooth"
+        },
+        "sequence": [
+          {
+            "type": "character",
+            "character": "永",
+            "Structure": {
+              "comment": "中宫紧收，欹正相生",
+              "character_size": 1.0,
+              "connections": {
+                "end_start": [
+                  [
+                    4,
+                    5
+                  ]
+                ],
+                "middle_end": [
+                  [
+                    2,
+                    4
+                  ]
+                ],
+                "middle_start": [
+                  [
+                    2,
+                    5
+                  ]
+                ]
+              }
+            },
+            "composition": {
+              "type": "independent"
+            },
+            "hint": [
+              {
+                "motion": "flowing",
+                "pressure": "crescendo",
+                "gesture": "press-lift-turn",
+                "emphasis": "central"
+              }
+            ],
+            "strokes": [
+              {
+                "index": 1,
+                "rhythm": 1,
+                "stroke_type": "dian",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  3,
+                  5
+                ],
+                "end": [
+                  3,
+                  5
+                ]
+              },
+              {
+                "index": 2,
+                "rhythm": 1,
+                "stroke_type": "heng-zhe-gou",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "segments": [
+                  {
+                    "subtype": "heng",
+                    "start": [
+                      4,
+                      4
+                    ],
+                    "end": [
+                      4,
+                      5
+                    ]
+                  },
+                  {
+                    "subtype": "zhe",
+                    "start": [
+                      4,
+                      5
+                    ],
+                    "end": [
+                      7,
+                      5
+                    ]
+                  },
+                  {
+                    "subtype": "gou",
+                    "start": [
+                      7,
+                      5
+                    ],
+                    "end": [
+                      6,
+                      4
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 3,
+                "rhythm": 1,
+                "stroke_type": "heng-pie",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "segments": [
+                  {
+                    "subtype": "heng",
+                    "start": [
+                      5,
+                      3
+                    ],
+                    "end": [
+                      5,
+                      4
+                    ]
+                  },
+                  {
+                    "subtype": "pie",
+                    "start": [
+                      5,
+                      5
+                    ],
+                    "end": [
+                      7,
+                      4
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 4,
+                "rhythm": 1,
+                "stroke_type": "pie",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  4,
+                  6
+                ],
+                "end": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "index": 5,
+                "rhythm": 1,
+                "stroke_type": "na",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  5,
+                  5
+                ],
+                "end": [
+                  7,
+                  7
+                ]
+              }
+            ]
+          },
+          {
+            "type": "interval",
+            "rhythm": 0.5,
+            "gesture": "soft_smooth",
+            "meaning": "breath-continuation"
+          },
+          {
+            "type": "character",
+            "character": "和",
+            "Structure": {
+              "comment": "中宫紧收，欹正相生",
+              "character_size": 1.0,
+              "connections": {
+                "start_start": [
+                  [
+                    1,
+                    3
+                  ],
+                  [
+                    4,
+                    5
+                  ],
+                  [
+                    6,
+                    7
+                  ]
+                ],
+                "end_start": [
+                  [
+                    7,
+                    8
+                  ],
+                  [
+                    6,
+                    8
+                  ]
+                ],
+                "end_end": [
+                  [
+                    7,
+                    8
+                  ]
+                ]
+              }
+            },
+            "composition": {
+              "type": "left-right",
+              "balance": "left-tight-right-open",
+              "components": [
+                {
+                  "name": "禾",
+                  "stroke_ids": [
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "region": {
+                    "x": 0.0,
+                    "y": 0.0,
+                    "w": 0.52,
+                    "h": 1.0
+                  }
+                },
+                {
+                  "name": "口",
+                  "stroke_ids": [
+                    6,
+                    7,
+                    8
+                  ],
+                  "region": {
+                    "x": 0.52,
+                    "y": 0.15,
+                    "w": 0.48,
+                    "h": 0.7
+                  }
+                }
+              ]
+            },
+            "hint": [
+              {
+                "motion": "balanced",
+                "pressure": "peak_middle",
+                "gesture": "press-lift"
+              }
+            ],
+            "strokes": [
+              {
+                "index": 1,
+                "rhythm": 1,
+                "stroke_type": "pie",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  2,
+                  4
+                ],
+                "end": [
+                  3,
+                  2
+                ]
+              },
+              {
+                "index": 2,
+                "rhythm": 1,
+                "stroke_type": "heng",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  4,
+                  2
+                ],
+                "end": [
+                  4,
+                  4
+                ]
+              },
+              {
+                "index": 3,
+                "rhythm": 1,
+                "stroke_type": "shu",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  3,
+                  3
+                ],
+                "end": [
+                  7,
+                  3
+                ]
+              },
+              {
+                "index": 4,
+                "rhythm": 1,
+                "stroke_type": "pie",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  4,
+                  3
+                ],
+                "end": [
+                  5,
+                  2
+                ]
+              },
+              {
+                "index": 5,
+                "rhythm": 1,
+                "stroke_type": "longdian",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  4,
+                  3
+                ],
+                "end": [
+                  4,
+                  3
+                ]
+              },
+              {
+                "index": 6,
+                "rhythm": 1,
+                "stroke_type": "shu",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  3,
+                  5
+                ],
+                "end": [
+                  5,
+                  5
+                ]
+              },
+              {
+                "index": 7,
+                "rhythm": 1,
+                "stroke_type": "heng-shu",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "segments": [
+                  {
+                    "subtype": "heng",
+                    "start": [
+                      3,
+                      5
+                    ],
+                    "end": [
+                      3,
+                      7
+                    ]
+                  },
+                  {
+                    "subtype": "shu",
+                    "start": [
+                      3,
+                      7
+                    ],
+                    "end": [
+                      5,
+                      7
+                    ]
+                  }
+                ]
+              },
+              {
+                "index": 8,
+                "rhythm": 1,
+                "stroke_type": "heng",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  5,
+                  5
+                ],
+                "end": [
+                  5,
+                  7
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "line_number": 2,
+        "Zhangfa": {
+          "line_direction": "vertical",
+          "rhythm_beats": 2,
+          "gesture": "smooth"
+        },
+        "sequence": [
+          {
+            "type": "character",
+            "character": "九",
+            "Structure": {
+              "comment": "撇短捺势，重心偏左",
+              "character_size": 1.0,
+              "connections": {
+                "start_start": [
+                  null,
+                  null
+                ],
+                "start_end": [
+                  null,
+                  null
+                ],
+                "end_start": [
+                  null,
+                  null
+                ],
+                "end_end": [
+                  null,
+                  null
+                ],
+                "middle_start": [
+                  null,
+                  null
+                ],
+                "middle_end": [
+                  null,
+                  null
+                ],
+                "start_middle": [
+                  null,
+                  null
+                ],
+                "end_middle": [
+                  null,
+                  null
+                ],
+                "stroke_order": [
+                  0,
+                  1
+                ]
+              }
+            },
+            "composition": {
+              "type": "independent"
+            },
+            "hint": [
+              {
+                "motion": "angular",
+                "pressure": "even",
+                "gesture": "sliding-flick",
+                "emphasis": "left-heavy"
+              }
+            ],
+            "strokes": [
+              {
+                "index": 1,
+                "rhythm": 1,
+                "stroke_type": "pie",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  3,
+                  5
+                ],
+                "end": [
+                  7,
+                  4
+                ]
+              },
+              {
+                "index": 2,
+                "rhythm": 1,
+                "stroke_type": "heng-zhe-wan-gou",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "segments": [
+                  {
+                    "subtype": "heng",
+                    "start": [
+                      4,
+                      4
+                    ],
+                    "end": [
+                      3,
+                      6
+                    ]
+                  },
+                  {
+                    "subtype": "zhe",
+                    "start": [
+                      5,
+                      6
+                    ],
+                    "end": [
+                      7,
+                      5
+                    ]
+                  },
+                  {
+                    "subtype": "heng",
+                    "start": [
+                      7,
+                      5
+                    ],
+                    "end": [
+                      7,
+                      7
+                    ]
+                  },
+                  {
+                    "subtype": "gou",
+                    "start": [
+                      7,
+                      7
+                    ],
+                    "end": [
+                      6,
+                      7
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "interval",
+            "rhythm": 0.5,
+            "gesture": "soft_smooth",
+            "meaning": "breath-continuation"
+          },
+          {
+            "type": "character",
+            "character": "年",
+            "Structure": {
+              "comment": "横画平稳，中轴贯通",
+              "character_size": 1.0,
+              "connections": {
+                "end_start": [
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    6
+                  ]
+                ]
+              }
+            },
+            "composition": {
+              "type": "independent"
+            },
+            "hint": [
+              {
+                "motion": "angular",
+                "pressure": "even",
+                "gesture": "sliding-flick",
+                "emphasis": "left-heavy"
+              }
+            ],
+            "strokes": [
+              {
+                "index": 1,
+                "rhythm": 1,
+                "stroke_type": "pie",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  2,
+                  3
+                ],
+                "end": [
+                  4,
+                  2
+                ]
+              },
+              {
+                "index": 2,
+                "rhythm": 1,
+                "stroke_type": "heng",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  3,
+                  3
+                ],
+                "end": [
+                  3,
+                  7
+                ]
+              },
+              {
+                "index": 3,
+                "rhythm": 1,
+                "stroke_type": "heng",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  4,
+                  3
+                ],
+                "end": [
+                  4,
+                  6
+                ]
+              },
+              {
+                "index": 4,
+                "rhythm": 1,
+                "stroke_type": "shu",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  4,
+                  3
+                ],
+                "end": [
+                  5,
+                  3
+                ]
+              },
+              {
+                "index": 5,
+                "rhythm": 1,
+                "stroke_type": "heng",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  5,
+                  2
+                ],
+                "end": [
+                  5,
+                  8
+                ]
+              },
+              {
+                "index": 6,
+                "rhythm": 1,
+                "stroke_type": "shu",
+                "art": {
+                  "emotion": "restrained elegance",
+                  "ink_state": "dry-wet transition",
+                  "artist_style": "wangxizhi"
+                },
+                "artist_action": "slow press-lift",
+                "start": [
+                  3,
+                  5
+                ],
+                "end": [
+                  8,
+                  5
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "authoring_notes": [
+    "This package is a working authoring derivative, not a registered notation instance.",
+    "The source JSON is retained as-is so later reviewers can distinguish source claims from reviewed annotations.",
+    "The paired PDF is a visual reference; compare every stroke and layout claim against it before acceptance.",
+    "Do not treat stylistic labels or artist attribution in the raw file as independently authenticated facts."
+  ]
+}

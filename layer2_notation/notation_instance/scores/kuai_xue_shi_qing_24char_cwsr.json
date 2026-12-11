@@ -966,7 +966,7 @@
   "taxonomy_version": "0.3.0",
   "symbol_registry_version": "0.2.0",
   "authoring_output": {
-    "authored_in": "layer1_intelligence/notation_authoring/score_authoring.py",
+    "authored_in": "layer1_intelligence/notation_authoring/score_symbol.py",
     "instance_type": "CWSR multi-level symbolic score",
     "canonical_machine_format": "JSON",
     "human_readable_format": "PDF",
