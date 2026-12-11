@@ -2117,3 +2117,46 @@ The user changed the project roadmap: do not train by converting or reproducing 
 - [OPEN] Determine how to split training, validation and test material by work, character and text to measure genuine generalization and prevent leakage.
 - [OPEN] Decide the first master and source corpus to curate end-to-end before scaling to other scripts.
 - [OPEN] Define human/expert evaluation criteria and the acceptable boundary between learned style characteristics and unsupported claims of imitation.
+
+
+## 2026-12-12 — First Master-Based Learning Pilot: 顏真卿楷書
+
+**User request:** Begin implementation of the new roadmap by choosing one master, curating a multi-work corpus, preparing the learning workflow and saving this discussion.
+
+### Research outcome
+
+The first pilot is 顏真卿 (Yan Zhenqing), 楷書. Institutional sources located:
+
+- **《多寶塔碑》** — Smithsonian National Museum of Asian Art / Freer Gallery, F1976.26. The catalogue identifies Yan Zhenqing, dates the inscription to 752 and the available image as a 20th-century rubbing. The object page states CC0 1.0 for the image: https://asia-archive.si.edu/object/F1976.26/
+- **《顏家廟碑》** — The Metropolitan Museum of Art, 1977.375.14a–d. The image is marked Public Domain / Open Access; it is a 20th-century rubbing of the stele dated 780: https://www.metmuseum.org/art/collection/search/64029?showOnly=openAccess
+- **《大字麻姑仙壇記（何紹基舊藏本）》** — CUHK Art Museum, 1994.0061. The museum catalogues a Song rubbing of Yan's 771 inscription. No open image reuse license was confirmed, so metadata only until permission is established: https://www.artmuseum.cuhk.edu.hk/zh/collections/results/detail/8454
+- **《顏勤禮碑》** — Smithsonian F1980.31.1a–d. The museum attributes it to Yan, but media usage conditions apply and a National Palace Museum research article discusses authenticity/transmission issues. Excluded from gold-standard training pending scholarly review: https://asia.si.edu/explore-art-culture/collections/search/edanmdm%3Afsg_F1980.31.1a-d/ ; https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=4016
+- Tokyo National Museum's Yan Zhenqing exhibition documents the broader range of Yan's works, including the Duobao Pagoda and Magu inscriptions: https://www.tnm.jp/modules/r_free_page/index.php?id=1767&lang=en
+
+### Repository changes
+
+- [IMPLEMENTED] Added `layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/README.md` with corpus purpose, source distinctions, rights and training discipline.
+- [IMPLEMENTED] Added `corpus.json` with four work records, provenance, rights, confidence, corpus roles and caveats.
+- [IMPLEMENTED] Added `download_corpus.py`. It downloads only records marked `download_allowed: true`, computes SHA-256, preserves source files unchanged, and writes a local `download_report.json`.
+- [IMPLEMENTED] Expanded `layer1_intelligence/knowledge/script_reference_catalog.json` to version 0.2.0 with the Yan-specific sources and their evidence scope.
+- [IMPLEMENTED] Added a 顏真卿 first-pilot section and held-out evaluation protocol to `layer1_intelligence/docs/calligraphy_learning_roadmap.md`.
+- [IMPLEMENTED] Updated root `Readme.md` to identify the Yan Zhenqing pilot and its current status.
+- [NOT YET DOWNLOADED] Image binaries have not been added to Git. The downloader is prepared, but it has not been executed in the user's local checkout; no image dimensions, hashes, or successful retrieval are claimed yet.
+- [NOT YET VALIDATED] No training run, character/stroke annotation, expert review, unseen-text generation, or model evaluation has been completed.
+
+### Initial corpus policy
+
+- Only 《多寶塔碑》 and the Met Open Access 《顏家廟碑》 record are enabled for automated starter downloads.
+- 《大字麻姑仙壇記》 remains metadata-only until image rights are confirmed.
+- 《顏勤禮碑》 is a disputed/review candidate and not gold-standard training data until the scholarly debate and witness history are reviewed.
+- The first two image candidates form a starter acquisition test, not a sufficient training corpus. Expand to at least 5–10 distinct works or source witnesses before serious model training.
+- Split evaluation by entire work/source witness, not random crops from the same image. Reserve a complete work or substantial section for unseen-text/generalization tests.
+- Static rubbings do not establish actual historical pressure, speed, brush angle, pen lifts or movement trajectories.
+
+### Next stage
+
+1. Run `python layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/download_corpus.py` locally and inspect the retrieval report.
+2. Expand the rights-cleared corpus with further Yan works, especially 《麻姑仙壇記》 if permission is obtained and other documented works.
+3. Define a page/line/character/stroke annotation protocol and obtain expert review for a representative subset.
+4. Build a master-specific Yan-style profile from multiple works.
+5. Test on a text/work excluded from profile construction and evaluate legibility, structure, style, rhythm and composition separately.
