@@ -2022,3 +2022,30 @@ This does **not** mean that every asset in the entire CNS11643 distribution (for
 The CNS11643 source is useful as a broad Taiwan-standard conventional stroke-sequence reference. Its five numeric categories (橫、豎、撇、點、折) do not provide a complete detailed taxonomy of compound stroke forms, geometry, brush trajectories, rhythm, or historical brush-event timing. It is not a transcription of Wang Xizhi's 行書 in 快雪時晴帖.
 
 **Conclusion:** Keep the full relevant CNS11643 source-table snapshot for reuse and reproducibility, and keep per-work extracted records for efficient practical use. The complete upstream CNS11643 distribution is not required in this repository unless a later feature needs its additional assets or tables.
+
+
+## 2026-12-11 — Visual References for 快雪時晴帖 in Other Scripts
+
+**User question:** Can images of 快雪時晴帖 in the other scripts also be found, and save this discussion?
+
+### Research findings
+
+- [IMPLEMENTED] Checked National Palace Museum catalogue and image-gallery records for the original work:
+  - https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P
+  - https://theme.npm.edu.tw/selection/Article.aspx?sNo=04001001
+- [ACCEPTED] The National Palace Museum describes the surviving work as 行楷書 (a regular-running style) and generally considers it a fine Tang-dynasty copy. The original witness is therefore the authentic reference for the 行書/行楷書 benchmark, not a five-script set.
+- [IMPLEMENTED] Found a related National Palace Museum modelbook/rubbing record:
+  - https://digitalarchive.npm.gov.tw/Collection/Detail/16858?dep=P
+  - The catalogue identifies it as 快雪堂法帖（一）, records the main text in 行書, and also lists related 楷書 material. This is a related transmission/modelbook source, not proof of a complete independent 楷書 version of all 24 main-text characters.
+- [OPEN] No reliable museum-quality images were identified in this search for the complete 24-character text independently written in all five scripts (楷書、行書、草書、隸書、篆書).
+
+### Decisions and next steps
+
+- [ACCEPTED] Keep the original 快雪時晴帖 image as the primary historical witness for 行楷/行書 study.
+- [ACCEPTED] Treat historical rubbings, modelbooks, later copies, and colophons as separate witnesses or related transmission evidence; record their identity and script rather than merging them into the original.
+- [ACCEPTED] Do not describe newly generated or modern practice versions as historical artifacts.
+- [PROVISIONAL] For the five-script benchmark, use the original for 行楷/行書 and create or commission clearly labelled comparative versions for 楷書、草書、隸書、篆書 if no authentic complete witnesses can be located. These should preserve the same text while allowing script-specific structure and execution.
+- [OPEN] Search for authoritative calligraphers' transcriptions of the same 24-character text in the other four scripts, recording artist, date, source image, rights/license, and whether the text is complete.
+- [OPEN] If no suitable sources are found, author new comparative examples with explicit creator/provenance and do not attribute them to Wang Xizhi.
+
+This entry records a source search and the distinction between the original witness and comparative script versions. It does not claim that four additional complete script images have been found or created.
