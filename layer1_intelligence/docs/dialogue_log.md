@@ -2206,3 +2206,27 @@ The first pilot is 顏真卿 (Yan Zhenqing), 楷書. Institutional sources locat
 - [OPEN] The current connected GitHub actions did not expose a direct conflict-resolution workflow for this multi-file divergence. Manual conflict resolution in a local checkout (or a GitHub editor/agent workflow) is required before the PR can be merged.
 
 **Current status:** PR #1 is open but blocked by merge conflicts. The feature branch has not been merged into `master`.
+
+
+## 2026-12-12 — Replace `master` with `research/three-layer-agi`
+
+**User decision:** Replace the repository's `master` branch with the current contents/history of `research/three-layer-agi`, rather than performing a conventional merge.
+
+### Pre-operation state
+
+- [VERIFIED] `master` pointed to `ccd8cda740cb31871cfca838b434b1a8f91e2948`.
+- [VERIFIED] `research/three-layer-agi` pointed to `179c486abe503011c763ba195dfa73e405699b08`.
+- [VERIFIED] The branches had diverged; the feature branch contained the intended three-layer project state.
+- [VERIFIED] GitHub reported `master` was not protected.
+
+### Preservation and operation
+
+- [CREATED] Backup branch `backup/master-before-three-layer-agi-overwrite-2026-12-12` points to the pre-operation `master` commit `ccd8cda740cb31871cfca838b434b1a8f91e2948`.
+- [REQUESTED] Move `master` to the feature branch's latest commit using a force-with-lease update, with the previously checked master SHA as the expected value.
+- [PENDING VERIFICATION] Confirm the final `master` head after the ref update.
+- [PENDING] Close the now-redundant pull request #1 after successful replacement; do not delete the feature branch or backup branch.
+
+### Important distinction
+
+This is a branch replacement, not a merge. The old `master`-only commits are no longer on the `master` branch after replacement, but remain reachable through the backup branch.
+
