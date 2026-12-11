@@ -2049,3 +2049,32 @@ The CNS11643 source is useful as a broad Taiwan-standard conventional stroke-seq
 - [OPEN] If no suitable sources are found, author new comparative examples with explicit creator/provenance and do not attribute them to Wang Xizhi.
 
 This entry records a source search and the distinction between the original witness and comparative script versions. It does not claim that four additional complete script images have been found or created.
+
+
+## 2026-12-11 — Famous Calligraphers as Comparative Script References
+
+**User request:** Use famous calligraphers other than Wang Xizhi as references for the other four scripts, download their reference files into the project, and save this discussion.
+
+### Research and selected exemplars
+
+The project will keep Wang Xizhi's 快雪時晴帖 as the historical 行書/行楷書 witness. For the other script families, the following independent works provide comparative style references:
+
+- **楷書 — 顏真卿 (Yan Zhenqing):** 多宝塔碑 / Duobao Pagoda Stele rubbing. The Met object 1977.375.13 is Open Access Public Domain. The Smithsonian separately identifies Yan Zhenqing as the calligrapher of the Duobao Pagoda Stele (F1976.26). Met record: https://www.metmuseum.org/art/collection/search/64028 ; Smithsonian record: https://asia.si.edu/explore-art-culture/collections/search/edanmdm%3Afsg_F1976.26/
+- **草書 — 懷素 (Huaisu):** 自敘帖 / Autobiography (777), National Palace Museum. A 2,831 × 2,119 Commons image is labelled CC0 / Public Domain Mark: https://commons.wikimedia.org/wiki/File:唐懷素自敘帖_卷.png
+- **隸書 — 何紹基 (He Shaoji):** 清何紹基隸書橫幅 (1871), National Palace Museum item 贈書000260 / work 31713. NPM offers a 1MP CC0 option and a 6MP CC BY 4.0 option. Attribution for the latter: 「清何紹基隸書橫幅。國立故宮博物院，台北，CC BY 4.0 @ www.npm.gov.tw」. Source: https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/31713?dep=P&mode=full
+- **篆書 — 鄧石如 (Deng Shiru):** 《荀子》古文篆書軸 / Ancient prose from the Xunzi (1796), Palace Museum. Commons describes the reproduction as Public Domain Mark: https://commons.wikimedia.org/wiki/File:Ancient_prose_from_the_Xunzi,_in_seal_script.jpg
+
+### Repository changes
+
+- [IMPLEMENTED] Added comparative_script_masters/README.md with source, attribution, rights and evidence limitations.
+- [IMPLEMENTED] Added reference_images.json with four source records and download URLs.
+- [IMPLEMENTED] Added download_reference_images.py to retrieve the documented image/PDF assets into the local images/ directory and reject empty or HTML responses.
+- [NOT YET DOWNLOADED] Binary image/PDF files are not committed in this change. The current execution environment could not resolve external image hosts (DNS/network failure), so file bytes and checksums could not be retrieved or verified here. Run the helper on a machine with internet access; then inspect dimensions and verify the downloaded files against the source records before committing them.
+
+### Decisions
+
+- [ACCEPTED] These works are independent style exemplars, not alternative historical versions of 快雪時晴帖.
+- [ACCEPTED] Use each master as a reference for script-specific structure, stroke realization, rhythm and performance, not as proof of stroke order for the 24-character text.
+- [ACCEPTED] Preserve the difference between an autograph, a rubbing, a later reproduction, and a museum digital image. In particular, the Yan Zhenqing reference is a later rubbing of a stele, not an autograph manuscript.
+- [ACCEPTED] Any newly authored 24-character versions must be labelled as project-created transcriptions in a named master's style; never attribute them to the historical master.
+- [OPEN] After the files are downloaded locally, add the actual binaries, file sizes, SHA-256 checksums, and final license/attribution notes. The source files are references only and have not yet been expert-reviewed or transcribed into stroke notation.
