@@ -45,6 +45,8 @@ The initial study directions include 顏真卿 and 歐陽詢 for 楷書, 王羲�
 
 The detailed phased roadmap, corpus policy, training/evaluation progression and acceptance criteria are in `layer1_intelligence/docs/calligraphy_learning_roadmap.md`.
 
+The first master-specific pilot is 顏真卿楷書. Its multi-work source manifest, provenance/rights records and download helper are in `layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/`. This is currently a curated starter source set, not a trained or validated model; the roadmap defines the held-out unseen-text evaluation.
+
 ## Historical case study: 《快雪時晴帖》
 
 Wang Xizhi's traditionally attributed 快雪時晴帖 remains an important historical 行楷/行書 source-witness study and one sample for learning and evaluating the Wang Xizhi style profile. The National Palace Museum catalogue records 24 main-text characters and the separate four-character inscription 山陰張侯. This work is no longer the fixed text to be recreated in all five scripts. The other masters' works are independent learning exemplars, not alternate versions of 快雪時晴帖.
