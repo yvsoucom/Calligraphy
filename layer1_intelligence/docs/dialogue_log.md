@@ -2078,3 +2078,42 @@ The project will keep Wang Xizhi's 快雪時晴帖 as the historical 行書/行�
 - [ACCEPTED] Preserve the difference between an autograph, a rubbing, a later reproduction, and a museum digital image. In particular, the Yan Zhenqing reference is a later rubbing of a stele, not an autograph manuscript.
 - [ACCEPTED] Any newly authored 24-character versions must be labelled as project-created transcriptions in a named master's style; never attribute them to the historical master.
 - [OPEN] After the files are downloaded locally, add the actual binaries, file sizes, SHA-256 checksums, and final license/attribution notes. The source files are references only and have not yet been expert-reviewed or transcribed into stroke notation.
+
+
+## 2026-12-12 — Roadmap Shift: Learn from Masters, Then Write Arbitrary Text
+
+**Record type:** Curated discussion summary.
+
+### User requirement
+
+The user changed the project roadmap: do not train by converting or reproducing the same fixed text across scripts. Instead, train calligraphy by studying famous calligraphers and their works, in a human-like learning progression, then independently write any new text.
+
+### Discussion and interpretation
+
+- Famous masters are training exemplars and sources of style knowledge, not templates for tracing one fixed text.
+- The system should study multiple works and varied characters/texts, learn stroke realization, character construction, spacing, rhythm, line flow and page composition, practise, and generalize to unseen text.
+- The final capability is arbitrary-text calligraphy generation in a selected learned master/style, with explicit distinction between a newly generated work and the historical master's own work.
+- Master-specific profiles must remain distinct. A single master must not be treated as representative of every tradition within a script.
+- Training/evaluation should separate text correctness and legibility from style resemblance, composition and performance quality. Human/expert review remains necessary.
+
+### Decisions
+
+- [ACCEPTED] Replace the fixed-text five-script conversion objective with master-based calligraphy learning and unseen-text generalization.
+- [ACCEPTED] Keep the five scripts as a coverage dimension, but organize the corpus and learning profiles around individual masters, their works and distinct traditions.
+- [ACCEPTED] Retain 快雪時晴帖 as a historical 行楷/行書 source-witness study and one sample for learning/evaluating the Wang Xizhi style profile; it is no longer the fixed text to recreate in all five scripts.
+- [ACCEPTED] Treat the other masters' works as independent style exemplars, not alternate versions of 快雪時晴帖.
+- [ACCEPTED] Generated writing must be described as a new work in a learned style, not an authentic work or exact replica by the historical master.
+
+### Roadmap and repository changes
+
+- [IMPLEMENTED] Added `layer1_intelligence/docs/calligraphy_learning_roadmap.md`, covering source curation, visual analysis, style knowledge/notation, varied practice, arbitrary-text writing, evaluation, three-layer responsibilities and milestones.
+- [IMPLEMENTED] Updated the root `Readme.md` to make master-based learning the main direction and reposition 快雪時晴帖 as a historical case study.
+- [IMPLEMENTED] The roadmap proposes initial study directions: 顏真卿/歐陽詢 (楷書), 王羲之 (行書), 懷素/張旭 (草書), 何紹基 and Han stele exemplars (隸書), 鄧石如 (篆書). These are initial research choices, not validated complete training corpora.
+- [NOT YET IMPLEMENTED] No model-training pipeline, curated multi-work corpus, unseen-text evaluation set, or arbitrary-text generation capability is claimed by this roadmap update.
+
+### Open questions
+
+- [OPEN] Define the data representation and annotation protocol for master-specific style profiles.
+- [OPEN] Determine how to split training, validation and test material by work, character and text to measure genuine generalization and prevent leakage.
+- [OPEN] Decide the first master and source corpus to curate end-to-end before scaling to other scripts.
+- [OPEN] Define human/expert evaluation criteria and the acceptable boundary between learned style characteristics and unsupported claims of imitation.
