@@ -2160,3 +2160,23 @@ The first pilot is 顏真卿 (Yan Zhenqing), 楷書. Institutional sources locat
 3. Define a page/line/character/stroke annotation protocol and obtain expert review for a representative subset.
 4. Build a master-specific Yan-style profile from multiple works.
 5. Test on a text/work excluded from profile construction and evaluate legibility, structure, style, rhythm and composition separately.
+
+
+## 2026-12-12 — Request to Merge the Research Branch
+
+**User request:** Merge `research/three-layer-agi` into the repository's `main` branch and save this discussion.
+
+### Repository state checked
+
+- [VERIFIED] The GitHub repository currently lists `research/three-layer-agi`, `master`, `human-baseline-0.1`, and `feature/stroke-taxonomy-simulation` as branches.
+- [VERIFIED] No branch named `main` was present in the branch listing.
+- [VERIFIED] No open pull request from `research/three-layer-agi` to `main` was found.
+- [UNRESOLVED] A direct comparison against `main` returned 404 because that branch does not exist.
+
+### Safety decision
+
+- [PENDING USER CLARIFICATION] Do not merge into `master` without confirmation that the user meant `master` when saying `main`.
+- [ACCEPTED] Preserve `master` and `human-baseline-0.1`; do not force-update or delete any branch.
+- [OPEN] After clarification, compare the feature branch with the confirmed target, inspect the changes and pull-request state, then merge using a normal non-force GitHub merge path if eligible.
+
+**Current status:** No merge has been performed. The user has been asked whether `master` is the intended target.
