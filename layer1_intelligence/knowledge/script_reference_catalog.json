@@ -1,7 +1,7 @@
 {
   "catalog_id": "cwsr-five-script-reference-catalog-001",
-  "version": "0.1.0",
-  "purpose": "Curated institutional reference starting points for authoring script-specific knowledge. These sources support style-level study; they do not automatically validate every character form or stroke rule.",
+  "version": "0.2.0",
+  "purpose": "Curated institutional reference starting points for authoring script-specific knowledge. These sources support style-level study; they do not automatically validate every character form or stroke rule. The Yan Zhenqing multi-work starter corpus is maintained separately at layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/corpus.json.",
   "scripts": {
     "kaishu": {
       "name_zh": "楷書",
@@ -21,6 +21,42 @@
           "url": "https://theme.npm.edu.tw/Calligraphy11401/en/page-2",
           "evidence_scope": "later study of Yan-style regular script; useful for brush and structure comparison, not a direct Tang original",
           "validation_status": "institutional_reference_located"
+        },
+        {
+          "title": "The Duobao Pagoda Stele (多寶塔碑)",
+          "artist": "Yan Zhenqing",
+          "institution": "Smithsonian National Museum of Asian Art, Freer Gallery of Art",
+          "accession": "F1976.26",
+          "url": "https://asia-archive.si.edu/object/F1976.26/",
+          "evidence_scope": "Institutional attribution; inscription dated 752; available image is a 20th-century rubbing. Image page states CC0 1.0. Suitable as a core starter witness, not an autograph sheet.",
+          "validation_status": "institutional_reference_located_rights_checked_pending_local_download"
+        },
+        {
+          "title": "Yan Family Temple Stele (顏家廟碑)",
+          "artist": "Yan Zhenqing",
+          "institution": "The Metropolitan Museum of Art",
+          "accession": "1977.375.14a–d",
+          "url": "https://www.metmuseum.org/art/collection/search/64029?showOnly=openAccess",
+          "evidence_scope": "20th-century rubbing of the stele dated 780; The Met marks the image Public Domain/Open Access. Transmission and authenticity questions are discussed in NPM research; treat this as a distinct rubbing witness.",
+          "validation_status": "institutional_reference_located_rights_checked_pending_local_download"
+        },
+        {
+          "title": "Record of the Altar of the Goddess Magu in Large Regular Script (大字麻姑仙壇記（何紹基舊藏本）)",
+          "artist": "Yan Zhenqing",
+          "institution": "Art Museum, The Chinese University of Hong Kong",
+          "accession": "1994.0061",
+          "url": "https://www.artmuseum.cuhk.edu.hk/zh/collections/results/detail/8454",
+          "evidence_scope": "Museum catalogues a Song-dynasty rubbing of Yan's 771 inscription, formerly in He Shaoji's collection. Image reuse rights not confirmed; metadata-only research candidate.",
+          "validation_status": "institutional_reference_located_rights_pending"
+        },
+        {
+          "title": "Memorial Stele for Yan Qinli (顏勤禮碑)",
+          "artist": "Yan Zhenqing (museum attribution; scholarly debate recorded)",
+          "institution": "Smithsonian National Museum of Asian Art, Freer Gallery of Art",
+          "accession": "F1980.31.1a-d",
+          "url": "https://asia.si.edu/explore-art-culture/collections/search/edanmdm%3Afsg_F1980.31.1a-d/",
+          "evidence_scope": "Museum attributes the rubbing to Yan; a National Palace Museum research article discusses authenticity and transmission questions. Media usage conditions apply. Excluded from gold-standard training pending review.",
+          "validation_status": "disputed_research_candidate_not_training_gold"
         }
       ]
     },
