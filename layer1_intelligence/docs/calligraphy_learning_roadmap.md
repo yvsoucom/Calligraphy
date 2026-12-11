@@ -34,6 +34,26 @@ These are initial study directions, not a claim that one master represents an en
 
 For every asset, record artist attribution, work title, date/period if supported, institution/collection, source URL, image rights/license, reproduction type (original, rubbing, copy, photograph, digital reproduction), image resolution, SHA-256, and review status.
 
+## 2A. First pilot: 顏真卿 regular script
+
+The first end-to-end master study is 顏真卿 (Yan Zhenqing), beginning with 楷書. The starter source manifest is `layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/corpus.json`.
+
+Initial source candidates:
+- 《多寶塔碑》 — Smithsonian Freer Gallery, F1976.26; a 20th-century rubbing of the 752 inscription; the object page states CC0 1.0.
+- 《顏家廟碑》 — The Met, 1977.375.14a–d; a 20th-century rubbing of the 780 stele, marked Public Domain/Open Access by the Met.
+- 《大字麻姑仙壇記》 — CUHK Art Museum, 1994.0061; a Song rubbing of the 771 inscription; metadata only until image reuse rights are confirmed.
+- 《顏勤禮碑》 — Smithsonian F1980.31.1a–d; museum-attributed but subject to scholarly authenticity/transmission discussion and media usage conditions; not gold-standard training until reviewed.
+
+The first two are the rights-cleared starter download candidates. They establish source acquisition and provenance handling, not a sufficient training set. Expand to multiple works and witnesses before training; do not treat different rubbings or recut editions as interchangeable.
+
+### Pilot learning and generalization protocol
+1. Acquire and checksum the rights-cleared full-work images; preserve source originals unchanged.
+2. Record provenance and witness type, then transcribe selected pages into page/line/character observations with source links and uncertainty labels.
+3. Have a calligraphy expert review a representative annotation subset before treating it as ground truth.
+4. Construct a master-specific style profile from multiple works, keeping each work/witness separately identifiable.
+5. Hold out an entire work or source witness—not random crops from the same rubbing—for evaluation.
+6. Ask the system to write a short, previously unseen text in the learned Yan-style regular script; evaluate text correctness, character structure, style consistency, rhythm and composition separately.
+7. Do not claim successful learning or generalization until held-out evaluation and human review have been completed.
 ## 3. Learning progression
 
 ### Phase A — Source acquisition and curation
