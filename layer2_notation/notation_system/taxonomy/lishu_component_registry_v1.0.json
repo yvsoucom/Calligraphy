@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "lishu_component_candidate_registry",
+  "script": "lishu",
+  "exemplar_ref": "LI.EXEMPLAR.CAOQUAN_BEI",
+  "status": "candidate_inventory_pending_image_annotation_and_practitioner_review",
+  "scope": "Open candidate inventory for contextual component analysis; not a definitive or exhaustive decomposition of the exemplar.",
+  "component_model": "Component identity, historical/allographic form, character context, and stroke sequence are separate. Candidate status never asserts a verified segmentation.",
+  "components": [
+    {
+      "id": "LI.COMP.REN",
+      "glyph": "人",
+      "role": "component candidate",
+      "script": "lishu",
+      "context_examples": "人",
+      "model_family": "han_stele",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Candidate structure; stele-specific allograph remains open.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ]
+    },
+    {
+      "id": "LI.COMP.KOU",
+      "glyph": "口",
+      "role": "component candidate",
+      "script": "lishu",
+      "context_examples": "口",
+      "model_family": "han_stele",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Observe actual enclosure and closure in the stele.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ]
+    },
+    {
+      "id": "LI.COMP.RI",
+      "glyph": "日",
+      "role": "component candidate",
+      "script": "lishu",
+      "context_examples": "日",
+      "model_family": "han_stele",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Do not impose modern printed proportions.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ]
+    },
+    {
+      "id": "LI.COMP.YUE",
+      "glyph": "月",
+      "role": "component candidate",
+      "script": "lishu",
+      "context_examples": "月",
+      "model_family": "han_stele",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Character-specific form requires image annotation.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ]
+    },
+    {
+      "id": "LI.COMP.MU",
+      "glyph": "木",
+      "role": "component candidate",
+      "script": "lishu",
+      "context_examples": "木",
+      "model_family": "han_stele",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Candidate component, not a universal graphic template.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ]
+    },
+    {
+      "id": "LI.COMP.SHUI",
+      "glyph": "水",
+      "role": "component candidate",
+      "script": "lishu",
+      "context_examples": "水",
+      "model_family": "han_stele",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Observe the actual glyph in the selected rubbing.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ]
+    },
+    {
+      "id": "LI.COMP.YAN",
+      "glyph": "言",
+      "role": "component candidate",
+      "script": "lishu",
+      "context_examples": "言",
+      "model_family": "han_stele",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Contextual shape may vary.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ]
+    },
+    {
+      "id": "LI.COMP.CAO",
+      "glyph": "艹",
+      "role": "positional component",
+      "script": "lishu",
+      "context_examples": "艹",
+      "model_family": "han_stele",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Position-specific structure requires review.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ]
+    },
+    {
+      "id": "LI.COMP.TU",
+      "glyph": "土",
+      "role": "component candidate",
+      "script": "lishu",
+      "context_examples": "土",
+      "model_family": "han_stele",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Candidate only; source occurrence not yet annotated.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ]
+    },
+    {
+      "id": "LI.COMP.SHAN",
+      "glyph": "山",
+      "role": "component candidate",
+      "script": "lishu",
+      "context_examples": "山",
+      "model_family": "han_stele",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Preserve stele-specific forms.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ]
+    },
+    {
+      "id": "LI.COMP.ZUO",
+      "glyph": "辶",
+      "role": "positional component",
+      "script": "lishu",
+      "context_examples": "辶",
+      "model_family": "han_stele",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "The running/clerical form must be verified in each character.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ]
+    },
+    {
+      "id": "LI.COMP.BOZHE",
+      "glyph": "波磔单元",
+      "role": "stroke-gesture unit",
+      "script": "lishu",
+      "context_examples": "horizontal with wave-like terminal",
+      "model_family": "han_stele",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Analytical stroke-gesture label, not a semantic character component.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ]
+    }
+  ],
+  "rules": [
+    "Do not assume Kaishu component forms or stroke order transfer to this script.",
+    "Do not infer decomposition from semantic/radical analysis alone.",
+    "Keep alternate historical and model-specific forms distinct.",
+    "Do not store geometry, vector paths, coordinates, grids, numeric pressure, or physical trajectories in Layer 2."
+  ]
+}
