@@ -1,0 +1,180 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "libai_jingyesi_kaishu_component_decomposition",
+  "source_text": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+  "script": "kaishu",
+  "scope": "simplified Chinese character forms; beginner learning example",
+  "status": "provisional_decomposition_for_review",
+  "rules": [
+    "Component decomposition is a structural teaching aid, not a substitute for whole-character stroke order.",
+    "All component references and segmentations are provisional until reviewed against a named Kaishu model.",
+    "Stroke counts and order must be independently verified; do not infer them by concatenating component definitions.",
+    "No brush method, pressure or ink cue is assigned to individual strokes in this dataset.",
+    "No geometry, coordinates, grids or trajectories are stored here."
+  ],
+  "characters": [
+    {
+      "character": "床",
+      "component_refs": [
+        "KAI.COMP.GUANG",
+        "KAI.COMP.MU"
+      ],
+      "standalone_or_unresolved": false,
+      "analysis_note": "廣字頭 + 木; structural decomposition provisional",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "前",
+      "component_refs": [],
+      "standalone_or_unresolved": true,
+      "analysis_note": "Decomposition unresolved; preserve as whole character pending review",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "明",
+      "component_refs": [
+        "KAI.COMP.RI",
+        "KAI.COMP.YUE"
+      ],
+      "standalone_or_unresolved": false,
+      "analysis_note": "日 + 月",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "月",
+      "component_refs": [
+        "KAI.COMP.YUE"
+      ],
+      "standalone_or_unresolved": false,
+      "analysis_note": "Standalone character and reusable component",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "光",
+      "component_refs": [],
+      "standalone_or_unresolved": true,
+      "analysis_note": "Decomposition unresolved; do not force a pedagogical split",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "疑",
+      "component_refs": [
+        "KAI.COMP.SHI"
+      ],
+      "standalone_or_unresolved": false,
+      "analysis_note": "矢-related component is only a partial structural cue; full decomposition unresolved",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "是",
+      "component_refs": [],
+      "standalone_or_unresolved": true,
+      "analysis_note": "Decomposition unresolved; preserve whole character",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "地",
+      "component_refs": [
+        "KAI.COMP.TU",
+        "KAI.COMP.YE"
+      ],
+      "standalone_or_unresolved": false,
+      "analysis_note": "土 + 也",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "上",
+      "component_refs": [],
+      "standalone_or_unresolved": true,
+      "analysis_note": "Standalone simple character",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "霜",
+      "component_refs": [
+        "KAI.COMP.YU",
+        "KAI.COMP.MU_EYE"
+      ],
+      "standalone_or_unresolved": false,
+      "analysis_note": "雨 + 相-related lower structure; lower decomposition incomplete",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "举",
+      "component_refs": [],
+      "standalone_or_unresolved": true,
+      "analysis_note": "Decomposition unresolved; preserve whole character",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "头",
+      "component_refs": [
+        "KAI.COMP.DA"
+      ],
+      "standalone_or_unresolved": false,
+      "analysis_note": "大-related structure plus additional dot; full decomposition unresolved",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "望",
+      "component_refs": [],
+      "standalone_or_unresolved": true,
+      "analysis_note": "Decomposition unresolved; preserve whole character",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "低",
+      "component_refs": [
+        "KAI.COMP.REN_BIAN",
+        "KAI.COMP.DI"
+      ],
+      "standalone_or_unresolved": false,
+      "analysis_note": "亻 + 氐",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "思",
+      "component_refs": [
+        "KAI.COMP.TIAN",
+        "KAI.COMP.XIN"
+      ],
+      "standalone_or_unresolved": false,
+      "analysis_note": "田 + 心",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "故",
+      "component_refs": [
+        "KAI.COMP.GU",
+        "KAI.COMP.PU"
+      ],
+      "standalone_or_unresolved": false,
+      "analysis_note": "古 + 攵",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "character": "乡",
+      "component_refs": [],
+      "standalone_or_unresolved": true,
+      "analysis_note": "Standalone simple character; component decomposition not assigned",
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    }
+  ]
+}
