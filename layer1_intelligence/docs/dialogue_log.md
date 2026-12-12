@@ -2517,3 +2517,70 @@ The symbol vocabulary is based on conventional calligraphy teaching concepts and
 ### Next work
 
 Review the legend with a qualified Kaishu teacher; verify stroke order and variants character by character; then author specific stroke symbols only where supported. Render a human score sheet with symbol explanations from the same JSON source and add schema validation/tests for token resolution and the no-geometry Layer-2 boundary.
+
+
+## 2026-12-12 — Web-Based Verification of Kaishu Stroke Order, Brush Pressure, and Ink Knowledge
+
+**Record type:** Curated discussion summary
+
+### User requirement
+
+The user approved researching stroke sequences and traditional brush/ink qualities—including pressure—through web sources, and asked to save this discussion.
+
+### Research findings
+
+The initial web research identified the following source-backed principles:
+
+1. **Stroke order**
+   - The Taiwan Ministry of Education's Chinese Character Stroke Order Learning website presents standard stroke-order rules and discusses exceptions and accepted variants.
+   - The Ministry of Education and National Language Committee's *Stroke Orders of the Commonly Used Standard Chinese Characters* (GF 0023—2020) is a formal reference for standard character stroke order.
+   - General rules are not enough to determine every character's order. Character-specific references and script-specific review are required. Calligraphic writing may differ from ordinary standard-character writing.
+
+2. **Brush method**
+   - Traditional teaching describes a stroke through 起笔、行笔、收笔.
+   - Relevant terms include 藏锋、露锋、中锋、侧锋、提笔、按笔、转锋、回锋 and 出锋.
+   - These are choices conditioned by stroke form, script, model tradition and teacher/source—not universal tags to attach to every stroke.
+   - A source discussing hard-pen technique must not be treated as direct 毛笔 evidence without qualification.
+
+3. **Pressure**
+   - 提按 and relative light/heavy pressure are traditional qualitative descriptions associated with line-weight change and brush handling.
+   - Layer 2 should record qualitative intentions or ordered qualitative changes only (for example, 轻 → 按 → 提), where a reliable source or model-specific observation supports them.
+   - Numeric force, pressure curves and physical calibration belong to Layer 3.
+
+4. **Ink**
+   - Ink appearance and handling are influenced by ink preparation, water, brush loading and the amount of ink remaining in the brush.
+   - Terms such as 浓、淡、润、燥、枯 and 飞白 describe qualities/effects. A visible effect does not by itself prove one unique physical cause.
+   - Layer 2 records the qualitative appearance/intention; Layer 3 may model ink-water behavior and rendering parameters.
+
+### Initial web sources
+
+- Taiwan Ministry of Education, *Basic Rules of Stroke Order*: https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=0
+- Taiwan Ministry of Education, *Frequently Asked Questions* (including stroke-order exceptions and variants): https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=47&la=0
+- PRC Ministry of Education / National Language Commission, *Stroke Orders of the Commonly Used Standard Chinese Characters*, GF 0023—2020: https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf
+- Suzhou University of Science and Technology, soft-brush instruction on 中锋、侧锋、藏锋 and 露锋: https://yuwei.usts.edu.cn/info/1017/1266.htm
+- The Metropolitan Museum of Art, *Chinese Calligraphy* (brush, ink preparation and variation in ink loading): https://www.metmuseum.org/ko/essays/chinese-calligraphy
+- Cleveland State University Pressbooks, *Introduction to Chinese Scripts and Basic Writing Skills* (introductory teaching resource; explicitly cautions that general stroke-order rules do not determine every calligraphic character): https://pressbooks.ulib.csuohio.edu/intro-to-chinese-calligraphy/chapter/introduction-to-scripts-skills/
+- Chinese Calligraphy Space, introductory discussion of brush and ink: https://www.9610.com/xiezi/bimo.htm
+
+### Accepted decisions
+
+- [ACCEPTED] Use authoritative stroke-order references and character-specific evidence to verify the 《静夜思》 Kaishu sequence.
+- [ACCEPTED] Treat GF 0023—2020 and the Taiwan Ministry of Education learning resource as important standard-order references, while documenting jurisdiction and script scope.
+- [ACCEPTED] Distinguish 毛笔 from hard-pen instruction.
+- [ACCEPTED] Record pressure and ink in Layer 2 with qualitative traditional vocabulary, not fabricated numeric values.
+- [ACCEPTED] Assign stroke-specific method, pressure and ink only after checking the particular character/stroke and the selected Kaishu model or teaching tradition.
+- [ACCEPTED] Record evidence type, source, confidence/status and unresolved disagreement. Keep unknown values explicitly unknown.
+- [ACCEPTED] Preserve the Layer-2 boundary: no coordinates, geometry, grids, vector paths or machine force/trajectory values.
+- [ACCEPTED] Save this research discussion in the consolidated dialogue log.
+
+### Next research and implementation tasks
+
+1. Extract the official stroke sequence for each character occurrence in 《静夜思》, using the formal standard as a baseline and noting any calligraphic/model-specific divergence.
+2. Identify a defined Kaishu model tradition (for example, a named master/model text) before assigning detailed brush methods.
+3. Build a character-by-character evidence table: character, stroke index, stroke family/variant, order source, brush-method evidence, pressure cue, ink cue, confidence and unresolved questions.
+4. Update the v0.5 symbolic score only when evidence is adequate; do not convert general brush advice into unsupported per-stroke facts.
+5. Keep source-backed Layer-2 qualities separate from Layer-3 execution inferences.
+
+### Status
+
+The web research is an initial source survey, not yet a completed transcription of all poem characters. No individual stroke sequence, pressure pattern or ink effect is claimed to have been fully verified for every occurrence in the poem.
