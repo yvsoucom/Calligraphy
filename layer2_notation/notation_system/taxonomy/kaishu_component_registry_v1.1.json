@@ -803,6 +803,54 @@
       "evidence": "common_component_reference",
       "status": "catalogued_pending_character_context_review",
       "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.STONE",
+      "name": "石",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "stone",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "Reusable structural candidate; verify its exact form and function in each character context."
+    },
+    {
+      "id": "KAI.COMP.ALTAR",
+      "name": "示",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "altar",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "Reusable structural candidate; verify its exact form and function in each character context."
+    },
+    {
+      "id": "KAI.COMP.FISH",
+      "name": "鱼",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "fish",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "Reusable structural candidate; verify its exact form and function in each character context."
+    },
+    {
+      "id": "KAI.COMP.TEN",
+      "name": "十",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "ten",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "Reusable structural candidate; verify its exact form and function in each character context."
     }
   ],
   "registration_policy": {
