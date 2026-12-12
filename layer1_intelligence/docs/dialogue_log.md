@@ -3066,3 +3066,72 @@ python -m unittest discover -s tests -p 'test_xingshu_taxonomy.py'
 ### Next step
 
 Select one accessible high-resolution image of a named witness (for example, a specified Palace Museum 神龍本 image or a specified Dingwu rubbing), record its edition and locator, then annotate each selected character occurrence. Only after that should character-specific components, connection states, and stroke sequences be promoted from unresolved/candidate to observed or verified.
+
+
+## 2026-12-12 — Detailed 草书、隶书、篆书 Taxonomy v1.0
+
+**Record type:** Source-based research and repository implementation
+
+### User request
+
+The user asked to complete the same detailed taxonomy work for all remaining scripts and save the discussion.
+
+### Selected exemplar/model scope
+
+- 草书: Huaisu 懷素《自叙帖》 as the initial Tang cursive study model. Keep 章草、今草、狂草 distinct; do not treat one exemplar as universal.
+- 隶书: Eastern Han 《曹全碑》 (185 CE), with explicit recognition that the surviving stele/rubbing is not a direct record of live brush mechanics.
+- 篆书: two separate model families, 大篆/《石鼓文》 and Qin 小篆; never merge them into one undifferentiated taxonomy.
+
+### Files added
+
+For each of 草书、隶书、篆书:
+- `layer2_notation/notation_system/taxonomy/<script>_stroke_realization_registry_v1.0.json`
+- `layer2_notation/notation_system/taxonomy/<script>_component_registry_v1.0.json`
+- `layer2_notation/notation_system/taxonomy/<script>_exemplar_character_studies_v1.0.json`
+- `layer2_notation/notation_system/validation/<script>_taxonomy.py`
+- `tests/test_<script>_taxonomy.py`
+- `tools/validate_<script>_taxonomy.py`
+
+Each script has 12 realization entries, 12 component/analytical-unit candidates, and 12 character-study records. All character decomposition and stroke-order fields remain unresolved/unknown pending exact witness alignment.
+
+Updated `layer2_notation/notation_system/taxonomy/README.md` and added:
+`layer1_intelligence/docs/research_decisions/2026-12-12-caoshu-lishu-zhuanshu-taxonomy-v1.0.md`.
+
+### Research sources
+
+- Met Museum: https://www.metmuseum.org/ru/essays/chinese-calligraphy
+- Smithsonian National Museum of Asian Art: https://asia-archive.si.edu/learn/chinas-calligraphic-arts/
+- Asian Art Museum scripts PDF: https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf
+- Smarthistory: https://smarthistory.org/chinese-calligraphy-intro
+- Chung Tai World Museum, Cao Quan Stele: https://www.ctwm.org.tw/en/東漢/stele-of-cao-quan
+- Academia Sinica Museum, Cao Quan Stele: https://museum.sinica.edu.tw/en/collection/5/item/402/
+- Met Museum, Stone Drum inscriptions: https://www.metmuseum.org/art/collection/search/39890
+- Kyoto National Museum, Shigu Wen: https://knmdb.kyohaku.go.jp/eng/3580.html
+
+### Accepted rules
+
+- 草书 forms follow documented cursive conventions and named exemplars, not arbitrary Kaishu stroke deletion.
+- 隶书 features such as 蚕头雁尾/波磔 are not universal rules.
+- 大篆/石鼓文 and Qin 小篆 are separate model families.
+- Carved/cast/rubbing traces do not prove original pressure, speed, or pen-lift behavior.
+- Candidate components are not verified decompositions; all 36 character-study records remain unresolved pending image alignment.
+- Layer 2 contains no geometry, coordinates, vector paths, numeric pressure, or physical brush trajectories.
+
+### Validation
+
+Three validators and three unittest modules were added. They have not been run in the user's local checkout. Structural validation does not certify calligraphic correctness or practitioner review.
+
+Run all three:
+
+```bash
+python tools/validate_caoshu_taxonomy.py
+python -m unittest discover -s tests -p 'test_caoshu_taxonomy.py'
+python tools/validate_lishu_taxonomy.py
+python -m unittest discover -s tests -p 'test_lishu_taxonomy.py'
+python tools/validate_zhuanshu_taxonomy.py
+python -m unittest discover -s tests -p 'test_zhuanshu_taxonomy.py'
+```
+
+### Next step
+
+Pin high-resolution witness images and edition metadata for Huaisu's 《自叙帖》, 《曹全碑》, 《石鼓文》 and a Qin 小篆 model. Align text and glyph occurrences, annotate observed forms, and only then verify character-specific stroke order and components.
