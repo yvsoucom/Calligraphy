@@ -15,6 +15,7 @@ from typing import Any, Iterable
 ROOT = Path(__file__).resolve().parents[3]
 STROKE_PATH = ROOT / "layer2_notation/notation_system/taxonomy/kaishu_stroke_type_registry_v1.1.json"
 COMPONENT_PATH = ROOT / "layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.1.json"
+LEGACY_COMPONENT_PATH = ROOT / "layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.0.json"
 SCHEMA_PATH = ROOT / "layer2_notation/notation_system/schemas/cwsr_character_composition_schema_v1.0.json"
 INSTANCE_PATH = ROOT / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_component_decomposition_v1.0.json"
 
@@ -204,11 +205,15 @@ def validate_all() -> dict[str, Any]:
     components = load_json(COMPONENT_PATH)
     schema = load_json(SCHEMA_PATH)
     legacy = load_json(INSTANCE_PATH)
+    legacy_components = load_json(LEGACY_COMPONENT_PATH)
     stroke_errors = validate_stroke_registry(strokes)
     component_errors = validate_component_registry(components)
     stroke_ids = {item["id"] for item in strokes.get("stroke_types", []) if item.get("id")}
     component_ids = {item["id"] for item in components.get("components", []) if item.get("id")}
-    legacy_errors = validate_legacy_decomposition(legacy, component_ids)
+    # The poem dataset is explicitly v1.0 and must resolve against its matching
+    # v1.0 registry; do not silently reinterpret old IDs using the expanded v1.1 set.
+    legacy_component_ids = {item["id"] for item in legacy_components.get("components", []) if item.get("id")}
+    legacy_errors = validate_legacy_decomposition(legacy, legacy_component_ids)
     return {
         "ok": not (stroke_errors or component_errors or legacy_errors),
         "stroke_count": len(stroke_ids),
