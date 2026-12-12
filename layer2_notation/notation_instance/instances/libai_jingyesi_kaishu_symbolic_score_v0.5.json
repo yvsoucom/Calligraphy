@@ -5657,23 +5657,24 @@
     "systems": 4,
     "all_characters_have_structure_fields": true,
     "all_characters_have_stroke_event_slots": true,
-    "stroke_geometry_complete": false,
+    "stroke_geometry_complete": "not_applicable_to_layer2",
     "stroke_types_verified": false,
     "whole_art_fields_present": true,
     "machine_executable": false,
     "review_required": [
-      "stroke inventory",
-      "stroke order",
-      "stroke geometry",
-      "character structure",
-      "whole-page layout",
-      "performance model"
+      "character-specific stroke inventory and order",
+      "stroke-family and variant assignment",
+      "traditional brush-method and ink-symbol review",
+      "character-structure review",
+      "whole-page 章法 review",
+      "human readability and performer review"
     ],
     "symbol_legend_version": "0.5.0",
     "geometry_in_layer2": false,
     "grid_in_layer2": false,
     "stroke_event_assignments": "pending_reference_review",
-    "symbol_coverage": "hierarchy_and_legend_linked; individual stroke tokens pending"
+    "symbol_coverage": "hierarchy_and_legend_linked; individual stroke tokens pending",
+    "stroke_geometry_note": "Geometry is intentionally excluded from this Layer-2 symbolic score; any required geometry belongs to Layer 3."
   },
   "global_timeline": {
     "systems": 4,
