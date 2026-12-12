@@ -2230,3 +2230,60 @@ The first pilot is 顏真卿 (Yan Zhenqing), 楷書. Institutional sources locat
 
 This is a branch replacement, not a merge. The old `master`-only commits are no longer on the `master` branch after replacement, but remain reachable through the backup branch.
 
+## 2026-12-12 — Human-Beginner Baseline: Li Bai Poem in Kaishu
+
+**Record type:** Curated discussion summary.
+
+### User's proposed direction
+
+Start the first calligraphy notation system from ordinary, standard knowledge used when a human beginner learns calligraphy, rather than beginning with master-style imitation or an advanced learned-style model. Use a short poem by Li Bai as the first complete worked example, authoring its Layer-2 notation instance in 楷書 (Kaishu).
+
+The poem title was typed as “yeqingshi.” 《靜夜思》 is a likely intended reference, but the exact title and text must be confirmed before creating the score.
+
+### Agreed learning and notation scope
+
+Build the first notation system from conventional, teachable calligraphy knowledge, covering:
+
+1. **Stroke level (筆畫):** standard stroke families, forms, terminology, and stroke-order rules.
+2. **Character level (結字):** component structure, proportions, balance, spacing, and character-specific stroke sequence.
+3. **Line level (行):** character spacing, alignment, grouping, flow, and relationships between adjacent characters.
+4. **Page level (章法):** margins, line arrangement, white space, visual balance, and page-wide composition.
+5. **Whole-work level (全篇):** overall organization, visual progression, coherence, and the relationship between the poem's text and its page composition.
+
+Across all five levels, represent three complementary dimensions:
+
+- **Structure:** what is written and how strokes, characters, lines, and the page are organized.
+- **Rhythm:** relative duration, pace, pauses, acceleration/deceleration, continuity, emphasis, and grouping.
+- **Performance:** brush entry and exit, movement, pressure intention, speed, turning, lifting, ink/wetness effects, and expressive execution.
+
+### First implementation sequence
+
+- [ACCEPTED] Establish a conventional beginner-oriented 楷書 notation system first, grounded in standard calligraphy teaching knowledge and documented sources.
+- [ACCEPTED] Author one complete Layer-2 notation instance for the confirmed Li Bai poem in 楷書.
+- [ACCEPTED] Include stroke order and character structure, then line arrangement, page 章法, and whole-work organization.
+- [ACCEPTED] Include rhythm and performance cues so the notation can function as a performable score, not merely a static layout description.
+- [ACCEPTED] Keep the authored notation understandable to a human; reserve detailed machine geometry and execution parameters for Layer 3.
+- [ACCEPTED] Use this beginner-standard example as the baseline before extending to individual masters, other scripts, and more expressive styles.
+
+### Evidence and modeling discipline
+
+- Conventional stroke names, stroke-order conventions, and basic character-structure principles should be sourced from standard teaching references and identified by their applicable standard or tradition.
+- Distinguish generally accepted teaching rules from stylistic choices and optional artistic variation.
+- A poem's textual line breaks do not automatically determine calligraphic lineation or page composition; the score must explicitly author its chosen layout.
+- Static reference images do not prove historical brush trajectories, pressure curves, speed, or pen-lift timing. Such performance details should be labelled as prescribed notation, observed evidence, or Layer-3 inference, as appropriate.
+- Do not claim that a generated performance is a historical reconstruction.
+
+### Layer responsibilities
+
+- **Layer 1 — Intelligence/knowledge:** retrieve and organize standard beginner knowledge, document sources, distinguish rules from variants, and support notation authoring.
+- **Layer 2 — Notation:** encode the poem as a human-readable, structured, performable Kaishu score across stroke, character, line, page, and whole-work levels.
+- **Layer 3 — Implementation:** interpret the score and compile detailed brush actions, timing, geometry, and rendering instructions, preserving provenance for inferred parameters.
+
+### Open questions
+
+- [OPEN] Confirm whether “yeqingshi” means Li Bai's 《靜夜思》 and confirm the exact text/version to use.
+- [OPEN] Select authoritative beginner references for Kaishu stroke taxonomy, stroke order, character structure, and page composition.
+- [OPEN] Define a compact notation grammar and symbol legend that can represent structure, rhythm, and performance without overwhelming a beginner.
+- [OPEN] Decide the poem's authored lineation and page format; record these as score decisions rather than historical facts.
+- [OPEN] Create and validate the first complete Kaishu notation instance before expanding the system.
+
