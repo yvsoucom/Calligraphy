@@ -1,0 +1,175 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "kaishu_stroke_type_registry",
+  "script": "kaishu",
+  "status": "initial_vocabulary_pending_practitioner_review",
+  "evidence_policy": {
+    "basis": "General standard calligraphy teaching vocabulary; individual variants require character- and model-specific review.",
+    "evidence_categories": [
+      "standard_teaching_knowledge",
+      "direct_source_observation",
+      "editorial_choice",
+      "simulation_inference",
+      "unknown"
+    ],
+    "caution": "Stroke-family labels are not a complete stroke-order record. GF 0023-2020 numeric order codes must be stored separately and mapped only after checking the character-specific source diagram."
+  },
+  "stroke_types": [
+    {
+      "id": "KAI.STROKE.DIAN",
+      "name_zh": "点",
+      "glyph": "丶",
+      "name_en": "dot family",
+      "definition": "A dot stroke; choose a documented Kaishu variant for the character.",
+      "script": "kaishu",
+      "evidence": "standard_teaching_knowledge",
+      "status": "general_family; variants_require_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG",
+      "name_zh": "横",
+      "glyph": "一",
+      "name_en": "horizontal family",
+      "definition": "A horizontal stroke family.",
+      "script": "kaishu",
+      "evidence": "standard_teaching_knowledge",
+      "status": "general_family; variants_require_review"
+    },
+    {
+      "id": "KAI.STROKE.SHU",
+      "name_zh": "竖",
+      "glyph": "丨",
+      "name_en": "vertical family",
+      "definition": "A vertical stroke family; distinguish straight, hanging and hooked variants where evidenced.",
+      "script": "kaishu",
+      "evidence": "standard_teaching_knowledge",
+      "status": "general_family; variants_require_review"
+    },
+    {
+      "id": "KAI.STROKE.PIE",
+      "name_zh": "撇",
+      "glyph": "丿",
+      "name_en": "left-falling family",
+      "definition": "A left-falling stroke family.",
+      "script": "kaishu",
+      "evidence": "standard_teaching_knowledge",
+      "status": "general_family; variants_require_review"
+    },
+    {
+      "id": "KAI.STROKE.NA",
+      "name_zh": "捺",
+      "glyph": "㇏",
+      "name_en": "right-falling family",
+      "definition": "A right-falling stroke family.",
+      "script": "kaishu",
+      "evidence": "standard_teaching_knowledge",
+      "status": "general_family; variants_require_review"
+    },
+    {
+      "id": "KAI.STROKE.TI",
+      "name_zh": "提",
+      "glyph": "㇀",
+      "name_en": "rising family",
+      "definition": "A rising stroke family; distinguish this stroke from the brush action 提笔.",
+      "script": "kaishu",
+      "evidence": "standard_teaching_knowledge",
+      "status": "general_family; variants_require_review"
+    },
+    {
+      "id": "KAI.STROKE.ZHE",
+      "name_zh": "折",
+      "glyph": "𠃍",
+      "name_en": "turning family",
+      "definition": "A stroke with a turn; subtype depends on the full conventional stroke form.",
+      "script": "kaishu",
+      "evidence": "standard_teaching_knowledge",
+      "status": "general_family; variants_require_review"
+    },
+    {
+      "id": "KAI.STROKE.GOU",
+      "name_zh": "钩",
+      "glyph": "亅",
+      "name_en": "hook family",
+      "definition": "A hooked stroke or hook ending; subtype depends on its parent stroke form.",
+      "script": "kaishu",
+      "evidence": "standard_teaching_knowledge",
+      "status": "general_family; variants_require_review"
+    },
+    {
+      "id": "KAI.STROKE.COMPOUND",
+      "name_zh": "复合笔画",
+      "glyph": "⿻",
+      "name_en": "compound stroke",
+      "definition": "A conventional compound stroke such as 横折、横折钩 or 竖弯钩; retain its internal action order.",
+      "script": "kaishu",
+      "evidence": "standard_teaching_knowledge",
+      "status": "general_family; variants_require_review"
+    }
+  ],
+  "brush_vocabulary": [
+    {
+      "id": "KAI.METHOD.CANG_FENG",
+      "name_zh": "藏锋",
+      "category": "entry_method",
+      "meaning": "A contained or concealed brush-tip entry; apply only where the selected model supports it."
+    },
+    {
+      "id": "KAI.METHOD.LU_FENG",
+      "name_zh": "露锋",
+      "category": "entry_method",
+      "meaning": "An exposed or pointed brush-tip entry; apply only where appropriate."
+    },
+    {
+      "id": "KAI.METHOD.ZHONG_FENG",
+      "name_zh": "中锋",
+      "category": "brush_method",
+      "meaning": "The brush tip is maintained within the stroke body as a basic controlled method."
+    },
+    {
+      "id": "KAI.METHOD.CE_FENG",
+      "name_zh": "侧锋",
+      "category": "brush_method",
+      "meaning": "Use of the brush side for an appropriate stroke effect."
+    },
+    {
+      "id": "KAI.METHOD.HUI_FENG",
+      "name_zh": "回锋",
+      "category": "finish_method",
+      "meaning": "A returning/contained finish."
+    },
+    {
+      "id": "KAI.METHOD.CHU_FENG",
+      "name_zh": "出锋",
+      "category": "finish_method",
+      "meaning": "A revealed or pointed finish."
+    },
+    {
+      "id": "KAI.METHOD.TI_AN",
+      "name_zh": "提按",
+      "category": "pressure_action",
+      "meaning": "Qualitative lifting and pressing; not a numeric force measurement."
+    },
+    {
+      "id": "KAI.METHOD.ZHUAN_FENG",
+      "name_zh": "转锋",
+      "category": "turn_method",
+      "meaning": "A controlled brush turn."
+    }
+  ],
+  "qualitative_pressure": [
+    "轻",
+    "中",
+    "重",
+    "提",
+    "按"
+  ],
+  "qualitative_ink": [
+    "浓",
+    "淡",
+    "润",
+    "燥",
+    "枯",
+    "飞白"
+  ],
+  "note": "The vocabulary does not assign any brush method, pressure cue or ink quality to a particular stroke instance."
+}
