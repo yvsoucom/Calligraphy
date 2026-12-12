@@ -2320,3 +2320,12 @@ The first development milestone remains a conventional beginner-oriented Kaishu 
 ### Evidence discipline
 
 Standard teaching conventions, chosen artistic layout, and simulated performance instructions must be separately identified. Do not infer historical brush trajectories from a printed poem or static image, and do not describe the generated score as a reconstruction of Li Bai's or any historical calligrapher's handwriting.
+
+
+## 2026-12-12 — Human and machine score for Li Bai's 《静夜思》
+
+Decision: produce paired score instances, one human-readable PDF inspired by a music score and one machine-readable JSON. The score uses four verse systems, five character beats per verse, relative rhythm, phrase pauses, and semantic brush-performance instructions. Both outputs explicitly mark individual stroke sequences as untranscribed and the machine score as not yet stroke-executable. Next work is verified character-level stroke transcription and structure annotation, followed by Layer-3 compilation and expert validation.
+
+Research decision: `layer1_intelligence/docs/research_decisions/2026-12-12-jingyesi-human-and-machine-score.md`.
+Machine score: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.2.json`.
+Human PDF was generated as a separate downloadable artifact for this conversation.
