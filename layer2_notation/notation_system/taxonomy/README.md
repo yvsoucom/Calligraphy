@@ -49,3 +49,36 @@ The `scripts/` directory contains separate qualitative profiles for kaishu, xing
 - CWSR notation system: **0.2.0**.
 
 These are working definitions, not formally registered or expert-validated releases. Existing notation instances must retain the notation-system version against which they were authored.
+
+
+## Script-specific development status
+
+All five qualitative script profiles are stored separately in `scripts/`:
+
+- `kaishu.json` — 楷书
+- `xingshu.json` — 行书
+- `caoshu.json` — 草书
+- `lishu.json` — 隶书
+- `zhuanshu.json` — 篆书
+
+These files describe script tendencies, stroke-realization topics, connection behavior, performance focus, cautions, and evidence identifiers. They are not exhaustive stroke catalogues or character-component registries.
+
+The Kaishu script currently has separate detailed v1.1 stroke and component candidate registries. The other four scripts are at the qualitative-profile stage. Their detailed catalogues must be developed from named exemplars and script-specific sources; do not copy Kaishu forms or invent universal components.
+
+A shared profile validator is available:
+
+```bash
+python tools/validate_script_profiles.py
+python -m unittest discover -s tests -p 'test_script_profiles.py'
+```
+
+Passing these checks means profile data are structurally consistent. It does not mean that the script has an expert-verified stroke inventory, character decomposition, or executable brush model.
+
+### Recommended expansion order
+
+1. 行书 — begin with a named running-script exemplar and preserve visible, implied, and absent connections as distinct observations.
+2. 草书 — separate 章草、今草、狂草 where relevant; record character-specific cursive conventions rather than deriving them by deleting Kaishu strokes.
+3. 隶书 — distinguish period, stele, and model; document horizontal forms and terminal treatments from exemplars.
+4. 篆书 — distinguish 大篆 and 小篆 before cataloguing; do not infer brush gestures from carved or cast traces alone.
+
+For each script, build its own stroke-realization registry and context-sensitive component/character records. Share stable schema and validation rules, not assumptions about stroke shape or performance.
