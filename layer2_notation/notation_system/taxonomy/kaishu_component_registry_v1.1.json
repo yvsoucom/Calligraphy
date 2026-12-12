@@ -1,0 +1,837 @@
+{
+  "schema_version": "1.1.0",
+  "registry_id": "kaishu_component_registry",
+  "script": "kaishu",
+  "status": "expanded_candidate_inventory_pending_review",
+  "scope": "Reusable candidate components and positional variants for general Kaishu character analysis. Not an exhaustive list of all components or characters.",
+  "component_model": "A component is a reusable structural unit. Keep positional/allographic forms distinct when their writing differs. Character-level ordered stroke instances remain independently represented.",
+  "components": [
+    {
+      "id": "KAI.COMP.REN",
+      "name": "人",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "person",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.REN_BIAN",
+      "name": "亻",
+      "aliases": [
+        "单人旁"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "person-side",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.DAO_BA",
+      "name": "刂",
+      "aliases": [
+        "立刀旁"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "knife-side",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.LI_DAO",
+      "name": "力",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "power",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.KOU",
+      "name": "口",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "mouth",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.WEI",
+      "name": "囗",
+      "aliases": [
+        "国字框"
+      ],
+      "role": "enclosure",
+      "semantic_label": "large-enclosure",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.RI",
+      "name": "日",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "sun",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.YUE",
+      "name": "月",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "moon/flesh-form-contextual",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.MU",
+      "name": "木",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "wood",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.LIN",
+      "name": "林",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "wood-pair",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.SHUI",
+      "name": "水",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "water",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.SAN_DIAN_SHUI",
+      "name": "氵",
+      "aliases": [
+        "三点水"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "water-side",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.HUO",
+      "name": "火",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "fire",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.HUO_BIAN",
+      "name": "灬",
+      "aliases": [
+        "四点底"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "fire-bottom",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.TU",
+      "name": "土",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "earth",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.SHI",
+      "name": "士",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "scholar",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.SHAN",
+      "name": "山",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "mountain",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.TIAN",
+      "name": "田",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "field",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.YU",
+      "name": "雨",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "rain",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.MIAN",
+      "name": "宀",
+      "aliases": [
+        "宝盖头"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "roof",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.GUANG",
+      "name": "广",
+      "aliases": [
+        "广字头"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "shelter",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.YAN",
+      "name": "讠",
+      "aliases": [
+        "言字旁"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "speech-side",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.YAN_FULL",
+      "name": "言",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "speech",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.XIN",
+      "name": "心",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "heart",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.XIN_DI",
+      "name": "忄",
+      "aliases": [
+        "竖心旁"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "heart-side",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.XIN_BOTTOM",
+      "name": "⺗",
+      "aliases": [
+        "心字底"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "heart-bottom",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.SHOU",
+      "name": "手",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "hand",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.TI_SHOU",
+      "name": "扌",
+      "aliases": [
+        "提手旁"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "hand-side",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.ZU",
+      "name": "足",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "foot",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.ZU_ZI_PANG",
+      "name": "⻊",
+      "aliases": [
+        "足字旁"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "foot-side",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.NIU",
+      "name": "牛",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "ox",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.NIU_BIAN",
+      "name": "牜",
+      "aliases": [
+        "牛字旁"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "ox-side",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.WANG",
+      "name": "王",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "king/jade-side-contextual",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.YU_BIAN",
+      "name": "⺩",
+      "aliases": [
+        "王字旁"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "jade-side",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.SHI_BIAN",
+      "name": "礻",
+      "aliases": [
+        "示字旁"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "altar-side",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.YI",
+      "name": "衣",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "clothing",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.YI_BIAN",
+      "name": "衤",
+      "aliases": [
+        "衣字旁"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "clothing-side",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.MI",
+      "name": "米",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "rice",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.HE",
+      "name": "禾",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "grain",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.CAO",
+      "name": "艹",
+      "aliases": [
+        "草字头"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "grass-top",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.ZHU",
+      "name": "竹",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "bamboo",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.ZHU_ZI_TOU",
+      "name": "⺮",
+      "aliases": [
+        "竹字头"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "bamboo-top",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.CHONG",
+      "name": "虫",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "insect",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.NIAO",
+      "name": "鸟",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "bird",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.MA",
+      "name": "马",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "horse",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.CHE",
+      "name": "车",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "cart",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.ZHOU",
+      "name": "舟",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "boat",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.DAO",
+      "name": "刀",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "knife",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.GONG",
+      "name": "弓",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "bow",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.JIN",
+      "name": "金",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "metal",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.JIN_BIAN",
+      "name": "钅",
+      "aliases": [
+        "金字旁"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "metal-side",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.CHANG",
+      "name": "长",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "long",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.ER",
+      "name": "耳",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "ear",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.MU_EYE",
+      "name": "目",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "eye",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.ER_DAO",
+      "name": "阝",
+      "aliases": [
+        "左阜右邑旁"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "mound-or-city-side-contextual",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.GU",
+      "name": "古",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "old",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.PU",
+      "name": "攵",
+      "aliases": [
+        "反文旁"
+      ],
+      "role": "positional_variant",
+      "semantic_label": "action-side",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.FANG",
+      "name": "方",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "square",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.DA",
+      "name": "大",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "large",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.XIAO",
+      "name": "小",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "small",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.ZI",
+      "name": "子",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "child",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.NU",
+      "name": "女",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "woman",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    },
+    {
+      "id": "KAI.COMP.YOU",
+      "name": "又",
+      "aliases": [],
+      "role": "standalone_or_component",
+      "semantic_label": "again/hand",
+      "script": "kaishu",
+      "decomposition_status": "candidate_component",
+      "evidence": "common_component_reference",
+      "status": "catalogued_pending_character_context_review",
+      "notes": "This is a reusable structural candidate, not a claim that its shape or stroke order is identical in every character/model."
+    }
+  ],
+  "registration_policy": {
+    "allow_new_components": true,
+    "required_fields": [
+      "stable_id",
+      "name",
+      "script",
+      "role",
+      "context_or_position",
+      "evidence",
+      "status"
+    ],
+    "allow_aliases": true,
+    "allow_contextual_variants": true,
+    "allow_multiple_decompositions": true,
+    "never_infer_complete_character_stroke_order_from_component_membership": true
+  },
+  "cautions": [
+    "The inventory is intentionally extensible and not exhaustive.",
+    "Some forms with similar appearance or traditional relationships are not interchangeable; e.g. 阝 may represent different historical components depending on side/context.",
+    "Component analysis is not the same as Unicode radical assignment or etymological analysis.",
+    "A component may be a complete character, a positional form, or a pedagogical unit; record which."
+  ],
+  "references": [
+    {
+      "title": "Chinese character component teaching/reference inventory",
+      "url": "https://manage.eblcu.cn/specls/cls/401013/course/002_01.html",
+      "use": "General background on character construction and basic/derived stroke types; component entries remain candidates for review."
+    }
+  ]
+}
