@@ -28,7 +28,7 @@ Use the Shu Dao score's expressive breadth as a reference, but do not copy its W
 The v0.4 machine score includes:
 1. Beginning/metadata and poem text.
 2. Global stroke-family taxonomy and stroke-event schema.
-3. Character structure for every occurrence (20 occurrences, 18 unique characters), with component/topology proposals and fields for proportion, center of gravity, spacing, density and white space.
+3. Character structure for every occurrence (20 occurrences, 17 unique characters), with component/topology proposals and fields for proportion, center of gravity, spacing, density and white space.
 4. Stroke-event slots for each character, with provisional standard-form stroke-count expectations and explicit untranscribed type/order/geometry fields.
 5. Character composition and brush-action semantic fields.
 6. Four line systems with continuous music-like rhythm.
@@ -43,11 +43,11 @@ A static reference does not prove historical pressure, speed, brush angle or mot
 
 ## Current validation
 
-- 20 poem character occurrences, 18 unique characters, four line systems.
+- 20 poem character occurrences, 17 unique characters, four line systems.
 - Every occurrence has structure fields and stroke-event slots.
 - Whole-art materials, page, continuous rhythm and performance fields are present.
 - Stroke types, order and vector geometry are not yet verified; machine execution remains disabled.
 
 ## Next step
 
-Acquire and license-check the stroke path dataset for all 18 unique characters; map each stroke to the CWSR stroke-family taxonomy; visually inspect stroke order and component structure; then update the human PDF and Layer 3 renderer from the same JSON source.
+Acquire and license-check the stroke path dataset for all 17 unique characters; map each stroke to the CWSR stroke-family taxonomy; visually inspect stroke order and component structure; then update the human PDF and Layer 3 renderer from the same JSON source.
