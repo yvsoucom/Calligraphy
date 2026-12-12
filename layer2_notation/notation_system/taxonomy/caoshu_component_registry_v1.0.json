@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "caoshu_component_candidate_registry",
+  "script": "caoshu",
+  "exemplar_ref": "CAO.EXEMPLAR.HUAISU.ZIXU_TIE",
+  "status": "candidate_inventory_pending_image_annotation_and_practitioner_review",
+  "scope": "Open candidate inventory for contextual component analysis; not a definitive or exhaustive decomposition of the exemplar.",
+  "component_model": "Component identity, historical/allographic form, character context, and stroke sequence are separate. Candidate status never asserts a verified segmentation.",
+  "components": [
+    {
+      "id": "CAO.COMP.ZHI",
+      "glyph": "之",
+      "role": "whole-character recurring form",
+      "script": "caoshu",
+      "context_examples": "之",
+      "model_family": "jin_cao",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Keep every occurrence separate; cursive allograph requires witness annotation.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ]
+    },
+    {
+      "id": "CAO.COMP.YOU",
+      "glyph": "又",
+      "role": "component candidate",
+      "script": "caoshu",
+      "context_examples": "又",
+      "model_family": "jin_cao",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Candidate component; do not assume a fixed cursive abbreviation.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ]
+    },
+    {
+      "id": "CAO.COMP.XIN",
+      "glyph": "心",
+      "role": "component candidate",
+      "script": "caoshu",
+      "context_examples": "心",
+      "model_family": "jin_cao",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Cursive forms may be highly transformed; requires recognized character convention.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ]
+    },
+    {
+      "id": "CAO.COMP.SHOU",
+      "glyph": "手",
+      "role": "component candidate",
+      "script": "caoshu",
+      "context_examples": "手",
+      "model_family": "jin_cao",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Do not equate semantic component with visible cursive segmentation.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ]
+    },
+    {
+      "id": "CAO.COMP.YAN",
+      "glyph": "言",
+      "role": "component candidate",
+      "script": "caoshu",
+      "context_examples": "言",
+      "model_family": "jin_cao",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Contextual forms require source-specific evidence.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ]
+    },
+    {
+      "id": "CAO.COMP.RI",
+      "glyph": "日",
+      "role": "component candidate",
+      "script": "caoshu",
+      "context_examples": "日",
+      "model_family": "jin_cao",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Keep allographic variants distinct.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ]
+    },
+    {
+      "id": "CAO.COMP.YUE",
+      "glyph": "月",
+      "role": "component candidate",
+      "script": "caoshu",
+      "context_examples": "月",
+      "model_family": "jin_cao",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Contextual variants require review.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ]
+    },
+    {
+      "id": "CAO.COMP.REN",
+      "glyph": "人",
+      "role": "component candidate",
+      "script": "caoshu",
+      "context_examples": "人",
+      "model_family": "jin_cao",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Candidate only; no verified exemplar decomposition.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ]
+    },
+    {
+      "id": "CAO.COMP.MU",
+      "glyph": "木",
+      "role": "component candidate",
+      "script": "caoshu",
+      "context_examples": "木",
+      "model_family": "jin_cao",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Candidate only; compare model-specific written forms.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ]
+    },
+    {
+      "id": "CAO.COMP.CAO",
+      "glyph": "艹",
+      "role": "positional component",
+      "script": "caoshu",
+      "context_examples": "艹",
+      "model_family": "jin_cao",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Abbreviation requires recognized cursive source.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ]
+    },
+    {
+      "id": "CAO.COMP.SHUI",
+      "glyph": "水",
+      "role": "component candidate",
+      "script": "caoshu",
+      "context_examples": "水",
+      "model_family": "jin_cao",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Do not assume the cursive form preserves regular-script stroke count.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ]
+    },
+    {
+      "id": "CAO.COMP.CAOFA_UNIT",
+      "glyph": "草法单位",
+      "role": "cursive convention unit",
+      "script": "caoshu",
+      "context_examples": "selected conventional shorthand",
+      "model_family": "jin_cao",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "An abstract notation unit for a documented cursive convention, not a glyph itself.",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ]
+    }
+  ],
+  "rules": [
+    "Do not assume Kaishu component forms or stroke order transfer to this script.",
+    "Do not infer decomposition from semantic/radical analysis alone.",
+    "Keep alternate historical and model-specific forms distinct.",
+    "Do not store geometry, vector paths, coordinates, grids, numeric pressure, or physical trajectories in Layer 2."
+  ]
+}
