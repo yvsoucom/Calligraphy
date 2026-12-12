@@ -1,0 +1,157 @@
+{
+  "knowledge_id": "kaishu_beginner_knowledge",
+  "knowledge_version": "1.0.0",
+  "status": "RESEARCH_BASELINE_REQUIRES_DOMAIN_REVIEW",
+  "scope": {
+    "script": "kaishu",
+    "script_zh": "楷书",
+    "learning_level": "beginner",
+    "purpose": "A conventional, teachable foundation for authoring human-readable calligraphy notation before introducing individual-master style imitation."
+  },
+  "evidence_policy": {
+    "categories": ["standard_teaching_knowledge", "source_observation", "editorial_choice", "simulation_inference", "unknown"],
+    "rules": [
+      "Attach a source identifier to externally supported teaching claims.",
+      "Do not turn a general rule into an exception-free rule; preserve documented variants and character-specific exceptions.",
+      "Distinguish the static shape of a stroke from the dynamic brush method used to produce it.",
+      "Do not infer historical pressure, speed, angle, pen-lift timing, or brush trajectory from a static image.",
+      "Mark artistic layout and performance cues authored for an example as editorial choices, not historical facts.",
+      "Layer 2 stores semantic intentions; Layer 3 may resolve them into explicit machine parameters with provenance and confidence."
+    ]
+  },
+  "learning_progression": [
+    {"order": 1, "topic": "tools_and_posture", "name_zh": "工具与执笔", "learning_targets": ["brush, ink, paper and inkstone basics", "posture and brush holding", "basic brush control"]},
+    {"order": 2, "topic": "stroke_method", "name_zh": "基本笔法", "learning_targets": ["起笔", "行笔", "收笔", "提按", "转折", "提笔与收锋"]},
+    {"order": 3, "topic": "stroke_forms_and_order", "name_zh": "笔画与笔顺", "learning_targets": ["basic stroke families", "stroke variants", "character-specific stroke order"]},
+    {"order": 4, "topic": "character_structure", "name_zh": "结字", "learning_targets": ["components", "proportion", "center of gravity", "spacing", "balance", "white space"]},
+    {"order": 5, "topic": "line_composition", "name_zh": "行气", "learning_targets": ["character order", "spacing", "alignment", "size variation", "line rhythm"]},
+    {"order": 6, "topic": "page_composition", "name_zh": "章法", "learning_targets": ["format", "margins", "columns", "line relations", "density", "blank space"]},
+    {"order": 7, "topic": "whole_work", "name_zh": "全篇", "learning_targets": ["opening and closure", "visual movement", "overall balance", "inscription and seals where applicable"]},
+    {"order": 8, "topic": "rhythm_and_performance", "name_zh": "节奏与表现", "learning_targets": ["duration", "pace", "pause", "continuity", "pressure intention", "brush gesture", "ink effects"]}
+  ],
+  "stroke_knowledge": {
+    "classification_note": "Use a practical beginner taxonomy for notation indexing. The classical eight methods associated with 永字八法 are a complementary teaching framework, not a claim that every possible stroke variant is exhausted by eight labels.",
+    "basic_families": [
+      {"id": "dian", "name_zh": "点", "variants_to_catalog": ["侧点", "垂点", "撇点", "挑点"], "teaching_focus": ["entry", "direction", "weight", "收笔"]},
+      {"id": "heng", "name_zh": "横", "variants_to_catalog": ["长横", "短横", "左尖横"], "teaching_focus": ["起笔", "行笔方向", "提按", "收笔"]},
+      {"id": "shu", "name_zh": "竖", "variants_to_catalog": ["垂露竖", "悬针竖", "短竖"], "teaching_focus": ["vertical control", "centered movement", "ending"]},
+      {"id": "pie", "name_zh": "撇", "variants_to_catalog": ["长撇", "短撇", "竖撇"], "teaching_focus": ["direction", "gradual release", "length"]},
+      {"id": "na", "name_zh": "捺", "variants_to_catalog": ["斜捺", "平捺"], "teaching_focus": ["gradual pressure", "spread", "收锋"]},
+      {"id": "ti", "name_zh": "提", "variants_to_catalog": ["平提", "斜提"], "teaching_focus": ["direction", "lifting", "ending"]},
+      {"id": "zhe", "name_zh": "折", "variants_to_catalog": ["横折", "竖折", "撇折"], "teaching_focus": ["turning point", "direction change", "corner control"]},
+      {"id": "gou", "name_zh": "钩", "variants_to_catalog": ["横钩", "竖钩", "弯钩", "斜钩"], "teaching_focus": ["turn", "brief pause where appropriate", "hook direction and release"]},
+      {"id": "compound", "name_zh": "复合笔画", "variants_to_catalog": ["横撇", "横折钩", "竖弯钩", "撇点"], "teaching_focus": ["ordered sub-actions", "continuous or separated execution", "script-specific convention"]}
+    ],
+    "yong_eight_methods": [
+      {"id": "ce", "name_zh": "侧", "related_form": "点"},
+      {"id": "le", "name_zh": "勒", "related_form": "横"},
+      {"id": "nu", "name_zh": "努", "related_form": "竖"},
+      {"id": "ti_yue", "name_zh": "趯", "related_form": "钩/挑"},
+      {"id": "ce_2", "name_zh": "策", "related_form": "提"},
+      {"id": "lue", "name_zh": "掠", "related_form": "长撇"},
+      {"id": "zhuo", "name_zh": "啄", "related_form": "短撇"},
+      {"id": "zhe", "name_zh": "磔", "related_form": "捺"}
+    ],
+    "stroke_event_fields": ["stroke_id", "character_id", "sequence_index", "family", "variant", "entry", "path_intent", "turns", "pressure_intention", "pace", "ending", "evidence_status", "source_ids"],
+    "important_boundary": "Stroke family and visible form are descriptive labels. Entry, path, pressure and ending cues are instructional or interpretive unless directly observed in a time-based source."
+  },
+  "stroke_order_knowledge": {
+    "general_rules": [
+      {"id": "top_to_bottom", "name_zh": "先上后下", "description": "Write upper components or strokes before lower ones."},
+      {"id": "left_to_right", "name_zh": "先左后右", "description": "Write left-side components before right-side components."},
+      {"id": "horizontal_before_vertical", "name_zh": "先横后竖", "description": "For common crossing arrangements, horizontal precedes vertical."},
+      {"id": "left_falling_before_right_falling", "name_zh": "先撇后捺", "description": "For common paired diagonal strokes, left-falling precedes right-falling."},
+      {"id": "outside_before_inside", "name_zh": "先外后内", "description": "For enclosing structures, the outer component commonly precedes the enclosed content."},
+      {"id": "close_enclosure_last", "name_zh": "先里头后封口", "description": "Where an enclosing form has a closing stroke, the closure commonly follows the enclosed content."},
+      {"id": "middle_before_sides", "name_zh": "先中间后两边", "description": "For certain symmetrical forms, the central stroke precedes side strokes."}
+    ],
+    "exception_policy": "These are general teaching rules, not a substitute for a verified per-character sequence. Some characters have accepted variant orders or special conventions. Store each character's authoritative sequence and its source separately.",
+    "notation_representation": {
+      "sequence_index": "One-based order of a stroke within a character.",
+      "sequence_source": "Required source identifier for a verified character-level sequence.",
+      "status_values": ["verified", "provisional", "untranscribed", "variant"],
+      "variant_note": "If multiple accepted sequences exist, retain them as named alternatives rather than silently choosing one."
+    }
+  },
+  "character_structure": {
+    "analysis_dimensions": ["component_topology", "relative_proportion", "center_of_gravity", "supporting_points", "stroke_spacing", "density", "white_space", "principal_stroke", "overall_balance"],
+    "common_topologies": [
+      "single_component",
+      "left_right",
+      "left_middle_right",
+      "top_bottom",
+      "top_middle_bottom",
+      "surrounding",
+      "semi_surrounding",
+      "overlapping_or_interlocking"
+    ],
+    "rule": "Topology is a first-pass classification. Proportion and balance must be assessed for the particular character and script; do not apply a single fixed grid ratio to all characters."
+  },
+  "line_composition": {
+    "name_zh": "行气",
+    "analysis_dimensions": ["character_sequence", "character_spacing", "baseline_or_axis", "size_variation", "density", "visual_continuity", "phrase_grouping", "rhythmic_cadence"],
+    "rule": "A line is a compositional unit, not merely a string of equally spaced glyph boxes. Editorial line breaks must be identified as editorial unless copied from a verified source witness."
+  },
+  "page_composition": {
+    "name_zh": "章法",
+    "analysis_dimensions": ["format", "orientation", "column_or_line_count", "reading_direction", "margins", "line_spacing", "column_spacing", "density_distribution", "white_space", "visual_flow", "inscription_and_seals"],
+    "rule": "Page layout is a designed relation among written and blank areas. A selected layout for a teaching score is an editorial choice, not an assertion about an original historical manuscript."
+  },
+  "whole_work": {
+    "name_zh": "全篇",
+    "analysis_dimensions": ["opening", "development", "emphasis_or_climax", "resolution", "overall_balance", "visual_rhythm", "relationship_of_main_text_to_inscription_and_seals"],
+    "rule": "Literary interpretation may inform an authored expressive plan, but it must be labeled as interpretation rather than a mechanically objective property of the poem."
+  },
+  "rhythm": {
+    "semantic_controls": ["duration_class", "pace", "acceleration", "deceleration", "pause", "continuity", "accent", "cadence", "suspension", "release"],
+    "default_policy": "Use relative qualitative values at the notation level. Exact milliseconds and speed curves are Layer-3 implementation parameters unless a measured performance source is available."
+  },
+  "brush_performance": {
+    "semantic_controls": ["brush_entry", "direction", "pressure_intention", "lifting", "turning", "travel_pace", "stroke_ending", "ink_state", "expressive_intention"],
+    "default_policy": "Represent teachable actions and intended effects. Do not invent physical force, brush angle, or historical motion values. Layer 3 may select a documented device/brush model and label its parameter mapping as a simulation."
+  },
+  "sources": [
+    {
+      "id": "cn_moe_calligraphy_curriculum_2013",
+      "title": "中小学书法教育指导纲要",
+      "publisher": "中华人民共和国教育部",
+      "url": "https://www.moe.gov.cn/srcsite/A26/s8001/201301/t20130125_147389.html",
+      "supports": ["beginner learning progression", "brush posture and tools", "basic Kaishu strokes", "起笔行笔收笔", "提按与节奏", "character structure", "format awareness", "general stroke-order rules and exceptions"]
+    },
+    {
+      "id": "smithsonian_standard_script",
+      "title": "Standard Script (楷書)",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/standard-script/",
+      "supports": ["Kaishu description", "distinct strokes", "永字八法 teaching framework"]
+    },
+    {
+      "id": "taiwan_moe_stroke_order",
+      "title": "Basic Rules of Stroke Order",
+      "publisher": "Taiwan Ministry of Education",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1",
+      "supports": ["general stroke-order rules", "character-specific conventions"]
+    },
+    {
+      "id": "pku_zhu_tianshu_calligraphy",
+      "title": "走近中国书法系列讲座第十一讲举行，朱天曙主讲“中国书法——从笔法到创作”",
+      "publisher": "北京大学图书馆",
+      "url": "https://www.lib.pku.edu.cn/2xxzzfw/26xwgg/261xwlb/04cd93dbe62b4897a3366a90fa68d88a.htm",
+      "supports": ["用笔、结构、章法", "重心、体势、布置、呼应", "行气线、字距、布白"]
+    },
+    {
+      "id": "asian_art_museum_intro",
+      "title": "An Introduction to Chinese Calligraphy",
+      "publisher": "Asian Art Museum",
+      "url": "https://education.asianart.org/resources/an-introduction-to-chinese-calligraphy/",
+      "supports": ["imaginary character square", "stroke order", "five-script overview"]
+    }
+  ],
+  "review_requirements": [
+    "Review stroke taxonomy and terminology with a qualified Kaishu teacher.",
+    "Add character-specific stroke sequences only from an identified standard or reference work.",
+    "Test structural labels on representative simple, compound, enclosing and asymmetrical characters.",
+    "Compare line and page notation with real teaching examples and expert-reviewed works.",
+    "Validate that rhythm and performance terms are understandable to both a human calligrapher and a Layer-3 interpreter."
+  ]
+}
