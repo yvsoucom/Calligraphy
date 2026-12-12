@@ -2780,3 +2780,52 @@ The user approved implementing the reusable Kaishu stroke-type registry, compone
 3. Resolve the provisional and incomplete decompositions.
 4. Add automated schema/reference tests to the repository test suite.
 5. Integrate validated component references into a later score version without breaking the existing v0.5 baseline.
+
+
+## 2026-12-12 — General-Purpose Layer 2 Calligraphy Taxonomy
+
+**Record type:** Accepted architecture decision
+
+### User request
+
+The user asked whether Layer 2 can contain all calligraphy stroke types (families and subtypes), character components, taxonomy and symbols so that the notation can be reused for any words, and asked to save the discussion.
+
+### Accepted direction
+
+Layer 2 is to be developed as a reusable, general-purpose calligraphy notation system, not as a notation vocabulary specific to Li Bai's 《静夜思》. The poem remains a test instance and validation corpus, not the boundary of the taxonomy.
+
+The architecture separates:
+
+1. **Script-specific stroke taxonomy:** principal stroke families, conventional subtypes, variants and compound forms, each with stable IDs, names, symbols, definitions, aliases, script applicability, evidence and validation status.
+2. **Brush-performance vocabulary:** traditional brush methods and qualitative pressure/ink/rhythm terms. These are semantic annotations, not automatic assignments to every stroke.
+3. **Reusable component taxonomy:** common components and structural units, with aliases, variants, script/model applicability and provenance. A component may also be a complete character.
+4. **Character composition layer:** characters assembled from ordered stroke instances, reusable components and standalone strokes. Permit alternative decompositions when teaching traditions or calligraphic models differ.
+5. **Notation grammar and symbol legend:** shared syntax and symbols for stroke, character, line, page and whole-work levels. Stable identifiers and versioning keep instances interoperable.
+6. **Notation instances:** poems, essays, names and arbitrary user-provided text reference the shared taxonomy; they do not redefine it.
+
+### Generalization and coverage rules
+
+- The taxonomy is reusable across arbitrary text, but it must not claim that a finite component list exhausts all Chinese characters.
+- Support open-ended registration of new characters, components, aliases, variants and script-specific forms when existing entries are insufficient.
+- Distinguish a character's dictionary/radical decomposition from a pedagogical component analysis and from a particular calligrapher's written form. Store the analysis type and provenance.
+- Do not assume that the same component is written identically in every character context, script or model.
+- Keep standard stroke order separate from brush-method, pressure, ink and rhythm annotations.
+- Mark each entry as verified, provisional, inferred, disputed or unknown, with source/evidence metadata. Never silently guess missing forms or stroke order.
+- Keep geometry, coordinates, grids, vector paths, pixel dimensions and physical numeric brush measurements out of Layer 2; these belong to Layer 3 execution/realization.
+- Keep script scope explicit. The current registry is Kaishu-specific; later Xingshu, Caoshu, Lishu and Zhuanshu taxonomies should share the common notation framework while retaining script-specific stroke forms and rules.
+
+### Consequences for current files
+
+The existing Kaishu stroke registry v1.0 and component registry v1.0 are starter inventories, not complete universal inventories. The 《静夜思》 decomposition v1.0 is a test instance, not a general character dictionary. Future versions should expand the registries systematically and add schemas/tests for stable IDs, aliases, references, script compatibility, alternative decompositions, provenance and validation state.
+
+### Next implementation sequence
+
+1. Define a script-independent taxonomy/grammar framework and a script-specific taxonomy namespace.
+2. Expand Kaishu stroke families into documented conventional subtypes and compound forms, with authoritative references.
+3. Expand the reusable component inventory, while recording aliases and context-dependent variants.
+4. Define a character registration/composition format that supports arbitrary text and new/unseen characters.
+5. Add reusable symbol/grammar rules and automated validation.
+6. Test with 《静夜思》 and additional unrelated texts containing characters absent from the current starter set.
+7. Extend to other scripts without forcing their stroke taxonomies into Kaishu categories.
+
+**Status:** Architecture accepted; comprehensive taxonomy and arbitrary-text coverage are future implementation work, not yet completed by the current v1.0 files.
