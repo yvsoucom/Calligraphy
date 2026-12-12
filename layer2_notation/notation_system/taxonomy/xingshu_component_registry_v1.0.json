@@ -1,0 +1,197 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "xingshu_component_candidate_registry",
+  "script": "xingshu",
+  "exemplar_ref": "XING.EXEMPLAR.LANTING_XU.SHENLONG_TRADITION",
+  "status": "candidate_inventory_pending_direct_image_annotation_and_practitioner_review",
+  "scope": "Reusable candidate structural units for analysis of the transmitted Lanting Xu witness tradition. These are not asserted to be fixed component shapes or definitive decompositions.",
+  "component_model": "Keep conventional component identity, running-script allograph, character context, and observed stroke connections as separate fields. A component may be abbreviated, connected, displaced, or integrated into a whole-character gesture.",
+  "components": [
+    {
+      "id": "XING.COMP.REN_BIAN",
+      "glyph": "亻",
+      "label": "person-side",
+      "role": "positional_variant",
+      "script": "xingshu",
+      "context_examples": "何、俯",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Candidate positional form; exact Lanting Xu allograph requires image annotation.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.HE",
+      "glyph": "亻可",
+      "label": "person plus 可",
+      "role": "composite_candidate",
+      "script": "xingshu",
+      "context_examples": "何",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Analytical grouping only; do not assume the transmitted brush form preserves a separable boundary.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.AN_TOP",
+      "glyph": "宀",
+      "label": "roof",
+      "role": "positional_variant",
+      "script": "xingshu",
+      "context_examples": "安",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Candidate structural unit; model-specific written form requires inspection.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.NU",
+      "glyph": "女",
+      "label": "woman",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "context_examples": "女（if present in selected transcription）",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Keep as a reusable script component; confirm occurrence and exact form against the chosen witness.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.MU",
+      "glyph": "木",
+      "label": "wood",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "context_examples": "林",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Candidate semantic/structural unit; two occurrences within 林 need not be identical.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.LIN",
+      "glyph": "林",
+      "label": "wood pair",
+      "role": "composite_candidate",
+      "script": "xingshu",
+      "context_examples": "林",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Composite candidate; internal stroke grouping and order require direct annotation.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.SHAN",
+      "glyph": "山",
+      "label": "mountain",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "context_examples": "山",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Candidate unit; preserve character-specific proportions and stroke relations.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.ZHU",
+      "glyph": "竹",
+      "label": "bamboo",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "context_examples": "竹",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Candidate unit; do not equate cursive abbreviations with regular-script component strokes.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.CAO",
+      "glyph": "艹",
+      "label": "grass-top",
+      "role": "positional_variant",
+      "script": "xingshu",
+      "context_examples": "茂",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Candidate positional form; confirm the selected witness's exact allograph.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.SHUI",
+      "glyph": "水",
+      "label": "water",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "context_examples": "水",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Candidate unit; its running-script realization may be strongly context-dependent.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.YI",
+      "glyph": "一",
+      "label": "one/horizontal",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "context_examples": "一",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Single-stroke character candidate; its expressive form belongs to the exemplar-specific record.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.ZHI",
+      "glyph": "之",
+      "label": "whole-character recurring form family",
+      "role": "whole_character_variant_family",
+      "script": "xingshu",
+      "context_examples": "之（multiple occurrences）",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Do not decompose into a fixed component recipe. Repeated instances are intentionally variable and should be registered separately by occurrence after image annotation.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    }
+  ],
+  "rules": [
+    "A candidate is not a verified decomposition.",
+    "The same character may have multiple valid model-specific analyses or written forms.",
+    "Do not infer component boundaries from semantic/radical analysis alone.",
+    "Do not encode coordinates, vector paths, grids, numeric pressure, or physical trajectories in Layer 2."
+  ]
+}
