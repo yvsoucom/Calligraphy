@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "zhuanshu_component_candidate_registry",
+  "script": "zhuanshu",
+  "exemplar_ref": "ZHUAN.EXEMPLAR.SHIGUWEN_AND_QIN_XIAOZHUAN",
+  "status": "candidate_inventory_pending_image_annotation_and_practitioner_review",
+  "scope": "Open candidate inventory for contextual component analysis; not a definitive or exhaustive decomposition of the exemplar.",
+  "component_model": "Component identity, historical/allographic form, character context, and stroke sequence are separate. Candidate status never asserts a verified segmentation.",
+  "components": [
+    {
+      "id": "ZHUAN.COMP.REN",
+      "glyph": "人",
+      "role": "component candidate",
+      "script": "zhuanshu",
+      "context_examples": "人",
+      "model_family": "large_and_small_seal",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Large-seal and small-seal forms may differ.",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ]
+    },
+    {
+      "id": "ZHUAN.COMP.KOU",
+      "glyph": "口",
+      "role": "component candidate",
+      "script": "zhuanshu",
+      "context_examples": "口",
+      "model_family": "large_and_small_seal",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Enclosure form requires model-specific annotation.",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ]
+    },
+    {
+      "id": "ZHUAN.COMP.RI",
+      "glyph": "日",
+      "role": "component candidate",
+      "script": "zhuanshu",
+      "context_examples": "日",
+      "model_family": "large_and_small_seal",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Do not assume modern regular-script geometry.",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ]
+    },
+    {
+      "id": "ZHUAN.COMP.YUE",
+      "glyph": "月",
+      "role": "component candidate",
+      "script": "zhuanshu",
+      "context_examples": "月",
+      "model_family": "large_and_small_seal",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Historical forms may differ from modern component shape.",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ]
+    },
+    {
+      "id": "ZHUAN.COMP.MU",
+      "glyph": "木",
+      "role": "component candidate",
+      "script": "zhuanshu",
+      "context_examples": "木",
+      "model_family": "large_and_small_seal",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Candidate only; source variant required.",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ]
+    },
+    {
+      "id": "ZHUAN.COMP.SHUI",
+      "glyph": "水",
+      "role": "component candidate",
+      "script": "zhuanshu",
+      "context_examples": "水",
+      "model_family": "large_and_small_seal",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Keep large-seal and small-seal variants separate.",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ]
+    },
+    {
+      "id": "ZHUAN.COMP.SHAN",
+      "glyph": "山",
+      "role": "component candidate",
+      "script": "zhuanshu",
+      "context_examples": "山",
+      "model_family": "large_and_small_seal",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Model-specific form required.",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ]
+    },
+    {
+      "id": "ZHUAN.COMP.TIAN",
+      "glyph": "田",
+      "role": "component candidate",
+      "script": "zhuanshu",
+      "context_examples": "田",
+      "model_family": "large_and_small_seal",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Model-specific enclosure/line arrangement required.",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ]
+    },
+    {
+      "id": "ZHUAN.COMP.YU",
+      "glyph": "玉",
+      "role": "component candidate",
+      "script": "zhuanshu",
+      "context_examples": "玉",
+      "model_family": "large_and_small_seal",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Do not infer modern radical form.",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ]
+    },
+    {
+      "id": "ZHUAN.COMP.RI_YUE",
+      "glyph": "日月",
+      "role": "composite candidate",
+      "script": "zhuanshu",
+      "context_examples": "日月",
+      "model_family": "large_and_small_seal",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Analytical grouping only; verify against historical glyph source.",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ]
+    },
+    {
+      "id": "ZHUAN.COMP.ZHOU",
+      "glyph": "舟",
+      "role": "component candidate",
+      "script": "zhuanshu",
+      "context_examples": "舟",
+      "model_family": "large_and_small_seal",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "Candidate component; large/small seal distinctions required.",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ]
+    },
+    {
+      "id": "ZHUAN.COMP.SHIGU_VARIANT",
+      "glyph": "石鼓文字形",
+      "role": "witness-specific variant class",
+      "script": "zhuanshu",
+      "context_examples": "Shiguwen glyph variants",
+      "model_family": "large_and_small_seal",
+      "decomposition_status": "candidate",
+      "exemplar_observation_status": "pending_image_annotation",
+      "note": "A source-specific variant class, not a generic component.",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ]
+    }
+  ],
+  "rules": [
+    "Do not assume Kaishu component forms or stroke order transfer to this script.",
+    "Do not infer decomposition from semantic/radical analysis alone.",
+    "Keep alternate historical and model-specific forms distinct.",
+    "Do not store geometry, vector paths, coordinates, grids, numeric pressure, or physical trajectories in Layer 2."
+  ]
+}
