@@ -2829,3 +2829,54 @@ The existing Kaishu stroke registry v1.0 and component registry v1.0 are starter
 7. Extend to other scripts without forcing their stroke taxonomies into Kaishu categories.
 
 **Status:** Architecture accepted; comprehensive taxonomy and arbitrary-text coverage are future implementation work, not yet completed by the current v1.0 files.
+
+
+## 2026-12-12 — Expanded Kaishu Stroke and Component Catalogues
+
+**Record type:** Implementation progress, taxonomy expansion and validation notes
+
+### User request
+
+The user approved expanding Layer 2's reusable Kaishu stroke taxonomy, component inventory and arbitrary-character registration support, and asked to save the discussion.
+
+### Files added
+
+1. `layer2_notation/notation_system/taxonomy/kaishu_stroke_type_registry_v1.1.json`
+   - Expanded from nine broad family entries to 32 named stroke entries: six foundational strokes and 26 commonly catalogued derived/compound forms.
+   - Includes stable IDs, Chinese names, display glyphs, English labels, family/compound classification, definitions, evidence and review status.
+   - Keeps brush methods, qualitative pressure and ink vocabularies separate from stroke identity.
+   - A glyph is a mnemonic/display form, not a vector path; font and Unicode rendering differences remain a review item.
+
+2. `layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.1.json`
+   - Expanded to 67 candidate reusable components and positional variants, including common semantic/radical-like units and forms such as 亻、氵、扌、忄、艹、宀、讠、钅、礻、衤、阝.
+   - Entries carry stable IDs, names, aliases, roles, script, evidence and provisional review status.
+   - Inventory is deliberately extensible and is not claimed to exhaust all components or characters.
+
+3. `layer2_notation/notation_system/schemas/cwsr_character_composition_schema_v1.0.json`
+   - Defines an extensible record shape for any character, including script, analysis type, components, standalone stroke instances, explicit stroke-order status, evidence, alternative decompositions and unresolved elements.
+   - Requires character stroke order to be represented independently from component decomposition.
+   - Allows a new glyph to be registered even when its decomposition is unknown.
+
+### Reference basis
+
+- SF/Z JD0201002-2010 Appendix A, Ministry of Justice-hosted PDF, used as a reference for conventional stroke names and example characters: https://www.moj.gov.cn/pub/sfbgw/zwfw/zwfwbgxz/202101/P020210122423060808657.pdf
+- Unicode CJK Strokes proposal N2647, used as a cross-check for common stroke-form names and glyphs: https://unicode.org/irg/docs/n2647-CJKStrokes.pdf
+- Cheng & Tsui teaching reference, used for foundational and selected compound stroke names: https://www.cheng-tsui.com/sites/default/files/ic_1_tb_simplified4th_edition.pdf
+- These references do not establish a single exhaustive calligraphic taxonomy or determine brush execution in a selected historical model.
+
+### Validation and limitations
+
+- The two registries contain 32 stroke entries and 67 component candidates.
+- A glyph correction was made for 横折折撇 and additional component IDs were added to avoid collisions between homophonous pinyin slugs.
+- The inventories are reference catalogues pending practitioner, glyph-rendering and character-context review. They are not certified exhaustive or fully validated.
+- Component candidates do not automatically imply a particular character decomposition, stroke sequence or brush method.
+- The new character-composition schema is a design contract; automated runtime validation and integration tests remain to be implemented.
+- No geometry, coordinates, paths, grids, numeric force or physical brush trajectories were added to Layer 2.
+
+### Next steps
+
+1. Add schema validation and cross-reference tests.
+2. Review glyph rendering and aliases against the cited tables and selected Kaishu teaching model.
+3. Add more contextual component variants and alternative decompositions where needed.
+4. Register new characters from unrelated texts and verify complete stroke order independently.
+5. Extend the shared framework to Xingshu, Caoshu, Lishu and Zhuanshu with script-specific forms.
