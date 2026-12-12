@@ -2287,3 +2287,36 @@ Across all five levels, represent three complementary dimensions:
 - [OPEN] Decide the poem's authored lineation and page format; record these as score decisions rather than historical facts.
 - [OPEN] Create and validate the first complete Kaishu notation instance before expanding the system.
 
+## 2026-12-12 — Sync `master` into Research Branch and Confirm the First Kaishu Poem
+
+**Record type:** Curated discussion summary.
+
+### User confirmation and workflow
+
+- [CONFIRMED] The first worked poem is Li Bai's 《靜夜思》 (《静夜思》; *Jìng Yè Sī*, “Thoughts on a Quiet Night”). Use the commonly taught four-line text as the initial text source, and record the selected textual edition in the score metadata.
+- [ACCEPTED] Synchronize the latest `master` baseline into `research/three-layer-agi` before further implementation.
+- [ACCEPTED] Continue all project coding and iterative development on `research/three-layer-agi`; keep `master` as the baseline branch. Do not switch implementation work to `master` unless the user later requests it.
+
+### Repository operation
+
+- [VERIFIED] Before synchronization, `master` was one commit ahead of `research/three-layer-agi`; the only differing file was `layer1_intelligence/docs/dialogue_log.md`.
+- [CREATED] Pull request #2, with `master` as head and `research/three-layer-agi` as base: https://github.com/yvsoucom/Calligraphy/pull/2
+- [MERGED] PR #2 was successfully merged into `research/three-layer-agi` using a normal merge commit.
+- [VERIFIED] Merge commit: `0e166fcd9948092631e9aae915e125f90677d031`.
+- [PENDING LOCAL ACTION] The user's local checkout still needs to fetch and merge/pull the updated remote research branch. Before doing so, inspect `git status` and protect any uncommitted work.
+
+### Implementation direction
+
+The first development milestone remains a conventional beginner-oriented Kaishu notation system, not master-style imitation. Build standard knowledge and a human-readable notation grammar across stroke, character, line, page (章法), and whole-work levels, with structure, rhythm, and performance represented throughout. Then author a complete Layer-2 notation instance for 《静夜思》 and compile it through Layer 3.
+
+### Immediate coding sequence on `research/three-layer-agi`
+
+1. Inspect the current Layer-1, Layer-2, and Layer-3 packages and reuse existing components where appropriate.
+2. Add source-backed Kaishu beginner knowledge: stroke taxonomy and stroke order, character structures, line arrangement, and page composition.
+3. Define a compact notation schema/grammar for structure, rhythm, and brush performance, including provenance and confidence for inferred details.
+4. Author the complete 《静夜思》 Kaishu notation instance, including text, character sequence, lineation, page layout, and score-level performance cues.
+5. Add schema validation and tests; keep machine-level brush geometry and timing compilation in Layer 3.
+
+### Evidence discipline
+
+Standard teaching conventions, chosen artistic layout, and simulated performance instructions must be separately identified. Do not infer historical brush trajectories from a printed poem or static image, and do not describe the generated score as a reconstruction of Li Bai's or any historical calligrapher's handwriting.
