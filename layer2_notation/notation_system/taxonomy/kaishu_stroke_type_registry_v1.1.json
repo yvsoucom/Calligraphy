@@ -217,7 +217,7 @@
     {
       "id": "KAI.STROKE.HENG_ZHE_ZHE_PIE",
       "name_zh": "横折折撇",
-      "glyph": "㋿",
+      "glyph": "㇋",
       "name_en": "horizontal-double-turn-leftfall",
       "kind": "compound",
       "definition": "Horizontal, two turns and left-falling finish; glyph rendering requires review.",
