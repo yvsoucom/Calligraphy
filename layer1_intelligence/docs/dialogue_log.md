@@ -2942,3 +2942,67 @@ These checks establish structural integrity only. They do not establish calligra
 3. Review Unicode glyph display in project fonts.
 4. Consider adopting a full JSON Schema validator dependency.
 5. Reuse the validation approach for other scripts after the Kaishu workflow stabilizes.
+
+
+## 2026-12-12 — Extend Taxonomy Validation to 行书、草书、隶书、篆书
+
+**Record type:** Architecture decision, implementation progress, and research roadmap
+
+### User request
+
+The user asked whether the Kaishu taxonomy and validation work could be extended to Xingshu, Caoshu, Lishu, and other scripts, and requested that the discussion be saved.
+
+### Decision
+
+Use one shared schema, evidence model, open-world character registration approach, and validation framework across all five scripts. Keep each script's stroke realizations, component variants, character forms, and performance conventions distinct. Do not copy Kaishu stroke definitions or assume that character components have identical forms and roles across scripts.
+
+### Existing state discovered
+
+The repository already contains qualitative profiles for all five scripts under `layer2_notation/notation_system/taxonomy/scripts/`. They are broad profiles, not exhaustive stroke/component registries. Kaishu alone currently has the detailed v1.1 stroke and component candidate catalogues. The other four scripts require evidence-led detailed development.
+
+### Files added
+
+- `layer2_notation/notation_system/validation/script_profiles.py`
+- `tests/test_script_profiles.py`
+- `tools/validate_script_profiles.py`
+- `layer1_intelligence/docs/research_decisions/2026-12-12-five-script-taxonomy-expansion.md`
+
+Updated:
+- `layer2_notation/notation_system/taxonomy/README.md`
+
+### Validation scope
+
+The shared profile validator checks that each of the five profiles exists and has the correct script identity, required qualitative fields, non-empty evidence, and unique stroke-realization identifiers. Regression tests cover profile completeness, script identity, duplicate IDs, missing evidence, and script mismatch.
+
+### Research rules
+
+- 行书: distinguish actual inked connectors, implied movement, and no connection; tie abbreviations and links to exemplars.
+- 草书: distinguish 章草、今草、狂草 where relevant; do not generate cursive forms by deleting Kaishu strokes.
+- 隶书: record period, stele/model and school where known; 蚕头雁尾 is a common pattern, not a universal rule.
+- 篆书: distinguish 大篆 and 小篆; do not infer brush dynamics from carved/cast traces alone.
+
+### Source references
+
+- Metropolitan Museum of Art, Chinese Calligraphy: https://www.metmuseum.org/pt/essays/chinese-calligraphy
+- Asian Art Museum, An Introduction to Chinese Calligraphy: https://education.asianart.org/resources/an-introduction-to-chinese-calligraphy/
+- Asian Art Museum, Chinese Calligraphy Scripts PDF: https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf
+- Cleveland State University Pressbooks, Introduction to Chinese Scripts and Basic Writing Skills: https://pressbooks.ulib.csuohio.edu/intro-to-chinese-calligraphy/chapter/introduction-to-scripts-skills/
+- China Culture, Chinese Calligraphy: https://en.chinaculture.org/sgfw/2004-07/08/content_256508_3.htm
+- Stanford Encyclopedia of Philosophy, Aesthetics in Chinese Philosophy: Painting and Calligraphy: https://plato.stanford.edu/entries/chinese-painting-calligraphy/
+
+### Local commands
+
+```bash
+python tools/validate_script_profiles.py
+python -m unittest discover -s tests -p 'test_script_profiles.py'
+```
+
+The tests were added but have not yet been executed in the user's local checkout. The validator's scope is structural consistency, not expert certification or exhaustive taxonomy coverage.
+
+### Next steps
+
+1. Run the profile validator and tests locally.
+2. Begin detailed 行书 registry development from a named exemplar.
+3. Develop separate 草书, 隶书, and 篆书 inventories using script-specific evidence.
+4. Add context-sensitive component candidates only when supported.
+5. Add unknown-character registration tests per script and practitioner review before claiming validation.
