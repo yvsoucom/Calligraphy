@@ -2400,3 +2400,87 @@ The user-provided path omitted the intermediate `shu_dao_score/` directory. The 
 ### Next step
 
 Acquire and license-check stroke path data for all 17 unique characters; map paths to CWSR stroke families; review stroke order and structure visually; regenerate the human score and connect the same JSON to Layer 3.
+
+
+## 2026-12-12 — Unified Music-Score-Like Symbolic Notation from Stroke to Whole Artwork
+
+**Record type:** Curated design decision and implementation direction  
+**Branch:** research/three-layer-agi
+
+### User requirement
+
+Extend the Li Bai 《静夜思》 Kaishu example from stroke types through character, line, page composition (章法), and the whole artwork, using a compact symbolic language analogous to a music score. Include explicit remarks/explanations for every symbol so that a human reader can learn, author, and perform the score. Save this discussion in the project.
+
+### Core decision
+
+- [ACCEPTED] Treat the notation as one coherent, hierarchical **calligraphy score**, not a collection of unrelated descriptions.
+- [ACCEPTED] Use symbols consistently across five nested levels: **stroke → character → line → page (章法) → whole artwork**.
+- [ACCEPTED] Represent **structure, rhythm, and performance** at every level where they apply.
+- [ACCEPTED] Provide a separate, versioned **symbol legend / score-reading guide**. Every symbol must have a name, visual form, meaning, scope, reading direction, allowed values, and an example. No unexplained glyphs or implicit conventions.
+- [ACCEPTED] The human-readable score and machine-readable JSON must encode the same semantics; the PDF/SVG is a rendering of the structured score, not a separate source of truth.
+- [ACCEPTED] Layer 2 remains concise and human-authorable. Layer 3 interprets the symbols and compiles detailed brush actions, geometry, timing, and rendering parameters.
+
+### Five-level score design
+
+1. **Stroke staff — 笔画谱:** script-specific stroke family and variant, stroke order, start/continuation/turn/lift/finish, and optional brush-action cues. A symbol identifies a stroke class; it must not falsely imply a verified trajectory.
+2. **Character staff — 字法谱:** character identity and stroke sequence, component structure, relative proportions, center of gravity, axis, contour, spacing, density, and internal white space. Relations may be expressed as ratios or qualitative symbols.
+3. **Line staff — 行气谱:** character sequence, inter-character spacing, alignment, grouping, continuity, pace, pauses, emphasis, and visual flow. The timeline reads left-to-right in the score unless the legend explicitly states otherwise; the written page layout may remain vertical.
+4. **Page staff — 章法谱:** column/line order, right-to-left or left-to-right reading order, top-to-bottom flow, margins, column spacing, character scale, white-space fields, balance, visual center, and page-wide movement.
+5. **Whole-art staff — 全篇谱:** material/tool setup, opening/development/transition/resolution, density and visual-energy arc, ink-state progression, inscription/seal placement when applicable, and final completion/release.
+
+### Symbol families to define
+
+The first symbol vocabulary should be compact and printable, using familiar score-like marks where useful but assigning calligraphy-specific meanings explicitly:
+
+- **Structure symbols:** staff/level separators; stroke-family labels; sequence numbers; component brackets; proportion/axis/center markers; spacing and alignment marks; column and margin guides.
+- **Time and rhythm symbols:** note-like duration values; ties for continuity; rests for pauses; bar/system separators; tempo marks; accelerando/ritardando-style pace changes only when defined in the legend.
+- **Performance symbols:** brush entry, press, travel, turn, lift, finish, pause, reload; pressure-intention and speed bands; ink-load/wetness cues; gesture continuity and breath/grouping cues.
+- **Composition symbols:** line/column grouping, visual emphasis, density, white-space, balance, movement direction, and whole-work section markers.
+- **Evidence/status marks:** observed/source-backed, conventional rule, editorial prescription, simulation inference, uncertain, and intentionally unspecified. These must be visually distinguishable from performance instructions.
+
+These are design categories, not a claim that the final glyph inventory is already fixed. Reuse common glyphs only when their meaning is unambiguous; otherwise define project-specific symbols.
+
+### Score-reading and legend requirements
+
+Each symbol entry in the legend must document:
+- glyph and stable machine token;
+- Chinese/English name;
+- semantic definition and intended action/interpretation;
+- applicable level(s): stroke, character, line, page, whole artwork;
+- whether it describes structure, rhythm, performance, or evidence;
+- value/range/unit and default, if any;
+- direction/order and interaction with adjacent symbols;
+- whether it is normative, observed, editorial, inferred, or unknown;
+- one annotated example and any constraints.
+
+A score should include a compact legend reference and a worked reading example. The complete legend should be available as a separate document and as machine-readable metadata.
+
+### Design principles and safeguards
+
+- Do not copy music notation mechanically. Borrow its useful ideas—staffs, sequence, duration, rests, grouping, dynamics, repeat/variation and a legend—while defining calligraphy-specific semantics.
+- A single symbol should have one stable meaning within a notation version. If context changes its meaning, encode the context explicitly.
+- Keep glyphs legible in monochrome print and accessible in plain-text/JSON form; do not depend on a special font.
+- Separate score time from page coordinates: a score's horizontal timeline does not force the written calligraphy to be horizontal.
+- Do not encode guessed stroke order, geometry, historical pressure, speed, or brush trajectory as verified fact. Preserve provenance, confidence, and unknown values.
+- Allow Layer 3 to choose a performer profile and produce controlled variations while preserving the authored score's constraints.
+- Version the grammar and legend together; validate that every token used in a score is defined by that version of the legend.
+
+### Application to the Li Bai 《静夜思》 example
+
+Use the current v0.4 score as the content baseline, then refactor its presentation into the unified symbolic score. Cover all 20 character occurrences (17 unique characters), their stroke-family slots, character structures, four line systems, vertical four-column page 章法, and whole-art performance arc. The existing stroke counts, component decompositions, and per-stroke details remain provisional until checked against the selected Kaishu reference and validated source data.
+
+### Implementation sequence
+
+1. Define a compact notation grammar and stable token namespace.
+2. Author the complete symbol legend with explanations and examples.
+3. Add a score-level header declaring notation/legend version, script, text, orientation, reading order, and evidence policy.
+4. Refactor the Li Bai machine JSON to use the grammar at all five levels.
+5. Render a human-readable music-score-like PDF/SVG with legend callouts and a score-reading example.
+6. Add validation: unknown symbols rejected; required symbol explanations resolvable; hierarchy and references valid; evidence status present where needed.
+7. Keep Layer-3 execution disabled for any stroke event whose order/path/calibration is not verified.
+
+### Current status
+
+- [DECIDED] The unified five-level symbolic score and explanatory legend are the target design.
+- [NOT YET IMPLEMENTED] A finalized symbol inventory, formal grammar/schema, complete legend, and regenerated Li Bai PDF/JSON are still future implementation work.
+- [OPEN] Test the notation with a calligraphy beginner and an experienced practitioner to ensure it is readable without sacrificing expressive detail.
