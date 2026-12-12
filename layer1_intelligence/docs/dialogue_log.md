@@ -2584,3 +2584,91 @@ The initial web research identified the following source-backed principles:
 ### Status
 
 The web research is an initial source survey, not yet a completed transcription of all poem characters. No individual stroke sequence, pressure pattern or ink effect is claimed to have been fully verified for every occurrence in the poem.
+
+
+## 2026-12-12 — First Character-by-Character Stroke-Order Verification for 《静夜思》
+
+**Record type:** Curated research and implementation progress
+
+### User request
+
+The user approved proceeding with character-specific stroke-sequence verification, brush/ink research, and saving this discussion.
+
+### Scope preserved
+
+The current v0.5 poem text is retained exactly:
+
+> 床前明月光，疑是地上霜。举头望明月，低头思故乡。
+
+It contains 20 character occurrences and 17 unique characters. This work uses simplified standard-character forms and a beginner Kaishu learning scope. This is a modern standard-order baseline, not a claim to reconstruct Li Bai's historical handwriting.
+
+### Standard reference inspected
+
+The primary reference is the Ministry of Education / National Language Commission standard **GF 0023—2020《通用规范汉字笔顺规范》**. Its stated scope is 8,105 characters in the 《通用规范汉字表》. It defines the five principal stroke-form codes as:
+- 1 = 横
+- 2 = 竖
+- 3 = 撇
+- 4 = 点
+- 5 = 折
+
+The standard's numerical sequences are a standard stroke-order representation. They are not a full calligraphic brush-action score and do not by themselves encode detailed sub-stroke names, 起笔/行笔/收笔, pressure or ink.
+
+### First extracted standard-order records
+
+The following entries were located in the standard PDF text extraction:
+
+| Character | Stroke count | GF 0023-2020 sequence | Status |
+|---|---:|---|---|
+| 床 | 7 | 4-1-3-1-2-3-4 | located |
+| 前 | 9 | 4-3-1-2-5-1-1-2-2 | located; table provides split upper/lower notation |
+| 明 | 8 | 2-5-1-1-3-5-1-1 | located; table provides split notation |
+| 月 | 4 | 3-5-1-1 | located |
+| 光 | 6 | 2-4-3-1-3-5 | located |
+| 是 | 9 | 2-5-1-1-1-2-1-3-4 | located; table provides split notation |
+| 地 | 6 | 1-2-1-5-2-5 | located |
+| 上 | 3 | 2-1-1 | located |
+| 举 | 9 | 4-4-3-1-3-4-1-1-2 | located; table provides split notation |
+| 头 | 5 | 4-4-1-3-4 | located |
+| 低 | 7 | 3-2-3-5-1-5-4 | located in the 7-stroke table; a nearby OCR extraction appears to mislabel a different entry as 低, so use the 7-stroke entry/UCS 04F4E and do not use the apparent 6-stroke OCR duplicate |
+| 思 | 9 | 2-5-1-2-1-4-5-4-4 | located; table provides split notation |
+| 故 | 9 | 1-2-2-5-1-3-1-3-4 | located; table provides split notation |
+| 乡 | 3 | 5-5-3 | located |
+
+**Important parsing note:** Some standard PDF table entries show a sequence for the character's principal form and then a second short sequence for an attached/subordinate stroke-form illustration. Do not blindly concatenate the displayed numbers as a single stroke sequence. The source table's visual stroke diagram and layout must be checked before encoding these cases into the score. This is especially important for 前、明、是、举、思、故.
+
+### Unresolved in the current extraction
+
+- 疑
+- 霜
+- 望
+
+Searches within the current PDF text extraction did not locate these three entries. This is not proof that the characters are outside the standard; the PDF extraction/index may have failed. They remain unresolved and must not be guessed. A second source or direct page/image inspection is required.
+
+### Brush-method and pressure evidence
+
+A university-published Kaishu textbook describes 提按、藏锋、露锋、中锋、侧锋 and states that their use depends on the desired effect. A university calligraphy teaching source further explains that 中锋 is emphasized in basic practice, while 侧锋 may be used as a complementary method; 藏锋/露锋 and 回锋/出锋 differ in their entry/ending effects.
+
+These sources support the notation vocabulary and general teaching principles, but they do **not** establish the exact historical method, pressure sequence or ink condition for each stroke of this poem. Therefore no per-stroke pressure or ink assignment is being fabricated.
+
+### Accepted decisions
+
+- [ACCEPTED] Keep GF 0023—2020 as the baseline for modern simplified standard-character stroke order.
+- [ACCEPTED] Store the official numeric sequence separately from traditional brush-method annotations.
+- [ACCEPTED] Translate numeric stroke-form codes into family labels only with a validated mapping and character-specific review; do not mistake the five principal codes for the complete eight-family calligraphy taxonomy.
+- [ACCEPTED] Keep per-stroke pressure and ink unknown unless a source or selected Kaishu model directly supports an assignment.
+- [ACCEPTED] Preserve the three unresolved characters 疑、霜、望 as unresolved rather than infer their sequences.
+- [ACCEPTED] Inspect table diagrams for split sequence notation before updating the score.
+- [ACCEPTED] Keep geometry, grids, coordinates, force measurements and trajectories out of Layer 2.
+
+### Next steps
+
+1. Resolve 疑、霜、望 using another copy of GF 0023—2020 or inspect the relevant original PDF pages visually.
+2. Verify the table diagram for the split-sequence entries before treating each as a complete ordered list.
+3. Build the full 17-character review record with exact source page, stroke count, numeric order, and evidence status.
+4. Only then update the v0.5 score's stroke-event slots.
+5. Select a specific Kaishu model (named calligrapher/model text) before attaching detailed brush-method cues. Do not present modern standard order as the historical order of an unspecified model.
+6. Keep pressure and ink cues qualitative and source-supported; use unknown when not established.
+
+### Current status
+
+This is a partial, source-grounded transcription. Fourteen unique characters have a located standard-order record in the PDF extraction; three remain unresolved. Several entries with split display notation require visual checking. No individual brush-pressure or ink profile has yet been validated for the poem's strokes.
