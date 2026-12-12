@@ -2880,3 +2880,65 @@ The user approved expanding Layer 2's reusable Kaishu stroke taxonomy, component
 3. Add more contextual component variants and alternative decompositions where needed.
 4. Register new characters from unrelated texts and verify complete stroke order independently.
 5. Extend the shared framework to Xingshu, Caoshu, Lishu and Zhuanshu with script-specific forms.
+
+
+## 2026-12-12 — Automated Kaishu Taxonomy Validation and New-Character Registration
+
+**Record type:** Implementation progress and validation notes
+
+### User request
+
+The user approved implementing automated checks for the expanded Kaishu stroke/component taxonomies and support for previously unseen characters, and asked to save the discussion.
+
+### Files added
+
+- `layer2_notation/notation_system/validation/__init__.py`
+- `layer2_notation/notation_system/validation/kaishu_taxonomy.py`
+- `tests/test_kaishu_taxonomy_validation.py`
+- `tools/validate_kaishu_taxonomy.py`
+- `layer1_intelligence/docs/research_decisions/2026-12-12-kaishu-taxonomy-validation.md`
+
+### Validation coverage
+
+- Unique stroke and component IDs.
+- Required catalogue fields and script consistency.
+- Stroke parent-family references.
+- Component alias structure.
+- Existing poem character uniqueness and component references.
+- Generic character-record required fields, status values, element references, sequence indexes and evidence.
+- A verified stroke order must contain a non-empty sequence of verified stroke events.
+- New/unseen characters can be registered with unresolved elements and unknown stroke order; the system does not invent missing decomposition or order.
+
+### Version compatibility correction
+
+The existing 《静夜思》 decomposition is v1.0 and refers to the v1.0 component registry. The validator checks those records against their matching v1.0 registry, while checking the expanded v1.1 registry independently. This avoids falsely treating valid historical IDs as missing after taxonomy expansion.
+
+### Structural data checks performed
+
+- 32 unique v1.1 stroke entries.
+- 67 unique v1.1 component candidates.
+- 17 unique characters in the poem dataset.
+- All poem component references resolve against the v1.0 registry.
+- No duplicate IDs, invalid parent-family references, script mismatches or duplicate aliases were found in the v1.1 catalogues.
+- A sample unknown-character record for 龘 satisfies the schema's required top-level fields while keeping stroke order unknown.
+
+The Python test suite was added but has not yet been executed in the user's local checkout. Do not describe the tests as passing until they are run there.
+
+### Local commands
+
+```bash
+python tools/validate_kaishu_taxonomy.py
+python -m unittest discover -s tests -p 'test_kaishu_taxonomy_validation.py'
+```
+
+### Limitations
+
+These checks establish structural integrity only. They do not establish calligraphic correctness, expert approval, glyph/font correctness, character-specific decomposition or verified stroke order. The current inventories remain provisional reference catalogues. No geometry or physical brush trajectories were added to Layer 2.
+
+### Next steps
+
+1. Run the validator and new unittest suite in the local checkout.
+2. Add unrelated text examples with source-verified decomposition/order, leaving unknown characters unresolved.
+3. Review Unicode glyph display in project fonts.
+4. Consider adopting a full JSON Schema validator dependency.
+5. Reuse the validation approach for other scripts after the Kaishu workflow stabilizes.
