@@ -4623,7 +4623,7 @@
   ],
   "validation": {
     "character_occurrences": 20,
-    "unique_characters": 18,
+    "unique_characters": 17,
     "systems": 4,
     "all_characters_have_structure_fields": true,
     "all_characters_have_stroke_event_slots": true,
