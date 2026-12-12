@@ -2329,3 +2329,38 @@ Decision: produce paired score instances, one human-readable PDF inspired by a m
 Research decision: `layer1_intelligence/docs/research_decisions/2026-12-12-jingyesi-human-and-machine-score.md`.
 Machine score: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.2.json`.
 Human PDF was generated as a separate downloadable artifact for this conversation.
+
+## 2026-12-12 — 《静夜思》 Human–Machine Performance Score v0.3
+
+**Record type:** Curated design decision and artifact record  
+**Branch:** research/three-layer-agi
+
+### User requirement
+
+Develop a human-readable and machine-processable calligraphy score that behaves like a music score from the first character to the final brush lift. The score must represent character structure as well as continuous rhythm and whole-work performance.
+
+### Agreed score architecture
+
+- Maintain one shared semantic score with synchronized human PDF and machine JSON representations.
+- Treat the four poetic lines as four ordered musical systems/measures. Each measure uses a proposed 6/4 meter: four quarter-note character events, one dotted-quarter final-character event, then an eighth-rest phrase release. Each measure totals six quarter-note beats.
+- Use an explicit tempo and dynamic/intention profile for each line. Current values are editorial teaching choices, not historical claims.
+- Keep the human score's horizontal timeline distinct from the proposed vertical calligraphy page layout: four columns, right-to-left and top-to-bottom.
+- Every character has a structure record: component decomposition, structural type, proportions, center of gravity, contour, internal spacing, stroke density, white-space balance, baseline/axis, confidence and evidence references.
+- Every character also has a stroke-plan record. Until verified stroke order and stroke geometry are supplied, those fields remain explicitly untranscribed/unknown.
+- The score spans stroke, character, line, page and whole-work levels, and structure, rhythm and performance dimensions.
+
+### Artifacts
+
+- Machine score: layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.3.json
+- Human score PDF: libai_jingyesi_kaishu_human_score_v0.3.pdf (generated as a downloadable conversation artifact; not represented as a committed repository binary).
+
+### Validation and limitations
+
+- 20 characters across four systems.
+- Each system's character durations plus phrase rest sum to exactly six quarter-note beats.
+- Machine execution remains false. A renderer may preview character order, timing and layout, but may not claim brush-motion execution until stroke order, stroke geometry/generation model, character structure, brush calibration and page coordinates are reviewed.
+- Tempo, accents, dynamics and emotional arc are editorial performance proposals; they are not historical reconstruction.
+
+### Next research step
+
+Complete reference-backed structural analysis and verified stroke-order transcription for the 20 characters, then link each stroke event to executable geometry and brush-state parameters. Preserve unknowns rather than guessing.
