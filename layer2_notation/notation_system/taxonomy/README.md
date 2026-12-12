@@ -82,3 +82,22 @@ Passing these checks means profile data are structurally consistent. It does not
 4. 篆书 — distinguish 大篆 and 小篆 before cataloguing; do not infer brush gestures from carved or cast traces alone.
 
 For each script, build its own stroke-realization registry and context-sensitive component/character records. Share stable schema and validation rules, not assumptions about stroke shape or performance.
+
+
+## 行书 detailed catalogue — Lanting Xu v1.0
+
+The first detailed 行书 study is based on the transmitted witness tradition of Wang Xizhi's 《兰亭集序》, not a claimed reconstruction of the lost autograph.
+
+- `xingshu_stroke_realization_registry_v1.0.json` — 12 realization topics; distinguishes inked, implied, absent, and uncertain connections.
+- `xingshu_component_registry_v1.0.json` — 12 candidate component/whole-character families; all remain pending direct image annotation.
+- `xingshu_lanting_character_studies_v1.0.json` — 12 character occurrence studies; stroke order and decomposition intentionally remain unknown.
+- `validation/xingshu_taxonomy.py`, `tests/test_xingshu_taxonomy.py`, and `tools/validate_xingshu_taxonomy.py` — structural validation.
+
+Run:
+
+```bash
+python tools/validate_xingshu_taxonomy.py
+python -m unittest discover -s tests -p 'test_xingshu_taxonomy.py'
+```
+
+Passing validation means structural consistency only. The next step is to pin a specific high-resolution witness image and annotate individual character occurrences before claiming observed forms or verified stroke sequences.
