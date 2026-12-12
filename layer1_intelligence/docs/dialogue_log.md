@@ -2672,3 +2672,61 @@ These sources support the notation vocabulary and general teaching principles, b
 ### Current status
 
 This is a partial, source-grounded transcription. Fourteen unique characters have a located standard-order record in the PDF extraction; three remain unresolved. Several entries with split display notation require visual checking. No individual brush-pressure or ink profile has yet been validated for the poem's strokes.
+
+
+## 2026-12-12 — Reusable Kaishu Stroke Types and Character Components
+
+**Record type:** Curated design discussion
+
+### User requirement
+
+The user proposed constructing Chinese characters from reusable stroke types and character components, using Kaishu as the initial script, and asked to save the discussion.
+
+### Design proposal
+
+Use a compositional hierarchy rather than treating every character as an isolated drawing:
+
+1. **Script-specific stroke inventory:** Define the Kaishu stroke families and their recognized variants. The initial vocabulary includes 横、竖、撇、捺、点、提、折、钩 and compound forms, with traditional subtypes added only when supported by reliable teaching/model sources.
+2. **Reusable character-component inventory:** Represent recurring components such as 亻、氵、扌、木、日、月、口、宀 as reusable notation units. A component is a structured composition of stroke instances, not merely a visual outline.
+3. **Character composition:** Build a character from references to components plus any standalone strokes. Record component relationships and the character's conventional stroke order and structural organization.
+4. **Contextual performance:** A component's strokes inherit the Kaishu stroke vocabulary, but their exact form, order, brush method, pressure intention and ink quality must be determined in the context of the character and the selected Kaishu model. Do not assume that every occurrence of a component is written identically.
+
+### Illustrative examples
+
+- 明 = 日 + 月
+- 休 = 亻 + 木
+
+These are structural examples, not a claim that every source or pedagogical tradition uses an identical component segmentation. The component inventory should document variant analyses where appropriate.
+
+### Layer boundaries
+
+- **Layer 1:** Discover and validate stroke taxonomies, component decompositions, standard stroke order and model-specific writing knowledge; retain source, evidence type, confidence and unresolved alternatives.
+- **Layer 2:** Encode reusable stroke symbols, component definitions, character-to-component composition, stroke order, qualitative structure, rhythm and traditional brush/ink vocabulary. Keep it human-readable and independent of geometric coordinates.
+- **Layer 3:** Resolve the symbolic composition into implementation details such as geometry, paths, positioning, brush trajectories, physical pressure models, timing and rendering parameters.
+
+### Accepted design direction
+
+- [ACCEPTED] Start with Kaishu as the first complete script-specific stroke/component system.
+- [ACCEPTED] Reuse a controlled stroke vocabulary across components and characters.
+- [ACCEPTED] Model components as structured compositions of stroke instances, with stable identifiers and references to stroke definitions.
+- [ACCEPTED] Compose complete characters from reusable components and standalone strokes.
+- [ACCEPTED] Keep standard stroke order distinct from brush-performance annotations.
+- [ACCEPTED] Preserve character-specific and model-specific differences; do not turn a component's common form into a universal rule.
+- [ACCEPTED] Keep geometry and machine trajectories out of Layer 2.
+
+### Suggested implementation sequence
+
+1. Define and source-check the Kaishu stroke-type registry.
+2. Define a component registry whose entries reference stroke types and ordered stroke instances.
+3. Select a small set of components that occur in the current 《静夜思》 example.
+4. Decompose its 17 unique characters into components and standalone strokes, documenting alternative decompositions and evidence.
+5. Verify each character's complete stroke order against the standard reference and selected Kaishu model before marking it validated.
+6. Update the symbolic score to reference reusable stroke/component IDs rather than duplicating informal descriptions.
+7. Add schema validation for component references, stroke counts/order, provenance and script compatibility.
+
+### Status and open questions
+
+- [PROPOSED / ACCEPTED DIRECTION] The compositional architecture is accepted as the design direction; no component registry or character decomposition dataset is claimed to have been implemented in this discussion.
+- [OPEN] Decide the canonical component inventory and naming/ID convention.
+- [OPEN] Decide whether component decomposition is strictly pedagogical/radical-based or permits model-specific structural units; the system should be able to record more than one valid analysis.
+- [OPEN] Choose the initial Kaishu model tradition before assigning detailed brush methods, pressure and ink cues.
