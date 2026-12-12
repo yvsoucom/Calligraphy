@@ -43,10 +43,10 @@
       "label": "roof",
       "role": "positional_variant",
       "script": "xingshu",
-      "context_examples": "安",
+      "context_examples": "宙（宀形候选；需图像确认）",
       "exemplar_observation_status": "pending_image_annotation",
       "decomposition_status": "candidate",
-      "note": "Candidate structural unit; model-specific written form requires inspection.",
+      "note": "Use 宙 as the candidate in-text context from 宇宙; exact allograph and segmentation require inspection.",
       "evidence": [
         "textbook_xingshu_features",
         "hku_lanting_collection"
@@ -148,10 +148,10 @@
       "label": "water",
       "role": "standalone_or_component",
       "script": "xingshu",
-      "context_examples": "水",
+      "context_examples": "水（非本文独立字例；语义相关候选）",
       "exemplar_observation_status": "pending_image_annotation",
       "decomposition_status": "candidate",
-      "note": "Candidate unit; its running-script realization may be strongly context-dependent.",
+      "note": "General reusable candidate only; the selected text contains water-related vocabulary but does not provide 水 as a standalone glyph example.",
       "evidence": [
         "textbook_xingshu_features",
         "hku_lanting_collection"
