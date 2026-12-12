@@ -1,0 +1,228 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "zhuanshu_stroke_realization_registry",
+  "script": "zhuanshu",
+  "exemplar": {
+    "id": "ZHUAN.EXEMPLAR.SHIGUWEN_AND_QIN_XIAOZHUAN",
+    "title": "《石鼓文》 (large-seal tradition) and Qin small-seal inscriptions",
+    "model_family": "large_and_small_seal",
+    "scope_note": "Keep 大篆/石鼓文 and 秦小篆 as separate model families. For carved or cast witnesses, describe visible line traces and explicitly leave brush-performance variables unknown.",
+    "image_annotation_status": "pending_direct_image_annotation"
+  },
+  "status": "provisional_source_supported_catalogue_pending_practitioner_review",
+  "scope": {
+    "purpose": "Script-specific descriptive vocabulary for Layer 2 notation.",
+    "coverage_claim": "Initial practical catalogue; not exhaustive and not a verified character stroke inventory.",
+    "separation": "Stroke realization, character decomposition, stroke order, and brush execution remain distinct."
+  },
+  "realizations": [
+    {
+      "id": "ZHUAN.REALIZATION.EVEN_LINE",
+      "name_zh": "匀称线条",
+      "description": "Relatively even line thickness is characteristic of many seal-script examples; retain deviations.",
+      "family": "line_quality",
+      "script": "zhuanshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "ZHUAN.REALIZATION.ROUNDED_TURN",
+      "name_zh": "圆转",
+      "description": "Rounded transitions rather than sharp angular corners in many canonical forms.",
+      "family": "turning",
+      "script": "zhuanshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "ZHUAN.REALIZATION.CURVILINEAR_FORM",
+      "name_zh": "曲线构形",
+      "description": "Curvilinear character forms, especially in older seal traditions.",
+      "family": "stroke_family",
+      "script": "zhuanshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "ZHUAN.REALIZATION.VERTICAL_HARMONY",
+      "name_zh": "纵向均衡",
+      "description": "Vertical organization and measured spacing contribute to seal-script balance.",
+      "family": "composition",
+      "script": "zhuanshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "ZHUAN.REALIZATION.SYMMETRIC_BALANCE",
+      "name_zh": "对称均衡",
+      "description": "Symmetrical or balanced organization where the selected glyph supports it; not universal.",
+      "family": "character_structure",
+      "script": "zhuanshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "ZHUAN.REALIZATION.ELONGATED_FORM",
+      "name_zh": "纵长结体",
+      "description": "Elongated character proportions in many Qin small-seal examples; model-specific.",
+      "family": "character_structure",
+      "script": "zhuanshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "ZHUAN.REALIZATION.CONTINUOUS_CURVE",
+      "name_zh": "曲线连续",
+      "description": "A curved path appears continuous in the witness; physical pen-lift segmentation may remain unknown.",
+      "family": "segmentation",
+      "script": "zhuanshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "ZHUAN.REALIZATION.TAPER_VARIANT",
+      "name_zh": "线条粗细变异",
+      "description": "Record actual thickness changes in the image without assuming a specific brush-pressure cause.",
+      "family": "line_quality",
+      "script": "zhuanshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "ZHUAN.REALIZATION.ARCHAIC_VARIANT",
+      "name_zh": "古文字异体",
+      "description": "Large-seal forms may differ substantially from later standardized small-seal forms.",
+      "family": "style_variant",
+      "script": "zhuanshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "ZHUAN.REALIZATION.STANDARDIZED_XIAOZHUAN",
+      "name_zh": "小篆规范形",
+      "description": "Qin small-seal forms follow a more standardized system; do not merge with Shiguwen variants.",
+      "family": "style_variant",
+      "script": "zhuanshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "ZHUAN.REALIZATION.CARVED_TRACE",
+      "name_zh": "刻铸痕迹",
+      "description": "Carved or cast contours are evidence of the surviving artifact, not direct brush-motion data.",
+      "family": "evidence_limit",
+      "script": "zhuanshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "ZHUAN.REALIZATION.RUBBING_MEDIATION",
+      "name_zh": "拓本媒介",
+      "description": "Rubbing contrast, damage and reproduction may alter apparent line edges; record witness and edition.",
+      "family": "evidence_limit",
+      "script": "zhuanshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "smithsonian_china_calligraphic_arts",
+        "met_chinese_calligraphy",
+        "met_shigu_wen",
+        "kyoto_shigu_wen"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    }
+  ],
+  "evidence_policy": {
+    "categories": [
+      "general_teaching_convention",
+      "transmitted_witness_observation",
+      "editorial_analysis",
+      "simulation_inference",
+      "unknown"
+    ],
+    "rule": "Do not mark character-specific stroke order, component boundary, pressure, speed, ink cause, or physical brush action verified without a named image/witness locator and practitioner review."
+  },
+  "sources": [
+    {
+      "id": "smithsonian_china_calligraphic_arts",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/"
+    },
+    {
+      "id": "met_chinese_calligraphy",
+      "url": "https://www.metmuseum.org/ru/essays/chinese-calligraphy"
+    },
+    {
+      "id": "met_shigu_wen",
+      "url": "https://www.metmuseum.org/art/collection/search/39890"
+    },
+    {
+      "id": "kyoto_shigu_wen",
+      "url": "https://knmdb.kyohaku.go.jp/eng/3580.html"
+    }
+  ]
+}
