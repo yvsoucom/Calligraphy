@@ -21,3 +21,14 @@ This directory contains reusable, source-backed calligraphy knowledge for notati
 Layer-1 agents may propose improvements when sources, examples or validation expose a gap. They must not silently overwrite the active notation grammar. A proposed change should record its source, affected concept, compatibility impact and validation plan. Human/domain review is required before a proposal becomes a registered rule.
 
 A static image can support analysis of visible form and composition, but cannot by itself establish historical brush trajectory, pressure, speed, brush angle or pen-lift timing.
+
+## Validation
+
+Run the structural consistency checks from the repository root:
+
+```bash
+python -m layer1_intelligence.notation_system_develop.knowledge.validate_kaishu_package
+python -m unittest tests.test_kaishu_beginner_package
+```
+
+The checks verify poem character count/order, four-verse segmentation, source identifiers, the eight-method teaching set, and that unverified stroke sequences remain explicitly untranscribed. They do not replace calligraphy-teacher review.
