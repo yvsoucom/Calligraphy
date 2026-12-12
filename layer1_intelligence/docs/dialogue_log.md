@@ -2364,3 +2364,39 @@ Develop a human-readable and machine-processable calligraphy score that behaves 
 ### Next research step
 
 Complete reference-backed structural analysis and verified stroke-order transcription for the 20 characters, then link each stroke event to executable geometry and brush-state parameters. Preserve unknowns rather than guessing.
+
+
+## 2026-12-12 — Shu Dao Reference Integration into Li Bai Poem Score v0.4
+
+**Record type:** Curated design decision and artifact record  
+**Branch:** research/three-layer-agi
+
+### User requirement
+
+Use the project's Shu Dao score JSON and PDF as references, then expand Li Bai's 《静夜思》 example from stroke types through character structure, line rhythm, page composition and whole artwork.
+
+### Reference paths corrected and verified
+
+- layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.json
+- layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.pdf
+- layer2_notation/notation_instance/shu_dao_score/authored_shu_dao_score1/shu_dao_score_authored.json
+
+The user-provided path omitted the intermediate `shu_dao_score/` directory. The raw machine file is `.json`, not `.jason`.
+
+### Design decisions
+
+- Follow the reference score's broad coverage: work metadata, Art/Whole, line sequence, character structure, component composition, stroke events, stroke types, rhythm, brush action and coordinates.
+- Do not copy Wang Xizhi style-specific annotations from the Shu Dao example into the Li Bai beginner Kaishu score.
+- Add records for all 20 character occurrences (18 unique characters), including component/topology proposals and explicit slots for proportions, center of gravity, stroke density, white space, stroke order, stroke types and geometry.
+- Preserve a continuous music-like timeline, vertical page layout, whole-work artistic arc, paper/brush/ink model, breath/body/gesture model and final brush release.
+- Keep unverified stroke types/order/geometry explicitly pending. Machine execution remains disabled.
+- Stroke geometry must be imported only with provenance and compatible license. Make Me a Hanzi stroke graphics are derived from Arphic fonts and distributed under Arphic Public License; preserve the license and notices before integrating such data.
+
+### Artifact
+
+- layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.4.json
+- Design decision: layer1_intelligence/docs/research_decisions/2026-12-12-jingyesi-shu-dao-reference-integration-v0.4.md
+
+### Next step
+
+Acquire and license-check stroke path data for all 18 unique characters; map paths to CWSR stroke families; review stroke order and structure visually; regenerate the human score and connect the same JSON to Layer 3.
