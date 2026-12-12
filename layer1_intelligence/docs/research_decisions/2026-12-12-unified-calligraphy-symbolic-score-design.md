@@ -3,7 +3,7 @@
 **Date:** 2026-12-12  
 **Project:** Calligraphy  
 **Branch:** `research/three-layer-agi`  
-**Status:** Design decision; implementation pending
+**Status:** v0.5 grammar, legend and Li Bai symbolic-score draft committed; expert review pending
 
 ## Objective
 
@@ -83,3 +83,21 @@ Refactor the current v0.4 baseline into this grammar across 20 character occurre
 ## Status
 
 The five-level score architecture and mandatory explanatory legend are accepted design decisions. The final symbol set, grammar/schema, refactored Li Bai JSON and regenerated PDF remain to be implemented and tested.
+
+
+## User clarification and v0.5 implementation boundary
+
+The user clarified that Layer 2 should encode traditional calligraphy knowledge—including stroke type, brush method, pressure and ink—but should not include geometry, grids, coordinates or engineering measurements. Accordingly:
+
+- Pressure uses qualitative teaching terms such as 轻、中、重、提、按 and 提按变化, never numeric force.
+- Ink uses qualitative terms such as 浓、淡、润、燥、枯 and 飞白, never chemical or numeric measurements.
+- Brush-method terms include 藏锋、露锋、中锋、侧锋、回锋、出锋 and 转锋, selected only when appropriate to the particular stroke.
+- Character, line, page and whole-work levels are represented through qualitative structure, 行气, 章法, 布白, rhythm and artistic organization.
+- Geometry, vector paths, grids, normalized cells, coordinates and physical simulation belong to Layer 3 if required.
+
+Implemented on the research branch:
+- `layer2_notation/notation_system/legends/cwsr_calligraphy_symbol_legend_v0.5.json`
+- `layer2_notation/notation_system/grammars/cwsr_calligraphy_score_grammar_v0.5.json`
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json`
+
+The Li Bai score retains 20 character occurrences and four line systems. Stroke-specific assignments remain unknown until character-specific verification. The new artifacts are a human symbolic notation draft, not a completed machine-motion score.
