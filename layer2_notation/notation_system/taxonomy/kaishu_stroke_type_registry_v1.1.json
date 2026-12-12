@@ -1,0 +1,501 @@
+{
+  "schema_version": "1.1.0",
+  "registry_id": "kaishu_stroke_type_registry",
+  "script": "kaishu",
+  "status": "expanded_reference_catalogue_pending_practitioner_and_glyph_review",
+  "scope": {
+    "purpose": "Reusable Kaishu stroke-family and subtype vocabulary for arbitrary character/text notation.",
+    "coverage_claim": "A practical named-stroke reference catalogue, not a claim that all historical/model-specific brush forms are exhausted.",
+    "separation": "Stroke identity and stroke order are distinct. Stroke order belongs to character instances and must be sourced per character.",
+    "source_model": "Modern standardized printed/teaching stroke names are an indexing baseline; brush-calligraphy realization is model-specific."
+  },
+  "taxonomy": {
+    "basic_families": [
+      "KAI.STROKE.DIAN",
+      "KAI.STROKE.HENG",
+      "KAI.STROKE.SHU",
+      "KAI.STROKE.PIE",
+      "KAI.STROKE.NA",
+      "KAI.STROKE.TI"
+    ],
+    "turn_hook_compound_family": "Conventional compound strokes are named by their ordered directional/turn/hook elements; do not infer exact brush gesture solely from glyph token.",
+    "variant_policy": "Variants are separate stable IDs. A glyph is a mnemonic, not a geometric path."
+  },
+  "stroke_types": [
+    {
+      "id": "KAI.STROKE.DIAN",
+      "name_zh": "点",
+      "glyph": "丶",
+      "name_en": "dot",
+      "kind": "basic",
+      "definition": "A compact dot-family stroke; its brush form is model-dependent.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.DIAN",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG",
+      "name_zh": "横",
+      "glyph": "一",
+      "name_en": "horizontal",
+      "kind": "basic",
+      "definition": "A horizontal-family stroke.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.HENG",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.SHU",
+      "name_zh": "竖",
+      "glyph": "丨",
+      "name_en": "vertical",
+      "kind": "basic",
+      "definition": "A vertical-family stroke.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.SHU",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.PIE",
+      "name_zh": "撇",
+      "glyph": "丿",
+      "name_en": "left-falling",
+      "kind": "basic",
+      "definition": "A left-falling stroke.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.PIE",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.NA",
+      "name_zh": "捺",
+      "glyph": "㇏",
+      "name_en": "right-falling",
+      "kind": "basic",
+      "definition": "A right-falling stroke.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.NA",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.TI",
+      "name_zh": "提",
+      "glyph": "㇀",
+      "name_en": "rising",
+      "kind": "basic",
+      "definition": "A rising stroke; distinct from the brush action 提笔.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.TI",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG_ZHE",
+      "name_zh": "横折",
+      "glyph": "𠃍",
+      "name_en": "horizontal-turn",
+      "kind": "compound",
+      "definition": "Horizontal followed by a turn.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG_PIE",
+      "name_zh": "横撇",
+      "glyph": "㇇",
+      "name_en": "horizontal-left-falling",
+      "kind": "compound",
+      "definition": "Horizontal followed by a left-falling segment.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG_GOU",
+      "name_zh": "横钩",
+      "glyph": "乛",
+      "name_en": "horizontal-hook",
+      "kind": "compound",
+      "definition": "Horizontal ending in a hook.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG_ZHE_GOU",
+      "name_zh": "横折钩",
+      "glyph": "𠃌",
+      "name_en": "horizontal-turn-hook",
+      "kind": "compound",
+      "definition": "Horizontal, turn and hook.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG_ZHE_TI",
+      "name_zh": "横折提",
+      "glyph": "㇊",
+      "name_en": "horizontal-turn-rising",
+      "kind": "compound",
+      "definition": "Horizontal, turn and rising finish.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG_ZHE_WAN",
+      "name_zh": "横折弯",
+      "glyph": "㇍",
+      "name_en": "horizontal-turn-bend",
+      "kind": "compound",
+      "definition": "Horizontal followed by a turn and bend.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG_ZHE_ZHE",
+      "name_zh": "横折折",
+      "glyph": "㇅",
+      "name_en": "horizontal-double-turn",
+      "kind": "compound",
+      "definition": "Horizontal followed by two turns.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG_XIE_GOU",
+      "name_zh": "横斜钩",
+      "glyph": "⺄",
+      "name_en": "horizontal-slant-hook",
+      "kind": "compound",
+      "definition": "Horizontal/slanting form ending in a hook.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG_ZHE_WAN_GOU",
+      "name_zh": "横折弯钩",
+      "glyph": "㇈",
+      "name_en": "horizontal-turn-bend-hook",
+      "kind": "compound",
+      "definition": "Horizontal, turn, bend and hook.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG_PIE_WAN_GOU",
+      "name_zh": "横撇弯钩",
+      "glyph": "㇌",
+      "name_en": "horizontal-leftfall-bend-hook",
+      "kind": "compound",
+      "definition": "Horizontal, left-fall, bend and hook.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG_ZHE_ZHE_PIE",
+      "name_zh": "横折折撇",
+      "glyph": "㋿",
+      "name_en": "horizontal-double-turn-leftfall",
+      "kind": "compound",
+      "definition": "Horizontal, two turns and left-falling finish; glyph rendering requires review.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG_ZHE_ZHE_ZHE_GOU",
+      "name_zh": "横折折折钩",
+      "glyph": "𠄎",
+      "name_en": "horizontal-triple-turn-hook",
+      "kind": "compound",
+      "definition": "Horizontal with repeated turns ending in hook.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.HENG_ZHE_ZHE_ZHE",
+      "name_zh": "横折折折",
+      "glyph": "㇎",
+      "name_en": "horizontal-triple-turn",
+      "kind": "compound",
+      "definition": "Horizontal with repeated turns; rare form.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.SHU_TI",
+      "name_zh": "竖提",
+      "glyph": "𠄌",
+      "name_en": "vertical-rising",
+      "kind": "compound",
+      "definition": "Vertical followed by rising finish.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.SHU_ZHE",
+      "name_zh": "竖折",
+      "glyph": "𠃊",
+      "name_en": "vertical-turn",
+      "kind": "compound",
+      "definition": "Vertical followed by a turn.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.SHU_GOU",
+      "name_zh": "竖钩",
+      "glyph": "亅",
+      "name_en": "vertical-hook",
+      "kind": "compound",
+      "definition": "Vertical ending in a hook.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.SHU_WAN",
+      "name_zh": "竖弯",
+      "glyph": "㇄",
+      "name_en": "vertical-bend",
+      "kind": "compound",
+      "definition": "Vertical followed by a bend.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.SHU_WAN_GOU",
+      "name_zh": "竖弯钩",
+      "glyph": "乚",
+      "name_en": "vertical-bend-hook",
+      "kind": "compound",
+      "definition": "Vertical, bend and hook.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.SHU_ZHE_PIE",
+      "name_zh": "竖折撇",
+      "glyph": "ㄣ",
+      "name_en": "vertical-turn-leftfall",
+      "kind": "compound",
+      "definition": "Vertical, turn and left-falling finish.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.SHU_ZHE_ZHE",
+      "name_zh": "竖折折",
+      "glyph": "𠃑",
+      "name_en": "vertical-double-turn",
+      "kind": "compound",
+      "definition": "Vertical followed by repeated turns.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.SHU_ZHE_ZHE_GOU",
+      "name_zh": "竖折折钩",
+      "glyph": "㇉",
+      "name_en": "vertical-double-turn-hook",
+      "kind": "compound",
+      "definition": "Vertical, repeated turns and hook.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.PIE_DIAN",
+      "name_zh": "撇点",
+      "glyph": "𡿨",
+      "name_en": "left-fall-dot",
+      "kind": "compound",
+      "definition": "Left-falling stroke followed by dot-like finish.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.PIE_ZHE",
+      "name_zh": "撇折",
+      "glyph": "𠃋",
+      "name_en": "left-fall-turn",
+      "kind": "compound",
+      "definition": "Left-falling stroke followed by a turn.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.XIE_GOU",
+      "name_zh": "斜钩",
+      "glyph": "㇂",
+      "name_en": "slant-hook",
+      "kind": "compound",
+      "definition": "Slanting stroke ending in a hook.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.WAN_GOU",
+      "name_zh": "弯钩",
+      "glyph": "㇁",
+      "name_en": "curved-hook",
+      "kind": "compound",
+      "definition": "Curved stroke ending in a hook.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    },
+    {
+      "id": "KAI.STROKE.WO_GOU",
+      "name_zh": "卧钩",
+      "glyph": "㇃",
+      "name_en": "lying-hook",
+      "kind": "compound",
+      "definition": "Low curved hook form.",
+      "script": "kaishu",
+      "parent_family": "KAI.STROKE.COMPOUND",
+      "evidence": "standard_stroke_name_reference",
+      "status": "catalogued_pending_form_and_model_review"
+    }
+  ],
+  "brush_vocabulary": [
+    {
+      "id": "KAI.METHOD.CANG_FENG",
+      "name_zh": "藏锋",
+      "category": "entry_method"
+    },
+    {
+      "id": "KAI.METHOD.LU_FENG",
+      "name_zh": "露锋",
+      "category": "entry_method"
+    },
+    {
+      "id": "KAI.METHOD.ZHONG_FENG",
+      "name_zh": "中锋",
+      "category": "brush_method"
+    },
+    {
+      "id": "KAI.METHOD.CE_FENG",
+      "name_zh": "侧锋",
+      "category": "brush_method"
+    },
+    {
+      "id": "KAI.METHOD.HUI_FENG",
+      "name_zh": "回锋",
+      "category": "finish_method"
+    },
+    {
+      "id": "KAI.METHOD.CHU_FENG",
+      "name_zh": "出锋",
+      "category": "finish_method"
+    },
+    {
+      "id": "KAI.METHOD.TI_AN",
+      "name_zh": "提按",
+      "category": "pressure_action"
+    },
+    {
+      "id": "KAI.METHOD.ZHUAN_FENG",
+      "name_zh": "转锋",
+      "category": "turn_method"
+    }
+  ],
+  "qualitative_pressure": [
+    "轻",
+    "中",
+    "重",
+    "提",
+    "按"
+  ],
+  "qualitative_ink": [
+    "浓",
+    "淡",
+    "润",
+    "燥",
+    "枯",
+    "飞白"
+  ],
+  "evidence_policy": {
+    "categories": [
+      "standard_stroke_name_reference",
+      "standard_teaching_knowledge",
+      "direct_source_observation",
+      "editorial_choice",
+      "simulation_inference",
+      "unknown"
+    ],
+    "unknown_policy": "Use unknown/unverified rather than inventing a subtype, brush method, pressure or ink cue."
+  },
+  "references": [
+    {
+      "title": "SF/Z JD0201002-2010 Appendix A, 汉字笔画名称表",
+      "url": "https://www.moj.gov.cn/pub/sfbgw/zwfw/zwfwbgxz/202101/P020210122423060808657.pdf",
+      "use": "Reference for conventional stroke names and example characters; not a complete brush-performance model."
+    },
+    {
+      "title": "Unicode CJK Strokes proposal N2647",
+      "url": "https://unicode.org/irg/docs/n2647-CJKStrokes.pdf",
+      "use": "Cross-check for common stroke-form names and glyph forms; not an authoritative calligraphy teaching standard."
+    },
+    {
+      "title": "Cheng & Tsui, Basic Strokes",
+      "url": "https://www.cheng-tsui.com/sites/default/files/ic_1_tb_simplified4th_edition.pdf",
+      "use": "Teaching reference for foundational and selected compound stroke names."
+    }
+  ],
+  "cautions": [
+    "The reference list combines conventional names used in modern stroke charts; different standards and textbooks may differ in inventory and glyph encoding.",
+    "Some CJK stroke glyphs are font-dependent, visually similar, or encoded with different Unicode characters. Keep the Chinese name and stable ID authoritative; glyph is display metadata pending glyph review.",
+    "This catalogue does not specify exact brush trajectories, pressure values, geometry or stroke order.",
+    "Do not treat a printed stroke-form inventory as an exhaustive catalogue of expressive brush-written variants."
+  ]
+}
