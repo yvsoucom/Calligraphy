@@ -1,0 +1,1363 @@
+{
+  "schema_id": "cwsr.calligraphy_score",
+  "schema_version": "0.3.0",
+  "score_id": "libai_jingyesi_kaishu",
+  "score_version": "0.3.0",
+  "artifact_type": "synchronized_human_machine_performance_score",
+  "status": "STRUCTURED_DRAFT_NOT_YET_STROKE_EXECUTABLE",
+  "work": {
+    "title": "静夜思",
+    "title_pinyin": "Jìng Yè Sī",
+    "title_en": "Thoughts on a Quiet Night",
+    "author": "李白",
+    "text": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+    "text_variant": "simplified_chinese",
+    "character_count": 20,
+    "text_source_status": "common_text_variant_pending_edition_selection"
+  },
+  "script": {
+    "id": "kaishu",
+    "name_zh": "楷书",
+    "learning_level": "beginner"
+  },
+  "notation": {
+    "system": "CWSR",
+    "system_version": "0.2.0",
+    "dimensions": [
+      "structure",
+      "rhythm",
+      "performance"
+    ],
+    "levels": [
+      "stroke",
+      "character",
+      "line",
+      "page",
+      "whole_work"
+    ]
+  },
+  "score_conventions": {
+    "human_reading": "Read systems 1 to 4 in sequence. Within each system read character events left-to-right as a timeline; this is separate from traditional vertical page layout.",
+    "calligraphy_page_reading": "right_to_left_columns; each column top_to_bottom; system 1 is the rightmost column.",
+    "meter": {
+      "numerator": 6,
+      "denominator": 4,
+      "description": "Each verse is one 6/4 measure: four quarter-note character events, one dotted-quarter final character, then an eighth-rest phrase release."
+    },
+    "tempo_unit": "quarter_note_beats_per_minute",
+    "time_unit": "quarter_note_beat",
+    "rhythm_key": {
+      "quarter_character": "1.0 beat",
+      "dotted_quarter_character": "1.5 beats",
+      "eighth_rest": "0.5 beat",
+      "accent": "editorial emphasis cue; not automatically stronger brush pressure"
+    },
+    "evidence_labels": [
+      "standard_teaching_knowledge",
+      "source_observation",
+      "editorial_choice",
+      "simulation_inference",
+      "unknown"
+    ],
+    "editorial_timing_notice": "Tempo, accents, dynamics and emotional arc are editorial teaching choices, not historical performance facts."
+  },
+  "layout": {
+    "format": "single_page_vertical_four_column",
+    "columns": 4,
+    "characters_per_column": 5,
+    "layout_status": "editorial_teaching_proposal",
+    "column_order": [
+      "system_1",
+      "system_2",
+      "system_3",
+      "system_4"
+    ],
+    "column_reading_order": "right_to_left",
+    "page_structure_model": {
+      "margins": "to_be_set_by_human_compositor",
+      "column_spacing": "balanced_optical_spacing",
+      "baseline_alignment": "consistent_with_controlled_variation",
+      "white_space": "preserve_open_space_between_columns",
+      "character_cell_geometry": "normalized_square_cell_pending_review"
+    }
+  },
+  "systems": [
+    {
+      "system_id": "system_1",
+      "system_index": 1,
+      "text": "床前明月光",
+      "phrase_boundary_after": true,
+      "phrase_duration_beats": 6,
+      "tempo_profile": "steady_moderate",
+      "cadence": "gentle_phrase_release",
+      "characters": [
+        {
+          "character_index": 1,
+          "glyph": "床",
+          "beat_index": 1,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_01",
+          "global_character_index": 1,
+          "measure": 1,
+          "measure_beat_start": 1,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "mp",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 2,
+          "glyph": "前",
+          "beat_index": 2,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_02",
+          "global_character_index": 2,
+          "measure": 1,
+          "measure_beat_start": 2,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "mp",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 3,
+          "glyph": "明",
+          "beat_index": 3,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_03",
+          "global_character_index": 3,
+          "measure": 1,
+          "measure_beat_start": 3,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "mp",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 4,
+          "glyph": "月",
+          "beat_index": 4,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_04",
+          "global_character_index": 4,
+          "measure": 1,
+          "measure_beat_start": 4,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "mp",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 5,
+          "glyph": "光",
+          "beat_index": 5,
+          "duration_beats": 1.5,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": true,
+            "pause_type": "eighth_rest_after_phrase"
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_05",
+          "global_character_index": 5,
+          "measure": 1,
+          "measure_beat_start": 5,
+          "rhythmic_value": "dotted_quarter",
+          "accent": false,
+          "dynamic": "mp",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        }
+      ],
+      "line_label": "第一句｜静景初现",
+      "measure": {
+        "meter": "6/4",
+        "tempo_bpm_quarter": 60,
+        "dynamic": "mp",
+        "mood": "平稳、清朗",
+        "duration_beats": 6
+      },
+      "cadence_event": {
+        "event_id": "breath_1",
+        "after_global_character": 5,
+        "start_beat": 5.5,
+        "duration_beats": 0.5,
+        "notation": "eighth_rest",
+        "instruction": "release phrase tension; breathe; prepare next line"
+      }
+    },
+    {
+      "system_id": "system_2",
+      "system_index": 2,
+      "text": "疑是地上霜",
+      "phrase_boundary_after": true,
+      "phrase_duration_beats": 6,
+      "tempo_profile": "steady_moderate",
+      "cadence": "gentle_phrase_release",
+      "characters": [
+        {
+          "character_index": 6,
+          "glyph": "疑",
+          "beat_index": 1,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_06",
+          "global_character_index": 6,
+          "measure": 2,
+          "measure_beat_start": 1,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "p",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 7,
+          "glyph": "是",
+          "beat_index": 2,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_07",
+          "global_character_index": 7,
+          "measure": 2,
+          "measure_beat_start": 2,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "p",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 8,
+          "glyph": "地",
+          "beat_index": 3,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_08",
+          "global_character_index": 8,
+          "measure": 2,
+          "measure_beat_start": 3,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "p",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 9,
+          "glyph": "上",
+          "beat_index": 4,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_09",
+          "global_character_index": 9,
+          "measure": 2,
+          "measure_beat_start": 4,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "p",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 10,
+          "glyph": "霜",
+          "beat_index": 5,
+          "duration_beats": 1.5,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": true,
+            "pause_type": "eighth_rest_after_phrase"
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_10",
+          "global_character_index": 10,
+          "measure": 2,
+          "measure_beat_start": 5,
+          "rhythmic_value": "dotted_quarter",
+          "accent": false,
+          "dynamic": "p",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        }
+      ],
+      "line_label": "第二句｜疑与霜的停留",
+      "measure": {
+        "meter": "6/4",
+        "tempo_bpm_quarter": 56,
+        "dynamic": "p",
+        "mood": "稍缓、含蓄",
+        "duration_beats": 6
+      },
+      "cadence_event": {
+        "event_id": "breath_2",
+        "after_global_character": 10,
+        "start_beat": 5.5,
+        "duration_beats": 0.5,
+        "notation": "eighth_rest",
+        "instruction": "release phrase tension; breathe; prepare next line"
+      }
+    },
+    {
+      "system_id": "system_3",
+      "system_index": 3,
+      "text": "举头望明月",
+      "phrase_boundary_after": true,
+      "phrase_duration_beats": 6,
+      "tempo_profile": "steady_moderate",
+      "cadence": "gentle_phrase_release",
+      "characters": [
+        {
+          "character_index": 11,
+          "glyph": "举",
+          "beat_index": 1,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_11",
+          "global_character_index": 11,
+          "measure": 3,
+          "measure_beat_start": 1,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "mf",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 12,
+          "glyph": "头",
+          "beat_index": 2,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_12",
+          "global_character_index": 12,
+          "measure": 3,
+          "measure_beat_start": 2,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "mf",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 13,
+          "glyph": "望",
+          "beat_index": 3,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_13",
+          "global_character_index": 13,
+          "measure": 3,
+          "measure_beat_start": 3,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "mf",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 14,
+          "glyph": "明",
+          "beat_index": 4,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_14",
+          "global_character_index": 14,
+          "measure": 3,
+          "measure_beat_start": 4,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "mf",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 15,
+          "glyph": "月",
+          "beat_index": 5,
+          "duration_beats": 1.5,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": true,
+            "pause_type": "eighth_rest_after_phrase"
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_15",
+          "global_character_index": 15,
+          "measure": 3,
+          "measure_beat_start": 5,
+          "rhythmic_value": "dotted_quarter",
+          "accent": false,
+          "dynamic": "mf",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        }
+      ],
+      "line_label": "第三句｜抬头望月",
+      "measure": {
+        "meter": "6/4",
+        "tempo_bpm_quarter": 64,
+        "dynamic": "mf",
+        "mood": "略提、舒展",
+        "duration_beats": 6
+      },
+      "cadence_event": {
+        "event_id": "breath_3",
+        "after_global_character": 15,
+        "start_beat": 5.5,
+        "duration_beats": 0.5,
+        "notation": "eighth_rest",
+        "instruction": "release phrase tension; breathe; prepare next line"
+      }
+    },
+    {
+      "system_id": "system_4",
+      "system_index": 4,
+      "text": "低头思故乡",
+      "phrase_boundary_after": true,
+      "phrase_duration_beats": 6,
+      "tempo_profile": "steady_moderate",
+      "cadence": "gentle_phrase_release",
+      "characters": [
+        {
+          "character_index": 16,
+          "glyph": "低",
+          "beat_index": 1,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_16",
+          "global_character_index": 16,
+          "measure": 4,
+          "measure_beat_start": 1,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "p",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 17,
+          "glyph": "头",
+          "beat_index": 2,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_17",
+          "global_character_index": 17,
+          "measure": 4,
+          "measure_beat_start": 2,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "p",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 18,
+          "glyph": "思",
+          "beat_index": 3,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_18",
+          "global_character_index": 18,
+          "measure": 4,
+          "measure_beat_start": 3,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "p",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 19,
+          "glyph": "故",
+          "beat_index": 4,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_19",
+          "global_character_index": 19,
+          "measure": 4,
+          "measure_beat_start": 4,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "p",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        },
+        {
+          "character_index": 20,
+          "glyph": "乡",
+          "beat_index": 5,
+          "duration_beats": 1.5,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": true,
+            "pause_type": "eighth_rest_after_phrase"
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only"
+          },
+          "event_id": "char_20",
+          "global_character_index": 20,
+          "measure": 4,
+          "measure_beat_start": 5,
+          "rhythmic_value": "dotted_quarter",
+          "accent": false,
+          "dynamic": "p",
+          "structure": {
+            "status": "not_yet_analyzed",
+            "structural_type": "unknown",
+            "component_decomposition": null,
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "confidence": 0,
+            "evidence_refs": []
+          },
+          "stroke_plan": {
+            "status": "untranscribed",
+            "stroke_count": null,
+            "stroke_order": null,
+            "stroke_events": []
+          }
+        }
+      ],
+      "line_label": "第四句｜低头归思",
+      "measure": {
+        "meter": "6/4",
+        "tempo_bpm_quarter": 52,
+        "dynamic": "p",
+        "mood": "渐缓、内收",
+        "duration_beats": 6
+      },
+      "cadence_event": {
+        "event_id": "breath_4",
+        "after_global_character": 20,
+        "start_beat": 5.5,
+        "duration_beats": 0.5,
+        "notation": "eighth_rest",
+        "instruction": "final silent release after completed brush lift"
+      }
+    }
+  ],
+  "whole_work_performance": {
+    "arc_label": "静景 -> 疑想 -> 仰望 -> 归思",
+    "phases": [
+      {
+        "system_id": "system_1",
+        "intention": "平稳、清朗",
+        "tempo_bpm": 60,
+        "dynamic": "mp",
+        "energy_curve": "stable_low"
+      },
+      {
+        "system_id": "system_2",
+        "intention": "稍缓、含蓄",
+        "tempo_bpm": 56,
+        "dynamic": "p",
+        "energy_curve": "low_with_suspension"
+      },
+      {
+        "system_id": "system_3",
+        "intention": "略提、舒展",
+        "tempo_bpm": 64,
+        "dynamic": "mf",
+        "energy_curve": "rising_then_open"
+      },
+      {
+        "system_id": "system_4",
+        "intention": "渐缓、内收",
+        "tempo_bpm": 52,
+        "dynamic": "p",
+        "energy_curve": "descending_to_rest"
+      }
+    ],
+    "end_condition": "After the final character, complete its verified closing stroke, lift the brush, and observe a deliberate silent release."
+  },
+  "machine_execution": {
+    "status": "blocked_until_stroke_transcription_and_review",
+    "required_inputs": [
+      "verified_character_stroke_sequences",
+      "reviewed_character_structure",
+      "target_brush_model",
+      "page_coordinate_system"
+    ],
+    "layer3_mapping": "Map semantic brush actions and relative durations to device-specific geometry, pressure and timing only after target brush model is declared.",
+    "do_not_infer_from_static_images": [
+      "historical_pressure",
+      "historical_brush_angle",
+      "historical_speed",
+      "historical_pen_lift_timing",
+      "historical_trajectory"
+    ]
+  },
+  "sources": [
+    {
+      "id": "cn_moe_calligraphy_curriculum_2013",
+      "url": "https://www.moe.gov.cn/srcsite/A26/s8001/201301/t20130125_147389.html"
+    },
+    {
+      "id": "smithsonian_standard_script",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/standard-script/"
+    },
+    {
+      "id": "taiwan_moe_stroke_order",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1"
+    },
+    {
+      "id": "pku_zhu_tianshu_calligraphy",
+      "url": "https://www.lib.pku.edu.cn/2xxzzfw/26xwgg/261xwlb/04cd93dbe62b4897a3366a90fa68d88a.htm"
+    }
+  ],
+  "validation": {
+    "character_count_matches": true,
+    "all_characters_have_global_indices": true,
+    "all_measures_sum_to_six_beats": true,
+    "stroke_order_transcribed": false,
+    "structure_reviewed": false,
+    "machine_executable": false,
+    "review_required": [
+      "stroke order",
+      "character structure",
+      "human score legibility",
+      "rhythm and page composition"
+    ]
+  },
+  "global_timeline": {
+    "systems": 4,
+    "characters": 20,
+    "measure_meter": "6/4",
+    "measure_count": 4,
+    "total_quarter_note_beats": 24,
+    "sequence": "system_1 -> system_2 -> system_3 -> system_4"
+  },
+  "structure_model": {
+    "status": "per_character_analysis_required",
+    "required_fields": [
+      "component_decomposition",
+      "structural_type",
+      "component_proportions",
+      "center_of_gravity",
+      "outer_contour",
+      "internal_spacing",
+      "stroke_density",
+      "white_space_balance",
+      "baseline_and_axis",
+      "confidence",
+      "evidence_refs"
+    ],
+    "allowed_structural_types": [
+      "single_component",
+      "left_right",
+      "top_bottom",
+      "surrounding",
+      "semi_surrounding",
+      "complex_or_other",
+      "unknown"
+    ],
+    "rule": "Do not infer exact component proportions or stroke geometry from the glyph alone. Fill only after reference-backed character analysis."
+  },
+  "execution_contract": {
+    "machine_executable": false,
+    "blocking_requirements": [
+      "verified stroke order for every character",
+      "stroke-level geometry or declared generative stroke model",
+      "reviewed per-character structural annotations",
+      "brush and ink parameter calibration",
+      "page coordinate system and layout approval"
+    ],
+    "safe_partial_execution": "A renderer may preview glyph placement and editorial timeline, but must not claim brush-motion reconstruction while stroke events remain untranscribed.",
+    "unknown_values_policy": "Use null or explicit unknown status; never silently synthesize historical facts."
+  }
+}
