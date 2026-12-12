@@ -1,0 +1,125 @@
+{
+  "artifact_id": "libai_jingyesi_kaishu",
+  "artifact_version": "0.1.0",
+  "artifact_type": "calligraphy_notation_instance",
+  "status": "DRAFT_REQUIRES_CHARACTER_LEVEL_TRANSCRIPTION_AND_EXPERT_REVIEW",
+  "title": "李白《静夜思》",
+  "title_pinyin": "Jìng Yè Sī",
+  "title_en": "Thoughts on a Quiet Night",
+  "author": "李白",
+  "script": "kaishu",
+  "script_zh": "楷书",
+  "notation_system": {
+    "name": "CWSR",
+    "version": "0.2.0",
+    "knowledge_base": "kaishu_beginner_knowledge",
+    "knowledge_version": "1.0.0"
+  },
+  "text": {
+    "source_text": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+    "display_text_without_punctuation": "床前明月光疑是地上霜举头望明月低头思故乡",
+    "character_count": 20,
+    "text_variant": "simplified_chinese",
+    "variant_note": "This draft uses the familiar simplified-character text for convenient first implementation. Before publication or canonical registration, confirm the preferred traditional/simplified text form and punctuation policy against an identified literary text edition."
+  },
+  "hierarchy": {
+    "stroke": {
+      "status": "NOT_YET_TRANSCRIBED",
+      "description": "Each character will receive an ordered list of Kaishu stroke records using the beginner knowledge taxonomy. Do not fabricate sequences; attach a character-specific source to every verified sequence."
+    },
+    "character": {
+      "status": "STRUCTURE_ANNOTATION_PENDING",
+      "units": [
+        {"index": 1, "character": "床", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 2, "character": "前", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 3, "character": "明", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 4, "character": "月", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 5, "character": "光", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 6, "character": "疑", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 7, "character": "是", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 8, "character": "地", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 9, "character": "上", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 10, "character": "霜", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 11, "character": "举", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 12, "character": "头", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 13, "character": "望", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 14, "character": "明", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 15, "character": "月", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 16, "character": "低", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 17, "character": "头", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 18, "character": "思", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 19, "character": "故", "stroke_order_status": "untranscribed", "structure_status": "pending"},
+        {"index": 20, "character": "乡", "stroke_order_status": "untranscribed", "structure_status": "pending"}
+      ]
+    },
+    "line": {
+      "status": "EDITORIAL_DRAFT",
+      "name_zh": "行气",
+      "lineation_type": "poem_verse_grouping",
+      "lines": [
+        {"line_index": 1, "text": "床前明月光", "character_indices": [1, 2, 3, 4, 5]},
+        {"line_index": 2, "text": "疑是地上霜", "character_indices": [6, 7, 8, 9, 10]},
+        {"line_index": 3, "text": "举头望明月", "character_indices": [11, 12, 13, 14, 15]},
+        {"line_index": 4, "text": "低头思故乡", "character_indices": [16, 17, 18, 19, 20]}
+      ],
+      "note": "These are the four poetic verses, not a transcription of a historical calligraphy manuscript's line breaks."
+    },
+    "page": {
+      "status": "EDITORIAL_LAYOUT_PROPOSAL",
+      "name_zh": "章法",
+      "layout": {
+        "format": "single_page",
+        "orientation": "vertical",
+        "columns": 4,
+        "characters_per_column": 5,
+        "reading_direction": "right_to_left",
+        "column_direction": "top_to_bottom",
+        "margins": "balanced_open_margins",
+        "spacing": "regular_beginner_practice_spacing_with_limited_expressive_variation"
+      },
+      "note": "The four vertical columns correspond to the four poem verses. This is a proposed teaching layout, not a historical page reconstruction."
+    },
+    "whole_work": {
+      "status": "EDITORIAL_PERFORMANCE_PLAN",
+      "name_zh": "全篇",
+      "expressive_arc": [
+        {"section": "opening", "verse": 1, "intention": "quiet and clear introduction"},
+        {"section": "development", "verse": 2, "intention": "slightly more suspended and reflective"},
+        {"section": "focus", "verse": 3, "intention": "gentle upward expressive emphasis"},
+        {"section": "resolution", "verse": 4, "intention": "restrained, inward, settled cadence"}
+      ],
+      "note": "These are authored interpretive choices for a beginner score, not historical performance evidence."
+    }
+  },
+  "rhythm": {
+    "status": "QUALITATIVE_EDITORIAL_CUES",
+    "principle": "Use relative pace and phrase boundaries; do not prescribe universal milliseconds for brush movements.",
+    "verse_cadence": "Each five-character verse forms one phrase; use a modest phrase boundary after each verse.",
+    "performance_profile": "beginner_steady",
+    "variation": "Small controlled variation is permitted while stroke forms, order, legibility and character structure remain clear."
+  },
+  "performance": {
+    "status": "INSTRUCTIONAL_SEMANTICS_NOT_HISTORICAL_RECONSTRUCTION",
+    "brush_actions": ["enter", "press", "move", "turn", "lift", "finish"],
+    "pressure": "qualitative_light_to_medium_with_controlled_variation",
+    "pace": "steady_moderate",
+    "ink": "moist_consistent",
+    "instruction": "Follow the verified Kaishu method for each stroke. Use clear 起笔、行笔、收笔; control 提按 and turning; lift between separate strokes. Detailed geometry and device parameters are generated by Layer 3 and must be labeled as simulation choices."
+  },
+  "provenance": {
+    "literary_text_source": "To be linked to an identified reliable edition before canonical release.",
+    "stroke_order_sources": [],
+    "structure_sources": [],
+    "page_layout_source": "editorial_choice_for_beginner_teaching_score",
+    "performance_source": "standard_instructional_semantics; no historical performance source claimed"
+  },
+  "validation": {
+    "text_count_check": "20 characters, arranged as four five-character verses",
+    "stroke_sequence_check": "not_run_no_sequences_transcribed",
+    "character_structure_check": "not_run",
+    "line_composition_check": "editorial draft only",
+    "page_composition_check": "editorial proposal only",
+    "expert_review": "required",
+    "release_gate": "Do not mark complete until all 20 character records have verified stroke order, reviewed structural annotations, and a checked rendered score."
+  }
+}
