@@ -2387,7 +2387,7 @@ The user-provided path omitted the intermediate `shu_dao_score/` directory. The 
 
 - Follow the reference score's broad coverage: work metadata, Art/Whole, line sequence, character structure, component composition, stroke events, stroke types, rhythm, brush action and coordinates.
 - Do not copy Wang Xizhi style-specific annotations from the Shu Dao example into the Li Bai beginner Kaishu score.
-- Add records for all 20 character occurrences (18 unique characters), including component/topology proposals and explicit slots for proportions, center of gravity, stroke density, white space, stroke order, stroke types and geometry.
+- Add records for all 20 character occurrences (17 unique characters), including component/topology proposals and explicit slots for proportions, center of gravity, stroke density, white space, stroke order, stroke types and geometry.
 - Preserve a continuous music-like timeline, vertical page layout, whole-work artistic arc, paper/brush/ink model, breath/body/gesture model and final brush release.
 - Keep unverified stroke types/order/geometry explicitly pending. Machine execution remains disabled.
 - Stroke geometry must be imported only with provenance and compatible license. Make Me a Hanzi stroke graphics are derived from Arphic fonts and distributed under Arphic Public License; preserve the license and notices before integrating such data.
@@ -2399,4 +2399,4 @@ The user-provided path omitted the intermediate `shu_dao_score/` directory. The 
 
 ### Next step
 
-Acquire and license-check stroke path data for all 18 unique characters; map paths to CWSR stroke families; review stroke order and structure visually; regenerate the human score and connect the same JSON to Layer 3.
+Acquire and license-check stroke path data for all 17 unique characters; map paths to CWSR stroke families; review stroke order and structure visually; regenerate the human score and connect the same JSON to Layer 3.
