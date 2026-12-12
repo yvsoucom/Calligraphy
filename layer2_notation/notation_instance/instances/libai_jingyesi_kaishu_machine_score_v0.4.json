@@ -1,0 +1,5113 @@
+{
+  "schema_id": "cwsr.calligraphy_score",
+  "schema_version": "0.4.0",
+  "score_id": "libai_jingyesi_kaishu",
+  "score_version": "0.4.0",
+  "artifact_type": "provenance_aware_full_work_calligraphy_performance_score",
+  "status": "FULL_WORK_STRUCTURAL_DRAFT_STROKE_GEOMETRY_PENDING",
+  "work": {
+    "title": "静夜思",
+    "title_pinyin": "Jìng Yè Sī",
+    "title_en": "Thoughts on a Quiet Night",
+    "author": "李白",
+    "text": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+    "text_variant": "simplified_chinese",
+    "character_count": 20,
+    "text_source_status": "common_text_variant_pending_edition_selection"
+  },
+  "script": {
+    "id": "kaishu",
+    "name_zh": "楷书",
+    "learning_level": "beginner"
+  },
+  "notation": {
+    "system": "CWSR",
+    "system_version": "0.2.0",
+    "dimensions": [
+      "structure",
+      "rhythm",
+      "performance"
+    ],
+    "levels": [
+      "stroke",
+      "character",
+      "line",
+      "page",
+      "whole_work"
+    ]
+  },
+  "score_conventions": {
+    "human_reading": "Read systems 1 to 4 in sequence. Within each system read character events left-to-right as a timeline; this is separate from traditional vertical page layout.",
+    "calligraphy_page_reading": "right_to_left_columns; each column top_to_bottom; system 1 is the rightmost column.",
+    "meter": {
+      "numerator": 6,
+      "denominator": 4,
+      "description": "Each verse is one 6/4 measure: four quarter-note character events, one dotted-quarter final character, then an eighth-rest phrase release."
+    },
+    "tempo_unit": "quarter_note_beats_per_minute",
+    "time_unit": "quarter_note_beat",
+    "rhythm_key": {
+      "quarter_character": "1.0 beat",
+      "dotted_quarter_character": "1.5 beats",
+      "eighth_rest": "0.5 beat",
+      "accent": "editorial emphasis cue; not automatically stronger brush pressure"
+    },
+    "evidence_labels": [
+      "standard_teaching_knowledge",
+      "source_observation",
+      "editorial_choice",
+      "simulation_inference",
+      "unknown"
+    ],
+    "editorial_timing_notice": "Tempo, accents, dynamics and emotional arc are editorial teaching choices, not historical performance facts."
+  },
+  "layout": {
+    "format": "single_page_vertical_four_column",
+    "columns": 4,
+    "characters_per_column": 5,
+    "layout_status": "editorial_teaching_proposal",
+    "column_order": [
+      "system_1",
+      "system_2",
+      "system_3",
+      "system_4"
+    ],
+    "column_reading_order": "right_to_left",
+    "page_structure_model": {
+      "margins": "to_be_set_by_human_compositor",
+      "column_spacing": "balanced_optical_spacing",
+      "baseline_alignment": "consistent_with_controlled_variation",
+      "white_space": "preserve_open_space_between_columns",
+      "character_cell_geometry": "normalized_square_cell_pending_review"
+    }
+  },
+  "systems": [
+    {
+      "system_id": "system_1",
+      "system_index": 1,
+      "text": "床前明月光",
+      "phrase_boundary_after": true,
+      "phrase_duration_beats": 6,
+      "tempo_profile": "steady_moderate",
+      "cadence": "gentle_phrase_release",
+      "characters": [
+        {
+          "character_index": 1,
+          "glyph": "床",
+          "beat_index": 1,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_01",
+          "global_character_index": 1,
+          "measure": 1,
+          "measure_beat_start": 1,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "mp",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "semi_surrounding",
+            "component_decomposition": [
+              "广",
+              "木"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "广部覆盖；木部居内，竖画支撑中轴。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 7,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_01_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_01_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_01_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_01_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_01_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_01_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_01_s7",
+                "sequence_index": 7,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "semi_surrounding",
+            "components": [
+              {
+                "name": "广",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "木",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "广部覆盖；木部居内，竖画支撑中轴。"
+          }
+        },
+        {
+          "character_index": 2,
+          "glyph": "前",
+          "beat_index": 2,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_02",
+          "global_character_index": 2,
+          "measure": 1,
+          "measure_beat_start": 2,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "mp",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "complex_or_other",
+            "component_decomposition": [
+              "丷",
+              "月",
+              "刂"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "上部点撇与下部月、刂形成上下复合结构。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 9,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_02_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_02_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_02_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_02_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_02_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_02_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_02_s7",
+                "sequence_index": 7,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_02_s8",
+                "sequence_index": 8,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_02_s9",
+                "sequence_index": 9,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "complex_or_other",
+            "components": [
+              {
+                "name": "丷",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "月",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "刂",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "上部点撇与下部月、刂形成上下复合结构。"
+          }
+        },
+        {
+          "character_index": 3,
+          "glyph": "明",
+          "beat_index": 3,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_03",
+          "global_character_index": 3,
+          "measure": 1,
+          "measure_beat_start": 3,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "mp",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "left_right",
+            "component_decomposition": [
+              "日",
+              "月"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "日月并列；左部较收，右部保持开合。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 8,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_03_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_03_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_03_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_03_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_03_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_03_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_03_s7",
+                "sequence_index": 7,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_03_s8",
+                "sequence_index": 8,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "left_right",
+            "components": [
+              {
+                "name": "日",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "月",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "日月并列；左部较收，右部保持开合。"
+          }
+        },
+        {
+          "character_index": 4,
+          "glyph": "月",
+          "beat_index": 4,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_04",
+          "global_character_index": 4,
+          "measure": 1,
+          "measure_beat_start": 4,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "mp",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "single_component",
+            "component_decomposition": [
+              "月"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "独体字；外框与内部横画共同形成纵向骨架。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 4,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_04_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_04_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_04_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_04_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "single_component",
+            "components": [
+              {
+                "name": "月",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "独体字；外框与内部横画共同形成纵向骨架。"
+          }
+        },
+        {
+          "character_index": 5,
+          "glyph": "光",
+          "beat_index": 5,
+          "duration_beats": 1.5,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": true,
+            "pause_type": "eighth_rest_after_phrase"
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_05",
+          "global_character_index": 5,
+          "measure": 1,
+          "measure_beat_start": 5,
+          "rhythmic_value": "dotted_quarter",
+          "accent": false,
+          "dynamic": "mp",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "top_bottom",
+            "component_decomposition": [
+              "⺌",
+              "儿"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "上部点撇收聚，下部儿舒展承托。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 6,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_05_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_05_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_05_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_05_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_05_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_05_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "top_bottom",
+            "components": [
+              {
+                "name": "⺌",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "儿",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "上部点撇收聚，下部儿舒展承托。"
+          }
+        }
+      ],
+      "line_label": "第一句｜静景初现",
+      "measure": {
+        "meter": "6/4",
+        "tempo_bpm_quarter": 60,
+        "dynamic": "mp",
+        "mood": "平稳、清朗",
+        "duration_beats": 6
+      },
+      "cadence_event": {
+        "event_id": "breath_1",
+        "after_global_character": 5,
+        "start_beat": 5.5,
+        "duration_beats": 0.5,
+        "notation": "eighth_rest",
+        "instruction": "release phrase tension; breathe; prepare next line"
+      }
+    },
+    {
+      "system_id": "system_2",
+      "system_index": 2,
+      "text": "疑是地上霜",
+      "phrase_boundary_after": true,
+      "phrase_duration_beats": 6,
+      "tempo_profile": "steady_moderate",
+      "cadence": "gentle_phrase_release",
+      "characters": [
+        {
+          "character_index": 6,
+          "glyph": "疑",
+          "beat_index": 1,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_06",
+          "global_character_index": 6,
+          "measure": 2,
+          "measure_beat_start": 1,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "p",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "complex_or_other",
+            "component_decomposition": [
+              "匕",
+              "矢",
+              "疋"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "多部件复合字；需以字形样本复核部件边界与重心。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 14,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_06_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_06_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_06_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_06_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_06_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_06_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_06_s7",
+                "sequence_index": 7,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_06_s8",
+                "sequence_index": 8,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_06_s9",
+                "sequence_index": 9,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_06_s10",
+                "sequence_index": 10,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_06_s11",
+                "sequence_index": 11,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_06_s12",
+                "sequence_index": 12,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_06_s13",
+                "sequence_index": 13,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_06_s14",
+                "sequence_index": 14,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "complex_or_other",
+            "components": [
+              {
+                "name": "匕",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "矢",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "疋",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "多部件复合字；需以字形样本复核部件边界与重心。"
+          }
+        },
+        {
+          "character_index": 7,
+          "glyph": "是",
+          "beat_index": 2,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_07",
+          "global_character_index": 7,
+          "measure": 2,
+          "measure_beat_start": 2,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "p",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "top_bottom",
+            "component_decomposition": [
+              "日",
+              "疋"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "上日下疋；上下重心与末部捺势需协调。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 9,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_07_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_07_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_07_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_07_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_07_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_07_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_07_s7",
+                "sequence_index": 7,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_07_s8",
+                "sequence_index": 8,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_07_s9",
+                "sequence_index": 9,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "top_bottom",
+            "components": [
+              {
+                "name": "日",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "疋",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "上日下疋；上下重心与末部捺势需协调。"
+          }
+        },
+        {
+          "character_index": 8,
+          "glyph": "地",
+          "beat_index": 3,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_08",
+          "global_character_index": 8,
+          "measure": 2,
+          "measure_beat_start": 3,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "p",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "left_right",
+            "component_decomposition": [
+              "土",
+              "也"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "左土右也；左旁收窄，右部展开。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 6,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_08_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_08_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_08_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_08_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_08_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_08_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "left_right",
+            "components": [
+              {
+                "name": "土",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "也",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "左土右也；左旁收窄，右部展开。"
+          }
+        },
+        {
+          "character_index": 9,
+          "glyph": "上",
+          "beat_index": 4,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_09",
+          "global_character_index": 9,
+          "measure": 2,
+          "measure_beat_start": 4,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "p",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "single_component",
+            "component_decomposition": [
+              "上"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "独体字；短横、竖与长横构成上下支撑关系。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 3,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_09_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_09_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_09_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "single_component",
+            "components": [
+              {
+                "name": "上",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "独体字；短横、竖与长横构成上下支撑关系。"
+          }
+        },
+        {
+          "character_index": 10,
+          "glyph": "霜",
+          "beat_index": 5,
+          "duration_beats": 1.5,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": true,
+            "pause_type": "eighth_rest_after_phrase"
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_10",
+          "global_character_index": 10,
+          "measure": 2,
+          "measure_beat_start": 5,
+          "rhythmic_value": "dotted_quarter",
+          "accent": false,
+          "dynamic": "p",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "top_bottom",
+            "component_decomposition": [
+              "雨",
+              "相"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "雨字头覆盖相部；上密下疏的比例待样本确认。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 17,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_10_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s7",
+                "sequence_index": 7,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s8",
+                "sequence_index": 8,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s9",
+                "sequence_index": 9,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s10",
+                "sequence_index": 10,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s11",
+                "sequence_index": 11,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s12",
+                "sequence_index": 12,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s13",
+                "sequence_index": 13,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s14",
+                "sequence_index": 14,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s15",
+                "sequence_index": 15,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s16",
+                "sequence_index": 16,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_10_s17",
+                "sequence_index": 17,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "top_bottom",
+            "components": [
+              {
+                "name": "雨",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "相",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "雨字头覆盖相部；上密下疏的比例待样本确认。"
+          }
+        }
+      ],
+      "line_label": "第二句｜疑与霜的停留",
+      "measure": {
+        "meter": "6/4",
+        "tempo_bpm_quarter": 56,
+        "dynamic": "p",
+        "mood": "稍缓、含蓄",
+        "duration_beats": 6
+      },
+      "cadence_event": {
+        "event_id": "breath_2",
+        "after_global_character": 10,
+        "start_beat": 5.5,
+        "duration_beats": 0.5,
+        "notation": "eighth_rest",
+        "instruction": "release phrase tension; breathe; prepare next line"
+      }
+    },
+    {
+      "system_id": "system_3",
+      "system_index": 3,
+      "text": "举头望明月",
+      "phrase_boundary_after": true,
+      "phrase_duration_beats": 6,
+      "tempo_profile": "steady_moderate",
+      "cadence": "gentle_phrase_release",
+      "characters": [
+        {
+          "character_index": 11,
+          "glyph": "举",
+          "beat_index": 1,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_11",
+          "global_character_index": 11,
+          "measure": 3,
+          "measure_beat_start": 1,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "mf",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "top_bottom",
+            "component_decomposition": [
+              "兴",
+              "手"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "上部兴与下部手构成上下复合结构。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 9,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_11_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_11_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_11_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_11_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_11_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_11_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_11_s7",
+                "sequence_index": 7,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_11_s8",
+                "sequence_index": 8,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_11_s9",
+                "sequence_index": 9,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "top_bottom",
+            "components": [
+              {
+                "name": "兴",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "手",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "上部兴与下部手构成上下复合结构。"
+          }
+        },
+        {
+          "character_index": 12,
+          "glyph": "头",
+          "beat_index": 2,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_12",
+          "global_character_index": 12,
+          "measure": 3,
+          "measure_beat_start": 2,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "mf",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "top_bottom",
+            "component_decomposition": [
+              "丶",
+              "大"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "上点与大部组合；重心偏移需由字形样本确认。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 5,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_12_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_12_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_12_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_12_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_12_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "top_bottom",
+            "components": [
+              {
+                "name": "丶",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "大",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "上点与大部组合；重心偏移需由字形样本确认。"
+          }
+        },
+        {
+          "character_index": 13,
+          "glyph": "望",
+          "beat_index": 3,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_13",
+          "global_character_index": 13,
+          "measure": 3,
+          "measure_beat_start": 3,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "mf",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "complex_or_other",
+            "component_decomposition": [
+              "亡",
+              "月",
+              "王"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "复合结构；上部与下部王的纵向关系需复核。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 11,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_13_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_13_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_13_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_13_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_13_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_13_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_13_s7",
+                "sequence_index": 7,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_13_s8",
+                "sequence_index": 8,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_13_s9",
+                "sequence_index": 9,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_13_s10",
+                "sequence_index": 10,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_13_s11",
+                "sequence_index": 11,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "complex_or_other",
+            "components": [
+              {
+                "name": "亡",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "月",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "王",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "复合结构；上部与下部王的纵向关系需复核。"
+          }
+        },
+        {
+          "character_index": 14,
+          "glyph": "明",
+          "beat_index": 4,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_14",
+          "global_character_index": 14,
+          "measure": 3,
+          "measure_beat_start": 4,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "mf",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "left_right",
+            "component_decomposition": [
+              "日",
+              "月"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "日月并列；左部较收，右部保持开合。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 8,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_14_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_14_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_14_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_14_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_14_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_14_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_14_s7",
+                "sequence_index": 7,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_14_s8",
+                "sequence_index": 8,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "left_right",
+            "components": [
+              {
+                "name": "日",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "月",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "日月并列；左部较收，右部保持开合。"
+          }
+        },
+        {
+          "character_index": 15,
+          "glyph": "月",
+          "beat_index": 5,
+          "duration_beats": 1.5,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": true,
+            "pause_type": "eighth_rest_after_phrase"
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_15",
+          "global_character_index": 15,
+          "measure": 3,
+          "measure_beat_start": 5,
+          "rhythmic_value": "dotted_quarter",
+          "accent": false,
+          "dynamic": "mf",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "single_component",
+            "component_decomposition": [
+              "月"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "独体字；外框与内部横画共同形成纵向骨架。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 4,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_15_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_15_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_15_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_15_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "single_component",
+            "components": [
+              {
+                "name": "月",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "独体字；外框与内部横画共同形成纵向骨架。"
+          }
+        }
+      ],
+      "line_label": "第三句｜抬头望月",
+      "measure": {
+        "meter": "6/4",
+        "tempo_bpm_quarter": 64,
+        "dynamic": "mf",
+        "mood": "略提、舒展",
+        "duration_beats": 6
+      },
+      "cadence_event": {
+        "event_id": "breath_3",
+        "after_global_character": 15,
+        "start_beat": 5.5,
+        "duration_beats": 0.5,
+        "notation": "eighth_rest",
+        "instruction": "release phrase tension; breathe; prepare next line"
+      }
+    },
+    {
+      "system_id": "system_4",
+      "system_index": 4,
+      "text": "低头思故乡",
+      "phrase_boundary_after": true,
+      "phrase_duration_beats": 6,
+      "tempo_profile": "steady_moderate",
+      "cadence": "gentle_phrase_release",
+      "characters": [
+        {
+          "character_index": 16,
+          "glyph": "低",
+          "beat_index": 1,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_16",
+          "global_character_index": 16,
+          "measure": 4,
+          "measure_beat_start": 1,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "p",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "left_right",
+            "component_decomposition": [
+              "亻",
+              "氐"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "左亻右氐；左旁窄而右部承载主要形体。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 7,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_16_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_16_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_16_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_16_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_16_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_16_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_16_s7",
+                "sequence_index": 7,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "left_right",
+            "components": [
+              {
+                "name": "亻",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "氐",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "左亻右氐；左旁窄而右部承载主要形体。"
+          }
+        },
+        {
+          "character_index": 17,
+          "glyph": "头",
+          "beat_index": 2,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_17",
+          "global_character_index": 17,
+          "measure": 4,
+          "measure_beat_start": 2,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "p",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "top_bottom",
+            "component_decomposition": [
+              "丶",
+              "大"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "上点与大部组合；重心偏移需由字形样本确认。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 5,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_17_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_17_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_17_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_17_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_17_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "top_bottom",
+            "components": [
+              {
+                "name": "丶",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "大",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "上点与大部组合；重心偏移需由字形样本确认。"
+          }
+        },
+        {
+          "character_index": 18,
+          "glyph": "思",
+          "beat_index": 3,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_18",
+          "global_character_index": 18,
+          "measure": 4,
+          "measure_beat_start": 3,
+          "rhythmic_value": "quarter",
+          "accent": false,
+          "dynamic": "p",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "top_bottom",
+            "component_decomposition": [
+              "田",
+              "心"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "田在上、心在下；上下空间与心部收放是重点。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 9,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_18_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_18_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_18_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_18_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_18_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_18_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_18_s7",
+                "sequence_index": 7,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_18_s8",
+                "sequence_index": 8,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_18_s9",
+                "sequence_index": 9,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "top_bottom",
+            "components": [
+              {
+                "name": "田",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "心",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "田在上、心在下；上下空间与心部收放是重点。"
+          }
+        },
+        {
+          "character_index": 19,
+          "glyph": "故",
+          "beat_index": 4,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "marked",
+            "pause_after": false,
+            "pause_type": null
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_19",
+          "global_character_index": 19,
+          "measure": 4,
+          "measure_beat_start": 4,
+          "rhythmic_value": "quarter",
+          "accent": true,
+          "dynamic": "p",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "left_right",
+            "component_decomposition": [
+              "古",
+              "攵"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "古与攵左右组合；右部撇捺展开平衡左部。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 9,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_19_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_19_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_19_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_19_s4",
+                "sequence_index": 4,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_19_s5",
+                "sequence_index": 5,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_19_s6",
+                "sequence_index": 6,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_19_s7",
+                "sequence_index": 7,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_19_s8",
+                "sequence_index": 8,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_19_s9",
+                "sequence_index": 9,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "left_right",
+            "components": [
+              {
+                "name": "古",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              },
+              {
+                "name": "攵",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "古与攵左右组合；右部撇捺展开平衡左部。"
+          }
+        },
+        {
+          "character_index": 20,
+          "glyph": "乡",
+          "beat_index": 5,
+          "duration_beats": 1.5,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "provisional_topology_only",
+          "rhythm": {
+            "pace": "line_level_tempo",
+            "accent": "unaccented",
+            "pause_after": true,
+            "pause_type": "eighth_rest_after_phrase"
+          },
+          "performance": {
+            "entry": "prepare_and_place_brush",
+            "movement": "follow_verified_character_stroke_plan",
+            "pressure_profile": null,
+            "brush_angle_profile": null,
+            "speed_profile": null,
+            "lift_and_turn_events": null,
+            "ink_state": null,
+            "evidence_status": "editorial_performance_intention_only",
+            "brush_action_plan": {
+              "entry": "pending_per_stroke",
+              "travel": "pending_per_stroke",
+              "pressure": "semantic_intention_only",
+              "turning": "pending_per_stroke",
+              "lift": "pending_per_stroke",
+              "ink": "material_profile_in_art_whole"
+            },
+            "body_mechanics": {
+              "origin": [
+                "finger",
+                "wrist",
+                "forearm",
+                "elbow",
+                "shoulder"
+              ],
+              "coordination": "whole-arm coordination is a selectable teaching/simulation model; calibrate per performer"
+            }
+          },
+          "event_id": "char_20",
+          "global_character_index": 20,
+          "measure": 4,
+          "measure_beat_start": 5,
+          "rhythmic_value": "dotted_quarter",
+          "accent": false,
+          "dynamic": "p",
+          "structure": {
+            "status": "topology_and_components_provisional",
+            "structural_type": "single_component",
+            "component_decomposition": [
+              "乡"
+            ],
+            "component_proportions": null,
+            "center_of_gravity": null,
+            "outer_contour": null,
+            "internal_spacing": null,
+            "stroke_density": null,
+            "white_space_balance": null,
+            "baseline_and_axis": null,
+            "analysis_comment": "独体字；斜向笔势与整体重心待样本确认。",
+            "confidence": 0.35,
+            "evidence_refs": [
+              "stroke_order_reference_pending_visual_review"
+            ]
+          },
+          "stroke_plan": {
+            "status": "stroke_inventory_pending_reference_transcription",
+            "stroke_count_expected": 3,
+            "stroke_count_status": "provisional_standard_form_count_requires_check",
+            "stroke_order": null,
+            "stroke_events": [
+              {
+                "stroke_id": "char_20_s1",
+                "sequence_index": 1,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_20_s2",
+                "sequence_index": 2,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              },
+              {
+                "stroke_id": "char_20_s3",
+                "sequence_index": 3,
+                "stroke_family": null,
+                "stroke_variant": null,
+                "geometry": null,
+                "median_path": null,
+                "entry": null,
+                "direction": null,
+                "pressure_intention": null,
+                "pace": null,
+                "turns": null,
+                "ending": null,
+                "ink_state": null,
+                "verification_status": "untranscribed"
+              }
+            ]
+          },
+          "composition": {
+            "type": "single_component",
+            "components": [
+              {
+                "name": "乡",
+                "stroke_ids": null,
+                "region": null,
+                "region_status": "not_measured"
+              }
+            ],
+            "balance_comment": "独体字；斜向笔势与整体重心待样本确认。"
+          }
+        }
+      ],
+      "line_label": "第四句｜低头归思",
+      "measure": {
+        "meter": "6/4",
+        "tempo_bpm_quarter": 52,
+        "dynamic": "p",
+        "mood": "渐缓、内收",
+        "duration_beats": 6
+      },
+      "cadence_event": {
+        "event_id": "breath_4",
+        "after_global_character": 20,
+        "start_beat": 5.5,
+        "duration_beats": 0.5,
+        "notation": "eighth_rest",
+        "instruction": "final silent release after completed brush lift"
+      }
+    }
+  ],
+  "whole_work_performance": {
+    "arc_label": "静景 -> 疑想 -> 仰望 -> 归思",
+    "phases": [
+      {
+        "system_id": "system_1",
+        "intention": "平稳、清朗",
+        "tempo_bpm": 60,
+        "dynamic": "mp",
+        "energy_curve": "stable_low"
+      },
+      {
+        "system_id": "system_2",
+        "intention": "稍缓、含蓄",
+        "tempo_bpm": 56,
+        "dynamic": "p",
+        "energy_curve": "low_with_suspension"
+      },
+      {
+        "system_id": "system_3",
+        "intention": "略提、舒展",
+        "tempo_bpm": 64,
+        "dynamic": "mf",
+        "energy_curve": "rising_then_open"
+      },
+      {
+        "system_id": "system_4",
+        "intention": "渐缓、内收",
+        "tempo_bpm": 52,
+        "dynamic": "p",
+        "energy_curve": "descending_to_rest"
+      }
+    ],
+    "end_condition": "After the final character, complete its verified closing stroke, lift the brush, and observe a deliberate silent release."
+  },
+  "machine_execution": {
+    "status": "blocked_until_stroke_transcription_and_review",
+    "required_inputs": [
+      "verified_character_stroke_sequences",
+      "reviewed_character_structure",
+      "target_brush_model",
+      "page_coordinate_system"
+    ],
+    "layer3_mapping": "Map semantic brush actions and relative durations to device-specific geometry, pressure and timing only after target brush model is declared.",
+    "do_not_infer_from_static_images": [
+      "historical_pressure",
+      "historical_brush_angle",
+      "historical_speed",
+      "historical_pen_lift_timing",
+      "historical_trajectory"
+    ]
+  },
+  "sources": [
+    {
+      "id": "cn_moe_calligraphy_curriculum_2013",
+      "url": "https://www.moe.gov.cn/srcsite/A26/s8001/201301/t20130125_147389.html"
+    },
+    {
+      "id": "smithsonian_standard_script",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/standard-script/"
+    },
+    {
+      "id": "taiwan_moe_stroke_order",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1"
+    },
+    {
+      "id": "pku_zhu_tianshu_calligraphy",
+      "url": "https://www.lib.pku.edu.cn/2xxzzfw/26xwgg/261xwlb/04cd93dbe62b4897a3366a90fa68d88a.htm"
+    }
+  ],
+  "validation": {
+    "character_occurrences": 20,
+    "unique_characters": 18,
+    "systems": 4,
+    "all_characters_have_structure_fields": true,
+    "all_characters_have_stroke_event_slots": true,
+    "stroke_geometry_complete": false,
+    "stroke_types_verified": false,
+    "whole_art_fields_present": true,
+    "machine_executable": false,
+    "review_required": [
+      "stroke inventory",
+      "stroke order",
+      "stroke geometry",
+      "character structure",
+      "whole-page layout",
+      "performance model"
+    ]
+  },
+  "global_timeline": {
+    "systems": 4,
+    "characters": 20,
+    "measure_meter": "6/4",
+    "measure_count": 4,
+    "total_quarter_note_beats": 24,
+    "sequence": "system_1 -> system_2 -> system_3 -> system_4"
+  },
+  "structure_model": {
+    "status": "per_character_analysis_required",
+    "required_fields": [
+      "component_decomposition",
+      "structural_type",
+      "component_proportions",
+      "center_of_gravity",
+      "outer_contour",
+      "internal_spacing",
+      "stroke_density",
+      "white_space_balance",
+      "baseline_and_axis",
+      "confidence",
+      "evidence_refs"
+    ],
+    "allowed_structural_types": [
+      "single_component",
+      "left_right",
+      "top_bottom",
+      "surrounding",
+      "semi_surrounding",
+      "complex_or_other",
+      "unknown"
+    ],
+    "rule": "Do not infer exact component proportions or stroke geometry from the glyph alone. Fill only after reference-backed character analysis."
+  },
+  "execution_contract": {
+    "machine_executable": false,
+    "available_now": [
+      "full poem order",
+      "character event IDs",
+      "provisional component/topology annotations",
+      "rhythmic timeline",
+      "stroke-family taxonomy",
+      "whole-page and whole-art material/performance schema"
+    ],
+    "blocking_requirements": [
+      "source-verified stroke count/order/type for each unique character",
+      "vector stroke geometry and medians with compatible license/provenance",
+      "reviewed component regions and character proportions",
+      "brush and paper calibration",
+      "human review of rhythm, page composition and artistic arc"
+    ],
+    "safe_partial_execution": "A preview can show poem sequence, musical timing, page layout and structural labels. Do not claim stroke-accurate brush simulation until stroke paths and event parameters are verified."
+  },
+  "source_reference_model": {
+    "reference_machine_score": {
+      "path": "layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.json",
+      "role": "structural_and_field_design_reference",
+      "source_status": "unreviewed user project reference; its four-character data are not copied as Li Bai stroke facts"
+    },
+    "reference_human_score": {
+      "path": "layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.pdf",
+      "role": "human_visual_notation_reference"
+    },
+    "reference_authored_package": {
+      "path": "layer2_notation/notation_instance/shu_dao_score/authored_shu_dao_score1/shu_dao_score_authored.json",
+      "role": "provenance_and_review_policy_reference"
+    }
+  },
+  "stroke_notation": {
+    "coordinate_system": {
+      "unit": "normalized_character_grid",
+      "origin": "top_left",
+      "x_axis": "right",
+      "y_axis": "down",
+      "range": [
+        0,
+        1
+      ],
+      "status": "character_specific_paths_not_yet_transcribed"
+    },
+    "families": [
+      {
+        "id": "dian",
+        "zh": "点",
+        "variants": [
+          "侧点",
+          "垂点",
+          "撇点",
+          "挑点"
+        ]
+      },
+      {
+        "id": "heng",
+        "zh": "横",
+        "variants": [
+          "长横",
+          "短横",
+          "左尖横"
+        ]
+      },
+      {
+        "id": "shu",
+        "zh": "竖",
+        "variants": [
+          "垂露竖",
+          "悬针竖",
+          "短竖"
+        ]
+      },
+      {
+        "id": "pie",
+        "zh": "撇",
+        "variants": [
+          "长撇",
+          "短撇",
+          "竖撇"
+        ]
+      },
+      {
+        "id": "na",
+        "zh": "捺",
+        "variants": [
+          "斜捺",
+          "平捺"
+        ]
+      },
+      {
+        "id": "ti",
+        "zh": "提",
+        "variants": [
+          "平提",
+          "斜提"
+        ]
+      },
+      {
+        "id": "zhe",
+        "zh": "折",
+        "variants": [
+          "横折",
+          "竖折",
+          "撇折"
+        ]
+      },
+      {
+        "id": "gou",
+        "zh": "钩",
+        "variants": [
+          "横钩",
+          "竖钩",
+          "弯钩",
+          "斜钩"
+        ]
+      },
+      {
+        "id": "compound",
+        "zh": "复合笔画",
+        "variants": [
+          "横折钩",
+          "横撇",
+          "竖弯钩",
+          "撇点"
+        ]
+      }
+    ],
+    "event_fields": [
+      "stroke_id",
+      "sequence_index",
+      "stroke_family",
+      "stroke_variant",
+      "geometry",
+      "median_path",
+      "entry",
+      "direction",
+      "pressure_intention",
+      "pace",
+      "turns",
+      "ending",
+      "ink_state",
+      "verification_status"
+    ],
+    "type_status_policy": "Stroke family and variant are null until transcribed from a traceable stroke-order dataset or verified teaching reference. Do not invent per-character stroke type sequences.",
+    "geometry_policy": "No synthetic coordinates are stored as if they were observed. Layer 3 may create a clearly labeled procedural approximation after the reference geometry is attached."
+  },
+  "art_whole": {
+    "materials": {
+      "paper": {
+        "type": "xuan_paper_teaching_simulation",
+        "texture": "moderate_fiber_texture",
+        "absorbency": "medium",
+        "status": "editorial_simulation_choice"
+      },
+      "brush": {
+        "type": "traditional_chinese_brush",
+        "size": "medium_hao_pending_calibration",
+        "tip": "round_tip",
+        "status": "generic_model_not_historical_claim"
+      },
+      "ink": {
+        "type": "carbon_ink",
+        "density": "medium_to_deep",
+        "water_ratio": "adjustable",
+        "status": "simulation_default"
+      },
+      "inkstone": {
+        "type": "inkstone_and_ink_well",
+        "status": "teaching_context"
+      }
+    },
+    "page": {
+      "format": "vertical_poem_sheet",
+      "orientation": "portrait",
+      "reading_direction": "right_to_left_columns",
+      "writing_direction": "top_to_bottom",
+      "main_text_columns": 4,
+      "characters_per_column": 5,
+      "inscription": {
+        "enabled": true,
+        "status": "optional_editorial_colophon"
+      },
+      "seal": {
+        "enabled": true,
+        "status": "optional_editorial_seal_not_generated"
+      },
+      "margins": {
+        "status": "layout_parameters_pending",
+        "top": null,
+        "bottom": null,
+        "left": null,
+        "right": null
+      },
+      "column_spacing": "balanced_with_optical_adjustment",
+      "white_space": "preserve intentional breathing space"
+    },
+    "continuous_rhythm": {
+      "time_basis": "continuous_performance_timeline",
+      "tempo_unit": "quarter_note_beats_per_minute",
+      "line_tempi": [
+        60,
+        56,
+        64,
+        52
+      ],
+      "character_duration_model": "editorial_phrase_meter_from_v0.3",
+      "inter_character_intervals": "explicit events in timeline",
+      "phrase_release": "eighth_rest_after_each_line",
+      "final_release": "longer silent release after final brush lift",
+      "micro_rhythm": "stroke durations to be assigned after stroke event transcription"
+    },
+    "performance": {
+      "gesture_style": "controlled_fluid",
+      "motion_origin": [
+        "finger",
+        "wrist",
+        "forearm",
+        "elbow",
+        "shoulder"
+      ],
+      "force_profile": "variable_controlled_semantic_profile",
+      "body_engagement": "posture_and_breath_support",
+      "breath_state": "steady_and_unforced",
+      "brush_state": [
+        "loaded",
+        "wet",
+        "moderately_drying",
+        "dry_edge"
+      ],
+      "gesture_events": [
+        "prepare",
+        "press",
+        "travel",
+        "turn",
+        "lift",
+        "reorient",
+        "reload"
+      ],
+      "status": "editorial_performance_model_pending_human_review"
+    },
+    "artistic_arc": {
+      "sequence": [
+        "quiet_scene",
+        "uncertainty_and_pause",
+        "upward_gaze_and_expansion",
+        "inward_return_and_resolution"
+      ],
+      "status": "literary_interpretation_and_editorial_choice"
+    },
+    "whole_work_quality": {
+      "energy_flow": "coherent",
+      "expressiveness": "restrained_and_reflective",
+      "momentum": "continuous_with_phrase_releases",
+      "balance": "page_level_visual_balance",
+      "status": "proposed_artistic_direction_not_historical_attribution"
+    }
+  },
+  "character_inventory": {
+    "unique_character_count": 17,
+    "occurrence_count": 20,
+    "characters": [
+      {
+        "glyph": "床",
+        "stroke_count_expected": 7,
+        "topology": "semi_surrounding",
+        "components": [
+          "广",
+          "木"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "前",
+        "stroke_count_expected": 9,
+        "topology": "complex_or_other",
+        "components": [
+          "丷",
+          "月",
+          "刂"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "明",
+        "stroke_count_expected": 8,
+        "topology": "left_right",
+        "components": [
+          "日",
+          "月"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "月",
+        "stroke_count_expected": 4,
+        "topology": "single_component",
+        "components": [
+          "月"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "光",
+        "stroke_count_expected": 6,
+        "topology": "top_bottom",
+        "components": [
+          "⺌",
+          "儿"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "疑",
+        "stroke_count_expected": 14,
+        "topology": "complex_or_other",
+        "components": [
+          "匕",
+          "矢",
+          "疋"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "是",
+        "stroke_count_expected": 9,
+        "topology": "top_bottom",
+        "components": [
+          "日",
+          "疋"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "地",
+        "stroke_count_expected": 6,
+        "topology": "left_right",
+        "components": [
+          "土",
+          "也"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "上",
+        "stroke_count_expected": 3,
+        "topology": "single_component",
+        "components": [
+          "上"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "霜",
+        "stroke_count_expected": 17,
+        "topology": "top_bottom",
+        "components": [
+          "雨",
+          "相"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "举",
+        "stroke_count_expected": 9,
+        "topology": "top_bottom",
+        "components": [
+          "兴",
+          "手"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "头",
+        "stroke_count_expected": 5,
+        "topology": "top_bottom",
+        "components": [
+          "丶",
+          "大"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "望",
+        "stroke_count_expected": 11,
+        "topology": "complex_or_other",
+        "components": [
+          "亡",
+          "月",
+          "王"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "低",
+        "stroke_count_expected": 7,
+        "topology": "left_right",
+        "components": [
+          "亻",
+          "氐"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "思",
+        "stroke_count_expected": 9,
+        "topology": "top_bottom",
+        "components": [
+          "田",
+          "心"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "故",
+        "stroke_count_expected": 9,
+        "topology": "left_right",
+        "components": [
+          "古",
+          "攵"
+        ],
+        "annotation_status": "provisional"
+      },
+      {
+        "glyph": "乡",
+        "stroke_count_expected": 3,
+        "topology": "single_component",
+        "components": [
+          "乡"
+        ],
+        "annotation_status": "provisional"
+      }
+    ]
+  }
+}
