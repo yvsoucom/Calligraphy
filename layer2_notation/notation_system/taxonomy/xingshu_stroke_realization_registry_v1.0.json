@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "xingshu_stroke_realization_registry",
+  "script": "xingshu",
+  "exemplar": {
+    "title": "蘭亭集序（神龍本系統）",
+    "author_attributed": "王羲之",
+    "date_attributed": "353 CE",
+    "witness_note": "The autograph is lost. The catalogue is scoped to the transmitted copy tradition, especially the Palace Museum-described 神龍本, and must not be represented as direct access to Wang Xizhi's original brushwork.",
+    "image_review_status": "pending_direct_image_annotation"
+  },
+  "status": "provisional_source_supported_catalogue_pending_character_level_image_review",
+  "scope": {
+    "purpose": "Reusable descriptive vocabulary for running-script stroke realization, first studied through the Lanting Xu exemplar tradition.",
+    "not_a_claim": "Not an exhaustive inventory, not a stroke-order authority, and not a reconstruction of the lost autograph.",
+    "separation": "Stroke realization, character-specific sequence, component decomposition, and brush performance are separate data dimensions.",
+    "connection_values": [
+      "inked",
+      "implied",
+      "absent",
+      "uncertain"
+    ]
+  },
+  "realizations": [
+    {
+      "id": "XING.REALIZATION.BASIC_FAMILY",
+      "name_zh": "基础笔形承续",
+      "description": "A recognizable basic stroke family remains identifiable while its form is adjusted for running-script movement.",
+      "family": "cross_script_family",
+      "script": "xingshu",
+      "review_status": "teaching_supported",
+      "evidence": [
+        "textbook_xingshu_features",
+        "palace_museum_lanting_record"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.INKED_CONNECTOR",
+      "name_zh": "实连",
+      "description": "A visible inked trace physically joins adjacent stroke movements within a character; annotate only after image inspection.",
+      "family": "connection",
+      "script": "xingshu",
+      "review_status": "teaching_supported_pending_image_annotation",
+      "evidence": [
+        "textbook_xingshu_features",
+        "palace_museum_lanting_record"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.IMPLIED_CONNECTOR",
+      "name_zh": "意连",
+      "description": "Adjacent movements are compositionally or gesturally linked without a continuous visible ink trace.",
+      "family": "connection",
+      "script": "xingshu",
+      "review_status": "teaching_supported_pending_image_annotation",
+      "evidence": [
+        "textbook_xingshu_features",
+        "palace_museum_lanting_record"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.NO_CONNECTOR",
+      "name_zh": "断开",
+      "description": "Adjacent strokes remain visibly separate; do not infer a connector from proximity alone.",
+      "family": "connection",
+      "script": "xingshu",
+      "review_status": "teaching_supported",
+      "evidence": [
+        "textbook_xingshu_features",
+        "palace_museum_lanting_record"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.ABBREVIATED_STROKE",
+      "name_zh": "省笔",
+      "description": "A conventional stroke or stroke group is condensed in a specific character form; source-specific mapping required.",
+      "family": "abbreviation",
+      "script": "xingshu",
+      "review_status": "teaching_supported_pending_character_review",
+      "evidence": [
+        "textbook_xingshu_features",
+        "palace_museum_lanting_record"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.MERGED_STROKE_GROUP",
+      "name_zh": "合并笔势",
+      "description": "Several regular-script stroke functions may be expressed through a more continuous running-script gesture; record the actual exemplar form, not an assumed count.",
+      "family": "abbreviation",
+      "script": "xingshu",
+      "review_status": "teaching_supported_pending_character_review",
+      "evidence": [
+        "textbook_xingshu_features",
+        "palace_museum_lanting_record"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.EXPOSED_ENTRY",
+      "name_zh": "露锋入笔",
+      "description": "An entry appears exposed or direct rather than concealed; use only when visible in the selected witness.",
+      "family": "brush_entry",
+      "script": "xingshu",
+      "review_status": "general_teaching_term_pending_image_review",
+      "evidence": [
+        "textbook_xingshu_features",
+        "palace_museum_lanting_record"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.CURVED_TURN",
+      "name_zh": "圆转使转",
+      "description": "A change of direction is expressed through a rounded or continuous turning movement rather than a rigid angular stop.",
+      "family": "turning",
+      "script": "xingshu",
+      "review_status": "teaching_supported_pending_image_review",
+      "evidence": [
+        "textbook_xingshu_features",
+        "palace_museum_lanting_record"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.HOOK_OR_PICK",
+      "name_zh": "钩挑收势",
+      "description": "A stroke terminates with a hook or rising/picking gesture that may prepare the next movement.",
+      "family": "termination",
+      "script": "xingshu",
+      "review_status": "teaching_supported_pending_image_review",
+      "evidence": [
+        "textbook_xingshu_features",
+        "palace_museum_lanting_record"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.DOT_TRANSITION",
+      "name_zh": "点画承接",
+      "description": "A dot-like mark participates in a transition toward another movement; do not assume it is connected unless the trace shows it.",
+      "family": "transition",
+      "script": "xingshu",
+      "review_status": "teaching_supported_pending_image_review",
+      "evidence": [
+        "textbook_xingshu_features",
+        "palace_museum_lanting_record"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.LIFT_AND_RESTART",
+      "name_zh": "提笔换势",
+      "description": "A movement is lifted and a subsequent movement begins anew, while the character may retain a sense of continuity.",
+      "family": "transition",
+      "script": "xingshu",
+      "review_status": "teaching_supported_pending_image_review",
+      "evidence": [
+        "textbook_xingshu_features",
+        "palace_museum_lanting_record"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.CONTEXTUAL_VARIANT",
+      "name_zh": "字形语境变体",
+      "description": "A familiar component or stroke family assumes a context-specific form; preserve the glyph and model context.",
+      "family": "variant",
+      "script": "xingshu",
+      "review_status": "source_observation_pending_annotation",
+      "evidence": [
+        "textbook_xingshu_features",
+        "palace_museum_lanting_record"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    }
+  ],
+  "evidence_policy": {
+    "distinguish": [
+      "general_teaching_convention",
+      "transmitted_witness_observation",
+      "editorial_analysis",
+      "simulation_inference",
+      "unknown"
+    ],
+    "rule": "Do not assign stroke order, connection state, pressure, ink or exact brush action to an individual character without inspecting a selected witness image and recording the edition/image locator."
+  },
+  "sources": [
+    {
+      "id": "textbook_xingshu_features",
+      "url": "https://v3.ykt.cbern.com.cn/65/document/f7a761c407d34224a489ce4b0df0e105/pdf.pdf",
+      "note": "Chinese senior-high school art textbook: 行书 pointillism may be reduced or connected; character parts interact through echo, balance, avoidance and density; Lanting Xu described as varied, flowing and manuscript-like."
+    },
+    {
+      "id": "palace_museum_lanting_record",
+      "url": "https://young.dpm.org.cn/en/info/1082",
+      "note": "Palace Museum youth resource: Lanting Xu attributed to Wang Xizhi, 324 characters; original lost and transmitted copies are the surviving study basis."
+    },
+    {
+      "id": "national_palace_museum_dingwu",
+      "url": "https://south.npm.gov.tw/english/ExhibitionsDetailE003110.aspx?Cond=44394d27-cc5d-42cf-bffa-a967969d4275&State=2&appname=Exhibition3113EN",
+      "note": "National Palace Museum: Lanting Xu transmitted through copies and rubbings; Dingwu edition is a major running-script witness."
+    },
+    {
+      "id": "hku_lanting_collection",
+      "url": "https://www.learning.hku.hk/ccch9051/group-24/exhibits/show/chinesecalligraphydevelopment/item/34",
+      "note": "HKU collection record: running-script work, 324 characters in 28 columns, surviving copies and rubbings."
+    }
+  ]
+}
