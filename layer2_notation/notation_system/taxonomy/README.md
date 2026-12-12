@@ -101,3 +101,48 @@ python -m unittest discover -s tests -p 'test_xingshu_taxonomy.py'
 ```
 
 Passing validation means structural consistency only. The next step is to pin a specific high-resolution witness image and annotate individual character occurrences before claiming observed forms or verified stroke sequences.
+
+
+## Detailed 草书、隶书、篆书 catalogues v1.0
+
+The first provisional detailed catalogues for the remaining scripts have been added. They share a data/validation pattern but retain independent script vocabulary and exemplar models.
+
+### 草书 — Huaisu 《自叙帖》
+
+- `caoshu_stroke_realization_registry_v1.0.json`
+- `caoshu_component_registry_v1.0.json`
+- `caoshu_exemplar_character_studies_v1.0.json`
+- `validation/caoshu_taxonomy.py`, `tests/test_caoshu_taxonomy.py`, `tools/validate_caoshu_taxonomy.py`
+
+The vocabulary includes recognized abbreviation, continuous gesture, intra-/inter-character linkage, reduced components, lift/restart, turning, ink appearance, and substyle distinctions. 章草、今草、狂草 must not be collapsed into one form system.
+
+### 隶书 — 《曹全碑》
+
+- `lishu_stroke_realization_registry_v1.0.json`
+- `lishu_component_registry_v1.0.json`
+- `lishu_exemplar_character_studies_v1.0.json`
+- `validation/lishu_taxonomy.py`, `tests/test_lishu_taxonomy.py`, `tools/validate_lishu_taxonomy.py`
+
+The vocabulary covers 蚕头/雁尾 tendencies, 波磔, horizontal expansion, vertical anchoring, angular turns, flattened structure, and rubbing evidence limits. These are not universal rules for every 隶书 school.
+
+### 篆书 — 《石鼓文》 and Qin 小篆
+
+- `zhuanshu_stroke_realization_registry_v1.0.json`
+- `zhuanshu_component_registry_v1.0.json`
+- `zhuanshu_exemplar_character_studies_v1.0.json`
+- `validation/zhuanshu_taxonomy.py`, `tests/test_zhuanshu_taxonomy.py`, `tools/validate_zhuanshu_taxonomy.py`
+
+The registry explicitly keeps 大篆/石鼓文 separate from Qin 小篆. It records even-line, rounded-turn, curvilinear and symmetry tendencies, as well as the evidence limits of carved/cast/rubbing traces.
+
+### Validation commands
+
+```bash
+python tools/validate_caoshu_taxonomy.py
+python -m unittest discover -s tests -p 'test_caoshu_taxonomy.py'
+python tools/validate_lishu_taxonomy.py
+python -m unittest discover -s tests -p 'test_lishu_taxonomy.py'
+python tools/validate_zhuanshu_taxonomy.py
+python -m unittest discover -s tests -p 'test_zhuanshu_taxonomy.py'
+```
+
+All character studies remain unresolved until aligned to an exact witness image. Structural validator success is not expert or image validation.
