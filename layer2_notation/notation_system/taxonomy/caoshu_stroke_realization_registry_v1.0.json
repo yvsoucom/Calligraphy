@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "caoshu_stroke_realization_registry",
+  "script": "caoshu",
+  "exemplar": {
+    "id": "CAO.EXEMPLAR.HUAISU.ZIXU_TIE",
+    "title": "Huaisu's 《自叙帖》 (Autobiography)",
+    "model_family": "jin_cao",
+    "scope_note": "Use the transmitted National Palace Museum-held work as the exemplar; distinguish 章草、今草、狂草 as historical/style categories rather than a single generic cursive form.",
+    "image_annotation_status": "pending_direct_image_annotation"
+  },
+  "status": "provisional_source_supported_catalogue_pending_practitioner_review",
+  "scope": {
+    "purpose": "Script-specific descriptive vocabulary for Layer 2 notation.",
+    "coverage_claim": "Initial practical catalogue; not exhaustive and not a verified character stroke inventory.",
+    "separation": "Stroke realization, character decomposition, stroke order, and brush execution remain distinct."
+  },
+  "realizations": [
+    {
+      "id": "CAO.REALIZATION.CAOFA",
+      "name_zh": "草法约定",
+      "description": "Character-specific abbreviated forms governed by learned cursive conventions; never infer by arbitrary stroke deletion.",
+      "family": "abbreviation",
+      "script": "caoshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "CAO.REALIZATION.CONTINUOUS_GESTURE",
+      "name_zh": "连续笔势",
+      "description": "A sequence of logical stroke units may be carried by a continuous brush gesture.",
+      "family": "continuity",
+      "script": "caoshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "CAO.REALIZATION.INTRA_CHAR_LINK",
+      "name_zh": "字内连带",
+      "description": "Visible or implied links between stroke units within one character.",
+      "family": "connection",
+      "script": "caoshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "CAO.REALIZATION.INTER_CHAR_LINK",
+      "name_zh": "字际连绵",
+      "description": "A continuous trace may link adjacent character occurrences; preserve textual boundaries separately.",
+      "family": "connection",
+      "script": "caoshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "CAO.REALIZATION.SYMBOLIC_ABBREVIATION",
+      "name_zh": "符号化省变",
+      "description": "A conventional cursive shorthand form represents a more complex regular form; requires recognized glyph evidence.",
+      "family": "abbreviation",
+      "script": "caoshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "CAO.REALIZATION.REDUCED_COMPONENT",
+      "name_zh": "部件省变",
+      "description": "A component is reduced or transformed under a recognized cursive convention.",
+      "family": "component_variant",
+      "script": "caoshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "CAO.REALIZATION.LIFT_RESTART",
+      "name_zh": "提笔换势",
+      "description": "A lift separates movements even where rhythm suggests continuity.",
+      "family": "transition",
+      "script": "caoshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "CAO.REALIZATION.SWEEPING_TURN",
+      "name_zh": "使转连环",
+      "description": "Turns and directional changes are expressed through continuous momentum; exact form is exemplar-specific.",
+      "family": "turning",
+      "script": "caoshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "CAO.REALIZATION.RAPID_TERMINAL",
+      "name_zh": "疾收出锋",
+      "description": "A stroke or sequence ends with a rapid terminal gesture, only if supported by visible trace.",
+      "family": "termination",
+      "script": "caoshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "CAO.REALIZATION.INK_DRYING",
+      "name_zh": "枯润递变",
+      "description": "Ink density and dryness vary across a sequence; describe visible appearance without inferring exact physical cause.",
+      "family": "ink_appearance",
+      "script": "caoshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "CAO.REALIZATION.GESTURAL_GROUP",
+      "name_zh": "连绵组势",
+      "description": "Several characters form a larger rhythmic/gestural group while remaining separately identifiable in transcription.",
+      "family": "composition",
+      "script": "caoshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "CAO.REALIZATION.SUBSTYLE_VARIANT",
+      "name_zh": "草体类型变体",
+      "description": "Record 章草、今草、狂草 or a named model before assigning a form; categories are not interchangeable.",
+      "family": "style_variant",
+      "script": "caoshu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_cursive",
+        "asian_art_scripts"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    }
+  ],
+  "evidence_policy": {
+    "categories": [
+      "general_teaching_convention",
+      "transmitted_witness_observation",
+      "editorial_analysis",
+      "simulation_inference",
+      "unknown"
+    ],
+    "rule": "Do not mark character-specific stroke order, component boundary, pressure, speed, ink cause, or physical brush action verified without a named image/witness locator and practitioner review."
+  },
+  "sources": [
+    {
+      "id": "met_chinese_calligraphy",
+      "url": "https://www.metmuseum.org/ru/essays/chinese-calligraphy"
+    },
+    {
+      "id": "smarthistory_cursive",
+      "url": "https://smarthistory.org/chinese-calligraphy-intro"
+    },
+    {
+      "id": "asian_art_scripts",
+      "url": "https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf"
+    }
+  ]
+}
