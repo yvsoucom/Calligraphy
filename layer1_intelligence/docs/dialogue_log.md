@@ -3006,3 +3006,63 @@ The tests were added but have not yet been executed in the user's local checkout
 3. Develop separate 草书, 隶书, and 篆书 inventories using script-specific evidence.
 4. Add context-sensitive component candidates only when supported.
 5. Add unknown-character registration tests per script and practitioner review before claiming validation.
+
+
+## 2026-12-12 — First Detailed 行书 Catalogue from Wang Xizhi's 《兰亭集序》
+
+**Record type:** Source-based taxonomy design and repository implementation
+
+### User request
+
+The user approved beginning detailed 行书 stroke and component taxonomy development from Wang Xizhi's 《兰亭集序》, and asked to save the discussion.
+
+### Research basis
+
+- The Chinese senior-high school art textbook *中国书画* describes 行书 pointillism as sometimes reduced or connected, and character structure as involving echo, balance, avoidance, density and variation. It identifies 《兰亭序》 as a central learning exemplar: https://v3.ykt.cbern.com.cn/65/document/f7a761c407d34224a489ce4b0df0e105/pdf.pdf
+- The Palace Museum Youth resource records the Lantingji Xu tradition and notes that the original is lost, making transmitted copies the surviving study basis: https://young.dpm.org.cn/en/info/1082
+- The National Palace Museum describes the transmission of the work through copies and rubbings, including the Dingwu witness: https://south.npm.gov.tw/english/ExhibitionsDetailE003110.aspx?Cond=44394d27-cc5d-42cf-bffa-a967969d4275&State=2&appname=Exhibition3113EN
+- The HKU collection record identifies the work as running script and records 324 characters in 28 columns: https://www.learning.hku.hk/ccch9051/group-24/exhibits/show/chinesecalligraphydevelopment/item/34
+
+### Important historical qualification
+
+The autograph is lost. The catalogue is for study of the transmitted copy/rubbing tradition, not direct observation of Wang Xizhi's original brush traces. The selected witness image and exact image locators still need to be pinned before any character-specific feature can be marked as directly observed.
+
+### Files added
+
+- `layer2_notation/notation_system/taxonomy/xingshu_stroke_realization_registry_v1.0.json`
+  - 12 reusable realization topics, including inked/implied/absent connections, abbreviation, merged movement, rounded turning, hook/pick, dot transition, and lift/restart.
+- `layer2_notation/notation_system/taxonomy/xingshu_component_registry_v1.0.json`
+  - 12 candidate component and whole-character families, including 亻、宀、木、林、山、竹、艹、水、一 and recurring 之 variants.
+- `layer2_notation/notation_system/taxonomy/xingshu_lanting_character_studies_v1.0.json`
+  - 12 separate character-occurrence study records, including repeated 之 entries.
+- `layer2_notation/notation_system/validation/xingshu_taxonomy.py`
+- `tests/test_xingshu_taxonomy.py`
+- `tools/validate_xingshu_taxonomy.py`
+- `layer1_intelligence/docs/research_decisions/2026-12-12-xingshu-lanting-taxonomy-v1.0.md`
+
+Updated `layer2_notation/notation_system/taxonomy/README.md`.
+
+### Accepted rules
+
+- Keep general teaching conventions separate from direct observation of a named witness.
+- Distinguish visible inked connectors, implied movement, absent connections, and uncertain cases.
+- Do not import Kaishu stroke order into Xingshu character records.
+- Repeated instances of 之 are separate forms, not one normalized template.
+- Do not infer pressure, speed, ink state, or physical brush trajectories from a reproduced/engraved image without evidence.
+- Layer 2 remains free of coordinates, vector paths, grids, numeric pressure and machine trajectories.
+- Candidate component records are not verified decompositions.
+
+### Validation
+
+The validator and unittest suite have been added. They have not been executed in the user's local checkout. The validator checks structural integrity only, not artistic correctness, image alignment, stroke order, or practitioner approval.
+
+Run locally:
+
+```bash
+python tools/validate_xingshu_taxonomy.py
+python -m unittest discover -s tests -p 'test_xingshu_taxonomy.py'
+```
+
+### Next step
+
+Select one accessible high-resolution image of a named witness (for example, a specified Palace Museum 神龍本 image or a specified Dingwu rubbing), record its edition and locator, then annotate each selected character occurrence. Only after that should character-specific components, connection states, and stroke sequences be promoted from unresolved/candidate to observed or verified.
