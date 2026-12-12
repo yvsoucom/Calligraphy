@@ -1,0 +1,602 @@
+{
+  "schema_id": "cwsr.calligraphy_score",
+  "schema_version": "0.2.0",
+  "score_id": "libai_jingyesi_kaishu",
+  "score_version": "0.2.0",
+  "artifact_type": "human_machine_interchange_score",
+  "status": "DRAFT_NOT_YET_STROKE_EXECUTABLE",
+  "work": {
+    "title": "静夜思",
+    "title_pinyin": "Jìng Yè Sī",
+    "title_en": "Thoughts on a Quiet Night",
+    "author": "李白",
+    "text": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+    "text_variant": "simplified_chinese",
+    "character_count": 20,
+    "text_source_status": "common_text_variant_pending_edition_selection"
+  },
+  "script": {
+    "id": "kaishu",
+    "name_zh": "楷书",
+    "learning_level": "beginner"
+  },
+  "notation": {
+    "system": "CWSR",
+    "system_version": "0.2.0",
+    "dimensions": [
+      "structure",
+      "rhythm",
+      "performance"
+    ],
+    "levels": [
+      "stroke",
+      "character",
+      "line",
+      "page",
+      "whole_work"
+    ]
+  },
+  "score_conventions": {
+    "reading_direction": "right_to_left_columns",
+    "column_direction": "top_to_bottom",
+    "one_character_per_beat_cell": true,
+    "beat_numbering": "1-based within each poetic verse",
+    "duration_unit": "relative_beat",
+    "duration_note": "Relative pedagogical timing only; not measured historical performance.",
+    "evidence_labels": [
+      "standard_teaching_knowledge",
+      "source_observation",
+      "editorial_choice",
+      "simulation_inference",
+      "unknown"
+    ]
+  },
+  "layout": {
+    "format": "single_page_vertical_four_column",
+    "columns": 4,
+    "characters_per_column": 5,
+    "layout_status": "editorial_teaching_proposal",
+    "column_order": [
+      "verse_1",
+      "verse_2",
+      "verse_3",
+      "verse_4"
+    ],
+    "column_reading_order": "right_to_left"
+  },
+  "systems": [
+    {
+      "system_id": "verse_1",
+      "system_index": 1,
+      "text": "床前明月光",
+      "phrase_boundary_after": true,
+      "phrase_duration_beats": 6,
+      "tempo_profile": "steady_moderate",
+      "cadence": "gentle_phrase_release",
+      "characters": [
+        {
+          "character_index": 1,
+          "glyph": "床",
+          "beat_index": 1,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 2,
+          "glyph": "前",
+          "beat_index": 2,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 3,
+          "glyph": "明",
+          "beat_index": 3,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 4,
+          "glyph": "月",
+          "beat_index": 4,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 5,
+          "glyph": "光",
+          "beat_index": 5,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": true
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        }
+      ]
+    },
+    {
+      "system_id": "verse_2",
+      "system_index": 2,
+      "text": "疑是地上霜",
+      "phrase_boundary_after": true,
+      "phrase_duration_beats": 6,
+      "tempo_profile": "steady_moderate",
+      "cadence": "gentle_phrase_release",
+      "characters": [
+        {
+          "character_index": 6,
+          "glyph": "疑",
+          "beat_index": 1,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 7,
+          "glyph": "是",
+          "beat_index": 2,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 8,
+          "glyph": "地",
+          "beat_index": 3,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 9,
+          "glyph": "上",
+          "beat_index": 4,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 10,
+          "glyph": "霜",
+          "beat_index": 5,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": true
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        }
+      ]
+    },
+    {
+      "system_id": "verse_3",
+      "system_index": 3,
+      "text": "举头望明月",
+      "phrase_boundary_after": true,
+      "phrase_duration_beats": 6,
+      "tempo_profile": "steady_moderate",
+      "cadence": "gentle_phrase_release",
+      "characters": [
+        {
+          "character_index": 11,
+          "glyph": "举",
+          "beat_index": 1,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 12,
+          "glyph": "头",
+          "beat_index": 2,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 13,
+          "glyph": "望",
+          "beat_index": 3,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 14,
+          "glyph": "明",
+          "beat_index": 4,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 15,
+          "glyph": "月",
+          "beat_index": 5,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": true
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        }
+      ]
+    },
+    {
+      "system_id": "verse_4",
+      "system_index": 4,
+      "text": "低头思故乡",
+      "phrase_boundary_after": true,
+      "phrase_duration_beats": 6,
+      "tempo_profile": "steady_moderate",
+      "cadence": "gentle_phrase_release",
+      "characters": [
+        {
+          "character_index": 16,
+          "glyph": "低",
+          "beat_index": 1,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 17,
+          "glyph": "头",
+          "beat_index": 2,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 18,
+          "glyph": "思",
+          "beat_index": 3,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 19,
+          "glyph": "故",
+          "beat_index": 4,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": false
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        },
+        {
+          "character_index": 20,
+          "glyph": "乡",
+          "beat_index": 5,
+          "duration_beats": 1,
+          "stroke_sequence_status": "untranscribed",
+          "stroke_events": [],
+          "structure_annotation_status": "pending",
+          "rhythm": {
+            "pace": "steady",
+            "accent": "neutral",
+            "pause_after": true
+          },
+          "performance": {
+            "brush_entry": "follow_verified_kaishu_method",
+            "pressure_intention": "controlled_light_to_medium",
+            "movement": "follow_verified_stroke_definition",
+            "ending": "stroke_specific",
+            "evidence_status": "standard_instructional_semantics_not_historical_reconstruction"
+          }
+        }
+      ]
+    }
+  ],
+  "whole_work_performance": {
+    "status": "editorial_interpretation",
+    "arc": [
+      {
+        "section": "opening",
+        "verse": 1,
+        "intent": "quiet, clear, unhurried"
+      },
+      {
+        "section": "development",
+        "verse": 2,
+        "intent": "slightly suspended and reflective"
+      },
+      {
+        "section": "focus",
+        "verse": 3,
+        "intent": "gentle expressive lift"
+      },
+      {
+        "section": "resolution",
+        "verse": 4,
+        "intent": "restrained, inward, settled cadence"
+      }
+    ],
+    "note": "Interpretive cues for this teaching score, not historical claims about Li Bai's performance."
+  },
+  "machine_execution": {
+    "status": "blocked_until_stroke_transcription_and_review",
+    "required_inputs": [
+      "verified_character_stroke_sequences",
+      "reviewed_character_structure",
+      "target_brush_model",
+      "page_coordinate_system"
+    ],
+    "layer3_mapping": "Map semantic brush actions and relative durations to device-specific geometry, pressure and timing only after target brush model is declared.",
+    "do_not_infer_from_static_images": [
+      "historical_pressure",
+      "historical_brush_angle",
+      "historical_speed",
+      "historical_pen_lift_timing",
+      "historical_trajectory"
+    ]
+  },
+  "sources": [
+    {
+      "id": "cn_moe_calligraphy_curriculum_2013",
+      "url": "https://www.moe.gov.cn/srcsite/A26/s8001/201301/t20130125_147389.html"
+    },
+    {
+      "id": "smithsonian_standard_script",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/standard-script/"
+    },
+    {
+      "id": "taiwan_moe_stroke_order",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1"
+    },
+    {
+      "id": "pku_zhu_tianshu_calligraphy",
+      "url": "https://www.lib.pku.edu.cn/2xxzzfw/26xwgg/261xwlb/04cd93dbe62b4897a3366a90fa68d88a.htm"
+    }
+  ],
+  "validation": {
+    "poem_character_count": 20,
+    "verse_count": 4,
+    "stroke_order": "not_transcribed",
+    "character_structure": "pending",
+    "expert_review": "required",
+    "machine_executable": false
+  }
+}
