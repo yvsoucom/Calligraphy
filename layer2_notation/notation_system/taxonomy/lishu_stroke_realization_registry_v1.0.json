@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "lishu_stroke_realization_registry",
+  "script": "lishu",
+  "exemplar": {
+    "id": "LI.EXEMPLAR.CAOQUAN_BEI",
+    "title": "《曹全碑》 (Cao Quan Stele, 185 CE)",
+    "model_family": "han_stele",
+    "scope_note": "The selected exemplar is a stone inscription known through its surviving stele and rubbings. Annotate the carved/rubbing trace, not an imagined live brush performance.",
+    "image_annotation_status": "pending_direct_image_annotation"
+  },
+  "status": "provisional_source_supported_catalogue_pending_practitioner_review",
+  "scope": {
+    "purpose": "Script-specific descriptive vocabulary for Layer 2 notation.",
+    "coverage_claim": "Initial practical catalogue; not exhaustive and not a verified character stroke inventory.",
+    "separation": "Stroke realization, character decomposition, stroke order, and brush execution remain distinct."
+  },
+  "realizations": [
+    {
+      "id": "LI.REALIZATION.CAN_TOU",
+      "name_zh": "蚕头式起笔",
+      "description": "A rounded or full entry commonly associated with some clerical horizontals; not mandatory on every stroke.",
+      "family": "entry",
+      "script": "lishu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "LI.REALIZATION.YAN_WEI",
+      "name_zh": "雁尾式收笔",
+      "description": "A flared or wave-like terminal on some horizontal strokes; model-specific and not universal.",
+      "family": "termination",
+      "script": "lishu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "LI.REALIZATION.FLAT_HENG",
+      "name_zh": "横势展开",
+      "description": "Horizontally expansive stroke and character organization in the selected stele tradition.",
+      "family": "stroke_family",
+      "script": "lishu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "LI.REALIZATION.VERTICAL_ANCHOR",
+      "name_zh": "竖画立势",
+      "description": "Vertical strokes provide structural anchoring; exact profile depends on character and stele.",
+      "family": "stroke_family",
+      "script": "lishu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "LI.REALIZATION.WAVE_TURN",
+      "name_zh": "波磔",
+      "description": "A wave-like or flaring treatment in selected strokes, especially horizontals; do not assign indiscriminately.",
+      "family": "stroke_variant",
+      "script": "lishu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "LI.REALIZATION.ANGULAR_TURN",
+      "name_zh": "折角",
+      "description": "A directional change with a comparatively angular appearance in the source trace.",
+      "family": "turning",
+      "script": "lishu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "LI.REALIZATION.DIAGONAL_SPREAD",
+      "name_zh": "撇捺舒展",
+      "description": "Diagonal strokes contribute to breadth and balance; annotate individual forms from the witness.",
+      "family": "stroke_family",
+      "script": "lishu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "LI.REALIZATION.STRUCTURAL_FLATTENING",
+      "name_zh": "扁方结体",
+      "description": "A broad/flattened character proportion is a tendency in many clerical models, not a rigid rule.",
+      "family": "character_structure",
+      "script": "lishu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "LI.REALIZATION.SEPARATE_STROKES",
+      "name_zh": "笔画分明",
+      "description": "Stroke units are usually visually distinguishable in the rubbing; carved joins do not prove brush continuity.",
+      "family": "segmentation",
+      "script": "lishu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "LI.REALIZATION.INK_TRACE_LIMIT",
+      "name_zh": "刻石痕迹限制",
+      "description": "A rubbing preserves carved contours and cannot by itself reveal original pressure, speed, or lift sequence.",
+      "family": "evidence_limit",
+      "script": "lishu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "LI.REALIZATION.MODEL_VARIANT",
+      "name_zh": "碑帖风格变体",
+      "description": "Record stele, period, school and rubbing edition; do not universalize Cao Quan features.",
+      "family": "style_variant",
+      "script": "lishu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "LI.REALIZATION.SPACING_RHYTHM",
+      "name_zh": "字距行气",
+      "description": "Character spacing and line rhythm must be observed at inscription level, not inferred from isolated glyphs.",
+      "family": "composition",
+      "script": "lishu",
+      "review_status": "candidate_pending_exemplar_annotation",
+      "evidence": [
+        "met_chinese_calligraphy",
+        "smarthistory_lishu",
+        "cao_quan_stele_museum"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    }
+  ],
+  "evidence_policy": {
+    "categories": [
+      "general_teaching_convention",
+      "transmitted_witness_observation",
+      "editorial_analysis",
+      "simulation_inference",
+      "unknown"
+    ],
+    "rule": "Do not mark character-specific stroke order, component boundary, pressure, speed, ink cause, or physical brush action verified without a named image/witness locator and practitioner review."
+  },
+  "sources": [
+    {
+      "id": "met_chinese_calligraphy",
+      "url": "https://www.metmuseum.org/ru/essays/chinese-calligraphy"
+    },
+    {
+      "id": "smarthistory_lishu",
+      "url": "https://smarthistory.org/chinese-calligraphy-intro"
+    },
+    {
+      "id": "cao_quan_stele_museum",
+      "url": "https://www.ctwm.org.tw/en/%E6%9D%B1%E6%BC%A2/stele-of-cao-quan"
+    }
+  ]
+}
