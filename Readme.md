@@ -192,3 +192,7 @@ Run the Layer-1 tests with:
 
 CLI example: `python -m layer1_intelligence.dialogue.cli search-dialogue "notation"`.
 The SQLite database defaults to `data/layer1_intelligence/knowledge.sqlite3` and remains local/ignored. The committed JSONL file is an explicit seed/archive, not automatic ChatGPT capture.
+
+## CWSR human score output
+
+CWSR machine-readable JSON is the authoritative score. The human PDF is compiled from that JSON as a symbol-first, music-score-like notation with separate structure, rhythm and performance lanes. Canonical glyph IDs live in `layer2_notation/notation_system/taxonomy/symbols.json`; the Draft 2020-12 score schema is `layer2_notation/notation_system/schemas/cwsr-score.schema.json`. Unknown, unspecified and unverified information remain distinct rather than being filled in by the renderer.
