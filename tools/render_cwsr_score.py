@@ -123,7 +123,7 @@ def _stroke_events(character: dict[str, Any]) -> list[dict[str, Any]]:
 
 def _event(kind: str, level: str, label: str, *, unit: str = "", rhythm: Any = None,
            performance: Any = None, structure: Any = None, evidence: Any = None,
-           note: Any = None, status: Any = None) -> dict[str, str]:
+           note: Any = None, status: Any = None, symbols: Any = None) -> dict[str, str]:
     return {
         "kind": kind,
         "level": level,
@@ -135,6 +135,7 @@ def _event(kind: str, level: str, label: str, *, unit: str = "", rhythm: Any = N
         "evidence": _clean(evidence),
         "status": _clean(status),
         "note": _clean(note),
+        "symbols": _clean(symbols),
     }
 
 
@@ -174,6 +175,12 @@ def _decorate_symbolic_events(events: list[dict[str, str]]) -> None:
     }
     for event in events:
         ids = list(delimiters.get(event["kind"], []))
+        try:
+            authored_ids = json.loads(event.get("symbols", "[]"))
+            if isinstance(authored_ids, list):
+                ids.extend(symbol_id for symbol_id in authored_ids if isinstance(symbol_id, str))
+        except (TypeError, json.JSONDecodeError):
+            pass
         source_text = " ".join(
             event.get(key, "") for key in ("rhythm", "performance", "structure")
         )
@@ -200,9 +207,9 @@ def _decorate_symbolic_events(events: list[dict[str, str]]) -> None:
             elif "unspecified" not in ids:
                 ids.append("unspecified")
 
-        event["symbol_ids"] = ids
+        event["symbol_ids"] = list(dict.fromkeys(ids))
         event["notation"] = " ".join(
-            registry[symbol_id]["glyph"] for symbol_id in ids if symbol_id in registry
+            registry[symbol_id]["glyph"] for symbol_id in event["symbol_ids"] if symbol_id in registry
         ) or "—"
 
 
@@ -229,6 +236,7 @@ def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
         evidence=_first(_mapping(art.get("artistic_arc")), "status", default=score.get("status")),
         note=_first(art, "whole_work_quality", default=""),
         status=score.get("status"),
+        symbols=_first(art, "notation_symbols", default=[]),
     ))
 
     page_numbers = list(dict.fromkeys(item["page_index"] for item in lines))
@@ -243,6 +251,7 @@ def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
             structure=_first(page_meta, "composition", "structure", default=score.get("layout")),
             evidence=_first(page_meta, "evidence_status", "status", default=score.get("status")),
             note=_first(page_meta, "white_space", "symbolic_description", default=_first(_mapping(score.get("layout")), "symbolic_description")),
+            symbols=_first(page_meta, "notation_symbols", default=[]),
         ))
 
         for line_position, item in enumerate(page_lines):
@@ -260,6 +269,7 @@ def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
                 evidence=_first(line, "evidence_status", "source_status"),
                 note=_first(line, "intention", "cadence"),
                 status=line.get("status"),
+                symbols=_first(line, "notation_symbols", default=[]),
             ))
 
             characters = line.get("characters", [])
@@ -282,10 +292,11 @@ def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
                     unit=glyph,
                     rhythm=char_rhythm,
                     performance=char_performance,
-                    structure=_first(character, "structure", "composition", "symbolic_character"),
+                    structure=_first(character, "symbolic_character", "structure", "composition"),
                     evidence=_first(character, "evidence_status", "verification_status", default=_mapping(character.get("symbolic_character")).get("evidence_token")),
                     note=_first(character, "analysis_comment", default=_mapping(character.get("structure")).get("analysis_comment")),
                     status=_first(character, "structure_annotation_status", "status"),
+                    symbols=_first(character, "notation_symbols", default=[]),
                 ))
 
                 strokes = _stroke_events(character)
@@ -311,6 +322,7 @@ def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
                         evidence=_first(stroke, "verification_status", "evidence_status", default=symbolic.get("evidence_token")),
                         note=_first(stroke, "note", "description"),
                         status=_first(stroke, "verification_status", "status"),
+                        symbols=_first(stroke, "notation_symbols", default=[]),
                     ))
 
                 events.append(_event(
@@ -338,6 +350,7 @@ def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
                         evidence=_first(gap, "evidence", "evidence_status"),
                         note=_first(gap, "note", "description", default="Inter-character interval; unspecified values remain open."),
                         status=_first(gap, "status"),
+                        symbols=_first(gap, "notation_symbols", default=[]),
                     ))
 
             declared_text = _first(line, "text", "content")
@@ -357,6 +370,7 @@ def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
                     performance=_first(cadence, "instruction"),
                     evidence=_first(cadence, "evidence", "evidence_status"),
                     note=_first(cadence, "instruction"),
+                    symbols=["cadence"],
                 ))
             events.append(_event(
                 "LINE_END", "line", f"行气结束 / LINE {line_number} END",
@@ -380,6 +394,7 @@ def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
                     evidence=_first(page_gap, "evidence", "evidence_status"),
                     note=_first(page_gap, "note", "description", default="Inter-line interval; unspecified values remain open."),
                     status=_first(page_gap, "status"),
+                    symbols=_first(page_gap, "notation_symbols", default=[]),
                 ))
 
         events.append(_event(
