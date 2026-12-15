@@ -1,6 +1,6 @@
 {
   "registry_name": "CWSR Symbol Registry",
-  "registry_version": "0.3.2",
+  "registry_version": "0.3.3",
   "notation_name": "CWSR — Calligraphy Writing Score Representation",
   "notation_version": "0.2.0",
   "status": "PROVISIONAL",
@@ -674,6 +674,88 @@
       "scope": [
         "character"
       ]
+    },
+    {
+      "id": "tempo_mark",
+      "glyph": "♩=",
+      "category": "rhythm",
+      "meaning_zh": "速度标记",
+      "meaning_en": "tempo in quarter-note beats per minute",
+      "scope": [
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "dynamic_p",
+      "glyph": "p",
+      "category": "performance",
+      "meaning_zh": "弱",
+      "meaning_en": "soft dynamic",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "dynamic_mp",
+      "glyph": "mp",
+      "category": "performance",
+      "meaning_zh": "中弱",
+      "meaning_en": "moderately soft dynamic",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "dynamic_mf",
+      "glyph": "mf",
+      "category": "performance",
+      "meaning_zh": "中强",
+      "meaning_en": "moderately strong dynamic",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "dynamic_f",
+      "glyph": "f",
+      "category": "performance",
+      "meaning_zh": "强",
+      "meaning_en": "strong dynamic",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "beat_count",
+      "glyph": "×",
+      "category": "rhythm",
+      "meaning_zh": "节拍数量",
+      "meaning_en": "number of beats or beat-duration multiplier",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
     }
   ],
   "syntax": {
@@ -690,7 +772,10 @@
     "character_scope": "⟨ ... ⟩ delimits one character; contained stroke events remain individually ordered.",
     "stroke_event": "• marks one declared stroke event. It does not encode a geometric path.",
     "epistemic": "— means not specified; ? means unknown; ※ marks unverified content. These states are not interchangeable.",
-    "line_scope": "〈 ... 〉 delimits one line."
+    "line_scope": "〈 ... 〉 delimits one line.",
+    "tempo": "♩=N gives quarter-note beats per minute; N is a numeric score parameter.",
+    "dynamic": "Standard dynamic marks p, mp, mf and f express authored performance intensity, not calibrated pressure.",
+    "beat_count": "×N gives the authored duration in beats; it does not imply a fixed wall-clock duration without tempo."
   },
   "compatibility": {
     "legacy_location": "notation.json:visual_symbols",
