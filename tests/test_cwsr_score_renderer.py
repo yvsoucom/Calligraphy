@@ -102,13 +102,17 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
             ],
         }
         events = build_event_stream(score)
-        self.assertEqual([e["kind"] for e in events if e["kind"] in (
+        boundaries = [e for e in events if e["kind"] in (
             "WHOLE_WORK_BEGIN", "PAGE_BEGIN", "LINE_BEGIN", "LINE_END",
             "PAGE_END", "WHOLE_WORK_END"
-        )], [
-            "WHOLE_WORK_BEGIN", "PAGE_BEGIN", "LINE_BEGIN", "LINE_END",
-            "PAGE_END", "WHOLE_WORK_END"
+        )]
+        self.assertEqual([e["kind"] for e in boundaries], [
+            "WHOLE_WORK_BEGIN",
+            "PAGE_BEGIN", "LINE_BEGIN", "LINE_END", "PAGE_END",
+            "PAGE_BEGIN", "LINE_BEGIN", "LINE_END", "PAGE_END",
+            "WHOLE_WORK_END",
         ])
+        self.assertEqual(boundaries[1]["rhythm"], "page_rhythm_a")
 
     def test_gap_events_preserve_authored_rhythm_and_performance(self):
         score = {
