@@ -3316,3 +3316,56 @@ The previous successful 72-test run validated the former poem-specific renderer.
 - An intermediate test run failed because the expected event-boundary sequence had not yet been updated for the newly added second page. The test expectation was corrected; the subsequent 74-test run passed.
 - [OPEN] CI validates PDF creation and artifact upload, not full visual legibility. Visual inspection of page breaks, wrapped event rows, Chinese glyphs, and the event hierarchy remains necessary.
 - [OPEN] The first Li Bai score still contains untranscribed stroke placeholders. The compiler preserves that uncertainty and does not claim those strokes are verified.
+
+
+## 2026-12-16 — Machine-readable hierarchical score is authoritative
+
+**Record type:** User decision and implementation update.
+
+### User requirement
+
+The user confirmed that the machine-readable JSON score must be updated as well as the PDF. A generic PDF renderer alone is insufficient: the notation instance itself must contain the full machine-usable hierarchy and performance information.
+
+### Accepted decision
+
+- [ACCEPTED] The JSON score is the authoritative CWSR notation instance.
+- [ACCEPTED] The PDF is a human-readable compilation of that JSON; it must not become an independent source of notation or contain authored information absent from the JSON.
+- [ACCEPTED] The score explicitly represents whole work, page, line, character, stroke and gap levels.
+- [ACCEPTED] Structure, rhythm and performance are dimensions at every hierarchy level.
+- [ACCEPTED] Inter-character and inter-line gaps are first-class score events, not merely visual whitespace.
+- [ACCEPTED] Unknown information remains explicitly unspecified; neither the PDF compiler nor Layer 3 may silently invent duration, spacing, brush gesture, stroke order or historical facts.
+- [ACCEPTED] Parent-level intentions contextualize child-level performance; child-level details may refine but must not silently contradict parent intent.
+
+### Repository changes on `research/three-layer-agi`
+
+1. Updated `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json` to schema/score version **0.6.0** (the existing filename is retained for compatibility).
+   - Added `performance_hierarchy` describing the authoritative nested levels, dimension coverage, gap semantics and inheritance.
+   - Whole-work data continues to reference the existing `art_whole` and `whole_work_performance` material.
+   - Added explicit page-level rhythm and performance fields, both marked unspecified because no independent page-level values have been authored.
+   - Added explicit rhythm and performance objects to all four line/system records, grounded in their existing meter, tempo, cadence and editorial phase intentions.
+   - Retained existing character-level structure, rhythm and performance annotations.
+   - Added explicit rhythm/performance unknown states to all **153** stroke placeholders; they remain untranscribed and unverified.
+   - Added **16** explicit inter-character gap records. Their rhythm, performance and spacing remain unspecified.
+   - Added **3** explicit inter-line gap records. Existing phrase-release/cadence values are preserved where already authored; visual spacing remains unspecified.
+   - The score continues to use `systems[]` for compatibility; each system represents a line in the current compiler.
+
+2. Updated `layer2_notation/notation_system/notation.json` with a normative `score_instance_contract`: machine JSON is authoritative; hierarchy levels and dimensions must be represented; gaps are explicit; unknown values remain explicit; evidence and inheritance are preserved.
+
+3. Extended `tests/test_cwsr_score_renderer.py` with checks for the score version, five-level hierarchy, page/line/character/stroke rhythm and performance fields, 16 character gaps, 3 line gaps, and unspecified values.
+
+4. Updated `layer2_notation/notation_instance/README_cwsr_score_renderer.md` and this research decision record to document the JSON-first contract.
+
+### Validation status
+
+- [IMPLEMENTED] Machine-readable score updated to 0.6.0.
+- [IMPLEMENTED] Normative notation contract updated.
+- [IMPLEMENTED] Focused JSON hierarchy/gap tests added.
+- [OPEN] The newly updated score and tests have not yet been run in CI. The previous 74-test success predates these changes and is not evidence for this update.
+- [OPEN] Regenerate and visually inspect the PDF from score 0.6.0, including page/line/gap events, wrapped content, CJK glyphs and pagination.
+- [OPEN] Add a second non-poem / non-Kaishu score fixture.
+- [OPEN] Formalize the contract in a JSON Schema and add strict score-instance validation.
+- [OPEN] The 153 stroke entries are still placeholders, not verified stroke transcriptions.
+
+### Branch protection
+
+All changes above were made on `research/three-layer-agi`. No changes were made to `master`; no merge or force update was performed.
