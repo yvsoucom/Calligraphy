@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-16  
 **Branch:** `research/three-layer-agi`  
-**Status:** Accepted direction; generic compiler implementation added, runtime CI validation pending.
+**Status:** Accepted direction; generic compiler and first explicit hierarchical machine-score update implemented. New JSON hierarchy tests added; CI validation pending.
 
 ## User decision
 
@@ -71,3 +71,29 @@ The first implementation accepts current CWSR `systems[]` score instances, gener
 - Inspect generated PDF pagination, Chinese glyphs, event order, row readability, long metadata wrapping and gap rows.
 - Add a second non-poem / non-Kaishu score fixture to ensure generality across work types and scripts.
 - Extend score-instance validation so gap events and all hierarchy-level rhythm/performance fields can be authored explicitly rather than relying only on renderer fallback placeholders.
+
+## Follow-up decision — machine JSON is authoritative
+
+The user explicitly confirmed that the machine-readable JSON must be updated alongside the PDF. The PDF alone is not a complete deliverable.
+
+The Li Bai score instance was updated to schema/score version **0.6.0** (existing filename retained for compatibility). It now includes a `performance_hierarchy` contract and explicit page, line, character, stroke and gap performance data:
+
+- Whole-work structure/rhythm/performance point to the existing `art_whole` and `whole_work_performance` descriptions.
+- Page composition is linked to the existing qualitative layout. Independent page rhythm and performance are present but explicitly `unspecified`.
+- Each of the four lines has explicit rhythm and performance objects based on its existing meter, tempo, cadence and editorial phase intention.
+- Character-level structure/rhythm/performance annotations are retained.
+- Each of the 153 stroke placeholders has explicit rhythm and performance objects marked unknown; all remain untranscribed/unverified.
+- 16 inter-character gaps are now explicit, each with rhythm, performance and spacing marked unspecified.
+- 3 inter-line gaps are explicit. Existing phrase-release/cadence information is retained where already authored; visual spacing remains unspecified.
+
+The generic compiler already consumes page/line/character/stroke/gap fields and derives the ordered event stream. The score still uses its existing `systems[]` input representation for compatibility; each system is treated as a line. The PDF remains generated from this same JSON.
+
+The notation specification now contains a `score_instance_contract` declaring JSON as authoritative and requiring explicit hierarchy, dimensions, gaps, evidence and inheritance semantics. Tests now check the score version, hierarchy coverage, all-level fields, explicit gap counts and preservation of unknown values.
+
+### Remaining work
+
+- Run CI after these machine-score and test updates; do not treat the earlier 74-test run as validation of this update.
+- Verify the PDF generated from score version 0.6.0 and visually inspect its hierarchy, page-level unspecified fields, gap events and wrapped rows.
+- Add a second non-poem / non-Kaishu fixture.
+- Consider introducing a formal JSON Schema for the hierarchical score contract and a validator that rejects missing hierarchy/gap states or contradictions.
+- Keep all untranscribed stroke placeholders unverified until source-backed transcription is completed.
