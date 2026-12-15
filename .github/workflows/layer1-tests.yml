@@ -28,3 +28,15 @@ jobs:
           path: layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf
           if-no-files-found: error
           retention-days: 30
+      - name: Render Lishu practice score PDF with generic CWSR compiler
+        run: >-
+          python -m tools.render_cwsr_score
+          --score layer2_notation/notation_instance/instances/practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json
+          --output layer2_notation/notation_instance/output/scores/practice_tiandixuanhuang_lishu_symbolic_score_v0.1.pdf
+      - name: Upload Lishu practice score PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: cwsr-symbolic-score-lishu-practice-v0.1
+          path: layer2_notation/notation_instance/output/scores/practice_tiandixuanhuang_lishu_symbolic_score_v0.1.pdf
+          if-no-files-found: error
+          retention-days: 30
