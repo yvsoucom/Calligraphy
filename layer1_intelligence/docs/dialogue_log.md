@@ -3593,3 +3593,12 @@ The current transcription identifies the standard's five primary stroke features
 - [OPEN] Detailed subordinate stroke names and calligraphic brush-performance attributes are not yet fully transcribed.
 - [OPEN] CI result for the current update and final PDF visual inspection are pending.
 - [ACCEPTED] Continue only on `research/three-layer-agi`; do not modify `master`.
+
+### CI result update — 2026-12-16
+
+- [PASSED] GitHub Actions run **49622880612** on commit `51a55e41bde12aa2b569cc2cd421b2a5287f2cec`.
+- [PASSED] Complete unittest suite: **82 tests**.
+- [PASSED] Li Bai Kaishu symbol-first PDF rendered and uploaded.
+- [PASSED] Lishu practice symbol-first PDF rendered and uploaded.
+- Artifacts: [Li Bai PDF](https://github.com/yvsoucom/Calligraphy/actions/runs/49622880612/artifacts/16919321900) and [Lishu practice PDF](https://github.com/yvsoucom/Calligraphy/actions/runs/49622880612/artifacts/16919127056).
+- The successful workflow verifies JSON/schema validation, the new character-level sequence consistency test, and PDF generation. It does not replace visual inspection of the PDF pages; visual inspection remains open.
