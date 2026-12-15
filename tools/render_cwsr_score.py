@@ -17,6 +17,10 @@ from pathlib import Path
 from typing import Any, Iterable
 
 CJK_FONT = "STSong-Light"
+SYMBOL_FONT = "CWSR-NotoSymbols2"
+LATIN_FALLBACK_FONT = "CWSR-DejaVuSans"
+SYMBOL_FONT_PATH = Path("/usr/share/fonts/truetype/noto/NotoSansSymbols2-Regular.ttf")
+LATIN_FALLBACK_FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 SYMBOL_REGISTRY = Path(__file__).resolve().parents[1] / "layer2_notation/notation_system/taxonomy/symbols.json"
 DEFAULT_SCORE = Path(
     "layer2_notation/notation_instance/instances/"
@@ -504,6 +508,51 @@ def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
     return events
 
 
+def _register_render_fonts(pdfmetrics: Any, UnicodeCIDFont: Any, TTFont: Any) -> None:
+    """Register CJK and Unicode-symbol fonts when available in the runtime."""
+    _register_render_fonts(pdfmetrics, UnicodeCIDFont, TTFont)
+    if SYMBOL_FONT_PATH.exists():
+        pdfmetrics.registerFont(TTFont(SYMBOL_FONT, str(SYMBOL_FONT_PATH)))
+    if LATIN_FALLBACK_FONT_PATH.exists():
+        pdfmetrics.registerFont(TTFont(LATIN_FALLBACK_FONT, str(LATIN_FALLBACK_FONT_PATH)))
+
+
+def _is_cjk_character(character: str) -> bool:
+    codepoint = ord(character)
+    return (0x2E80 <= codepoint <= 0x9FFF or 0xF900 <= codepoint <= 0xFAFF
+            or 0x20000 <= codepoint <= 0x3134F or 0x3000 <= codepoint <= 0x303F)
+
+
+def _font_for_character(character: str, pdfmetrics: Any) -> str:
+    """Choose a font with coverage for this character instead of emitting tofu."""
+    if _is_cjk_character(character):
+        return CJK_FONT
+    for font_name in (SYMBOL_FONT, LATIN_FALLBACK_FONT):
+        try:
+            font = pdfmetrics.getFont(font_name)
+            if ord(character) in font.face.charToGlyph:
+                return font_name
+        except (KeyError, AttributeError):
+            continue
+    return "Helvetica"
+
+
+def _draw_mixed_text(pdf: Any, x: float, y: float, value: str, size: float, pdfmetrics: Any) -> None:
+    """Draw mixed CJK, Latin and notation glyphs with coverage-aware fonts."""
+    runs: list[tuple[str, str]] = []
+    for character in str(value):
+        font_name = _font_for_character(character, pdfmetrics)
+        if runs and runs[-1][0] == font_name:
+            runs[-1] = (font_name, runs[-1][1] + character)
+        else:
+            runs.append((font_name, character))
+    cursor = x
+    for font_name, run in runs:
+        pdf.setFont(font_name, size)
+        pdf.drawString(cursor, y, run)
+        cursor += pdfmetrics.stringWidth(run, font_name, size)
+
+
 def render_pdf(score_path: Path, output_path: Path) -> Path:
     """Render a multi-page hierarchical score; one row per stroke event."""
     try:
@@ -511,6 +560,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
         from reportlab.lib.pagesizes import A4, landscape
         from reportlab.pdfbase import pdfmetrics
         from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+        from reportlab.pdfbase.ttfonts import TTFont
         from reportlab.pdfgen import canvas
     except ImportError as exc:
         raise RuntimeError("PDF generation requires ReportLab: pip install reportlab") from exc
@@ -549,18 +599,13 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
     bottom = 34
 
     def draw_header(page_number: int) -> float:
-        pdf.setFont(CJK_FONT, 13)
-        pdf.drawString(margin, page_height - 27, f"{title}  |  CWSR")
-        pdf.setFont("Helvetica", 7)
-        pdf.drawString(
-            margin, page_height - 42,
-            f"Script: {script} | Score: {score_version} | Notation: {notation_version} | Page {page_number}",
-        )
-        pdf.setFont(CJK_FONT, 7)
-        pdf.drawString(
-            margin, page_height - 53,
-            "⟦WORK⟧  【PAGE】  〈LINE〉  ⟨CHARACTER⟩  •STROKE   — UNSPECIFIED   ? UNKNOWN   ※ UNVERIFIED",
-        )
+        _draw_mixed_text(pdf, margin, page_height - 27, f"{title}  |  CWSR", 13, pdfmetrics)
+        _draw_mixed_text(pdf, margin, page_height - 42,
+                         f"Script: {script} | Score: {score_version} | Notation: {notation_version} | Page {page_number}",
+                         7, pdfmetrics)
+        _draw_mixed_text(pdf, margin, page_height - 53,
+                         "⟦WORK⟧  【PAGE】  〈LINE〉  ⟨CHARACTER⟩  •STROKE   — UNSPECIFIED   ? UNKNOWN   ※ UNVERIFIED",
+                         7, pdfmetrics)
         pdf.setStrokeColor(colors.grey)
         pdf.line(margin, page_height - 60, page_width - margin, page_height - 60)
         top = page_height - header_height - 8
@@ -630,8 +675,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
     pdf.showPage()
     page_number += 1
     y = draw_header(page_number)
-    pdf.setFont(CJK_FONT, 11)
-    pdf.drawString(margin, y - 4, "CWSR SYMBOL KEY")
+    _draw_mixed_text(pdf, margin, y - 4, "CWSR SYMBOL KEY", 11, pdfmetrics)
     y -= 28
     legend_ids = [
         "group_open", "group_close", "page_open", "page_close",
@@ -650,10 +694,8 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
             continue
         glyph = item["glyph"]
         meaning = item.get("meaning_zh", "") + " / " + item.get("meaning_en", "")
-        pdf.setFont(CJK_FONT, 10)
-        pdf.drawString(margin + 8, y, glyph)
-        pdf.setFont(CJK_FONT, 7)
-        pdf.drawString(margin + 48, y, f"{symbol_id}: {meaning}")
+        _draw_mixed_text(pdf, margin + 8, y, glyph, 10, pdfmetrics)
+        _draw_mixed_text(pdf, margin + 48, y, f"{symbol_id}: {meaning}", 7, pdfmetrics)
         y -= 15
         if y < bottom + 20:
             pdf.showPage()
