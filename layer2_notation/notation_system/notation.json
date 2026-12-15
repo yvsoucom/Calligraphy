@@ -377,6 +377,31 @@
         "id": "line_close",
         "glyph": "〉",
         "meaning": "end line scope"
+      },
+      {
+        "id": "components",
+        "glyph": "⊞",
+        "meaning": "character composed of multiple structural components"
+      },
+      {
+        "id": "left_right",
+        "glyph": "↔",
+        "meaning": "left-right character structure"
+      },
+      {
+        "id": "top_bottom",
+        "glyph": "↕",
+        "meaning": "top-bottom character structure"
+      },
+      {
+        "id": "single_component",
+        "glyph": "○",
+        "meaning": "single-component character structure"
+      },
+      {
+        "id": "semi_surrounding",
+        "glyph": "⊏",
+        "meaning": "semi-surrounding character structure"
       }
     ]
   },
@@ -469,7 +494,7 @@
   },
   "symbol_registry": {
     "path": "taxonomy/symbols.json",
-    "version": "0.3.1",
+    "version": "0.3.2",
     "status": "PROVISIONAL",
     "description": "Canonical semantic symbol IDs and glyphs for structure, rhythm, performance, and multi-scale composition."
   },
@@ -570,7 +595,14 @@
         "unverified": "※"
       },
       "gap_symbols": "Use pause/cadence glyphs only when supported by authored score data; use — when gap timing/performance/spacing is unspecified.",
-      "rule": "Do not invent semantic glyphs from prose by guesswork. Every rendered glyph must resolve to a stable symbol ID in the canonical symbol registry."
+      "rule": "Do not invent semantic glyphs from prose by guesswork. Every rendered glyph must resolve to a stable symbol ID in the canonical symbol registry.",
+      "character_structure_symbols": [
+        "components",
+        "left_right",
+        "top_bottom",
+        "single_component",
+        "semi_surrounding"
+      ]
     }
   }
 }
