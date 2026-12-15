@@ -3465,3 +3465,15 @@ CI results:
 ### Branch protection
 
 All changes were made on `research/three-layer-agi`. No changes were made to `master`.
+
+
+### Final verification after saving this dialogue entry
+
+- Workflow run **49619048550** completed successfully after the dialogue-log update.
+- **81 tests passed**.
+- Both PDF generation and artifact upload steps passed for Li Bai Kaishu and the Lishu practice score.
+- Current artifacts:
+  - Li Bai Kaishu PDF: artifact **16916867483**, `cwsr-symbolic-score-libai-jingyesi-v0.6`.
+  - Lishu practice PDF: artifact **16917782824**, `cwsr-symbolic-score-lishu-practice-v0.1`.
+- Run URL: https://github.com/yvsoucom/Calligraphy/actions/runs/49619048550
+- Visual inspection of the downloaded PDF pages is still open; successful generation and upload are not equivalent to visual approval.
