@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License. -->
+
 # Notation Authoring Reference Sources
 
 This directory holds source material used by Layer 1 notation-authoring agents. It separates general calligraphic knowledge from individual historical exemplars.
