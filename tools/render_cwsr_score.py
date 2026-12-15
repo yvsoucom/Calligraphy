@@ -1,0 +1,453 @@
+# Copyright (c) 2025-2026 Lican Huang
+# Licensed under the MIT License.
+# See the LICENSE file in the project root for details.
+"""Compile any CWSR JSON score into a hierarchical, stroke-row PDF score.
+
+The compiler preserves the hierarchy:
+whole work -> page -> line -> character -> stroke,
+with explicit character/line gaps and begin/end events. Missing score data is
+shown as unspecified; it is never silently invented.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any, Iterable
+
+CJK_FONT = "STSong-Light"
+DEFAULT_SCORE = Path(
+    "layer2_notation/notation_instance/instances/"
+    "libai_jingyesi_kaishu_symbolic_score_v0.5.json"
+)
+
+
+def _mapping(value: Any) -> dict[str, Any]:
+    return value if isinstance(value, dict) else {}
+
+
+def _first(mapping: dict[str, Any], *keys: str, default: Any = None) -> Any:
+    for key in keys:
+        if key in mapping and mapping[key] is not None:
+            return mapping[key]
+    return default
+
+
+def _clean(value: Any) -> str:
+    if value is None:
+        return "unspecified"
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    if isinstance(value, (dict, list)):
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    text = str(value).strip()
+    return text if text else "unspecified"
+
+
+def _compact(mapping: Any, keys: Iterable[str]) -> str:
+    obj = _mapping(mapping)
+    parts = [f"{key}={_clean(obj[key])}" for key in keys if key in obj and obj[key] is not None]
+    return "; ".join(parts) if parts else "unspecified"
+
+
+def _normalise_lines(score: dict[str, Any]) -> list[dict[str, Any]]:
+    """Accept the current systems form and a generic pages/lines form."""
+    pages = score.get("pages")
+    if isinstance(pages, list) and pages:
+        result = []
+        for page_index, page_value in enumerate(pages, start=1):
+            page = _mapping(page_value)
+            lines = page.get("lines", [])
+            if not isinstance(lines, list):
+                raise ValueError(f"Page {page_index} lines must be a list.")
+            for line_index, line_value in enumerate(lines, start=1):
+                line = _mapping(line_value)
+                result.append({
+                    "page_index": page.get("page_index", page_index),
+                    "page": page,
+                    "line_index": line.get("line_index", line_index),
+                    "line": line,
+                })
+        return result
+
+    systems = score.get("systems")
+    if isinstance(systems, list) and systems:
+        return [
+            {
+                "page_index": 1,
+                "page": _mapping(score.get("page") or _mapping(score.get("art_whole")).get("page")),
+                "line_index": _first(_mapping(line), "line_index", "system_index", default=index),
+                "line": _mapping(line),
+            }
+            for index, line in enumerate(systems, start=1)
+        ]
+
+    lines = score.get("lines")
+    if isinstance(lines, list) and lines:
+        return [
+            {
+                "page_index": 1,
+                "page": _mapping(score.get("page")),
+                "line_index": _first(_mapping(line), "line_index", default=index),
+                "line": _mapping(line),
+            }
+            for index, line in enumerate(lines, start=1)
+        ]
+    raise ValueError("CWSR score must contain a non-empty pages[].lines[], lines[], or systems[] list.")
+
+
+def _stroke_events(character: dict[str, Any]) -> list[dict[str, Any]]:
+    plan = _mapping(character.get("stroke_plan"))
+    events = plan.get("stroke_events")
+    if not isinstance(events, list) or not events:
+        events = character.get("stroke_events")
+    if isinstance(events, list) and events:
+        return [_mapping(item) for item in events]
+
+    # Preserve a declared count as visibly unverified placeholders. This is a
+    # score transcription gap, not an assertion that the count is verified.
+    count = plan.get("stroke_count_expected")
+    if isinstance(count, int) and count > 0:
+        return [
+            {
+                "stroke_id": f'{character.get("event_id", character.get("glyph", "char"))}_s{n}',
+                "sequence_index": n,
+                "verification_status": "untranscribed_placeholder",
+            }
+            for n in range(1, count + 1)
+        ]
+    return []
+
+
+def _event(kind: str, level: str, label: str, *, unit: str = "", rhythm: Any = None,
+           performance: Any = None, structure: Any = None, evidence: Any = None,
+           note: Any = None, status: Any = None) -> dict[str, str]:
+    return {
+        "kind": kind,
+        "level": level,
+        "label": label,
+        "unit": unit,
+        "rhythm": _clean(rhythm),
+        "performance": _clean(performance),
+        "structure": _clean(structure),
+        "evidence": _clean(evidence),
+        "status": _clean(status),
+        "note": _clean(note),
+    }
+
+
+def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
+    """Expand a CWSR score into a nested, ordered event stream."""
+    if not isinstance(score, dict):
+        raise ValueError("Score root must be a JSON object.")
+
+    work = _mapping(score.get("work"))
+    art = _mapping(score.get("art_whole"))
+    whole_performance = _mapping(score.get("whole_work_performance"))
+    page_default = _mapping(art.get("page") or score.get("page"))
+    whole_rhythm = _mapping(art.get("continuous_rhythm"))
+    whole_action = _mapping(art.get("performance"))
+    lines = _normalise_lines(score)
+
+    events: list[dict[str, str]] = []
+    events.append(_event(
+        "WHOLE_WORK_BEGIN", "whole_work", "全篇开始 / WHOLE WORK BEGIN",
+        unit=_first(work, "title", default=score.get("score_id", "untitled")),
+        rhythm=whole_rhythm,
+        performance=whole_action or whole_performance,
+        structure=_mapping(art.get("artistic_arc")) or _mapping(score.get("structure")),
+        evidence=_first(_mapping(art.get("artistic_arc")), "status", default=score.get("status")),
+        note=_first(art, "whole_work_quality", default=""),
+        status=score.get("status"),
+    ))
+
+    page_numbers = list(dict.fromkeys(item["page_index"] for item in lines))
+    for page_position, page_number in enumerate(page_numbers):
+        page_lines = [item for item in lines if item["page_index"] == page_number]
+        page_meta = _mapping(page_lines[0]["page"]) or page_default
+        events.append(_event(
+            "PAGE_BEGIN", "page", f"章法开始 / PAGE {page_number} BEGIN",
+            unit=_first(page_meta, "format", default=_first(_mapping(score.get("layout")), "format")),
+            rhythm=_first(page_meta, "rhythm", "page_rhythm", default=_first(art, "page_rhythm")),
+            performance=_first(page_meta, "performance", "page_performance", default=_first(art, "page_performance")),
+            structure=_first(page_meta, "composition", "structure", default=score.get("layout")),
+            evidence=_first(page_meta, "evidence_status", "status", default=score.get("status")),
+            note=_first(page_meta, "white_space", "symbolic_description", default=_first(_mapping(score.get("layout")), "symbolic_description")),
+        ))
+
+        for line_position, item in enumerate(page_lines):
+            line = item["line"]
+            line_number = item["line_index"]
+            line_text = _first(line, "text", "content", default="")
+            line_rhythm = _first(line, "rhythm", "symbolic_line")
+            line_performance = _first(line, "performance", "performance_plan")
+            events.append(_event(
+                "LINE_BEGIN", "line", f"行气开始 / LINE {line_number} BEGIN",
+                unit=line_text,
+                rhythm=_first(line, "rhythm", "tempo_profile", "phrase_duration_beats"),
+                performance=line_performance,
+                structure=_first(line, "structure", "symbolic_line"),
+                evidence=_first(line, "evidence_status", "source_status"),
+                note=_first(line, "intention", "cadence"),
+                status=line.get("status"),
+            ))
+
+            characters = line.get("characters", [])
+            if not isinstance(characters, list):
+                raise ValueError(f"Line {line_number} characters must be a list.")
+            glyphs: list[str] = []
+            for char_position, char_value in enumerate(characters):
+                character = _mapping(char_value)
+                glyph = _first(character, "glyph", "character", "text")
+                if not isinstance(glyph, str) or len(glyph) != 1:
+                    raise ValueError(
+                        f"Line {line_number}, character {char_position + 1} must have one glyph."
+                    )
+                glyphs.append(glyph)
+                char_index = _first(character, "global_character_index", "character_index", default=char_position + 1)
+                char_rhythm = _first(character, "rhythm", "rhythmic_value")
+                char_performance = _first(character, "performance", "performance_plan")
+                events.append(_event(
+                    "CHARACTER_BEGIN", "character", f"字开始 / CHARACTER {char_index} BEGIN",
+                    unit=glyph,
+                    rhythm=char_rhythm,
+                    performance=char_performance,
+                    structure=_first(character, "structure", "composition", "symbolic_character"),
+                    evidence=_first(character, "evidence_status", "verification_status", default=_mapping(character.get("symbolic_character")).get("evidence_token")),
+                    note=_first(character, "analysis_comment", default=_mapping(character.get("structure")).get("analysis_comment")),
+                    status=_first(character, "structure_annotation_status", "status"),
+                ))
+
+                strokes = _stroke_events(character)
+                for stroke_position, stroke in enumerate(strokes, start=1):
+                    symbolic = _mapping(stroke.get("symbolic_stroke"))
+                    stroke_number = _first(stroke, "sequence_index", "stroke_index", default=stroke_position)
+                    stroke_label = _first(stroke, "stroke_family", "stroke_type", "family", default="stroke type untranscribed")
+                    stroke_variant = _first(stroke, "stroke_variant", "variant")
+                    stroke_tokens = _compact(symbolic, (
+                        "family_token", "variant_token", "method_tokens",
+                        "pressure_token", "ink_token", "evidence_token",
+                    ))
+                    stroke_performance = _compact(stroke, (
+                        "entry", "direction", "pressure_intention", "pace",
+                        "turns", "ending", "ink_state", "method",
+                    ))
+                    events.append(_event(
+                        "STROKE", "stroke", f"笔画 / STROKE {stroke_number}",
+                        unit=f'{stroke_label}; variant={_clean(stroke_variant)}',
+                        rhythm=_compact(stroke, ("duration_beats", "rhythmic_value", "pace", "tempo")),
+                        performance=stroke_performance,
+                        structure=stroke_tokens,
+                        evidence=_first(stroke, "verification_status", "evidence_status", default=symbolic.get("evidence_token")),
+                        note=_first(stroke, "note", "description"),
+                        status=_first(stroke, "verification_status", "status"),
+                    ))
+
+                events.append(_event(
+                    "CHARACTER_END", "character", f"字结束 / CHARACTER {char_index} END",
+                    unit=glyph,
+                    rhythm=_first(character, "ending_rhythm", default=_mapping(character.get("rhythm")).get("pause_after")),
+                    performance=_first(character, "ending_performance", default=_mapping(character.get("performance")).get("ending")),
+                    structure=_first(character, "closing_structure"),
+                    evidence=_first(character, "evidence_status", "verification_status"),
+                    note=_first(character, "ending_note"),
+                ))
+
+                if char_position < len(characters) - 1:
+                    gap = _mapping(_first(character, "gap_after", "inter_character_gap", default={}))
+                    char_rhythm_obj = _mapping(character.get("rhythm"))
+                    gap_rhythm = _first(gap, "rhythm", "duration", "pause", default=_first(char_rhythm_obj, "pause_type", "pause_after"))
+                    gap_performance = _first(gap, "performance", "gesture", default=_first(character, "gap_performance"))
+                    gap_structure = _first(gap, "spacing", "visual_relation", default=_first(character, "spacing_after"))
+                    events.append(_event(
+                        "CHARACTER_GAP", "line", f"字间留白 / GAP AFTER {glyph}",
+                        unit=f'{glyph} -> { _first(_mapping(characters[char_position + 1]), "glyph", "character", default="?") }',
+                        rhythm=gap_rhythm,
+                        performance=gap_performance,
+                        structure=gap_structure,
+                        evidence=_first(gap, "evidence", "evidence_status"),
+                        note=_first(gap, "note", "description", default="Inter-character interval; unspecified values remain open."),
+                        status=_first(gap, "status"),
+                    ))
+
+            declared_text = _first(line, "text", "content")
+            if declared_text:
+                expected = "".join(ch for ch in str(declared_text) if not ch.isspace() and ch not in "，。！？；：、,.!?;:")
+                if "".join(glyphs) != expected:
+                    raise ValueError(
+                        f"Line {line_number} character sequence does not match its declared text."
+                    )
+
+            cadence = _mapping(line.get("cadence_event"))
+            if cadence:
+                events.append(_event(
+                    "LINE_CADENCE", "line", "行末节奏 / LINE CADENCE",
+                    unit=_first(cadence, "notation", "event_id"),
+                    rhythm=_compact(cadence, ("start_beat", "duration_beats", "notation")),
+                    performance=_first(cadence, "instruction"),
+                    evidence=_first(cadence, "evidence", "evidence_status"),
+                    note=_first(cadence, "instruction"),
+                ))
+            events.append(_event(
+                "LINE_END", "line", f"行气结束 / LINE {line_number} END",
+                unit=line_text,
+                rhythm=_first(line, "ending_rhythm", "cadence"),
+                performance=_first(line, "ending_performance"),
+                structure=_first(line, "ending_structure"),
+                evidence=_first(line, "evidence_status", "source_status"),
+                note=_first(line, "ending_note", "cadence"),
+            ))
+
+            if line_position < len(page_lines) - 1:
+                next_line = page_lines[line_position + 1]["line"]
+                page_gap = _mapping(_first(line, "gap_after", "inter_line_gap", default={}))
+                events.append(_event(
+                    "LINE_GAP", "page", f"行间布白 / GAP AFTER LINE {line_number}",
+                    unit=f'line {line_number} -> line {page_lines[line_position + 1]["line_index"]}',
+                    rhythm=_first(page_gap, "rhythm", "duration", "pause"),
+                    performance=_first(page_gap, "performance", "gesture"),
+                    structure=_first(page_gap, "spacing", "visual_relation", default=_first(line, "spacing_after")),
+                    evidence=_first(page_gap, "evidence", "evidence_status"),
+                    note=_first(page_gap, "note", "description", default="Inter-line interval; unspecified values remain open."),
+                    status=_first(page_gap, "status"),
+                ))
+
+        events.append(_event(
+            "PAGE_END", "page", f"章法结束 / PAGE {page_number} END",
+            rhythm=_first(page_meta, "ending_rhythm"),
+            performance=_first(page_meta, "ending_performance"),
+            structure=_first(page_meta, "ending_structure"),
+            evidence=_first(page_meta, "evidence_status", "status"),
+            note=_first(page_meta, "ending_note"),
+        ))
+
+    events.append(_event(
+        "WHOLE_WORK_END", "whole_work", "全篇结束 / WHOLE WORK END",
+        rhythm=_first(whole_performance, "ending_rhythm", default=_first(whole_rhythm, "final_release")),
+        performance=_first(whole_performance, "ending_performance", default=_first(whole_action, "ending")),
+        structure=_first(art, "whole_work_quality", "artistic_arc"),
+        evidence=_first(art, "artistic_arc"),
+        note=_first(whole_performance, "end_condition", default=_first(whole_rhythm, "final_release")),
+    ))
+    return events
+
+
+def render_pdf(score_path: Path, output_path: Path) -> Path:
+    """Render a multi-page hierarchical score; one row per stroke event."""
+    try:
+        from reportlab.lib import colors
+        from reportlab.lib.pagesizes import A4, landscape
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+        from reportlab.pdfgen import canvas
+    except ImportError as exc:
+        raise RuntimeError("PDF generation requires ReportLab: pip install reportlab") from exc
+
+    score = json.loads(score_path.read_text(encoding="utf-8"))
+    events = build_event_stream(score)
+    work = _mapping(score.get("work"))
+    title = _first(work, "title", default=score.get("score_id", "CWSR score"))
+    script = _first(_mapping(score.get("script")), "name_zh", "id", default="unspecified")
+    score_version = _first(score, "score_version", "schema_version", default="unspecified")
+    notation_version = _first(_mapping(score.get("notation")), "system_version", default="unspecified")
+
+    pdfmetrics.registerFont(UnicodeCIDFont(CJK_FONT))
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    page_size = landscape(A4)
+    page_width, page_height = page_size
+    pdf = canvas.Canvas(str(output_path), pagesize=page_size)
+    pdf.setTitle(f"{title} — CWSR hierarchical score {score_version}")
+    pdf.setAuthor("Lican Huang")
+    pdf.setSubject("Generic CWSR hierarchical calligraphy performance score")
+
+    margin = 28
+    header_height = 66
+    row_height = 22
+    columns = [
+        ("#", 28),
+        ("Level / event", 126),
+        ("Unit / glyph / stroke", 126),
+        ("Rhythm", 116),
+        ("Performance", 174),
+        ("Structure / notation", 150),
+        ("Evidence / status / note", page_width - 2 * margin - 720),
+    ]
+    x_positions = [margin]
+    for _, width in columns:
+        x_positions.append(x_positions[-1] + width)
+    bottom = 34
+    y = page_height - header_height
+
+    def draw_header(page_number: int) -> float:
+        pdf.setFont(CJK_FONT, 13)
+        pdf.drawString(margin, page_height - 27, f"{title}  |  CWSR hierarchical score")
+        pdf.setFont("Helvetica", 7)
+        pdf.drawString(
+            margin, page_height - 42,
+            f"Script: {script} | Score: {score_version} | Notation: {notation_version} | Page {page_number}",
+        )
+        pdf.setStrokeColor(colors.grey)
+        pdf.line(margin, page_height - 50, page_width - margin, page_height - 50)
+        top = page_height - header_height
+        pdf.setFillColor(colors.whitesmoke)
+        pdf.rect(margin, top - 16, page_width - 2 * margin, 16, fill=1, stroke=0)
+        pdf.setFillColor(colors.black)
+        pdf.setFont("Helvetica", 7)
+        for index, (label, _) in enumerate(columns):
+            pdf.drawString(x_positions[index] + 2, top - 11, label)
+        return top - 18
+
+    def draw_row(event: dict[str, str], sequence: int, y_pos: float) -> None:
+        kind = event["kind"]
+        if kind.endswith("_BEGIN") or kind.endswith("_END"):
+            pdf.setFillColor(colors.Color(0.90, 0.93, 0.97))
+        elif kind.endswith("_GAP") or kind == "LINE_CADENCE":
+            pdf.setFillColor(colors.Color(0.96, 0.95, 0.88))
+        elif kind == "STROKE":
+            pdf.setFillColor(colors.white)
+        else:
+            pdf.setFillColor(colors.whitesmoke)
+        pdf.rect(margin, y_pos - row_height + 2, page_width - 2 * margin, row_height, fill=1, stroke=0)
+        values = [
+            str(sequence), f'{event["level"]}: {event["label"]}', event["unit"],
+            event["rhythm"], event["performance"], event["structure"],
+            " | ".join(part for part in (event["evidence"], event["status"], event["note"]) if part != "unspecified"),
+        ]
+        pdf.setFillColor(colors.black)
+        pdf.setFont(CJK_FONT, 6.5)
+        for index, value in enumerate(values):
+            max_chars = max(8, int(columns[index][1] / 4.1))
+            text = value.replace("\n", " ")
+            if len(text) > max_chars:
+                text = text[:max_chars - 1] + "…"
+            pdf.drawString(x_positions[index] + 2, y_pos - 12, text)
+        pdf.setStrokeColor(colors.lightgrey)
+        pdf.line(margin, y_pos - row_height + 2, page_width - margin, y_pos - row_height + 2)
+
+    page_number = 1
+    y = draw_header(page_number)
+    for sequence, event in enumerate(events, start=1):
+        if y - row_height < bottom:
+            pdf.showPage()
+            page_number += 1
+            y = draw_header(page_number)
+        draw_row(event, sequence, y)
+        y -= row_height
+
+    pdf.showPage()
+    pdf.save()
+    return output_path
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--score", type=Path, required=True, help="Any CWSR score JSON file.")
+    parser.add_argument("--output", type=Path, required=True, help="Destination PDF path.")
+    args = parser.parse_args()
+    result = render_pdf(args.score, args.output)
+    print(result)
+
+
+if __name__ == "__main__":
+    main()
