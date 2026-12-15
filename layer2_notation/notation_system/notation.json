@@ -283,5 +283,29 @@
     "version": "0.2.0",
     "status": "PROVISIONAL",
     "description": "Canonical semantic symbol IDs and glyphs for structure, rhythm, performance, and multi-scale composition."
+  },
+  "hierarchical_performance_sequence": {
+    "name": "CWSR nested performance event sequence",
+    "purpose": "Define the ordered, nested performance score from whole artwork to page, line, character and stroke. Rhythm, structure and performance may be specified at every level.",
+    "canonical_order": [
+      "WHOLE_WORK_BEGIN",
+      "PAGE_BEGIN",
+      "LINE_BEGIN",
+      "CHARACTER_BEGIN",
+      "STROKE[1..n]",
+      "CHARACTER_END",
+      "CHARACTER_GAP (between adjacent characters)",
+      "LINE_END",
+      "LINE_GAP (between adjacent lines)",
+      "PAGE_END",
+      "WHOLE_WORK_END"
+    ],
+    "nesting": "WHOLE_WORK contains one or more PAGE units; PAGE contains one or more LINE units; LINE contains one or more CHARACTER units; CHARACTER contains its ordered STROKE events. Gap events occur between sibling units at their containing level.",
+    "stroke_row_rule": "A human-readable score renderer must allocate one distinct score row to every declared stroke event, in the character's declared stroke order. If only an expected count is known, placeholder rows must be marked untranscribed/unverified and must not be represented as verified strokes.",
+    "gap_rule": "Inter-character and inter-line gaps are explicit temporal/compositional events. They may carry structure (spacing/white-space relation), rhythm (duration/pause/continuity), performance (release/reorientation/breath/brush preparation), evidence and status. Missing values remain explicitly unspecified; renderers must not invent durations or spacing.",
+    "inheritance_rule": "Higher-level artistic, structural, rhythmic and performance context applies to its nested units unless a lower level explicitly refines it. A lower-level value must not silently overwrite the higher-level intention.",
+    "page_sequence_rule": "A multi-page score repeats PAGE_BEGIN ... PAGE_END within the enclosing WHOLE_WORK_BEGIN ... WHOLE_WORK_END. Each page contains its lines in declared reading/performance order.",
+    "rendering_rule": "The PDF is a human-readable compilation of the score event hierarchy. It must be generic across works, texts, scripts and score instances; the PDF is derived from JSON and is not an independent source of notation.",
+    "evidence_rule": "Editorial intentions, source observations, standard teaching knowledge, simulation inferences and unknown values remain distinguishable at every level."
   }
 }
