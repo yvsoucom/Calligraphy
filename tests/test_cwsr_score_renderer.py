@@ -157,6 +157,18 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
         self.assertEqual(line_gap["status"], "editorial_choice")
 
 
+    def test_machine_score_validates_against_json_schema(self):
+        try:
+            import jsonschema
+        except ImportError:
+            self.skipTest("jsonschema is not installed.")
+        schema_path = (
+            ROOT / "layer2_notation/notation_system/schemas/cwsr-score.schema.json"
+        )
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        jsonschema.Draft202012Validator.check_schema(schema)
+        jsonschema.validate(self.score, schema)
+
     def test_symbolic_score_uses_canonical_glyphs_at_each_level(self):
         events = build_event_stream(self.score)
         by_kind = {}
