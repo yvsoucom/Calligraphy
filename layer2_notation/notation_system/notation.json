@@ -402,6 +402,36 @@
         "id": "semi_surrounding",
         "glyph": "⊏",
         "meaning": "semi-surrounding character structure"
+      },
+      {
+        "id": "tempo_mark",
+        "glyph": "♩=",
+        "meaning": "tempo in quarter-note beats per minute"
+      },
+      {
+        "id": "dynamic_p",
+        "glyph": "p",
+        "meaning": "soft dynamic"
+      },
+      {
+        "id": "dynamic_mp",
+        "glyph": "mp",
+        "meaning": "moderately soft dynamic"
+      },
+      {
+        "id": "dynamic_mf",
+        "glyph": "mf",
+        "meaning": "moderately strong dynamic"
+      },
+      {
+        "id": "dynamic_f",
+        "glyph": "f",
+        "meaning": "strong dynamic"
+      },
+      {
+        "id": "beat_count",
+        "glyph": "×",
+        "meaning": "number of beats or beat-duration multiplier"
       }
     ]
   },
@@ -494,7 +524,7 @@
   },
   "symbol_registry": {
     "path": "taxonomy/symbols.json",
-    "version": "0.3.2",
+    "version": "0.3.3",
     "status": "PROVISIONAL",
     "description": "Canonical semantic symbol IDs and glyphs for structure, rhythm, performance, and multi-scale composition."
   },
@@ -602,6 +632,29 @@
         "top_bottom",
         "single_component",
         "semi_surrounding"
+      ],
+      "rhythm_lane": [
+        "beat",
+        "tempo_mark",
+        "beat_count",
+        "accent",
+        "short_pause",
+        "long_pause",
+        "accelerate",
+        "decelerate",
+        "sustain",
+        "cadence"
+      ],
+      "performance_lane": [
+        "lift",
+        "press",
+        "brush_turn",
+        "ink_wet",
+        "ink_dry",
+        "dynamic_p",
+        "dynamic_mp",
+        "dynamic_mf",
+        "dynamic_f"
       ]
     }
   }
