@@ -41,6 +41,18 @@ class JingyesiSymbolicRendererTests(unittest.TestCase):
         self.assertEqual(model["notation_version"], "0.5.0")
         self.assertEqual(model["script_name"], "楷书")
 
+    def test_render_model_exposes_per_character_symbolic_tokens(self):
+        model = build_render_model(self.score)
+        first_event = model["columns"][0]["events"][0]
+        self.assertEqual(
+            first_event["symbolic_character"]["structure_token"],
+            "STRUCTURE.COMPONENTS",
+        )
+        self.assertEqual(
+            first_event["symbolic_character"]["rhythm_token"],
+            "RHYTHM.ACCENT",
+        )
+
     def test_render_model_rejects_character_text_mismatch(self):
         damaged = json.loads(json.dumps(self.score))
         damaged["systems"][0]["characters"][0]["glyph"] = "错"
