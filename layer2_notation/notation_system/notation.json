@@ -139,64 +139,244 @@
     "note": "Legacy compatibility copy. The canonical symbol registry is taxonomy/symbols.json; keep this field synchronized until consumers migrate.",
     "symbols": [
       {
-        "glyph": "●",
         "id": "accent",
+        "glyph": "●",
         "meaning": "emphasized attack or moment"
       },
       {
-        "glyph": "│",
         "id": "beat",
+        "glyph": "│",
         "meaning": "beat or marked temporal boundary"
       },
       {
-        "glyph": "·",
         "id": "short_pause",
+        "glyph": "·",
         "meaning": "brief pause"
       },
       {
-        "glyph": "∥",
         "id": "long_pause",
+        "glyph": "∥",
         "meaning": "held pause or separation"
       },
       {
-        "glyph": "→",
         "id": "continuity",
+        "glyph": "→",
         "meaning": "continue or connect"
       },
       {
-        "glyph": "↑",
         "id": "lift",
+        "glyph": "↑",
         "meaning": "lift or release"
       },
       {
-        "glyph": "↓",
         "id": "press",
-        "meaning": "press or increase force"
+        "glyph": "↓",
+        "meaning": "press or increase pressure intention"
       },
       {
-        "glyph": "↗",
         "id": "accelerate",
+        "glyph": "↗",
         "meaning": "accelerate"
       },
       {
-        "glyph": "↘",
         "id": "decelerate",
+        "glyph": "↘",
         "meaning": "decelerate"
       },
       {
-        "glyph": "≈",
         "id": "sustain",
+        "glyph": "≈",
         "meaning": "sustain or maintain"
       },
       {
-        "glyph": "◇",
         "id": "transition",
+        "glyph": "◇",
         "meaning": "turn or transition"
       },
       {
-        "glyph": "◎",
         "id": "focus",
+        "glyph": "◎",
         "meaning": "expressive focus"
+      },
+      {
+        "id": "group_open",
+        "glyph": "⟦",
+        "meaning": "begin a grouped score unit"
+      },
+      {
+        "id": "group_close",
+        "glyph": "⟧",
+        "meaning": "end a grouped score unit"
+      },
+      {
+        "id": "line_boundary",
+        "glyph": "/",
+        "meaning": "line boundary in an editorial or symbolic score"
+      },
+      {
+        "id": "section_boundary",
+        "glyph": "//",
+        "meaning": "section boundary in a score"
+      },
+      {
+        "id": "center_axis",
+        "glyph": "↕",
+        "meaning": "central axis, shift, or axis relation"
+      },
+      {
+        "id": "balance",
+        "glyph": "⚖",
+        "meaning": "perceived structural or compositional balance"
+      },
+      {
+        "id": "proportion",
+        "glyph": "∶",
+        "meaning": "relative proportion between components or units"
+      },
+      {
+        "id": "white_space",
+        "glyph": "□",
+        "meaning": "intentional blank or negative space"
+      },
+      {
+        "id": "density",
+        "glyph": "▦",
+        "meaning": "relative visual density or openness"
+      },
+      {
+        "id": "alignment",
+        "glyph": "≡",
+        "meaning": "alignment or shared compositional axis"
+      },
+      {
+        "id": "contrast",
+        "glyph": "≠",
+        "meaning": "contrast between adjacent or grouped units"
+      },
+      {
+        "id": "echo",
+        "glyph": "↭",
+        "meaning": "visual or gestural echo between units"
+      },
+      {
+        "id": "variation",
+        "glyph": "∿",
+        "meaning": "intentional variation in form, scale, direction, or pace"
+      },
+      {
+        "id": "cluster",
+        "glyph": "⌒",
+        "meaning": "grouping or clustering of characters or components"
+      },
+      {
+        "id": "spread",
+        "glyph": "⇔",
+        "meaning": "expansion or spreading of spatial arrangement"
+      },
+      {
+        "id": "compress",
+        "glyph": "⇄",
+        "meaning": "compression or gathering of spatial arrangement"
+      },
+      {
+        "id": "visual_flow",
+        "glyph": "⤴",
+        "meaning": "directional visual movement across a composition"
+      },
+      {
+        "id": "cadence",
+        "glyph": "⌁",
+        "meaning": "cadence or phrase-like rhythmic closure"
+      },
+      {
+        "id": "suspension",
+        "glyph": "…",
+        "meaning": "suspension or held expectation"
+      },
+      {
+        "id": "release",
+        "glyph": "↟",
+        "meaning": "release after tension, pressure, or pause"
+      },
+      {
+        "id": "brush_turn",
+        "glyph": "↻",
+        "meaning": "turning or redirecting brush movement"
+      },
+      {
+        "id": "brush_gesture",
+        "glyph": "⌁",
+        "meaning": "gesture or movement intention; interpret by category and token id"
+      },
+      {
+        "id": "ink_wet",
+        "glyph": "●",
+        "meaning": "wet or rich ink condition"
+      },
+      {
+        "id": "ink_dry",
+        "glyph": "░",
+        "meaning": "dry or depleted ink condition"
+      },
+      {
+        "id": "ink_flying_white",
+        "glyph": "╱",
+        "meaning": "flying-white effect when supported by the exemplar"
+      },
+      {
+        "id": "expression_peak",
+        "glyph": "✦",
+        "meaning": "local expressive peak or emphasis"
+      },
+      {
+        "id": "page_open",
+        "glyph": "【",
+        "meaning": "begin page scope"
+      },
+      {
+        "id": "page_close",
+        "glyph": "】",
+        "meaning": "end page scope"
+      },
+      {
+        "id": "character_open",
+        "glyph": "⟨",
+        "meaning": "begin character scope"
+      },
+      {
+        "id": "character_close",
+        "glyph": "⟩",
+        "meaning": "end character scope"
+      },
+      {
+        "id": "stroke_event",
+        "glyph": "•",
+        "meaning": "one declared stroke event; not a stroke-shape drawing"
+      },
+      {
+        "id": "unspecified",
+        "glyph": "—",
+        "meaning": "not specified in the score; not a zero value"
+      },
+      {
+        "id": "unknown",
+        "glyph": "?",
+        "meaning": "unknown or not yet established"
+      },
+      {
+        "id": "unverified",
+        "glyph": "※",
+        "meaning": "present as a placeholder or claim but not verified"
+      },
+      {
+        "id": "line_open",
+        "glyph": "〈",
+        "meaning": "begin line scope"
+      },
+      {
+        "id": "line_close",
+        "glyph": "〉",
+        "meaning": "end line scope"
       }
     ]
   },
@@ -275,7 +455,11 @@
     "Every hierarchy level (whole work, page, line, character, stroke) exposes structure, rhythm and performance, including explicit unspecified states where not yet authored.",
     "Inter-character and inter-line gaps are explicit machine-readable events with structure/spacing, rhythm, performance, evidence and status.",
     "Every declared stroke is a distinct ordered event; untranscribed placeholders must remain marked unverified.",
-    "Parent-level intentions contextualize child-level performance; child-level refinements must not silently contradict parent intent."
+    "Parent-level intentions contextualize child-level performance; child-level refinements must not silently contradict parent intent.",
+    "Human PDF scores are symbol-first: structural, rhythmic and performance meaning is expressed primarily with canonical CWSR glyphs and nested delimiters, in the manner of a music score.",
+    "Every glyph shown in a score must resolve to a stable ID in taxonomy/symbols.json; prose is limited to identity, evidence, legend and unresolved annotations.",
+    "Use distinct symbols for unspecified, unknown and unverified; these states must never be conflated.",
+    "Stroke rows remain individually ordered and use the stroke-event symbol; an untranscribed stroke must also carry the unverified marker."
   ],
   "taxonomy_registry": {
     "path": "taxonomy/taxonomy.json",
@@ -285,7 +469,7 @@
   },
   "symbol_registry": {
     "path": "taxonomy/symbols.json",
-    "version": "0.2.0",
+    "version": "0.3.1",
     "status": "PROVISIONAL",
     "description": "Canonical semantic symbol IDs and glyphs for structure, rhythm, performance, and multi-scale composition."
   },
@@ -358,6 +542,35 @@
       "rule": "Keep observed, conventional, editorial, inferred and unknown values distinguishable at every hierarchy level."
     },
     "inheritance": "Parent-level intentions contextualize child-level performance. Child-level detail may refine parent intent but must not silently contradict it.",
-    "compilation": "The PDF is a projection of the JSON event hierarchy. Any PDF-only information is a defect; changes to notation must first be authored in the machine JSON."
+    "compilation": "The PDF is a projection of the JSON event hierarchy. Any PDF-only information is a defect; changes to notation must first be authored in the machine JSON.",
+    "human_score_rendering": {
+      "principle": "Symbol-first, music-score-like notation. Glyphs and grouping marks are the primary carrier of structure, rhythm and performance; natural-language explanations are confined to title/source metadata, evidence notes and a compact symbol legend.",
+      "scope_delimiters": {
+        "whole_work": [
+          "⟦",
+          "⟧"
+        ],
+        "page": [
+          "【",
+          "】"
+        ],
+        "line": [
+          "〈",
+          "〉"
+        ],
+        "character": [
+          "⟨",
+          "⟩"
+        ],
+        "stroke": "•"
+      },
+      "epistemic_symbols": {
+        "unspecified": "—",
+        "unknown": "?",
+        "unverified": "※"
+      },
+      "gap_symbols": "Use pause/cadence glyphs only when supported by authored score data; use — when gap timing/performance/spacing is unspecified.",
+      "rule": "Do not invent semantic glyphs from prose by guesswork. Every rendered glyph must resolve to a stable symbol ID in the canonical symbol registry."
+    }
   }
 }
