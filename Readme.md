@@ -57,16 +57,16 @@ The Layer-2 score history is retained in these versioned instances:
 - Expanded machine-score drafts: `libai_jingyesi_kaishu_machine_score_v0.4.json`
 - Current human-readable symbolic score: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json`
 
-The v0.5 JSON is authoritative. It deliberately leaves character-specific stroke order and per-stroke assignments pending source-based verification and does not place geometry or grids in Layer 2.
+The v0.5 JSON is authoritative. It deliberately leaves character-specific stroke order and per-stroke assignments pending source-based verification and does not place geometry or grids in Layer 2. The general-purpose `tools/render_cwsr_score.py` compiles CWSR scores for arbitrary works and scripts into a hierarchical PDF event score: whole-work begin, page begin, line begin, character begin, one row per stroke, character end, explicit inter-character gaps, line end, inter-line gaps, page end and whole-work end. Rhythm and performance are displayed at each level; unspecified values remain explicitly unspecified.
 
 Generate the human-readable PDF directly from the JSON:
 
 ```bash
 python -m pip install reportlab
-python -m tools.render_jingyesi_symbolic_score
+python -m tools.render_cwsr_score --score layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json --output layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf
 ```
 
-The default output is `layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf`. The PDF is a synchronized presentation artifact; regenerate it after every score revision. The focused renderer tests are in `tests/test_jingyesi_symbolic_renderer.py`.
+The default output is `layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf`. The PDF is a synchronized presentation artifact; regenerate it after every score revision. The focused renderer tests are in `tests/test_cwsr_score_renderer.py`.
 
 ## Historical case study: 《快雪時晴帖》
 
