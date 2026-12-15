@@ -3241,3 +3241,14 @@ Corrections committed:
 - The renderer README documents the local installation command.
 
 A subsequent run without the dependency-install workflow change passed after the lazy-import correction (PDF-specific test skips when ReportLab is absent). A new run including the dependency installation was observed in progress at the time of this entry; its final result must be checked before claiming PDF generation is validated.
+
+
+#### PDF artifact and README reconciliation — 2026-12-16
+
+- [IMPLEMENTED] Root `Readme.md` now identifies Li Bai's `《静夜思》` in beginner Kaishu as the first teaching-score deliverable and labels Wang Xizhi's `《快雪時晴帖》` materials as a separate historical/source-witness study. The earlier case study is retained, not deleted.
+- [IMPLEMENTED] The research-branch CI workflow now runs the complete test suite, renders the Li Bai v0.5 PDF, and uploads it as a GitHub Actions artifact.
+- [VALIDATED] Workflow run `49610674229` completed successfully. All 72 tests passed, including `test_pdf_is_generated_from_json_score`.
+- [VALIDATED] The PDF was rendered at `layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf` and uploaded as artifact `libai-jingyesi-kaishu-symbolic-score-v0.5` (artifact ID `16914465829`).
+- Artifact download page: https://github.com/yvsoucom/Calligraphy/actions/runs/49610674229/artifacts/16914465829
+- The workflow artifact is retained for 30 days. It is a generated build output, not yet a committed binary in the repository.
+- The PDF test confirms file generation and PDF signature/size. It does not replace visual inspection of glyph appearance, spacing, layout, or semantic readability.
