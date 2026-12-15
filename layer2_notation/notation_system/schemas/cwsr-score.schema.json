@@ -1,0 +1,375 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score.schema.json",
+  "title": "CWSR Hierarchical Calligraphy Score",
+  "description": "Authoritative machine-readable CWSR notation instance. Human PDFs are compiled from this data.",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "schema_version",
+    "score_id",
+    "score_version",
+    "work",
+    "notation",
+    "performance_hierarchy",
+    "systems"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cwsr.calligraphy_score"
+    },
+    "schema_version": {
+      "type": "string"
+    },
+    "score_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "score_version": {
+      "type": "string"
+    },
+    "work": {
+      "type": "object",
+      "required": [
+        "title"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "notation": {
+      "type": "object",
+      "required": [
+        "system",
+        "dimensions",
+        "levels",
+        "symbol_registry_version",
+        "human_score_style"
+      ],
+      "properties": {
+        "system": {
+          "const": "CWSR"
+        },
+        "dimensions": {
+          "type": "array",
+          "contains": {
+            "const": "structure"
+          },
+          "allOf": [
+            {
+              "contains": {
+                "const": "rhythm"
+              }
+            },
+            {
+              "contains": {
+                "const": "performance"
+              }
+            }
+          ]
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "stroke",
+              "character",
+              "line",
+              "page",
+              "whole_work"
+            ]
+          }
+        },
+        "symbol_registry_version": {
+          "type": "string"
+        },
+        "human_score_style": {
+          "const": "symbol_first_music_score"
+        }
+      },
+      "additionalProperties": true
+    },
+    "performance_hierarchy": {
+      "type": "object",
+      "required": [
+        "canonical_levels",
+        "symbolic_representation",
+        "inheritance_rule"
+      ],
+      "properties": {
+        "canonical_levels": {
+          "const": [
+            "whole_work",
+            "page",
+            "line",
+            "character",
+            "stroke"
+          ]
+        },
+        "symbolic_representation": {
+          "type": "object",
+          "required": [
+            "registry",
+            "registry_version",
+            "style",
+            "unknown_states",
+            "rule"
+          ]
+        },
+        "inheritance_rule": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": true
+    },
+    "art_whole": {
+      "type": "object",
+      "properties": {
+        "notation_symbols": {
+          "$ref": "#/$defs/symbolIds"
+        },
+        "page": {
+          "$ref": "#/$defs/page"
+        }
+      },
+      "additionalProperties": true
+    },
+    "systems": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/line"
+      }
+    },
+    "pages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/page"
+      }
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/line"
+      }
+    }
+  },
+  "$defs": {
+    "symbolIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    },
+    "dimensionState": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "specified",
+            "partially_specified",
+            "unspecified",
+            "unknown",
+            "editorial_choice",
+            "source_observation",
+            "verified",
+            "unverified"
+          ]
+        },
+        "value": {},
+        "evidence": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "gap": {
+      "type": "object",
+      "required": [
+        "gap_id",
+        "gap_type",
+        "rhythm",
+        "performance",
+        "spacing",
+        "status",
+        "notation_symbols"
+      ],
+      "properties": {
+        "gap_id": {
+          "type": "string"
+        },
+        "gap_type": {
+          "enum": [
+            "inter_character",
+            "inter_line",
+            "inter_stroke",
+            "inter_page"
+          ]
+        },
+        "rhythm": {
+          "$ref": "#/$defs/dimensionState"
+        },
+        "performance": {
+          "$ref": "#/$defs/dimensionState"
+        },
+        "spacing": {
+          "$ref": "#/$defs/dimensionState"
+        },
+        "status": {
+          "type": "string"
+        },
+        "notation_symbols": {
+          "$ref": "#/$defs/symbolIds"
+        }
+      },
+      "additionalProperties": true
+    },
+    "stroke": {
+      "type": "object",
+      "required": [
+        "sequence_index",
+        "verification_status",
+        "rhythm",
+        "performance",
+        "notation_symbols"
+      ],
+      "properties": {
+        "sequence_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "verification_status": {
+          "type": "string"
+        },
+        "rhythm": {
+          "$ref": "#/$defs/dimensionState"
+        },
+        "performance": {
+          "$ref": "#/$defs/dimensionState"
+        },
+        "notation_symbols": {
+          "$ref": "#/$defs/symbolIds"
+        }
+      },
+      "additionalProperties": true
+    },
+    "character": {
+      "type": "object",
+      "required": [
+        "glyph",
+        "rhythm",
+        "performance",
+        "notation_symbols",
+        "stroke_plan"
+      ],
+      "properties": {
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rhythm": {
+          "type": "object"
+        },
+        "performance": {
+          "type": "object"
+        },
+        "notation_symbols": {
+          "$ref": "#/$defs/symbolIds"
+        },
+        "stroke_plan": {
+          "type": "object",
+          "required": [
+            "stroke_events"
+          ],
+          "properties": {
+            "stroke_events": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/stroke"
+              }
+            }
+          },
+          "additionalProperties": true
+        },
+        "gap_after": {
+          "$ref": "#/$defs/gap"
+        }
+      },
+      "additionalProperties": true
+    },
+    "line": {
+      "type": "object",
+      "required": [
+        "system_id",
+        "text",
+        "characters",
+        "rhythm",
+        "performance",
+        "notation_symbols"
+      ],
+      "properties": {
+        "system_id": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/character"
+          }
+        },
+        "rhythm": {
+          "type": "object"
+        },
+        "performance": {
+          "type": "object"
+        },
+        "notation_symbols": {
+          "$ref": "#/$defs/symbolIds"
+        },
+        "gap_after": {
+          "$ref": "#/$defs/gap"
+        }
+      },
+      "additionalProperties": true
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "page_id": {
+          "type": "string"
+        },
+        "page_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rhythm": {
+          "$ref": "#/$defs/dimensionState"
+        },
+        "performance": {
+          "$ref": "#/$defs/dimensionState"
+        },
+        "notation_symbols": {
+          "$ref": "#/$defs/symbolIds"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}
