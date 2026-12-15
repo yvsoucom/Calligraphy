@@ -1414,33 +1414,7 @@
         "visual_flow",
         "continuity",
         "dynamic_mp"
-      ],
-      "gap_after": {
-        "gap_id": "practice_line_2_gap",
-        "gap_type": "inter_line",
-        "rhythm": {
-          "status": "specified",
-          "duration_beats": 0.5,
-          "notation": "eighth_rest",
-          "instruction": "release and prepare next line",
-          "evidence": "editorial_choice"
-        },
-        "performance": {
-          "status": "specified",
-          "instruction": "release and prepare next line",
-          "evidence": "editorial_choice"
-        },
-        "spacing": {
-          "status": "unspecified",
-          "value": null,
-          "evidence": "unknown"
-        },
-        "status": "partially_specified",
-        "notation_symbols": [
-          "cadence",
-          "short_pause"
-        ]
-      }
+      ]
     }
   ]
 }
