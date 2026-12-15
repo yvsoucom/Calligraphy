@@ -3526,3 +3526,70 @@ The user confirmed that stroke types and stroke order may be determined from cal
 - [OPEN] No character-level score placeholder has been marked verified by this general knowledge update.
 - [OPEN] JSON/schema validation and full CI must be run after the next data integration.
 - [ACCEPTED] Continue working only on `research/three-layer-agi`; do not modify `master`.
+
+## 2026-12-16 — Character-Level Kaishu Stroke Feature Transcription
+
+**Record type:** User continuation request, source research, implementation and validation record.
+
+### User requirement
+
+The user confirmed continuation of the stroke-type and stroke-order research and explicitly asked to save this discussion. The requirement remains that source-derived knowledge belongs in Layer 1 and is used by Layer 2; Layer 3 must not independently invent stroke types or order.
+
+### Research source
+
+The Mainland China Ministry of Education / National Language Commission standard **GF 0023-2020,《通用规范汉字笔顺规范》** was consulted directly:
+https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf
+
+The standard states that its scope is the 8,105 characters in the Table of Commonly Used Standard Chinese Characters. It defines 楷书 stroke as the smallest writing unit and stroke order as the sequence and direction of strokes. Its numeric sequence column uses five primary-feature codes: 1 横, 2 竖, 3 撇, 4 点, 5 折. These are primary feature codes, not a complete taxonomy of every subordinate stroke type or compound stroke.
+
+### Character-level results
+
+Located and transcribed GF 0023-2020 primary-feature sequences for:
+- 床: 4 1 3 1 2 3 4
+- 前: 4 3 1 2 5 1 1 2 2
+- 明: 2 5 1 1 3 5 1 1
+- 月: 3 5 1 1
+- 光: 2 4 3 1 3 5
+- 是: 2 5 1 1 1 2 1 3 4
+- 地: 1 2 1 5 2 5
+- 上: 2 1 1
+- 举: 4 4 3 1 3 4 1 1 2
+- 头: 4 4 1 3 4
+- 低: 3 2 3 5 1 5 4
+- 思: 2 5 1 2 1 4 5 4 4
+- 故: 1 2 2 5 1 3 1 3 4
+- 乡: 5 5 3
+- Title character 夜: 4 1 3 2 3 5 4 4
+
+The records for 静 (title), 疑、霜、望 remain unverified. Their existing score counts remain provisional until their source rows are located. The source's five-code representation is deliberately not overinterpreted as detailed stroke subtypes.
+
+### Files updated on research/three-layer-agi
+
+- [IMPLEMENTED] Created `layer1_intelligence/notation_authoring/reference_source/character_stroke_sequences_gf0023_2020.json` with character identity, Unicode, regional/script scope, stroke count, numeric feature sequence, normalized primary feature family, source locator, status and uncertainty.
+- [IMPLEMENTED] Updated `layer1_intelligence/notation_authoring/reference_source/sources.json` to clarify the interpretation and limits of GF 0023-2020 sequence codes.
+- [IMPLEMENTED] Updated `layer1_intelligence/notation_authoring/reference_source/README.md` to include the character-level sequence dataset.
+- [IMPLEMENTED] Updated the Layer-2 Li Bai Kaishu score to version 0.7.0. All 17 body-character occurrences with source-located sequences now have per-stroke primary-feature codes/families and provenance. Three body-character occurrences (疑、霜、望) remain untranscribed.
+- [IMPLEMENTED] Added `layer1_intelligence/docs/research_decisions/2026-12-16-character-level-kaishu-stroke-features.md`.
+- [IMPLEMENTED] Added tests checking Layer-1/Layer-2 sequence agreement, source stroke counts, and preservation of unverified markers for unresolved details.
+- [IMPLEMENTED] Updated the test's expected score version to 0.7.0.
+
+### Interpretation and confidence boundary
+
+The current transcription identifies the standard's five primary stroke features and their order. It does not yet resolve every traditional named subtype, such as specific turning/hook combinations, nor brush entry, pressure, turning method, lift, ink or expressive execution. The score intentionally retains the unverified marker until those finer details are sourced. This is a partial but source-grounded transcription, not a complete stroke-performance specification.
+
+### Next work
+
+1. Locate exact GF 0023-2020 rows for 静、疑、霜、望.
+2. Map primary feature codes to detailed stroke names only where the standard's subordinate taxonomy or another authoritative pedagogical source supports it.
+3. Compare standard sequence/segmentation against a selected Kaishu teaching exemplar.
+4. Research 隶书 stroke forms and sequences independently.
+5. Check CI on the final branch commit and regenerate/visually inspect the symbolic PDF.
+
+### Validation status
+
+- [IMPLEMENTED] Source-backed primary-feature data for 14 distinct characters (including title-only 夜) is stored in Layer 1.
+- [IMPLEMENTED] Layer-2 score uses the source-backed primary-feature sequences for all applicable occurrences.
+- [OPEN] Four character records remain unverified: 静、疑、霜、望.
+- [OPEN] Detailed subordinate stroke names and calligraphic brush-performance attributes are not yet fully transcribed.
+- [OPEN] CI result for the current update and final PDF visual inspection are pending.
+- [ACCEPTED] Continue only on `research/three-layer-agi`; do not modify `master`.
