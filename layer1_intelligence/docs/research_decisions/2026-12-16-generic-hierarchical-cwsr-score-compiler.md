@@ -97,3 +97,26 @@ The notation specification now contains a `score_instance_contract` declaring JS
 - Add a second non-poem / non-Kaishu fixture.
 - Consider introducing a formal JSON Schema for the hierarchical score contract and a validator that rejects missing hierarchy/gap states or contradictions.
 - Keep all untranscribed stroke placeholders unverified until source-backed transcription is completed.
+
+## Follow-up decision — symbol-first human score
+
+The user clarified that the human PDF should express the meaning of the score primarily through symbols, like a music score, rather than explanatory prose. This is now the accepted rendering principle.
+
+- The PDF is arranged into separate **Structure**, **Rhythm**, and **Performance** lanes.
+- Scope delimiters encode the nested whole-work/page/line/character hierarchy; each stroke has an individual event marker.
+- Rhythm includes symbolic marks plus authored numeric musical parameters such as meter, quarter-note tempo, beat duration and beat position.
+- Performance includes standard dynamic marks and registered brush/ink actions as these are authored.
+- `—`, `?`, and `※` separately mean unspecified, unknown, and unverified.
+- A compact legend explains stable glyphs. Text is retained for title/source identity, the character or event being scored, evidence and annotations for meanings that do not yet have a validated glyph. The score body is not a prose report.
+- Stable symbol IDs are stored in machine JSON and resolved through the canonical registry; the PDF must not infer symbols by guessing from prose.
+
+The canonical symbol registry has advanced to 0.3.3. New symbols cover line and character scope, stroke events, epistemic states, character structural classes, tempo, beat count and standard dynamics. The Li Bai score carries `notation_symbols` at whole-work, page, line, character, stroke and gap levels. Its 153 stroke placeholders are marked with both `stroke_event` and `unverified`.
+
+A Draft 2020-12 JSON Schema was added at `layer2_notation/notation_system/schemas/cwsr-score.schema.json`; CI installs `jsonschema` and validates the canonical score against it. The renderer now compiles symbol IDs into distinct structure/rhythm/performance lanes and adds a symbol-key page. Numeric meter/tempo/duration and dynamic marks are displayed in the appropriate lanes.
+
+### Remaining validation
+
+- Run the workflow for the latest renderer and score-lane changes and resolve any failures.
+- Inspect the generated PDF visually for glyph coverage, alignment, page breaks and legibility; CI PDF generation alone is not a visual review.
+- Add a second non-poem / non-Kaishu score fixture.
+- Expand the symbol vocabulary only with defined semantics and evidence; do not replace every natural-language note with an ambiguous glyph.
