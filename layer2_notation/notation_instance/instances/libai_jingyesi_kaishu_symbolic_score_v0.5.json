@@ -1,9 +1,9 @@
 {
   "schema_id": "cwsr.calligraphy_score",
-  "schema_version": "0.5.0",
+  "schema_version": "0.6.0",
   "score_id": "libai_jingyesi_kaishu",
-  "score_version": "0.5.0",
-  "artifact_type": "provenance_aware_full_work_calligraphy_performance_score",
+  "score_version": "0.6.0",
+  "artifact_type": "provenance_aware_hierarchical_calligraphy_performance_score",
   "status": "HUMAN_SYMBOLIC_SCORE_DRAFT_NO_GEOMETRY",
   "work": {
     "title": "静夜思",
@@ -193,6 +193,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -215,6 +225,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -237,6 +257,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -259,6 +289,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -281,6 +321,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -303,6 +353,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -325,6 +385,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -350,6 +420,26 @@
             "rhythm_token": "RHYTHM.ACCENT",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_1_character_gap_1",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -448,6 +538,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -470,6 +570,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -492,6 +602,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -514,6 +634,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -536,6 +666,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -558,6 +698,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -580,6 +730,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -602,6 +762,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -624,6 +794,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -654,6 +834,26 @@
             "rhythm_token": "RHYTHM.SUSTAIN",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_1_character_gap_2",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -751,6 +951,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -773,6 +983,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -795,6 +1015,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -817,6 +1047,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -839,6 +1079,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -861,6 +1111,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -883,6 +1143,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -905,6 +1175,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -930,6 +1210,26 @@
             "rhythm_token": "RHYTHM.SUSTAIN",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_1_character_gap_3",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -1026,6 +1326,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1048,6 +1358,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1070,6 +1390,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1092,6 +1422,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -1112,6 +1452,26 @@
             "rhythm_token": "RHYTHM.ACCENT",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_1_character_gap_4",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -1209,6 +1569,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1231,6 +1601,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1253,6 +1633,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1275,6 +1665,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1297,6 +1697,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1319,6 +1729,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -1368,6 +1788,45 @@
         "rhythm": "RHYTHM.CONTINUE",
         "pause_after_line": "RHYTHM.PAUSE",
         "evidence": "editorial_choice"
+      },
+      "page_id": "page_1",
+      "rhythm": {
+        "meter": "6/4",
+        "tempo_bpm_quarter": 60,
+        "duration_beats": 6,
+        "cadence": "gentle_phrase_release",
+        "status": "editorial_choice",
+        "evidence": "editorial_choice"
+      },
+      "performance": {
+        "intention": "平稳、清朗",
+        "dynamic": "mp",
+        "energy_curve": "stable_low",
+        "cadence_instruction": "release phrase tension; breathe; prepare next line",
+        "status": "editorial_choice",
+        "evidence": "editorial_choice"
+      },
+      "gap_after": {
+        "gap_id": "system_1_line_gap",
+        "gap_type": "inter_line",
+        "rhythm": {
+          "status": "specified",
+          "duration_beats": 0.5,
+          "notation": "eighth_rest",
+          "instruction": "release phrase tension; breathe; prepare next line",
+          "evidence": "editorial_choice"
+        },
+        "performance": {
+          "status": "specified",
+          "instruction": "release phrase tension; breathe; prepare next line",
+          "evidence": "editorial_choice"
+        },
+        "spacing": {
+          "status": "unspecified",
+          "value": null,
+          "evidence": "unknown"
+        },
+        "status": "partially_specified"
       }
     },
     {
@@ -1475,6 +1934,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1497,6 +1966,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1519,6 +1998,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1541,6 +2030,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1563,6 +2062,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1585,6 +2094,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1607,6 +2126,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1629,6 +2158,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1651,6 +2190,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1673,6 +2222,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1695,6 +2254,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1717,6 +2286,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1739,6 +2318,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1761,6 +2350,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -1791,6 +2390,26 @@
             "rhythm_token": "RHYTHM.ACCENT",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_2_character_gap_1",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -1888,6 +2507,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1910,6 +2539,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1932,6 +2571,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1954,6 +2603,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1976,6 +2635,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -1998,6 +2667,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2020,6 +2699,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2042,6 +2731,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2064,6 +2763,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -2089,6 +2798,26 @@
             "rhythm_token": "RHYTHM.SUSTAIN",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_2_character_gap_2",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -2186,6 +2915,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2208,6 +2947,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2230,6 +2979,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2252,6 +3011,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2274,6 +3043,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2296,6 +3075,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -2321,6 +3110,26 @@
             "rhythm_token": "RHYTHM.SUSTAIN",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_2_character_gap_3",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -2417,6 +3226,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2439,6 +3258,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2461,6 +3290,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -2481,6 +3320,26 @@
             "rhythm_token": "RHYTHM.ACCENT",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_2_character_gap_4",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -2578,6 +3437,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2600,6 +3469,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2622,6 +3501,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2644,6 +3533,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2666,6 +3565,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2688,6 +3597,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2710,6 +3629,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2732,6 +3661,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2754,6 +3693,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2776,6 +3725,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2798,6 +3757,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2820,6 +3789,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2842,6 +3821,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2864,6 +3853,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2886,6 +3885,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2908,6 +3917,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -2930,6 +3949,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -2979,6 +4008,45 @@
         "rhythm": "RHYTHM.CONTINUE",
         "pause_after_line": "RHYTHM.PAUSE",
         "evidence": "editorial_choice"
+      },
+      "page_id": "page_1",
+      "rhythm": {
+        "meter": "6/4",
+        "tempo_bpm_quarter": 56,
+        "duration_beats": 6,
+        "cadence": "gentle_phrase_release",
+        "status": "editorial_choice",
+        "evidence": "editorial_choice"
+      },
+      "performance": {
+        "intention": "稍缓、含蓄",
+        "dynamic": "p",
+        "energy_curve": "low_with_suspension",
+        "cadence_instruction": "release phrase tension; breathe; prepare next line",
+        "status": "editorial_choice",
+        "evidence": "editorial_choice"
+      },
+      "gap_after": {
+        "gap_id": "system_2_line_gap",
+        "gap_type": "inter_line",
+        "rhythm": {
+          "status": "specified",
+          "duration_beats": 0.5,
+          "notation": "eighth_rest",
+          "instruction": "release phrase tension; breathe; prepare next line",
+          "evidence": "editorial_choice"
+        },
+        "performance": {
+          "status": "specified",
+          "instruction": "release phrase tension; breathe; prepare next line",
+          "evidence": "editorial_choice"
+        },
+        "spacing": {
+          "status": "unspecified",
+          "value": null,
+          "evidence": "unknown"
+        },
+        "status": "partially_specified"
       }
     },
     {
@@ -3085,6 +4153,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3107,6 +4185,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3129,6 +4217,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3151,6 +4249,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3173,6 +4281,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3195,6 +4313,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3217,6 +4345,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3239,6 +4377,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3261,6 +4409,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -3286,6 +4444,26 @@
             "rhythm_token": "RHYTHM.ACCENT",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_3_character_gap_1",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -3383,6 +4561,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3405,6 +4593,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3427,6 +4625,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3449,6 +4657,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3471,6 +4689,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -3496,6 +4724,26 @@
             "rhythm_token": "RHYTHM.SUSTAIN",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_3_character_gap_2",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -3594,6 +4842,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3616,6 +4874,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3638,6 +4906,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3660,6 +4938,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3682,6 +4970,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3704,6 +5002,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3726,6 +5034,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3748,6 +5066,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3770,6 +5098,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3792,6 +5130,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3814,6 +5162,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -3844,6 +5202,26 @@
             "rhythm_token": "RHYTHM.SUSTAIN",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_3_character_gap_3",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -3941,6 +5319,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3963,6 +5351,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -3985,6 +5383,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4007,6 +5415,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4029,6 +5447,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4051,6 +5479,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4073,6 +5511,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4095,6 +5543,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -4120,6 +5578,26 @@
             "rhythm_token": "RHYTHM.ACCENT",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_3_character_gap_4",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -4216,6 +5694,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4238,6 +5726,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4260,6 +5758,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4282,6 +5790,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -4326,6 +5844,45 @@
         "rhythm": "RHYTHM.CONTINUE",
         "pause_after_line": "RHYTHM.PAUSE",
         "evidence": "editorial_choice"
+      },
+      "page_id": "page_1",
+      "rhythm": {
+        "meter": "6/4",
+        "tempo_bpm_quarter": 64,
+        "duration_beats": 6,
+        "cadence": "gentle_phrase_release",
+        "status": "editorial_choice",
+        "evidence": "editorial_choice"
+      },
+      "performance": {
+        "intention": "略提、舒展",
+        "dynamic": "mf",
+        "energy_curve": "rising_then_open",
+        "cadence_instruction": "release phrase tension; breathe; prepare next line",
+        "status": "editorial_choice",
+        "evidence": "editorial_choice"
+      },
+      "gap_after": {
+        "gap_id": "system_3_line_gap",
+        "gap_type": "inter_line",
+        "rhythm": {
+          "status": "specified",
+          "duration_beats": 0.5,
+          "notation": "eighth_rest",
+          "instruction": "release phrase tension; breathe; prepare next line",
+          "evidence": "editorial_choice"
+        },
+        "performance": {
+          "status": "specified",
+          "instruction": "release phrase tension; breathe; prepare next line",
+          "evidence": "editorial_choice"
+        },
+        "spacing": {
+          "status": "unspecified",
+          "value": null,
+          "evidence": "unknown"
+        },
+        "status": "partially_specified"
       }
     },
     {
@@ -4432,6 +5989,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4454,6 +6021,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4476,6 +6053,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4498,6 +6085,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4520,6 +6117,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4542,6 +6149,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4564,6 +6181,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -4589,6 +6216,26 @@
             "rhythm_token": "RHYTHM.ACCENT",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_4_character_gap_1",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -4686,6 +6333,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4708,6 +6365,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4730,6 +6397,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4752,6 +6429,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4774,6 +6461,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -4799,6 +6496,26 @@
             "rhythm_token": "RHYTHM.SUSTAIN",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_4_character_gap_2",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -4896,6 +6613,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4918,6 +6645,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4940,6 +6677,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4962,6 +6709,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -4984,6 +6741,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5006,6 +6773,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5028,6 +6805,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5050,6 +6837,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5072,6 +6869,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -5097,6 +6904,26 @@
             "rhythm_token": "RHYTHM.SUSTAIN",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_4_character_gap_3",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -5194,6 +7021,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5216,6 +7053,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5238,6 +7085,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5260,6 +7117,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5282,6 +7149,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5304,6 +7181,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5326,6 +7213,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5348,6 +7245,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5370,6 +7277,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -5395,6 +7312,26 @@
             "rhythm_token": "RHYTHM.ACCENT",
             "evidence_token": "EVIDENCE.EDITORIAL",
             "note": "Character topology and expressive cue are provisional/editorial; do not infer proportions or stroke order."
+          },
+          "gap_after": {
+            "gap_id": "system_4_character_gap_4",
+            "gap_type": "inter_character",
+            "rhythm": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "performance": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "spacing": {
+              "status": "unspecified",
+              "value": null,
+              "evidence": "unknown"
+            },
+            "status": "unspecified"
           }
         },
         {
@@ -5491,6 +7428,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5513,6 +7460,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               },
               {
@@ -5535,6 +7492,16 @@
                   "pressure_token": null,
                   "ink_token": null,
                   "evidence_token": "EVIDENCE.UNKNOWN"
+                },
+                "rhythm": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
+                },
+                "performance": {
+                  "status": "unspecified",
+                  "value": null,
+                  "evidence": "unknown"
                 }
               }
             ]
@@ -5578,6 +7545,23 @@
         "structure": "COMPOSITION.FLOW",
         "rhythm": "RHYTHM.CONTINUE",
         "pause_after_line": "RHYTHM.PAUSE",
+        "evidence": "editorial_choice"
+      },
+      "page_id": "page_1",
+      "rhythm": {
+        "meter": "6/4",
+        "tempo_bpm_quarter": 52,
+        "duration_beats": 6,
+        "cadence": "gentle_phrase_release",
+        "status": "editorial_choice",
+        "evidence": "editorial_choice"
+      },
+      "performance": {
+        "intention": "渐缓、内收",
+        "dynamic": "p",
+        "energy_curve": "descending_to_rest",
+        "cadence_instruction": "final silent release after completed brush lift",
+        "status": "editorial_choice",
         "evidence": "editorial_choice"
       }
     }
@@ -6018,7 +8002,19 @@
         "description": "收束： bring the work to a balanced close; editorial interpretation.",
         "evidence": "editorial_choice"
       }
-    ]
+    ],
+    "page_rhythm": {
+      "status": "unspecified",
+      "value": null,
+      "evidence": "unknown",
+      "note": "No independent page-level temporal rhythm has yet been authored."
+    },
+    "page_performance": {
+      "status": "unspecified",
+      "value": null,
+      "evidence": "unknown",
+      "note": "No independent page-level performance instruction has yet been authored."
+    }
   },
   "character_inventory": {
     "unique_character_count": 17,
@@ -6232,5 +8228,53 @@
       }
     ],
     "legend_note": "Consult the complete legend JSON for every glyph's explanation and evidence class."
+  },
+  "performance_hierarchy": {
+    "model": "nested_authoritative_score_data",
+    "canonical_levels": [
+      "whole_work",
+      "page",
+      "line",
+      "character",
+      "stroke"
+    ],
+    "dimensions": [
+      "structure",
+      "rhythm",
+      "performance"
+    ],
+    "whole_work": {
+      "structure_ref": "art_whole.artistic_arc",
+      "rhythm_ref": "art_whole.continuous_rhythm",
+      "performance_ref": "art_whole.performance",
+      "evidence_status": "editorial_interpretation_and_teaching_simulation_model"
+    },
+    "page": {
+      "page_id": "page_1",
+      "page_index": 1,
+      "structure_ref": "layout.page_structure_model",
+      "rhythm": {
+        "status": "unspecified",
+        "value": null,
+        "evidence": "unknown"
+      },
+      "performance": {
+        "status": "unspecified",
+        "value": null,
+        "evidence": "unknown"
+      },
+      "line_order": [
+        "system_1",
+        "system_2",
+        "system_3",
+        "system_4"
+      ]
+    },
+    "gap_semantics": {
+      "character_gap": "Explicit event between adjacent characters within one line; values may remain unspecified.",
+      "line_gap": "Explicit event between adjacent lines; phrase release may be specified separately from visual spacing.",
+      "missing_value_policy": "Use status=unspecified and null values; do not infer duration, spacing, gesture, or brush preparation."
+    },
+    "inheritance_rule": "Parent-level intentions contextualize child-level notation. Child-level detail may refine parent intent but must not silently contradict it."
   }
 }
