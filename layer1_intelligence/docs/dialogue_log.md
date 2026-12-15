@@ -3369,3 +3369,99 @@ The user confirmed that the machine-readable JSON score must be updated as well 
 ### Branch protection
 
 All changes above were made on `research/three-layer-agi`. No changes were made to `master`; no merge or force update was performed.
+
+
+## 2026-12-16 — Symbol-first CWSR human score and machine notation
+
+**Record type:** User requirement, notation design decision, implementation, test and CI results.
+
+### User requirement and accepted interpretation
+
+The user confirmed that the human PDF must not merely be a textual report of score events. The score should communicate meaning primarily through a formal visual-symbol language, analogous to a music score. The machine-readable JSON must encode the same semantics and remain authoritative.
+
+Accepted interpretation:
+- [ACCEPTED] Symbol-first, music-score-like notation is the primary human presentation.
+- [ACCEPTED] Separate visual lanes represent **Structure**, **Rhythm**, and **Performance**.
+- [ACCEPTED] Nested scope marks distinguish whole work, page, line and character; every stroke remains an individual ordered event.
+- [ACCEPTED] Rhythm can use symbolic cues together with explicit meter, tempo, beat count and beat position.
+- [ACCEPTED] Performance can use standard dynamics and registered brush/ink action symbols.
+- [ACCEPTED] Gaps are explicit score events and are represented in the same symbolic system.
+- [ACCEPTED] Unspecified, unknown and unverified are distinct states. The renderer must not fill them with invented meaning.
+- [ACCEPTED] A compact symbol key is allowed; title, work identity, evidence and source notes remain textual where necessary. Prose is not the primary score notation.
+- [ACCEPTED] Machine JSON stores stable symbol IDs; the PDF resolves those IDs through the canonical symbol registry. The PDF must not guess glyphs from arbitrary prose.
+
+### Canonical symbol system
+
+Updated `layer2_notation/notation_system/taxonomy/symbols.json` to registry version **0.3.3**. It now includes:
+- Scope delimiters: `⟦ ⟧` whole work, `【 】` page, `〈 〉` line, `⟨ ⟩` character.
+- `•` individual stroke event.
+- Epistemic marks: `—` unspecified, `?` unknown, `※` unverified.
+- Character structure marks for component, left-right, top-bottom, single-component and semi-surrounding classes.
+- Rhythm marks including accent, beat, pause, continuity, sustain, cadence, tempo mark `♩=` and beat multiplier `×`.
+- Performance dynamics `p`, `mp`, `mf`, `f`, plus registered brush and ink symbols.
+
+Updated `layer2_notation/notation_system/notation.json` to synchronize the legacy visual-symbol field and declare the symbol-first PDF contract, score lanes and semantic boundaries.
+
+### Machine-readable score changes
+
+Updated the Li Bai `《静夜思》` Kaishu score instance to carry stable `notation_symbols` references:
+- Whole-work symbolic arc.
+- Page symbol field (empty because independent page-level symbol choices remain unspecified).
+- Line-level structure/rhythm symbols and dynamic marks.
+- Character-level structure/rhythm/dynamic symbols.
+- Every one of the **153** stroke placeholders carries `stroke_event` and `unverified`.
+- Inter-character and inter-line gaps carry their own symbols; unspecified values remain explicit.
+
+The score remains version 0.6.0 and the existing filename is retained for compatibility.
+
+### Human PDF renderer
+
+Updated `tools/render_cwsr_score.py`:
+- Loads glyphs from the canonical symbol registry.
+- Produces separate Structure, Rhythm and Performance score lanes.
+- Displays authored meter, tempo, duration and beat position alongside rhythm glyphs.
+- Displays standard dynamic marks in the performance lane.
+- Preserves one PDF row per stroke.
+- Adds a compact symbol-key page.
+- Shows unknown/unspecified/unverified states distinctly.
+
+The PDF remains a compilation of the machine JSON; it does not author separate score semantics.
+
+### Formal schema and second example
+
+Added Draft 2020-12 schema:
+`layer2_notation/notation_system/schemas/cwsr-score.schema.json`.
+
+CI now installs `jsonschema` and validates the canonical Li Bai score and the second example against the schema.
+
+Added a non-poem, non-Kaishu example:
+`layer2_notation/notation_instance/instances/practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json`.
+
+It is an unattributed four-character Lishu (`隶书`) practice text `天地玄黄`, not claimed as a historical exemplar. It has two lines, four characters, two inter-character gaps, one inter-line gap, and 26 untranscribed/unverified stroke placeholders. Provisional expected stroke counts are explicitly not claimed as verified transcription.
+
+### Tests and CI
+
+Added tests for:
+- Canonical symbol glyphs at each hierarchy level.
+- Separate rhythm/performance notation, including meter, tempo, duration, beat position and dynamics.
+- The JSON Schema and the second Lishu example.
+- Generic event ordering and PDF generation.
+
+CI results:
+- Run **49618629340**: success; **80 tests** passed and the Li Bai symbol-first PDF was generated and uploaded.
+- Run **49618834907**: success; **81 tests** passed, including JSON Schema validation of the second Lishu example.
+- Run **49618844592**: success; both Li Bai Kaishu and Lishu practice PDFs were generated and uploaded.
+- Artifacts from run 49618844592:
+  - Li Bai Kaishu: artifact **16918191324**, `cwsr-symbolic-score-libai-jingyesi-v0.6`.
+  - Lishu practice: artifact **16918435021**, `cwsr-symbolic-score-lishu-practice-v0.1`.
+- Workflow: https://github.com/yvsoucom/Calligraphy/actions/runs/49618844592
+
+### Open validation
+
+- [OPEN] The PDFs were successfully generated and uploaded by CI, but a human visual inspection of the actual PDF pages is still required to verify glyph coverage, visual alignment, score-lane legibility, page breaks and font rendering. The artifact download could not be inspected in this working session.
+- [OPEN] The symbol vocabulary is a growing formal language. New symbols should be added only with stable IDs, defined semantics, scopes and validation; do not force ambiguous symbols onto concepts that are not yet formalized.
+- [OPEN] The 153 Li Bai stroke entries and 26 Lishu practice stroke entries remain placeholders, not source-verified stroke transcriptions.
+
+### Branch protection
+
+All changes were made on `research/three-layer-agi`. No changes were made to `master`.
