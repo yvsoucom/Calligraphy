@@ -1,0 +1,118 @@
+# Copyright (c) 2025-2026 Lican Huang
+# Licensed under the MIT License.
+# See the LICENSE file in the project root for details.
+"""Tests for the generic hierarchical CWSR score compiler and PDF renderer."""
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from tools.render_cwsr_score import build_event_stream, render_pdf
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCORE_PATH = (
+    ROOT / "layer2_notation/notation_instance/instances/"
+    "libai_jingyesi_kaishu_symbolic_score_v0.5.json"
+)
+
+
+class GenericCWSRScoreRendererTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.score = json.loads(SCORE_PATH.read_text(encoding="utf-8"))
+
+    def test_any_work_title_and_text_are_supported(self):
+        score = json.loads(json.dumps(self.score))
+        score["work"]["title"] = "任意文本测试"
+        score["work"]["text"] = "天地玄黄"
+        score["systems"] = [{
+            "system_id": "line_1",
+            "text": "天地玄黄",
+            "characters": [
+                {"glyph": glyph, "character_index": index,
+                 "stroke_plan": {"stroke_events": [
+                     {"sequence_index": 1, "stroke_family": "heng",
+                      "verification_status": "verified"}
+                 ]}}
+                for index, glyph in enumerate("天地玄黄", start=1)
+            ],
+        }]
+        events = build_event_stream(score)
+        self.assertEqual(events[0]["kind"], "WHOLE_WORK_BEGIN")
+        self.assertIn("任意文本测试", events[0]["unit"])
+        self.assertEqual(sum(e["kind"] == "STROKE" for e in events), 4)
+
+    def test_hierarchy_and_explicit_gaps_are_ordered(self):
+        events = build_event_stream(self.score)
+        kinds = [event["kind"] for event in events]
+        self.assertEqual(kinds[0], "WHOLE_WORK_BEGIN")
+        self.assertEqual(kinds[1], "PAGE_BEGIN")
+        self.assertEqual(kinds[2], "LINE_BEGIN")
+        self.assertEqual(kinds[-2], "PAGE_END")
+        self.assertEqual(kinds[-1], "WHOLE_WORK_END")
+        self.assertIn("CHARACTER_BEGIN", kinds)
+        self.assertIn("CHARACTER_END", kinds)
+        self.assertIn("STROKE", kinds)
+        self.assertIn("CHARACTER_GAP", kinds)
+        self.assertIn("LINE_GAP", kinds)
+        self.assertLess(kinds.index("CHARACTER_BEGIN"), kinds.index("STROKE"))
+        self.assertLess(kinds.index("STROKE"), kinds.index("CHARACTER_END"))
+
+    def test_every_declared_stroke_is_rendered_as_an_individual_event(self):
+        expected = sum(
+            len(character.get("stroke_plan", {}).get("stroke_events", []))
+            for line in self.score["systems"]
+            for character in line["characters"]
+        )
+        actual = sum(event["kind"] == "STROKE" for event in build_event_stream(self.score))
+        self.assertEqual(actual, expected)
+        self.assertGreater(actual, 20)
+
+    def test_untranscribed_strokes_are_not_claimed_as_verified(self):
+        events = build_event_stream(self.score)
+        stroke_events = [event for event in events if event["kind"] == "STROKE"]
+        self.assertTrue(any("untranscribed" in event["evidence"] for event in stroke_events))
+
+    def test_line_text_mismatch_is_rejected(self):
+        damaged = json.loads(json.dumps(self.score))
+        damaged["systems"][0]["text"] = "错误文本"
+        with self.assertRaisesRegex(ValueError, "does not match"):
+            build_event_stream(damaged)
+
+    def test_generic_pages_and_lines_shape_is_supported(self):
+        score = {
+            "score_id": "generic-test",
+            "work": {"title": "测试"},
+            "pages": [{"page_index": 1, "lines": [
+                {"line_index": 1, "text": "甲乙", "characters": [
+                    {"glyph": "甲", "stroke_events": [{"sequence_index": 1}]},
+                    {"glyph": "乙", "stroke_events": [{"sequence_index": 1}]},
+                ]}
+            ]}],
+        }
+        events = build_event_stream(score)
+        self.assertEqual([e["kind"] for e in events if e["kind"] in (
+            "WHOLE_WORK_BEGIN", "PAGE_BEGIN", "LINE_BEGIN", "LINE_END",
+            "PAGE_END", "WHOLE_WORK_END"
+        )], [
+            "WHOLE_WORK_BEGIN", "PAGE_BEGIN", "LINE_BEGIN", "LINE_END",
+            "PAGE_END", "WHOLE_WORK_END"
+        ])
+
+    def test_pdf_is_generated_from_generic_cwsr_score(self):
+        try:
+            import reportlab  # noqa: F401
+        except ImportError:
+            self.skipTest("ReportLab is not installed.")
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "generic-score.pdf"
+            render_pdf(SCORE_PATH, output)
+            self.assertTrue(output.exists())
+            self.assertGreater(output.stat().st_size, 1000)
+            self.assertEqual(output.read_bytes()[:5], b"%PDF-")
+
+
+if __name__ == "__main__":
+    unittest.main()
