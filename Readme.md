@@ -47,6 +47,27 @@ The detailed phased roadmap, corpus policy, training/evaluation progression and 
 
 The first master-specific pilot is 顏真卿楷書. Its multi-work source manifest, provenance/rights records and download helper are in `layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/`. This is currently a curated starter source set, not a trained or validated model; the roadmap defines the held-out unseen-text evaluation.
 
+## First beginner teaching-score deliverable: Li Bai's 《静夜思》 in Kaishu
+
+The first complete teaching-score example is Li Bai's 《静夜思》 (Jìng Yè Sī), authored in beginner 楷书 (Kaishu) using the CWSR structure/rhythm/performance model. It contains 20 characters in four five-character verses. Its proposed one-page vertical layout is an editorial teaching choice, not a historical manuscript reconstruction.
+
+The Layer-2 score history is retained in these versioned instances:
+
+- Initial teaching instance: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v0.1.json`
+- Expanded machine-score drafts: `libai_jingyesi_kaishu_machine_score_v0.4.json`
+- Current human-readable symbolic score: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json`
+
+The v0.5 JSON is authoritative. It deliberately leaves character-specific stroke order and per-stroke assignments pending source-based verification and does not place geometry or grids in Layer 2.
+
+Generate the human-readable PDF directly from the JSON:
+
+```bash
+python -m pip install reportlab
+python -m tools.render_jingyesi_symbolic_score
+```
+
+The default output is `layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf`. The PDF is a synchronized presentation artifact; regenerate it after every score revision. The focused renderer tests are in `tests/test_jingyesi_symbolic_renderer.py`.
+
 ## Historical case study: 《快雪時晴帖》
 
 Wang Xizhi's traditionally attributed 快雪時晴帖 remains an important historical 行楷/行書 source-witness study and one sample for learning and evaluating the Wang Xizhi style profile. The National Palace Museum catalogue records 24 main-text characters and the separate four-character inscription 山陰張侯. This work is no longer the fixed text to be recreated in all five scripts. The other masters' works are independent learning exemplars, not alternate versions of 快雪時晴帖.
@@ -70,7 +91,7 @@ https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=3770
 
 The benchmark data lives in `benchmarks/kuai_xue_shi_qing.json`.
 
-## First authored notation instance: 《快雪時晴帖》
+## Historical authored notation study: 《快雪時晴帖》
 
 The first authored Layer-2 instance is stored in `layer2_notation/notation_instance/instances/kuai_xue_shi_qing_master.json`. It fixes the 24-character main text, character order, separate four-character inscription, and one-page scope. Editorial phrase groups are not treated as the historical lineation; the four-line count is confirmed by the catalogue, while exact character-to-line breaks remain to be transcribed from the reference image.
 
@@ -88,7 +109,7 @@ Each instance references the master text and preserves the separate inscription.
 
 Initial institutional reference sources for 楷書、行書、草書、隸書、篆書 are catalogued in `layer1_intelligence/knowledge/script_reference_catalog.json`. The catalog identifies exemplar works and the scope each source can support. It is a research index, not yet a validated character/stroke library: each character form and stroke sequence must still be transcribed and checked against the selected exemplar.
 
-## First 24-character symbolic score: 《快雪時晴帖》
+## Historical 24-character symbolic score: 《快雪時晴帖》
 
 The first CWSR symbolic score is stored at `layer2_notation/notation_instance/scores/kuai_xue_shi_qing_xingshu_symbol_score.json`. It records the 24-character main text in order, keeps the four-character inscription `山陰張侯` separate, and provides a compact symbol legend plus provisional phrase-level rhythm cues.
 
