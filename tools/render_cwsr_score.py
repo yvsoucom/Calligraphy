@@ -244,6 +244,43 @@ def _decorate_symbolic_events(events: list[dict[str, str]]) -> None:
             state_item = registry.get(state_id)
             if state_item:
                 lanes[lane].append(state_item["glyph"])
+
+        # Render numeric musical parameters alongside glyphs, as on a music score.
+        try:
+            rhythm_data = json.loads(event.get("rhythm", "{}"))
+        except (TypeError, json.JSONDecodeError):
+            rhythm_data = {}
+        if isinstance(rhythm_data, dict):
+            profile = rhythm_data.get("profile", {})
+            if not isinstance(profile, dict):
+                profile = {}
+            meter = rhythm_data.get("meter", profile.get("meter"))
+            tempo = rhythm_data.get("tempo_bpm_quarter", profile.get("tempo_bpm_quarter", profile.get("tempo_bpm")))
+            beats = rhythm_data.get("duration_beats", profile.get("duration_beats"))
+            beat_index = rhythm_data.get("beat_index")
+            if meter:
+                lanes["rhythm"].append(str(meter))
+            if tempo:
+                tempo_glyph = registry.get("tempo_mark", {}).get("glyph", "♩=")
+                lanes["rhythm"].append(f"{tempo_glyph}{tempo}")
+            if beats is not None:
+                count_glyph = registry.get("beat_count", {}).get("glyph", "×")
+                lanes["rhythm"].append(f"{count_glyph}{beats}")
+            if beat_index is not None:
+                lanes["rhythm"].append(f"@{beat_index}")
+
+        try:
+            performance_data = json.loads(event.get("performance", "{}"))
+        except (TypeError, json.JSONDecodeError):
+            performance_data = {}
+        if isinstance(performance_data, dict):
+            profile = performance_data.get("profile", {})
+            if not isinstance(profile, dict):
+                profile = {}
+            dynamic = performance_data.get("dynamic", profile.get("dynamic"))
+            if dynamic in ("p", "mp", "mf", "f"):
+                lanes["performance"].append(dynamic)
+
         event["symbol_ids"] = ids
         event["structure_notation"] = " ".join(lanes["structure"]) or "—"
         event["rhythm_notation"] = " ".join(lanes["rhythm"]) or "—"
@@ -331,8 +368,16 @@ def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
                 events.append(_event(
                     "CHARACTER_BEGIN", "character", f"字开始 / CHARACTER {char_index} BEGIN",
                     unit=glyph,
-                    rhythm=char_rhythm,
-                    performance=char_performance,
+                    rhythm={
+                        "profile": char_rhythm,
+                        "beat_index": _first(character, "beat_index"),
+                        "duration_beats": _first(character, "duration_beats"),
+                        "rhythmic_value": _first(character, "rhythmic_value"),
+                    },
+                    performance={
+                        "profile": char_performance,
+                        "dynamic": _first(character, "dynamic"),
+                    },
                     structure=_first(character, "symbolic_character", "structure", "composition"),
                     evidence=_first(character, "evidence_status", "verification_status", default=_mapping(character.get("symbolic_character")).get("evidence_token")),
                     note=_first(character, "analysis_comment", default=_mapping(character.get("structure")).get("analysis_comment")),
@@ -357,8 +402,8 @@ def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
                     events.append(_event(
                         "STROKE", "stroke", f"笔画 / STROKE {stroke_number}",
                         unit=f'{stroke_label}; variant={_clean(stroke_variant)}',
-                        rhythm=_compact(stroke, ("duration_beats", "rhythmic_value", "pace", "tempo")),
-                        performance=stroke_performance,
+                        rhythm=_first(stroke, "rhythm", default=_compact(stroke, ("duration_beats", "rhythmic_value", "pace", "tempo"))),
+                        performance=_first(stroke, "performance", default=stroke_performance),
                         structure=stroke_tokens,
                         evidence=_first(stroke, "verification_status", "evidence_status", default=symbolic.get("evidence_token")),
                         note=_first(stroke, "note", "description"),
