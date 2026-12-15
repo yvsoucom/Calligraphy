@@ -1,6 +1,6 @@
 {
   "registry_name": "CWSR Symbol Registry",
-  "registry_version": "0.3.0",
+  "registry_version": "0.3.1",
   "notation_name": "CWSR — Calligraphy Writing Score Representation",
   "notation_version": "0.2.0",
   "status": "PROVISIONAL",
@@ -601,6 +601,28 @@
         "page",
         "whole_work"
       ]
+    },
+    {
+      "id": "line_open",
+      "glyph": "〈",
+      "category": "structure",
+      "meaning_zh": "行开始",
+      "meaning_en": "begin line scope",
+      "scope": [
+        "line"
+      ],
+      "paired_with": "line_close"
+    },
+    {
+      "id": "line_close",
+      "glyph": "〉",
+      "category": "structure",
+      "meaning_zh": "行结束",
+      "meaning_en": "end line scope",
+      "scope": [
+        "line"
+      ],
+      "paired_with": "line_open"
     }
   ],
   "syntax": {
@@ -616,7 +638,8 @@
     "page_scope": "【 ... 】 delimits a page.",
     "character_scope": "⟨ ... ⟩ delimits one character; contained stroke events remain individually ordered.",
     "stroke_event": "• marks one declared stroke event. It does not encode a geometric path.",
-    "epistemic": "— means not specified; ? means unknown; ※ marks unverified content. These states are not interchangeable."
+    "epistemic": "— means not specified; ? means unknown; ※ marks unverified content. These states are not interchangeable.",
+    "line_scope": "〈 ... 〉 delimits one line."
   },
   "compatibility": {
     "legacy_location": "notation.json:visual_symbols",
