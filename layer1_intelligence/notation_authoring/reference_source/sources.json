@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "sources": [
     {
       "id": "moe_tw_stroke_order_2025",
@@ -79,7 +79,56 @@
         "distinctions among seal, clerical, standard, running, and cursive scripts"
       ],
       "limitations": "Broad script comparison."
+    },
+    {
+      "id": "moe_gf0023_2020",
+      "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+      "publisher": "Ministry of Education and National Language Commission, People's Republic of China",
+      "standard": "GF 0023-2020",
+      "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf",
+      "supports": [
+        "stroke orders for 8,105 standardized characters",
+        "definitions of stroke, stroke feature, stroke order and stroke combination",
+        "five primary regular-script stroke features"
+      ],
+      "limitations": "Applies to standardized forms in the Commonly Used Standard Chinese Character Table; not a historical or script-specific brush-execution sequence."
+    },
+    {
+      "id": "moe_gf0017_2013",
+      "title": "识字教学用通用键盘汉字字形输入系统评测规则",
+      "publisher": "Ministry of Education and National Language Commission, People's Republic of China",
+      "standard": "GF 0017-2013",
+      "url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/03/02/20150302164910787.pdf",
+      "supports": [
+        "formal definitions of stroke, stroke feature and stroke order",
+        "references to GF 3002-1999 and character-component standards"
+      ],
+      "limitations": "Literacy-oriented input-system evaluation standard, not a complete calligraphy dictionary."
+    },
+    {
+      "id": "moe_tw_stroke_order_2025",
+      "title": "Basic Rules of Stroke Order — Learning Program for Stroke of Chinese Characters",
+      "publisher": "Taiwan Ministry of Education",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1",
+      "supports": [
+        "17 basic stroke-order principles",
+        "component and character ordering examples"
+      ],
+      "limitations": "Taiwan regular-script teaching guidance; distinct from Mainland GF 0023-2020."
+    },
+    {
+      "id": "moe_tw_stroke_order_faq",
+      "title": "Frequently Asked Questions — Learning Program for Stroke of Chinese Characters",
+      "publisher": "Taiwan Ministry of Education",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=47&la=1",
+      "supports": [
+        "stroke-order animations for 6,063 characters",
+        "scope of regular-script learning resource",
+        "accepted alternative sequences for some characters",
+        "character-specific and historical/script-dependent exceptions"
+      ],
+      "limitations": "Not a complete historical calligraphy sequence archive."
     }
   ],
-  "accessed_date": "2026-12-11"
+  "accessed_date": "2026-12-16"
 }
