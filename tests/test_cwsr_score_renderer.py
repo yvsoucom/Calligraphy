@@ -117,33 +117,44 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
     def test_gap_events_preserve_authored_rhythm_and_performance(self):
         score = {
             "work": {"title": "间隔测试"},
-            "lines": [{
-                "line_index": 1,
-                "text": "甲乙",
-                "gap_after": {
-                    "rhythm": "brief_pause",
-                    "performance": "lift_and_reorient",
-                    "spacing": "slightly_expanded",
-                    "status": "editorial_choice",
+            "lines": [
+                {
+                    "line_index": 1,
+                    "text": "甲乙",
+                    "gap_after": {
+                        "rhythm": "brief_pause",
+                        "performance": "lift_and_reorient",
+                        "spacing": "slightly_expanded",
+                        "status": "editorial_choice",
+                    },
+                    "characters": [
+                        {"glyph": "甲", "stroke_events": [{"sequence_index": 1}],
+                         "gap_after": {"rhythm": "short", "performance": "release",
+                                       "spacing": "open", "status": "editorial_choice"}},
+                        {"glyph": "乙", "stroke_events": [{"sequence_index": 1}]},
+                    ],
                 },
-                "characters": [
-                    {"glyph": "甲", "stroke_events": [{"sequence_index": 1}],
-                     "gap_after": {"rhythm": "short", "performance": "release",
-                                   "spacing": "open", "status": "editorial_choice"}},
-                    {"glyph": "乙", "stroke_events": [{"sequence_index": 1}]},
-                ],
-            }],
+                {
+                    "line_index": 2,
+                    "text": "丙丁",
+                    "characters": [
+                        {"glyph": "丙", "stroke_events": [{"sequence_index": 1}]},
+                        {"glyph": "丁", "stroke_events": [{"sequence_index": 1}]},
+                    ],
+                },
+            ],
         }
         events = build_event_stream(score)
         character_gap = next(e for e in events if e["kind"] == "CHARACTER_GAP")
-        line_gap = next(e for e in events if e["kind"] == "LINE_GAP") if any(
-            e["kind"] == "LINE_GAP" for e in events
-        ) else None
+        line_gap = next(e for e in events if e["kind"] == "LINE_GAP")
         self.assertEqual(character_gap["rhythm"], "short")
         self.assertEqual(character_gap["performance"], "release")
         self.assertEqual(character_gap["structure"], "open")
         self.assertEqual(character_gap["status"], "editorial_choice")
-        self.assertIsNone(line_gap)
+        self.assertEqual(line_gap["rhythm"], "brief_pause")
+        self.assertEqual(line_gap["performance"], "lift_and_reorient")
+        self.assertEqual(line_gap["structure"], "slightly_expanded")
+        self.assertEqual(line_gap["status"], "editorial_choice")
 
     def test_pdf_is_generated_from_generic_cwsr_score(self):
         try:
