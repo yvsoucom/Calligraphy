@@ -266,7 +266,7 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
             self.assertEqual(output.read_bytes()[:5], b"%PDF-")
 
     def test_machine_score_explicitly_represents_all_hierarchy_levels(self):
-        self.assertEqual(self.score["score_version"], "0.6.0")
+        self.assertEqual(self.score["score_version"], "0.7.0")
         hierarchy = self.score["performance_hierarchy"]
         self.assertEqual(
             hierarchy["canonical_levels"],
