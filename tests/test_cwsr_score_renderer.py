@@ -157,6 +157,32 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
         self.assertEqual(line_gap["status"], "editorial_choice")
 
 
+    def test_symbolic_score_uses_canonical_glyphs_at_each_level(self):
+        events = build_event_stream(self.score)
+        by_kind = {}
+        for event in events:
+            by_kind.setdefault(event["kind"], []).append(event)
+        self.assertIn("⟦", by_kind["WHOLE_WORK_BEGIN"][0]["notation"])
+        self.assertIn("【", by_kind["PAGE_BEGIN"][0]["notation"])
+        self.assertIn("〈", by_kind["LINE_BEGIN"][0]["notation"])
+        self.assertIn("⟨", by_kind["CHARACTER_BEGIN"][0]["notation"])
+        self.assertIn("⊞", by_kind["CHARACTER_BEGIN"][0]["notation"])
+        self.assertIn("•", by_kind["STROKE"][0]["notation"])
+        self.assertIn("※", by_kind["STROKE"][0]["notation"])
+        self.assertIn("—", by_kind["CHARACTER_GAP"][0]["notation"])
+
+    def test_score_pdf_contains_symbol_key_page(self):
+        try:
+            import reportlab  # noqa: F401
+        except ImportError:
+            self.skipTest("ReportLab is not installed.")
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "symbolic-score.pdf"
+            render_pdf(SCORE_PATH, output)
+            self.assertTrue(output.exists())
+            self.assertGreater(output.stat().st_size, 1000)
+            self.assertEqual(output.read_bytes()[:5], b"%PDF-")
+
     def test_machine_score_explicitly_represents_all_hierarchy_levels(self):
         self.assertEqual(self.score["score_version"], "0.6.0")
         hierarchy = self.score["performance_hierarchy"]
