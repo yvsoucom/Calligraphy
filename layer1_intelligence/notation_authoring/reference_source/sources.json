@@ -89,9 +89,11 @@
       "supports": [
         "stroke orders for 8,105 standardized characters",
         "definitions of stroke, stroke feature, stroke order and stroke combination",
-        "five primary regular-script stroke features"
+        "five primary regular-script stroke features",
+        "character-specific numeric primary-feature sequences and standard stroke counts for located character rows"
       ],
-      "limitations": "Applies to standardized forms in the Commonly Used Standard Chinese Character Table; not a historical or script-specific brush-execution sequence."
+      "limitations": "Applies to standardized forms in the Commonly Used Standard Chinese Character Table; not a historical or script-specific brush-execution sequence.",
+      "data_interpretation": "Sequence digits 1-5 represent primary feature codes (横、竖、撇、点、折). They are not full subordinate stroke-form labels."
     },
     {
       "id": "moe_gf0017_2013",
