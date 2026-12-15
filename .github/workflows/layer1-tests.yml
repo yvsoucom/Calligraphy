@@ -16,12 +16,15 @@ jobs:
         run: python -m pip install reportlab
       - name: Run complete unittest suite
         run: python -m unittest discover -s tests -v
-      - name: Render Li Bai Kaishu symbolic score PDF
-        run: python -m tools.render_jingyesi_symbolic_score
+      - name: Render Li Bai Kaishu symbolic score PDF with generic CWSR compiler
+        run: >-
+          python -m tools.render_cwsr_score
+          --score layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json
+          --output layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf
       - name: Upload Li Bai score PDF
         uses: actions/upload-artifact@v4
         with:
-          name: libai-jingyesi-kaishu-symbolic-score-v0.5
+          name: cwsr-hierarchical-score-libai-jingyesi-v0.5
           path: layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf
           if-no-files-found: error
           retention-days: 30
