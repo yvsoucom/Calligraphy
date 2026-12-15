@@ -7,6 +7,7 @@ This directory holds source material used by Layer 1 notation-authoring agents. 
 ## Organization
 
 - `standard_stroke_knowledge.json`: cross-script stroke-family index, compound stroke forms, regional stroke-feature models, source-backed stroke-order rules, character-level evidence policy, and script adaptation guidance.
+- `character_stroke_sequences_gf0023_2020.json`: character-specific Kaishu primary-feature sequence codes transcribed from GF 0023-2020, with provenance and explicit pending records.
 - `sources.json`: source register with scope and limitations.
 - `wang_xizhi/kuai_xue_shi_qing/`: source image and metadata for the 快雪時晴帖 exemplar. The image itself is pending re-upload into the repository because the current turn's attachment was not available as a retrievable file payload.
 
