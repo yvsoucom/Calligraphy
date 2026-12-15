@@ -3229,3 +3229,15 @@ Default output path:
 - [OPEN] The PDF has not yet been generated or visually inspected in a runtime environment.
 - [OPEN] A successful render must be followed by a visual check of Chinese glyph coverage, page spacing, right-to-left order, and consistency with the JSON.
 - [OPEN] The current renderer is specifically for the Li Bai v0.5 symbolic score; it is not a general renderer for every CWSR score schema.
+
+
+#### CI feedback and dependency correction — 2026-12-16
+
+The first GitHub Actions run after adding the renderer failed because the test runner did not have ReportLab installed; the renderer imported ReportLab at module-import time, preventing even non-PDF validation tests from loading.
+
+Corrections committed:
+- ReportLab imports now occur inside `render_pdf()`, so JSON/render-model validation can be imported and tested without the optional PDF package.
+- `.github/workflows/layer1-tests.yml` now installs ReportLab before the complete unittest suite, allowing CI to exercise actual PDF generation.
+- The renderer README documents the local installation command.
+
+A subsequent run without the dependency-install workflow change passed after the lazy-import correction (PDF-specific test skips when ReportLab is absent). A new run including the dependency installation was observed in progress at the time of this entry; its final result must be checked before claiming PDF generation is validated.
