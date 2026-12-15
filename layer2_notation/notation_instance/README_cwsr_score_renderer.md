@@ -96,3 +96,8 @@ python -m tools.render_cwsr_score \\
   --score layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json \\
   --output layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf
 ```
+
+
+## Second example: non-poem Lishu practice score
+
+A second generic fixture is provided at `instances/practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json`. It is a four-character practice phrase, `天地玄黄`, in Clerical Script (隶书), deliberately not presented as a historical exemplar or poem. It exercises the same five-level hierarchy, separate score lanes, explicit inter-character and inter-line gaps, and 26 untranscribed stroke placeholders. The placeholders remain marked unverified; the provisional expected counts are not claimed as source-verified transcriptions.
