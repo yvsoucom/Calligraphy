@@ -363,21 +363,19 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
 
     margin = 28
     header_height = 66
-    row_height = 22
     columns = [
-        ("#", 28),
-        ("Level / event", 126),
-        ("Unit / glyph / stroke", 126),
-        ("Rhythm", 116),
-        ("Performance", 174),
-        ("Structure / notation", 150),
-        ("Evidence / status / note", page_width - 2 * margin - 720),
+        ("#", 26),
+        ("Level / event", 108),
+        ("Unit / glyph / stroke", 115),
+        ("Rhythm", 105),
+        ("Performance", 170),
+        ("Structure / notation", 145),
+        ("Evidence / status / note", page_width - 2 * margin - 669),
     ]
     x_positions = [margin]
     for _, width in columns:
         x_positions.append(x_positions[-1] + width)
     bottom = 34
-    y = page_height - header_height
 
     def draw_header(page_number: int) -> float:
         pdf.setFont(CJK_FONT, 13)
@@ -398,7 +396,24 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
             pdf.drawString(x_positions[index] + 2, top - 11, label)
         return top - 18
 
-    def draw_row(event: dict[str, str], sequence: int, y_pos: float) -> None:
+    def wrap_cell(value: str, width: float) -> list[str]:
+        max_chars = max(8, int((width - 5) / 3.7))
+        text = str(value).replace("\\n", " ").strip()
+        if not text:
+            return [""]
+        return [text[index:index + max_chars] for index in range(0, len(text), max_chars)]
+
+    def prepare_row(event: dict[str, str], sequence: int) -> tuple[list[list[str]], float]:
+        values = [
+            str(sequence), f'{event["level"]}: {event["label"]}', event["unit"],
+            event["rhythm"], event["performance"], event["structure"],
+            " | ".join(part for part in (event["evidence"], event["status"], event["note"]) if part != "unspecified"),
+        ]
+        wrapped = [wrap_cell(value, columns[index][1]) for index, value in enumerate(values)]
+        height = max(18, max(len(lines) for lines in wrapped) * 8 + 7)
+        return wrapped, height
+
+    def draw_row(event: dict[str, str], wrapped: list[list[str]], height: float, y_pos: float) -> None:
         kind = event["kind"]
         if kind.endswith("_BEGIN") or kind.endswith("_END"):
             pdf.setFillColor(colors.Color(0.90, 0.93, 0.97))
@@ -408,31 +423,24 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
             pdf.setFillColor(colors.white)
         else:
             pdf.setFillColor(colors.whitesmoke)
-        pdf.rect(margin, y_pos - row_height + 2, page_width - 2 * margin, row_height, fill=1, stroke=0)
-        values = [
-            str(sequence), f'{event["level"]}: {event["label"]}', event["unit"],
-            event["rhythm"], event["performance"], event["structure"],
-            " | ".join(part for part in (event["evidence"], event["status"], event["note"]) if part != "unspecified"),
-        ]
+        pdf.rect(margin, y_pos - height + 2, page_width - 2 * margin, height, fill=1, stroke=0)
         pdf.setFillColor(colors.black)
-        pdf.setFont(CJK_FONT, 6.5)
-        for index, value in enumerate(values):
-            max_chars = max(8, int(columns[index][1] / 4.1))
-            text = value.replace("\n", " ")
-            if len(text) > max_chars:
-                text = text[:max_chars - 1] + "…"
-            pdf.drawString(x_positions[index] + 2, y_pos - 12, text)
+        pdf.setFont(CJK_FONT, 6.2)
+        for index, cell_lines in enumerate(wrapped):
+            for line_index, line_text in enumerate(cell_lines):
+                pdf.drawString(x_positions[index] + 2, y_pos - 9 - line_index * 8, line_text)
         pdf.setStrokeColor(colors.lightgrey)
-        pdf.line(margin, y_pos - row_height + 2, page_width - margin, y_pos - row_height + 2)
+        pdf.line(margin, y_pos - height + 2, page_width - margin, y_pos - height + 2)
 
     page_number = 1
     y = draw_header(page_number)
     for sequence, event in enumerate(events, start=1):
+        wrapped, row_height = prepare_row(event, sequence)
         if y - row_height < bottom:
             pdf.showPage()
             page_number += 1
             y = draw_header(page_number)
-        draw_row(event, sequence, y)
+        draw_row(event, wrapped, row_height, y)
         y -= row_height
 
     pdf.showPage()
