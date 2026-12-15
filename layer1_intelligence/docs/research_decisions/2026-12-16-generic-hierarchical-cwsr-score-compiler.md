@@ -120,3 +120,8 @@ A Draft 2020-12 JSON Schema was added at `layer2_notation/notation_system/schema
 - Inspect the generated PDF visually for glyph coverage, alignment, page breaks and legibility; CI PDF generation alone is not a visual review.
 - Add a second non-poem / non-Kaishu score fixture.
 - Expand the symbol vocabulary only with defined semantics and evidence; do not replace every natural-language note with an ambiguous glyph.
+
+
+## Second notation-instance fixture — non-poem, non-Kaishu
+
+Added `practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json`, a short Lishu (隶书) practice-text score for `天地玄黄`. It is explicitly an unattributed practice exercise, not a historical manuscript or poem. It has two lines, four characters, explicit inter-character and inter-line gap events, and 26 individual untranscribed stroke placeholders. Every placeholder remains unverified; expected standard-form stroke counts are provisional and require source/teaching-reference checking. This fixture tests that the generic compiler is not tied to the Li Bai poem or Kaishu.
