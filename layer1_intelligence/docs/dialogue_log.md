@@ -3194,3 +3194,38 @@ Pin high-resolution witness images and edition metadata for Huaisu's 《自叙�
 
 ### Validation boundary
 This session inspected GitHub repository metadata, branch heads, and source/documentation listings. It did not run Python tests, render the PDF, validate score content, download training images, or change source code beyond recording this discussion. Items above marked as next steps remain OPEN until implemented and tested.
+
+
+### 2026-12-16 implementation update — Li Bai symbolic-score PDF generation
+
+**Record type:** Repository inspection and implementation update.
+
+#### Corrected artifact paths
+The earlier summary's shorthand path `layer2_notation/notation_instance/raw_shu_dao_score1/` is not an existing path on this branch. The actual legacy Shu Dao raw-score directory is:
+
+- `layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/`
+
+Its four-character source score is Wang Xizhi-style content (`永和九年`), not Li Bai's poem. Its associated authored package also describes four characters. It must not be mistaken for the Li Bai deliverable.
+
+The Li Bai Kaishu artifacts are under:
+
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v0.1.json`
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.4.json`
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json`
+
+The v0.5 symbolic score contains 20 character events in four five-character verse systems. Its status is `HUMAN_SYMBOLIC_SCORE_DRAFT_NO_GEOMETRY`; stroke-level assignments and other domain-dependent details remain pending source-based verification. The PDF directory previously listed only Wang Xizhi score PDFs; no matching Li Bai v0.5 PDF was present at inspection time.
+
+#### Implementation added on this branch
+- `tools/render_jingyesi_symbolic_score.py` — generates a human-readable PDF directly from the Li Bai v0.5 JSON, preserving traditional right-to-left column order and top-to-bottom character order. It uses ReportLab's built-in `STSong-Light` CID font and does not invent stroke geometry or stroke order.
+- `tests/test_jingyesi_symbolic_renderer.py` — tests poem text/column integrity, score-version metadata, malformed character/text rejection, and PDF generation.
+- `layer2_notation/notation_instance/README_jingyesi_renderer.md` — documents usage, output path, and the renderer's evidential boundaries.
+
+Default output path:
+`layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf`
+
+#### Validation status
+- [IMPLEMENTED] Renderer, focused tests, and usage documentation have been committed to `research/three-layer-agi`.
+- [OPEN] Python tests have not been run in this session; the GitHub file API cannot execute the repository test suite.
+- [OPEN] The PDF has not yet been generated or visually inspected in a runtime environment.
+- [OPEN] A successful render must be followed by a visual check of Chinese glyph coverage, page spacing, right-to-left order, and consistency with the JSON.
+- [OPEN] The current renderer is specifically for the Li Bai v0.5 symbolic score; it is not a general renderer for every CWSR score schema.
