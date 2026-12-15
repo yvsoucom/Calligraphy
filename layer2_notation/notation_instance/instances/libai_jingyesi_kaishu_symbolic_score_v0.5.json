@@ -38,7 +38,7 @@
     "legend_id": "cwsr_human_calligraphy_score",
     "legend_version": "0.5.0",
     "principle": "Layer 2 uses traditional calligraphy concepts and qualitative symbols; geometry, grids, coordinates and machine paths are excluded.",
-    "symbol_registry_version": "0.3.2",
+    "symbol_registry_version": "0.3.3",
     "human_score_style": "symbol_first_music_score",
     "symbolic_semantics": "All authored structure, rhythm and performance semantics should use stable symbol IDs; natural language remains evidence, metadata or explanatory annotation."
   },
@@ -478,7 +478,8 @@
           "notation_symbols": [
             "components",
             "accent",
-            "semi_surrounding"
+            "semi_surrounding",
+            "dynamic_mp"
           ]
         },
         {
@@ -935,7 +936,8 @@
           },
           "notation_symbols": [
             "components",
-            "sustain"
+            "sustain",
+            "dynamic_mp"
           ]
         },
         {
@@ -1350,7 +1352,8 @@
           },
           "notation_symbols": [
             "left_right",
-            "sustain"
+            "sustain",
+            "dynamic_mp"
           ]
         },
         {
@@ -1616,7 +1619,8 @@
           "notation_symbols": [
             "components",
             "accent",
-            "single_component"
+            "single_component",
+            "dynamic_mp"
           ]
         },
         {
@@ -1936,7 +1940,8 @@
           },
           "notation_symbols": [
             "top_bottom",
-            "sustain"
+            "sustain",
+            "dynamic_mp"
           ]
         }
       ],
@@ -2008,7 +2013,8 @@
       "notation_symbols": [
         "visual_flow",
         "continuity",
-        "short_pause"
+        "short_pause",
+        "dynamic_mp"
       ]
     },
     {
@@ -2654,7 +2660,8 @@
           },
           "notation_symbols": [
             "components",
-            "accent"
+            "accent",
+            "dynamic_p"
           ]
         },
         {
@@ -3105,7 +3112,8 @@
           },
           "notation_symbols": [
             "top_bottom",
-            "sustain"
+            "sustain",
+            "dynamic_p"
           ]
         },
         {
@@ -3448,7 +3456,8 @@
           },
           "notation_symbols": [
             "left_right",
-            "sustain"
+            "sustain",
+            "dynamic_p"
           ]
         },
         {
@@ -3678,7 +3687,8 @@
           "notation_symbols": [
             "components",
             "accent",
-            "single_component"
+            "single_component",
+            "dynamic_p"
           ]
         },
         {
@@ -4394,7 +4404,8 @@
           },
           "notation_symbols": [
             "top_bottom",
-            "sustain"
+            "sustain",
+            "dynamic_p"
           ]
         }
       ],
@@ -4466,7 +4477,8 @@
       "notation_symbols": [
         "visual_flow",
         "continuity",
-        "short_pause"
+        "short_pause",
+        "dynamic_p"
       ]
     },
     {
@@ -4926,7 +4938,8 @@
           },
           "notation_symbols": [
             "top_bottom",
-            "accent"
+            "accent",
+            "dynamic_mf"
           ]
         },
         {
@@ -5233,7 +5246,8 @@
           },
           "notation_symbols": [
             "top_bottom",
-            "sustain"
+            "sustain",
+            "dynamic_mf"
           ]
         },
         {
@@ -5762,7 +5776,8 @@
           },
           "notation_symbols": [
             "components",
-            "sustain"
+            "sustain",
+            "dynamic_mf"
           ]
         },
         {
@@ -6177,7 +6192,8 @@
           },
           "notation_symbols": [
             "left_right",
-            "accent"
+            "accent",
+            "dynamic_mf"
           ]
         },
         {
@@ -6420,7 +6436,8 @@
           "notation_symbols": [
             "components",
             "sustain",
-            "single_component"
+            "single_component",
+            "dynamic_mf"
           ]
         }
       ],
@@ -6492,7 +6509,8 @@
       "notation_symbols": [
         "visual_flow",
         "continuity",
-        "short_pause"
+        "short_pause",
+        "dynamic_mf"
       ]
     },
     {
@@ -6880,7 +6898,8 @@
           },
           "notation_symbols": [
             "left_right",
-            "accent"
+            "accent",
+            "dynamic_p"
           ]
         },
         {
@@ -7187,7 +7206,8 @@
           },
           "notation_symbols": [
             "top_bottom",
-            "sustain"
+            "sustain",
+            "dynamic_p"
           ]
         },
         {
@@ -7638,7 +7658,8 @@
           },
           "notation_symbols": [
             "top_bottom",
-            "sustain"
+            "sustain",
+            "dynamic_p"
           ]
         },
         {
@@ -8089,7 +8110,8 @@
           },
           "notation_symbols": [
             "left_right",
-            "accent"
+            "accent",
+            "dynamic_p"
           ]
         },
         {
@@ -8296,7 +8318,8 @@
           "notation_symbols": [
             "components",
             "sustain",
-            "single_component"
+            "single_component",
+            "dynamic_p"
           ]
         }
       ],
@@ -8342,7 +8365,8 @@
       "notation_symbols": [
         "visual_flow",
         "continuity",
-        "short_pause"
+        "short_pause",
+        "dynamic_p"
       ]
     }
   ],
@@ -9070,7 +9094,7 @@
     "inheritance_rule": "Parent-level intentions contextualize child-level notation. Child-level detail may refine parent intent but must not silently contradict it.",
     "symbolic_representation": {
       "registry": "layer2_notation/notation_system/taxonomy/symbols.json",
-      "registry_version": "0.3.2",
+      "registry_version": "0.3.3",
       "style": "symbol_first_music_score",
       "unknown_states": {
         "unspecified": "unspecified",
