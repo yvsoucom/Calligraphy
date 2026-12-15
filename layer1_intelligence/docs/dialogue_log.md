@@ -3477,3 +3477,50 @@ All changes were made on `research/three-layer-agi`. No changes were made to `ma
   - Lishu practice PDF: artifact **16917782824**, `cwsr-symbolic-score-lishu-practice-v0.1`.
 - Run URL: https://github.com/yvsoucom/Calligraphy/actions/runs/49619048550
 - Visual inspection of the downloaded PDF pages is still open; successful generation and upload are not equivalent to visual approval.
+
+## 2026-12-16 — Web-Sourced Stroke Types and Stroke Order Belong in Layer 1
+
+**Record type:** User requirement, research finding, architecture decision and implementation record.
+
+### User requirement
+
+The user confirmed that stroke types and stroke order may be determined from calligraphy/Chinese-character knowledge researched on the web, that this knowledge must be saved in Layer 1, and that this discussion must be saved.
+
+### Accepted decisions
+
+- [ACCEPTED] Layer 1 is responsible for retrieving, comparing, normalizing, validating and preserving stroke-type and stroke-order knowledge with source provenance.
+- [ACCEPTED] Layer 2 notation instances consume the validated knowledge and record stroke type and ordered position using stable notation identifiers, with links to the knowledge/source records.
+- [ACCEPTED] Layer 3 may interpret and render the score but must not invent or silently decide stroke type, segmentation or order.
+- [ACCEPTED] Character-specific stroke order must be grounded in a source that covers the exact character form, jurisdiction and script. General rules may guide retrieval and explain order, but are not enough to claim a complete sequence for an individual character.
+- [ACCEPTED] Regional standards and accepted variants remain distinct; conflicts and uncertainty must be recorded rather than hidden.
+- [ACCEPTED] A regular-script sequence is not automatically the actual historical stroke segmentation/order in 行書、草書、隸書 or 篆書.
+
+### Web research findings
+
+1. Mainland China GF 0023-2020, 《通用规范汉字笔顺规范》, specifies stroke orders for 8,105 common standardized characters and defines five primary regular-script stroke features: 横、竖、撇、点、折. Official source: https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf
+2. Mainland China GF 0017-2013 defines stroke, stroke feature, stroke order, components and character structure, and references GF 3002-1999 for stroke order. Official source: https://www.moe.gov.cn/ewebeditor/uploadfile/2015/03/02/20150302164910787.pdf
+3. Taiwan MOE's Learning Program provides 17 basic stroke-order principles: https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1
+4. Taiwan MOE's FAQ describes a 6,063-character animation resource and acknowledges accepted alternative sequences for some characters: https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=47&la=1
+5. These are separate regional regular-script resources. They must not be treated as one universal standard.
+
+### Layer-1 files updated on research/three-layer-agi
+
+- [IMPLEMENTED] Updated `layer1_intelligence/notation_authoring/reference_source/standard_stroke_knowledge.json` to version 1.1.0. Added Mainland/Taiwan standard scopes, source-backed order rules, character-level evidence fields, status values, conflict policy and Layer-1 workflow.
+- [IMPLEMENTED] Updated `layer1_intelligence/notation_authoring/reference_source/sources.json` to version 1.1.0 with the official GF 0023-2020 and GF 0017-2013 sources and Taiwan MOE rules/FAQ.
+- [IMPLEMENTED] Updated `layer1_intelligence/notation_authoring/reference_source/README.md` to require exact character-specific evidence and preserve regional distinctions.
+- [IMPLEMENTED] Added research decision `layer1_intelligence/docs/research_decisions/2026-12-16-source-grounded-stroke-types-and-order.md`.
+
+### Required next implementation
+
+- [OPEN] Retrieve exact character-level sequences for all characters in the Li Bai 《靜夜思》 Kaishu score from the applicable standard and preserve each character form and source.
+- [OPEN] Compare regional sources where applicable; retain alternatives as separate records.
+- [OPEN] Add a validated structured character-sequence dataset and tests.
+- [OPEN] Replace Layer-2 unverified stroke placeholders only after evidence-backed transcription.
+- [OPEN] Research Lishu separately; do not copy Kaishu sequences into the Lishu practice score.
+
+### Validation status
+
+- [IMPLEMENTED] Source-backed general knowledge and provenance register are committed to the research branch.
+- [OPEN] No character-level score placeholder has been marked verified by this general knowledge update.
+- [OPEN] JSON/schema validation and full CI must be run after the next data integration.
+- [ACCEPTED] Continue working only on `research/three-layer-agi`; do not modify `master`.
