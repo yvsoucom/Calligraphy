@@ -1,7 +1,7 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "title": "General Chinese Calligraphy Stroke and Character Knowledge",
-  "status": "PROVISIONAL_SOURCE_SUPPORTED",
+  "status": "SOURCE_SUPPORTED_BASELINE_WITH_SCRIPT_AND_STANDARD_SCOPE",
   "scope": "Reusable reference baseline across kaishu, xingshu, caoshu, lishu, zhuanshu. Script-specific realizations must be stored separately.",
   "basic_stroke_families": [
     {
@@ -266,14 +266,241 @@
     "Compound forms and terminology vary across pedagogical traditions and script systems.",
     "General standard-script rules do not determine the exact stroke order of every character.",
     "Calligraphic order may vary by script, hand, exemplar, character variant, and writing context.",
-    "Static images do not directly reveal every pen lift, temporal order, pressure change, or hidden brush movement."
+    "Static images do not directly reveal every pen lift, temporal order, pressure change, or hidden brush movement.",
+    "GF 0023-2020 applies to the 8,105 characters in the Mainland Commonly Used Standard Chinese Character Table; check jurisdiction and character-form scope.",
+    "Taiwan MOE is a separate traditional-character regular-script resource and explicitly documents accepted alternative sequences for some characters.",
+    "The five GF 0023-2020 primary stroke features are a standardization model, not an exhaustive calligraphic stroke taxonomy.",
+    "General rules do not by themselves prove a complete character-specific sequence.",
+    "Regular-script stroke-order records do not prove segmentation/order in running, cursive, clerical or seal-script exemplars."
   ],
   "sources": [
     "moe_tw_stroke_order_2025",
     "yale_basic_strokes_excerpt",
     "columbia_asia_for_educators",
     "smithsonian_scripts",
-    "csu_calligraphy_pressbooks"
+    "csu_calligraphy_pressbooks",
+    "moe_gf0023_2020",
+    "moe_gf0017_2013",
+    "moe_tw_stroke_order_faq"
   ],
-  "updated": "2026-12-11"
+  "updated": "2026-12-16",
+  "license_notice": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.",
+  "normative_stroke_feature_models": [
+    {
+      "id": "mainland_gf0023_2020",
+      "jurisdiction": "Mainland China",
+      "script_scope": "standardized regular-script forms of 8,105 characters in the Commonly Used Standard Chinese Character Table",
+      "authority": "Ministry of Education and National Language Commission",
+      "standard": "GF 0023-2020",
+      "stroke_feature_count": 5,
+      "ordered_features": [
+        {
+          "order": 1,
+          "id": "heng",
+          "glyph": "一",
+          "name": "横"
+        },
+        {
+          "order": 2,
+          "id": "shu",
+          "glyph": "丨",
+          "name": "竖"
+        },
+        {
+          "order": 3,
+          "id": "pie",
+          "glyph": "丿",
+          "name": "撇"
+        },
+        {
+          "order": 4,
+          "id": "dian",
+          "glyph": "丶",
+          "name": "点"
+        },
+        {
+          "order": 5,
+          "id": "zhe",
+          "glyph": "乛",
+          "name": "折"
+        }
+      ],
+      "description": "Five primary stroke features; subordinate features are classified relative to these. This is a formal standardization model, not an exhaustive calligraphic taxonomy.",
+      "source_id": "moe_gf0023_2020"
+    },
+    {
+      "id": "moe_gf0017_2013",
+      "jurisdiction": "Mainland China",
+      "script_scope": "regular-script character forms used in literacy-oriented input-system evaluation",
+      "authority": "Ministry of Education and National Language Commission",
+      "standard": "GF 0017-2013",
+      "description": "Defines stroke, stroke feature, stroke order, character component and character structure; references GF 3002-1999 for stroke order.",
+      "source_id": "moe_gf0017_2013"
+    },
+    {
+      "id": "taiwan_moe_standard_regular_script",
+      "jurisdiction": "Taiwan",
+      "script_scope": "standard regular-script forms of traditional Chinese characters",
+      "authority": "Taiwan Ministry of Education",
+      "description": "The MOE learning program provides 17 stroke-order principles and stroke-order animations for 6,063 characters; its FAQ acknowledges accepted alternative orders. Keep separate from Mainland GF 0023-2020.",
+      "source_id": "moe_tw_stroke_order_2025"
+    }
+  ],
+  "source_backed_stroke_order_rules": [
+    {
+      "id": "left_to_right",
+      "name": "左到右",
+      "description": "Write left-side strokes/components before right-side strokes/components.",
+      "source_ids": [
+        "moe_tw_stroke_order_2025"
+      ],
+      "status": "GENERAL_RULE_WITH_EXCEPTIONS"
+    },
+    {
+      "id": "top_to_bottom",
+      "name": "上到下",
+      "description": "Write upper strokes/components before lower strokes/components.",
+      "source_ids": [
+        "moe_tw_stroke_order_2025"
+      ],
+      "status": "GENERAL_RULE_WITH_EXCEPTIONS"
+    },
+    {
+      "id": "enclosure_before_contents",
+      "name": "先外後內",
+      "description": "Write enclosing strokes before interior strokes, subject to character-specific enclosure conventions.",
+      "source_ids": [
+        "moe_tw_stroke_order_2025"
+      ],
+      "status": "GENERAL_RULE_WITH_EXCEPTIONS"
+    },
+    {
+      "id": "horizontal_before_vertical",
+      "name": "先橫後豎",
+      "description": "At crossing strokes, horizontal generally precedes vertical.",
+      "source_ids": [
+        "moe_tw_stroke_order_2025"
+      ],
+      "status": "GENERAL_RULE_WITH_EXCEPTIONS"
+    },
+    {
+      "id": "left_falling_before_right_falling",
+      "name": "先撇後捺",
+      "description": "For common paired diagonal arrangements, left-falling generally precedes right-falling; do not universalize beyond the described configurations.",
+      "source_ids": [
+        "yale_basic_strokes_excerpt",
+        "moe_tw_stroke_order_2025"
+      ],
+      "status": "GENERAL_RULE_WITH_EXCEPTIONS"
+    },
+    {
+      "id": "center_before_sides",
+      "name": "先中間後兩邊",
+      "description": "In certain symmetrical structures, write the center component/stroke before side components.",
+      "source_ids": [
+        "moe_tw_stroke_order_2025"
+      ],
+      "status": "CONTEXT_SPECIFIC"
+    },
+    {
+      "id": "bottom_horizontal_last",
+      "name": "底橫最後",
+      "description": "A bottom horizontal stroke is commonly written last in specified structural configurations.",
+      "source_ids": [
+        "moe_tw_stroke_order_2025"
+      ],
+      "status": "CONTEXT_SPECIFIC"
+    },
+    {
+      "id": "spanning_stroke_last",
+      "name": "貫穿筆畫後寫",
+      "description": "Certain character-spanning horizontal strokes are written after other components.",
+      "source_ids": [
+        "moe_tw_stroke_order_2025"
+      ],
+      "status": "CONTEXT_SPECIFIC"
+    },
+    {
+      "id": "enclosure_closing_stroke_last",
+      "name": "先內後封",
+      "description": "For closed enclosures, write the interior before the final bottom/closing stroke.",
+      "source_ids": [
+        "moe_tw_stroke_order_2025"
+      ],
+      "status": "CONTEXT_SPECIFIC"
+    },
+    {
+      "id": "dot_position_rules",
+      "name": "點畫位置規則",
+      "description": "Dot order depends on position and character convention; some upper-right/interior dots are written late.",
+      "source_ids": [
+        "moe_tw_stroke_order_2025"
+      ],
+      "status": "CONTEXT_SPECIFIC"
+    },
+    {
+      "id": "component_specific_sequences",
+      "name": "特定部件專用筆順",
+      "description": "Components such as 戈、辶、廴 have dedicated ordering conventions; resolve by character-specific data.",
+      "source_ids": [
+        "moe_tw_stroke_order_2025"
+      ],
+      "status": "CHARACTER_OR_COMPONENT_SPECIFIC"
+    },
+    {
+      "id": "accepted_order_variants",
+      "name": "容許異體筆順",
+      "description": "Preserve regional/educational standard sequences and accepted alternatives as separate provenance-bearing variants.",
+      "source_ids": [
+        "moe_tw_stroke_order_faq"
+      ],
+      "status": "VARIANT_AWARE"
+    }
+  ],
+  "character_level_stroke_order_policy": {
+    "principle": "General rules may propose or explain a sequence, but a character's sequence must be resolved from a source explicitly covering the exact character form and intended regional standard/script.",
+    "preferred_evidence_order": [
+      "applicable_official_character_stroke_order_standard_or_database",
+      "recognized_ministry_of_education_stroke_order_resource",
+      "scholarly_or_university_reference",
+      "reputable_pedagogical_reference",
+      "clearly_labeled_inference_from_general_rules"
+    ],
+    "required_record_fields": [
+      "character",
+      "unicode_codepoint",
+      "regional_character_form",
+      "script",
+      "stroke_count",
+      "ordered_stroke_types",
+      "source_id",
+      "source_url",
+      "source_character_form_or_animation_reference",
+      "sequence_status",
+      "confidence",
+      "alternatives",
+      "notes"
+    ],
+    "sequence_status_values": [
+      "official_standard",
+      "source_transcribed",
+      "cross_source_agreement",
+      "inferred_from_rules",
+      "exemplar_observed",
+      "disputed",
+      "unknown",
+      "unverified"
+    ],
+    "conflict_policy": "Do not silently choose between regional standards, accepted variants, historical forms or sources. Store each sequence separately with jurisdiction, script, source and status.",
+    "calligraphy_scope": "Regular-script sequence is a baseline for 楷書, not automatically the actual segmentation/order in 行書、草書、隸書、篆書 or a historical artwork."
+  },
+  "workflow_for_layer1": [
+    "Identify exact character form, region, script and tradition.",
+    "Retrieve character-specific sequence from the applicable authoritative standard/database.",
+    "Record stroke count and ordered sequence, preserving source segmentation and terminology.",
+    "Map source strokes to canonical project families without erasing source terminology.",
+    "Compare independent references and record variants/conflicts.",
+    "For historical exemplars, separately inspect the source image and distinguish observation from standard-script baseline.",
+    "Publish to Layer 2 only with source, jurisdiction, script, status and confidence."
+  ]
 }
