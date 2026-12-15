@@ -169,6 +169,27 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
         jsonschema.Draft202012Validator.check_schema(schema)
         jsonschema.validate(self.score, schema)
 
+    def test_non_poem_lishu_practice_score_is_generic_and_schema_valid(self):
+        practice_path = (
+            ROOT / "layer2_notation/notation_instance/instances/"
+            "practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json"
+        )
+        practice = json.loads(practice_path.read_text(encoding="utf-8"))
+        self.assertEqual(practice["script"]["id"], "lishu")
+        self.assertEqual(practice["work"]["text"], "天地玄黄")
+        self.assertIn("not presented as a historical", practice["work"]["source_status"])
+        events = build_event_stream(practice)
+        self.assertEqual(sum(event["kind"] == "STROKE" for event in events), 26)
+        self.assertEqual(sum(event["kind"] == "CHARACTER_GAP" for event in events), 2)
+        self.assertEqual(sum(event["kind"] == "LINE_GAP" for event in events), 1)
+        try:
+            import jsonschema
+        except ImportError:
+            self.skipTest("jsonschema is not installed.")
+        schema_path = ROOT / "layer2_notation/notation_system/schemas/cwsr-score.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        jsonschema.validate(practice, schema)
+
     def test_symbolic_score_uses_canonical_glyphs_at_each_level(self):
         events = build_event_stream(self.score)
         by_kind = {}
