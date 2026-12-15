@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 CJK_FONT = "STSong-Light"
+SYMBOL_REGISTRY = Path(__file__).resolve().parents[1] / "layer2_notation/notation_system/taxonomy/symbols.json"
 DEFAULT_SCORE = Path(
     "layer2_notation/notation_instance/instances/"
     "libai_jingyesi_kaishu_symbolic_score_v0.5.json"
@@ -135,6 +136,74 @@ def _event(kind: str, level: str, label: str, *, unit: str = "", rhythm: Any = N
         "status": _clean(status),
         "note": _clean(note),
     }
+
+
+
+def _symbol_registry() -> dict[str, dict[str, Any]]:
+    """Load the canonical glyph registry; stable IDs remain authoritative."""
+    if not SYMBOL_REGISTRY.exists():
+        return {}
+    payload = json.loads(SYMBOL_REGISTRY.read_text(encoding="utf-8"))
+    return {item["id"]: item for item in payload.get("symbols", [])}
+
+
+LEGACY_SYMBOL_IDS = {
+    "RHYTHM.ACCENT": "accent",
+    "RHYTHM.CONTINUE": "continuity",
+    "RHYTHM.PAUSE": "short_pause",
+    "RHYTHM.SUSTAIN": "sustain",
+    "COMPOSITION.FLOW": "visual_flow",
+    "COMPOSITION.SECTION": "section_boundary",
+}
+
+
+def _decorate_symbolic_events(events: list[dict[str, str]]) -> None:
+    """Attach canonical symbol IDs and glyphs to the compiled event stream."""
+    registry = _symbol_registry()
+    delimiters = {
+        "WHOLE_WORK_BEGIN": ["group_open"],
+        "WHOLE_WORK_END": ["group_close"],
+        "PAGE_BEGIN": ["page_open"],
+        "PAGE_END": ["page_close"],
+        "LINE_BEGIN": ["line_open"],
+        "LINE_END": ["line_close"],
+        "CHARACTER_BEGIN": ["character_open"],
+        "CHARACTER_END": ["character_close"],
+        "STROKE": ["stroke_event"],
+        "LINE_CADENCE": ["cadence"],
+    }
+    for event in events:
+        ids = list(delimiters.get(event["kind"], []))
+        source_text = " ".join(
+            event.get(key, "") for key in ("rhythm", "performance", "structure")
+        )
+        for token, symbol_id in LEGACY_SYMBOL_IDS.items():
+            if token in source_text and symbol_id not in ids:
+                ids.append(symbol_id)
+
+        epistemic = " ".join(
+            event.get(key, "") for key in ("evidence", "status", "rhythm", "performance")
+        ).lower()
+        if event["kind"] == "STROKE" and any(
+            marker in epistemic for marker in ("untranscribed", "unverified", "placeholder")
+        ):
+            ids.append("unverified")
+        elif any(marker in epistemic for marker in ('"status":"unspecified"', "unspecified")):
+            ids.append("unspecified")
+        elif any(marker in epistemic for marker in ('"status":"unknown"', "unknown")):
+            ids.append("unknown")
+
+        if event["kind"] in ("CHARACTER_GAP", "LINE_GAP"):
+            if "eighth_rest" in source_text or "pause" in source_text:
+                if "short_pause" not in ids and "cadence" not in ids:
+                    ids.append("short_pause")
+            elif "unspecified" not in ids:
+                ids.append("unspecified")
+
+        event["symbol_ids"] = ids
+        event["notation"] = " ".join(
+            registry[symbol_id]["glyph"] for symbol_id in ids if symbol_id in registry
+        ) or "—"
 
 
 def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
@@ -330,6 +399,7 @@ def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
         evidence=_first(art, "artistic_arc"),
         note=_first(whole_performance, "end_condition", default=_first(whole_rhythm, "final_release")),
     ))
+    _decorate_symbolic_events(events)
     return events
 
 
@@ -364,13 +434,11 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
     margin = 28
     header_height = 66
     columns = [
-        ("#", 26),
-        ("Level / event", 108),
-        ("Unit / glyph / stroke", 115),
-        ("Rhythm", 105),
-        ("Performance", 170),
-        ("Structure / notation", 145),
-        ("Evidence / status / note", page_width - 2 * margin - 669),
+        ("#", 28),
+        ("Scope", 66),
+        ("Symbolic score", 150),
+        ("Unit / event", 245),
+        ("Evidence / status", page_width - 2 * margin - 489),
     ]
     x_positions = [margin]
     for _, width in columns:
@@ -379,15 +447,20 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
 
     def draw_header(page_number: int) -> float:
         pdf.setFont(CJK_FONT, 13)
-        pdf.drawString(margin, page_height - 27, f"{title}  |  CWSR hierarchical score")
+        pdf.drawString(margin, page_height - 27, f"{title}  |  CWSR")
         pdf.setFont("Helvetica", 7)
         pdf.drawString(
             margin, page_height - 42,
             f"Script: {script} | Score: {score_version} | Notation: {notation_version} | Page {page_number}",
         )
+        pdf.setFont(CJK_FONT, 7)
+        pdf.drawString(
+            margin, page_height - 53,
+            "⟦WORK⟧  【PAGE】  〈LINE〉  ⟨CHARACTER⟩  •STROKE   — UNSPECIFIED   ? UNKNOWN   ※ UNVERIFIED",
+        )
         pdf.setStrokeColor(colors.grey)
-        pdf.line(margin, page_height - 50, page_width - margin, page_height - 50)
-        top = page_height - header_height
+        pdf.line(margin, page_height - 60, page_width - margin, page_height - 60)
+        top = page_height - header_height - 8
         pdf.setFillColor(colors.whitesmoke)
         pdf.rect(margin, top - 16, page_width - 2 * margin, 16, fill=1, stroke=0)
         pdf.setFillColor(colors.black)
@@ -405,9 +478,14 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
 
     def prepare_row(event: dict[str, str], sequence: int) -> tuple[list[list[str]], float]:
         values = [
-            str(sequence), f'{event["level"]}: {event["label"]}', event["unit"],
-            event["rhythm"], event["performance"], event["structure"],
-            " | ".join(part for part in (event["evidence"], event["status"], event["note"]) if part != "unspecified"),
+            str(sequence),
+            event["level"],
+            event.get("notation", "—"),
+            event["unit"] if event["unit"] != "unspecified" else event["kind"],
+            " | ".join(
+                part for part in (event["evidence"], event["status"])
+                if part not in ("", "unspecified")
+            ),
         ]
         wrapped = [wrap_cell(value, columns[index][1]) for index, value in enumerate(values)]
         height = max(18, max(len(lines) for lines in wrapped) * 8 + 7)
@@ -443,7 +521,36 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
         draw_row(event, wrapped, row_height, y)
         y -= row_height
 
+    # Compact legend page: prose explains stable glyphs; the score body is symbolic.
     pdf.showPage()
+    page_number += 1
+    y = draw_header(page_number)
+    pdf.setFont(CJK_FONT, 11)
+    pdf.drawString(margin, y - 4, "CWSR SYMBOL KEY")
+    y -= 28
+    legend_ids = [
+        "group_open", "group_close", "page_open", "page_close",
+        "line_open", "line_close", "character_open", "character_close",
+        "stroke_event", "accent", "beat", "short_pause", "long_pause",
+        "continuity", "lift", "press", "accelerate", "decelerate",
+        "sustain", "cadence", "unspecified", "unknown", "unverified",
+    ]
+    registry = _symbol_registry()
+    for symbol_id in legend_ids:
+        item = registry.get(symbol_id)
+        if not item:
+            continue
+        glyph = item["glyph"]
+        meaning = item.get("meaning_zh", "") + " / " + item.get("meaning_en", "")
+        pdf.setFont(CJK_FONT, 10)
+        pdf.drawString(margin + 8, y, glyph)
+        pdf.setFont(CJK_FONT, 7)
+        pdf.drawString(margin + 48, y, f"{symbol_id}: {meaning}")
+        y -= 15
+        if y < bottom + 20:
+            pdf.showPage()
+            page_number += 1
+            y = draw_header(page_number)
     pdf.save()
     return output_path
 
