@@ -3135,3 +3135,62 @@ python -m unittest discover -s tests -p 'test_zhuanshu_taxonomy.py'
 ### Next step
 
 Pin high-resolution witness images and edition metadata for Huaisu's 《自叙帖》, 《曹全碑》, 《石鼓文》 and a Qin 小篆 model. Align text and glyph occurrences, annotate observed forms, and only then verify character-specific stroke order and components.
+
+
+## 2026-12-16 — Project continuation, history consolidation, and research-branch recording
+
+**Record type:** Curated discussion summary reconstructed from the current conversation and available prior-conversation project context; not a verbatim transcript.
+
+### User requirements
+- Continue active Calligraphy development rather than treating this as a standalone history-retrieval task.
+- Save the current discussion and resulting project decisions in the GitHub research branch.
+- Preserve the established three-layer architecture and prior project constraints.
+
+### Repository state inspected
+- Repository: `yvsoucom/Calligraphy`.
+- Default branch: `master`.
+- Active research branch: `research/three-layer-agi`.
+- Research branch head observed before this record: `75c1beaf9c0b918666815afa7e84fc85e3e2310a`.
+- Master head observed during this session: `d1e8c283ad1093292acd5e8233282d528b81b682`.
+- The two branches are distinct. No branch merge, reset, or force update was performed.
+- Existing Layer-1 documentation explicitly directs substantive sessions to be appended chronologically to this single `dialogue_log.md`; this entry follows that policy.
+
+### Current architecture confirmed from repository documentation
+- Layer 1 (`layer1_intelligence/`): dialogue, evidence-backed knowledge, notation-system development, and notation authoring.
+- Layer 2 (`layer2_notation/`): notation definitions and concrete notation instances/scores.
+- Layer 3 (`layer3_implementation/`): interpretation, performance generation, brush/stroke realization, and rendering/simulation.
+- The five CWSR hierarchy levels are stroke (笔画), character (字法), line (行气), page (章法), and whole work (全篇章法).
+- Structure, rhythm, and performance remain interacting notation dimensions.
+- Layer-1 notation-system development defines/evolves the language; notation authoring uses a selected version to create concrete scores. Authoring must not silently change the governing notation specification.
+
+### Decisions and constraints retained
+- [ACCEPTED] Continue on `research/three-layer-agi`; preserve `master` as baseline. Do not merge or overwrite branches without a separately confirmed operation.
+- [ACCEPTED] The project is a formal notation and machine-interpretation/simulation effort, not merely handwriting recognition.
+- [ACCEPTED] The system learns from human calligraphy knowledge and attributable exemplars, authors notation instances, renders/simulates them, and supports human comparison and correction.
+- [REJECTED] Do not introduce a separate reviewer-intake, independent-reviewer, or reviewer-agreement workflow. Human comparison/correction belongs to the knowledge-guided reconstruction loop.
+- [ACCEPTED] Keep the five script scope: Kaishu (楷书), Xingshu (行书), Caoshu (草书), Lishu (隶书), Zhuanshu (篆书).
+- [ACCEPTED] Preserve existing Kaishu templates/characters `九`, `和`, `年`, and `永`.
+- [ACCEPTED] The current first worked literary piece is Li Bai's `《静夜思》` in Kaishu. The intended paired deliverables are a human-readable PDF score and machine-readable JSON score for the same notation instance, with traceability. The project context identifies `layer2_notation/notation_instance/raw_shu_dao_score1/shu_dao_score.json` and the corresponding PDF as the intended canonical location/names; existence and content must be checked in the repository before claiming completion.
+- [SUPERSEDED FOR THE FIRST DELIVERABLE] Wang Xizhi's `《快雪時晴帖》` 24-character study is not the first fixed deliverable now. Retain it as a historical/source-witness research case where useful; do not continue treating it as the first poem to be completed in place of `《静夜思》`.
+- [ACCEPTED] Continue using MIT licensing and the project copyright convention `Copyright (c) 2025-2026 Lican Huang`; verify headers in actual files rather than assuming universal coverage.
+
+### Repository inspection findings
+- Research branch contains the documented three-layer package layout and a substantial Layer-1 research dialogue log.
+- `layer1_intelligence/docs/research_decisions/` already contains decisions about five-script taxonomy, Kaishu beginner foundations, and Li Bai `《静夜思》` human/machine score work.
+- `layer1_intelligence/notation_authoring/` contains score-authoring utilities and reference-source material.
+- `layer2_notation/notation_system/notation.json` is the central notation definition file, with separate taxonomy, grammar, legend, schema, and validation directories.
+- Layer 3 includes interpretation/performance code and `real_calligraphy/` rendering/stroke implementation.
+- The repository README and roadmap still give substantial prominence to the Wang Xizhi `《快雪時晴帖》` benchmark and its 24-character score. This must be reconciled with the newer priority of Li Bai `《静夜思》` without deleting the historical benchmark.
+- The research branch and master have different heads. The branch state was inspected; no attempt was made to infer or merge their complete histories.
+
+### Next development sequence
+1. Inspect the exact `《静夜思》` JSON/PDF artifacts on the research branch and verify whether both exist, whether they describe the same score instance, and whether the score uses the current notation-system version.
+2. Reconcile README/roadmap wording so `《静夜思》` is clearly the first deliverable and `《快雪時晴帖》` is retained as a separate historical/source-witness case study.
+3. Audit the JSON score schema and validation for explicit provenance, notation version, text/character order, stroke-order evidence, uncertainty, and distinction between observed facts and inferred performance details.
+4. Ensure the PDF renderer is generated from the JSON score rather than independently authored, so the human and machine representations cannot drift.
+5. Add/extend tests for JSON schema, poem text integrity, character order, PDF generation, and JSON-to-PDF consistency.
+6. Continue building evidence-backed Kaishu foundations before generalizing to other scripts and master-specific styles.
+7. Run the repository test suite in an executable checkout/CI environment; GitHub file inspection alone does not validate runtime behavior.
+
+### Validation boundary
+This session inspected GitHub repository metadata, branch heads, and source/documentation listings. It did not run Python tests, render the PDF, validate score content, download training images, or change source code beyond recording this discussion. Items above marked as next steps remain OPEN until implemented and tested.
