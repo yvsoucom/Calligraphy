@@ -8,7 +8,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.render_cwsr_score import build_event_stream, render_pdf
+from tools.render_cwsr_score import (
+    CJK_FONT, SYMBOL_FONT, _font_for_character, _register_render_fonts,
+    build_event_stream, render_pdf,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +25,24 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.score = json.loads(SCORE_PATH.read_text(encoding="utf-8"))
+
+    def test_renderer_selects_fonts_with_coverage_for_cjk_and_score_symbols(self):
+        try:
+            from reportlab.pdfbase import pdfmetrics
+            from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+            from reportlab.pdfbase.ttfonts import TTFont
+        except ImportError:
+            self.skipTest("ReportLab is not installed.")
+        from tools.render_cwsr_score import (
+            SYMBOL_FONT_PATH, LATIN_FALLBACK_FONT_PATH,
+        )
+        if not SYMBOL_FONT_PATH.exists() or not LATIN_FALLBACK_FONT_PATH.exists():
+            self.skipTest("Unicode symbol fonts are not installed.")
+        _register_render_fonts(pdfmetrics, UnicodeCIDFont, TTFont)
+        self.assertEqual(_font_for_character("楷", pdfmetrics), CJK_FONT)
+        for glyph in "⟦⟧⟨⟩•※→⌒⤴":
+            self.assertNotEqual(_font_for_character(glyph, pdfmetrics), "Helvetica",
+                                msg=f"No suitable registered font for {glyph!r}")
 
     def test_any_work_title_and_text_are_supported(self):
         score = json.loads(json.dumps(self.score))
