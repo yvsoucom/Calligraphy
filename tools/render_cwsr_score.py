@@ -209,6 +209,7 @@ def _decorate_symbolic_events(events: list[dict[str, str]]) -> None:
 
         ids = list(dict.fromkeys(ids))
         # Dimension-specific unknown states are displayed in their own score lanes.
+        dimension_states: dict[str, str] = {}
         for field, target in (("rhythm", "rhythm"), ("performance", "performance"), ("structure", "structure")):
             raw = event.get(field, "")
             try:
@@ -216,11 +217,9 @@ def _decorate_symbolic_events(events: list[dict[str, str]]) -> None:
             except (TypeError, json.JSONDecodeError):
                 parsed = {}
             if isinstance(parsed, dict) and parsed.get("status") in ("unspecified", "unknown"):
-                state_id = parsed["status"]
-                if state_id not in ids:
-                    ids.append(state_id)
-            elif raw == "unspecified" and "unspecified" not in ids:
-                ids.append("unspecified")
+                dimension_states[target] = parsed["status"]
+            elif raw in ("unspecified", "unknown"):
+                dimension_states[target] = raw
 
         lanes: dict[str, list[str]] = {
             "structure": [], "rhythm": [], "performance": [], "epistemic": []
@@ -232,6 +231,8 @@ def _decorate_symbolic_events(events: list[dict[str, str]]) -> None:
             category = item.get("category", "")
             if category == "epistemic":
                 lane = "epistemic"
+            elif category.startswith("structure") or category == "character_structure":
+                lane = "structure"
             elif "rhythm" in category:
                 lane = "rhythm"
             elif "performance" in category or category == "expression":
@@ -239,6 +240,10 @@ def _decorate_symbolic_events(events: list[dict[str, str]]) -> None:
             else:
                 lane = "structure"
             lanes[lane].append(item["glyph"])
+        for lane, state_id in dimension_states.items():
+            state_item = registry.get(state_id)
+            if state_item:
+                lanes[lane].append(state_item["glyph"])
         event["symbol_ids"] = ids
         event["structure_notation"] = " ".join(lanes["structure"]) or "—"
         event["rhythm_notation"] = " ".join(lanes["rhythm"]) or "—"
@@ -491,7 +496,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
         ("Rhythm", 100),
         ("Performance", 100),
         ("Unit / event", 220),
-        ("Evidence", page_width - 2 * margin - 698),
+        ("Evidence", page_width - 2 * margin - 598),
     ]
     x_positions = [margin]
     for _, width in columns:
