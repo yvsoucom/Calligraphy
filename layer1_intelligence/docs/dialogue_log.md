@@ -3642,3 +3642,61 @@ The user asked to continue the character-level stroke research and save this dis
 - [PASSED] The preceding data/code validation run **49622880612** passed all **82 tests**.
 - [OPEN] PDF visual inspection remains outstanding; successful generation/upload is not visual approval.
 - [ACCEPTED] All project changes continue on `research/three-layer-agi`; no changes to `master`.
+
+
+## 2026-12-16 — PDF Visual Inspection and Unicode Font Repair
+
+**Record type:** Visual QA finding, renderer correction, CI regression test.
+
+### User request
+
+The user asked to continue the Calligraphy work. Continue on `research/three-layer-agi`; do not modify `master`.
+
+### CI confirmation before visual QA
+
+- [PASSED] Workflow run **49624114848** completed successfully for commit `b611f41481811575996279199104b49356796a9f`.
+- Unit-test job, complete test suite, both score PDF rendering steps and both artifact uploads completed successfully.
+
+### PDF artifact inspection
+
+Downloaded both PDF artifacts from workflow run 49624114848 and rendered their first pages locally for visual inspection:
+
+- Li Bai Kaishu score PDF: `libai_jingyesi_kaishu_symbolic_score_v0.5.pdf`.
+- Lishu practice score PDF: `practice_tiandixuanhuang_lishu_symbolic_score_v0.1.pdf`.
+
+Observed defects in both PDFs:
+- CJK body text and title glyphs were visible, but some script metadata and notation glyphs rendered as missing-glyph squares.
+- The score header's scope symbols and multiple structural notation symbols were not reliably displayed.
+- This is a renderer/font coverage defect that the prior automated tests did not detect. Successful PDF generation is not equivalent to visual correctness.
+
+### Renderer correction committed
+
+Updated `tools/render_cwsr_score.py`:
+- Added coverage-aware mixed-font drawing.
+- Kept ReportLab's built-in `STSong-Light` for CJK characters.
+- Added FreeSerif TTF for broad Unicode mathematical/notation symbols and DejaVu Sans as a fallback.
+- The renderer now selects fonts per character/run rather than sending all glyphs through one CJK CID font.
+- Applied the mixed-font drawing path to title, script metadata, scope-symbol header, event cells and symbol-key legend.
+
+Updated `.github/workflows/layer1-tests.yml`:
+- CI installs `fonts-freefont-ttf` and `fonts-dejavu-core` before PDF rendering and tests.
+
+Updated `tests/test_cwsr_score_renderer.py`:
+- Added a font-coverage regression test for CJK text and representative notation symbols.
+
+Commits:
+- `f3d704551c0aa5b56944fac4a82688c55844e9bb` — initial coverage-aware font drawing.
+- `b975e5c127a5786fb12d808d622d91ae2c8cd8cd` — CI font dependencies.
+- `6e0ba018a64a49117046deb36a645547a14b338b` — switch to broader FreeSerif symbol coverage.
+- `2f0963b18abb28dad85ebc2e9195a26f436ddac5` — font coverage regression test.
+
+### Validation status
+
+- [PASSED] Previous score/data test run: **82 tests** (run 49622880612).
+- [PASSED] Latest pre-fix visual-QA baseline run 49624114848.
+- [IN PROGRESS] Renderer repair test run **49625645415**. At the time of this log entry, the job was still running through setup and had not yet reached the test or render steps.
+- [OPEN] Re-download and visually inspect the regenerated PDFs after the renderer repair CI passes. Do not mark visual QA complete based solely on a green CI run.
+
+### Next research task
+
+Continue retrieval of exact GF 0023-2020 primary-feature sequences for 静、疑、霜、望. The official PDF's accessible text extraction does not expose these rows, so the records remain pending. Use the official table's visual page evidence or a properly scoped, license-reviewed independent source. Do not copy Arphic Public License data into the MIT dataset without a license strategy.
