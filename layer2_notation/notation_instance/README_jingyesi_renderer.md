@@ -21,7 +21,7 @@ python -m tools.render_jingyesi_symbolic_score \
   --output layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf
 ```
 
-The renderer uses ReportLab's built-in `STSong-Light` CID font for Chinese text. It places the four five-character verses in traditional right-to-left column order, with each column read top-to-bottom.
+The renderer uses ReportLab's built-in `STSong-Light` CID font for Chinese text. Install the PDF dependency with `python -m pip install reportlab` before generating the PDF. The GitHub Actions test workflow installs this dependency before running the suite. It places the four five-character verses in traditional right-to-left column order, with each column read top-to-bottom.
 
 ## Scope and safeguards
 
