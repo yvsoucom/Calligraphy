@@ -1,6 +1,6 @@
 {
   "registry_name": "CWSR Symbol Registry",
-  "registry_version": "0.3.1",
+  "registry_version": "0.3.2",
   "notation_name": "CWSR — Calligraphy Writing Score Representation",
   "notation_version": "0.2.0",
   "status": "PROVISIONAL",
@@ -11,7 +11,8 @@
     "A symbol may be combined with explicit text or a scoped score event.",
     "The same symbol retains the same core meaning across scripts; interpretation may be refined by script-specific knowledge.",
     "Unknown or unsupported symbols must be rejected or preserved as extensions, never silently reinterpreted.",
-    "A score-first PDF uses glyphs and grouping marks as the primary notation; prose is reserved for title/source metadata, evidence, and a compact legend or notes where no validated symbol exists."
+    "A score-first PDF uses glyphs and grouping marks as the primary notation; prose is reserved for title/source metadata, evidence, and a compact legend or notes where no validated symbol exists.",
+    "Script-specific or character-topology symbols encode only the stated structural class; they do not imply measured proportions, coordinates or stroke order."
   ],
   "symbols": [
     {
@@ -623,6 +624,56 @@
         "line"
       ],
       "paired_with": "line_open"
+    },
+    {
+      "id": "components",
+      "glyph": "⊞",
+      "category": "character_structure",
+      "meaning_zh": "部件组合",
+      "meaning_en": "character composed of multiple structural components",
+      "scope": [
+        "character"
+      ]
+    },
+    {
+      "id": "left_right",
+      "glyph": "↔",
+      "category": "character_structure",
+      "meaning_zh": "左右结构",
+      "meaning_en": "left-right character structure",
+      "scope": [
+        "character"
+      ]
+    },
+    {
+      "id": "top_bottom",
+      "glyph": "↕",
+      "category": "character_structure",
+      "meaning_zh": "上下结构",
+      "meaning_en": "top-bottom character structure",
+      "scope": [
+        "character"
+      ]
+    },
+    {
+      "id": "single_component",
+      "glyph": "○",
+      "category": "character_structure",
+      "meaning_zh": "独体结构",
+      "meaning_en": "single-component character structure",
+      "scope": [
+        "character"
+      ]
+    },
+    {
+      "id": "semi_surrounding",
+      "glyph": "⊏",
+      "category": "character_structure",
+      "meaning_zh": "半包围结构",
+      "meaning_en": "semi-surrounding character structure",
+      "scope": [
+        "character"
+      ]
     }
   ],
   "syntax": {
