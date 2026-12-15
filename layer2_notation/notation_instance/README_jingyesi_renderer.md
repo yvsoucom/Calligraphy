@@ -35,5 +35,5 @@ The renderer uses ReportLab's built-in `STSong-Light` CID font for Chinese text.
 ## Tests
 
 ```bash
-python -m unittest tests.test_jingyesi_symbolic_renderer -v
+python -m unittest discover -s tests -p "test_jingyesi_symbolic_renderer.py" -v
 ```
