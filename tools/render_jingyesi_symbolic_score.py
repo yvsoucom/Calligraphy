@@ -135,7 +135,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
     margin = 38
     pdf.setFont(CJK_FONT, 20)
     pdf.drawCentredString(page_width / 2, page_height - 48, model["title"])
-    pdf.setFont("Helvetica", 9)
+    pdf.setFont(CJK_FONT, 9)
     subtitle = " ".join(
         part for part in (
             model["title_pinyin"], model["title_en"],
