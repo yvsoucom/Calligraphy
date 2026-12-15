@@ -78,6 +78,7 @@ def build_render_model(score: dict[str, Any]) -> dict[str, Any]:
                 "accent": bool(event.get("accent", False)),
                 "dynamic": event.get("dynamic"),
                 "stroke_status": event.get("stroke_sequence_status", "unknown"),
+                "symbolic_character": event.get("symbolic_character", {}),
             })
 
         system_text = str(system.get("text", ""))
@@ -184,6 +185,14 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
             duration = event["duration_beats"]
             duration_label = "" if duration is None else f"{duration} beat"
             pdf.drawCentredString(x, y - 15, f'{event["index"] or ""} {marker} {duration_label}')
+            tokens = event["symbolic_character"]
+            pdf.setFont("Helvetica", 5.5)
+            for token_row, token_key in enumerate(
+                ("structure_token", "rhythm_token", "evidence_token"), start=1
+            ):
+                token = tokens.get(token_key)
+                if token:
+                    pdf.drawCentredString(x, y - 23 - token_row * 7, str(token))
 
     pdf.setStrokeGray(0.78)
     pdf.line(margin, 151, page_width - margin, 151)
