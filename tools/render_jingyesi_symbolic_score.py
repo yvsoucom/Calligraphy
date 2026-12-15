@@ -14,12 +14,6 @@ import json
 from pathlib import Path
 from typing import Any
 
-from reportlab.lib.pagesizes import A4
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.cidfonts import UnicodeCIDFont
-from reportlab.pdfgen import canvas
-
-
 DEFAULT_SCORE = Path(
     "layer2_notation/notation_instance/instances/"
     "libai_jingyesi_kaishu_symbolic_score_v0.5.json"
@@ -122,6 +116,14 @@ def build_render_model(score: dict[str, Any]) -> dict[str, Any]:
 
 def render_pdf(score_path: Path, output_path: Path) -> Path:
     """Render one PDF page from the authoritative Layer-2 JSON score."""
+    try:
+        from reportlab.lib.pagesizes import A4
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+        from reportlab.pdfgen import canvas
+    except ImportError as exc:
+        raise RuntimeError("PDF generation requires ReportLab: pip install reportlab") from exc
+
     score = json.loads(score_path.read_text(encoding="utf-8"))
     model = build_render_model(score)
 
