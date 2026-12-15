@@ -4,7 +4,7 @@ This directory holds source material used by Layer 1 notation-authoring agents. 
 
 ## Organization
 
-- `standard_stroke_knowledge.json`: cross-script stroke-family index, compound stroke forms, character-component guidance, and conventional standard-script stroke-order principles.
+- `standard_stroke_knowledge.json`: cross-script stroke-family index, compound stroke forms, regional stroke-feature models, source-backed stroke-order rules, character-level evidence policy, and script adaptation guidance.
 - `sources.json`: source register with scope and limitations.
 - `wang_xizhi/kuai_xue_shi_qing/`: source image and metadata for the 快雪時晴帖 exemplar. The image itself is pending re-upload into the repository because the current turn's attachment was not available as a retrievable file payload.
 
@@ -16,6 +16,9 @@ This directory holds source material used by Layer 1 notation-authoring agents. 
 4. Separate direct observation, knowledge-based inference, secondary-source report, and unresolved ambiguity.
 5. Do not infer exact pressure, speed, brush angle, or pen lifts from a static image unless supported by additional evidence.
 6. Record source URL, access date, license/attribution where known, confidence, and review status.
+7. Keep Mainland GF 0023-2020 and Taiwan MOE regular-script guidance separate; their scopes and character forms differ.
+8. Use general rules to guide retrieval and explain order, not to fabricate character-specific sequences. Retrieve a source that explicitly covers the exact character form.
+9. GF 0023-2020 covers 8,105 common standardized characters; the Taiwan MOE learning program states it contains animations for 6,063 characters and documents accepted variants.
 
 ## Status
 
