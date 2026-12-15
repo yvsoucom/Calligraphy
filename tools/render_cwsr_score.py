@@ -207,9 +207,45 @@ def _decorate_symbolic_events(events: list[dict[str, str]]) -> None:
             elif "unspecified" not in ids:
                 ids.append("unspecified")
 
-        event["symbol_ids"] = list(dict.fromkeys(ids))
+        ids = list(dict.fromkeys(ids))
+        # Dimension-specific unknown states are displayed in their own score lanes.
+        for field, target in (("rhythm", "rhythm"), ("performance", "performance"), ("structure", "structure")):
+            raw = event.get(field, "")
+            try:
+                parsed = json.loads(raw)
+            except (TypeError, json.JSONDecodeError):
+                parsed = {}
+            if isinstance(parsed, dict) and parsed.get("status") in ("unspecified", "unknown"):
+                state_id = parsed["status"]
+                if state_id not in ids:
+                    ids.append(state_id)
+            elif raw == "unspecified" and "unspecified" not in ids:
+                ids.append("unspecified")
+
+        lanes: dict[str, list[str]] = {
+            "structure": [], "rhythm": [], "performance": [], "epistemic": []
+        }
+        for symbol_id in ids:
+            item = registry.get(symbol_id)
+            if not item:
+                continue
+            category = item.get("category", "")
+            if category == "epistemic":
+                lane = "epistemic"
+            elif "rhythm" in category:
+                lane = "rhythm"
+            elif "performance" in category or category == "expression":
+                lane = "performance"
+            else:
+                lane = "structure"
+            lanes[lane].append(item["glyph"])
+        event["symbol_ids"] = ids
+        event["structure_notation"] = " ".join(lanes["structure"]) or "—"
+        event["rhythm_notation"] = " ".join(lanes["rhythm"]) or "—"
+        event["performance_notation"] = " ".join(lanes["performance"]) or "—"
+        event["epistemic_notation"] = " ".join(lanes["epistemic"]) or "—"
         event["notation"] = " ".join(
-            registry[symbol_id]["glyph"] for symbol_id in event["symbol_ids"] if symbol_id in registry
+            registry[symbol_id]["glyph"] for symbol_id in ids if symbol_id in registry
         ) or "—"
 
 
@@ -450,10 +486,12 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
     header_height = 66
     columns = [
         ("#", 28),
-        ("Scope", 66),
-        ("Symbolic score", 150),
-        ("Unit / event", 245),
-        ("Evidence / status", page_width - 2 * margin - 489),
+        ("Scope", 50),
+        ("Structure", 100),
+        ("Rhythm", 100),
+        ("Performance", 100),
+        ("Unit / event", 220),
+        ("Evidence", page_width - 2 * margin - 698),
     ]
     x_positions = [margin]
     for _, width in columns:
@@ -495,7 +533,9 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
         values = [
             str(sequence),
             event["level"],
-            event.get("notation", "—"),
+            event.get("structure_notation", "—"),
+            event.get("rhythm_notation", "—"),
+            event.get("performance_notation", "—"),
             event["unit"] if event["unit"] != "unspecified" else event["kind"],
             " | ".join(
                 part for part in (event["evidence"], event["status"])
@@ -548,7 +588,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
         "line_open", "line_close", "character_open", "character_close",
         "stroke_event", "accent", "beat", "short_pause", "long_pause",
         "continuity", "lift", "press", "accelerate", "decelerate",
-        "sustain", "cadence", "unspecified", "unknown", "unverified",
+        "sustain", "cadence", "visual_flow", "section_boundary", "components",\n        "left_right", "top_bottom", "single_component", "semi_surrounding",\n        "unspecified", "unknown", "unverified",
     ]
     registry = _symbol_registry()
     for symbol_id in legend_ids:
