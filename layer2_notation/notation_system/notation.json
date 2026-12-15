@@ -270,7 +270,12 @@
     "Visual symbols must follow the declared legend.",
     "Layer-2 scores must not require normalized coordinates or device-specific calibration.",
     "Script-specific stroke variants require evidence and validation; do not infer that all scripts share identical stroke execution.",
-    "Instances retain source provenance and validation status."
+    "Instances retain source provenance and validation status.",
+    "The machine-readable JSON score is the authoritative notation instance; PDF is compiled from it.",
+    "Every hierarchy level (whole work, page, line, character, stroke) exposes structure, rhythm and performance, including explicit unspecified states where not yet authored.",
+    "Inter-character and inter-line gaps are explicit machine-readable events with structure/spacing, rhythm, performance, evidence and status.",
+    "Every declared stroke is a distinct ordered event; untranscribed placeholders must remain marked unverified.",
+    "Parent-level intentions contextualize child-level performance; child-level refinements must not silently contradict parent intent."
   ],
   "taxonomy_registry": {
     "path": "taxonomy/taxonomy.json",
@@ -307,5 +312,52 @@
     "page_sequence_rule": "A multi-page score repeats PAGE_BEGIN ... PAGE_END within the enclosing WHOLE_WORK_BEGIN ... WHOLE_WORK_END. Each page contains its lines in declared reading/performance order.",
     "rendering_rule": "The PDF is a human-readable compilation of the score event hierarchy. It must be generic across works, texts, scripts and score instances; the PDF is derived from JSON and is not an independent source of notation.",
     "evidence_rule": "Editorial intentions, source observations, standard teaching knowledge, simulation inferences and unknown values remain distinguishable at every level."
+  },
+  "score_instance_contract": {
+    "name": "CWSR hierarchical machine score contract",
+    "purpose": "The JSON score is the authoritative notation instance. Human-readable PDF and Layer-3 execution representations are compiled from this data; neither may replace or silently diverge from it.",
+    "required_hierarchy": [
+      "whole_work",
+      "page",
+      "line",
+      "character",
+      "stroke"
+    ],
+    "required_dimensions": [
+      "structure",
+      "rhythm",
+      "performance"
+    ],
+    "representation": {
+      "whole_work": "May reference whole-work structure, global rhythm and artistic/performance intentions.",
+      "page": "Must carry page composition/structure and explicit page rhythm/performance fields, even when their values are unspecified.",
+      "line": "Must carry line structure, rhythm, performance and explicit inter-line gap events where adjacent lines exist.",
+      "character": "Must carry character structure, rhythm, performance and explicit inter-character gap events where adjacent characters exist.",
+      "stroke": "Each declared stroke is an ordered machine-readable event with its own structure/type, rhythm and performance fields. Untranscribed strokes remain unverified placeholders."
+    },
+    "gaps": {
+      "rule": "Inter-character and inter-line gaps are first-class score events, not implicit whitespace.",
+      "fields": [
+        "gap_id",
+        "gap_type",
+        "rhythm",
+        "performance",
+        "spacing",
+        "status"
+      ],
+      "unknown_values": "Unknown or unauthored values use status=unspecified, value=null and evidence=unknown. A renderer or interpreter must not fill them with fabricated values."
+    },
+    "evidence": {
+      "allowed_classes": [
+        "standard_teaching_knowledge",
+        "source_observation",
+        "editorial_choice",
+        "simulation_inference",
+        "unknown"
+      ],
+      "rule": "Keep observed, conventional, editorial, inferred and unknown values distinguishable at every hierarchy level."
+    },
+    "inheritance": "Parent-level intentions contextualize child-level performance. Child-level detail may refine parent intent but must not silently contradict it.",
+    "compilation": "The PDF is a projection of the JSON event hierarchy. Any PDF-only information is a defect; changes to notation must first be authored in the machine JSON."
   }
 }
