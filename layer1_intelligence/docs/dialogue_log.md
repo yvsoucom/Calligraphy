@@ -3602,3 +3602,43 @@ The current transcription identifies the standard's five primary stroke features
 - [PASSED] Lishu practice symbol-first PDF rendered and uploaded.
 - Artifacts: [Li Bai PDF](https://github.com/yvsoucom/Calligraphy/actions/runs/49622880612/artifacts/16919321900) and [Lishu practice PDF](https://github.com/yvsoucom/Calligraphy/actions/runs/49622880612/artifacts/16919127056).
 - The successful workflow verifies JSON/schema validation, the new character-level sequence consistency test, and PDF generation. It does not replace visual inspection of the PDF pages; visual inspection remains open.
+
+
+## 2026-12-16 — Follow-up Retrieval for Four Unresolved Kaishu Characters
+
+**Record type:** Continued source research, licensing review and evidence-status decision.
+
+### User request
+
+The user asked to continue the character-level stroke research and save this discussion. Work remains on `research/three-layer-agi`; `master` must remain unchanged.
+
+### Sources checked
+
+- Re-opened GF 0023-2020, the Ministry of Education / National Language Commission standard. It covers 8,105 characters and defines the five primary feature codes used by the Layer-1 dataset. Official PDF: https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf
+- A searchable institutional copy of the same standard was also examined: https://jwc.hntou.edu.cn/yywz/zlxz/202403/P020240321636511685938.pdf
+- Checked Hanzi Move's mainland-China pages for 静、疑、霜、望 where indexed. Its pages identify AnimCJK as the stroke-order data source and state that AnimCJK is under the Arphic Public License. Examples: https://hanzi.zzxxccvv.com/zh-CN/c/%E9%9D%99 , https://hanzi.zzxxccvv.com/zh-CN/c/%E9%9C%9C , https://hanzi.zzxxccvv.com/zh-CN/c/%E6%9C%9B
+- Checked additional dictionary/teaching pages for 静 and 疑. These are useful corroboration leads but are not the GF 0023-2020 source table itself.
+
+### Findings and evidence boundary
+
+- The standard's machine-readable text extraction did not expose rows for these four characters in the accessible copy. Searches by glyph and UCS code returned no matching text. This is a limitation of the extracted PDF text, not evidence that the characters are outside the standard.
+- Secondary pages corroborate the expected stroke counts for 静 (14), 疑 (14), 霜 (17) and 望 (11), matching the counts previously carried provisionally in the score. Counts alone do not establish the standard's exact ordered primary-feature sequence.
+- Hanzi Move displays mainland-China sequences for 静、霜、望 and identifies AnimCJK as its source. This is a potentially useful independent transcription lead, but it is not being represented as a direct transcription from GF 0023-2020.
+- A licensing boundary matters: AnimCJK is identified as Arphic Public License material. Its stroke data must not be copied into MIT-governed project data without a reviewed license and attribution strategy. Preserve a source-specific data package or separate licensing treatment if the project later elects to use it.
+- For 疑, third-party pages provide differing representations/labels and are not yet reconciled against the exact Mainland GF standard row. No primary-feature code sequence is promoted.
+
+### Decision
+
+- [ACCEPTED] Keep all four records in `character_stroke_sequences_gf0023_2020.json` explicitly pending. Do not fill `sequence_codes` from a secondary page and label them as GF 0023-2020.
+- [ACCEPTED] Stroke counts may be noted as independently corroborated candidates, but the current dataset's `stroke_count` and source verification status remain unchanged until the standard row or a properly scoped independent source is recorded.
+- [ACCEPTED] Do not copy AnimCJK stroke data into the MIT dataset before resolving its Arphic Public License obligations.
+- [OPEN] Obtain a readable/visual copy of the relevant GF 0023-2020 table pages (or another official text representation) and transcribe the exact rows for 静、疑、霜、望.
+- [OPEN] If the official table cannot be extracted, create a separately scoped secondary-source dataset with its own license, source ID and status; do not conflate it with the GF dataset.
+- [OPEN] Add tests only after the source records and their licensing metadata are settled.
+
+### Validation and repository status
+
+- [PASSED] The latest log-only GitHub Actions run **49623033233** completed successfully. The unit-test job, full test suite, both PDF rendering steps and both artifact uploads succeeded.
+- [PASSED] The preceding data/code validation run **49622880612** passed all **82 tests**.
+- [OPEN] PDF visual inspection remains outstanding; successful generation/upload is not visual approval.
+- [ACCEPTED] All project changes continue on `research/three-layer-agi`; no changes to `master`.
