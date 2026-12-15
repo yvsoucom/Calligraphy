@@ -63,3 +63,20 @@ The renderer paginates long scores automatically. It does not infer missing stro
 ```bash
 python -m unittest discover -s tests -p "test_cwsr_score_renderer.py" -v
 ```
+
+## Authoritative machine-readable score
+
+The JSON score is the authoritative notation instance; the PDF is a compilation of it, not a separate source of notation. The first Li Bai example has been advanced to score version **0.6.0** while retaining its established filename for compatibility.
+
+The score now makes the nested hierarchy explicit:
+
+- Whole work: references the global artistic arc, continuous rhythm and whole-work performance model.
+- Page: carries page composition plus explicit page-level rhythm and performance fields. These are marked `unspecified` because no independent page-level values have yet been authored.
+- Line: carries its own rhythm and performance descriptions, with their editorial provenance.
+- Character: retains its structure, rhythm and performance annotations.
+- Stroke: every declared placeholder has explicit rhythm and performance states; its untranscribed status remains unchanged.
+- Gaps: 16 inter-character gaps and 3 inter-line gaps are explicit machine-readable events. Inter-character timing, gesture and spacing remain unspecified. Inter-line phrase-release timing is recorded only where already present in the authored cadence; visual spacing remains unspecified.
+
+Unknown values use an explicit status and null value. The compiler and future Layer-3 interpreters must not fabricate missing timing, spacing, brush gestures or stroke facts. Parent-level intentions contextualize child-level detail without silently overriding it.
+
+The JSON hierarchy is tested independently of PDF generation in `tests/test_cwsr_score_renderer.py`.
