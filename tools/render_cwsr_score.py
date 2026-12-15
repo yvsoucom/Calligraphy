@@ -17,9 +17,9 @@ from pathlib import Path
 from typing import Any, Iterable
 
 CJK_FONT = "STSong-Light"
-SYMBOL_FONT = "CWSR-NotoSymbols2"
+SYMBOL_FONT = "CWSR-FreeSerif"
 LATIN_FALLBACK_FONT = "CWSR-DejaVuSans"
-SYMBOL_FONT_PATH = Path("/usr/share/fonts/truetype/noto/NotoSansSymbols2-Regular.ttf")
+SYMBOL_FONT_PATH = Path("/usr/share/fonts/truetype/freefont/FreeSerif.ttf")
 LATIN_FALLBACK_FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 SYMBOL_REGISTRY = Path(__file__).resolve().parents[1] / "layer2_notation/notation_system/taxonomy/symbols.json"
 DEFAULT_SCORE = Path(
