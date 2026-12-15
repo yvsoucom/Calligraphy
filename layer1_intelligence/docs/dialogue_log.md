@@ -3303,3 +3303,16 @@ Structure, rhythm and performance apply at every level: whole artwork (全篇章
 - [OPEN] Add a second non-poem/non-Kaishu fixture and extend authored score data to explicitly specify gap and page/line rhythm/performance values.
 
 The previous successful 72-test run validated the former poem-specific renderer. It must not be treated as validation of this new generic implementation.
+
+
+#### Generic renderer CI validation — 2026-12-16
+
+- [VALIDATED] Generic renderer workflow run `49614300332` completed successfully on the latest generic-renderer test changes.
+- [VALIDATED] Full test suite: 74 tests passed.
+- [VALIDATED] CI rendered the Li Bai v0.5 JSON using `tools/render_cwsr_score.py` and uploaded the generated PDF as artifact `cwsr-hierarchical-score-libai-jingyesi-v0.5`.
+- Artifact ID: `16915541157`.
+- Artifact URL: https://github.com/yvsoucom/Calligraphy/actions/runs/49614300332/artifacts/16915541157
+- Added coverage for a generic multi-page 隶书 sample, explicit page rhythm, explicit inter-character and inter-line gap rhythm/performance/spacing/evidence, and ordered page boundaries.
+- An intermediate test run failed because the expected event-boundary sequence had not yet been updated for the newly added second page. The test expectation was corrected; the subsequent 74-test run passed.
+- [OPEN] CI validates PDF creation and artifact upload, not full visual legibility. Visual inspection of page breaks, wrapped event rows, Chinese glyphs, and the event hierarchy remains necessary.
+- [OPEN] The first Li Bai score still contains untranscribed stroke placeholders. The compiler preserves that uncertainty and does not claim those strokes are verified.
