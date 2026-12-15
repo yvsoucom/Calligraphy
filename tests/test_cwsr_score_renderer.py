@@ -156,6 +156,48 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
         self.assertEqual(line_gap["structure"], "slightly_expanded")
         self.assertEqual(line_gap["status"], "editorial_choice")
 
+
+    def test_machine_score_explicitly_represents_all_hierarchy_levels(self):
+        self.assertEqual(self.score["score_version"], "0.6.0")
+        hierarchy = self.score["performance_hierarchy"]
+        self.assertEqual(
+            hierarchy["canonical_levels"],
+            ["whole_work", "page", "line", "character", "stroke"],
+        )
+        page = hierarchy["page"]
+        self.assertEqual(page["rhythm"]["status"], "unspecified")
+        self.assertEqual(page["performance"]["status"], "unspecified")
+        for line in self.score["systems"]:
+            self.assertIn("rhythm", line)
+            self.assertIn("performance", line)
+            for character in line["characters"]:
+                self.assertIn("rhythm", character)
+                self.assertIn("performance", character)
+                for stroke in character["stroke_plan"]["stroke_events"]:
+                    self.assertIn("rhythm", stroke)
+                    self.assertIn("performance", stroke)
+
+    def test_machine_score_authors_explicit_unknown_gap_events(self):
+        character_gaps = [
+            character["gap_after"]
+            for line in self.score["systems"]
+            for character in line["characters"]
+            if "gap_after" in character
+        ]
+        line_gaps = [line["gap_after"] for line in self.score["systems"] if "gap_after" in line]
+        self.assertEqual(len(character_gaps), 16)
+        self.assertEqual(len(line_gaps), 3)
+        for gap in character_gaps:
+            self.assertEqual(gap["gap_type"], "inter_character")
+            self.assertEqual(gap["rhythm"]["status"], "unspecified")
+            self.assertIsNone(gap["rhythm"]["value"])
+            self.assertEqual(gap["performance"]["status"], "unspecified")
+            self.assertEqual(gap["spacing"]["status"], "unspecified")
+        for gap in line_gaps:
+            self.assertEqual(gap["gap_type"], "inter_line")
+            self.assertIn(gap["rhythm"]["status"], ("specified", "unspecified"))
+            self.assertEqual(gap["spacing"]["status"], "unspecified")
+
     def test_pdf_is_generated_from_generic_cwsr_score(self):
         try:
             import reportlab  # noqa: F401
