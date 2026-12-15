@@ -1,6 +1,6 @@
 {
   "registry_name": "CWSR Symbol Registry",
-  "registry_version": "0.2.0",
+  "registry_version": "0.3.0",
   "notation_name": "CWSR — Calligraphy Writing Score Representation",
   "notation_version": "0.2.0",
   "status": "PROVISIONAL",
@@ -10,7 +10,8 @@
     "Glyphs express semantic intentions, not fixed physical measurements.",
     "A symbol may be combined with explicit text or a scoped score event.",
     "The same symbol retains the same core meaning across scripts; interpretation may be refined by script-specific knowledge.",
-    "Unknown or unsupported symbols must be rejected or preserved as extensions, never silently reinterpreted."
+    "Unknown or unsupported symbols must be rejected or preserved as extensions, never silently reinterpreted.",
+    "A score-first PDF uses glyphs and grouping marks as the primary notation; prose is reserved for title/source metadata, evidence, and a compact legend or notes where no validated symbol exists."
   ],
   "symbols": [
     {
@@ -504,6 +505,102 @@
         "page",
         "whole_work"
       ]
+    },
+    {
+      "id": "page_open",
+      "glyph": "【",
+      "category": "structure",
+      "meaning_zh": "页面开始",
+      "meaning_en": "begin page scope",
+      "scope": [
+        "page"
+      ],
+      "paired_with": "page_close"
+    },
+    {
+      "id": "page_close",
+      "glyph": "】",
+      "category": "structure",
+      "meaning_zh": "页面结束",
+      "meaning_en": "end page scope",
+      "scope": [
+        "page"
+      ],
+      "paired_with": "page_open"
+    },
+    {
+      "id": "character_open",
+      "glyph": "⟨",
+      "category": "structure",
+      "meaning_zh": "单字开始",
+      "meaning_en": "begin character scope",
+      "scope": [
+        "character"
+      ],
+      "paired_with": "character_close"
+    },
+    {
+      "id": "character_close",
+      "glyph": "⟩",
+      "category": "structure",
+      "meaning_zh": "单字结束",
+      "meaning_en": "end character scope",
+      "scope": [
+        "character"
+      ],
+      "paired_with": "character_open"
+    },
+    {
+      "id": "stroke_event",
+      "glyph": "•",
+      "category": "structure",
+      "meaning_zh": "一笔事件",
+      "meaning_en": "one declared stroke event; not a stroke-shape drawing",
+      "scope": [
+        "stroke"
+      ]
+    },
+    {
+      "id": "unspecified",
+      "glyph": "—",
+      "category": "epistemic",
+      "meaning_zh": "未指定",
+      "meaning_en": "not specified in the score; not a zero value",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "unknown",
+      "glyph": "?",
+      "category": "epistemic",
+      "meaning_zh": "未知",
+      "meaning_en": "unknown or not yet established",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    {
+      "id": "unverified",
+      "glyph": "※",
+      "category": "epistemic",
+      "meaning_zh": "未核实",
+      "meaning_en": "present as a placeholder or claim but not verified",
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
     }
   ],
   "syntax": {
@@ -515,7 +612,11 @@
     "unknown_symbol": "Reject in strict validation, or preserve under an explicitly namespaced extension.",
     "level_scope": "Every symbol/event should be attached to an explicit hierarchy level and, where relevant, a target unit. A page-level symbol must not be interpreted as a stroke command.",
     "parameter_rule": "Qualitative labels are the default. Numeric duration, pressure, speed, dimensions, and geometry are optional instance parameters with units, provenance, and uncertainty.",
-    "ambiguity_rule": "Glyphs may be visually reused only when their stable symbol IDs and categories disambiguate meaning; parsers must never identify semantics from glyph shape alone."
+    "ambiguity_rule": "Glyphs may be visually reused only when their stable symbol IDs and categories disambiguate meaning; parsers must never identify semantics from glyph shape alone.",
+    "page_scope": "【 ... 】 delimits a page.",
+    "character_scope": "⟨ ... ⟩ delimits one character; contained stroke events remain individually ordered.",
+    "stroke_event": "• marks one declared stroke event. It does not encode a geometric path.",
+    "epistemic": "— means not specified; ? means unknown; ※ marks unverified content. These states are not interchangeable."
   },
   "compatibility": {
     "legacy_location": "notation.json:visual_symbols",
