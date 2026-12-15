@@ -3252,3 +3252,54 @@ A subsequent run without the dependency-install workflow change passed after the
 - Artifact download page: https://github.com/yvsoucom/Calligraphy/actions/runs/49610674229/artifacts/16914465829
 - The workflow artifact is retained for 30 days. It is a generated build output, not yet a committed binary in the repository.
 - The PDF test confirms file generation and PDF signature/size. It does not replace visual inspection of glyph appearance, spacing, layout, or semantic readability.
+
+
+### 2026-12-16 — Generalize the score compiler and formalize hierarchical performance order
+
+**User correction and accepted direction**
+
+The user clarified that `render_jingyesi_symbolic_score.py` must not be tied to Li Bai's poem. The project requires a general CWSR score compiler capable of rendering any work/text and any supported script from its JSON notation instance.
+
+The PDF is a hierarchical performance score, not merely a visual poem layout. The accepted nested order is:
+
+```text
+WHOLE_WORK_BEGIN
+  PAGE_BEGIN
+    LINE_BEGIN
+      CHARACTER_BEGIN
+        STROKE 1
+        STROKE 2
+        ...
+      CHARACTER_END
+      CHARACTER_GAP
+      ...
+    LINE_END
+    LINE_GAP
+    ...
+  PAGE_END
+  ...
+WHOLE_WORK_END
+```
+
+Structure, rhythm and performance apply at every level: whole artwork (全篇章法), page (章法), line (行气), character (字法) and stroke (笔画). Every stroke receives its own PDF row. Inter-character and inter-line gaps are explicit events with structural, rhythmic and performance dimensions. Missing values must remain unspecified, never fabricated. Parent-level intentions frame child-level performance.
+
+**Research-branch changes**
+
+- Added generic compiler `tools/render_cwsr_score.py`; supports current `systems[]`, generic `lines[]`, and multi-page `pages[].lines[]` CWSR JSON shapes.
+- Added `tests/test_cwsr_score_renderer.py` for arbitrary text, nested ordering, gaps, one-row-per-stroke behavior, untranscribed placeholders, schema consistency and PDF generation.
+- Added `layer2_notation/notation_instance/README_cwsr_score_renderer.md`.
+- Added normative `hierarchical_performance_sequence` to `layer2_notation/notation_system/notation.json`.
+- Added research decision `layer1_intelligence/docs/research_decisions/2026-12-16-generic-hierarchical-cwsr-score-compiler.md`.
+- Updated root `Readme.md` and CI to use the generic compiler. Li Bai `《静夜思》` remains the first demonstration fixture, not a hard-coded renderer dependency.
+- Removed the poem-specific `tools/render_jingyesi_symbolic_score.py`, its test, and its renderer README after adding the general replacement.
+- PDF table rows now wrap content rather than truncating long rhythm/performance/evidence values; each stroke remains one row, potentially with wrapped text inside that row.
+
+**Validation status**
+
+- [IMPLEMENTED] Generic renderer, test suite, normative sequence specification, docs, README and CI migration committed to `research/three-layer-agi`.
+- [OPEN] The new generic compiler has not yet been validated by the GitHub Actions run in this session.
+- [OPEN] PDF visual inspection remains required, including pagination, Chinese glyphs, event ordering, row wrapping and the legibility of gaps.
+- [OPEN] Current Li Bai source has planned stroke-event placeholders marked untranscribed; those are not verified stroke transcriptions.
+- [OPEN] Add a second non-poem/non-Kaishu fixture and extend authored score data to explicitly specify gap and page/line rhythm/performance values.
+
+The previous successful 72-test run validated the former poem-specific renderer. It must not be treated as validation of this new generic implementation.
