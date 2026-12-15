@@ -80,3 +80,19 @@ The score now makes the nested hierarchy explicit:
 Unknown values use an explicit status and null value. The compiler and future Layer-3 interpreters must not fabricate missing timing, spacing, brush gestures or stroke facts. Parent-level intentions contextualize child-level detail without silently overriding it.
 
 The JSON hierarchy is tested independently of PDF generation in `tests/test_cwsr_score_renderer.py`.
+
+## Symbol-first, music-score-like PDF
+
+The human PDF is now a **symbol-first score**, not a prose event report. It uses separate score lanes for **Structure**, **Rhythm**, and **Performance**. The nested scope marks are `⟦ ⟧` (whole work), `【 】` (page), `〈 〉` (line), and `⟨ ⟩` (character); `•` marks each individual stroke event. Rhythm lanes can show meter, quarter-note tempo (`♩=N`), beat count (`×N`), beat position (`@N`), accent and pause/cadence marks. Performance lanes can show standard dynamics (`p`, `mp`, `mf`, `f`) and registered brush/ink symbols.
+
+`—` means unspecified, `?` means unknown, and `※` means unverified. They are deliberately distinct. A compact symbol-key page is included in the PDF. Text remains for work identity, the written character/unit, evidence and source notes, and meanings that do not yet have a validated glyph; it is not the primary encoding of score semantics.
+
+The canonical glyph registry is `layer2_notation/notation_system/taxonomy/symbols.json`. Machine score instances store stable symbol IDs in `notation_symbols`; the PDF resolves those IDs through the registry. The JSON Schema is `layer2_notation/notation_system/schemas/cwsr-score.schema.json`.
+
+Generate the PDF with:
+
+```bash
+python -m tools.render_cwsr_score \\
+  --score layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json \\
+  --output layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf
+```
