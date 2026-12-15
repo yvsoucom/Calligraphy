@@ -638,7 +638,10 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
         "line_open", "line_close", "character_open", "character_close",
         "stroke_event", "accent", "beat", "short_pause", "long_pause",
         "continuity", "lift", "press", "accelerate", "decelerate",
-        "sustain", "cadence", "visual_flow", "section_boundary", "components",\n        "left_right", "top_bottom", "single_component", "semi_surrounding",\n        "unspecified", "unknown", "unverified",
+        "sustain", "cadence", "visual_flow", "section_boundary", "components",
+        "left_right", "top_bottom", "single_component", "semi_surrounding",
+        "tempo_mark", "dynamic_p", "dynamic_mp", "dynamic_mf", "dynamic_f", "beat_count",
+        "unspecified", "unknown", "unverified",
     ]
     registry = _symbol_registry()
     for symbol_id in legend_ids:
