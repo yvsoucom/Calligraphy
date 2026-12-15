@@ -183,6 +183,17 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
         self.assertIn("※", by_kind["STROKE"][0]["notation"])
         self.assertIn("—", by_kind["CHARACTER_GAP"][0]["notation"])
 
+    def test_music_score_lanes_show_meter_tempo_duration_and_dynamics(self):
+        events = build_event_stream(self.score)
+        line = next(event for event in events if event["kind"] == "LINE_BEGIN")
+        character = next(event for event in events if event["kind"] == "CHARACTER_BEGIN")
+        self.assertIn("6/4", line["rhythm_notation"])
+        self.assertIn("♩=60", line["rhythm_notation"])
+        self.assertIn("×6", line["rhythm_notation"])
+        self.assertIn("×1", character["rhythm_notation"])
+        self.assertIn("@1", character["rhythm_notation"])
+        self.assertIn("mp", character["performance_notation"])
+
     def test_score_pdf_contains_symbol_key_page(self):
         try:
             import reportlab  # noqa: F401
