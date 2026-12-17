@@ -657,5 +657,24 @@
         "dynamic_f"
       ]
     }
+  },
+  "layer3_interpretation_contract": {
+    "contract_version": "0.1.0",
+    "purpose": "Define how Layer 3 consumes Layer-2 symbolic instances without placing implementation geometry in the notation system.",
+    "canonical_character_stroke_path": "systems[].characters[].stroke_plan.stroke_events[]",
+    "stroke_event_identity": "stroke_id",
+    "ordering_field": "sequence_index",
+    "source_semantics": "stroke_family and stroke_feature_code describe the source-backed primary feature only; stroke_variant, brush method and geometry remain unresolved unless separately evidenced.",
+    "layer3_outputs": "A separate detailed implementation instance references the source score hash and each source stroke_id, and records resolved geometry, timing, brush/ink parameters, provenance, confidence and unresolved fields.",
+    "geometry_boundary": "Coordinates, medians, control points, device calibration and raster/SVG implementation parameters are Layer-3 data, never silently added to the authored Layer-2 score.",
+    "provenance_values": [
+      "source_observed",
+      "standard_transcribed",
+      "knowledge_derived",
+      "profile_selected",
+      "procedural_generated",
+      "unresolved"
+    ],
+    "feedback": "Layer-3 comparisons return evidence-labelled findings to Layer 1; machine findings remain pending review before verified knowledge or notation is changed."
   }
 }
