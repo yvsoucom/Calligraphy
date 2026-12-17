@@ -54,3 +54,28 @@ rights/assets, and exercise-review gates still apply.
 
 The example progress file remains an empty starter state. No tests or CI are run
 at this research stage.
+
+## Export RSL controller output into Layer-1 feedback
+
+Before using the curriculum adapter, convert the controller's run result into
+formal feedback records:
+
+```bash
+python layer1_intelligence/notation_authoring/feedback_schema/export_rsl_run.py \
+  --run path/to/rsl-run.json \
+  --output-dir path/to/layer1-feedback \
+  --reference-asset-id your-immutable-reference-id \
+  --reference-sha256 ACTUAL_REFERENCE_IMAGE_SHA256
+```
+
+The reference SHA-256 must be the actual immutable source-image hash, not the
+controller's descriptor hash. It can be stored in the reference descriptor or
+provided explicitly. The exporter creates one pending-review file per RSL
+iteration. Unsupported classifications default to unclassified/unspecified/
+unresolved; no curriculum signal is inferred.
+
+After a human reviewer has checked the findings, supplied explicit
+`curriculum_weakness_signals`, and set `review_status` to `accepted`, use
+the adapter above to update a new progress file. Thus the complete sequence is
+RSL run → feedback export → human review → curriculum integration → exercise
+selection.
