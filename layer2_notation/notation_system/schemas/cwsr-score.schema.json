@@ -299,13 +299,19 @@
               "type": "array",
               "items": {
                 "$ref": "#/$defs/stroke"
-              }
+              },
+              "description": "Ordered source-backed or explicitly pending stroke events. Geometry is not required in Layer 2."
             }
           },
-          "additionalProperties": true
+          "additionalProperties": true,
+          "description": "Canonical per-character ordered stroke inventory. Layer 3 reads stroke_plan.stroke_events; this is the authoritative path for source-backed stroke event data."
         },
         "gap_after": {
           "$ref": "#/$defs/gap"
+        },
+        "stroke_events": {
+          "type": "array",
+          "description": "Deprecated compatibility field. New authors should omit it; the canonical event collection is stroke_plan.stroke_events. If retained by an older instance, it must not conflict with stroke_plan.stroke_events."
         }
       },
       "additionalProperties": true
