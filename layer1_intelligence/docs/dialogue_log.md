@@ -5106,8 +5106,8 @@ The global sequence may interleave strokes from different components. A componen
 Added:
 
 - `layer2_notation/notation_system/schemas/cwsr-character-notation-record.schema.json` — Draft 2020-12 JSON Schema, version 1.1.0.
-- `layer2_notation/notation_system/validation/character_record.py` — semantic validator for event-ID uniqueness, consecutive global indexes, component hierarchy references/cycles, leaf-component ownership, complete event assignment, and consistency of component-local order with global order.
-- `tests/test_character_notation_record.py` — tests for interleaving, conflicting component order, missing/duplicate event assignment, nonconsecutive indexes, invalid hierarchy references/cycles, and JSON Schema conformance.
+- `layer2_notation/notation_system/validation/character_record.py` — semantic validator for event-ID uniqueness, consecutive global indexes, component hierarchy references/cycles, leaf-component ownership, complete event assignment, and consistency of component-local order with global order. It also provides `validate_score_character()` to apply the same sequence and component-order checks to the current score-instance character shape before migration.
+- `tests/test_character_notation_record.py` — tests for interleaving, conflicting component order, missing/duplicate event assignment, nonconsecutive indexes, invalid hierarchy references/cycles, JSON Schema conformance, and all 20 character occurrences in the current Li Bai score. The three characters with component-event membership (疑、霜、望) are checked for full coverage and local/global order consistency.
 - Updated `layer2_notation/README.md`? No. The notation-system index at `layer2_notation/notation_system/README.md` was updated to document the schema and validator.
 
 The record remains Layer-2 symbolic notation: it does not add geometry, coordinates, vector paths, pressure measurements, or physical brush trajectories.
@@ -5119,13 +5119,15 @@ The record remains Layer-2 symbolic notation: it does not add geometry, coordina
 - Initial validator tests: `9152a7e1f390c7fbe811717419c9b4f776b08977`
 - JSON Schema conformance test: `64a7b1520a6e59bcdb3e3ac21603cfb1d386f3c3`
 - Notation-system README: `f2ed035dff09e2ed508001ffadf2bf52a8e21bc7`
+- Existing score-character adapter: `7d3214f13b55f51e2369d1b5c05aa4648022c203`
+- Existing Li Bai score character tests: `573060522206e90b83e7b6db4e96f7d24031af84`
 
 ### Validation status and next work
 
 - [CHECKED] Source-reference search found no matching domain in the targeted source catalogues and reference files.
 - [IMPLEMENTED] Schema, semantic validator, unit tests, and notation-system documentation have been added.
-- [PENDING CI] The repository workflow runs the complete unittest suite on pushes to this branch; this new test set has not yet been confirmed by a workflow run.
-- [OPEN] Apply the new record format to existing character records incrementally, preserving existing evidence and uncertainty. Begin with the 17 unique characters in the Li Bai score, but do not invent component assignments where the source analysis is incomplete.
-- [OPEN] Add score-level validation that invokes the character-record checks for every character whose component membership is declared.
+- [PENDING CI] GitHub Actions runs were triggered by the commits; the latest run was queued/in progress at the time this log entry was prepared. Do not treat the tests as passed until the workflow completes.
+- [IMPLEMENTED] The current Li Bai score's 20 character occurrences are now covered by a compatibility validator for event-ID uniqueness and consecutive global sequence indexes. Existing component memberships for 疑、霜、望 are checked for complete event coverage and local order consistency.
+- [OPEN] Migrate the 17 unique characters to the standalone character-record shape incrementally, preserving existing evidence and uncertainty. Do not invent component assignments where the source analysis is incomplete.
 
 All changes remain on `research/three-layer-agi`; `master` is untouched.
