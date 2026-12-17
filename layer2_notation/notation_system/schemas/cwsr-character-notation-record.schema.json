@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-character-notation-record.schema.json",
+  "title": "CWSR Character Notation Record",
+  "description": "Layer-2 character notation: structural decomposition first, followed by the authoritative whole-character stroke-event sequence. Contains no geometry or physical brush trajectories.",
+  "type": "object",
+  "required": [
+    "schema_id",
+    "schema_version",
+    "record_id",
+    "identity",
+    "structure",
+    "stroke_sequence",
+    "evidence"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cwsr.character_notation_record"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.1.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "glyph",
+        "script"
+      ],
+      "properties": {
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        },
+        "script": {
+          "enum": [
+            "kaishu",
+            "xingshu",
+            "caoshu",
+            "lishu",
+            "zhuanshu",
+            "other"
+          ]
+        },
+        "style": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "standard_or_exemplar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text_variant": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "structure": {
+      "type": "object",
+      "required": [
+        "analysis_type",
+        "decomposition_status",
+        "components",
+        "unassigned_stroke_event_ids"
+      ],
+      "properties": {
+        "analysis_type": {
+          "enum": [
+            "pedagogical_component",
+            "dictionary_radical",
+            "structural_analysis",
+            "model_specific",
+            "mixed",
+            "unknown"
+          ]
+        },
+        "decomposition_status": {
+          "enum": [
+            "verified",
+            "provisional",
+            "partial",
+            "unresolved",
+            "new_registration"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "component_id",
+              "symbol",
+              "relation",
+              "stroke_event_ids",
+              "internal_order",
+              "evidence_status"
+            ],
+            "properties": {
+              "component_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "parent_component_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "symbol": {
+                "type": "string",
+                "minLength": 1
+              },
+              "relation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stroke_event_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "internal_order": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "uniqueItems": true
+              },
+              "evidence_status": {
+                "enum": [
+                  "verified",
+                  "provisional",
+                  "inferred",
+                  "unknown"
+                ]
+              },
+              "source_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "unassigned_stroke_event_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "stroke_sequence": {
+      "type": "object",
+      "required": [
+        "authority",
+        "status",
+        "events"
+      ],
+      "properties": {
+        "authority": {
+          "const": "whole_character_global_sequence"
+        },
+        "status": {
+          "enum": [
+            "verified",
+            "cross_checked",
+            "provisional",
+            "partial",
+            "unknown"
+          ]
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "event_id",
+              "sequence_index",
+              "stroke_family",
+              "evidence_status"
+            ],
+            "properties": {
+              "event_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sequence_index": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "stroke_family": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stroke_variant": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "source_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence_status": {
+                "enum": [
+                  "verified",
+                  "cross_checked",
+                  "provisional",
+                  "inferred",
+                  "unknown"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source_ref",
+          "kind"
+        ],
+        "properties": {
+          "source_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "standard",
+              "teaching",
+              "source_observation",
+              "editorial",
+              "inference",
+              "unknown"
+            ]
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
