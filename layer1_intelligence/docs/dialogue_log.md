@@ -4589,3 +4589,106 @@ Updated the self-study record, knowledge README, score-renderer README, and RSL 
 - No code implementation, tests, or CI were run; this turn added research records, a data-only score candidate, and documentation.
 
 All work remains on `research/three-layer-agi`; `master` is untouched.
+
+## 2026-12-18 — Add Hierarchical Component Brackets to Character Stroke Notation
+
+**Record type:** User question, notation-design recommendation, and discussion record.  
+**Branch:** `research/three-layer-agi`
+
+### User question
+
+The user asked whether character notation should add component brackets so that stroke sequences are grouped inside their respective character components, and requested that this discussion be saved.
+
+### Recommendation
+
+- [RECOMMENDED] Add explicit component grouping to the character-level notation. A character should preserve both its component structure and its stroke events; a flat character-wide stroke list alone loses useful structural information.
+- [RECOMMENDED] Use paired, nestable component brackets (or an equivalent explicit tree in JSON) to group the strokes belonging to each component. Component groups should support nested subcomponents where the character structure requires them.
+- [ACCEPTED DESIGN PRINCIPLE] Keep **component membership** separate from **global writing order**. Brackets describe which component a stroke belongs to; they must not, by themselves, impose the order in which whole components are written.
+- [RECOMMENDED] Give each stroke a stable local or globally unique event ID. Store the character-level execution sequence as an explicit ordered list of references to those events. This permits cross-component interleaving, linked execution, or other script-specific ordering without changing the structural tree.
+- [RECOMMENDED] Preserve the distinction between a logical stroke event and continuous brush movement. In scripts such as 行書 and 草書, a component boundary does not necessarily imply a physical brush lift or a break in movement.
+- [RECOMMENDED] Keep component relations (e.g. above/below, left/right, enclosure, semi-enclosure, interlocking) as structural metadata, not as assumptions inferred solely from bracket order.
+
+### Illustrative example: 床 in 楷書
+
+A readable structural sketch could be:
+
+```text
+床
+⟦广
+  ① 点
+  ② 横
+  ③ 撇
+⟧
+⟦木
+  ④ 横
+  ⑤ 竖
+  ⑥ 撇
+  ⑦ 点
+⟧
+
+Character execution order:
+① → ② → ③ → ④ → ⑤ → ⑥ → ⑦
+```
+
+This example illustrates the grouping concept and the currently recorded seven-event primary stroke sequence for 床. The exact component-to-stroke assignment should remain evidence-linked and subject to notation-data validation; the example is not a claim that all characters or scripts have component-contiguous stroke order.
+
+### Proposed machine representation
+
+A machine-readable instance should encode the component tree and the execution sequence independently, for example:
+
+```json
+{
+  "glyph": "床",
+  "components": [
+    {
+      "component_id": "c1",
+      "symbol": "广",
+      "relation": "upper",
+      "stroke_event_ids": ["s1", "s2", "s3"]
+    },
+    {
+      "component_id": "c2",
+      "symbol": "木",
+      "relation": "below",
+      "stroke_event_ids": ["s4", "s5", "s6", "s7"]
+    }
+  ],
+  "stroke_events": [
+    {"id": "s1", "type": "dian"},
+    {"id": "s2", "type": "heng"},
+    {"id": "s3", "type": "pie"},
+    {"id": "s4", "type": "heng"},
+    {"id": "s5", "type": "shu"},
+    {"id": "s6", "type": "pie"},
+    {"id": "s7", "type": "dian"}
+  ],
+  "execution_order": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"]
+}
+```
+
+This is an illustrative proposal, not a finalized schema. The canonical notation grammar and symbol registry must define the actual bracket tokens, nesting rules, component relations, event references, and validation constraints.
+
+### Architectural implications
+
+- Layer 1 researches component decomposition conventions and develops the bracket grammar with evidence and script-specific exceptions.
+- Layer 2 adopts the validated component symbols/grammar and stores component trees plus explicit stroke-event order in notation instances.
+- Layer 3 interprets the structure and execution sequence. It must not treat a component bracket as a geometric boundary, mandatory brush lift, or rendering instruction unless separately specified.
+
+### Validation requirements
+
+- Every referenced stroke event exists exactly once where required; component membership and execution order resolve to the same intended event set.
+- Nested components are well-formed and component IDs are unique within the character.
+- The execution-order list is explicit and can represent interleaving between components.
+- Component grouping does not silently change the existing stroke sequence or the meaning of older notation versions.
+- Script-specific behavior, especially connected writing in 行書 and 草書, can represent continuous movement across logical component boundaries.
+- Unknown or disputed decompositions remain marked uncertain rather than being forced into a false component tree.
+
+### Status
+
+- [RECOMMENDED] Adopt hierarchical component brackets as a core character-structure feature of the future notation grammar.
+- [RECOMMENDED] Pair them with a separate explicit character-level execution-order sequence.
+- [NOT YET IMPLEMENTED] No notation-system specification, symbol registry, score JSON, renderer, or validator was changed in this discussion.
+- [OPEN] Inspect the current `notation.json`, symbol registry, and Li Bai score schema before choosing final token spellings and migration rules.
+- [OPEN] Test the design against simple characters, nested components, semi-enclosed characters, and connected 行書/草書 examples before freezing the grammar.
+
+All work remains on `research/three-layer-agi`; `master` is untouched.
