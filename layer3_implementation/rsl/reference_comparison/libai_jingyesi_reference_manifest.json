@@ -2,7 +2,7 @@
   "schema_version": "0.1.0",
   "manifest_id": "libai-jingyesi-kaishu-reference-set",
   "reference_policy": "One immutable original reference image per selected exemplar; never use generated outputs as reference.",
-  "status": "reference_assets_not_yet_selected",
+  "status": "reference_source_selected_pending_local_acquisition",
   "work": {
     "title": "静夜思",
     "script": "kaishu",
@@ -10,9 +10,17 @@
   },
   "reference_asset": {
     "path": null,
+    "source_url": "https://photocdn.sohu.com/20150615/mp18899341_1434357444192_27.jpeg",
+    "source_page": "https://mt.sohu.com/20150615/n415052981.shtml",
     "sha256": null,
     "immutable": true,
-    "status": "not_selected"
+    "status": "selected_external_reference_pending_local_acquisition_and_rights_review",
+    "title": "李白《静夜思》欧体楷书作品",
+    "attributed_calligrapher": "田英章",
+    "source_attribution": "搜狐页面标题为“田英章《欧体楷书作品100幅》”；页面图片组中该图为《静夜思》",
+    "selection_reason": "Contains the complete 20-character poem in legible regular script and is explicitly attributed by the hosting page to Tian Yingzhang's Ouyang-style regular-script collection.",
+    "rights": "Copyright/licensing permission is not established by the source page. Do not commit or redistribute the image in this repository until permission or a suitable license is confirmed. Source URL and metadata may be recorded for research provenance.",
+    "use_scope": "Provisional visual comparison target only; not evidence of Tang-dynasty calligraphic appearance."
   },
   "registration": {
     "method": "foreground_bbox_scale_translate",
@@ -63,7 +71,7 @@
       "line_index": 1,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_02",
@@ -72,7 +80,7 @@
       "line_index": 1,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_03",
@@ -81,7 +89,7 @@
       "line_index": 1,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_04",
@@ -90,7 +98,7 @@
       "line_index": 1,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_05",
@@ -99,7 +107,7 @@
       "line_index": 1,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_06",
@@ -108,7 +116,7 @@
       "line_index": 2,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_07",
@@ -117,7 +125,7 @@
       "line_index": 2,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_08",
@@ -126,7 +134,7 @@
       "line_index": 2,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_09",
@@ -135,7 +143,7 @@
       "line_index": 2,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_10",
@@ -144,7 +152,7 @@
       "line_index": 2,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_11",
@@ -153,7 +161,7 @@
       "line_index": 3,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_12",
@@ -162,7 +170,7 @@
       "line_index": 3,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_13",
@@ -171,7 +179,7 @@
       "line_index": 3,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_14",
@@ -180,7 +188,7 @@
       "line_index": 3,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_15",
@@ -189,7 +197,7 @@
       "line_index": 3,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_16",
@@ -198,7 +206,7 @@
       "line_index": 4,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_17",
@@ -207,7 +215,7 @@
       "line_index": 4,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_18",
@@ -216,7 +224,7 @@
       "line_index": 4,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_19",
@@ -225,7 +233,7 @@
       "line_index": 4,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
     },
     {
       "crop_id": "crop_20",
@@ -234,7 +242,26 @@
       "line_index": 4,
       "reference_bbox": null,
       "candidate_bbox": null,
-      "status": "awaiting_reference_image_and_character_alignment"
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    }
+  ],
+  "reference_sha256": null,
+  "reference_models": [
+    {
+      "id": "ouyang-xun-jiuchenggong",
+      "artist": "歐陽詢",
+      "work": "九成宮醴泉銘",
+      "role": "historical Kaishu style exemplar; individual glyph and structural knowledge reference, not a whole-poem layout target",
+      "source": "https://commons.wikimedia.org/wiki/File:China_9seikyu_Laisenmei.jpg",
+      "rights_note": "Wikimedia Commons page labels the image public domain under Japanese copyright term; retain source/license evidence with any local copy."
+    },
+    {
+      "id": "yan-zhenqing-duobaota",
+      "artist": "顏真卿",
+      "work": "多寶塔碑",
+      "role": "historical Kaishu style exemplar; stroke and structure comparison, not a whole-poem layout target",
+      "source": "https://commons.wikimedia.org/wiki/File:多宝塔碑.唐.颜真卿.书.清中晚期拓片.东京国立博物馆藏.jpg",
+      "rights_note": "The calligraphy is a Tang work and the linked rubbing is identified as a Qing-era rubbing; verify the exact Commons license/rights statement before redistribution."
     }
   ]
 }
