@@ -4779,3 +4779,86 @@ The earlier bracket proposal remains useful, but its example must not imply that
 - [OPEN] Inspect the current notation schema and existing score instances before finalizing field names, bracket symbols, and migration policy.
 
 All work remains on `research/three-layer-agi`; `master` is untouched.
+
+
+## 2026-12-18 — Character Notation Order: Structure First, Then Exact Stroke Sequence
+
+**Record type:** User clarification and notation-design decision.  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+
+The user clarified that character writing follows an exact stroke order and proposed a character notation record in which the character's structure information comes first, followed by its stroke-type sequence. The structure information should describe the components, their stroke types and internal sequences, and other relevant structural information.
+
+### Agreed conceptual organization
+
+- [ACCEPTED DESIGN DIRECTION] A character notation instance should be organized in two major, clearly ordered parts:
+  1. **Character structure information** — what the character consists of and how its parts relate.
+  2. **Exact character stroke sequence** — the ordered stroke events that are executed to write the complete character.
+
+- [ACCEPTED DESIGN DIRECTION] The structure section should include, as applicable:
+  - character identity and script/style context;
+  - component hierarchy and component membership;
+  - component symbols/identities and structural relations (such as left-right, top-bottom, enclosure, semi-enclosure, or interlocking);
+  - each component's stroke types and its internally ordered stroke-event sequence;
+  - relevant structural attributes, source/provenance, uncertainty, and notes.
+
+- [ACCEPTED DESIGN DIRECTION] The following stroke-sequence section should state the exact whole-character execution order. It should identify each stroke event and its stroke type in order, preferably using stable event IDs rather than relying only on repeated stroke-type labels.
+
+### Important consistency rule
+
+The component-internal sequences and the whole-character sequence describe related views of the same stroke events; they must not be treated as two unrelated or contradictory sequences.
+
+The global sequence is authoritative for the exact execution order of the character. Each component's internal sequence must agree with the relative order of that component's events as they occur in the global sequence. However, the global sequence may interleave events belonging to different components. Therefore, it must not be generated merely by concatenating completed component sequences.
+
+For example, a component may declare its own ordered events `A1 → A2 → A3`, while the character-wide execution order may be `A1 → B1 → A2 → C1 → B2 → A3`. The example is conceptual only, not a sequence for a specific character.
+
+### Human-readable presentation
+
+The intended reading order for one character is:
+
+```text
+CHARACTER: [glyph and script]
+
+I. STRUCTURE
+   Component tree / brackets
+   Component relations and attributes
+   Component A: stroke types and internal order
+   Component B: stroke types and internal order
+   Other structural information and evidence
+
+II. EXACT CHARACTER STROKE SEQUENCE
+   1. [event ID] [stroke type]
+   2. [event ID] [stroke type]
+   3. [event ID] [stroke type]
+   ...
+```
+
+The machine-readable representation should preserve the same two-part organization and semantics. The human-readable notation and JSON are two renderings of the same character record, not separate sources of truth.
+
+### Scope and qualifications
+
+- The sequence is exact relative to the declared script, style, standard, or specific calligraphic exemplar. The notation must identify that context; it must not imply that every historical or personal calligraphic form shares one universal sequence.
+- For 楷書, a recognized standard sequence can be used where available. For 行書、草書、隶书、篆书, the sequence must be supported by script-appropriate evidence or the selected exemplar.
+- Logical stroke events remain distinct from physical brush-motion groups. A connected movement may cross component boundaries without changing component membership.
+- Component structure does not itself prescribe geometric coordinates, proportions, or brush lifts unless those are separately recorded.
+
+### Validation implications
+
+A future validator should check that:
+- every stroke event is defined exactly once for the character;
+- every component reference resolves to a defined event;
+- component-internal ordering agrees with the relative order in the whole-character sequence;
+- the whole-character sequence includes every required event exactly once and specifies no undefined event;
+- cross-component interleaving is permitted;
+- the script/style/source context is recorded sufficiently to interpret the claimed exact order;
+- uncertain decompositions or disputed sequences are explicitly marked rather than silently guessed.
+
+### Status
+
+- [ACCEPTED DESIGN DIRECTION] Present each character as **structure information first, exact whole-character stroke sequence second**.
+- [ACCEPTED DESIGN DIRECTION] Include component-level stroke types and internal order in the structure description, while retaining a separate explicit global sequence.
+- [NOT YET IMPLEMENTED] This discussion updates the design record only. The canonical grammar, symbol registry, JSON schema, renderer, and validator have not yet been changed.
+- [OPEN] Inspect the current Layer-2 notation specification and score instances before fixing field names, bracket tokens, and versioned migration rules.
+
+All work remains on `research/three-layer-agi`; `master` is untouched.
