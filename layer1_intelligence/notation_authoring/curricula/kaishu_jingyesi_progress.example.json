@@ -1,0 +1,12 @@
+{
+  "$comment": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.",
+  "progress_version": "0.1.0",
+  "completed_exercises": [],
+  "human_reviewed_exercises": [],
+  "observed_weakness_signals": [],
+  "evidence": {
+    "available_source_types": [],
+    "verified_source_ids": [],
+    "notes": "Empty starter state. Add only evidence that has actually been acquired and checked; do not pre-mark exercises complete."
+  }
+}
