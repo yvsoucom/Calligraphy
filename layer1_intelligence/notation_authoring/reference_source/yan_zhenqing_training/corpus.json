@@ -14,7 +14,8 @@
     "evidence": "Distinguish original stele inscriptions, later rubbings, later copies, and museum reproductions. Record scholarly disputes and rights restrictions.",
     "labels": "Do not label stroke order, pressure, speed, brush angle, or stroke trajectories from static images unless independently transcribed and reviewed.",
     "splits": "Split by entire work/source witness, never random page crops from the same rubbing across train and test. Keep at least one work or substantial section held out for generalization.",
-    "current_status": "One primary public-domain image source is selected for the first masterwork-based Kaishu experiment; image acquisition, checksum, transcription, and expert review remain pending."
+    "current_status": "The Met Open Access image is a rights-cleared candidate source, but the Yan Family Temple Stele's historical transmission/authenticity is debated. Image acquisition, checksum, transcription, and expert review remain pending.",
+    "historical_attribution": "Institutional attribution and historical authenticity are separate fields. Preserve material scholarly disputes; do not upgrade an institutional attribution to definitive autograph status."
   },
   "works": [
     {
@@ -35,12 +36,16 @@
       "attribution": "Yan Zhenqing, Yan Family Temple Stele, 20th-century rubbing of a stele dated 780, The Metropolitan Museum of Art, 1977.375.14a–d, Open Access Public Domain.",
       "download_allowed": true,
       "corpus_role": "primary_first_experiment_reference",
-      "confidence": "institutional_attribution_with_transmission_caveat",
+      "confidence": "institutional_attribution_with_material_transmission_authenticity_caveat",
       "caveats": [
         "The selected image is a 20th-century rubbing, not the original stele or an autograph sheet.",
         "The Met identifies the work as Yan Zhenqing's and marks the image Public Domain/Open Access; download the image from the Met object page and retain the source record.",
-        "A National Palace Museum scholarly study discusses authenticity/transmission questions concerning the Yan Family Temple Stele. Treat this rubbing as a specific witness and do not assume every recut or rubbing is equivalent. See https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=4016."
-      ]
+        "A National Palace Museum scholarly study discusses authenticity/transmission questions concerning the Yan Family Temple Stele. Treat this rubbing as a specific witness and do not assume every recut or rubbing is equivalent. See https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=4016.",
+        "The National Palace Museum Research Quarterly article 'A Study on the Authenticity of the Yan Qinli Stele and Yan Family Temple Stele' discusses the possibility that the transmitted Yan Family Temple Stele may be a later recarved imitation and identifies textual/style differences. Treat the Met rubbing as a documented witness, not definitive proof of an autograph or an uncontested authentic Tang inscription.",
+        "Scholarly discussion: https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=4016"
+      ],
+      "historical_authenticity_status": "SCHOLARLY_DEBATE_REQUIRES_REVIEW",
+      "permitted_claim_scope": "Study the visible forms and layout of this specific Met 20th-century rubbing; do not treat its attribution or transmission as uncontested evidence of Yan Zhenqing's autograph hand."
     },
     {
       "id": "duobao_pagoda_stele",
