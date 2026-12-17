@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.0.1",
   "corpus_id": "yan-zhenqing-kaishu-study-001",
   "master": {
     "name_zh": "顏真卿",
@@ -14,9 +14,34 @@
     "evidence": "Distinguish original stele inscriptions, later rubbings, later copies, and museum reproductions. Record scholarly disputes and rights restrictions.",
     "labels": "Do not label stroke order, pressure, speed, brush angle, or stroke trajectories from static images unless independently transcribed and reviewed.",
     "splits": "Split by entire work/source witness, never random page crops from the same rubbing across train and test. Keep at least one work or substantial section held out for generalization.",
-    "current_status": "Only two public-domain source image candidates are presently marked for automated download. This is a starter source corpus, not enough for model training or validation."
+    "current_status": "One primary public-domain image source is selected for the first masterwork-based Kaishu experiment; image acquisition, checksum, transcription, and expert review remain pending."
   },
   "works": [
+    {
+      "id": "yan_family_temple_stele_met",
+      "title_zh": "顏家廟碑",
+      "title_en": "Yan Family Temple Stele",
+      "script": "kaishu",
+      "artist": "顏真卿",
+      "inscription_date": "780",
+      "source_witness_date": "20th-century rubbing",
+      "source_object_type": "20th-century rubbing of a stele dated 780",
+      "institution": "The Metropolitan Museum of Art",
+      "accession": "1977.375.14a–d",
+      "source_page": "https://www.metmuseum.org/art/collection/search/64029?showOnly=openAccess",
+      "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/64029",
+      "license": "Public Domain / The Met Open Access (object page explicitly labels the image Public Domain)",
+      "rights_page": "https://www.metmuseum.org/policies/frequently-asked-questions-image-and-data-resources",
+      "attribution": "Yan Zhenqing, Yan Family Temple Stele, 20th-century rubbing of a stele dated 780, The Metropolitan Museum of Art, 1977.375.14a–d, Open Access Public Domain.",
+      "download_allowed": true,
+      "corpus_role": "primary_first_experiment_reference",
+      "confidence": "institutional_attribution_with_transmission_caveat",
+      "caveats": [
+        "The selected image is a 20th-century rubbing, not the original stele or an autograph sheet.",
+        "The Met identifies the work as Yan Zhenqing's and marks the image Public Domain/Open Access; download the image from the Met object page and retain the source record.",
+        "A National Palace Museum scholarly study discusses authenticity/transmission questions concerning the Yan Family Temple Stele. Treat this rubbing as a specific witness and do not assume every recut or rubbing is equivalent. See https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=4016."
+      ]
+    },
     {
       "id": "duobao_pagoda_stele",
       "title_zh": "多寶塔碑",
@@ -30,38 +55,15 @@
       "source_page": "https://asia-archive.si.edu/object/F1976.26/",
       "image_id": "FS-5763_04",
       "download_url": "https://ids.si.edu/ids/deliveryService?id=FS-5763_04&max=1200",
-      "license": "CC0 1.0 stated on the Smithsonian object page; verify the individual media record at retrieval.",
-      "rights_page": "https://asia-archive.si.edu/object/F1976.26/",
+      "license": "UNRESOLVED: the archived object page displays both CC0 1.0 and Usage Conditions Apply; current collection page also says Usage Conditions Apply. Do not download for repository redistribution until the individual media rights are clarified.",
+      "rights_page": "https://asia.si.edu/research/research-resources/image-services-and-permissions/",
       "attribution": "The Duobao Pagoda Stele in standard script, Freer Gallery of Art Collection, Smithsonian National Museum of Asian Art, F1976.26.",
-      "download_allowed": true,
-      "corpus_role": "core_starter",
+      "download_allowed": false,
+      "corpus_role": "alternate_reference_pending_media_rights_review",
       "confidence": "institutional_attribution",
       "caveats": [
-        "The downloadable image is a later rubbing, not the Tang original or an autograph sheet.",
-        "Smithsonian page states inscription date 752 and rubbing date 20th century."
-      ]
-    },
-    {
-      "id": "yan_family_temple_stele_met",
-      "title_zh": "顏家廟碑",
-      "title_en": "Yan Family Temple Stele",
-      "script": "kaishu",
-      "artist": "顏真卿",
-      "inscription_date": "780",
-      "source_object_type": "20th-century rubbing of a stele",
-      "institution": "The Metropolitan Museum of Art",
-      "accession": "1977.375.14a–d",
-      "source_page": "https://www.metmuseum.org/art/collection/search/64029?showOnly=openAccess",
-      "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/64029",
-      "license": "Public Domain / The Met Open Access",
-      "rights_page": "https://www.metmuseum.org/art/collection/search/64029?showOnly=openAccess",
-      "attribution": "Yan Zhenqing, Yan Family Temple Stele, 20th-century rubbing of a stele dated 780, The Metropolitan Museum of Art, 1977.375.14a–d, Open Access Public Domain.",
-      "download_allowed": true,
-      "corpus_role": "core_starter",
-      "confidence": "institutional_attribution_with_transmission_caveat",
-      "caveats": [
-        "A 20th-century rubbing, not the original stele.",
-        "A National Palace Museum scholarly study discusses authenticity/transmission questions concerning the Yan Family Temple Stele; keep this source as a distinct witness and do not assume all recut/rubbing witnesses are equivalent. See https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=4016."
+        "The inscription is dated 752; the available image is a 20th-century rubbing, not the Tang original or an autograph sheet.",
+        "The Smithsonian object page presents conflicting rights labels. The specific image must not be treated as cleared solely because one part of the archived page mentions CC0."
       ]
     },
     {
@@ -111,10 +113,11 @@
     }
   ],
   "next_data_requirements": [
-    "Acquire at least 5–10 distinct works or well-documented source witnesses before attempting serious model training.",
-    "Prefer full-work images or complete page sequences, not isolated cropped characters only.",
+    "Acquire the Met Open Access image for Yan Family Temple Stele and record its exact source URL, dimensions, file size, and SHA-256.",
+    "Keep the original image immutable; store crops and annotations as separate derived assets with parent-image references.",
     "Transcribe a representative subset at page, line, character and stroke levels with expert review.",
     "Create a held-out work/text set that is never used to construct the master profile.",
-    "Document source rights separately for every image and every derivative."
+    "Document source rights separately for every image and every derivative.",
+    "Acquire at least 5–10 distinct works or well-documented source witnesses before attempting serious model training."
   ]
 }
