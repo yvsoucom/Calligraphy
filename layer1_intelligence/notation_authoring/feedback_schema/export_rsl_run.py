@@ -95,11 +95,20 @@ def export_rsl_run(
             "RSL result lacks reference_descriptor; use a run created by the "
             "updated controller or provide the descriptor in the run JSON."
         )
-    asset_id = reference_asset_id or reference.get("asset_id")
+    reference_asset = reference.get("reference_asset", {})
+    if not isinstance(reference_asset, dict):
+        reference_asset = {}
+    asset_id = (
+        reference_asset_id
+        or reference.get("asset_id")
+        or reference_asset.get("asset_id")
+        or reference.get("manifest_id")
+    )
     immutable_hash = (
         reference_sha256
         or reference.get("immutable_sha256")
         or reference.get("sha256")
+        or reference_asset.get("sha256")
     )
     if not isinstance(asset_id, str) or not asset_id.strip():
         raise ValueError(
