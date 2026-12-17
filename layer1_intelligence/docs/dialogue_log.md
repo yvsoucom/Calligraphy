@@ -3795,3 +3795,65 @@ The code is a useful implementation foundation, not yet a complete bridge from t
 - The first vertical slice should use a small, fully inspectable sample (preferably one character and its source crop) before scaling to a whole work.
 
 No tests or CI runs were initiated for this follow-up inspection, in accordance with the current-stage decision above.
+
+
+## 2026-12-18 — RSL Defined as Recursive Self-Loop and Initial Implementation
+
+**Record type:** User clarification, architecture refinement, initial RSL implementation.
+
+### User clarification
+
+The user clarified that RSL means **Recursive Self-Loop**. It is the iterative process used to seek optimal results across the complete three-layer notation pipeline, not a one-off renderer optimization. The user asked to continue development and save this discussion.
+
+### RSL research cycle
+
+Layer 1 knowledge research and notation authoring → Layer 2 formal notation and machine-readable instance → Layer 3 detailed implementation instance and simulation → comparison with the original reference image → evidence-labelled feedback to Layer 1 → revised notation/knowledge/instance → repeat.
+
+The reference image is the fixed target for a run. A generated simulation must never become its own ground truth. Every iteration must retain hashes/identity for the source score, reference, detailed instance and simulation; comparison metrics; discrepancy findings; revision; and stopping reason.
+
+### RSL stopping and optimization principles
+
+- Define explicit similarity metrics and objective weights before optimizing.
+- Use structural/topological agreement, silhouette/occupied region, stroke placement/direction, proportion/spacing/negative space, and ink appearance only when the reference supports those measurements.
+- Do not use pixel similarity alone; it can reward superficial rendering resemblance while the notation is structurally wrong.
+- Omit unsupported metrics rather than treating missing evidence as zero.
+- Keep separate candidate tracks for Layer-1/Layer-2 notation changes and Layer-3 performer/profile/renderer changes, so an implementation tweak cannot silently rewrite domain knowledge.
+- Preserve the best candidate and complete iteration history.
+- Stop on target achievement, stagnation, repeated candidate/cycle, or iteration budget.
+- Machine-generated findings remain pending review before they modify verified Layer-1 knowledge.
+
+### Initial implementation committed
+
+- [IMPLEMENTED] Added `layer3_implementation/rsl/recursive_self_loop.py`: bounded callback-based RSL controller, deterministic content hashing, normalized metric validation, weighted objective score, best-candidate retention, stagnation detection, candidate-cycle detection, immutable-reference guard, and full iteration history.
+- [IMPLEMENTED] Added `layer3_implementation/rsl/README.md`: RSL loop, objectives, evidence rules, current integration boundary and stage policy.
+- [IMPLEMENTED] Added `layer1_intelligence/notation_authoring/feedback_schema/rsl_feedback.schema.json`: structured feedback contract with reference/candidate hashes, metrics, finding categories, evidence status, confidence and review status.
+- [IMPLEMENTED] Updated `layer2_notation/notation_system/notation.json` with a Layer-3 interpretation contract. Canonical character stroke events are at `systems[].characters[].stroke_plan.stroke_events[]`; Layer-3 geometry and device parameters remain outside Layer 2.
+- [IMPLEMENTED] Updated `layer2_notation/notation_system/schemas/cwsr-score.schema.json` to document the canonical stroke event path and mark the top-level character `stroke_events` field as deprecated compatibility data.
+
+### Important score-structure finding
+
+The current Li Bai Kaishu score stores the actual per-stroke records under `stroke_plan.stroke_events`, while each character also has an empty top-level `stroke_events` array. The schema's required character structure already centers on `stroke_plan`. The canonical contract is now explicit: Layer 3 must consume `stroke_plan.stroke_events`; it must not mistake the empty compatibility array for the actual stroke inventory. Existing score data was not rewritten in this step.
+
+### Existing simulation integration boundary
+
+The existing Layer-3 backend includes stroke physics, SVG ink rendering, stroke-family dispatch and character/page composition. However, the canonical CWSR score currently has verified primary-feature family/order for many characters but deliberately lacks verified character-specific paths/medians. A bridge must generate a separate detailed instance and mark any generated geometry as `procedural_generated`, never as source-observed or historically verified.
+
+### Commits
+
+- `45aace6c58e7f51f299b8fe0e6ff14f954a6f0d8` — initial RSL orchestration.
+- `609316d01559f3a45e288f44ad061c4d015a91c2` — RSL feedback schema.
+- `b38accb6d7a62c9577921e35fd5b752e72a80db2` — RSL architecture documentation.
+- `76cb757c4d12abdfeec36d6a7c44f04f28b0df0b` — Layer-2 to Layer-3 interpretation contract.
+- `ce723cad833009626dcb9aa069fa82c91d5343ad` — schema clarification of canonical stroke event path.
+
+### Next implementation sequence
+
+1. Add a Layer-3 compiler that reads the canonical nested CWSR score structure and emits a separate detailed implementation instance with source references and provenance.
+2. Connect that instance to reusable stroke physics and SVG rendering, initially using a controlled, explicitly procedural geometry profile where source paths are absent.
+3. Add reference-image registration/cropping and multilevel comparison. Keep metrics independent and confidence-labelled.
+4. Connect comparison findings to the Layer-1 feedback schema and RSL revision callback.
+5. Use one well-documented character crop for the first complete loop before expanding to the whole poem.
+
+### Stage policy
+
+No tests or CI runs were initiated. The current stage remains research/implementation-led, on `research/three-layer-agi`; do not modify `master`.
