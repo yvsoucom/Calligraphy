@@ -4533,3 +4533,38 @@ The document records the source register, extracted principles, application to �
 "AI self-learning" here means source-grounded research, structured knowledge acquisition, evidence-based hypothesis revision, and persistent project artifacts. It does not mean that the underlying ChatGPT model weights were retrained during this conversation. This entry does not claim that an autonomous crawler or a complete RSL run has been implemented or executed. No tests or CI were run for this research record.
 
 All work remains on `research/three-layer-agi`; `master` is untouched.
+
+## 2026-12-18 — Follow-up Self-Study Output for 床 in Li Bai's 《静夜思》
+
+**User request:** Continue the AI-led calligraphy learning and RSL work, show the output for the example, and save this discussion.
+
+### Additional source research
+
+1. GF 0023-2020, seven-stroke table, 床 row: https://jwc.hntou.edu.cn/yywz/zlxz/202403/P020240321636511685938.pdf. The row records 床 as seven strokes and feature-code sequence `4 1 3 1 2 3 4`, matching the score's family sequence 点、横、撇、横、竖、撇、点.
+2. Taiwan Ministry of Education, Dictionary of Chinese Character Variants, A01203 床: https://dict.variants.moe.edu.tw/dictView.jsp?educode=A01203. Its standard-form note says 「广」下作「木」，中豎不鉤，寫法參「木」字. This supports the standard component arrangement and central vertical form, not measured calligraphy proportions or a personal style.
+3. Wikimedia Commons, Regular-script-samples.svg: https://commons.wikimedia.org/wiki/File:Regular-script-samples.svg. This is a CC0 vector-tracing comparison of premodern Kaishu inscription samples associated with Ouyang Xun, Ouyang Tong, Yan Zhenqing, Liu Gongquan, and Zhao Mengfu. It is useful for broad script comparison, not a direct source for the poem or necessarily for the glyph 床.
+4. Jiangyou Li Bai Memorial Museum, 1980 Gao Shukai cursive-script 《静夜思》: https://lbjng.cn/cp/sh/20250714160333164877/. The museum catalogue confirms an exact-poem cursive object, but it is not Kaishu and its image reuse rights are not established. It is metadata for a separate cursive study only; the image was not acquired or reused.
+
+### Concrete output shown to the user
+
+The current Layer-2 score file is named `libai_jingyesi_kaishu_symbolic_score_v0.5.json`, while its internal `score_version` is `0.7.0`. The first character 床 has seven primary stroke events:
+
+`1 点 (code 4) → 2 横 (code 1) → 3 撇 (code 3) → 4 横 (code 1) → 5 竖 (code 2) → 6 撇 (code 3) → 7 点 (code 4)`.
+
+The Ministry of Education dictionary supports the standard form's 广-above-木 arrangement and specifies that 木's central vertical is not hooked. The semi-surrounding classification remains an analysis label rather than a direct quotation from that dictionary.
+
+The output explicitly preserves unknowns: stroke subtypes, brush entry/exit, pressure, speed, turns, lifts, ink state, measured component proportions, center of gravity, white-space balance, and glyph-specific geometry. Rhythm accent is editorial, not a historical fact.
+
+### New machine-readable artifact
+
+Added `layer1_intelligence/notation_system_develop/knowledge/self_study_li_bai_jingyesi_kaishu_char01_chuang_output.json`. It records the seven primary stroke events, source codes, dictionary-supported component note, provisional structure, editorial rhythm, unknown performance values, source register, and next learning questions.
+
+Updated the full study record `layer1_intelligence/notation_system_develop/knowledge/self_study_li_bai_jingyesi_kaishu_v1.md`, the knowledge README, and the RSL README to link the output and clarify that it is not a brush rendering.
+
+### RSL status
+
+No RSL similarity score or completed Layer-3 calligraphy render is claimed. The current procedural geometry seed has confidence 0.02, is generic stroke-family geometry, and is not character-conditioned; it must not be shown as a faithful rendering of 床. The whole-poem comparator remains blocked until a lawful, fixed, exact-text Kaishu reference and 20 character crop annotations are available. The newly located museum exact-poem object is cursive and cannot fill that Kaishu-reference requirement.
+
+### Status
+
+This follow-up adds source-backed learning and a structured output example, but no autonomous crawler, glyph-specific geometry provider, or actual RSL experiment was implemented or run. No tests or CI were run because this change is research data and documentation only. All changes remain on `research/three-layer-agi`; `master` is untouched.
