@@ -4159,3 +4159,65 @@ Updated the reference manifest with the new web-researched candidates, instituti
 ### Stage policy
 
 All work remains on research/three-layer-agi; do not modify master. No tests or CI were run.
+
+
+## 2026-12-18 — Human-Analogous Learning of Calligraphy: From Foundations to Imitation and Original Creation
+
+**Record type:** Curated discussion summary and accepted research direction.
+
+### User's insight
+
+The user observed that human calligraphy learners do not merely copy finished images. They first learn stroke types and sequences, character components, brush and ink handling (including pressure), then study and imitate famous works, and eventually create their own works. The user proposed that the Calligraphy system should follow an analogous process.
+
+### Discussion
+
+Agreed: this is a better learning model than starting with generic procedural geometry and optimizing visual similarity alone. The system should build foundational knowledge, learn performance principles, study specific masters, practise progressively, diagnose discrepancies, and transfer what it has learned into new compositions.
+
+The process is analogous at the level of curriculum and knowledge acquisition. It does not imply that a machine has human bodily experience or subjective aesthetic judgement.
+
+### Proposed learning progression
+
+1. **Foundational calligraphy literacy:** learn script conventions, stroke families and detailed types, stroke order/grouping, components, character structure, proportions, negative space, line/page composition, rhythm, and performance principles.
+2. **Brush and ink performance:** learn brush handling, 起笔/行笔/收笔, pressing/lifting, turns, speed, continuity, pressure, tip deformation, ink loading, water content, dry/wet effects, and texture. Static images alone cannot uniquely establish actual movement, pressure, or timing; use dynamic/instructional evidence where available and preserve uncertainty otherwise.
+3. **Famous-master study:** build separate exemplar knowledge for calligraphers and works, including recurring stroke habits, component construction, character structure, proportions, rhythm, composition, and observable/documented brush-ink effects.
+4. **Progressive imitation:** practise strokes, components/characters, character groups, phrases/lines, then complete works. Generate candidate performances from symbolic notation and knowledge, render them, and compare against fixed original exemplars.
+5. **Diagnosis and recursive correction:** route semantic/stroke/order findings to Layer 1 and Layer 2; route gesture, pressure, timing, geometry, and renderer findings to Layer 3. Machine findings remain proposals pending review.
+6. **Transfer and original creation:** apply learned principles to unseen characters and arbitrary text, distinguish general script knowledge from a master's style, create new scores and compositions, and generate multiple performances without merely pasting memorized glyph images.
+
+### Three-layer interpretation
+
+- **Layer 1:** general calligraphy knowledge, exemplar-specific knowledge, evidence/provenance, brush/ink knowledge, style descriptions, uncertainty, and review.
+- **Layer 2:** formal symbolic notation for stroke identity/type/order, components and structural relations, rhythm/performance intentions, and composition.
+- **Layer 3:** interpretation into detailed physical performance candidates, brush/ink parameters, geometry, simulation, and rendering.
+- **RSL:** recursive learning across all three layers, not renderer-only optimization.
+
+### Important knowledge separation
+
+Keep distinct scopes for general script knowledge, calligrapher/style knowledge, observations specific to one work, and performance/brush-ink models. Preserve unresolved hypotheses separately. A feature in one work must not silently become a universal rule for the whole script.
+
+### Initial curriculum for 《静夜思》 in Kaishu
+
+1. Establish foundational Kaishu knowledge and distinguish primary stroke classes from detailed calligraphic subtypes.
+2. Study 欧阳询《九成宮醴泉銘》 as the primary historical style exemplar and 颜真卿《多寶塔碑》 as a contrasting exemplar.
+3. Use a complete, rights-cleared 《静夜思》 image as the exact-text composition target; a modern copy is not a historical witness.
+4. Practise selected characters/components before all 20 poem character occurrences.
+5. Learn brush/ink performance from sources that support dynamic claims; do not infer exact pressure/timing from static images alone.
+6. Progress from character imitation to line/page composition, then create a new work from an independently authored score.
+
+### Decisions and status
+
+- [ACCEPTED] Adopt human-analogous staged learning as the research direction for Calligraphy.
+- [ACCEPTED] Learn general script knowledge separately from specific master's style.
+- [ACCEPTED] Treat brush and ink as essential learning topics, not decorative renderer parameters.
+- [ACCEPTED] Use progressive imitation as a curriculum, not a tracing-only workflow.
+- [ACCEPTED] Include transfer to unseen characters and original creation as a distinct capability goal.
+- [ACCEPTED] Preserve evidence, provenance, uncertainty, and review; static images do not prove dynamic brush behaviour.
+- [PROPOSED] Build a machine-readable exemplar/style knowledge schema and curriculum scheduler; these are not yet implemented.
+
+### Documentation added
+
+- layer1_intelligence/docs/human_analogous_calligraphy_learning.md — staged learning model, three-layer responsibility, style/knowledge separation, initial 《静夜思》 curriculum, and open research questions.
+
+### Stage policy
+
+Continue on research/three-layer-agi; do not modify master. No tests or CI were run.
