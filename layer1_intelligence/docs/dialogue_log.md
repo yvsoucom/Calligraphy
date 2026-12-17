@@ -4959,3 +4959,109 @@ These counts are the current score's expected counts and must themselves be chec
 - [NOT YET IMPLEMENTED] No stroke sequence, component decomposition, score JSON, SVG, notation grammar, or validator was changed by this discussion.
 - [OPEN] For each character, document the component tree first, derive the candidate event order second, and verify the complete sequence and stroke count against an authoritative standard before updating the Layer-2 candidate score and regenerating the SVG.
 - All work remains on `research/three-layer-agi`; `master` is untouched.
+
+
+## 2026-12-18 — Complete the Missing Stroke Sequences and Full-Poem SVG for Li Bai's 《静夜思》
+
+**Record type:** Source cross-check, score data update, SVG regeneration, and validation.  
+**Branch:** `research/three-layer-agi`
+
+### User request
+
+The user approved deriving the three previously missing character sequences — 疑、霜、望 — from component structures and conventional ordering rules, requested a full-poem calligraphy SVG, and asked that the discussion and work be saved.
+
+### Method
+
+The work followed the agreed character-record organization:
+
+1. **Structure first:** record component decomposition, component relations, and each component's ordered stroke-event membership.
+2. **Exact whole-character sequence second:** record the complete ordered stroke events independently, with stable event IDs and stroke-family labels.
+3. **Consistency check:** verify that each component's event references resolve, cover the character's complete event set, and preserve the relative order of that component's strokes in the global sequence.
+
+General rules such as left-to-right and top-to-bottom were used to understand and organize the component structure, but were not treated as sufficient proof of exact order. The completed sequences were cross-checked against published stroke-order references.
+
+### Transcribed sequences
+
+**疑 — 14 strokes**
+
+- Component analysis: 匕 (left upper), 矢 (upper middle), 疋 (lower/right); this decomposition and event assignment remain provisional pending visual/domain review.
+- Component event groups: strokes 1–2; 3–7; 8–14.
+- Whole-character sequence:
+  撇 → 竖弯钩 → 撇 → 横 → 横 → 撇 → 点 → 横撇/横钩 → 点 → 横撇/横钩 → 竖 → 横 → 撇 → 捺.
+- Cross-check references:
+  - Ministry of Education, Taiwan, 國語小字典 — 疑 (14-stroke count and dictionary entry): https://dict.mini.moe.edu.tw/SearchIndex/word_detail?breadcrumbs=Search_%E7%96%91_one&dictSearchField=%E7%96%91&wordID=D0000218
+  - 组词典, 疑 stroke order: https://www.zcdian.com/bishun/ph3nzx.html
+  - 笔顺字典, 疑: https://bishun.18dao.net/zh-hans/hanzi/%E7%96%91
+
+**霜 — 17 strokes**
+
+- Component analysis: 雨 (upper, strokes 1–8) and 相 (lower, strokes 9–17).
+- Whole-character sequence:
+  横 → 点 → 横钩 → 竖 → 点 → 点 → 点 → 点 → 横 → 竖 → 撇 → 点 → 竖 → 横折 → 横 → 横 → 横.
+- Cross-check references:
+  - Taiwan Ministry of Education, 國字標準字體筆順學習網 — 霜 (17-stroke entry): https://stroke-order.learningweb.moe.edu.tw/dictMean.jsp?ID=38684&la=0
+  - 新华字典 online, 霜: https://www.shubang.net/zidian/zi/%E9%9C%9C
+  - HanziPi, 霜 stroke-order code: https://www.hanzipi.com/%E9%9C%9C.html
+
+**望 — 11 strokes**
+
+- Component analysis: 亡 (upper, strokes 1–3), 月 (middle, strokes 4–7), 王 (lower, strokes 8–11).
+- Whole-character sequence:
+  点 → 横 → 竖折 → 撇 → 横折钩 → 横 → 横 → 横 → 横 → 竖 → 横.
+- Standard sequence code cross-check: 4 1 5 3 5 1 1 1 1 2 1.
+- Cross-check references:
+  - Taiwan Ministry of Education, 國字標準字體筆順學習網 — 望: https://stroke-order.learningweb.moe.edu.tw/dictView.jsp?ID=26395&la=0&q=1
+  - GF 0023—2020 / earlier standard sequence-table reproduction: https://downloads.freemdict.com/100G_Super_Big_Collection/%E4%B8%AD%E5%8D%8E%E6%96%87%E5%8C%96%E5%B7%A5%E5%85%B7%E4%B9%A6/%E6%B1%89%E8%AF%AD%E8%AF%AD%E6%B3%95/%E7%8E%B0%E4%BB%A3%E6%B1%89%E8%AF%AD%E9%80%9A%E7%94%A8%E5%AD%97%E7%AC%94%E9%A1%BA%E8%A7%84%E8%8C%83.pdf
+  - HanziPi, 望 stroke-order code: https://www.hanzipi.com/%E6%9C%9B.html
+
+### Important notation and evidence qualifications
+
+- The five GF 0023—2020 primary feature codes represent 横=1、竖=2、撇=3、点=4、折=5. Compound forms are retained as named variants where the references identify them.
+- 捺 in 疑 is retained as its own named stroke family; it is not incorrectly forced into one of the five primary feature codes. Its feature code is null pending a separately defined subordinate-feature mapping.
+- For 疑, the references use the combined name 横撇/横钩 for the two relevant folded strokes. The score preserves that ambiguity rather than asserting a more specific subtype.
+- For 霜, the third stroke is recorded as 横钩. Detailed subordinate stroke taxonomy still needs review against the project's final symbol registry.
+- The sequences are standard-character teaching references, not reconstructions of Li Bai's handwriting or a claim about every historical calligrapher.
+- The component decomposition/event membership for these three complex characters is a useful working analysis, not a final paleographic or calligraphic structural judgment.
+- Stroke-family transcription does not provide full brush-path geometry, entry/exit, pressure, speed, turns, lifts, ink behavior, or authentic brushwork.
+
+### Files updated
+
+1. `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json`
+   - Added the three missing stroke sequences and per-stroke event records.
+   - Added component event membership and internal order for 疑、霜、望.
+   - Added source URLs, evidence notes, and explicit subtype limitations.
+   - Set the pending character-sequence count to zero for the 17 unique character types in the 20-character poem.
+2. `layer2_notation/notation_instance/scores/libai_jingyesi_kaishu_full_poem_score_sheet.svg`
+   - Replaced the three pending sequence cards with the transcribed stroke sequences.
+   - Updated metadata and status text to report all 17 unique character types as having a primary sequence.
+   - Kept the font-based character glyphs and explicitly retained the notice that this is a symbolic score sheet, not genuine brushwork.
+
+### Validation
+
+- [CHECKED] JSON parses successfully.
+- [CHECKED] The score contains 17 unique character types and 20 character occurrences.
+- [CHECKED] 疑、霜、望 contain 14, 17, and 11 stroke events respectively.
+- [CHECKED] Event IDs use the correct global character index and sequential stroke index.
+- [CHECKED] Every component event reference resolves to a defined stroke event.
+- [CHECKED] Component event memberships cover all stroke events for each of the three characters.
+- [CHECKED] No character remains marked as having an untranscribed stroke sequence.
+- [CHECKED] SVG contains the three completed character groups and no remaining pending-sequence labels.
+- [NOT CLAIMED] No brush-path rendering, historical handwriting reconstruction, or human calligraphy review has been performed.
+
+### Commits
+
+- Score sequence transcription: `8d612951b499c5ddb3ed660dc0f5dbe88bf8083f`
+- Stroke event ID correction: `9de65cd8cc6ea54c50b9bb561dab4f24f6542491`
+- Stroke subtype wording refinement: `b6b2e7f9ecbe9dde6a9179c057e9b6ad992fd962`
+- SVG sequence update: `2cbb5f082dfb8e8b2cae9b3cf1d786080e36bd39`
+- SVG metadata/status correction: `773f673cf3f7f2d1d3c56849bd5a0223fe2d299c`
+- SVG compound-stroke wording refinement: `98bdedb1b86b11f0e6e577f4c664390bbd0679b7`
+
+### Remaining work
+
+- Review the component decompositions and event membership visually against authoritative standard glyphs and selected Kaishu exemplars.
+- Normalize compound-stroke subtype labels and feature-code mapping in the CWSR symbol registry.
+- Extend the same structure-first/global-sequence representation to all character records, not only these three.
+- Develop a Layer-3 stroke-based Kaishu renderer only after the required brush-motion knowledge and source geometry are available.
+
+All changes remain on `research/three-layer-agi`; `master` is untouched.
