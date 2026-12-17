@@ -72,10 +72,10 @@
 <text x="929" y="368" font-family="sans-serif" font-size="16" fill="#928775">06</text>
 <text x="1085" y="472" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">疑</text>
 <text x="1085" y="515" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：匕 / 矢 / 疋</text>
-<text x="1085" y="549" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：撇 · 竖弯钩 · 撇 · 横 · 横 · 撇 · 点 · 横撇 · 点 · 横撇 · 竖 · 横 · 撇 · 捺</text>
+<text x="1085" y="549" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：撇 · 竖弯钩 · 撇 · 横 · 横 · 撇 · 点 · 横撇/横钩 · 点 · 横撇/横钩 · 竖 · 横 · 撇 · 捺</text>
 <text x="1085" y="580" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已核对 · 14画</text>
 <text x="1085" y="604" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件事件顺序已记录；结构待目视复核</text>
-<title>疑：撇 · 竖弯钩 · 撇 · 横 · 横 · 撇 · 点 · 横撇 · 点 · 横撇 · 竖 · 横 · 撇 · 捺；部件：匕 / 矢 / 疋</title>
+<title>疑：撇 · 竖弯钩 · 撇 · 横 · 横 · 撇 · 点 · 横撇/横钩 · 点 · 横撇/横钩 · 竖 · 横 · 撇 · 捺；部件：匕 / 矢 / 疋</title>
 </g>
 <g id="character-7" data-character="是" data-index="7" data-stroke-order="竖,折,横,横,横,竖,横,撇,点" data-stroke-status="transcribed_primary_sequence">
 <rect x="907" y="685" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
@@ -107,15 +107,15 @@
 <text x="1085" y="1654" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
 <title>上：竖 · 横 · 横；部件：上</title>
 </g>
-<g id="character-10" data-character="霜" data-index="10" data-stroke-order="横,点,横折,竖,点,点,点,点,横,竖,撇,点,竖,横折,横,横,横" data-stroke-status="sequence_cross_checked">
+<g id="character-10" data-character="霜" data-index="10" data-stroke-order="横,点,横钩,竖,点,点,点,点,横,竖,撇,点,竖,横折,横,横,横" data-stroke-status="sequence_cross_checked">
 <rect x="907" y="1735" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
 <text x="929" y="1768" font-family="sans-serif" font-size="16" fill="#928775">10</text>
 <text x="1085" y="1872" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">霜</text>
 <text x="1085" y="1915" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：雨 / 相</text>
-<text x="1085" y="1949" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：横 · 点 · 横折 · 竖 · 点 · 点 · 点 · 点 · 横 · 竖 · 撇 · 点 · 竖 · 横折 · 横 · 横 · 横</text>
+<text x="1085" y="1949" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：横 · 点 · 横钩 · 竖 · 点 · 点 · 点 · 点 · 横 · 竖 · 撇 · 点 · 竖 · 横折 · 横 · 横 · 横</text>
 <text x="1085" y="1980" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已核对 · 17画</text>
 <text x="1085" y="2004" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件事件顺序已记录；结构待目视复核</text>
-<title>霜：横 · 点 · 横折 · 竖 · 点 · 点 · 点 · 点 · 横 · 竖 · 撇 · 点 · 竖 · 横折 · 横 · 横 · 横；部件：雨 / 相</title>
+<title>霜：横 · 点 · 横钩 · 竖 · 点 · 点 · 点 · 点 · 横 · 竖 · 撇 · 点 · 竖 · 横折 · 横 · 横 · 横；部件：雨 / 相</title>
 </g>
 <text x="1085" y="2120" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="30" fill="#4d463d">。</text>
 </g>
