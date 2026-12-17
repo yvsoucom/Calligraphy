@@ -93,3 +93,19 @@ For curriculum integration, the reviewer must additionally add explicit
 `curriculum_weakness_signals` values that exist in the active curriculum and
 set top-level `review_status` to `accepted`. Use the Layer-1 adapter only
 after that review step.
+
+
+## Independent learning case study: Li Bai's 《静夜思》
+
+Layer 1's source-grounded Kaishu study is recorded in
+`layer1_intelligence/notation_system_develop/knowledge/self_study_li_bai_jingyesi_kaishu_v1.md`.
+It synthesizes institutional and university sources, applies the principles to the
+current 20-character score, and records the RSL experiment protocol and blockers.
+
+The current whole-poem RSL experiment is **blocked pending a lawful fixed reference**:
+the reference manifest has no locally acquired immutable image, SHA-256, or character
+crop boxes. The currently listed exact-poem candidate has unresolved reuse rights.
+Do not report similarity metrics or treat procedural seed geometry as a completed
+calligraphy reconstruction. The comparator's geometric metrics are not judgments of
+historical authenticity or artistic quality. See the study record for the required
+reference acquisition, annotation, feedback review, and candidate-revision sequence.
