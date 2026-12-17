@@ -4221,3 +4221,57 @@ Keep distinct scopes for general script knowledge, calligrapher/style knowledge,
 ### Stage policy
 
 Continue on research/three-layer-agi; do not modify master. No tests or CI were run.
+
+
+## 2026-12-18 — Implementing Exemplar Knowledge, Brush/Ink Evidence, and the First Kaishu Curriculum
+
+**Record type:** User-authorized implementation and discussion preservation.
+
+### User instruction
+
+The user approved proceeding with the next implementation steps from the human-analogous calligraphy learning discussion and explicitly asked to save this discussion.
+
+### Design decisions
+
+- Layer-1 knowledge must distinguish general script knowledge, calligrapher/style knowledge, work-specific observations, performance models, and unresolved hypotheses.
+- Each claim must carry evidence status, provenance, scope limits, confidence, alternative interpretations where relevant, and review state.
+- Brush/ink knowledge must distinguish static visual outcomes from dynamic video, instructional demonstrations, written instruction, measurements, and model hypotheses.
+- Static images alone must not support definitive claims about pressure, speed, timing, or actual brush movement.
+- Curriculum exercises progress from foundational stroke literacy through transitions, characters, character groups, lines, whole pages, transfer to unseen text, and original creation.
+- Exercise completion requires evidence and human review; the curriculum must be able to remain blocked when source rights, attribution, crop alignment, or dynamic evidence is missing.
+- Ouyang Xun《九成宫醴泉铭》 remains the primary historical Kaishu style target; Yan Zhenqing《多宝塔碑》 is the contrasting target; Tian Yingzhang's complete《静夜思》 remains only a provisional exact-text composition reference pending rights clearance.
+- No source images, crop coordinates, brush parameters, or comparison scores are fabricated.
+
+### Files added
+
+1. `layer1_intelligence/notation_authoring/knowledge_records/schemas/exemplar-style-knowledge.schema.json`
+   - Evidence-scoped schema for the five knowledge scopes and provenance-aware claims.
+2. `layer1_intelligence/notation_authoring/knowledge_records/schemas/brush-ink-knowledge.schema.json`
+   - Schema for brush/ink observations, including evidence mode, temporal resolution, limitations, and review.
+3. `layer1_intelligence/notation_authoring/knowledge_records/schemas/calligraphy-exercise.schema.json`
+   - Schema for progressive exercises, prerequisites, assessment criteria, weakness signals, and completion policy.
+4. `layer1_intelligence/notation_authoring/reference_resources/kaishu_exemplar_catalogue.json`
+   - Initial catalogue for Ouyang Xun, Yan Zhenqing, and the provisional Tian Yingzhang whole-poem reference, with explicit rights status and permitted claim scope.
+5. `layer1_intelligence/notation_authoring/curricula/kaishu_jingyesi_foundation_v0.1.json`
+   - Initial six-stage Kaishu curriculum. Exemplar observation, imitation, and whole-page comparison are blocked until their evidence prerequisites are satisfied.
+
+### Current status and limitations
+
+- The schemas and seed catalogue/curriculum are proposed implementation artifacts, not yet validated by a schema validator or integrated into a runtime curriculum scheduler.
+- The first stroke-literacy exercise is ready because the existing GF 0023-2020 primary-family knowledge record is available; detailed subtype knowledge remains incomplete.
+- Ouyang/Yan exemplar observation remains blocked until lawful local source assets, attribution, hashes, and character locators are established.
+- Brush/ink dynamic learning remains evidence-dependent; no dynamic execution claim was added.
+- The complete-poem exercise remains blocked pending rights clearance and a fixed immutable reference.
+- No tests or CI were run, as required by the current stage policy.
+
+### Next implementation steps
+
+- Add concrete exemplar knowledge records only after reviewing identifiable source passages/images and recording evidence locators.
+- Add source-backed brush/ink records from instructional sources that support the claims.
+- Build a curriculum selector that chooses exercises from prerequisite status, unresolved hypotheses, and observed weakness signals.
+- Connect the curriculum to Layer-2 score instances and Layer-3 RSL artifacts without collapsing symbolic notation into geometry.
+- Preserve the original reference and evidence chain before running any actual imitation comparison.
+
+### Branch policy
+
+All changes remain on `research/three-layer-agi`; `master` is untouched. No tests or CI were run.
