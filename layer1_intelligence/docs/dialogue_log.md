@@ -4009,3 +4009,53 @@ No reference-image comparison, backend execution, tests, or CI were run in this 
 ### Stage policy
 
 Continue on `research/three-layer-agi`; do not modify `master`. No tests or CI runs are part of this research-stage increment.
+
+
+## 2026-12-18 — Extend Reference Comparison and Candidate Generation to the Entire Poem
+
+**User request:** Continue the reference-alignment and multilevel comparison work for all of Li Bai's 《静夜思》 and save this discussion.
+
+### Scope and source-score review
+
+The current Layer-2 Kaishu score contains 20 poem character instances across four lines. Repeated characters are represented as separate occurrences and receive separate crop slots. The title character 静 is not part of the poem body. The score has primary stroke-family event labels for most poem characters; the event families for 疑、霜、望 remain unresolved in the source score. These events were not guessed or silently filled.
+
+### Generated whole-poem candidate batch
+
+- `layer3_implementation/rsl/generated/libai_jingyesi_whole_poem_candidate_batch.json`
+- Includes all 20 character occurrences and their source event order.
+- For known primary stroke families, generic procedural seed paths are emitted with `procedural_generated` provenance and confidence 0.02.
+- Events without a known supported family remain `unresolved_geometry`.
+- The output is explicitly labelled a procedural bootstrap candidate, not a glyph-specific reconstruction.
+
+### Reference comparison framework
+
+- `layer3_implementation/rsl/reference_comparison/libai_jingyesi_reference_manifest.json`
+- `layer3_implementation/rsl/reference_comparison/compare_poem.py`
+- `layer3_implementation/rsl/reference_comparison/README.md`
+
+The manifest defines one immutable original reference asset and 20 per-occurrence character crop slots. The comparison runner implements foreground extraction, crop registration using translation plus uniform scaling, and similarity measures: silhouette IoU, symmetric Chamfer similarity, and horizontal/vertical projection similarity. It emits whole-work, line-aggregate, and character-level metrics. Component/stroke-level scores are deliberately omitted until trustworthy segmentation and correspondence data exist.
+
+### Current result status and blockers
+
+No fixed original Kaishu reference image was selected or present in the available project context. Consequently, the reference manifest remains explicitly blocked: reference asset and crop boxes are null, and no similarity score is fabricated. The generated geometry is only a generic family seed and is not visually validated. A reference image and per-character crop boxes are still required before the comparison runner can produce real scores. A complete character-specific rendering is not claimed.
+
+### Architecture and evidence rules reaffirmed
+
+1. Layer 1 owns human-understandable stroke semantics/order and evidence; no manual geometry tracing is required.
+2. Layer 2 retains the symbolic score and unresolved source events.
+3. Layer 3 creates a separate candidate implementation instance; procedural geometry is labelled and low-confidence.
+4. The original reference remains immutable. Generated output is never ground truth.
+5. Machine comparison findings remain pending human review. Missing component/stroke correspondence is omitted rather than guessed.
+
+### Commits
+
+- `a5ed3b97320232a944354f358a20317887466ba9` — whole-poem candidate batch.
+- `3015fa98979ca6f8862af16a29597e8ec7ff047a` — initial reference manifest.
+- `1d8de439b458b3d281cba547d126a89cd1544f5e` — comparison runner.
+- `a0117386336805ba743363465c25cd7279d36801` — manifest aligned to runner.
+- `20879c303d51910854e642135189a2948b02a786` — comparison workflow documentation.
+- The line-aggregation refinement is recorded in the subsequent comparator update commit.
+
+### Stage policy
+
+All changes are on `research/three-layer-agi`; `master` is untouched. No tests or CI were run in this research-stage increment.
