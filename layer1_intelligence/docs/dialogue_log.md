@@ -4692,3 +4692,90 @@ This is an illustrative proposal, not a finalized schema. The canonical notation
 - [OPEN] Test the design against simple characters, nested components, semi-enclosed characters, and connected 行書/草書 examples before freezing the grammar.
 
 All work remains on `research/three-layer-agi`; `master` is untouched.
+
+
+## 2026-12-18 — Research: Component-Internal Stroke Order and Whole-Character Sequence
+
+**Record type:** Web research, notation-design clarification, and discussion record.  
+**Branch:** `research/three-layer-agi`
+
+### User question
+
+The user asked whether human calligraphy is written through components as sequences, and whether that means the internal stroke sequence of each component is determined. The user requested that the research and discussion be saved.
+
+### Research sources
+
+1. **Taiwan Ministry of Education, Learning Program for Stroke Order of Chinese Characters — Basic Rules of Stroke Order**  
+   https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=0  
+   The official educational reference states that Chinese characters combine strokes and components, and presents 17 rules. These include left-to-right and top-to-bottom ordering, enclosure-before-content, bottom enclosure strokes last, special ordering for 辶 and 廴, and center components before symmetrical side components.
+
+2. **Taiwan Ministry of Education — Frequently Asked Questions, Q3/Q6/Q7**  
+   https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=47&la=1  
+   Explains the 17 rules and gives examples such as 學、樂、變, where the middle component precedes symmetrical side components, and 母, where the crossing middle horizontal is written last.
+
+3. **GF 0023—2020, 通用规范汉字笔顺规范**, issued by China's Ministry of Education and National Language Commission  
+   https://jw.beijing.gov.cn/language/bzgf/202105/P020210512414220837538.pdf  
+   Defines 笔顺 as the order and direction of strokes in writing a character; defines 汉字部件 as a stroke-formed unit capable of combining to form characters; and distinguishes component structure from stroke sequence. The standard gives complete character stroke sequences for 8,105 standard characters.
+
+4. **Wenlin Institute, Stroking Characters**  
+   https://guide.wenlininstitute.org/wenlin4.3/Stroking_Characters  
+   Explains that component stroke orders are generally preserved, while noting special cases such as 辶 and 廴 being written last and cases where general rules conflict.
+
+5. **A Review of Stroke Order in Hanzi Handwriting**  
+   https://www.researchgate.net/publication/269092670_A_review_of_stroke_order_in_hanzi_handwriting  
+   Discusses three complementary instructional representations: component method, whole-character stroke method, and numbered stroke sequence.
+
+6. **The Chinese Writing System in Asia: An Interdisciplinary Perspective**, chapter on calligraphy  
+   https://dokumen.pub/the-chinese-writing-system-in-asia-an-interdisciplinary-perspective-9781138907317-1138907316-9781138907324-1138907324-d-8767313.html  
+   Explains that stroke order is particularly consequential in running and cursive scripts because strokes may connect and groups of strokes may be written in one continuous brush movement.
+
+### Findings
+
+- [SUPPORTED] Components are meaningful structural units composed of strokes. Component structure and stroke order are related but are not identical concepts.
+- [SUPPORTED] A component has an internally organized stroke sequence. For conventional standard writing, this sequence is generally determined by established stroke-order conventions and character-specific standard references.
+- [SUPPORTED] Whole-character order is not always obtained by concatenating complete component sequences in visual reading order. The global sequence may interleave component strokes or defer a component/stroke.
+- [SUPPORTED] Examples include enclosure structures, where the outer frame begins before the contents but the bottom closure is written after the contents; 辶 and 廴, which are usually written last; and symmetrical structures such as 學 and 樂, where the central component is written before the side components.
+- [SUPPORTED] General rules are not sufficient to determine every character's exact sequence. The exact standard character sequence should be consulted where available.
+- [SUPPORTED] In 行書 and 草書, conventional stroke events may be abbreviated, linked, or executed continuously. A logical component boundary does not necessarily imply a brush lift or a separate physical movement.
+- [QUALIFICATION] The sources above establish general rules and standard-writing practice. They do not establish one universal, immutable sequence for every historical calligrapher, exemplar, script, or personal writing tradition. For a specific calligraphic work, the witnessed form and its own execution conventions remain important evidence.
+
+### Design conclusion for the Calligraphy notation
+
+- [RECOMMENDED] Retain a hierarchical component tree with component brackets. Each component records its own internal ordered stroke-event references.
+- [RECOMMENDED] Also retain one explicit whole-character execution sequence that references all stroke events in their actual order.
+- [RECOMMENDED] Do not derive the whole-character sequence by simply concatenating the component lists. The global order must be independently authored or verified against a standard sequence or a specific calligraphic witness.
+- [RECOMMENDED] Allow the global sequence to interleave strokes from different components and to represent enclosure completion, deferred components, central-first ordering, and other exceptions.
+- [RECOMMENDED] Keep component identity, component structural relation, component-internal order, whole-character order, and brush-movement continuity as separate fields/relations.
+- [RECOMMENDED] Distinguish standard 楷書 ordering from script- and exemplar-specific ordering in 行書、草書、隶书、篆书. Do not automatically transfer a regular-script component sequence to another script.
+- [RECOMMENDED] For connected scripts, represent logical stroke events and physical brush-motion groups separately. A continuous movement may cross a component boundary.
+
+### Illustrative conceptual model
+
+```text
+Character
+├── Component A
+│   └── internal stroke order: A1 → A2 → A3
+├── Component B
+│   └── internal stroke order: B1 → B2
+└── Component C
+    └── internal stroke order: C1 → C2
+
+Whole-character execution order:
+A1 → B1 → A2 → C1 → B2 → A3 → C2
+```
+
+This is a capability illustration, not a claim that the sample order belongs to a particular Chinese character. It shows why the component tree and the whole-character sequence must be represented independently.
+
+### Implication for the previous component-bracket proposal
+
+The earlier bracket proposal remains useful, but its example must not imply that every component is completed as one uninterrupted block. The 床 example is a simple case to validate against the selected standard character sequence; more complex enclosure, 辶/廴, and center-first characters must be included before the grammar is finalized.
+
+### Status
+
+- [ACCEPTED DESIGN DIRECTION] Model component-internal stroke order and whole-character execution order separately.
+- [RECOMMENDED] Component brackets should contain internal ordered stroke references, while the character also carries a global ordered event list.
+- [NOT YET IMPLEMENTED] No canonical notation grammar, symbol registry, score schema, renderer, or validator was changed in this research discussion.
+- [OPEN] Validate the model against representative simple, left-right, top-bottom, enclosing, semi-enclosing, center-first, and connected-script characters.
+- [OPEN] Inspect the current notation schema and existing score instances before finalizing field names, bracket symbols, and migration policy.
+
+All work remains on `research/three-layer-agi`; `master` is untouched.
