@@ -116,3 +116,10 @@ The first-character research output is
 It is suitable as a source-grounded Layer-1 input for a future candidate revision,
 but it contains no glyph-specific geometry. Do not pass its symbolic sequence to
 a renderer as if it were a completed stroke trajectory.
+
+ 
+The first source-grounded Layer-2 candidate is
+`layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json`.
+It adds dictionary-supported component-form evidence for 床 while preserving
+unknown brush and geometry fields. It is a pending-review score candidate, not
+a simulated RSL result.
