@@ -60,3 +60,36 @@ Geometry is supplied through a provider:
 - If the provider returns no geometry, the event remains unresolved and is not rendered.
 
 The implementation-instance schema is at schemas/implementation-instance.schema.json. The feedback contract remains in Layer 1 at notation_authoring/feedback_schema/rsl_feedback.schema.json.
+
+## Export controller history as Layer-1 feedback
+
+The controller result now includes the reference descriptor and a canonical
+hash of each detailed implementation instance. Export each iteration into a
+separate Layer-1 feedback JSON record:
+
+```bash
+python layer1_intelligence/notation_authoring/feedback_schema/export_rsl_run.py \
+  --run path/to/rsl-run.json \
+  --output-dir path/to/layer1-feedback \
+  --reference-asset-id your-immutable-reference-id \
+  --reference-sha256 ACTUAL_REFERENCE_IMAGE_SHA256
+```
+
+The reference SHA-256 must identify the actual immutable source image. The
+controller's hash of the reference descriptor is not an image hash and must
+not be substituted. The asset ID and SHA-256 may instead be included in the
+controller's `reference_descriptor`.
+
+The exporter preserves the iteration metrics and score/implementation/
+simulation hashes. Discrepancies without explicit supported classification are
+exported as `unclassified_machine_finding`, `unspecified` scope, and
+`unresolved` evidence. Every record starts with
+`machine_generated_pending_review`. The exporter deliberately does not
+assign curriculum weakness signals.
+
+A reviewer must inspect the source comparison, assign supported finding type,
+scope, and evidence status, and only then set the appropriate review state.
+For curriculum integration, the reviewer must additionally add explicit
+`curriculum_weakness_signals` values that exist in the active curriculum and
+set top-level `review_status` to `accepted`. Use the Layer-1 adapter only
+after that review step.
