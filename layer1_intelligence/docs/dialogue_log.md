@@ -4460,3 +4460,76 @@ This is a research direction and design principle, not a claim that autonomous s
 ### Status
 
 Discussion recorded. No implementation, source crawl, or validation run is claimed by this entry. All work remains on research/three-layer-agi; master is untouched.
+
+
+## 2026-12-18 — AI-Led Kaishu Self-Study of Li Bai's 《静夜思》 and RSL Learning Loop
+
+**Record type:** Source-grounded research study, project-state analysis, and agreed next-step direction.
+
+### User direction
+
+The user asked the AI to learn calligraphy independently, use Li Bai's 《静夜思》 as the concrete example, apply the Recursive Self-Loop (RSL) project, and save this discussion.
+
+### Sources independently studied
+
+The AI consulted and compared the following public institutional/academic resources:
+
+1. Asian Art Museum, "An Introduction to Chinese Calligraphy": https://education.asianart.org/resources/an-introduction-to-chinese-calligraphy/
+2. The Metropolitan Museum of Art, Dawn Delbanco, "Chinese Calligraphy": https://www.metmuseum.org/zh/essays/chinese-calligraphy
+3. Columbia University, Asia for Educators, "Chinese Calligraphy": https://afe.easia.columbia.edu/special/china_1000bce_calligraphy.htm
+4. Smithsonian National Museum of Asian Art, "Two Poems by Li Bai in cursive script": https://asia-archive.si.edu/object/F1987.1/
+
+The study extracted general principles concerning the distinction between script and personal style, Kaishu's clearly articulated strokes, character balance and proportion, stroke order, vertical-column reading conventions, brush/ink dynamics, and rhythm. It also noted that the Smithsonian object is Dong Qichang's cursive handscroll containing two Li Bai poems, not 《静夜思》 and not Kaishu; it is therefore not a valid target image for this whole-poem Kaishu experiment.
+
+### Learning applied to 《静夜思》
+
+- The current Layer-2 score is `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json`.
+- It represents the current 20-character simplified-text variant in four five-character verse units. The exact text edition remains pending selection.
+- The score records primary stroke-feature sequences and GF 0023-2020 source references, but does not claim that primary feature families fully specify calligraphic subtypes or brush execution.
+- The first character 床 is recorded as seven strokes with primary family sequence 点、横、撇、横、竖、撇、点. Its semi-surrounding 广/木 component description remains provisional; component proportions, exact white-space relations, and dynamic brush execution remain unverified.
+- The RSL comparison README reports unresolved primary-family events for 疑、霜、望. These must remain unresolved until verified; the learner must not guess missing stroke labels.
+- Rhythm, accent, dynamics, expressive arc, and the four-column teaching layout are editorial choices unless separately supported by an identified historical witness.
+
+### RSL project-state analysis
+
+Existing relevant components:
+- `layer3_implementation/rsl/recursive_self_loop.py`
+- `layer3_implementation/rsl/cwsr_simulator.py`
+- `layer3_implementation/rsl/reference_comparison/compare_poem.py`
+- `layer3_implementation/rsl/reference_comparison/libai_jingyesi_reference_manifest.json`
+- Layer-1 RSL feedback exporter and curriculum adapter.
+
+The controller already supports a bounded callback-driven loop: compile/simulate, compare to a fixed reference, produce evidence-labelled feedback, revise a candidate, detect stagnation/cycles, and preserve the best iteration.
+
+Important blockers:
+- The poem reference manifest has no locally acquired immutable image, no verified image hash, and no character crop boxes. No meaningful comparison metrics can therefore be claimed yet.
+- The listed exact-poem image candidate is attributed by its hosting page to Tian Yingzhang, but rights remain unresolved. It must not be committed or redistributed without permission or a suitable license.
+- The current generated geometry batch is a low-confidence procedural seed, not a glyph-specific calligraphy reconstruction.
+- The comparator currently supports geometric page/character measures. It does not establish historical authenticity, artistic quality, or brush action.
+- Component/stroke comparison must remain omitted until trustworthy segmentation and correspondence exist.
+- The RSL controller orchestrates callbacks; it does not itself perform source discovery, author improved notation, or determine whether machine findings are true.
+
+### Agreed research and engineering direction
+
+1. Layer 1 should independently discover reputable sources, assess provenance and rights, extract source-located claims, compare sources, preserve disagreement/uncertainty, and formulate new research questions.
+2. Layer 1 should distinguish general Kaishu knowledge, exemplar-specific style, editorial composition choices, and Layer-3 simulation inferences.
+3. Resolve the poem's text edition and verify missing stroke-family cases against suitable standards and references.
+4. Select a lawful exact-text Kaishu reference, acquire it immutably, record source/rights/hash, and annotate all 20 character crops and line groups.
+5. Run a baseline rendering and reference comparison. Keep procedural geometry explicitly labelled as procedural.
+6. Export RSL findings as pending feedback. Classify each finding as knowledge, notation, geometry, rendering, reference/alignment, or unresolved.
+7. Revise versioned candidates only; keep the original score and reference immutable. Accepted feedback may guide Layer-1 learning but must not silently overwrite verified knowledge.
+8. Optimize separate observable dimensions (stroke semantics where verified, character structure, proportions/white space, line/page composition, and ink appearance where comparable), not one undifferentiated pixel score.
+9. Expand from this poem to unseen characters and other Kaishu exemplars only after the complete evidence-backed loop is operational.
+
+### New research artifact
+
+Added:
+`layer1_intelligence/notation_system_develop/knowledge/self_study_li_bai_jingyesi_kaishu_v1.md`
+
+The document records the source register, extracted principles, application to 床 and the full poem, current RSL blockers, the next experiment protocol, and the limitations of this initial study.
+
+### Important limitation
+
+"AI self-learning" here means source-grounded research, structured knowledge acquisition, evidence-based hypothesis revision, and persistent project artifacts. It does not mean that the underlying ChatGPT model weights were retrained during this conversation. This entry does not claim that an autonomous crawler or a complete RSL run has been implemented or executed. No tests or CI were run for this research record.
+
+All work remains on `research/three-layer-agi`; `master` is untouched.
