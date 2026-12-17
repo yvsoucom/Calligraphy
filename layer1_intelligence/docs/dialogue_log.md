@@ -3880,3 +3880,48 @@ The simulation bridge now has an explicit path from the CWSR stroke plan into th
 6. Keep separate RSL candidate tracks for notation/knowledge changes and renderer/profile changes.
 
 No tests or CI runs were initiated.
+
+
+## 2026-12-18 — Clarify Layer-1 Authoring: Do Not Require Humans to Author Stroke Geometry
+
+**Record type:** User correction and accepted architecture clarification.
+
+### User correction
+
+The user rejected the proposed next step of developing Layer-1 authoring records for observed stroke paths and component regions. The reason is practical and architectural: ordinary human contributors generally cannot reliably specify precise stroke geometry, and Layer 1 should not impose that burden. The user asked whether Layer 3 should generate the detailed implementation-instance JSON from calligraphy knowledge and gesture models, and requested that this discussion be saved.
+
+### Accepted responsibility boundary
+
+- **Layer 1 — calligraphy knowledge and notation authoring:** Humans and Layer-1 agents work with knowledge that can be described, researched, taught, compared, and symbolically authored. Examples include stroke families and script-specific stroke semantics, stroke order, character construction principles, component relationships, structural tendencies, proportions expressed descriptively, line/page composition, rhythm, brush principles, and style characteristics. Layer 1 may store reference images and source evidence, but it does not require contributors to trace or encode precise stroke paths, control points, pressure curves, or geometric regions.
+- **Layer 2 — formal notation:** The notation system and notation instances express the relevant knowledge in a stable, human-readable and machine-readable symbolic form. The ordinary score remains independent of low-level implementation geometry.
+- **Layer 3 — interpretation and implementation generation:** Layer 3 consumes the Layer-2 JSON instance together with relevant Layer-1 knowledge, script/stroke semantics, gesture models, performer or implementation profiles, and simulation constraints. It resolves symbolic events and generates a separate detailed implementation-instance JSON. That implementation instance may contain stroke geometry/control points, timing, brush actions, pressure, speed, width, ink parameters, renderer/backend choices, provenance, confidence, and unresolved fields. Layer 3 then simulates/renders this instance.
+- **RSL feedback:** Comparison against the fixed original reference image produces findings. Findings may suggest changes to Layer-1 knowledge or Layer-2 notation, or changes to Layer-3 gesture models, inference rules, implementation profiles, or rendering. They must be routed to the appropriate layer and retain evidence, confidence, and review status.
+
+### Important distinctions
+
+1. **Geometry is generated implementation data, not primary calligraphy notation.** It belongs in Layer 3's detailed implementation instance and should not be a required Layer-1 or Layer-2 authoring artifact.
+2. Layer 3 may use learned, documented, or procedural gesture models to generate geometry from symbolic stroke semantics and contextual knowledge. Generated geometry must carry provenance labels such as `knowledge_derived`, `profile_selected`, `model_generated`, `procedural_generated`, or `unresolved`, as applicable. It must never be mislabeled as directly observed or historically traced.
+3. The reference image is evidence for comparison and knowledge acquisition, but it does not imply that a human must manually trace its geometry.
+4. Component structure may be represented in Layer 1/2 when it is expressible as calligraphic knowledge or symbolic relationships. Precise component bounding boxes, masks, and geometric regions, if generated for implementation or comparison, belong to Layer 3.
+5. Layer-3 generated geometry is a hypothesis/implementation candidate. Similarity to the reference must be evaluated at structural, semantic, spatial, and visual levels; geometry must not be treated as verified merely because it renders successfully.
+6. The recursive loop should improve the knowledge, notation, gesture models, and implementation together while preserving the separation of responsibilities. A renderer-only optimization is insufficient.
+
+### Supersession of an earlier proposed next step
+
+The earlier RSL follow-up item proposing “Layer-1 authoring records for observed stroke paths, component regions, and confidence/provenance” is **superseded** by this clarification. Do not implement a Layer-1 stroke-geometry authoring workflow. Replace it with:
+- Layer-1 knowledge and symbolic-notation authoring;
+- Layer-3 knowledge/gesture-conditioned generation of detailed implementation-instance JSON;
+- Layer-3 geometry and simulation generation;
+- reference comparison and evidence-labelled feedback to the responsible layer.
+
+### Next implementation direction
+
+1. Review the current Layer-1 knowledge model and Layer-2 score fields to ensure they contain semantic and structural knowledge rather than mandatory coordinates.
+2. Extend Layer 3 so its compiler can combine the canonical CWSR JSON, Layer-1 knowledge, and a selected gesture/performance model to generate a complete detailed implementation instance.
+3. Make generated geometry and parameters explicit, inspectable, versioned, and provenance-labelled.
+4. Add a reference-image comparison stage that can assess the generated result without requiring manual geometry authoring.
+5. Feed findings into the RSL loop as candidate knowledge/notation changes or implementation-model changes, keeping uncertain machine suggestions pending review.
+
+### Stage policy
+
+No tests or CI runs were initiated. Continue on `research/three-layer-agi`; do not modify `master`.
