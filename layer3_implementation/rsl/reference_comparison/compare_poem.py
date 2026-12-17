@@ -126,6 +126,16 @@ def compare_poem(reference_path: str | Path, candidate_path: str | Path,
         cmask = crop_and_register(cand, cbbox)
         characters.append({"glyph": item["glyph"], "status": "compared",
                            "metrics": compare_masks(rmask, cmask)})
+    line_groups = {}
+    for item, record in zip(crop_manifest.get("characters", []), characters):
+        if record.get("status") != "compared":
+            continue
+        line_groups.setdefault(str(item.get("line_index", 1)), []).append(record["metrics"])
+    line_metrics = {}
+    for line_id, records in line_groups.items():
+        keys = set.intersection(*(set(record) for record in records))
+        line_metrics[line_id] = {key: float(np.mean([record[key] for record in records]))
+                                 for key in sorted(keys)}
     result = {
         "artifact_type": "whole_poem_reference_comparison",
         "version": "0.1.0",
@@ -133,6 +143,7 @@ def compare_poem(reference_path: str | Path, candidate_path: str | Path,
         "candidate": {"path": str(candidate_path), "sha256": candidate_hash},
         "registration": "foreground_bbox_uniform_scale_translate",
         "whole_work": page_metrics,
+        "lines": line_metrics,
         "characters": characters,
         "limitations": [
             "No component/stroke metric is emitted without explicit trustworthy segmentation/correspondence.",
