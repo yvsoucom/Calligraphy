@@ -5163,3 +5163,41 @@ This makes registration idempotent and prevents duplicate registration on repeat
 - [PENDING CI] A new workflow was queued for the repair commit. Confirm the full suite and both PDF rendering steps before treating the branch as green.
 
 All changes remain on `research/three-layer-agi`; `master` is untouched.
+
+
+## 2026-12-18 — Yan Zhenqing Masterwork Pilot: Authenticity Caveat and Layer-2 Scaffold
+
+**Record type:** Curated discussion and implementation update
+
+### User direction
+
+- Continue the first masterwork-based Kaishu example using a famous calligrapher's licensed reference work.
+- Keep the discussion saved and continue implementation on `research/three-layer-agi`.
+
+### Research finding
+
+The Met's Yan Family Temple Stele object 1977.375.14a–d is marked Public Domain/Open Access and is a 20th-century rubbing of a stele dated 780. Separately, the National Palace Museum Research Quarterly article *A Study on the Authenticity of the Yan Qinli Stele and Yan Family Temple Stele* raises a material transmission/authenticity question and discusses the possibility that the transmitted Yan Family Temple Stele may be a later recarved imitation.
+
+### Decisions
+
+- [ACCEPTED] Preserve the Met image's rights status separately from historical authenticity.
+- [ACCEPTED] Study the identified rubbing as a specific visual witness; do not present it as an uncontested autograph of Yan Zhenqing.
+- [ACCEPTED] Keep scholarly disagreement and uncertainty visible in source metadata and score provenance.
+- [ACCEPTED] Do not invent transcription, stroke order, image dimensions from an unacquired file, SHA-256, or validation results.
+- [ACCEPTED] Keep 《静夜思》 as a later new-text transfer experiment.
+
+### Implementation
+
+- Updated `layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/corpus.json` with the NPM scholarly caveat and stricter claim scope.
+- Updated `layer1_intelligence/notation_authoring/reference_resources/kaishu_exemplar_catalogue.json` with a historical-authenticity review flag.
+- Added `layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_study_v0.1.json` as a source-grounded notation scaffold. It deliberately leaves transcription and all unobserved details pending.
+- Updated the 2026-12-18 research decision record with the new caveat and acquisition status.
+
+### Pending
+
+- Acquire the Met's actual Open Access image into the repository and record its retrieval URL, dimensions, byte size, retrieval date and SHA-256.
+- Inspect and transcribe a bounded representative section before attempting a full-work score.
+- Review the disputed historical attribution/transmission literature and retain source-specific claims.
+- Render only after source-backed notation exists; then compare and export RSL feedback.
+
+The image binary download attempt in this continuation failed; no image file or checksum was committed. All repository edits remain on `research/three-layer-agi`; `master` remains untouched.
