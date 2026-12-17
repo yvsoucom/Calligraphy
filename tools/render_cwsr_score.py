@@ -510,11 +510,21 @@ def build_event_stream(score: dict[str, Any]) -> list[dict[str, str]]:
 
 def _register_render_fonts(pdfmetrics: Any, UnicodeCIDFont: Any, TTFont: Any) -> None:
     """Register CJK and Unicode-symbol fonts when available in the runtime."""
-    _register_render_fonts(pdfmetrics, UnicodeCIDFont, TTFont)
-    if SYMBOL_FONT_PATH.exists():
-        pdfmetrics.registerFont(TTFont(SYMBOL_FONT, str(SYMBOL_FONT_PATH)))
-    if LATIN_FALLBACK_FONT_PATH.exists():
-        pdfmetrics.registerFont(TTFont(LATIN_FALLBACK_FONT, str(LATIN_FALLBACK_FONT_PATH)))
+    try:
+        pdfmetrics.getFont(CJK_FONT)
+    except KeyError:
+        pdfmetrics.registerFont(UnicodeCIDFont(CJK_FONT))
+
+    for font_name, font_path in (
+        (SYMBOL_FONT, SYMBOL_FONT_PATH),
+        (LATIN_FALLBACK_FONT, LATIN_FALLBACK_FONT_PATH),
+    ):
+        if not font_path.exists():
+            continue
+        try:
+            pdfmetrics.getFont(font_name)
+        except KeyError:
+            pdfmetrics.registerFont(TTFont(font_name, str(font_path)))
 
 
 def _is_cjk_character(character: str) -> bool:
