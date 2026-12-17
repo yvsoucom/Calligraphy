@@ -210,3 +210,62 @@ Human experts remain valuable reviewers and can correct the learner, but the AI 
 ## 9. Status and limitations
 
 This is a source-grounded initial study carried out for this project. It is not a claim of expert certification, a completed autonomous web-crawling agent, a completed RSL run, or a validated final score. No RSL metrics are claimed because the fixed reference image and character crops are not yet available. Tests and CI have not been run as part of this research note.
+
+ 
+## 10. Follow-up source study and concrete learning output
+
+A more specific source search was then performed for the first character, 床.
+
+### S5 — GF 0023-2020, 床 row in the seven-stroke table
+
+URL: https://jwc.hntou.edu.cn/yywz/zlxz/202403/P020240321636511685938.pdf
+
+The located table row gives 床 as seven strokes and records the stroke-order feature codes:
+
+`4 1 3 1 2 3 4`
+
+This matches the current score's family sequence:
+
+`点 → 横 → 撇 → 横 → 竖 → 撇 → 点`
+
+This is the strongest source in this small study for the standard primary stroke sequence. It does not specify the calligraphic subtype, brush entry/exit, pressure, speed, or a specific calligrapher's style.
+
+### S6 — Taiwan Ministry of Education, Dictionary of Chinese Character Variants, A01203 床
+
+URL: https://dict.variants.moe.edu.tw/dictView.jsp?educode=A01203
+
+The dictionary's standard-form note states: 「广」下作「木」，中豎不鉤，寫法參「木」字。
+
+This supports the standard component arrangement (广 above 木) and the unhooked central vertical in 木. It does not provide measured proportions or a calligraphy-exemplar-specific style. The score's semi-surrounding classification remains an analytical label; the cited dictionary passage confirms the component arrangement but does not itself assign that taxonomy.
+
+### S7 — Wikimedia Commons, Regular-script-samples.svg
+
+URL: https://commons.wikimedia.org/wiki/File:Regular-script-samples.svg
+
+The file is a CC0 vector-tracing comparison of regular-script samples attributed to premodern inscriptions by Ouyang Xun, Ouyang Tong, Yan Zhenqing, Liu Gongquan, and Zhao Mengfu. It is a useful lawful comparative resource for broad Kaishu conventions and differences among models. It is not a copybook of 《静夜思》 and should not be treated as a source for 床 unless the relevant glyph is present in a selected sample.
+
+### S8 — Jiangyou Li Bai Memorial Museum, 1980 Gao Shukai cursive-script 《静夜思》
+
+URL: https://lbjng.cn/cp/sh/20250714160333164877/
+
+The museum catalogue identifies an exact-poem cursive-script banner on paper by Gao Shukai (1918–2006). This is valuable metadata for a separate cursive-script study, but it is not a Kaishu model. The catalogue does not establish an image reuse license; the image is not acquired or reused.
+
+### Concrete Layer-1 output
+
+Added machine-readable learning result:
+
+`layer1_intelligence/notation_system_develop/knowledge/self_study_li_bai_jingyesi_kaishu_char01_chuang_output.json`
+
+The record separates:
+- the standard seven-stroke sequence and source codes;
+- the dictionary-supported component arrangement;
+- the still-provisional structural classification;
+- editorial rhythm;
+- unknown brush-performance details;
+- unresolved proportions and glyph-specific geometry.
+
+This is a real structured research output derived from the current score and the newly located sources. It is not a rendered calligraphy character and not a completed RSL result.
+
+### Updated next step
+
+The first character now has a better evidence base for stroke sequence and standard component description. The next useful research step is to locate a lawful Kaishu exemplar that actually contains 床 (or a comparable form of 广 and 木), then compare multiple premodern models before assigning proportions or a style profile. The exact-poem museum example is cursive and cannot be substituted for the Kaishu target.
