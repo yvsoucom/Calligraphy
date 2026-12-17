@@ -3925,3 +3925,41 @@ The earlier RSL follow-up item proposing “Layer-1 authoring records for observ
 ### Stage policy
 
 No tests or CI runs were initiated. Continue on `research/three-layer-agi`; do not modify `master`.
+
+
+## 2026-12-18 — Confirm Stroke Types and Stroke Sequence as Layer-1 Human Knowledge
+
+**Record type:** User clarification and accepted responsibility decision.
+
+### User question and clarification
+
+The user asked whether stroke types and stroke sequence should be in Layer 1 as human knowledge, and requested that this discussion be saved.
+
+### Accepted decision
+
+Yes. **Stroke semantics and stroke order are Layer-1 calligraphy knowledge.** They are acquired, researched, taught, transcribed, compared, and authored from human knowledge and reliable references. They are not physical geometry.
+
+- **Layer 1 — knowledge:** Maintain knowledge about which strokes compose a character, the semantic/script-specific stroke type of each stroke, their order and grouping, applicable conventions, and the source/evidence and confidence for each claim. Human experts and documented standards are the primary knowledge sources. Machine extraction may propose candidates, but uncertain results must remain labelled as such.
+- **Layer 2 — notation:** Encode the Layer-1 stroke types, identities, sequence, and other symbolic calligraphy information in the formal notation system and machine-readable notation instances. Layer 2 gives these concepts stable machine-readable meaning; it does not own the underlying domain knowledge.
+- **Layer 3 — implementation:** Interpret the Layer-2 symbolic stroke events together with relevant Layer-1 knowledge and selected gesture/performance models. Generate the detailed implementation-instance JSON, including physical geometry/control points, brush movement, timing, pressure, speed, width, ink behaviour, and renderer parameters as supported. Simulate and render this implementation instance.
+
+### Boundary illustrated
+
+A human or authoritative source can establish that a character consists of a particular sequence of stroke types (for example, horizontal → vertical → left-falling → dot). Layer 2 records that sequence symbolically. Layer 3 determines a plausible physical realization of those strokes. A contributor is not expected to provide coordinates, curves, masks, or pressure trajectories.
+
+### Additional principles
+
+1. Stroke type and sequence are knowledge-level semantics, not geometric execution data.
+2. Stroke taxonomies may be script-specific. The same broad family label must not be assumed to have identical detailed meaning or execution across 楷书、行书、草书、隶书、篆书.
+3. Preserve distinctions among source-transcribed facts, expert knowledge, standard-derived knowledge, machine-extracted candidates, and unresolved claims.
+4. Stroke order should be recorded with its applicable script, tradition, exemplar, or source context where it is not universal. Do not force one sequence onto all scripts or historical variants.
+5. Layer 3 may generate multiple plausible gesture/geometry realizations for the same symbolic stroke sequence. Those alternatives do not change the Layer-1 stroke knowledge unless reference evidence and review justify a knowledge correction.
+6. RSL feedback must route semantic/type/order findings to Layer 1 and Layer 2, while routing geometry, gesture, and renderer findings to Layer 3. Preserve evidence and uncertainty.
+
+### Relationship to the previous clarification
+
+This decision complements the preceding entry, “Clarify Layer-1 Authoring: Do Not Require Humans to Author Stroke Geometry.” It reinforces the intended boundary: Layer 1 contains human-understandable calligraphy knowledge, including stroke types and sequence, while Layer 3 generates detailed physical implementation geometry. It does not reinstate manual geometry authoring in Layer 1.
+
+### Stage policy
+
+No tests or CI runs were initiated. Continue on `research/three-layer-agi`; do not modify `master`.
