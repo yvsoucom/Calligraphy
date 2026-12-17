@@ -4327,3 +4327,52 @@ The empty example progress file is expected to yield no eligible exercise becaus
 ### Branch policy
 
 All changes remain on `research/three-layer-agi`; `master` is untouched.
+
+## 2026-12-18 — Connecting Accepted RSL Feedback to Adaptive Curriculum Selection
+
+**Record type:** User-authorized implementation and discussion preservation.
+
+### User instruction
+
+The user approved connecting the RSL feedback workflow to the adaptive curriculum selector and explicitly asked to save this discussion.
+
+### Design decisions
+
+- RSL findings are not automatically treated as learner weaknesses. A finding must be explicitly mapped during review to one or more `curriculum_weakness_signals` identifiers already declared by the active curriculum.
+- Only feedback with top-level `review_status: "accepted"` is integrated. Pending, merely human-reviewed but not accepted, and rejected feedback do not change progress.
+- Findings with `evidence_status: "unresolved"` are ignored. No mapping is inferred from free-text descriptions, metric names, or finding types.
+- The adapter records feedback ID, iteration, immutable reference asset/hash, candidate score hash, accepted signals, and ignored findings for traceability.
+- Repeated feedback IDs are idempotently ignored. Unknown signal IDs are reported rather than silently added.
+- Integration writes a new progress file; it never overwrites the input. It does not mark exercises complete, record exercise review, or add evidence sources.
+- The selector still enforces prerequisites, evidence availability, exemplar asset/rights requirements, and exercise-review gates. A weakness signal changes ranking only; it cannot bypass eligibility requirements.
+
+### Files added or updated
+
+- Added `layer1_intelligence/notation_authoring/curricula/rsl_feedback_to_curriculum.py` — conservative adapter from accepted RSL findings to curriculum progress.
+- Updated `layer1_intelligence/notation_authoring/feedback_schema/rsl_feedback.schema.json` — added the explicit `curriculum_weakness_signals` finding field.
+- Updated `layer1_intelligence/notation_authoring/curricula/schemas/curriculum-progress.schema.json` — added an auditable `rsl_feedback_records` collection.
+- Updated `layer1_intelligence/notation_authoring/curricula/README.md` — documented the adapter and command-line workflow.
+- Updated `layer1_intelligence/docs/human_analogous_calligraphy_learning.md` — documented the RSL-to-curriculum feedback route.
+
+### Usage
+
+```bash
+python layer1_intelligence/notation_authoring/curricula/rsl_feedback_to_curriculum.py \
+  --curriculum layer1_intelligence/notation_authoring/curricula/kaishu_jingyesi_foundation_v0.1.json \
+  --progress layer1_intelligence/notation_authoring/curricula/kaishu_jingyesi_progress.example.json \
+  --feedback path/to/accepted-rsl-feedback.json \
+  --output path/to/updated-progress.json
+
+python layer1_intelligence/notation_authoring/curricula/select_next_exercise.py \
+  --curriculum layer1_intelligence/notation_authoring/curricula/kaishu_jingyesi_foundation_v0.1.json \
+  --progress path/to/updated-progress.json
+```
+
+An accepted finding must contain an explicit mapping, for example `"curriculum_weakness_signals": ["proportion_or_spacing_mismatch"]`, and that signal must be present in the curriculum. This is an illustrative mapping, not an automatic inference rule.
+
+### Limitations and stage policy
+
+- The existing RSL controller's raw internal feedback object is not itself the Layer-1 feedback-schema record. A reviewed/exported record conforming to the Layer-1 schema is required before curriculum integration.
+- The adapter does not determine whether a human acceptance decision is correct; it trusts the explicit review state supplied in the record.
+- No tests or CI were run, consistent with the current stage policy.
+- All changes remain on `research/three-layer-agi`; `master` is untouched.
