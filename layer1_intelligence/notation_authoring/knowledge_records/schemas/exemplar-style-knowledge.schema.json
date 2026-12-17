@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yvsoucom/Calligraphy/blob/research/three-layer-agi/layer1_intelligence/notation_authoring/knowledge_records/schemas/exemplar-style-knowledge.schema.json",
+  "title": "Exemplar and Style Knowledge Record",
+  "description": "Layer-1 record separating general script knowledge, calligrapher style, work-specific observations, performance models, and unresolved hypotheses.",
+  "type": "object",
+  "required": ["knowledge_record_version", "record_id", "knowledge_scope", "subject", "claims", "review"],
+  "properties": {
+    "knowledge_record_version": {"type": "string"},
+    "record_id": {"type": "string", "minLength": 1},
+    "knowledge_scope": {"enum": ["general_script_knowledge", "calligrapher_style_knowledge", "work_specific_observations", "performance_model", "unresolved_hypotheses"]},
+    "subject": {
+      "type": "object",
+      "required": ["script"],
+      "properties": {
+        "script": {"type": "string"},
+        "calligrapher": {"type": ["string", "null"]},
+        "work": {"type": ["string", "null"]},
+        "period": {"type": ["string", "null"]},
+        "tradition_or_school": {"type": ["string", "null"]},
+        "scope_note": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "statement", "evidence_status", "provenance", "confidence", "review_status"],
+        "properties": {
+          "claim_id": {"type": "string"},
+          "statement": {"type": "string"},
+          "feature_domain": {"enum": ["stroke", "stroke_order", "component", "character_structure", "proportion", "spacing", "composition", "rhythm", "brush", "ink", "style", "other"]},
+          "evidence_status": {"enum": ["directly_observed", "source_documented", "cross_exemplar_supported", "knowledge_derived", "model_generated", "unresolved", "contradicted"]},
+          "provenance": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source_id", "source_type", "locator"],
+              "properties": {
+                "source_id": {"type": "string"},
+                "source_type": {"enum": ["image", "rubbing", "video", "instructional_text", "scholarly_text", "standard", "expert_annotation", "model_output", "other"]},
+                "locator": {"type": "string"},
+                "source_hash": {"type": ["string", "null"]},
+                "rights_status": {"enum": ["public_domain_verified", "licensed", "permission_granted", "view_only_or_unclear", "restricted", "not_assessed"]}
+              },
+              "additionalProperties": false
+            }
+          },
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "scope_limit": {"type": "string"},
+          "alternative_interpretations": {"type": "array", "items": {"type": "string"}},
+          "review_status": {"enum": ["unreviewed", "accepted", "rejected", "needs_evidence", "disputed"]},
+          "review_note": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "cross_exemplar_support": {"type": "array", "items": {"type": "string"}},
+    "unresolved_questions": {"type": "array", "items": {"type": "string"}},
+    "review": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["draft", "partially_reviewed", "reviewed", "disputed"]},
+        "reviewer": {"type": ["string", "null"]},
+        "reviewed_at": {"type": ["string", "null"], "format": "date-time"},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
