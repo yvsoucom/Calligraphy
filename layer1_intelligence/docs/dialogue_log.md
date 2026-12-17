@@ -5065,3 +5065,67 @@ General rules such as left-to-right and top-to-bottom were used to understand an
 - Develop a Layer-3 stroke-based Kaishu renderer only after the required brush-motion knowledge and source geometry are available.
 
 All changes remain on `research/three-layer-agi`; `master` is untouched.
+
+
+## 2026-12-18 — Source Reference Cleanup Check and Reusable Character Notation Record
+
+**Record type:** User-requested source-reference cleanup check and notation-system implementation.  
+**Branch:** `research/three-layer-agi`
+
+### User request
+
+The user asked to remove the domain `hk.epochtimes.com` from Calligraphy project source references and continue the project.
+
+### Source-reference audit
+
+A targeted search of the active branch checked the principal source registries and reference catalogues, including:
+
+- `layer1_intelligence/knowledge/script_reference_catalog.json`
+- `layer1_intelligence/notation_authoring/reference_source/sources.json`
+- `layer1_intelligence/notation_authoring/reference_source/standard_stroke_knowledge.json`
+- `layer1_intelligence/notation_authoring/reference_resources/kaishu_exemplar_catalogue.json`
+- `layer1_intelligence/notation_authoring/reference_source/comparative_script_masters/reference_images.json`
+- Wang Xizhi and Yan Zhenqing source metadata/corpus files
+- `layer2_notation/notation_system/taxonomy/sources.json`
+- `layer3_implementation/rsl/reference_comparison/libai_jingyesi_reference_manifest.json`
+- The consolidated dialogue log
+
+No occurrence of the requested domain was found in those checked files; GitHub code search also returned no match. Therefore, no source-reference entry was deleted and no unrelated source was changed. This is a targeted audit of the source/reference files above, not a claim that every binary or historical Git object was rewritten.
+
+### Reusable character notation record
+
+The next planned task was to formalize the accepted character organization as a reusable Layer-2 record:
+
+1. **Structure first:** character/script identity, decomposition status, component hierarchy, component relations, and component stroke-event membership/internal order.
+2. **Global stroke sequence second:** one authoritative whole-character sequence with stable event IDs, sequence indexes, stroke families/variants, and evidence status.
+
+The global sequence may interleave strokes from different components. A component's internal order must match the relative order of its events in the global sequence; component sequences must not be concatenated mechanically to generate the whole-character sequence.
+
+### Implementation
+
+Added:
+
+- `layer2_notation/notation_system/schemas/cwsr-character-notation-record.schema.json` — Draft 2020-12 JSON Schema, version 1.1.0.
+- `layer2_notation/notation_system/validation/character_record.py` — semantic validator for event-ID uniqueness, consecutive global indexes, component hierarchy references/cycles, leaf-component ownership, complete event assignment, and consistency of component-local order with global order.
+- `tests/test_character_notation_record.py` — tests for interleaving, conflicting component order, missing/duplicate event assignment, nonconsecutive indexes, invalid hierarchy references/cycles, and JSON Schema conformance.
+- Updated `layer2_notation/README.md`? No. The notation-system index was updated at `layer2_notation/notation_system/README.md` to document the schema and validator.
+
+The record remains Layer-2 symbolic notation: it does not add geometry, coordinates, vector paths, pressure measurements, or physical brush trajectories.
+
+### Commits
+
+- Character record schema: `6cad3aa3d7508efd192598e0053fbfb507d6e01e`
+- Semantic validator: `5491b66a30f79486088f9f958b3272bb06e11ea9`
+- Initial validator tests: `9152a7e1f390c7fbe811717419c9b4f776b08977`
+- JSON Schema conformance test: `64a7b1520a6e59bcdb3e3ac21603cfb1d386f3c3`
+- Notation-system README: `f2ed035dff09e2ed508001ffadf2bf52a8e21bc7`
+
+### Validation status and next work
+
+- [CHECKED] Source-reference search found no matching domain in the targeted source catalogues and reference files.
+- [IMPLEMENTED] Schema, semantic validator, unit tests, and notation-system documentation have been added.
+- [PENDING CI] The repository workflow runs the complete unittest suite on pushes to this branch; this new test set has not yet been confirmed by a workflow run.
+- [OPEN] Apply the new record format to existing character records incrementally, preserving existing evidence and uncertainty. Begin with the 17 unique characters in the Li Bai score, but do not invent component assignments where the source analysis is incomplete.
+- [OPEN] Add score-level validation that invokes the character-record checks for every character whose component membership is declared.
+
+All changes remain on `research/three-layer-agi`; `master` is untouched.
