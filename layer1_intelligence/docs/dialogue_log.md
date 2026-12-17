@@ -3857,3 +3857,26 @@ The existing Layer-3 backend includes stroke physics, SVG ink rendering, stroke-
 ### Stage policy
 
 No tests or CI runs were initiated. The current stage remains research/implementation-led, on `research/three-layer-agi`; do not modify `master`.
+
+
+### Follow-up implementation — CWSR-to-simulation bridge
+
+- [IMPLEMENTED] Added `layer3_implementation/rsl/cwsr_simulator.py`. It reads the canonical nested path `systems[].characters[].stroke_plan.stroke_events[]`, preserves the source score hash and stroke IDs, generates a separate detailed implementation instance, and invokes the existing `StrokePhysics.simulate_gesture_v2` and `SVGRenderer.render_ink` backend to produce per-character SVG artifacts.
+- [IMPLEMENTED] Geometry is injected through an explicit provider. The bridge does not silently infer paths from a primary stroke-family code.
+- [IMPLEMENTED] Added `procedural_seed_geometry` as a deliberately crude bootstrap provider for RSL experimentation. It labels all output `procedural_generated`, confidence 0.05, and explicitly states that it is not character-specific or source-traced. It is only a starting candidate for comparison-driven refinement.
+- [IMPLEMENTED] When geometry is unavailable, the bridge records `unresolved_geometry` and does not fabricate a stroke path.
+- [IMPLEMENTED] Added `layer3_implementation/rsl/schemas/implementation-instance.schema.json` to describe the separate detailed execution artifact.
+- [IMPLEMENTED] Updated the RSL README with the geometry-provider contract and backend integration.
+
+### Current limitation and next RSL work
+
+The simulation bridge now has an explicit path from the CWSR stroke plan into the existing physics and SVG renderer, but the bootstrap geometry is intentionally generic. The next substantial work is not to polish that seed by eye; it is to build reference-grounded geometry extraction/annotation and a multilevel image comparator, then let RSL optimize only within declared constraints. In particular:
+
+1. Attach a selected original Kaishu reference image and create reproducible character crops.
+2. Develop Layer-1 authoring records for observed stroke paths, component regions, and confidence/provenance.
+3. Implement a geometry provider that reads those Layer-1 authored paths.
+4. Implement image alignment and comparison metrics (structure/silhouette, stroke placement/direction, proportion/spacing, and ink appearance where measurable).
+5. Feed discrepancy findings through the RSL feedback schema, keeping machine suggestions pending human/source review.
+6. Keep separate RSL candidate tracks for notation/knowledge changes and renderer/profile changes.
+
+No tests or CI runs were initiated.
