@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="2450" viewBox="0 0 1800 2450" role="img" aria-labelledby="title desc">
 <title id="title">李白《静夜思》楷书符号谱 — 全诗二十字</title>
-<desc id="desc">四列竖排、从右向左阅读。字形使用系统中文字体显示，仅为版式示意，不是笔迹复原。十七字已有标准主笔画序列转录，疑、霜、望三字待转录。部件分解除床的广下作木有字典依据外，其余均为暂定分析。</desc>
-<metadata>{"title":"静夜思","author":"李白","script":"楷书","score_version":"0.8.0","source_score":"layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json","character_count":20,"transcribed_primary_sequences":17,"pending_sequences":["疑","霜","望"],"render_kind":"font-based symbolic score sheet; not a brushwork reconstruction"}</metadata>
+<desc id="desc">四列竖排、从右向左阅读。字形使用系统中文字体显示，仅为版式示意，不是笔迹复原。17种不同汉字均已有主笔画序列；疑、霜、望为本次新增并交叉核对。部件分解除床的广下作木有字典依据外，其余均为暂定分析。</desc>
+<metadata>{"title":"静夜思","author":"李白","script":"楷书","score_version":"0.8.0","source_score":"layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json","character_count":20,"transcribed_primary_sequences":17,"pending_sequences":[],"newly_cross_checked":["疑","霜","望"],"render_kind":"font-based symbolic score sheet; not a brushwork reconstruction"}</metadata>
 <rect width="100%" height="100%" fill="#f8f5ec"/>
 <rect x="35" y="35" width="1730" height="2380" rx="8" fill="none" stroke="#8b806c" stroke-width="2"/>
 <text x="900" y="115" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="54" fill="#26231f" font-weight="600">静 夜 思</text>
@@ -230,7 +230,7 @@
 <text x="285" y="2120" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="30" fill="#4d463d">。</text>
 </g>
 <line x1="85" y1="2270" x2="1715" y2="2270" stroke="#b7aa94" stroke-width="2"/>
-<text x="100" y="2320" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="20" fill="#3d3932">资料状态：20 个字；17 个字已有 GF 0023—2020 主笔画序列转录；疑、霜、望待转录。</text>
+<text x="100" y="2320" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="20" fill="#3d3932">资料状态：20 个字形出现、17 种不同汉字；全部已有主笔画序列。疑、霜、望的序列已交叉核对；复合笔画细分与毛笔动作仍待研究。</text>
 <text x="100" y="2358" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="17" fill="#7a4c38">说明：笔画类型/序列为符号信息；字形由字体显示，不代表笔势、提按、墨色或历史书家风格。</text>
 <text x="100" y="2392" font-family="sans-serif" font-size="14" fill="#766e62">Score source: layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json · Candidate v0.8.0 · component annotations remain provisional pending review.</text>
 </svg>
