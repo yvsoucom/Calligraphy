@@ -3684,7 +3684,7 @@
                 "stroke_id": "char_06_s8",
                 "sequence_index": 8,
                 "stroke_family": "zhe",
-                "stroke_variant": "横撇",
+                "stroke_variant": "横撇/横钩",
                 "entry": null,
                 "direction": null,
                 "pressure_intention": null,
@@ -3695,7 +3695,7 @@
                 "verification_status": "sequence_cross_checked_stroke_subtype_pending",
                 "symbolic_stroke": {
                   "family_token": "STROKE.ZHE",
-                  "variant_token": "STROKE_VARIANT.ZHE.SPECIFIC",
+                  "variant_token": "STROKE_VARIANT.ZHE.HORIZONTAL_FOLD",
                   "method_tokens": [],
                   "pressure_token": null,
                   "ink_token": null,
@@ -3717,7 +3717,7 @@
                   "stroke_subtype_pending"
                 ],
                 "stroke_feature_code": 5,
-                "stroke_feature_name_zh": "横撇",
+                "stroke_feature_name_zh": "横撇/横钩",
                 "source_reference": {
                   "source_id": "cross_checked_character_stroke_order",
                   "standard": "Published standard stroke-order references; GF 0023—2020 sequence-code cross-check for 望",
@@ -3786,7 +3786,7 @@
                 "stroke_id": "char_06_s10",
                 "sequence_index": 10,
                 "stroke_family": "zhe",
-                "stroke_variant": "横撇",
+                "stroke_variant": "横撇/横钩",
                 "entry": null,
                 "direction": null,
                 "pressure_intention": null,
@@ -3797,7 +3797,7 @@
                 "verification_status": "sequence_cross_checked_stroke_subtype_pending",
                 "symbolic_stroke": {
                   "family_token": "STROKE.ZHE",
-                  "variant_token": "STROKE_VARIANT.ZHE.SPECIFIC",
+                  "variant_token": "STROKE_VARIANT.ZHE.HORIZONTAL_FOLD",
                   "method_tokens": [],
                   "pressure_token": null,
                   "ink_token": null,
@@ -3819,7 +3819,7 @@
                   "stroke_subtype_pending"
                 ],
                 "stroke_feature_code": 5,
-                "stroke_feature_name_zh": "横撇",
+                "stroke_feature_name_zh": "横撇/横钩",
                 "source_reference": {
                   "source_id": "cross_checked_character_stroke_order",
                   "standard": "Published standard stroke-order references; GF 0023—2020 sequence-code cross-check for 望",
@@ -4046,9 +4046,9 @@
               "横",
               "撇",
               "点",
-              "横撇",
+              "横撇/横钩",
               "点",
-              "横撇",
+              "横撇/横钩",
               "竖",
               "横",
               "撇",
@@ -6510,7 +6510,7 @@
                 "stroke_id": "char_10_s3",
                 "sequence_index": 3,
                 "stroke_family": "zhe",
-                "stroke_variant": "横折",
+                "stroke_variant": "横钩",
                 "entry": null,
                 "direction": null,
                 "pressure_intention": null,
@@ -6521,7 +6521,7 @@
                 "verification_status": "sequence_cross_checked_stroke_subtype_pending",
                 "symbolic_stroke": {
                   "family_token": "STROKE.ZHE",
-                  "variant_token": "STROKE_VARIANT.ZHE.SPECIFIC",
+                  "variant_token": "STROKE_VARIANT.ZHE.HORIZONTAL_HOOK",
                   "method_tokens": [],
                   "pressure_token": null,
                   "ink_token": null,
@@ -6543,7 +6543,7 @@
                   "stroke_subtype_pending"
                 ],
                 "stroke_feature_code": 5,
-                "stroke_feature_name_zh": "横折",
+                "stroke_feature_name_zh": "横钩",
                 "source_reference": {
                   "source_id": "cross_checked_character_stroke_order",
                   "standard": "Published standard stroke-order references; GF 0023—2020 sequence-code cross-check for 望",
@@ -7275,7 +7275,7 @@
             "stroke_order_names_zh": [
               "横",
               "点",
-              "横折",
+              "横钩",
               "竖",
               "点",
               "点",
