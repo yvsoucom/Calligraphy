@@ -106,3 +106,16 @@ For the current 《静夜思》 Kaishu project:
 ## Status
 
 This document records an accepted research direction and proposed curriculum. It does not claim that the complete human-analogous learning system has already been implemented or validated.
+
+
+## Initial machine-readable implementation
+
+The first implementation artifacts now define the data contracts and a proposed curriculum:
+
+- `layer1_intelligence/notation_authoring/knowledge_records/schemas/exemplar-style-knowledge.schema.json` — separates general script knowledge, calligrapher style, work-specific observations, performance models, and unresolved hypotheses.
+- `layer1_intelligence/notation_authoring/knowledge_records/schemas/brush-ink-knowledge.schema.json` — distinguishes static visual evidence from dynamic and instructional evidence, including temporal resolution and inference limits.
+- `layer1_intelligence/notation_authoring/knowledge_records/schemas/calligraphy-exercise.schema.json` — defines progressive exercise stages, prerequisites, assessment, weakness signals, and human-reviewed completion.
+- `layer1_intelligence/notation_authoring/reference_resources/kaishu_exemplar_catalogue.json` — records the selected Ouyang Xun and Yan Zhenqing exemplars and the provisional Tian Yingzhang exact-text reference, including rights status.
+- `layer1_intelligence/notation_authoring/curricula/kaishu_jingyesi_foundation_v0.1.json` — initial six-stage curriculum for the Kaishu 《静夜思》 project.
+
+These artifacts are initial contracts and seed data, not a validated runtime learning system. Exercises remain blocked when evidence or rights prerequisites are unmet. No source images or unverified dynamic brush claims are included.
