@@ -4417,3 +4417,46 @@ The user approved connecting raw RSL controller output to the formal Layer-1 fee
 - A comparator discrepancy is not automatically a verified learning weakness.
 - No tests or CI were run, consistent with the current stage policy.
 - All changes remain on `research/three-layer-agi`; `master` is untouched.
+
+
+## 2026-12-18 — Independent, Source-Grounded Acquisition of Calligraphy Knowledge
+
+**Record type:** User-directed research principle and discussion preservation.
+
+### User's direction
+
+The user emphasized that the AI should be capable of learning calligraphy knowledge independently, analogously to human learning, rather than depending on humans to manually provide or explain all of its knowledge. It should acquire knowledge from more reputable and authoritative resources.
+
+### Agreed research principle
+
+Calligraphy knowledge acquisition should be an active Layer-1 learning capability. The AI should seek out, study, organize, compare, and refine knowledge from trustworthy sources, rather than treating a human-curated knowledge dump as its only source.
+
+### Proposed learning process
+
+1. Discover reputable primary and secondary sources: classical calligraphy treatises and manuals, historical documents, museum and library collections, authoritative inscriptions and rubbings, scholarly books and papers, and carefully attributed works by recognized calligraphers.
+2. Assess source provenance, authorship, date, edition, institutional authority, scholarly reliability, image quality, and usage rights. Prefer primary sources and authoritative collections where appropriate; distinguish reputation from evidence.
+3. Read and extract knowledge about script traditions, brush and stroke principles, stroke order, character structure, proportion, spacing, composition and page layout (章法), brush movement, rhythm, pressure, ink, and material practice.
+4. Preserve source-level citations and provenance for each extracted claim. Distinguish directly documented statements, observations from artworks, scholarly interpretations, and the AI's own hypotheses.
+5. Compare independent sources and historical exemplars. Record disagreements, uncertainty, context, and competing interpretations instead of forcing premature consensus.
+6. Convert sufficiently supported knowledge into structured, machine-usable Layer-1 knowledge and use it to develop and refine Layer-2 notation systems and authored notation instances.
+7. Apply the knowledge through rendering and simulation in Layer 3; compare generated results with appropriately sourced exemplars, diagnose limitations, and use the findings to guide further study.
+8. Update knowledge iteratively as better sources, evidence, or interpretations become available. Preserve provenance and revision history so that knowledge can be audited and corrected.
+
+### Human role and safeguards
+
+- Human experts are valuable reviewers, teachers, and sources of specialist interpretation, but must not be the sole or mandatory origin of every item of calligraphy knowledge.
+- The AI must not treat its own generated explanations or simulations as authoritative historical facts.
+- It must not equate popularity or institutional reputation alone with truth; claims should be supported by traceable evidence and, where possible, independent sources.
+- Historical authenticity, attribution, dating, and stylistic interpretation must retain explicit uncertainty when evidence is insufficient.
+- Copyright, access conditions, and image/data usage rights must be respected. Public availability does not automatically mean unrestricted reuse.
+- Human feedback can correct and enrich the knowledge base, while source-grounded independent study remains a first-class learning route.
+
+### Architectural implication
+
+This capability belongs primarily to Layer 1 (layer1_intelligence): source discovery, research planning, knowledge extraction, provenance tracking, cross-source synthesis, and knowledge maintenance. Layer 2 formalizes validated knowledge into notation systems and notation instances. Layer 3 provides implementation, rendering, simulation, and comparison tools that can generate further questions and evidence for Layer 1.
+
+This is a research direction and design principle, not a claim that autonomous source discovery, comprehensive scholarly understanding, or fully autonomous learning has already been implemented.
+
+### Status
+
+Discussion recorded. No implementation, source crawl, or validation run is claimed by this entry. All work remains on research/three-layer-agi; master is untouched.
