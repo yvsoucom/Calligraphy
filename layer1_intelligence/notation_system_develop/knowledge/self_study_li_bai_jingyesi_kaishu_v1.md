@@ -269,3 +269,12 @@ This is a real structured research output derived from the current score and the
 ### Updated next step
 
 The first character now has a better evidence base for stroke sequence and standard component description. The next useful research step is to locate a lawful Kaishu exemplar that actually contains 床 (or a comparable form of 广 and 木), then compare multiple premodern models before assigning proportions or a style profile. The exact-poem museum example is cursive and cannot be substituted for the Kaishu target.
+
+ 
+### Layer-2 candidate created from the new evidence
+
+A separate candidate score was added:
+
+`layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json`
+
+It is based on the existing score version 0.7.0. The candidate updates only the first character's evidence record: the standard component arrangement is now linked to the Ministry of Education dictionary, while the semi-surrounding classification, proportions, center of gravity, white-space balance, and brush performance remain provisional or unknown. The seven-stroke sequence is retained from GF 0023-2020. The candidate is marked pending domain review; the previous score file remains unchanged.
