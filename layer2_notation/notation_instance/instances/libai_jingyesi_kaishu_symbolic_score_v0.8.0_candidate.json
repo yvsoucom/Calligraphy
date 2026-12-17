@@ -2467,7 +2467,7 @@
           "stroke_sequence_status": "primary_feature_sequence_cross_checked",
           "stroke_events": [
             {
-              "stroke_id": "char_01_s1",
+              "stroke_id": "char_06_s1",
               "sequence_index": 1,
               "stroke_family": "pie",
               "stroke_variant": null,
@@ -2518,7 +2518,7 @@
               }
             },
             {
-              "stroke_id": "char_02_s2",
+              "stroke_id": "char_06_s2",
               "sequence_index": 2,
               "stroke_family": "zhe",
               "stroke_variant": "竖弯钩",
@@ -2569,7 +2569,7 @@
               }
             },
             {
-              "stroke_id": "char_03_s3",
+              "stroke_id": "char_06_s3",
               "sequence_index": 3,
               "stroke_family": "pie",
               "stroke_variant": null,
@@ -2620,7 +2620,7 @@
               }
             },
             {
-              "stroke_id": "char_04_s4",
+              "stroke_id": "char_06_s4",
               "sequence_index": 4,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -2671,7 +2671,7 @@
               }
             },
             {
-              "stroke_id": "char_05_s5",
+              "stroke_id": "char_06_s5",
               "sequence_index": 5,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -2773,7 +2773,7 @@
               }
             },
             {
-              "stroke_id": "char_07_s7",
+              "stroke_id": "char_06_s7",
               "sequence_index": 7,
               "stroke_family": "dian",
               "stroke_variant": null,
@@ -2824,7 +2824,7 @@
               }
             },
             {
-              "stroke_id": "char_08_s8",
+              "stroke_id": "char_06_s8",
               "sequence_index": 8,
               "stroke_family": "zhe",
               "stroke_variant": "横撇",
@@ -2875,7 +2875,7 @@
               }
             },
             {
-              "stroke_id": "char_09_s9",
+              "stroke_id": "char_06_s9",
               "sequence_index": 9,
               "stroke_family": "dian",
               "stroke_variant": null,
@@ -2926,7 +2926,7 @@
               }
             },
             {
-              "stroke_id": "char_10_s10",
+              "stroke_id": "char_06_s10",
               "sequence_index": 10,
               "stroke_family": "zhe",
               "stroke_variant": "横撇",
@@ -2977,7 +2977,7 @@
               }
             },
             {
-              "stroke_id": "char_11_s11",
+              "stroke_id": "char_06_s11",
               "sequence_index": 11,
               "stroke_family": "shu",
               "stroke_variant": null,
@@ -3028,7 +3028,7 @@
               }
             },
             {
-              "stroke_id": "char_12_s12",
+              "stroke_id": "char_06_s12",
               "sequence_index": 12,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -3079,7 +3079,7 @@
               }
             },
             {
-              "stroke_id": "char_13_s13",
+              "stroke_id": "char_06_s13",
               "sequence_index": 13,
               "stroke_family": "pie",
               "stroke_variant": null,
@@ -3130,7 +3130,7 @@
               }
             },
             {
-              "stroke_id": "char_14_s14",
+              "stroke_id": "char_06_s14",
               "sequence_index": 14,
               "stroke_family": "na",
               "stroke_variant": null,
@@ -3324,7 +3324,7 @@
             ],
             "stroke_events": [
               {
-                "stroke_id": "char_01_s1",
+                "stroke_id": "char_06_s1",
                 "sequence_index": 1,
                 "stroke_family": "pie",
                 "stroke_variant": null,
@@ -3375,7 +3375,7 @@
                 }
               },
               {
-                "stroke_id": "char_02_s2",
+                "stroke_id": "char_06_s2",
                 "sequence_index": 2,
                 "stroke_family": "zhe",
                 "stroke_variant": "竖弯钩",
@@ -3426,7 +3426,7 @@
                 }
               },
               {
-                "stroke_id": "char_03_s3",
+                "stroke_id": "char_06_s3",
                 "sequence_index": 3,
                 "stroke_family": "pie",
                 "stroke_variant": null,
@@ -3477,7 +3477,7 @@
                 }
               },
               {
-                "stroke_id": "char_04_s4",
+                "stroke_id": "char_06_s4",
                 "sequence_index": 4,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -3528,7 +3528,7 @@
                 }
               },
               {
-                "stroke_id": "char_05_s5",
+                "stroke_id": "char_06_s5",
                 "sequence_index": 5,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -3630,7 +3630,7 @@
                 }
               },
               {
-                "stroke_id": "char_07_s7",
+                "stroke_id": "char_06_s7",
                 "sequence_index": 7,
                 "stroke_family": "dian",
                 "stroke_variant": null,
@@ -3681,7 +3681,7 @@
                 }
               },
               {
-                "stroke_id": "char_08_s8",
+                "stroke_id": "char_06_s8",
                 "sequence_index": 8,
                 "stroke_family": "zhe",
                 "stroke_variant": "横撇",
@@ -3732,7 +3732,7 @@
                 }
               },
               {
-                "stroke_id": "char_09_s9",
+                "stroke_id": "char_06_s9",
                 "sequence_index": 9,
                 "stroke_family": "dian",
                 "stroke_variant": null,
@@ -3783,7 +3783,7 @@
                 }
               },
               {
-                "stroke_id": "char_10_s10",
+                "stroke_id": "char_06_s10",
                 "sequence_index": 10,
                 "stroke_family": "zhe",
                 "stroke_variant": "横撇",
@@ -3834,7 +3834,7 @@
                 }
               },
               {
-                "stroke_id": "char_11_s11",
+                "stroke_id": "char_06_s11",
                 "sequence_index": 11,
                 "stroke_family": "shu",
                 "stroke_variant": null,
@@ -3885,7 +3885,7 @@
                 }
               },
               {
-                "stroke_id": "char_12_s12",
+                "stroke_id": "char_06_s12",
                 "sequence_index": 12,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -3936,7 +3936,7 @@
                 }
               },
               {
-                "stroke_id": "char_13_s13",
+                "stroke_id": "char_06_s13",
                 "sequence_index": 13,
                 "stroke_family": "pie",
                 "stroke_variant": null,
@@ -3987,7 +3987,7 @@
                 }
               },
               {
-                "stroke_id": "char_14_s14",
+                "stroke_id": "char_06_s14",
                 "sequence_index": 14,
                 "stroke_family": "na",
                 "stroke_variant": null,
@@ -4059,7 +4059,23 @@
               "https://www.zcdian.com/bishun/ph3nzx.html",
               "https://bishun.18dao.net/zh-hans/hanzi/%E7%96%91"
             ],
-            "verification_note": "Sequence and stroke count cross-checked against listed references. Detailed compound-stroke subtype classification, exemplar-specific calligraphic variation, and brush-performance parameters remain pending."
+            "verification_note": "Sequence and stroke count cross-checked against listed references. Detailed compound-stroke subtype classification, exemplar-specific calligraphic variation, and brush-performance parameters remain pending.",
+            "stroke_feature_sequence_codes": [
+              3,
+              5,
+              3,
+              1,
+              1,
+              3,
+              4,
+              5,
+              4,
+              5,
+              2,
+              1,
+              3,
+              null
+            ]
           },
           "composition": {
             "type": "complex_or_other",
@@ -5380,7 +5396,7 @@
           "stroke_sequence_status": "primary_feature_sequence_cross_checked",
           "stroke_events": [
             {
-              "stroke_id": "char_01_s1",
+              "stroke_id": "char_10_s1",
               "sequence_index": 1,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -5431,7 +5447,7 @@
               }
             },
             {
-              "stroke_id": "char_02_s2",
+              "stroke_id": "char_10_s2",
               "sequence_index": 2,
               "stroke_family": "dian",
               "stroke_variant": null,
@@ -5482,7 +5498,7 @@
               }
             },
             {
-              "stroke_id": "char_03_s3",
+              "stroke_id": "char_10_s3",
               "sequence_index": 3,
               "stroke_family": "zhe",
               "stroke_variant": "横折",
@@ -5533,7 +5549,7 @@
               }
             },
             {
-              "stroke_id": "char_04_s4",
+              "stroke_id": "char_10_s4",
               "sequence_index": 4,
               "stroke_family": "shu",
               "stroke_variant": null,
@@ -5584,7 +5600,7 @@
               }
             },
             {
-              "stroke_id": "char_05_s5",
+              "stroke_id": "char_10_s5",
               "sequence_index": 5,
               "stroke_family": "dian",
               "stroke_variant": null,
@@ -5635,7 +5651,7 @@
               }
             },
             {
-              "stroke_id": "char_06_s6",
+              "stroke_id": "char_10_s6",
               "sequence_index": 6,
               "stroke_family": "dian",
               "stroke_variant": null,
@@ -5686,7 +5702,7 @@
               }
             },
             {
-              "stroke_id": "char_07_s7",
+              "stroke_id": "char_10_s7",
               "sequence_index": 7,
               "stroke_family": "dian",
               "stroke_variant": null,
@@ -5737,7 +5753,7 @@
               }
             },
             {
-              "stroke_id": "char_08_s8",
+              "stroke_id": "char_10_s8",
               "sequence_index": 8,
               "stroke_family": "dian",
               "stroke_variant": null,
@@ -5788,7 +5804,7 @@
               }
             },
             {
-              "stroke_id": "char_09_s9",
+              "stroke_id": "char_10_s9",
               "sequence_index": 9,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -5890,7 +5906,7 @@
               }
             },
             {
-              "stroke_id": "char_11_s11",
+              "stroke_id": "char_10_s11",
               "sequence_index": 11,
               "stroke_family": "pie",
               "stroke_variant": null,
@@ -5941,7 +5957,7 @@
               }
             },
             {
-              "stroke_id": "char_12_s12",
+              "stroke_id": "char_10_s12",
               "sequence_index": 12,
               "stroke_family": "dian",
               "stroke_variant": null,
@@ -5992,7 +6008,7 @@
               }
             },
             {
-              "stroke_id": "char_13_s13",
+              "stroke_id": "char_10_s13",
               "sequence_index": 13,
               "stroke_family": "shu",
               "stroke_variant": null,
@@ -6043,7 +6059,7 @@
               }
             },
             {
-              "stroke_id": "char_14_s14",
+              "stroke_id": "char_10_s14",
               "sequence_index": 14,
               "stroke_family": "zhe",
               "stroke_variant": "横折",
@@ -6094,7 +6110,7 @@
               }
             },
             {
-              "stroke_id": "char_15_s15",
+              "stroke_id": "char_10_s15",
               "sequence_index": 15,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -6145,7 +6161,7 @@
               }
             },
             {
-              "stroke_id": "char_16_s16",
+              "stroke_id": "char_10_s16",
               "sequence_index": 16,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -6196,7 +6212,7 @@
               }
             },
             {
-              "stroke_id": "char_17_s17",
+              "stroke_id": "char_10_s17",
               "sequence_index": 17,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -6389,7 +6405,7 @@
             ],
             "stroke_events": [
               {
-                "stroke_id": "char_01_s1",
+                "stroke_id": "char_10_s1",
                 "sequence_index": 1,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -6440,7 +6456,7 @@
                 }
               },
               {
-                "stroke_id": "char_02_s2",
+                "stroke_id": "char_10_s2",
                 "sequence_index": 2,
                 "stroke_family": "dian",
                 "stroke_variant": null,
@@ -6491,7 +6507,7 @@
                 }
               },
               {
-                "stroke_id": "char_03_s3",
+                "stroke_id": "char_10_s3",
                 "sequence_index": 3,
                 "stroke_family": "zhe",
                 "stroke_variant": "横折",
@@ -6542,7 +6558,7 @@
                 }
               },
               {
-                "stroke_id": "char_04_s4",
+                "stroke_id": "char_10_s4",
                 "sequence_index": 4,
                 "stroke_family": "shu",
                 "stroke_variant": null,
@@ -6593,7 +6609,7 @@
                 }
               },
               {
-                "stroke_id": "char_05_s5",
+                "stroke_id": "char_10_s5",
                 "sequence_index": 5,
                 "stroke_family": "dian",
                 "stroke_variant": null,
@@ -6644,7 +6660,7 @@
                 }
               },
               {
-                "stroke_id": "char_06_s6",
+                "stroke_id": "char_10_s6",
                 "sequence_index": 6,
                 "stroke_family": "dian",
                 "stroke_variant": null,
@@ -6695,7 +6711,7 @@
                 }
               },
               {
-                "stroke_id": "char_07_s7",
+                "stroke_id": "char_10_s7",
                 "sequence_index": 7,
                 "stroke_family": "dian",
                 "stroke_variant": null,
@@ -6746,7 +6762,7 @@
                 }
               },
               {
-                "stroke_id": "char_08_s8",
+                "stroke_id": "char_10_s8",
                 "sequence_index": 8,
                 "stroke_family": "dian",
                 "stroke_variant": null,
@@ -6797,7 +6813,7 @@
                 }
               },
               {
-                "stroke_id": "char_09_s9",
+                "stroke_id": "char_10_s9",
                 "sequence_index": 9,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -6899,7 +6915,7 @@
                 }
               },
               {
-                "stroke_id": "char_11_s11",
+                "stroke_id": "char_10_s11",
                 "sequence_index": 11,
                 "stroke_family": "pie",
                 "stroke_variant": null,
@@ -6950,7 +6966,7 @@
                 }
               },
               {
-                "stroke_id": "char_12_s12",
+                "stroke_id": "char_10_s12",
                 "sequence_index": 12,
                 "stroke_family": "dian",
                 "stroke_variant": null,
@@ -7001,7 +7017,7 @@
                 }
               },
               {
-                "stroke_id": "char_13_s13",
+                "stroke_id": "char_10_s13",
                 "sequence_index": 13,
                 "stroke_family": "shu",
                 "stroke_variant": null,
@@ -7052,7 +7068,7 @@
                 }
               },
               {
-                "stroke_id": "char_14_s14",
+                "stroke_id": "char_10_s14",
                 "sequence_index": 14,
                 "stroke_family": "zhe",
                 "stroke_variant": "横折",
@@ -7103,7 +7119,7 @@
                 }
               },
               {
-                "stroke_id": "char_15_s15",
+                "stroke_id": "char_10_s15",
                 "sequence_index": 15,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -7154,7 +7170,7 @@
                 }
               },
               {
-                "stroke_id": "char_16_s16",
+                "stroke_id": "char_10_s16",
                 "sequence_index": 16,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -7205,7 +7221,7 @@
                 }
               },
               {
-                "stroke_id": "char_17_s17",
+                "stroke_id": "char_10_s17",
                 "sequence_index": 17,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -7280,7 +7296,26 @@
               "https://www.shubang.net/zidian/zi/%E9%9C%9C",
               "https://www.hanzipi.com/%E9%9C%9C.html"
             ],
-            "verification_note": "Sequence and stroke count cross-checked against listed references. Detailed compound-stroke subtype classification, exemplar-specific calligraphic variation, and brush-performance parameters remain pending."
+            "verification_note": "Sequence and stroke count cross-checked against listed references. Detailed compound-stroke subtype classification, exemplar-specific calligraphic variation, and brush-performance parameters remain pending.",
+            "stroke_feature_sequence_codes": [
+              1,
+              4,
+              5,
+              2,
+              4,
+              4,
+              4,
+              4,
+              1,
+              2,
+              3,
+              4,
+              2,
+              5,
+              1,
+              1,
+              1
+            ]
           },
           "composition": {
             "type": "top_bottom",
@@ -8334,7 +8369,7 @@
           "stroke_sequence_status": "primary_feature_sequence_cross_checked",
           "stroke_events": [
             {
-              "stroke_id": "char_01_s1",
+              "stroke_id": "char_13_s1",
               "sequence_index": 1,
               "stroke_family": "dian",
               "stroke_variant": null,
@@ -8385,7 +8420,7 @@
               }
             },
             {
-              "stroke_id": "char_02_s2",
+              "stroke_id": "char_13_s2",
               "sequence_index": 2,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -8436,7 +8471,7 @@
               }
             },
             {
-              "stroke_id": "char_03_s3",
+              "stroke_id": "char_13_s3",
               "sequence_index": 3,
               "stroke_family": "zhe",
               "stroke_variant": "竖折",
@@ -8487,7 +8522,7 @@
               }
             },
             {
-              "stroke_id": "char_04_s4",
+              "stroke_id": "char_13_s4",
               "sequence_index": 4,
               "stroke_family": "pie",
               "stroke_variant": null,
@@ -8538,7 +8573,7 @@
               }
             },
             {
-              "stroke_id": "char_05_s5",
+              "stroke_id": "char_13_s5",
               "sequence_index": 5,
               "stroke_family": "zhe",
               "stroke_variant": "横折钩",
@@ -8589,7 +8624,7 @@
               }
             },
             {
-              "stroke_id": "char_06_s6",
+              "stroke_id": "char_13_s6",
               "sequence_index": 6,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -8640,7 +8675,7 @@
               }
             },
             {
-              "stroke_id": "char_07_s7",
+              "stroke_id": "char_13_s7",
               "sequence_index": 7,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -8691,7 +8726,7 @@
               }
             },
             {
-              "stroke_id": "char_08_s8",
+              "stroke_id": "char_13_s8",
               "sequence_index": 8,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -8742,7 +8777,7 @@
               }
             },
             {
-              "stroke_id": "char_09_s9",
+              "stroke_id": "char_13_s9",
               "sequence_index": 9,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -8793,7 +8828,7 @@
               }
             },
             {
-              "stroke_id": "char_10_s10",
+              "stroke_id": "char_13_s10",
               "sequence_index": 10,
               "stroke_family": "shu",
               "stroke_variant": null,
@@ -8844,7 +8879,7 @@
               }
             },
             {
-              "stroke_id": "char_11_s11",
+              "stroke_id": "char_13_s11",
               "sequence_index": 11,
               "stroke_family": "heng",
               "stroke_variant": null,
@@ -9029,7 +9064,7 @@
             ],
             "stroke_events": [
               {
-                "stroke_id": "char_01_s1",
+                "stroke_id": "char_13_s1",
                 "sequence_index": 1,
                 "stroke_family": "dian",
                 "stroke_variant": null,
@@ -9080,7 +9115,7 @@
                 }
               },
               {
-                "stroke_id": "char_02_s2",
+                "stroke_id": "char_13_s2",
                 "sequence_index": 2,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -9131,7 +9166,7 @@
                 }
               },
               {
-                "stroke_id": "char_03_s3",
+                "stroke_id": "char_13_s3",
                 "sequence_index": 3,
                 "stroke_family": "zhe",
                 "stroke_variant": "竖折",
@@ -9182,7 +9217,7 @@
                 }
               },
               {
-                "stroke_id": "char_04_s4",
+                "stroke_id": "char_13_s4",
                 "sequence_index": 4,
                 "stroke_family": "pie",
                 "stroke_variant": null,
@@ -9233,7 +9268,7 @@
                 }
               },
               {
-                "stroke_id": "char_05_s5",
+                "stroke_id": "char_13_s5",
                 "sequence_index": 5,
                 "stroke_family": "zhe",
                 "stroke_variant": "横折钩",
@@ -9284,7 +9319,7 @@
                 }
               },
               {
-                "stroke_id": "char_06_s6",
+                "stroke_id": "char_13_s6",
                 "sequence_index": 6,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -9335,7 +9370,7 @@
                 }
               },
               {
-                "stroke_id": "char_07_s7",
+                "stroke_id": "char_13_s7",
                 "sequence_index": 7,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -9386,7 +9421,7 @@
                 }
               },
               {
-                "stroke_id": "char_08_s8",
+                "stroke_id": "char_13_s8",
                 "sequence_index": 8,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -9437,7 +9472,7 @@
                 }
               },
               {
-                "stroke_id": "char_09_s9",
+                "stroke_id": "char_13_s9",
                 "sequence_index": 9,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -9488,7 +9523,7 @@
                 }
               },
               {
-                "stroke_id": "char_10_s10",
+                "stroke_id": "char_13_s10",
                 "sequence_index": 10,
                 "stroke_family": "shu",
                 "stroke_variant": null,
@@ -9539,7 +9574,7 @@
                 }
               },
               {
-                "stroke_id": "char_11_s11",
+                "stroke_id": "char_13_s11",
                 "sequence_index": 11,
                 "stroke_family": "heng",
                 "stroke_variant": null,
@@ -9608,7 +9643,20 @@
               "https://downloads.freemdict.com/100G_Super_Big_Collection/%E4%B8%AD%E5%8D%8E%E6%96%87%E5%8C%96%E5%B7%A5%E5%85%B7%E4%B9%A6/%E6%B1%89%E8%AF%AD%E8%AF%AD%E6%B3%95/%E7%8E%B0%E4%BB%A3%E6%B1%89%E8%AF%AD%E9%80%9A%E7%94%A8%E5%AD%97%E7%AC%94%E9%A1%BA%E8%A7%84%E8%8C%83.pdf",
               "https://www.hanzipi.com/%E6%9C%9B.html"
             ],
-            "verification_note": "Sequence and stroke count cross-checked against listed references. Detailed compound-stroke subtype classification, exemplar-specific calligraphic variation, and brush-performance parameters remain pending."
+            "verification_note": "Sequence and stroke count cross-checked against listed references. Detailed compound-stroke subtype classification, exemplar-specific calligraphic variation, and brush-performance parameters remain pending.",
+            "stroke_feature_sequence_codes": [
+              4,
+              1,
+              5,
+              3,
+              5,
+              1,
+              1,
+              1,
+              1,
+              2,
+              1
+            ]
           },
           "composition": {
             "type": "complex_or_other",
