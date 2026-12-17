@@ -4059,3 +4059,49 @@ No fixed original Kaishu reference image was selected or present in the availabl
 ### Stage policy
 
 All changes are on `research/three-layer-agi`; `master` is untouched. No tests or CI were run in this research-stage increment.
+
+
+---
+
+## 2026-12-18 — Web-Sourced Kaishu Reference Selection for 《静夜思》
+
+**Record type:** Curated discussion summary
+
+### User request
+
+The user authorized web research to find calligraphy reference images, select famous exemplars, and save this discussion in the project.
+
+### Research findings and selection
+
+1. **Whole-poem comparison candidate — Tian Yingzhang (田英章), Ouyang-style regular script**
+   - Hosting page: https://mt.sohu.com/20150615/n415052981.shtml
+   - Direct image: https://photocdn.sohu.com/20150615/mp18899341_1434357444192_27.jpeg
+   - The Sohu page is titled “田英章《欧体楷书作品100幅》”; the selected image shows the complete 20-character 《静夜思》 in regular script and is presented within that collection.
+   - Selected provisionally because the complete poem is present in one legible composition, making it suitable for whole-work, line, and character crop comparison.
+   - **Rights restriction:** the page does not establish a reusable license. Do not commit or redistribute the image in this repository until permission or a suitable license is verified. The source and attribution metadata may be retained. It is a contemporary interpretation, not a historical Tang-dynasty witness.
+
+2. **Historical style exemplar — Ouyang Xun (歐陽詢), 《九成宮醴泉銘》**
+   - Wikimedia Commons source: https://commons.wikimedia.org/wiki/File:China_9seikyu_Laisenmei.jpg
+   - A public-domain image of the famous Kaishu inscription is listed by Commons. This is suitable as a historical style/glyph reference, not as the poem's page-layout target.
+
+3. **Historical style exemplar — Yan Zhenqing (顏真卿), 《多寶塔碑》**
+   - Wikimedia Commons source: https://commons.wikimedia.org/wiki/File:多宝塔碑.唐.颜真卿.书.清中晚期拓片.东京国立博物馆藏.jpg
+   - The page identifies the Tang calligrapher and a Qing-period rubbing. It is suitable for studying Yan-style stroke and structure. Verify the exact image license before redistribution.
+
+### Methodological decisions
+
+- [ACCEPTED] Use a complete, legible 《静夜思》 image as the provisional whole-work comparison target.
+- [ACCEPTED] Use Ouyang Xun and Yan Zhenqing as separate historical Kaishu exemplars for glyph/stroke knowledge; do not conflate them with the poem's layout reference.
+- [ACCEPTED] Keep the original reference immutable and record its source, attribution, hash, and rights status when locally acquired.
+- [ACCEPTED] Do not use generated candidates as reference ground truth.
+- [ACCEPTED] Distinguish a modern calligrapher's interpretation from historical Tang calligraphy.
+- [OPEN] Acquire the selected poem image locally, compute SHA-256, and confirm rights/permission before committing or redistributing it.
+- [OPEN] Align the 20 poem character occurrences with explicit reference crop boxes; repeated glyphs remain separate occurrences.
+- [OPEN] Add character-specific crop references from the historical exemplars only where exact glyphs can be identified and transcribed reliably.
+
+### Implementation updates
+
+- The reference manifest now records the selected Tian Yingzhang whole-poem source, separate historical model exemplars, and rights restrictions.
+- Added a top-level `reference_sha256` field and corrected the comparison runner to also read `reference_asset.sha256`, resolving the previous manifest/runner hash-field mismatch.
+- Character crop states remain pending; no image comparison scores have been generated.
+- No tests or CI were run, consistent with the current project-stage instruction.
