@@ -119,3 +119,18 @@ The first implementation artifacts now define the data contracts and a proposed 
 - `layer1_intelligence/notation_authoring/curricula/kaishu_jingyesi_foundation_v0.1.json` — initial six-stage curriculum for the Kaishu 《静夜思》 project.
 
 These artifacts are initial contracts and seed data, not a validated runtime learning system. Exercises remain blocked when evidence or rights prerequisites are unmet. No source images or unverified dynamic brush claims are included.
+
+
+## Adaptive exercise selection
+
+An initial Layer-1 curriculum selector has been added at
+`layer1_intelligence/notation_authoring/curricula/select_next_exercise.py`.
+It checks prerequisite completion, evidence availability, exemplar asset and
+rights state, required human review, and observed weakness signals. It ranks
+eligible exercises by matched weaknesses, then difficulty and curriculum order,
+and reports explicit blockers for exercises that cannot yet proceed.
+
+The selector is a recommendation mechanism, not an automatic assessor. It does
+not verify evidence authenticity or mark work complete. Its progress input is
+defined by `curricula/schemas/curriculum-progress.schema.json`; an empty starter
+record is provided at `curricula/kaishu_jingyesi_progress.example.json`.
