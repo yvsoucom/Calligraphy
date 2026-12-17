@@ -136,3 +136,68 @@ def validate_character_record(record: dict[str, Any]) -> list[str]:
         )
 
     return errors
+
+
+def validate_score_character(character: dict[str, Any], *, require_component_membership: bool = False) -> list[str]:
+    """Validate the current CWSR score-instance character representation.
+
+    This adapter lets existing score instances adopt the same ordering checks
+    before they are migrated to the standalone character-record schema.
+    """
+    errors: list[str] = []
+    plan = character.get("stroke_plan") or {}
+    events = plan.get("stroke_events") or []
+    event_ids = [event.get("stroke_id") for event in events]
+    glyph = character.get("glyph", "<unknown>")
+
+    if any(not event_id for event_id in event_ids):
+        errors.append(f"{glyph}: every stroke event must have a non-empty stroke_id.")
+    if len(event_ids) != len(set(event_ids)):
+        errors.append(f"{glyph}: stroke event IDs must be unique.")
+
+    indexes = [event.get("sequence_index") for event in events]
+    if indexes != list(range(1, len(events) + 1)):
+        errors.append(f"{glyph}: global stroke sequence indexes must be consecutive from 1.")
+
+    structure = character.get("structure") or {}
+    memberships = structure.get("component_event_membership") or []
+    if require_component_membership and not memberships:
+        errors.append(f"{glyph}: component event membership is required.")
+
+    if memberships:
+        positions = {event_id: index for index, event_id in enumerate(event_ids)}
+        assigned: list[str] = []
+        for component in memberships:
+            component_id = component.get("component_id", "<unknown>")
+            member_ids = component.get("stroke_event_ids") or []
+            internal_order = component.get("internal_order") or []
+            if len(member_ids) != len(set(member_ids)):
+                errors.append(f"{glyph}/{component_id}: duplicate component event membership.")
+            if set(member_ids) != set(internal_order):
+                errors.append(
+                    f"{glyph}/{component_id}: membership and internal order must contain the same events."
+                )
+            unknown = (set(member_ids) | set(internal_order)) - set(event_ids)
+            if unknown:
+                errors.append(
+                    f"{glyph}/{component_id}: references undefined events: {', '.join(sorted(unknown))}."
+                )
+            elif internal_order != sorted(internal_order, key=positions.__getitem__):
+                errors.append(
+                    f"{glyph}/{component_id}: internal order conflicts with global stroke sequence."
+                )
+            assigned.extend(member_ids)
+
+        counts = Counter(assigned)
+        duplicates = sorted(event_id for event_id, count in counts.items() if count > 1)
+        if duplicates:
+            errors.append(
+                f"{glyph}: events assigned to multiple components: {', '.join(duplicates)}."
+            )
+        missing = sorted(set(event_ids) - set(assigned))
+        if missing:
+            errors.append(
+                f"{glyph}: component membership omits stroke events: {', '.join(missing)}."
+            )
+
+    return errors
