@@ -45,6 +45,48 @@ def _validate_points(points, canvas_size):
     return normalized
 
 
+def procedural_seed_geometry(character, stroke_event, stroke_index, stroke_count):
+    """Return a deliberately crude, clearly labelled seed path for RSL exploration.
+
+    This is not a reconstruction of the character. It spreads primary stroke
+    families across a normalized character cell so the backend can be exercised.
+    The reference comparator must drive later placement refinement; the output
+    remains procedural until replaced by source-observed geometry.
+    """
+    family = stroke_event.get("stroke_family")
+    fraction = (stroke_index - 1) / max(stroke_count - 1, 1)
+    if family == "heng":
+        y = 0.25 + 0.5 * fraction
+        points = [[0.15, y], [0.85, y]]
+    elif family == "shu":
+        x = 0.25 + 0.5 * fraction
+        points = [[x, 0.15], [x, 0.85]]
+    elif family == "pie":
+        shift = 0.18 * (fraction - 0.5)
+        points = [[0.72 + shift, 0.16], [0.5 + shift, 0.48], [0.24 + shift, 0.84]]
+    elif family == "na":
+        shift = 0.12 * (fraction - 0.5)
+        points = [[0.28 + shift, 0.28], [0.52 + shift, 0.56], [0.82 + shift, 0.82]]
+    elif family == "dian":
+        shift = 0.25 * (fraction - 0.5)
+        points = [[0.42 + shift, 0.24], [0.55 + shift, 0.43]]
+    elif family == "zhe":
+        shift = 0.2 * (fraction - 0.5)
+        points = [[0.22 + shift, 0.22], [0.76 + shift, 0.22], [0.76 + shift, 0.78]]
+    elif family == "ti":
+        shift = 0.15 * (fraction - 0.5)
+        points = [[0.2 + shift, 0.78], [0.78 + shift, 0.25]]
+    else:
+        return None
+    return {
+        "points": points,
+        "provenance": "procedural_generated",
+        "confidence": 0.05,
+        "source_refs": [],
+        "note": "Generic family seed only; not character-specific or source-traced geometry.",
+    }
+
+
 def simulate_cwsr_score(
     score,
     *,
