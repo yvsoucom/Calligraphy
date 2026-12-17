@@ -9,6 +9,25 @@
     "completed_exercises": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
     "human_reviewed_exercises": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
     "observed_weakness_signals": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "rsl_feedback_records": {
+      "type": "array",
+      "description": "Audit references to accepted RSL feedback integrated by the adapter.",
+      "items": {
+        "type": "object",
+        "required": ["feedback_id", "review_status", "accepted_signals"],
+        "properties": {
+          "feedback_id": {"type": "string"},
+          "iteration": {"type": ["integer", "null"], "minimum": 1},
+          "reference_asset_id": {"type": ["string", "null"]},
+          "reference_hash": {"type": ["string", "null"]},
+          "candidate_score_hash": {"type": ["string", "null"]},
+          "review_status": {"const": "accepted"},
+          "accepted_signals": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+          "ignored_findings": {"type": "array", "items": {"type": "object"}}
+        },
+        "additionalProperties": false
+      }
+    },
     "evidence": {
       "type": "object",
       "required": ["available_source_types"],
