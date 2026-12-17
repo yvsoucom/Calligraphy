@@ -134,3 +134,24 @@ The selector is a recommendation mechanism, not an automatic assessor. It does
 not verify evidence authenticity or mark work complete. Its progress input is
 defined by `curricula/schemas/curriculum-progress.schema.json`; an empty starter
 record is provided at `curricula/kaishu_jingyesi_progress.example.json`.
+
+## RSL feedback integration with the curriculum
+
+The RSL-to-curriculum adapter is implemented at
+`notation_authoring/curricula/rsl_feedback_to_curriculum.py`. It accepts
+Layer-1 feedback records only after explicit acceptance. Each finding must be
+mapped during review to one or more existing curriculum weakness-signal IDs
+using `curriculum_weakness_signals`; the adapter never guesses a signal from
+a metric, finding label, or free-text description.
+
+Only top-level `review_status: "accepted"` records are integrated, and
+unresolved findings are excluded. Feedback IDs and reference/candidate hashes
+are retained in the progress record. Duplicate feedback IDs are ignored,
+unknown signal IDs are reported, and a new output progress file is written
+without overwriting the input.
+
+The resulting weakness signals influence exercise priority only. They do not
+bypass prerequisites, evidence and exemplar-rights checks, or human-review
+requirements, and they do not mark exercises complete. This preserves the
+distinction between RSL diagnosis, reviewed learning evidence, and curriculum
+completion.
