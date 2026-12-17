@@ -66,3 +66,21 @@ The three-layer architecture is unchanged.
 - NPM research publication relevant to transmission/authenticity questions: https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=4016
 
 All changes remain on `research/three-layer-agi`; `master` is untouched.
+
+
+## Follow-up: historical authenticity and notation scaffold (2026-12-18)
+
+The National Palace Museum Research Quarterly article *A Study on the Authenticity of the Yan Qinli Stele and Yan Family Temple Stele* raises material questions about the transmission of the Yan Family Temple Stele. It discusses the possibility that the transmitted Yan Family Temple Stele may be a later recarved imitation, with textual and stylistic differences. This does not negate the Met image's Open Access status or its value as a documented visual witness, but it prevents the project from presenting the rubbing as uncontested evidence of Yan Zhenqing's autograph hand.
+
+The project therefore distinguishes:
+
+- **Image reuse status:** the Met's designated image is marked Public Domain/Open Access.
+- **Institutional attribution:** the Met attributes the work to Yan Zhenqing.
+- **Historical authenticity/transmission:** scholarly debate remains and must be reviewed; no definitive autograph claim is made.
+- **Permitted first-stage study:** document and analyze the visible forms of this particular rubbing, with witness identity and uncertainty preserved.
+
+A Layer-2 notation-instance scaffold has been added at `layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_study_v0.1.json`. It intentionally contains no invented text transcription, stroke sequence, page layout, image hash, or rendering result. It defines the source/provenance fields and validation gates that must be completed after the image is acquired and inspected.
+
+**Image acquisition status:** not completed in this continuation. The Commons file page confirms a 3,280 × 5,176 JPEG and CC0 1.0 declaration, but the attempted binary download into the working environment failed. No local image, checksum, or image commit is claimed. Prefer the Met's own Open Access API/image URL for the project asset; use the Commons file page as an independently documented rights/provenance cross-check, not as a substitute for recording the actual retrieval URL.
+
+Scholarly reference: https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=4016
