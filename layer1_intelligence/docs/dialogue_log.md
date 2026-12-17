@@ -4915,3 +4915,47 @@ The SVG includes all 20 character occurrences, character indices, provisional co
 - [NOT CHANGED] Canonical Layer-2 score candidate, notation grammar, symbol registry, and Layer-3 brush renderer.
 - [OPEN] Transcribe and verify the exact primary stroke sequences for 疑、霜、望; validate all component decompositions; later add evidence-based script-specific brush execution data and a genuine brush renderer.
 - All work remains on `research/three-layer-agi`; `master` is untouched.
+
+
+## 2026-12-18 — Derive Stroke Sequences for 疑、霜、望 from Component Structure and Ordering Rules
+
+**Record type:** User question and methodological clarification.  
+**Branch:** `research/three-layer-agi`
+
+### User question
+
+The user asked whether the three characters whose stroke sequences are still missing from the Li Bai 《静夜思》 Kaishu score — 疑、霜、望 — can be derived from their component structures and the general left-to-right and top-to-bottom stroke-order rules, and requested that the discussion be saved.
+
+### Agreed approach
+
+- [ACCEPTED METHOD] Use a structure-first, sequence-second workflow for each character.
+- [ACCEPTED METHOD] First identify and document the character's component hierarchy, component identities, structural relations, and each component's internally ordered stroke events.
+- [ACCEPTED METHOD] Then derive a candidate whole-character sequence by applying the relevant conventional stroke-order rules, including left-to-right, top-to-bottom, and any applicable enclosure, central-first, or character-specific ordering rules.
+- [ACCEPTED METHOD] Record the result as an explicit global sequence of stroke events, with event IDs and stroke types, and check that each component's internal order is consistent with the corresponding events in the global sequence.
+
+### Important qualification
+
+The general rules are a derivation aid, not a sufficient proof of every exact sequence. In particular:
+
+- Do not assume that all strokes of the visually left/top component must precede all strokes of the right/bottom component.
+- Do not create the global sequence merely by concatenating component sequences.
+- Identify and handle character-specific exceptions and any strokes that are conventionally deferred.
+- Verify the candidate against an authoritative standard stroke-order source, preferably GF 0023—2020 or an appropriate official Ministry of Education reference, before marking it verified.
+- Keep the result explicitly scoped to the selected standard simplified-character form and 楷書 context. A sequence for a standard character is not automatically a claim about every historical exemplar or other script.
+- If component decomposition or an individual stroke's classification is uncertain, preserve that uncertainty rather than silently forcing a result.
+
+### Application to the Li Bai score
+
+The three pending unique character types are:
+- 疑 — expected 14 strokes in the current candidate score.
+- 霜 — expected 17 strokes in the current candidate score.
+- 望 — expected 11 strokes in the current candidate score.
+
+These counts are the current score's expected counts and must themselves be checked against the selected authoritative source during transcription.
+
+### Status and next work
+
+- [ACCEPTED] Component analysis and general ordering rules may be used to construct candidate sequences for 疑、霜、望.
+- [NOT YET IMPLEMENTED] No stroke sequence, component decomposition, score JSON, SVG, notation grammar, or validator was changed by this discussion.
+- [OPEN] For each character, document the component tree first, derive the candidate event order second, and verify the complete sequence and stroke count against an authoritative standard before updating the Layer-2 candidate score and regenerating the SVG.
+- All work remains on `research/three-layer-agi`; `master` is untouched.
