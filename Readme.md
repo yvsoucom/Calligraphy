@@ -47,26 +47,32 @@ The detailed phased roadmap, corpus policy, training/evaluation progression and 
 
 The first master-specific pilot is 顏真卿楷書. Its multi-work source manifest, provenance/rights records and download helper are in `layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/`. This is currently a curated starter source set, not a trained or validated model; the roadmap defines the held-out unseen-text evaluation.
 
-## First beginner teaching-score deliverable: Li Bai's 《静夜思》 in Kaishu
+## First masterwork-based Kaishu experiment: Yan Zhenqing
 
-The first complete teaching-score example is Li Bai's 《静夜思》 (Jìng Yè Sī), authored in beginner 楷书 (Kaishu) using the CWSR structure/rhythm/performance model. It contains 20 characters in four five-character verses. Its proposed one-page vertical layout is an editorial teaching choice, not a historical manuscript reconstruction.
+The first Kaishu learning example is now a masterwork-based study of **Yan Zhenqing (颜真卿)**, using **《颜家庙碑》 (Yan Family Temple Stele)** as the primary reference. The selected source is The Metropolitan Museum of Art object **1977.375.14a–d**, a 20th-century rubbing of a stele dated 780. The Met object page labels the image Public Domain/Open Access and permits unrestricted use under its Open Access policy. This is a later rubbing witness, not the original Tang stele or an autograph sheet; the project's provenance must preserve that distinction and the scholarly transmission caveat.
 
-The Layer-2 score history is retained in these versioned instances:
+The source manifest and rights/provenance policy are in:
+
+- `layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/corpus.json`
+- `layer1_intelligence/notation_authoring/reference_resources/kaishu_exemplar_catalogue.json`
+- Decision record: `layer1_intelligence/docs/research_decisions/2026-12-18-yan-zhenqing-kaishu-masterwork-reference.md`
+
+**Implementation status:** the source and rights metadata are curated, but the official image has not yet been downloaded into the repository, hashed, transcribed, or authored as a Layer-2 score. Do not treat this as a completed score or training dataset. The next step is to acquire the Met Open Access image, preserve its original bytes, record dimensions and SHA-256, then transcribe source-observed structure and stroke information with explicit evidence status before rendering or RSL comparison.
+
+《多宝塔碑》 remains an important alternate Yan Zhenqing exemplar. However, the Smithsonian F1976.26 image page displays conflicting rights labels (CC0 and “Usage Conditions Apply”); its image must not be redistributed until the specific media rights are clarified.
+
+## Later new-text transfer experiment: Li Bai's 《静夜思》 in Kaishu
+
+Li Bai's 《静夜思》 (Jìng Yè Sī) is retained as a later experiment: after the system has learned and formalized Yan Zhenqing's Kaishu knowledge from a licensed masterwork, it will author new text using that learned knowledge. The poem contains 20 characters in four five-character verses. Its proposed one-page vertical layout is an editorial teaching choice, not a historical manuscript reconstruction.
+
+The existing Layer-2 score history is preserved as an earlier beginner-baseline research artifact, not deleted or overwritten:
 
 - Initial teaching instance: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v0.1.json`
 - Expanded machine-score drafts: `libai_jingyesi_kaishu_machine_score_v0.4.json`
-- Current human-readable symbolic score: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json`
+- Human-readable symbolic score: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json`
 
-The v0.5 JSON is authoritative. It deliberately leaves character-specific stroke order and per-stroke assignments pending source-based verification and does not place geometry or grids in Layer 2. The general-purpose `tools/render_cwsr_score.py` compiles CWSR scores for arbitrary works and scripts into a hierarchical PDF event score: whole-work begin, page begin, line begin, character begin, one row per stroke, character end, explicit inter-character gaps, line end, inter-line gaps, page end and whole-work end. Rhythm and performance are displayed at each level; unspecified values remain explicitly unspecified.
+These artifacts retain their original historical status and must not be misrepresented as a score transcribed from Yan Zhenqing's rubbing. The general-purpose `tools/render_cwsr_score.py` compiles CWSR scores for arbitrary works and scripts into a hierarchical PDF event score. The new masterwork score will use this renderer after its source-backed Layer-2 notation is authored.
 
-Generate the human-readable PDF directly from the JSON:
-
-```bash
-python -m pip install reportlab
-python -m tools.render_cwsr_score --score layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json --output layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf
-```
-
-The default output is `layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf`. The PDF is a synchronized presentation artifact; regenerate it after every score revision. The focused renderer tests are in `tests/test_cwsr_score_renderer.py`.
 
 ## Historical case study: 《快雪時晴帖》
 
