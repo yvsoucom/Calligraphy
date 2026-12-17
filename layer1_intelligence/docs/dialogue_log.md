@@ -4275,3 +4275,55 @@ The user approved proceeding with the next implementation steps from the human-a
 ### Branch policy
 
 All changes remain on `research/three-layer-agi`; `master` is untouched. No tests or CI were run.
+
+
+## 2026-12-18 — Evidence-Aware Adaptive Curriculum Selector
+
+**Record type:** User-authorized implementation and discussion preservation.
+
+### User instruction
+
+The user approved implementing the curriculum selector proposed in the preceding discussion and explicitly asked to save this discussion.
+
+### Design
+
+The selector is a deterministic recommendation component for Layer 1. It evaluates each not-yet-completed exercise against:
+- completion of declared prerequisite exercises;
+- availability of at least one acceptable source type from the exercise's evidence requirements;
+- dynamic/instructional evidence when an exercise permits dynamic brush/ink claims;
+- existence of each referenced exemplar, an acquired local asset, and an explicitly acceptable rights state;
+- recorded human review when required by the exercise policy.
+
+Eligible exercises are ranked by the number of matched observed weakness signals, then lower difficulty, then original curriculum order. Completed exercises are excluded. The selector reports blockers for every ineligible exercise, not only the selected recommendation.
+
+### Files added
+
+- `layer1_intelligence/notation_authoring/curricula/select_next_exercise.py` — deterministic selector and JSON command-line interface.
+- `layer1_intelligence/notation_authoring/curricula/schemas/curriculum-progress.schema.json` — progress/evidence input contract.
+- `layer1_intelligence/notation_authoring/curricula/kaishu_jingyesi_progress.example.json` — intentionally empty starter progress state; it does not claim that any exercise or evidence is complete.
+- `layer1_intelligence/notation_authoring/curricula/README.md` — usage instructions and evidence/review policy.
+
+### Use
+
+From the repository root:
+
+```bash
+python layer1_intelligence/notation_authoring/curricula/select_next_exercise.py \
+  --curriculum layer1_intelligence/notation_authoring/curricula/kaishu_jingyesi_foundation_v0.1.json \
+  --progress layer1_intelligence/notation_authoring/curricula/kaishu_jingyesi_progress.example.json
+```
+
+The empty example progress file is expected to yield no eligible exercise because no evidence or human-review records have been supplied. A working progress file should only be updated after evidence acquisition and review.
+
+### Safeguards and limitations
+
+- The selector recommends; it does not mark an exercise complete or validate evidence authenticity.
+- Evidence inventory entries are assertions supplied by the caller and must be independently checked.
+- Rights are accepted only when explicitly marked `public_domain_verified`, `licensed`, or `permission_granted`, and the referenced local asset is present in the catalogue.
+- Static images cannot satisfy dynamic brush/ink evidence requirements.
+- The selector is not yet connected to a persistent learner profile, RSL feedback stream, or automatic assessment pipeline.
+- No tests or CI were run, consistent with the current stage policy.
+
+### Branch policy
+
+All changes remain on `research/three-layer-agi`; `master` is untouched.
