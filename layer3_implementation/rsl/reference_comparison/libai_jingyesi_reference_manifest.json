@@ -1,0 +1,194 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "libai-jingyesi-kaishu-reference-set",
+  "reference_policy": "One immutable original reference image per selected exemplar; never use generated outputs as reference.",
+  "status": "reference_assets_not_yet_selected",
+  "work": {
+    "title": "静夜思",
+    "script": "kaishu",
+    "text": "床前明月光，疑是地上霜。举头望明月，低头思故乡。"
+  },
+  "reference_asset": null,
+  "registration": {
+    "method": "foreground_bbox_scale_translate",
+    "rotation_degrees": 0,
+    "allow_nonuniform_scale": false,
+    "background_estimation": "border_median",
+    "threshold_method": "otsu_or_explicit",
+    "immutable_sha256": null
+  },
+  "crops": [
+    {
+      "crop_id": "crop_01",
+      "character_index": 1,
+      "glyph": "床",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_02",
+      "character_index": 2,
+      "glyph": "前",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_03",
+      "character_index": 3,
+      "glyph": "明",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_04",
+      "character_index": 4,
+      "glyph": "月",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_05",
+      "character_index": 5,
+      "glyph": "光",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_06",
+      "character_index": 6,
+      "glyph": "疑",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_07",
+      "character_index": 7,
+      "glyph": "是",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_08",
+      "character_index": 8,
+      "glyph": "地",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_09",
+      "character_index": 9,
+      "glyph": "上",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_10",
+      "character_index": 10,
+      "glyph": "霜",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_11",
+      "character_index": 11,
+      "glyph": "举",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_12",
+      "character_index": 12,
+      "glyph": "头",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_13",
+      "character_index": 13,
+      "glyph": "望",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_14",
+      "character_index": 14,
+      "glyph": "明",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_15",
+      "character_index": 15,
+      "glyph": "月",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_16",
+      "character_index": 16,
+      "glyph": "低",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_17",
+      "character_index": 17,
+      "glyph": "头",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_18",
+      "character_index": 18,
+      "glyph": "思",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_19",
+      "character_index": 19,
+      "glyph": "故",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_20",
+      "character_index": 20,
+      "glyph": "乡",
+      "source_bbox": null,
+      "status": "awaiting_reference_image_and_character_alignment"
+    }
+  ],
+  "comparison_levels": [
+    "whole_work",
+    "page",
+    "line",
+    "character",
+    "component",
+    "stroke"
+  ],
+  "metric_policy": {
+    "supported_only": true,
+    "unsupported_omitted": true,
+    "similarity_range": [
+      0,
+      1
+    ],
+    "metrics": {
+      "silhouette_iou": "binary foreground intersection over union after registration",
+      "chamfer_similarity": "exp(-symmetric_chamfer_distance / diagonal)",
+      "projection_similarity": "mean horizontal and vertical projection cosine similarity",
+      "stroke_coverage": "candidate/reference foreground overlap; only if stroke segmentation is available"
+    },
+    "weights": {
+      "silhouette_iou": 0.4,
+      "chamfer_similarity": 0.35,
+      "projection_similarity": 0.25
+    },
+    "note": "Weights are initial engineering defaults, not validated quality criteria. Stroke-level scores are omitted unless trustworthy stroke correspondence exists."
+  },
+  "review": {
+    "machine_findings_pending_human_review": true,
+    "score_changes_require_review": true
+  }
+}
