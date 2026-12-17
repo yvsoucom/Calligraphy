@@ -9,6 +9,7 @@ import jsonschema
 
 from layer2_notation.notation_system.validation.character_record import (
     validate_character_record,
+    validate_score_character,
 )
 
 
@@ -61,6 +62,31 @@ def make_record():
 class CharacterRecordValidationTests(unittest.TestCase):
     def test_accepts_interleaved_component_events(self):
         self.assertEqual(validate_character_record(make_record()), [])
+
+
+    def test_existing_jingyesi_score_character_sequences(self):
+        score_path = (
+            Path(__file__).parents[1]
+            / "layer2_notation/notation_instance/instances/"
+              "libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json"
+        )
+        score = json.loads(score_path.read_text(encoding="utf-8"))
+        characters = [
+            character
+            for system in score["systems"]
+            for character in system["characters"]
+        ]
+        self.assertEqual(len(characters), 20)
+        for character in characters:
+            with self.subTest(glyph=character["glyph"], index=character.get("global_character_index")):
+                self.assertEqual(validate_score_character(character), [])
+
+        decomposed = [
+            character for character in characters
+            if (character.get("structure") or {}).get("component_event_membership")
+        ]
+        self.assertEqual({character["glyph"] for character in decomposed}, {"疑", "霜", "望"})
+        self.assertEqual(len(decomposed), 3)
 
     def test_record_matches_json_schema(self):
         schema_path = (
