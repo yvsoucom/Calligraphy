@@ -5108,7 +5108,7 @@ Added:
 - `layer2_notation/notation_system/schemas/cwsr-character-notation-record.schema.json` — Draft 2020-12 JSON Schema, version 1.1.0.
 - `layer2_notation/notation_system/validation/character_record.py` — semantic validator for event-ID uniqueness, consecutive global indexes, component hierarchy references/cycles, leaf-component ownership, complete event assignment, and consistency of component-local order with global order.
 - `tests/test_character_notation_record.py` — tests for interleaving, conflicting component order, missing/duplicate event assignment, nonconsecutive indexes, invalid hierarchy references/cycles, and JSON Schema conformance.
-- Updated `layer2_notation/README.md`? No. The notation-system index was updated at `layer2_notation/notation_system/README.md` to document the schema and validator.
+- Updated `layer2_notation/README.md`? No. The notation-system index at `layer2_notation/notation_system/README.md` was updated to document the schema and validator.
 
 The record remains Layer-2 symbolic notation: it does not add geometry, coordinates, vector paths, pressure measurements, or physical brush trajectories.
 
