@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yvsoucom/Calligraphy/blob/research/three-layer-agi/layer1_intelligence/notation_authoring/knowledge_records/schemas/brush-ink-knowledge.schema.json",
+  "title": "Brush and Ink Knowledge Record",
+  "description": "Layer-1 evidence-aware knowledge about brush and ink; distinguishes visible outcomes from documented or inferred dynamics.",
+  "type": "object",
+  "required": ["knowledge_record_version", "record_id", "subject", "observations", "review"],
+  "properties": {
+    "knowledge_record_version": {"type": "string"},
+    "record_id": {"type": "string"},
+    "subject": {
+      "type": "object",
+      "required": ["script"],
+      "properties": {
+        "script": {"type": "string"},
+        "calligrapher": {"type": ["string", "null"]},
+        "work": {"type": ["string", "null"]},
+        "exercise_or_character": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["observation_id", "dimension", "statement", "evidence_mode", "provenance", "confidence", "status"],
+        "properties": {
+          "observation_id": {"type": "string"},
+          "dimension": {"enum": ["brush_posture", "brush_tip", "starting_action", "stroke_motion", "turning", "lifting", "pressing", "direction", "speed", "continuity", "pressure", "contact_width", "ink_loading", "water_content", "ink_density", "dry_wet_effect", "edge_texture", "timing", "other"]},
+          "statement": {"type": "string"},
+          "evidence_mode": {"enum": ["static_visual_outcome", "dynamic_video", "instructional_demonstration", "written_instruction", "instrumented_measurement", "cross_source_inference", "model_hypothesis"]},
+          "temporal_resolution": {"enum": ["not_available", "coarse", "frame_level", "continuous_measurement"]},
+          "provenance": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["source_id", "locator"],
+              "properties": {
+                "source_id": {"type": "string"},
+                "locator": {"type": "string"},
+                "source_hash": {"type": ["string", "null"]},
+                "rights_status": {"enum": ["public_domain_verified", "licensed", "permission_granted", "view_only_or_unclear", "restricted", "not_assessed"]}
+              },
+              "additionalProperties": false
+            }
+          },
+          "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+          "status": {"enum": ["observed", "documented", "derived", "hypothesis", "unresolved", "contradicted"]},
+          "limitations": {"type": "array", "items": {"type": "string"}},
+          "alternative_explanations": {"type": "array", "items": {"type": "string"}},
+          "review_status": {"enum": ["unreviewed", "accepted", "rejected", "needs_evidence", "disputed"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    "prohibited_inferences": {"type": "array", "items": {"type": "string"}},
+    "review": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["draft", "partially_reviewed", "reviewed", "disputed"]},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
