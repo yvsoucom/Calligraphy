@@ -110,7 +110,8 @@ def compare_poem(reference_path: str | Path, candidate_path: str | Path,
     reference_path, candidate_path = Path(reference_path), Path(candidate_path)
     reference_hash = sha256_file(reference_path)
     candidate_hash = sha256_file(candidate_path)
-    if crop_manifest.get("reference_sha256") not in (None, reference_hash):
+    expected_reference_hash = crop_manifest.get("reference_sha256") or crop_manifest.get("reference_asset", {}).get("sha256")
+    if expected_reference_hash not in (None, reference_hash):
         raise ValueError("Reference hash differs from immutable crop manifest")
     ref = load_foreground(reference_path)
     cand = load_foreground(candidate_path)
