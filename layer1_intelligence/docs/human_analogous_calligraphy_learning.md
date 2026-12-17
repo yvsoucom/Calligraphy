@@ -155,3 +155,23 @@ bypass prerequisites, evidence and exemplar-rights checks, or human-review
 requirements, and they do not mark exercises complete. This preserves the
 distinction between RSL diagnosis, reviewed learning evidence, and curriculum
 completion.
+
+## Exporting RSL history into reviewable feedback
+
+The controller now exposes its reference descriptor in the run result and
+records a canonical hash for each detailed implementation instance. The
+Layer-1 exporter at
+`notation_authoring/feedback_schema/export_rsl_run.py` converts each iteration
+into a separate record conforming to the feedback schema.
+
+The exporter requires the actual immutable source-image SHA-256 and a stable
+reference asset ID. A hash of the descriptor is not interchangeable with the
+image hash. It preserves metrics and candidate hashes, but defaults unsupported
+finding classification, scope, and evidence to unclassified, unspecified, and
+unresolved. Every exported record remains pending review and has no curriculum
+weakness mapping.
+
+The complete learning-feedback path is therefore: RSL comparison → formal
+feedback export → human review and explicit signal mapping → progress update →
+adaptive exercise selection. Only the reviewed/accepted stage may influence
+curriculum priority.
