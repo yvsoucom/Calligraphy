@@ -1,5 +1,6 @@
 {
-  "curriculum_version": "0.1.0",
+  "$comment": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.",
+"curriculum_version": "0.1.0",
   "curriculum_id": "kaishu-jingyesi-foundation",
   "title": "Foundational Kaishu Learning and Progressive Imitation for 静夜思",
   "script": "kaishu",
