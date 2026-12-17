@@ -1,5 +1,6 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.",
+"$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/yvsoucom/Calligraphy/blob/research/three-layer-agi/layer1_intelligence/notation_authoring/knowledge_records/schemas/exemplar-style-knowledge.schema.json",
   "title": "Exemplar and Style Knowledge Record",
   "description": "Layer-1 record separating general script knowledge, calligrapher style, work-specific observations, performance models, and unresolved hypotheses.",
