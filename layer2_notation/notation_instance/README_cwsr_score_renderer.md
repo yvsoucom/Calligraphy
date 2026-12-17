@@ -101,3 +101,15 @@ python -m tools.render_cwsr_score \\
 ## Second example: non-poem Lishu practice score
 
 A second generic fixture is provided at `instances/practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json`. It is a four-character practice phrase, `天地玄黄`, in Clerical Script (隶书), deliberately not presented as a historical exemplar or poem. It exercises the same five-level hierarchy, separate score lanes, explicit inter-character and inter-line gaps, and 26 untranscribed stroke placeholders. The placeholders remain marked unverified; the provisional expected counts are not claimed as source-verified transcriptions.
+
+ 
+## Source-grounded learning candidate: Li Bai 《静夜思》
+
+A separate candidate score is available at
+`instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json`.
+It builds on the existing 0.7.0 score and updates only the evidence record for
+the first character 床: the Ministry of Education dictionary supports the
+standard 广-above-木 component arrangement and the unhooked central vertical.
+The seven-stroke sequence remains sourced to GF 0023-2020. Component proportions,
+style, brush dynamics, and glyph geometry remain unspecified. The candidate is
+pending domain review and does not replace the existing score.
