@@ -286,8 +286,17 @@
       "internal_spacing": null,
       "white_space_balance": null,
       "evidence_refs": [
-        "stroke_order_reference_pending_visual_review"
-      ]
+        "moe_dictionary_variants_A01203",
+        "gf0023_2020_bed_7stroke_row"
+      ],
+      "dictionary_supported_form_note": {
+        "statement": "The standard form is described as 广 above 木; the central vertical of 木 is not hooked.",
+        "original_chinese": "「广」下作「木」，中豎不鉤，寫法參「木」字。",
+        "source_id": "moe_dictionary_variants_A01203",
+        "source_url": "https://dict.variants.moe.edu.tw/dictView.jsp?educode=A01203",
+        "evidence_scope": "standard glyph/component description, not a measured calligraphic exemplar",
+        "limitation": "Does not establish component proportions, stroke pressure, brush trajectory, or a particular calligrapher's style."
+      }
     },
     "rhythm": {
       "pace": "line_level_tempo",
@@ -309,11 +318,13 @@
     "supported_now": [
       "The current score records seven primary stroke events for 床.",
       "The primary family sequence is 点、横、撇、横、竖、撇、点.",
-      "Each event is linked in the score to a GF 0023-2020 feature code and character/sequence locator."
+      "Each event is linked in the score to a GF 0023-2020 feature code and character/sequence locator.",
+      "The Taiwan Ministry of Education Dictionary of Chinese Character Variants describes the standard form as 广 above 木 and specifies that the central vertical of 木 is not hooked."
     ],
     "provisional": [
       "The 广-over-木 component interpretation and semi-surrounding topology are provisional.",
-      "The current structural confidence value is 0.35 and is not a calibrated probability."
+      "The current structural confidence value is 0.35 and is not a calibrated probability.",
+      "The semi-surrounding classification is retained as a structural analysis label; the cited dictionary passage directly confirms the component arrangement but does not itself assign that structural taxonomy."
     ],
     "unknown": [
       "Exact Kaishu subtypes and brush entry/exit details for each stroke.",
@@ -328,9 +339,39 @@
     "source_score_sha256": "not_computed_in_this_record",
     "source_reference_id": "moe_gf0023_2020",
     "source_reference_claim": "GF 0023-2020",
-    "verification_note": "This output extracts and organizes the current score's existing transcription. The standard itself and every row have not been independently re-audited in this study.",
+    "verification_note": "This output now cross-checks the existing score transcription against the GF 0023-2020 床 row and adds a Ministry of Education dictionary description of standard component form. The primary stroke sequence is supported by the cited standard row; the dictionary supports component arrangement. This is still not a full calligraphy-exemplar study, and no brush-performance details or geometry are inferred.",
     "no_reference_image_used": true,
-    "no_geometry_inferred": true
+    "no_geometry_inferred": true,
+    "source_register": [
+      {
+        "source_id": "gf0023_2020_bed_7stroke_row",
+        "title": "GF 0023-2020 通用规范汉字笔顺规范, 7画 table, 床 row",
+        "url": "https://jwc.hntou.edu.cn/yywz/zlxz/202403/P020240321636511685938.pdf",
+        "supports": "床 has 7 strokes; sequence codes 4 1 3 1 2 3 4; character-list index 0831; UCS 05E8A.",
+        "limitations": "Standard stroke-order data, not a calligraphy style exemplar or brush-performance record."
+      },
+      {
+        "source_id": "moe_dictionary_variants_A01203",
+        "title": "Taiwan Ministry of Education, Dictionary of Chinese Character Variants, A01203 床",
+        "url": "https://dict.variants.moe.edu.tw/dictView.jsp?educode=A01203",
+        "supports": "Standard glyph description: 广 above 木; the central vertical is not hooked; consult 木 for writing form.",
+        "limitations": "Standard glyph description and historical etymology, not a specific Kaishu exemplar."
+      },
+      {
+        "source_id": "commons_regular_script_samples_cc0",
+        "title": "Wikimedia Commons, Regular-script-samples.svg",
+        "url": "https://commons.wikimedia.org/wiki/File:Regular-script-samples.svg",
+        "supports": "CC0 vector-traced comparative samples attributed to premodern Kaishu inscriptions by Ouyang Xun, Ouyang Tong, Yan Zhenqing, Liu Gongquan, and Zhao Mengfu.",
+        "limitations": "Comparative script exemplars; not the poem 《静夜思》 and not evidence for the exact form of 床 unless the glyph appears in the selected samples."
+      },
+      {
+        "source_id": "jiangyou_li_bai_memorial_cursive_jingyesi_1980",
+        "title": "Jiangyou Li Bai Memorial Museum, 1980 Gao Shukai cursive-script banner of 《静夜思》",
+        "url": "https://lbjng.cn/cp/sh/20250714160333164877/",
+        "supports": "Museum catalogue metadata for an exact-poem cursive-script object.",
+        "limitations": "Cursive, not Kaishu; contemporary work with no reuse license established. Metadata only; do not reuse image."
+      }
+    ]
   },
   "next_learning_questions": [
     "Acquire a lawful Kaishu exemplar containing 床 or its relevant components and record the exact image provenance.",
