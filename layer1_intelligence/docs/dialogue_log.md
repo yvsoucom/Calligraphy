@@ -4568,3 +4568,24 @@ No RSL similarity score or completed Layer-3 calligraphy render is claimed. The 
 ### Status
 
 This follow-up adds source-backed learning and a structured output example, but no autonomous crawler, glyph-specific geometry provider, or actual RSL experiment was implemented or run. No tests or CI were run because this change is research data and documentation only. All changes remain on `research/three-layer-agi`; `master` is untouched.
+
+### Layer-2 candidate and human-readable example output
+
+Created a separate score candidate based on the current 0.7.0 score:
+`layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json`.
+
+The candidate updates only the first character 床 with the dictionary-supported standard component arrangement (广 above 木; central vertical unhooked), adds the Ministry of Education dictionary source reference, and retains the existing seven-stroke sequence. It does not assign new proportions, brush actions, or geometry. The candidate is marked pending domain review; the previous score is not overwritten.
+
+Created a human-readable PDF example output for the user at `li_bai_jingyesi_chuang_learning_output.pdf` (conversation attachment). It presents the poem, the seven-stroke score excerpt, evidence/unknown distinctions, source list, and RSL limitations. This PDF is a compiled explanatory score sheet, not a calligraphy glyph rendering.
+
+Updated the self-study record, knowledge README, score-renderer README, and RSL README to link the new candidate and structured output.
+
+### Current state after this turn
+
+- Layer 1: source-grounded knowledge for 床 is improved by the GF 0023-2020 row and the Ministry of Education dictionary description.
+- Layer 2: a new, separate 0.8.0 candidate encodes the evidence update.
+- Layer 3: no glyph-faithful render or actual RSL comparison is claimed. The generic procedural geometry remains low-confidence and is not a faithful 床 glyph.
+- Whole-poem RSL: still blocked on a lawful fixed Kaishu reference for the exact poem and 20 crop annotations. The Li Bai Memorial Museum object located in this turn is cursive, not Kaishu, and its image reuse rights are not established.
+- No code implementation, tests, or CI were run; this turn added research records, a data-only score candidate, and documentation.
+
+All work remains on `research/three-layer-agi`; `master` is untouched.
