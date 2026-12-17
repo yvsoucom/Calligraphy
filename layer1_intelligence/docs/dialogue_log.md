@@ -4105,3 +4105,57 @@ The user authorized web research to find calligraphy reference images, select fa
 - Added a top-level `reference_sha256` field and corrected the comparison runner to also read `reference_asset.sha256`, resolving the previous manifest/runner hash-field mismatch.
 - Character crop states remain pending; no image comparison scores have been generated.
 - No tests or CI were run, consistent with the current project-stage instruction.
+
+
+## 2026-12-18 — Expanded Web Research and Selection of Famous Kaishu Models
+
+**Record type:** User-authorized web research and reference-selection decision.
+
+### User request
+
+The user asked to find reference images on the web, select famous calligraphy models, and save this discussion in the project.
+
+### Exact-text 《静夜思》 candidates
+
+- **田英章《欧体楷书作品100幅》**, already retained in the reference manifest as a provisional complete-poem comparison candidate. The Sohu-hosted page identifies the collection and includes a legible complete 《静夜思》 image: https://mt.sohu.com/20150615/n415052981.shtml. This is a contemporary interpretation, not a Tang historical witness. Reuse permission is not established; do not commit or redistribute the image without clearance.
+- **葛学功《颜体大楷书李白静夜思》**, page: https://www.sohu.com/a/150648221_99923051. The page describes complete horizontal and vertical versions. This is a useful exact-text alternative, but it is a contemporary work and no reusable license was established.
+- **苏波《李白静夜思》楷书作品**, page: https://blog.sina.com.cn/s/blog_644479fa0102yv2e.html. The page describes a complete regular-script work and image variants. It is another exact-text alternative, but reuse permission is not established.
+
+### Famous historical Kaishu models selected
+
+1. **Primary model: 欧阳询《九成宫醴泉铭》**
+   - Palace Museum technical overview: https://www.dpm.org.cn/journal_detail/111880.html
+   - Commons image page already listed in the manifest: https://commons.wikimedia.org/wiki/File:China_9seikyu_Laisenmei.jpg
+   - The Palace Museum identifies it as a 632 CE stele written by Ouyang Xun and describes its regular-script form, brushwork, and compact, balanced structure. Select it as the primary historical Kaishu style and glyph-structure model, not as the whole-poem page target.
+
+2. **Secondary model: 颜真卿《多宝塔碑》**
+   - Palace Museum calligraphy collection context: https://www.dpm.org.cn/collection/handwriting/232855.html
+   - Commons image page recorded in the manifest: https://commons.wikimedia.org/wiki/File:多宝塔碑.唐.颜真卿.书.清中晚期拓片.东京国立博物馆藏.jpg
+   - Use as a contrasting historical Kaishu tradition for stroke and structure study. Verify the exact image-file license before reuse.
+
+3. **Supplementary institutional exemplar: 欧阳询《卜商读书帖页》**
+   - Palace Museum collection page: https://www.dpm.org.cn/collection/handwriting/234554.html
+   - Palace Museum article: https://www.dpm.org.cn/explode/others/256953.html
+   - Useful for institutional attribution and historical context. It is not the complete poem and museum image reuse terms must be checked separately.
+
+4. **Comparative overview: Regular-script-samples.svg**
+   - Wikimedia Commons: https://commons.wikimedia.org/wiki/File:Regular-script-samples.svg
+   - Shows modern vector tracings of pre-modern inscriptions associated with Ouyang Xun, Ouyang Tong, Yan Zhenqing, Liu Gongquan, and Zhao Mengfu. It is a useful overview, not a primary manuscript or rubbing. Verify the SVG's own license before reuse.
+
+### Accepted selection and evidence policy
+
+- [ACCEPTED] Keep exact-text composition references separate from historical style exemplars.
+- [SELECTED] Primary historical Kaishu model: 欧阳询《九成宫醴泉铭》.
+- [SELECTED] Secondary contrasting model: 颜真卿《多宝塔碑》.
+- [PROVISIONAL] Keep 田英章's complete 《静夜思》 as the provisional whole-poem comparison candidate; 葛学功 and 苏波 are alternatives pending rights clearance.
+- [ACCEPTED] A famous historical style exemplar can guide stroke and character-structure knowledge, but it cannot stand in as the original page-layout reference for a different poem.
+- [ACCEPTED] A source webpage being publicly viewable does not mean its image is reusable. No modern image will be committed or redistributed without a suitable license or permission.
+- [ACCEPTED] Never fabricate a reference image, crop coordinates, or historical attribution. Record source, attribution, role, rights status, and hash after lawful local acquisition.
+
+### Implementation update
+
+Updated the reference manifest with the new web-researched candidates, institutional sources, model roles, rights caveats, and selection decision. The existing exact-poem candidate remains pending local acquisition and rights review. Character crop boxes and actual similarity scores remain unavailable until a lawful fixed reference image is acquired and aligned.
+
+### Stage policy
+
+All work remains on research/three-layer-agi; do not modify master. No tests or CI were run.
