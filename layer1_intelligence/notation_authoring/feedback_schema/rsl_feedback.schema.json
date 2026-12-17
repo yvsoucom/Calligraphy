@@ -42,8 +42,8 @@
         "type": "object",
         "required": ["finding_type", "scope", "description", "evidence_status"],
         "properties": {
-          "finding_type": {"enum": ["observed_discrepancy", "uncertain_correspondence", "simulation_limitation", "notation_gap", "knowledge_gap", "possible_source_ambiguity"]},
-          "scope": {"enum": ["whole_work", "page", "line", "character", "component", "stroke"]},
+          "finding_type": {"enum": ["observed_discrepancy", "uncertain_correspondence", "simulation_limitation", "notation_gap", "knowledge_gap", "possible_source_ambiguity", "unclassified_machine_finding"]},
+          "scope": {"enum": ["whole_work", "page", "line", "character", "component", "stroke", "unspecified"]},
           "target_id": {"type": ["string", "null"]},
           "description": {"type": "string"},
           "evidence_status": {"enum": ["directly_observed", "machine_measured", "inferred", "unresolved"]},
