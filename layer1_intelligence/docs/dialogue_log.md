@@ -3770,3 +3770,28 @@ Continue retrieval of exact GF 0023-2020 primary-feature sequences for 静、疑
 3. Review the current Layer-2 notation definition and canonical machine JSON instances; align them with the Layer-1 knowledge model and Layer-3 execution contract.
 4. Implement the smallest complete end-to-end example: one reference image → authored symbolic notation → detailed machine instance → simulation output → visual comparison → structured Layer-1 feedback.
 5. Keep all work on `research/three-layer-agi`; do not modify `master`.
+
+
+### Follow-up inspection — Existing simulation resources located
+
+The reusable simulation package from the earlier stroke-taxonomy/simulation work is present in the current three-layer branch under `layer3_implementation/real_calligraphy/`. The following implementation resources were inspected:
+
+- `layer3_implementation/real_calligraphy/draw_stroke.py` — stroke-family drawing functions; normalizes gesture parameters, calls stroke physics, and sends generated samples to the SVG ink renderer.
+- `layer3_implementation/real_calligraphy/stroke_physics.py` — `simulate_gesture` and `simulate_gesture_v2`; generates samples from control points and pressure/width/motion/ink parameters.
+- `layer3_implementation/real_calligraphy/svg_renderer.py` — converts samples into SVG ink marks.
+- `layer3_implementation/real_calligraphy/stroke_engine.py` and `stroke_render_system.py` — dispatch and register stroke renderers.
+- `layer3_implementation/real_calligraphy/draw_character.py`, `draw_component.py`, and `generate_real_calligraphy.py` — compose stroke renderers into character/component/page rendering.
+- `layer3_implementation/gesture_utils.py` — normalizes semantic gesture arguments into numeric pressure, width, motion, and ink parameters.
+
+The code is a useful implementation foundation, not yet a complete bridge from the current canonical CWSR JSON score to a fully evidence-grounded simulation. In particular, the current semantic interpreter (`layer3_implementation/interpretation.py`) emits a timed semantic performance instance but explicitly does not generate brush geometry. The integration task is therefore to add an explicit, provenance-aware bridge from its resolved events and Layer-1/Layer-2 stroke knowledge to the existing stroke engine's inputs.
+
+### Integration guidance
+
+- Preserve the existing symbolic score as the authoritative authored source.
+- Convert each resolved stroke event into a detailed implementation event; include the selected stroke renderer, control points/geometry source, normalized gesture parameters, timing, and ink parameters.
+- Distinguish source-transcribed geometry from procedural or profile-generated geometry. Never label a procedural path as a traced historical stroke.
+- Use the existing simulation/rendering modules as Layer-3 backends, but keep their numeric defaults and implementation vocabulary out of the canonical Layer-2 symbol registry.
+- Add a comparison/export stage that retains the original reference image, generated simulation image, alignment/crop metadata, and structured discrepancy annotations.
+- The first vertical slice should use a small, fully inspectable sample (preferably one character and its source crop) before scaling to a whole work.
+
+No tests or CI runs were initiated for this follow-up inspection, in accordance with the current-stage decision above.
