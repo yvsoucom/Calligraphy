@@ -1,7 +1,11 @@
 # Copyright (c) 2025-2026 Lican Huang.
 # Licensed under the MIT License.
 
+import json
 import unittest
+from pathlib import Path
+
+import jsonschema
 
 from layer2_notation.notation_system.validation.character_record import (
     validate_character_record,
@@ -57,6 +61,14 @@ def make_record():
 class CharacterRecordValidationTests(unittest.TestCase):
     def test_accepts_interleaved_component_events(self):
         self.assertEqual(validate_character_record(make_record()), [])
+
+    def test_record_matches_json_schema(self):
+        schema_path = (
+            Path(__file__).parents[1]
+            / "layer2_notation/notation_system/schemas/cwsr-character-notation-record.schema.json"
+        )
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        jsonschema.validate(make_record(), schema)
 
     def test_rejects_component_order_conflicting_with_global_order(self):
         record = make_record()
