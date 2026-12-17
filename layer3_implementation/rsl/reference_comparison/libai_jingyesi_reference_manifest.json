@@ -263,5 +263,63 @@
       "source": "https://commons.wikimedia.org/wiki/File:多宝塔碑.唐.颜真卿.书.清中晚期拓片.东京国立博物馆藏.jpg",
       "rights_note": "The calligraphy is a Tang work and the linked rubbing is identified as a Qing-era rubbing; verify the exact Commons license/rights statement before redistribution."
     }
-  ]
+  ],
+  "reference_research": {
+    "researched_on": "2026-12-18",
+    "exact_poem_candidates": [
+      {
+        "artist": "葛学功",
+        "title": "颜体大楷书李白《静夜思》",
+        "source_page": "https://www.sohu.com/a/150648221_99923051",
+        "suitability": "Complete poem in large regular script; exact-text candidate if image provenance and permissions are cleared.",
+        "rights_status": "Unverified; do not redistribute or commit the image without permission or a suitable license."
+      },
+      {
+        "artist": "苏波",
+        "title": "李白《静夜思》楷书作品",
+        "source_page": "https://blog.sina.com.cn/s/blog_644479fa0102yv2e.html",
+        "suitability": "Complete poem in regular script; page describes the work and image variants.",
+        "rights_status": "Contemporary work; permission/license not established. Do not redistribute without clearance."
+      }
+    ],
+    "historical_kaishu_sources": [
+      {
+        "artist": "欧阳询",
+        "work": "《九成宫醴泉铭》",
+        "institutional_source": "https://www.dpm.org.cn/journal_detail/111880.html",
+        "image_source": "https://commons.wikimedia.org/wiki/File:China_9seikyu_Laisenmei.jpg",
+        "role": "Primary historical Kaishu style exemplar for stroke and character-structure study; not a whole-poem layout target.",
+        "evidence": "The Palace Museum describes the inscription as a 632 CE Kaishu stele by Ouyang Xun and discusses its brushwork and structure.",
+        "rights_status": "Commons source previously recorded as public domain; verify exact file page and reuse terms before storing a local copy."
+      },
+      {
+        "artist": "欧阳询",
+        "work": "《卜商读书帖页》",
+        "institutional_source": "https://www.dpm.org.cn/collection/handwriting/234554.html",
+        "article_source": "https://www.dpm.org.cn/explode/others/256953.html",
+        "role": "Institutional reference for Ouyang Xun's regular script and historical attribution; not a complete poem target.",
+        "rights_status": "Museum page provides collection information; image reuse terms must be checked separately."
+      },
+      {
+        "artist": "颜真卿",
+        "work": "《多宝塔碑》",
+        "institutional_source": "https://www.dpm.org.cn/collection/handwriting/232855.html",
+        "image_source": "https://commons.wikimedia.org/wiki/File:多宝塔碑.唐.颜真卿.书.清中晚期拓片.东京国立博物馆藏.jpg",
+        "role": "Secondary historical Kaishu exemplar for Yan-style stroke and structure comparison.",
+        "rights_status": "Verify the exact image file's license before local redistribution."
+      },
+      {
+        "artist": "欧阳询、欧阳通、颜真卿、柳公权、赵孟頫",
+        "work": "Regular-script comparative samples",
+        "image_source": "https://commons.wikimedia.org/wiki/File:Regular-script-samples.svg",
+        "role": "Overview of several major Kaishu traditions; modern vector tracings of pre-modern source inscriptions, not primary manuscript scans.",
+        "rights_status": "Commons page states source inscriptions are public domain and identifies the SVG as uploader-created vector tracings; verify the SVG's own license before reuse."
+      }
+    ],
+    "selection_decision": {
+      "whole_poem": "Retain the already selected Tian Yingzhang complete-poem image as a provisional comparison candidate, pending local acquisition and rights review. The newly found Ge Xuegong and Su Bo examples are alternatives, not automatically cleared assets.",
+      "historical_style": "Use Ouyang Xun's 《九成宫醴泉铭》 as the primary historical Kaishu model; use Yan Zhenqing's 《多宝塔碑》 as a secondary contrasting model.",
+      "separation": "Do not conflate exact-text composition reference, historical style exemplars, and individual-glyph knowledge sources."
+    }
+  }
 }
