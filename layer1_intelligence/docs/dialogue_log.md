@@ -4862,3 +4862,56 @@ A future validator should check that:
 - [OPEN] Inspect the current Layer-2 notation specification and score instances before fixing field names, bracket tokens, and versioned migration rules.
 
 All work remains on `research/three-layer-agi`; `master` is untouched.
+
+
+## 2026-12-18 — Generate a Full-Poem SVG Score Sheet for Li Bai's 《静夜思》
+
+**Record type:** User request, score rendering, and output record.  
+**Branch:** `research/three-layer-agi`
+
+### User request
+
+The user asked to generate an SVG output for the complete Li Bai poem 《静夜思》 and save the discussion.
+
+### Source score and scope
+
+Used the existing Layer-2 candidate:
+`layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json`
+
+The candidate contains the 20-character simplified-text variant in four five-character verse systems:
+- 床前明月光
+- 疑是地上霜
+- 举头望明月
+- 低头思故乡
+
+The output follows the candidate's four-column vertical layout proposal, with columns read from right to left and characters from top to bottom.
+
+### SVG output
+
+Created:
+`layer2_notation/notation_instance/scores/libai_jingyesi_kaishu_full_poem_score_sheet.svg`
+
+The SVG includes all 20 character occurrences, character indices, provisional component summaries, and the recorded primary stroke-family sequence wherever available. The three characters 疑、霜、望 remain explicitly marked as awaiting stroke-sequence transcription.
+
+### Evidence and presentation limitations
+
+- The source score reports primary feature sequences transcribed for 17 of 20 character occurrences/unique-character inventory entries; the untranscribed character types are 疑、霜、望.
+- The existing score's component decompositions are provisional analyses. For 床, the standard component arrangement 广 above 木 has a cited Ministry of Education dictionary basis, while proportions and other calligraphic structure details remain unresolved.
+- The SVG uses text glyphs from a CJK font stack to display the characters. It is a complete **symbolic score-sheet/layout output**, not a brush-path rendering, not a reconstruction of any historical calligrapher's handwriting, and not evidence of authentic Kaishu brushwork.
+- Stroke subtypes and detailed brush performance (entry, direction nuances, pressure, speed, turns, lifts, ink) remain incomplete or unverified in the source score.
+- The text variant is identified by the source score as a common simplified-Chinese text variant pending edition selection.
+
+### Validation
+
+- [CHECKED] The source score contains four systems with five character occurrences each (20 total).
+- [CHECKED] The SVG was generated with all four vertical columns and all 20 character entries.
+- [CHECKED] The SVG embeds per-character data attributes for character identity, index, and available primary stroke order.
+- [CHECKED] Missing stroke sequences are visibly labeled as pending rather than fabricated.
+- [NOT CLAIMED] No authentic brushwork rendering, historical exemplar matching, or RSL similarity measurement was produced.
+
+### Status
+
+- [CREATED] Full-poem SVG symbolic score sheet.
+- [NOT CHANGED] Canonical Layer-2 score candidate, notation grammar, symbol registry, and Layer-3 brush renderer.
+- [OPEN] Transcribe and verify the exact primary stroke sequences for 疑、霜、望; validate all component decompositions; later add evidence-based script-specific brush execution data and a genuine brush renderer.
+- All work remains on `research/three-layer-agi`; `master` is untouched.
