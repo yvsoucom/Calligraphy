@@ -40,3 +40,10 @@ The checks verify poem character count/order, four-verse segmentation, source id
 and university sources, applies the extracted principles to Li Bai's 《静夜思》,
 and defines the next RSL experiment. Treat it as an initial research synthesis,
 not expert certification or a replacement for source-level evidence and review.
+
+ 
+The concrete first-character output for 床 is stored in
+`self_study_li_bai_jingyesi_kaishu_char01_chuang_output.json`. It records the
+GF 0023-2020 seven-stroke sequence, the Ministry of Education dictionary's
+standard component description, and the remaining unknowns. It is a research
+record, not a brush rendering.
