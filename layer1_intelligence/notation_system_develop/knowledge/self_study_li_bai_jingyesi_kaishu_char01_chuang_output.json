@@ -1,0 +1,341 @@
+{
+  "artifact_type": "source_grounded_character_learning_output",
+  "schema_version": "0.1.0",
+  "output_id": "libai_jingyesi_kaishu_char01_chuang_learning_output",
+  "status": "learning_result_draft_not_visual_reconstruction",
+  "work": {
+    "title": "静夜思",
+    "author": "李白",
+    "text": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+    "text_variant": "simplified_chinese",
+    "text_source_status": "common_text_variant_pending_edition_selection"
+  },
+  "script": {
+    "id": "kaishu",
+    "name_zh": "楷书",
+    "learning_level": "beginner"
+  },
+  "character": {
+    "index": 1,
+    "event_id": "char_01",
+    "glyph": "床",
+    "expected_stroke_count": 7,
+    "stroke_count_status": "official_standard_confirmed",
+    "primary_stroke_sequence": [
+      "dian",
+      "heng",
+      "pie",
+      "heng",
+      "shu",
+      "pie",
+      "dian"
+    ],
+    "primary_feature_codes": [
+      4,
+      1,
+      3,
+      1,
+      2,
+      3,
+      4
+    ],
+    "stroke_events": [
+      {
+        "sequence_index": 1,
+        "stroke_id": "char_01_s1",
+        "stroke_family": "dian",
+        "stroke_name_zh": "点",
+        "primary_feature_code": 4,
+        "subtype": null,
+        "entry": null,
+        "direction": null,
+        "pressure_intention": null,
+        "pace": null,
+        "turns": null,
+        "ending": null,
+        "ink_state": null,
+        "verification_status": "primary_feature_transcribed",
+        "source_reference": {
+          "source_id": "moe_gf0023_2020",
+          "standard": "GF 0023-2020",
+          "character": "床",
+          "sequence_position": 1,
+          "feature_code": 4
+        },
+        "unresolved_fields": [
+          "stroke_variant",
+          "entry",
+          "direction",
+          "pressure_intention",
+          "pace",
+          "turns",
+          "ending",
+          "ink_state"
+        ]
+      },
+      {
+        "sequence_index": 2,
+        "stroke_id": "char_01_s2",
+        "stroke_family": "heng",
+        "stroke_name_zh": "横",
+        "primary_feature_code": 1,
+        "subtype": null,
+        "entry": null,
+        "direction": null,
+        "pressure_intention": null,
+        "pace": null,
+        "turns": null,
+        "ending": null,
+        "ink_state": null,
+        "verification_status": "primary_feature_transcribed",
+        "source_reference": {
+          "source_id": "moe_gf0023_2020",
+          "standard": "GF 0023-2020",
+          "character": "床",
+          "sequence_position": 2,
+          "feature_code": 1
+        },
+        "unresolved_fields": [
+          "stroke_variant",
+          "entry",
+          "direction",
+          "pressure_intention",
+          "pace",
+          "turns",
+          "ending",
+          "ink_state"
+        ]
+      },
+      {
+        "sequence_index": 3,
+        "stroke_id": "char_01_s3",
+        "stroke_family": "pie",
+        "stroke_name_zh": "撇",
+        "primary_feature_code": 3,
+        "subtype": null,
+        "entry": null,
+        "direction": null,
+        "pressure_intention": null,
+        "pace": null,
+        "turns": null,
+        "ending": null,
+        "ink_state": null,
+        "verification_status": "primary_feature_transcribed",
+        "source_reference": {
+          "source_id": "moe_gf0023_2020",
+          "standard": "GF 0023-2020",
+          "character": "床",
+          "sequence_position": 3,
+          "feature_code": 3
+        },
+        "unresolved_fields": [
+          "stroke_variant",
+          "entry",
+          "direction",
+          "pressure_intention",
+          "pace",
+          "turns",
+          "ending",
+          "ink_state"
+        ]
+      },
+      {
+        "sequence_index": 4,
+        "stroke_id": "char_01_s4",
+        "stroke_family": "heng",
+        "stroke_name_zh": "横",
+        "primary_feature_code": 1,
+        "subtype": null,
+        "entry": null,
+        "direction": null,
+        "pressure_intention": null,
+        "pace": null,
+        "turns": null,
+        "ending": null,
+        "ink_state": null,
+        "verification_status": "primary_feature_transcribed",
+        "source_reference": {
+          "source_id": "moe_gf0023_2020",
+          "standard": "GF 0023-2020",
+          "character": "床",
+          "sequence_position": 4,
+          "feature_code": 1
+        },
+        "unresolved_fields": [
+          "stroke_variant",
+          "entry",
+          "direction",
+          "pressure_intention",
+          "pace",
+          "turns",
+          "ending",
+          "ink_state"
+        ]
+      },
+      {
+        "sequence_index": 5,
+        "stroke_id": "char_01_s5",
+        "stroke_family": "shu",
+        "stroke_name_zh": "竖",
+        "primary_feature_code": 2,
+        "subtype": null,
+        "entry": null,
+        "direction": null,
+        "pressure_intention": null,
+        "pace": null,
+        "turns": null,
+        "ending": null,
+        "ink_state": null,
+        "verification_status": "primary_feature_transcribed",
+        "source_reference": {
+          "source_id": "moe_gf0023_2020",
+          "standard": "GF 0023-2020",
+          "character": "床",
+          "sequence_position": 5,
+          "feature_code": 2
+        },
+        "unresolved_fields": [
+          "stroke_variant",
+          "entry",
+          "direction",
+          "pressure_intention",
+          "pace",
+          "turns",
+          "ending",
+          "ink_state"
+        ]
+      },
+      {
+        "sequence_index": 6,
+        "stroke_id": "char_01_s6",
+        "stroke_family": "pie",
+        "stroke_name_zh": "撇",
+        "primary_feature_code": 3,
+        "subtype": null,
+        "entry": null,
+        "direction": null,
+        "pressure_intention": null,
+        "pace": null,
+        "turns": null,
+        "ending": null,
+        "ink_state": null,
+        "verification_status": "primary_feature_transcribed",
+        "source_reference": {
+          "source_id": "moe_gf0023_2020",
+          "standard": "GF 0023-2020",
+          "character": "床",
+          "sequence_position": 6,
+          "feature_code": 3
+        },
+        "unresolved_fields": [
+          "stroke_variant",
+          "entry",
+          "direction",
+          "pressure_intention",
+          "pace",
+          "turns",
+          "ending",
+          "ink_state"
+        ]
+      },
+      {
+        "sequence_index": 7,
+        "stroke_id": "char_01_s7",
+        "stroke_family": "dian",
+        "stroke_name_zh": "点",
+        "primary_feature_code": 4,
+        "subtype": null,
+        "entry": null,
+        "direction": null,
+        "pressure_intention": null,
+        "pace": null,
+        "turns": null,
+        "ending": null,
+        "ink_state": null,
+        "verification_status": "primary_feature_transcribed",
+        "source_reference": {
+          "source_id": "moe_gf0023_2020",
+          "standard": "GF 0023-2020",
+          "character": "床",
+          "sequence_position": 7,
+          "feature_code": 4
+        },
+        "unresolved_fields": [
+          "stroke_variant",
+          "entry",
+          "direction",
+          "pressure_intention",
+          "pace",
+          "turns",
+          "ending",
+          "ink_state"
+        ]
+      }
+    ],
+    "structure": {
+      "status": "topology_and_components_provisional",
+      "structural_type": "semi_surrounding",
+      "component_decomposition": [
+        "广",
+        "木"
+      ],
+      "analysis_comment": "广部覆盖；木部居内，竖画支撑中轴。",
+      "confidence": 0.35,
+      "component_proportions": null,
+      "center_of_gravity": null,
+      "internal_spacing": null,
+      "white_space_balance": null,
+      "evidence_refs": [
+        "stroke_order_reference_pending_visual_review"
+      ]
+    },
+    "rhythm": {
+      "pace": "line_level_tempo",
+      "accent": "marked",
+      "pause_after": false,
+      "evidence_status": "editorial_teaching_choice"
+    },
+    "performance": {
+      "status": "not_yet_authored",
+      "pressure_profile": null,
+      "brush_angle_profile": null,
+      "speed_profile": null,
+      "lift_and_turn_events": null,
+      "ink_state": null,
+      "evidence_status": "editorial_performance_intention_only"
+    }
+  },
+  "learning_summary": {
+    "supported_now": [
+      "The current score records seven primary stroke events for 床.",
+      "The primary family sequence is 点、横、撇、横、竖、撇、点.",
+      "Each event is linked in the score to a GF 0023-2020 feature code and character/sequence locator."
+    ],
+    "provisional": [
+      "The 广-over-木 component interpretation and semi-surrounding topology are provisional.",
+      "The current structural confidence value is 0.35 and is not a calibrated probability."
+    ],
+    "unknown": [
+      "Exact Kaishu subtypes and brush entry/exit details for each stroke.",
+      "Stroke-specific pressure, speed, brush angle, turning, lift, and ink state.",
+      "Measured component proportions, center of gravity, internal spacing, and white-space balance.",
+      "Exemplar-specific style and a glyph-conditioned rendering path."
+    ]
+  },
+  "provenance": {
+    "derived_from_repository_score": "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json",
+    "source_score_version": "0.7.0",
+    "source_score_sha256": "not_computed_in_this_record",
+    "source_reference_id": "moe_gf0023_2020",
+    "source_reference_claim": "GF 0023-2020",
+    "verification_note": "This output extracts and organizes the current score's existing transcription. The standard itself and every row have not been independently re-audited in this study.",
+    "no_reference_image_used": true,
+    "no_geometry_inferred": true
+  },
+  "next_learning_questions": [
+    "Acquire a lawful Kaishu exemplar containing 床 or its relevant components and record the exact image provenance.",
+    "Compare 床 across multiple documented Kaishu exemplars before estimating proportions or stylistic variants.",
+    "Verify the seven primary stroke events against the cited standard and a second authoritative teaching source.",
+    "Only after evidence-backed glyph structure is available, author a knowledge-derived Layer-3 geometry provider."
+  ]
+}
