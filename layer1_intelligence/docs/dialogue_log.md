@@ -4376,3 +4376,44 @@ An accepted finding must contain an explicit mapping, for example `"curriculum_w
 - The adapter does not determine whether a human acceptance decision is correct; it trusts the explicit review state supplied in the record.
 - No tests or CI were run, consistent with the current stage policy.
 - All changes remain on `research/three-layer-agi`; `master` is untouched.
+
+## 2026-12-18 — Exporting RSL Controller History into Formal Layer-1 Feedback
+
+**Record type:** User-authorized implementation and discussion preservation.
+
+### User instruction
+
+The user approved connecting raw RSL controller output to the formal Layer-1 feedback record and explicitly asked to save this discussion.
+
+### Implementation
+
+- Updated `layer3_implementation/rsl/recursive_self_loop.py` to include the original reference descriptor in the run result and a canonical `detailed_instance_hash` in every iteration feedback record.
+- Added `layer1_intelligence/notation_authoring/feedback_schema/export_rsl_run.py`. It reads an RSL run result and writes one formal Layer-1 feedback JSON record per iteration.
+- Updated `layer1_intelligence/notation_authoring/feedback_schema/rsl_feedback.schema.json` to allow explicit unclassified machine findings and unspecified scope. This permits honest export without pretending the comparator supplied a semantic classification.
+- Updated `layer3_implementation/rsl/README.md` and `layer1_intelligence/notation_authoring/curricula/README.md` with the end-to-end commands.
+- Updated this learning document with the full feedback path.
+
+### Provenance and review safeguards
+
+- The exporter preserves iteration metrics, score hash, detailed-instance hash, and simulation hash.
+- It requires a stable reference asset ID and the actual immutable source-image SHA-256. The controller's descriptor hash is not treated as the image hash.
+- Discrepancies without supported explicit classification default to `unclassified_machine_finding`, `unspecified` scope, and `unresolved` evidence status.
+- Every exported record begins as `machine_generated_pending_review`.
+- Curriculum weakness mappings are never inferred or copied from raw comparator output.
+- A reviewer must inspect the evidence, update supported classification/scope/evidence fields, explicitly add valid `curriculum_weakness_signals`, and set top-level status to `accepted` before the existing curriculum adapter will use it.
+- The exporter creates one file per iteration and does not overwrite the RSL run input.
+
+### End-to-end sequence
+
+1. Run the RSL controller and save its result JSON.
+2. Export the run with `feedback_schema/export_rsl_run.py`.
+3. Review each generated Layer-1 feedback record.
+4. Integrate accepted records with `curricula/rsl_feedback_to_curriculum.py`.
+5. Run `curricula/select_next_exercise.py` against the resulting progress file.
+
+### Limitations and stage policy
+
+- The exporter does not perform human review, validate source rights, or validate that the supplied SHA-256 belongs to the stated source asset; those checks remain explicit responsibilities of the caller/reviewer.
+- A comparator discrepancy is not automatically a verified learning weakness.
+- No tests or CI were run, consistent with the current stage policy.
+- All changes remain on `research/three-layer-agi`; `master` is untouched.
