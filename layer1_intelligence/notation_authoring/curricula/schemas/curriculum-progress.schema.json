@@ -1,0 +1,24 @@
+{
+  "$comment": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Calligraphy Curriculum Progress",
+  "type": "object",
+  "required": ["progress_version", "completed_exercises", "human_reviewed_exercises", "observed_weakness_signals", "evidence"],
+  "properties": {
+    "progress_version": {"type": "string"},
+    "completed_exercises": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "human_reviewed_exercises": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "observed_weakness_signals": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+    "evidence": {
+      "type": "object",
+      "required": ["available_source_types"],
+      "properties": {
+        "available_source_types": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "verified_source_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
