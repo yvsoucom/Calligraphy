@@ -5131,3 +5131,35 @@ The record remains Layer-2 symbolic notation: it does not add geometry, coordina
 - [OPEN] Migrate the 17 unique characters to the standalone character-record shape incrementally, preserving existing evidence and uncertainty. Do not invent component assignments where the source analysis is incomplete.
 
 All changes remain on `research/three-layer-agi`; `master` is untouched.
+
+
+## 2026-12-18 — Repair CWSR Renderer Font Registration CI Failure
+
+**Record type:** CI regression diagnosis and repair.  
+**Branch:** `research/three-layer-agi`
+
+### CI finding
+
+The full GitHub Actions unittest run reached 90 tests and reported one error in the existing renderer font-coverage test. The failure was unrelated to the new character-record schema or validator: `tools/render_cwsr_score.py::_register_render_fonts()` called itself recursively instead of registering the CJK CID font and the available Unicode-symbol/Latin fallback fonts.
+
+The new schema-conformance and character-record semantic tests in that run passed. The later score-instance adapter test was added after that run and remains pending confirmation in the newer workflow.
+
+### Repair
+
+Updated `_register_render_fonts()` to:
+
+- register the CJK `STSong-Light` CID font only when it is not already registered;
+- register the FreeSerif symbol font and DejaVu Sans fallback only when their font files exist and the fonts are not already registered;
+- remove the accidental recursive self-call.
+
+This makes registration idempotent and prevents duplicate registration on repeated render/test calls.
+
+**Commit:** `75e0532f1cfef5360166aba9d136f436562cfc56`
+
+### Validation status
+
+- [CONFIRMED] The failing CI run isolated the error to recursive font registration; the other tests in that run passed.
+- [IMPLEMENTED] The recursive call has been replaced with explicit idempotent font registration.
+- [PENDING CI] A new workflow was queued for the repair commit. Confirm the full suite and both PDF rendering steps before treating the branch as green.
+
+All changes remain on `research/three-layer-agi`; `master` is untouched.
