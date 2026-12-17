@@ -3963,3 +3963,49 @@ This decision complements the preceding entry, “Clarify Layer-1 Authoring: Do 
 ### Stage policy
 
 No tests or CI runs were initiated. Continue on `research/three-layer-agi`; do not modify `master`.
+
+
+## 2026-12-18 — Layered Stroke Knowledge Review and First Generated RSL Candidate
+
+**Record type:** User-authorized implementation, generated artifacts, and architecture record.
+
+### User request
+
+The user approved continuing the next implementation increment, asked to generate results, and requested that this discussion be saved.
+
+### Review findings
+
+- The current CWSR score for Li Bai's 《静夜思》 is a symbolic Kaishu draft. For 床, the seven primary-feature events are stored in `systems[].characters[].stroke_plan.stroke_events[]`.
+- The character-level top-level `stroke_events` field is empty compatibility data and must not be treated as the actual stroke inventory.
+- The score records the GF 0023-2020 primary-feature sequence for 床 as 点、横、撇、横、竖、撇、点 (feature codes 4, 1, 3, 1, 2, 3, 4). This does not establish detailed calligraphic subtypes or physical execution.
+- The existing Layer-3 bridge already provides a separate implementation-instance boundary and supports provenance-labelled geometry providers. The bootstrap provider is intentionally generic and low-confidence.
+- The notation system already distinguishes shared stroke families from script-specific forms. That distinction must be preserved across 楷书、行书、草书、隶书、篆书.
+
+### Accepted responsibility model
+
+1. Layer 1 stores human-understandable calligraphy knowledge: script/tradition context, stroke semantics, sequence/order, conventions, evidence, confidence, and review status. It does not require manual coordinates, paths, masks, pressure curves, or component geometry.
+2. Layer 2 encodes the semantic stroke events and their order in the versioned CWSR notation instance. It remains independent of mandatory physical geometry.
+3. Layer 3 combines the Layer-2 symbolic events with Layer-1 knowledge and selected gesture/performance models to generate a separate detailed implementation instance. Geometry and physical parameters must carry provenance and confidence; unsupported details remain unresolved.
+4. RSL compares the generated candidate with a fixed original reference and routes semantic findings to Layers 1/2 and physical implementation findings to Layer 3.
+
+### Generated project artifacts
+
+- [IMPLEMENTED] `layer1_intelligence/notation_authoring/knowledge_records/kaishu_primary_stroke_knowledge_gf0023_2020.json` — a first structured Layer-1 knowledge record for the primary stroke-feature classification and the 床 example sequence. It explicitly limits the claims and lists prohibited inferences.
+- [GENERATED] `layer3_implementation/rsl/generated/bed_procedural_seed_implementation.json` — a separate Layer-3 candidate for the seven 床 stroke events, with normalized generic paths, brush-parameter placeholders, and `procedural_generated` provenance at confidence 0.05.
+- [GENERATED] `layer3_implementation/rsl/generated/bed_procedural_seed.svg` — a simple visual rendering of that same seven-event procedural seed, clearly labelled as not a reconstruction.
+
+### Interpretation of the generated result
+
+The SVG is a pipeline bootstrap illustration, not a faithful rendering of the character and not evidence of historical calligraphy. Its paths are generic stroke-family seeds; repeated families may overlap and do not encode the real spatial structure of 床. The JSON and SVG preserve the symbolic seven-stroke order, but detailed subtype, component geometry, reference alignment, and visual fidelity remain unresolved.
+
+No reference-image comparison, backend execution, tests, or CI were run in this increment. The artifact's generation status explicitly says it is not backend-verified. The next RSL step is to select a fixed reference crop, implement a reproducible comparison/alignment stage, and replace generic geometry with knowledge-conditioned candidates without requiring humans to manually trace paths.
+
+### Commits
+
+- `f9c51541cbbd13e92e1577ca90df6da6f8ef0e2d` — Layer-1 Kaishu stroke knowledge record.
+- `132c1be3de691db8ee10b57b4477eed80886b50c` — Layer-3 implementation-instance candidate.
+- `2b189376b22dd9381debf2a2466530854171afa9` — procedural SVG candidate.
+
+### Stage policy
+
+Continue on `research/three-layer-agi`; do not modify `master`. No tests or CI runs are part of this research-stage increment.
