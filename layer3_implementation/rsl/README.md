@@ -47,3 +47,16 @@ It does not yet connect CWSR JSON to the legacy stroke renderer or implement ima
 ## Stage policy
 
 No tests or CI runs are part of this research stage. Work on research/three-layer-agi; do not modify master.
+
+
+## CWSR simulation bridge
+
+cwsr_simulator.py reads the canonical nested event path at systems[].characters[].stroke_plan.stroke_events[] and emits a separate Layer-3 implementation instance. It calls the existing StrokePhysics.simulate_gesture_v2 and SVGRenderer.render_ink components and produces one SVG artifact per character.
+
+Geometry is supplied through a provider:
+- A source-observed provider may be used only when paths are actually traced from the cited reference image.
+- A knowledge-derived provider must identify its Layer-1 rule/source.
+- procedural_seed_geometry is included only as a low-confidence (0.05) bootstrap candidate for exercising the simulation backend. It spreads stroke families into generic paths; it is not a character reconstruction and must not be treated as a plausible final result without reference comparison and refinement.
+- If the provider returns no geometry, the event remains unresolved and is not rendered.
+
+The implementation-instance schema is at schemas/implementation-instance.schema.json. The feedback contract remains in Layer 1 at notation_authoring/feedback_schema/rsl_feedback.schema.json.
