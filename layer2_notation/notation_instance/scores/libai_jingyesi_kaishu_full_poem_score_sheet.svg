@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1800" height="2450" viewBox="0 0 1800 2450" role="img" aria-labelledby="title desc">
+<title id="title">李白《静夜思》楷书符号谱 — 全诗二十字</title>
+<desc id="desc">四列竖排、从右向左阅读。字形使用系统中文字体显示，仅为版式示意，不是笔迹复原。十七字已有标准主笔画序列转录，疑、霜、望三字待转录。部件分解除床的广下作木有字典依据外，其余均为暂定分析。</desc>
+<metadata>{"title":"静夜思","author":"李白","script":"楷书","score_version":"0.8.0","source_score":"layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json","character_count":20,"transcribed_primary_sequences":17,"pending_sequences":["疑","霜","望"],"render_kind":"font-based symbolic score sheet; not a brushwork reconstruction"}</metadata>
+<rect width="100%" height="100%" fill="#f8f5ec"/>
+<rect x="35" y="35" width="1730" height="2380" rx="8" fill="none" stroke="#8b806c" stroke-width="2"/>
+<text x="900" y="115" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="54" fill="#26231f" font-weight="600">静 夜 思</text>
+<text x="900" y="165" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="27" fill="#514b41">唐 · 李白　｜　楷书学习符号谱　｜　全诗二十字</text>
+<text x="900" y="215" text-anchor="middle" font-family="sans-serif" font-size="19" fill="#8a4b30">四列竖排 · 右起读 · 每列五字 · 字形仅作字体排版示意，非真实毛笔笔迹</text>
+<line x1="85" y1="250" x2="1715" y2="250" stroke="#b7aa94" stroke-width="2"/>
+<g id="line-1" data-line="1" data-text="床前明月光">
+<text x="1485" y="315" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="25" fill="#6b5d4b">第一句</text>
+<line x1="1485" y1="335" x2="1485" y2="2230" stroke="#d9d0c1" stroke-width="1.5" stroke-dasharray="5 8"/>
+<g id="character-1" data-character="床" data-index="1" data-stroke-order="点,横,撇,横,竖,撇,点" data-stroke-status="transcribed_primary_sequence">
+<rect x="1307" y="335" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="1329" y="368" font-family="sans-serif" font-size="16" fill="#928775">01</text>
+<text x="1485" y="472" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">床</text>
+<text x="1485" y="515" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：广 / 木</text>
+<text x="1485" y="549" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：点 · 横 · 撇 · 横 · 竖 · 撇 · 点</text>
+<text x="1485" y="580" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 7画</text>
+<text x="1485" y="604" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件配置有字典依据；比例待研究</text>
+<title>床：点 · 横 · 撇 · 横 · 竖 · 撇 · 点；部件：广 / 木</title>
+</g>
+<g id="character-2" data-character="前" data-index="2" data-stroke-order="点,撇,横,竖,折,横,横,竖,竖" data-stroke-status="transcribed_primary_sequence">
+<rect x="1307" y="685" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="1329" y="718" font-family="sans-serif" font-size="16" fill="#928775">02</text>
+<text x="1485" y="822" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">前</text>
+<text x="1485" y="865" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：丷 / 月 / 刂</text>
+<text x="1485" y="899" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：点 · 撇 · 横 · 竖 · 折 · 横 · 横 · 竖 · 竖</text>
+<text x="1485" y="930" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 9画</text>
+<text x="1485" y="954" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>前：点 · 撇 · 横 · 竖 · 折 · 横 · 横 · 竖 · 竖；部件：丷 / 月 / 刂</title>
+</g>
+<g id="character-3" data-character="明" data-index="3" data-stroke-order="竖,折,横,横,撇,折,横,横" data-stroke-status="transcribed_primary_sequence">
+<rect x="1307" y="1035" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="1329" y="1068" font-family="sans-serif" font-size="16" fill="#928775">03</text>
+<text x="1485" y="1172" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">明</text>
+<text x="1485" y="1215" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：日 / 月</text>
+<text x="1485" y="1249" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：竖 · 折 · 横 · 横 · 撇 · 折 · 横 · 横</text>
+<text x="1485" y="1280" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 8画</text>
+<text x="1485" y="1304" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>明：竖 · 折 · 横 · 横 · 撇 · 折 · 横 · 横；部件：日 / 月</title>
+</g>
+<g id="character-4" data-character="月" data-index="4" data-stroke-order="撇,折,横,横" data-stroke-status="transcribed_primary_sequence">
+<rect x="1307" y="1385" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="1329" y="1418" font-family="sans-serif" font-size="16" fill="#928775">04</text>
+<text x="1485" y="1522" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">月</text>
+<text x="1485" y="1565" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：月</text>
+<text x="1485" y="1599" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：撇 · 折 · 横 · 横</text>
+<text x="1485" y="1630" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 4画</text>
+<text x="1485" y="1654" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>月：撇 · 折 · 横 · 横；部件：月</title>
+</g>
+<g id="character-5" data-character="光" data-index="5" data-stroke-order="竖,点,撇,横,撇,折" data-stroke-status="transcribed_primary_sequence">
+<rect x="1307" y="1735" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="1329" y="1768" font-family="sans-serif" font-size="16" fill="#928775">05</text>
+<text x="1485" y="1872" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">光</text>
+<text x="1485" y="1915" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：⺌ / 儿</text>
+<text x="1485" y="1949" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：竖 · 点 · 撇 · 横 · 撇 · 折</text>
+<text x="1485" y="1980" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 6画</text>
+<text x="1485" y="2004" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>光：竖 · 点 · 撇 · 横 · 撇 · 折；部件：⺌ / 儿</title>
+</g>
+<text x="1485" y="2120" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="30" fill="#4d463d">，</text>
+</g>
+<g id="line-2" data-line="2" data-text="疑是地上霜">
+<text x="1085" y="315" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="25" fill="#6b5d4b">第二句</text>
+<line x1="1085" y1="335" x2="1085" y2="2230" stroke="#d9d0c1" stroke-width="1.5" stroke-dasharray="5 8"/>
+<g id="character-6" data-character="疑" data-index="6" data-stroke-order="pending" data-stroke-status="untranscribed">
+<rect x="907" y="335" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="929" y="368" font-family="sans-serif" font-size="16" fill="#928775">06</text>
+<text x="1085" y="472" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">疑</text>
+<text x="1085" y="515" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：匕 / 矢 / 疋</text>
+<text x="1085" y="549" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#9a583e">笔顺：待转录（14画）</text>
+<text x="1085" y="580" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">笔顺待转录 · 14画</text>
+<text x="1085" y="604" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>疑：待转录（14画）；部件：匕 / 矢 / 疋</title>
+</g>
+<g id="character-7" data-character="是" data-index="7" data-stroke-order="竖,折,横,横,横,竖,横,撇,点" data-stroke-status="transcribed_primary_sequence">
+<rect x="907" y="685" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="929" y="718" font-family="sans-serif" font-size="16" fill="#928775">07</text>
+<text x="1085" y="822" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">是</text>
+<text x="1085" y="865" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：日 / 疋</text>
+<text x="1085" y="899" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：竖 · 折 · 横 · 横 · 横 · 竖 · 横 · 撇 · 点</text>
+<text x="1085" y="930" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 9画</text>
+<text x="1085" y="954" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>是：竖 · 折 · 横 · 横 · 横 · 竖 · 横 · 撇 · 点；部件：日 / 疋</title>
+</g>
+<g id="character-8" data-character="地" data-index="8" data-stroke-order="横,竖,横,折,竖,折" data-stroke-status="transcribed_primary_sequence">
+<rect x="907" y="1035" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="929" y="1068" font-family="sans-serif" font-size="16" fill="#928775">08</text>
+<text x="1085" y="1172" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">地</text>
+<text x="1085" y="1215" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：土 / 也</text>
+<text x="1085" y="1249" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：横 · 竖 · 横 · 折 · 竖 · 折</text>
+<text x="1085" y="1280" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 6画</text>
+<text x="1085" y="1304" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>地：横 · 竖 · 横 · 折 · 竖 · 折；部件：土 / 也</title>
+</g>
+<g id="character-9" data-character="上" data-index="9" data-stroke-order="竖,横,横" data-stroke-status="transcribed_primary_sequence">
+<rect x="907" y="1385" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="929" y="1418" font-family="sans-serif" font-size="16" fill="#928775">09</text>
+<text x="1085" y="1522" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">上</text>
+<text x="1085" y="1565" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：上</text>
+<text x="1085" y="1599" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：竖 · 横 · 横</text>
+<text x="1085" y="1630" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 3画</text>
+<text x="1085" y="1654" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>上：竖 · 横 · 横；部件：上</title>
+</g>
+<g id="character-10" data-character="霜" data-index="10" data-stroke-order="pending" data-stroke-status="untranscribed">
+<rect x="907" y="1735" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="929" y="1768" font-family="sans-serif" font-size="16" fill="#928775">10</text>
+<text x="1085" y="1872" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">霜</text>
+<text x="1085" y="1915" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：雨 / 相</text>
+<text x="1085" y="1949" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#9a583e">笔顺：待转录（17画）</text>
+<text x="1085" y="1980" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">笔顺待转录 · 17画</text>
+<text x="1085" y="2004" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>霜：待转录（17画）；部件：雨 / 相</title>
+</g>
+<text x="1085" y="2120" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="30" fill="#4d463d">，</text>
+</g>
+<g id="line-3" data-line="3" data-text="举头望明月">
+<text x="685" y="315" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="25" fill="#6b5d4b">第三句</text>
+<line x1="685" y1="335" x2="685" y2="2230" stroke="#d9d0c1" stroke-width="1.5" stroke-dasharray="5 8"/>
+<g id="character-11" data-character="举" data-index="11" data-stroke-order="点,点,撇,横,撇,点,横,横,竖" data-stroke-status="transcribed_primary_sequence">
+<rect x="507" y="335" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="529" y="368" font-family="sans-serif" font-size="16" fill="#928775">11</text>
+<text x="685" y="472" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">举</text>
+<text x="685" y="515" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：兴 / 手</text>
+<text x="685" y="549" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：点 · 点 · 撇 · 横 · 撇 · 点 · 横 · 横 · 竖</text>
+<text x="685" y="580" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 9画</text>
+<text x="685" y="604" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>举：点 · 点 · 撇 · 横 · 撇 · 点 · 横 · 横 · 竖；部件：兴 / 手</title>
+</g>
+<g id="character-12" data-character="头" data-index="12" data-stroke-order="点,点,横,撇,点" data-stroke-status="transcribed_primary_sequence">
+<rect x="507" y="685" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="529" y="718" font-family="sans-serif" font-size="16" fill="#928775">12</text>
+<text x="685" y="822" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">头</text>
+<text x="685" y="865" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：丶 / 大</text>
+<text x="685" y="899" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：点 · 点 · 横 · 撇 · 点</text>
+<text x="685" y="930" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 5画</text>
+<text x="685" y="954" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>头：点 · 点 · 横 · 撇 · 点；部件：丶 / 大</title>
+</g>
+<g id="character-13" data-character="望" data-index="13" data-stroke-order="pending" data-stroke-status="untranscribed">
+<rect x="507" y="1035" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="529" y="1068" font-family="sans-serif" font-size="16" fill="#928775">13</text>
+<text x="685" y="1172" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">望</text>
+<text x="685" y="1215" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：亡 / 月 / 王</text>
+<text x="685" y="1249" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#9a583e">笔顺：待转录（11画）</text>
+<text x="685" y="1280" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">笔顺待转录 · 11画</text>
+<text x="685" y="1304" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>望：待转录（11画）；部件：亡 / 月 / 王</title>
+</g>
+<g id="character-14" data-character="明" data-index="14" data-stroke-order="竖,折,横,横,撇,折,横,横" data-stroke-status="transcribed_primary_sequence">
+<rect x="507" y="1385" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="529" y="1418" font-family="sans-serif" font-size="16" fill="#928775">14</text>
+<text x="685" y="1522" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">明</text>
+<text x="685" y="1565" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：日 / 月</text>
+<text x="685" y="1599" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：竖 · 折 · 横 · 横 · 撇 · 折 · 横 · 横</text>
+<text x="685" y="1630" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 8画</text>
+<text x="685" y="1654" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>明：竖 · 折 · 横 · 横 · 撇 · 折 · 横 · 横；部件：日 / 月</title>
+</g>
+<g id="character-15" data-character="月" data-index="15" data-stroke-order="撇,折,横,横" data-stroke-status="transcribed_primary_sequence">
+<rect x="507" y="1735" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="529" y="1768" font-family="sans-serif" font-size="16" fill="#928775">15</text>
+<text x="685" y="1872" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">月</text>
+<text x="685" y="1915" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：月</text>
+<text x="685" y="1949" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：撇 · 折 · 横 · 横</text>
+<text x="685" y="1980" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 4画</text>
+<text x="685" y="2004" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>月：撇 · 折 · 横 · 横；部件：月</title>
+</g>
+<text x="685" y="2120" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="30" fill="#4d463d">，</text>
+</g>
+<g id="line-4" data-line="4" data-text="低头思故乡">
+<text x="285" y="315" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="25" fill="#6b5d4b">第四句</text>
+<line x1="285" y1="335" x2="285" y2="2230" stroke="#d9d0c1" stroke-width="1.5" stroke-dasharray="5 8"/>
+<g id="character-16" data-character="低" data-index="16" data-stroke-order="撇,竖,撇,折,横,折,点" data-stroke-status="transcribed_primary_sequence">
+<rect x="107" y="335" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="129" y="368" font-family="sans-serif" font-size="16" fill="#928775">16</text>
+<text x="285" y="472" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">低</text>
+<text x="285" y="515" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：亻 / 氐</text>
+<text x="285" y="549" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：撇 · 竖 · 撇 · 折 · 横 · 折 · 点</text>
+<text x="285" y="580" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 7画</text>
+<text x="285" y="604" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>低：撇 · 竖 · 撇 · 折 · 横 · 折 · 点；部件：亻 / 氐</title>
+</g>
+<g id="character-17" data-character="头" data-index="17" data-stroke-order="点,点,横,撇,点" data-stroke-status="transcribed_primary_sequence">
+<rect x="107" y="685" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="129" y="718" font-family="sans-serif" font-size="16" fill="#928775">17</text>
+<text x="285" y="822" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">头</text>
+<text x="285" y="865" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：丶 / 大</text>
+<text x="285" y="899" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：点 · 点 · 横 · 撇 · 点</text>
+<text x="285" y="930" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 5画</text>
+<text x="285" y="954" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>头：点 · 点 · 横 · 撇 · 点；部件：丶 / 大</title>
+</g>
+<g id="character-18" data-character="思" data-index="18" data-stroke-order="竖,折,横,竖,横,点,折,点,点" data-stroke-status="transcribed_primary_sequence">
+<rect x="107" y="1035" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="129" y="1068" font-family="sans-serif" font-size="16" fill="#928775">18</text>
+<text x="285" y="1172" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">思</text>
+<text x="285" y="1215" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：田 / 心</text>
+<text x="285" y="1249" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：竖 · 折 · 横 · 竖 · 横 · 点 · 折 · 点 · 点</text>
+<text x="285" y="1280" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 9画</text>
+<text x="285" y="1304" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>思：竖 · 折 · 横 · 竖 · 横 · 点 · 折 · 点 · 点；部件：田 / 心</title>
+</g>
+<g id="character-19" data-character="故" data-index="19" data-stroke-order="横,竖,竖,折,横,撇,横,撇,点" data-stroke-status="transcribed_primary_sequence">
+<rect x="107" y="1385" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="129" y="1418" font-family="sans-serif" font-size="16" fill="#928775">19</text>
+<text x="285" y="1522" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">故</text>
+<text x="285" y="1565" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：古 / 攵</text>
+<text x="285" y="1599" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：横 · 竖 · 竖 · 折 · 横 · 撇 · 横 · 撇 · 点</text>
+<text x="285" y="1630" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 9画</text>
+<text x="285" y="1654" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>故：横 · 竖 · 竖 · 折 · 横 · 撇 · 横 · 撇 · 点；部件：古 / 攵</title>
+</g>
+<g id="character-20" data-character="乡" data-index="20" data-stroke-order="折,折,撇" data-stroke-status="transcribed_primary_sequence">
+<rect x="107" y="1735" width="356" height="338" rx="8" fill="#fbf9f3" stroke="#e1d9cc"/>
+<text x="129" y="1768" font-family="sans-serif" font-size="16" fill="#928775">20</text>
+<text x="285" y="1872" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="104" fill="#171512">乡</text>
+<text x="285" y="1915" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="16" fill="#756b5c">部件：乡</text>
+<text x="285" y="1949" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="15" fill="#3e554a">笔顺：折 · 折 · 撇</text>
+<text x="285" y="1980" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#817768">主笔画序列已转录 · 3画</text>
+<text x="285" y="2004" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="12" fill="#928775">部件分解为暂定分析</text>
+<title>乡：折 · 折 · 撇；部件：乡</title>
+</g>
+<text x="285" y="2120" text-anchor="middle" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="30" fill="#4d463d">。</text>
+</g>
+<line x1="85" y1="2270" x2="1715" y2="2270" stroke="#b7aa94" stroke-width="2"/>
+<text x="100" y="2320" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="20" fill="#3d3932">资料状态：20 个字；17 个字已有 GF 0023—2020 主笔画序列转录；疑、霜、望待转录。</text>
+<text x="100" y="2358" font-family="'Noto Serif CJK SC','Songti SC','STSong',serif" font-size="17" fill="#7a4c38">说明：笔画类型/序列为符号信息；字形由字体显示，不代表笔势、提按、墨色或历史书家风格。</text>
+<text x="100" y="2392" font-family="sans-serif" font-size="14" fill="#766e62">Score source: layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json · Candidate v0.8.0 · component annotations remain provisional pending review.</text>
+</svg>
