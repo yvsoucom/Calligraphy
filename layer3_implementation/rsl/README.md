@@ -109,3 +109,10 @@ Do not report similarity metrics or treat procedural seed geometry as a complete
 calligraphy reconstruction. The comparator's geometric metrics are not judgments of
 historical authenticity or artistic quality. See the study record for the required
 reference acquisition, annotation, feedback review, and candidate-revision sequence.
+
+ 
+The first-character research output is
+`layer1_intelligence/notation_system_develop/knowledge/self_study_li_bai_jingyesi_kaishu_char01_chuang_output.json`.
+It is suitable as a source-grounded Layer-1 input for a future candidate revision,
+but it contains no glyph-specific geometry. Do not pass its symbolic sequence to
+a renderer as if it were a completed stroke trajectory.
