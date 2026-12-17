@@ -32,3 +32,11 @@ python -m unittest tests.test_kaishu_beginner_package
 ```
 
 The checks verify poem character count/order, four-verse segmentation, source identifiers, the eight-method teaching set, and that unverified stroke sequences remain explicitly untranscribed. They do not replace calligraphy-teacher review.
+
+
+## Independent source-grounded study example
+
+`self_study_li_bai_jingyesi_kaishu_v1.md` records an AI-led study using institutional
+and university sources, applies the extracted principles to Li Bai's 《静夜思》,
+and defines the next RSL experiment. Treat it as an initial research synthesis,
+not expert certification or a replacement for source-level evidence and review.
