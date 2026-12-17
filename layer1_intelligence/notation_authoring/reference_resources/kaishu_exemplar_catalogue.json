@@ -25,12 +25,14 @@
       "rights_status": "public_domain_open_access_confirmed_on_object_page",
       "local_asset": null,
       "hash_sha256": null,
-      "permitted_claim_scope": "Observations about this specific 20th-century rubbing witness and cautiously cross-checked Yan Zhenqing Kaishu characteristics; not a universal definition of Kaishu or a direct image of the Tang original.",
+      "permitted_claim_scope": "Describe this specific rubbing witness and visible calligraphic forms; distinguish institutional attribution from contested historical authenticity.",
       "status": "selected_primary_reference_image_pending_download_and_hash",
       "caveats": [
         "20th-century rubbing of a stele dated 780, not an autograph sheet.",
-        "Scholarly transmission/authenticity questions must remain visible in provenance notes."
-      ]
+        "Scholarly transmission/authenticity questions must remain visible in provenance notes.",
+        "The National Palace Museum Research Quarterly discusses the possibility that the transmitted Yan Family Temple Stele may be a later recarved imitation; use as a documented rubbing witness, not uncontested autograph evidence. https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=4016"
+      ],
+      "historical_authenticity_status": "SCHOLARLY_DEBATE_REQUIRES_REVIEW"
     },
     {
       "exemplar_id": "yan_zhenqing_duobaota_bei",
@@ -89,6 +91,7 @@
     "do_not_infer_dynamic_brush_actions_from_static_images_alone": true,
     "keep_whole_poem_layout_reference_separate_from_historical_style_exemplars": true,
     "record_hash_only_after_local_asset_acquisition": true,
-    "preserve_source_witness_identity_and_scholarly_disputes": true
+    "preserve_source_witness_identity_and_scholarly_disputes": true,
+    "historical_authenticity_review_required": true
   }
 }
