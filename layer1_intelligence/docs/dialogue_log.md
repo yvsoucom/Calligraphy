@@ -3700,3 +3700,73 @@ Commits:
 ### Next research task
 
 Continue retrieval of exact GF 0023-2020 primary-feature sequences for 静、疑、霜、望. The official PDF's accessible text extraction does not expose these rows, so the records remain pending. Use the official table's visual page evidence or a properly scoped, license-reviewed independent source. Do not copy Arphic Public License data into the MIT dataset without a license strategy.
+
+
+## 2026-12-18 — Shift from Testing to the Three-Layer Notation-to-Simulation Research Loop
+
+**Record type:** User-directed development decision
+
+### User requirements
+
+- Do not prioritize or run tests at the current research stage.
+- Work in the requested RSL mode to develop both notation-system knowledge and notation authoring in Layer 1.
+- Update and evolve the formal notation systems and notation instances in Layer 2.
+- In Layer 3, consume a machine-readable notation instance (JSON), generate a detailed implementation-level notation/performance instance, and simulate that instance.
+- Reuse and study suitable simulation methods already explored in the `feature/stroke-taxonomy-simulation` branch.
+- Feed simulation observations back to Layer 1 by comparing the simulated result with the original reference image.
+- Preserve this discussion in the project dialogue history.
+
+### Accepted three-layer workflow
+
+1. **Layer 1 — Intelligence, notation-system development, and notation authoring**
+   - Study calligraphy knowledge, reference works, teaching materials, and source evidence.
+   - Develop, compare, refine, and version the notation system.
+   - Author notation instances from reference images and documented calligraphic knowledge.
+   - Keep source observations, expert/traditional knowledge, editorial choices, machine extraction, and unresolved inferences distinguishable.
+   - Treat image extraction as candidate evidence; do not silently promote extracted geometry or inferred stroke facts to verified knowledge.
+
+2. **Layer 2 — Formal notation and notation instances**
+   - Maintain the canonical notation-system definition, symbol vocabulary, grammar, schemas, and versioning.
+   - Maintain human-readable and machine-readable notation instances.
+   - Keep the authored score concise and human-comprehensible; do not require low-level coordinates, trajectories, pressure curves, or device parameters as ordinary Layer-2 authoring fields.
+   - Ensure each instance identifies the notation-system version and preserves provenance, constraints, and uncertainty.
+
+3. **Layer 3 — Detailed interpretation, implementation, and simulation**
+   - Read a Layer-2 machine JSON notation instance.
+   - Interpret symbolic events with relevant Layer-1 knowledge and an explicitly selected implementation/performance profile.
+   - Generate a detailed machine-level instance containing the resolved event sequence, stroke execution details, timing, brush actions, geometry/trajectory, pressure/speed/ink parameters where supported, provenance, confidence, and unresolved fields.
+   - Simulate the detailed instance using reusable stroke/brush physics and rendering mechanisms.
+   - Permit multiple implementation/performance variants from one Layer-2 score without mutating the source score.
+
+4. **Feedback — Simulation comparison and Layer-1 refinement**
+   - Compare the simulated image with the original reference image at appropriate levels: whole page, line, character, component, and stroke.
+   - Record visual and structural discrepancies, including stroke count/order/form, character construction, proportion, spacing, composition, rhythm-related visual effects, and ink/brush appearance where assessable.
+   - Classify each finding as observed discrepancy, uncertain correspondence, simulation limitation, or proposed notation/knowledge correction.
+   - Feed reviewed findings back to Layer 1; revise knowledge and notation only with traceable evidence and preserve prior versions.
+   - Re-author or re-interpret the instance and simulate again, making the learning process iterative.
+
+### Architectural boundaries
+
+- Layer 1 owns research, knowledge acquisition/validation, notation-system development, and notation authoring.
+- Layer 2 owns the formal notation contract and authored notation instances; it is not the physical simulation engine.
+- Layer 3 owns interpretation, detailed executable instances, brush/stroke simulation, geometry, ink rendering, and comparison instrumentation.
+- A simulated result is not automatically a historical reconstruction. Generated details must identify whether they are source-derived, knowledge-derived, profile-selected, procedural, or unresolved.
+- Reference images remain the comparison target and source evidence; the system must not treat its own generated output as ground truth.
+- The loop must support refinement of both the notation system and the authoring process, not only tuning the renderer.
+
+### Development-stage decision
+
+- [ACCEPTED] Pause test/CI-driven work during this stage. Do not spend the current development cycle adding or running tests as the main task.
+- [ACCEPTED] Prioritize the substantive research and implementation loop: Layer 1 knowledge and authoring → Layer 2 notation/instances → Layer 3 detailed instance and simulation → reference-image comparison → Layer 1 feedback.
+- [ACCEPTED] Inspect and reuse suitable simulation methods from `feature/stroke-taxonomy-simulation`; migrate or adapt them into the current three-layer architecture rather than blindly copying legacy structure.
+- [OPEN] Confirm the exact reusable simulation files and dependencies on the feature branch before integration. Existing Layer-3 architecture already identifies brush-action, stroke-physics, character-rendering, and SVG-rendering mechanisms as implementation resources.
+- [OPEN] Define a repeatable image-comparison protocol and a structured feedback record that can be consumed by Layer 1.
+- [OPEN] Clarify the exact expansion intended by the user's term “RSL mode” if it affects the implementation method; retain the user's requested term in this record without assuming an expansion.
+
+### Immediate next work
+
+1. Inspect the simulation implementation on `feature/stroke-taxonomy-simulation` and map its reusable components to current Layer 3.
+2. Review current Layer-1 notation-system development and notation-authoring modules; identify missing research/authoring capabilities.
+3. Review the current Layer-2 notation definition and canonical machine JSON instances; align them with the Layer-1 knowledge model and Layer-3 execution contract.
+4. Implement the smallest complete end-to-end example: one reference image → authored symbolic notation → detailed machine instance → simulation output → visual comparison → structured Layer-1 feedback.
+5. Keep all work on `research/three-layer-agi`; do not modify `master`.
