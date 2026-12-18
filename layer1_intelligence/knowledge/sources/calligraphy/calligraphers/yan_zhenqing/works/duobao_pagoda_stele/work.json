@@ -1,17 +1,28 @@
 {
+  "$schema": "../../../../schemas/work.schema.json",
   "id": "duobao_pagoda_stele",
   "title_zh": "多寶塔碑",
   "title_en": "The Duobao Pagoda Stele",
   "calligrapher_id": "yan_zhenqing",
   "script": "kaishu",
   "inscription_date": "752",
+  "source_witness_date": "20th-century rubbing",
   "source_object_type": "20th-century rubbing of a Tang stele inscription",
   "institution": "Smithsonian National Museum of Asian Art, Freer Gallery of Art",
   "accession": "F1976.26",
   "source_page": "https://asia-archive.si.edu/object/F1976.26/",
-  "license_status": "UNRESOLVED",
+  "image_id": "FS-5763_04",
+  "license_status": "UNRESOLVED_CONFLICTING_MEDIA_LABELS",
   "download_allowed": false,
-  "rights_note": "The source corpus records conflicting CC0 and Usage Conditions Apply labels. Existing image is retained as a previously committed research artifact; do not redistribute or use as a cleared training asset until media rights are clarified.",
-  "historical_note": "The available image is a later rubbing, not the Tang original or an autograph sheet.",
-  "existing_asset": "images/duobao_pagoda_stele.jpg"
+  "attribution": "The Duobao Pagoda Stele in standard script, Freer Gallery of Art Collection, Smithsonian National Museum of Asian Art, F1976.26.",
+  "existing_asset": "images/duobao_pagoda_stele.jpg",
+  "asset_sha256": "b88221fa24084d059bb9956fab7a144b8f003e173dc40cc82df8967fa8067707",
+  "asset_bytes": 251995,
+  "retrieved_at_utc": "2026-12-11T19:44:30.774658+00:00",
+  "redistribution_status": "BLOCKED_PENDING_INDIVIDUAL_MEDIA_RIGHTS_REVIEW",
+  "notes": [
+    "The image was previously acquired and is retained as an archival research asset.",
+    "The source object page and media record have conflicting rights labels; do not redistribute or use for training until the exact media rights are clarified.",
+    "The image is a later rubbing, not the Tang original or an autograph sheet."
+  ]
 }

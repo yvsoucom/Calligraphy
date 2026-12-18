@@ -34,7 +34,7 @@ def main():
     parser.add_argument("--graphics", type=Path, required=True)
     parser.add_argument("--dictionary", type=Path)
     parser.add_argument("--output", type=Path, default=Path(
-        "layer1_intelligence/notation_authoring/reference_source/character_stroke_data/kuai_xue_shi_qing_standard.json"))
+        "layer1_intelligence/knowledge/sources/calligraphy/acquisition/character_stroke_data/kuai_xue_shi_qing_standard.json"))
     args = parser.parse_args()
 
     wanted = set(CHARACTERS)

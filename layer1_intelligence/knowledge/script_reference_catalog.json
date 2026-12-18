@@ -1,7 +1,7 @@
 {
   "catalog_id": "cwsr-five-script-reference-catalog-001",
   "version": "0.2.0",
-  "purpose": "Curated institutional reference starting points for authoring script-specific knowledge. These sources support style-level study; they do not automatically validate every character form or stroke rule. The Yan Zhenqing multi-work starter corpus is maintained separately at layer1_intelligence/knowledge/sources/calligraphy/yan_zhenqing_training/corpus.json.",
+  "purpose": "Curated institutional reference starting points for authoring script-specific knowledge. These sources support style-level study; they do not automatically validate every character form or stroke rule. The Yan Zhenqing multi-work starter corpus is maintained separately at layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/corpus.json.",
   "scripts": {
     "kaishu": {
       "name_zh": "楷書",
