@@ -12,8 +12,6 @@ This directory holds source material used by Layer 1 notation-authoring agents. 
 - `sources.json`: source register with scope and limitations.
 - `wang_xizhi/kuai_xue_shi_qing/`: source image and metadata for the 快雪時晴帖 exemplar.
 - `yan_zhenqing_training/`: multi-work Yan Zhenqing Kaishu research corpus. The first masterwork-based experiment uses the Met Open Access image of 《颜家庙碑》 (object 1977.375.14a–d); the image download, checksum, transcription, and notation authoring remain pending.
-- `kaishu_exemplar_catalogue.json`: Layer-1 catalogue of primary and comparative Kaishu exemplars.
-
 ## First masterwork-based experiment
 
 The first Kaishu example is now planned around **Yan Zhenqing's 《颜家庙碑》**, using The Metropolitan Museum of Art's 20th-century rubbing image designated Public Domain/Open Access. This is a particular later witness, not the original Tang stele or an autograph sheet. Preserve this witness identity and the scholarly transmission caveat in all derived data.

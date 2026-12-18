@@ -5235,3 +5235,25 @@ The image binary download attempt in this continuation failed; no image file or 
 - Review the Layer-1 boundaries for `knowledge_records/`, `feedback_schema/`, and `curricula/`.
 - Review legacy score generators and the future Layer-2 score hierarchy before any further moves.
 - No Python tests or rendering tests were run in this GitHub API-only pass; this change is not marked test-validated.
+
+
+## 2026-12-19 — Detailed Layer-1 architecture and code audit
+
+**Record type:** Static architecture/code audit
+
+The user requested a careful audit of Layer 1. The audit inventoried all 105 tracked Layer-1 file entries and inspected the main package boundaries, research agents, knowledge store/extractor/retriever, notation authoring and image extraction, curriculum and RSL feedback workflow, source catalogues, tests, and documentation.
+
+Key conclusions:
+- Layer 1's conceptual responsibilities are appropriate, but reusable knowledge, source corpora, curricula, and feedback are currently nested under `notation_authoring/`, while a separate knowledge foundation exists under `notation_system_develop/knowledge/`.
+- The character-library loader points to the wrong Layer-2 path and ignores its `base_dir` parameter; category casing also differs from the actual directory.
+- The legacy score generator supplies unsupported structural/rhythm/gesture defaults and has a trailing-comma tuple bug in the hint assignment.
+- The Kaishu curriculum still referenced the pre-merge `reference_resources/` catalogue path; this was corrected to `reference_source/`.
+- The AI artist generator creates stochastic brush/performance parameters and belongs conceptually in Layer 3; its callers must be migrated before moving it.
+- The image extractor is an experimental observation tool, not reliable stroke transcription or canonical notation.
+- Layer-1 authoring and symbolic score modules contain PDF rendering responsibilities that should be delegated to Layer 3.
+- A concrete Shu Dao score instance is used as a schema reference; replace this with a versioned Layer-2 schema.
+- Curriculum evidence checks, feedback integration tests, SQLite connection closure, repository-root path handling, MIT header coverage, and generated evidence-store policy need follow-up.
+
+A detailed report with severity, file references, recommended target structure, and staged migration plan is saved at `layer1_intelligence/docs/research_decisions/2026-12-19-layer1-architecture-code-audit.md`.
+
+This was a static GitHub-source audit. No Python tests or runtime rendering/extraction commands were run. No source assets or legacy score data were deleted or moved. The only code/data-path correction in this pass was the stale curriculum catalogue pointer; the duplicate catalogue bullet in the reference README was also removed.
