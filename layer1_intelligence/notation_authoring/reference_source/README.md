@@ -7,11 +7,12 @@ This directory holds source material used by Layer 1 notation-authoring agents. 
 ## Organization
 
 - `standard_stroke_knowledge.json`: cross-script stroke-family index, compound stroke forms, regional stroke-feature models, source-backed stroke-order rules, character-level evidence policy, and script adaptation guidance.
+- `kaishu_exemplar_catalogue.json`: Layer-1 catalogue of primary and comparative Kaishu exemplars.
 - `character_stroke_sequences_gf0023_2020.json`: character-specific Kaishu primary-feature sequence codes transcribed from GF 0023-2020, with provenance and explicit pending records.
 - `sources.json`: source register with scope and limitations.
 - `wang_xizhi/kuai_xue_shi_qing/`: source image and metadata for the 快雪時晴帖 exemplar.
 - `yan_zhenqing_training/`: multi-work Yan Zhenqing Kaishu research corpus. The first masterwork-based experiment uses the Met Open Access image of 《颜家庙碑》 (object 1977.375.14a–d); the image download, checksum, transcription, and notation authoring remain pending.
-- `reference_resources/kaishu_exemplar_catalogue.json`: Layer-1 catalogue of primary and comparative Kaishu exemplars.
+- `kaishu_exemplar_catalogue.json`: Layer-1 catalogue of primary and comparative Kaishu exemplars.
 
 ## First masterwork-based experiment
 

@@ -5201,3 +5201,37 @@ The Met's Yan Family Temple Stele object 1977.375.14a–d is marked Public Domai
 - Render only after source-backed notation exists; then compare and export RSL feedback.
 
 The image binary download attempt in this continuation failed; no image file or checksum was committed. All repository edits remain on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-19 — Directory structure audit and cleanup
+
+**Record type:** Curated discussion and repository-audit summary
+
+### User requirements
+- Audit the Calligraphy project directory structure.
+- Rearrange and consolidate directories with overlapping purposes.
+- Remove unnecessary items only after checking their actual contents and use.
+- Preserve this discussion in the project history.
+
+### Audit findings
+- The three-layer architecture is already established; retain `layer1_intelligence/`, `layer2_notation/`, and `layer3_implementation/`.
+- The local directory listing includes local/untracked items not present in the remote Git tree, including root-level `reference_data/` and `reference_sources/`, editor metadata, and Python caches. Do not delete or migrate those local-only assets without inspecting their provenance and content.
+- `reference_resources/` contained only the Kaishu exemplar catalogue and was redundant as a separate directory beside `reference_source/`; merge the catalogue into `reference_source/`.
+- `raw_score/eaxmple_strokes2` was a JSON file with a misspelled, extensionless filename, not a directory. Rename both raw-score examples descriptively and preserve their contents.
+- `rawscoregen.py` is an orchestration entry point; `raw_score_gen/raw_score_generate.py` is the extractor it calls. Keep both.
+- Keep `shu_dao_score/` separate for now because it contains a distinct legacy score package and schema history.
+- Keep top-level `benchmarks/`, `tests/`, and `tools/` as cross-layer infrastructure.
+
+### Changes made
+- Merged `layer1_intelligence/notation_authoring/reference_resources/kaishu_exemplar_catalogue.json` into `layer1_intelligence/notation_authoring/reference_source/kaishu_exemplar_catalogue.json`.
+- Renamed the two raw-score examples to `legacy_shu_dao_raw_score1.example.json` and `legacy_shu_dao_raw_score2.example.json`; content preserved.
+- Added `layer2_notation/notation_instance/raw_score/README.md`.
+- Corrected stale example paths in `Readme.md` and `THREE_LAYER_ARCHITECTURE.md`.
+- Updated authoring/reference documentation and recorded the full audit in `research_decisions/2026-12-19-directory-structure-audit.md`.
+
+### Follow-up items
+- Inspect local-only reference assets before migration.
+- Resolve and test the `CharacterLibrary` path mismatch.
+- Review the Layer-1 boundaries for `knowledge_records/`, `feedback_schema/`, and `curricula/`.
+- Review legacy score generators and the future Layer-2 score hierarchy before any further moves.
+- No Python tests or rendering tests were run in this GitHub API-only pass; this change is not marked test-validated.

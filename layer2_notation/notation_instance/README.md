@@ -5,7 +5,7 @@ This directory contains concrete data authored or collected using a notation sys
 - `character_library/` — character-level notation data.
 - `examples/` — small authored/source examples.
 - `instances/` — concrete multi-character, script-specific or work-level notation instances.
-- `raw_score/` — source/raw score data used by authoring and interpretation workflows.
+- `raw_score/` — source/raw score data and clearly labelled legacy Shu Dao examples; see [`raw_score/README.md`](raw_score/README.md).
 - scores/ — canonical machine-readable symbolic scores and their human-readable PDF renderings. JSON is authoritative; PDF is a synchronized presentation artifact.
 - `shu_dao_score/` — Shu Dao score data and associated artifacts.
 

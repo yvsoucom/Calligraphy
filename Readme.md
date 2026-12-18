@@ -54,7 +54,7 @@ The first Kaishu learning example is now a masterwork-based study of **Yan Zhenq
 The source manifest and rights/provenance policy are in:
 
 - `layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/corpus.json`
-- `layer1_intelligence/notation_authoring/reference_resources/kaishu_exemplar_catalogue.json`
+- `layer1_intelligence/notation_authoring/reference_source/kaishu_exemplar_catalogue.json`
 - Decision record: `layer1_intelligence/docs/research_decisions/2026-12-18-yan-zhenqing-kaishu-masterwork-reference.md`
 
 **Implementation status:** the source and rights metadata are curated, but the official image has not yet been downloaded into the repository, hashed, transcribed, or authored as a Layer-2 score. Do not treat this as a completed score or training dataset. The next step is to acquire the Met Open Access image, preserve its original bytes, record dimensions and SHA-256, then transcribe source-observed structure and stroke information with explicit evidence status before rendering or RSL comparison.
@@ -160,7 +160,7 @@ The initial profiles are restrained, expressive and free_flowing. They are illus
 
 Compile the supplied geometry-based character example:
 
-    python -m layer3_implementation.cli examples/notation/shi_kaishu.source.json -o examples/notation/shi_kaishu.machine.json
+    python -m layer3_implementation.cli layer2_notation/notation_instance/examples/notation/shi_kaishu.source.json -o layer2_notation/notation_instance/examples/notation/shi_kaishu.machine.json
 
 This compiler expands supplied stroke paths into ordered machine instructions, normalized and pixel coordinates, pressure/speed samples, brush settings, provenance and limitations. It is distinct from the symbolic score interpreter.
 

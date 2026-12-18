@@ -65,7 +65,7 @@ Three initial computational profiles are provided: restrained, expressive and fr
 
 The existing geometry compiler remains available:
 
-    python -m layer3_implementation.cli examples/notation/shi_kaishu.source.json -o examples/notation/shi_kaishu.machine.json
+    python -m layer3_implementation.cli layer2_notation/notation_instance/examples/notation/shi_kaishu.source.json -o layer2_notation/notation_instance/examples/notation/shi_kaishu.machine.json
 
 It compiles supplied stroke paths into normalized and pixel coordinates, pressure/speed samples, brush settings, provenance and limitations. It does not infer authentic geometry from a symbolic score or an image.
 
