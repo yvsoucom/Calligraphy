@@ -2,10 +2,11 @@
 """Download rights-cleared starter images for the Yan Zhenqing study corpus.
 
 Run from the repository root:
-    python layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/download_corpus.py
+    python layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/download_corpus.py
 
-Only corpus records with download_allowed=true are downloaded. Source files are
-kept unchanged; SHA-256 and retrieval metadata are written to download_report.json.
+Only corpus records with download_allowed=true are downloaded. Original source
+files are kept unchanged; SHA-256 and retrieval metadata are written to
+download_report.json. Each image is stored under its work's images/ directory.
 """
 from __future__ import annotations
 
@@ -20,9 +21,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MANIFEST = HERE / "corpus.json"
-IMAGE_ROOT = HERE / "images"
+WORK_ROOT = HERE / "works"
 REPORT = HERE / "download_report.json"
-USER_AGENT = "CalligraphyResearchCorpusDownloader/1.0 (source attribution preserved)"
+USER_AGENT = "CalligraphyResearchCorpusDownloader/1.2 (source attribution preserved)"
 
 
 def request_bytes(url: str) -> tuple[bytes, str]:
@@ -83,9 +84,11 @@ def main() -> int:
             url, source_url = get_image_url(record)
             payload, content_type = request_bytes(url)
             ext = image_extension(payload, content_type, url)
-            target_dir = IMAGE_ROOT / record["id"]
+            target_dir = WORK_ROOT / record["id"] / "images"
             target_dir.mkdir(parents=True, exist_ok=True)
             target = target_dir / (record["id"] + ext)
+            if target.exists():
+                raise FileExistsError(f"refusing to overwrite original source asset: {target}")
             target.write_bytes(payload)
             digest = hashlib.sha256(payload).hexdigest()
             report["records"].append({

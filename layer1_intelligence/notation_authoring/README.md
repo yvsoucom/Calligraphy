@@ -43,4 +43,4 @@ Optional arguments: `--reference-json`, `--output-dir`, and `--output-stem`. Rep
 
 - `raw_score_gen/` — image-based raw stroke extraction utilities used as an input to score authoring.
 - `rawscoregen.py` — the Layer-1 orchestration entry point for reference-image extraction and score-authoring workflows. Their output is preliminary extracted data, not validated notation or historically authoritative stroke transcription.
-- `reference_source/` is the canonical location for source witnesses, rights/provenance metadata, and source-specific research assets. The former `reference_resources/` directory has been merged into `reference_source/`.
+- Shared calligraphy source witnesses, rights/provenance metadata, and source-specific research assets are maintained in `layer1_intelligence/knowledge/sources/calligraphy/`, organized by calligrapher and work. Notation authoring consumes these shared Layer-1 knowledge sources rather than owning a private reference corpus.

@@ -45,16 +45,16 @@ The initial study directions include 顏真卿 and 歐陽詢 for 楷書, 王羲�
 
 The detailed phased roadmap, corpus policy, training/evaluation progression and acceptance criteria are in `layer1_intelligence/docs/calligraphy_learning_roadmap.md`.
 
-The first master-specific pilot is 顏真卿楷書. Its multi-work source manifest, provenance/rights records and download helper are in `layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/`. This is currently a curated starter source set, not a trained or validated model; the roadmap defines the held-out unseen-text evaluation.
+The first master-specific pilot is 顏真卿楷書. Its multi-work source manifest, provenance/rights records and download helper are in `layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/`. This is currently a curated starter source set, not a trained or validated model; the roadmap defines the held-out unseen-text evaluation.
 
 ## First masterwork-based Kaishu experiment: Yan Zhenqing
 
 The first Kaishu learning example is now a masterwork-based study of **Yan Zhenqing (颜真卿)**, using **《颜家庙碑》 (Yan Family Temple Stele)** as the primary reference. The selected source is The Metropolitan Museum of Art object **1977.375.14a–d**, a 20th-century rubbing of a stele dated 780. The Met object page labels the image Public Domain/Open Access and permits unrestricted use under its Open Access policy. This is a later rubbing witness, not the original Tang stele or an autograph sheet; the project's provenance must preserve that distinction and the scholarly transmission caveat.
 
-The source manifest and rights/provenance policy are in:
+The source manifest and rights/provenance policy are in the calligrapher-organized corpus:
 
-- `layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/corpus.json`
-- `layer1_intelligence/notation_authoring/reference_source/kaishu_exemplar_catalogue.json`
+- `layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/corpus.json`
+- `layer1_intelligence/knowledge/sources/calligraphy/catalogues/kaishu_exemplar_catalogue.json`
 - Decision record: `layer1_intelligence/docs/research_decisions/2026-12-18-yan-zhenqing-kaishu-masterwork-reference.md`
 
 **Implementation status:** the source and rights metadata are curated, but the official image has not yet been downloaded into the repository, hashed, transcribed, or authored as a Layer-2 score. Do not treat this as a completed score or training dataset. The next step is to acquire the Met Open Access image, preserve its original bytes, record dimensions and SHA-256, then transcribe source-observed structure and stroke information with explicit evidence status before rendering or RSL comparison.

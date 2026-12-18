@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Calligrapher catalogue",
+  "type": "object",
+  "required": ["schema_version", "calligraphers"],
+  "properties": {
+    "schema_version": {"type":"string"},
+    "calligraphers": {"type":"array","items":{"type":"object","required":["id","name_zh","name_latin","work_ids"],"properties":{"id":{"type":"string"},"name_zh":{"type":"string"},"name_latin":{"type":"string"},"work_ids":{"type":"array","items":{"type":"string"}}},"additionalProperties":false}}
+  },
+  "additionalProperties": false
+}

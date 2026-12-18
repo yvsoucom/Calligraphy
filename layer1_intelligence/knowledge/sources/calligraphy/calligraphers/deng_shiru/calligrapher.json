@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/calligrapher.schema.json",
+  "id": "deng_shiru",
+  "name_zh": "鄧石如",
+  "name_latin": "Deng Shiru",
+  "identity_status": "historical_calligrapher",
+  "works": ["xunzi_seal_script"]
+}

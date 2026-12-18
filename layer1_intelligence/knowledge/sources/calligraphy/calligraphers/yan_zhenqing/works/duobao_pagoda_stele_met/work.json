@@ -1,0 +1,16 @@
+{
+  "id": "duobao_pagoda_stele_met",
+  "title_zh": "多寶塔碑",
+  "title_en": "Duobao Pagoda Stele",
+  "calligrapher_id": "yan_zhenqing",
+  "script": "kaishu",
+  "object_type": "stone-stele rubbing",
+  "institution": "The Metropolitan Museum of Art",
+  "object_number": "1977.375.13",
+  "source_page": "https://www.metmuseum.org/art/collection/search/64028",
+  "download_url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/64028/1686093/main-image",
+  "license": "Public Domain (The Met Open Access)",
+  "attribution": "The Metropolitan Museum of Art, object 1977.375.13, Open Access Public Domain.",
+  "limitations": "A later rubbing of the stele, not an autograph manuscript by Yan Zhenqing.",
+  "asset_status": "metadata_only; download pending"
+}

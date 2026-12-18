@@ -14,7 +14,7 @@
     "evidence": "Distinguish original stele inscriptions, later rubbings, later copies, and museum reproductions. Record scholarly disputes and rights restrictions.",
     "labels": "Do not label stroke order, pressure, speed, brush angle, or stroke trajectories from static images unless independently transcribed and reviewed.",
     "splits": "Split by entire work/source witness, never random page crops from the same rubbing across train and test. Keep at least one work or substantial section held out for generalization.",
-    "current_status": "The Met Open Access image is a rights-cleared candidate source, but the Yan Family Temple Stele's historical transmission/authenticity is debated. Image acquisition, checksum, transcription, and expert review remain pending.",
+    "current_status": "The Met Open Access image for 顏家廟碑 has been acquired and preserved unchanged; its SHA-256 and retrieval metadata are recorded in download_report.json. A previously acquired Smithsonian F1976.26 多寶塔碑 rubbing is retained as an archival research asset, but conflicting media rights mean it is not cleared for redistribution or training. Transcription and expert review remain pending. Historical transmission/authenticity questions for 顏家廟碑 remain explicit.",
     "historical_attribution": "Institutional attribution and historical authenticity are separate fields. Preserve material scholarly disputes; do not upgrade an institutional attribution to definitive autograph status."
   },
   "works": [
@@ -45,7 +45,14 @@
         "Scholarly discussion: https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=4016"
       ],
       "historical_authenticity_status": "SCHOLARLY_DEBATE_REQUIRES_REVIEW",
-      "permitted_claim_scope": "Study the visible forms and layout of this specific Met 20th-century rubbing; do not treat its attribution or transmission as uncontested evidence of Yan Zhenqing's autograph hand."
+      "permitted_claim_scope": "Study the visible forms and layout of this specific Met 20th-century rubbing; do not treat its attribution or transmission as uncontested evidence of Yan Zhenqing's autograph hand.",
+      "local_asset": {
+        "path": "works/yan_family_temple_stele_met/images/yan_family_temple_stele_met.jpg",
+        "retrieval_date_utc": "2026-12-11T19:44:30.774658+00:00",
+        "bytes": 9238599,
+        "sha256": "cddd29cfe88163bb2c4e57b95632cf8d013c5b687418f08fdb891248063941fd",
+        "status": "acquired_original_preserved"
+      }
     },
     {
       "id": "duobao_pagoda_stele",
@@ -69,7 +76,15 @@
       "caveats": [
         "The inscription is dated 752; the available image is a 20th-century rubbing, not the Tang original or an autograph sheet.",
         "The Smithsonian object page presents conflicting rights labels. The specific image must not be treated as cleared solely because one part of the archived page mentions CC0."
-      ]
+      ],
+      "local_asset": {
+        "path": "works/duobao_pagoda_stele/images/duobao_pagoda_stele.jpg",
+        "retrieval_date_utc": "2026-12-11T19:44:30.774658+00:00",
+        "bytes": 251995,
+        "sha256": "b88221fa24084d059bb9956fab7a144b8f003e173dc40cc82df8967fa8067707",
+        "status": "previously_acquired_archival_only_rights_review_required",
+        "redistribution_status": "blocked_pending_individual_media_rights_review"
+      }
     },
     {
       "id": "magu_altar_song_rubbing",
@@ -118,7 +133,7 @@
     }
   ],
   "next_data_requirements": [
-    "Acquire the Met Open Access image for Yan Family Temple Stele and record its exact source URL, dimensions, file size, and SHA-256.",
+    "Transcribe a representative subset of the acquired Met 顏家廟碑 witness at page, line, character and stroke levels with expert review; preserve the rubbing's authenticity caveat.",
     "Keep the original image immutable; store crops and annotations as separate derived assets with parent-image references.",
     "Transcribe a representative subset at page, line, character and stroke levels with expert review.",
     "Create a held-out work/text set that is never used to construct the master profile.",

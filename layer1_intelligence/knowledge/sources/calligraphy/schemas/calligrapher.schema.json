@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Calligrapher record",
+  "type": "object",
+  "required": ["id", "name_zh", "name_latin", "identity_status", "works"],
+  "properties": {
+    "id": {"type":"string","pattern":"^[a-z0-9_]+$"},
+    "name_zh": {"type":"string","minLength":1},
+    "name_latin": {"type":"string","minLength":1},
+    "dates": {"type":"string"},
+    "identity_status": {"type":"string","enum":["historical_calligrapher","attributed_or_uncertain","collective_or_workshop","unknown"]},
+    "works": {"type":"array","items":{"type":"string"},"uniqueItems":true},
+    "corpus_manifest": {"type":"string"}
+  },
+  "additionalProperties": false
+}

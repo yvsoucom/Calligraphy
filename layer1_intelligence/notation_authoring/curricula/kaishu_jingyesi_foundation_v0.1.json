@@ -4,7 +4,7 @@
   "curriculum_id": "kaishu-jingyesi-foundation",
   "title": "Foundational Kaishu Learning and Progressive Imitation for 静夜思",
   "script": "kaishu",
-  "exemplar_catalogue": "layer1_intelligence/notation_authoring/reference_source/kaishu_exemplar_catalogue.json",
+  "exemplar_catalogue": "layer1_intelligence/knowledge/sources/calligraphy/catalogues/kaishu_exemplar_catalogue.json",
   "status": "proposed",
   "exercises": [
     {

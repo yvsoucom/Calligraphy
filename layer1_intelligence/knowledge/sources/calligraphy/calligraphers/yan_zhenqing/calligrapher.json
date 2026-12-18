@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/calligrapher.schema.json",
+  "id": "yan_zhenqing",
+  "name_zh": "顏真卿",
+  "name_latin": "Yan Zhenqing",
+  "dates": "709–785",
+  "identity_status": "historical_calligrapher",
+  "works": [
+    "yan_family_temple_stele_met",
+    "duobao_pagoda_stele",
+    "magu_altar_song_rubbing",
+    "yan_qinli_stele"
+  ],
+  "corpus_manifest": "corpus.json"
+}

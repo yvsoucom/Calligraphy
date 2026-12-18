@@ -36,7 +36,7 @@ For every asset, record artist attribution, work title, date/period if supported
 
 ## 2A. First pilot: 顏真卿 regular script
 
-The first end-to-end master study is 顏真卿 (Yan Zhenqing), beginning with 楷書. The starter source manifest is `layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/corpus.json`.
+The first end-to-end master study is 顏真卿 (Yan Zhenqing), beginning with 楷書. The starter source manifest is `layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/corpus.json`.
 
 Initial source candidates:
 - 《多寶塔碑》 — Smithsonian Freer Gallery, F1976.26; a 20th-century rubbing of the 752 inscription; the object page states CC0 1.0.
@@ -44,7 +44,7 @@ Initial source candidates:
 - 《大字麻姑仙壇記》 — CUHK Art Museum, 1994.0061; a Song rubbing of the 771 inscription; metadata only until image reuse rights are confirmed.
 - 《顏勤禮碑》 — Smithsonian F1980.31.1a–d; museum-attributed but subject to scholarly authenticity/transmission discussion and media usage conditions; not gold-standard training until reviewed.
 
-The first two are the rights-cleared starter download candidates. They establish source acquisition and provenance handling, not a sufficient training set. Expand to multiple works and witnesses before training; do not treat different rubbings or recut editions as interchangeable.
+The Met 顏家廟碑 image has been acquired and its SHA-256 recorded; it is a 20th-century rubbing and remains subject to historical transmission/authenticity review. A Smithsonian 多寶塔碑 image was previously acquired but its individual media rights are unresolved, so it is retained as archival material and excluded from redistribution/training until clarified. These assets establish source handling only, not a sufficient expert-reviewed training set. Expand to multiple works and witnesses before training; do not treat different rubbings or recut editions as interchangeable.
 
 ### Pilot learning and generalization protocol
 1. Acquire and checksum the rights-cleared full-work images; preserve source originals unchanged.

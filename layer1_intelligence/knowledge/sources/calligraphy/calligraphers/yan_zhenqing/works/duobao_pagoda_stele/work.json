@@ -1,0 +1,17 @@
+{
+  "id": "duobao_pagoda_stele",
+  "title_zh": "多寶塔碑",
+  "title_en": "The Duobao Pagoda Stele",
+  "calligrapher_id": "yan_zhenqing",
+  "script": "kaishu",
+  "inscription_date": "752",
+  "source_object_type": "20th-century rubbing of a Tang stele inscription",
+  "institution": "Smithsonian National Museum of Asian Art, Freer Gallery of Art",
+  "accession": "F1976.26",
+  "source_page": "https://asia-archive.si.edu/object/F1976.26/",
+  "license_status": "UNRESOLVED",
+  "download_allowed": false,
+  "rights_note": "The source corpus records conflicting CC0 and Usage Conditions Apply labels. Existing image is retained as a previously committed research artifact; do not redistribute or use as a cleared training asset until media rights are clarified.",
+  "historical_note": "The available image is a later rubbing, not the Tang original or an autograph sheet.",
+  "existing_asset": "images/duobao_pagoda_stele.jpg"
+}

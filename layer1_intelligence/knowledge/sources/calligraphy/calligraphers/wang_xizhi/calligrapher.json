@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/calligrapher.schema.json",
+  "id": "wang_xizhi",
+  "name_zh": "王羲之",
+  "name_latin": "Wang Xizhi",
+  "identity_status": "historical_calligrapher",
+  "works": ["kuai_xue_shi_qing"]
+}

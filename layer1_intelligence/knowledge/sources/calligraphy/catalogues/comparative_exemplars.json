@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "purpose": "Style exemplars for comparative study; not alternate historical versions of Wang Xizhi's 快雪時晴帖.",
-  "download_status": "metadata_added_binary_download_pending",
+  "download_status": "partially_acquired_existing_assets_reorganized; remaining_downloads_require_asset_level_rights_review",
   "items": [
     {
       "id": "yan_zhenqing_duobao_pagoda",
@@ -18,7 +18,9 @@
       "license": "Public Domain (The Met Open Access)",
       "attribution": "The Metropolitan Museum of Art, object 1977.375.13, Open Access Public Domain.",
       "cross_reference": "Smithsonian record F1976.26 identifies Yan Zhenqing as the calligrapher of the Duobao Pagoda Stele: https://asia.si.edu/explore-art-culture/collections/search/edanmdm%3Afsg_F1976.26/",
-      "limitations": "A later rubbing of the stele, not an autograph manuscript by Yan Zhenqing."
+      "limitations": "A later rubbing of the stele, not an autograph manuscript by Yan Zhenqing.",
+      "local_path": "calligraphers/yan_zhenqing/works/duobao_pagoda_stele_met/images/Yan_Zhenqing_Duobao_Pagoda_Met.jpg",
+      "asset_status": "existing_repository_asset; sha256_not_yet_verified"
     },
     {
       "id": "huaisu_autobiography",
