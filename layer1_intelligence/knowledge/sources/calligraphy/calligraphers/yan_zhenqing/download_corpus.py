@@ -88,7 +88,19 @@ def main() -> int:
             target_dir.mkdir(parents=True, exist_ok=True)
             target = target_dir / (record["id"] + ext)
             if target.exists():
-                raise FileExistsError(f"refusing to overwrite original source asset: {target}")
+                expected = (record.get("local_asset") or {}).get("sha256")
+                existing_digest = hashlib.sha256(target.read_bytes()).hexdigest()
+                if expected and existing_digest == expected:
+                    report["records"].append({
+                        "work_id": record["id"], "status": "already_present_verified",
+                        "source_page": record["source_page"],
+                        "local_path": str(target.relative_to(HERE)),
+                        "bytes": target.stat().st_size, "sha256": existing_digest,
+                        "license": record["license"], "attribution": record["attribution"],
+                    })
+                    print(f"ALREADY PRESENT {record['id']}: sha256={existing_digest}")
+                    continue
+                raise FileExistsError(f"refusing to overwrite existing source asset with unverified/different hash: {target}")
             target.write_bytes(payload)
             digest = hashlib.sha256(payload).hexdigest()
             report["records"].append({
