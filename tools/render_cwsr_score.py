@@ -2,12 +2,12 @@
 # Licensed under the MIT License.
 # See the LICENSE file in the project root for details.
 
-"""Backward-compatible entry point for the Layer-3 CWSR PDF renderer.
+"""Backward-compatible entry point for the Layer-1 CWSR PDF renderer.
 
 New code should import from
-layer3_implementation.rendering.pdf.cwsr_score_renderer.
+layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer.
 """
-from layer3_implementation.rendering.pdf.cwsr_score_renderer import (
+from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer import (
     CJK_FONT, SYMBOL_FONT, LATIN_FALLBACK_FONT,
     SYMBOL_FONT_PATH, LATIN_FALLBACK_FONT_PATH, SYMBOL_REGISTRY, DEFAULT_SCORE,
     _font_for_character, _register_render_fonts, _symbol_registry,
