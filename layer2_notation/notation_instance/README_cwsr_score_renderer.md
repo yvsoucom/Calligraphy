@@ -1,8 +1,8 @@
-# CWSR PDF renderer — moved
+# CWSR notation PDF renderer — implementation moved to Layer 1
 
-The generic CWSR PDF renderer is a Layer-3 implementation component. Its canonical implementation and usage documentation now live at:
+The generic CWSR PDF renderer is part of Layer-1 notation authoring because it generates a human-readable representation of a notation score. Its canonical implementation and usage documentation now live at:
 
-- `layer3_implementation/rendering/pdf/cwsr_score_renderer.py`
-- `layer3_implementation/rendering/pdf/README.md`
+- `layer1_intelligence/notation_authoring/rendering/pdf/cwsr_score_renderer.py`
+- `layer1_intelligence/notation_authoring/README.md`
 
-The legacy command `python -m tools.render_cwsr_score` remains temporarily available as a compatibility wrapper. The authoritative JSON notation instance remains in Layer 2; rendered PDFs are derived outputs.
+The legacy command `python -m tools.render_cwsr_score` remains available as a compatibility wrapper. The machine-readable notation instance is authoritative and stored in Layer 2; its generated human-readable PDF should be stored alongside that same instance. Layer 3 is reserved for interpreting notation and realizing actual calligraphy.
