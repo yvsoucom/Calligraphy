@@ -160,3 +160,38 @@ The active Layer-2 notation-instance tree has been reset: only the legacy Shu Da
 ## Layer-2 directory reset (2026-12-19)
 
 The active Layer-2 notation-instance tree has been reset: only the legacy Shu Dao archive is retained from the previous data directories. A fresh empty `instances/` directory is reserved for future instance packages. Retired non-legacy examples are removed from the working tree but remain recoverable from Git history. Original source witnesses remain in Layer 1 and are linked by provenance rather than copied into Layer 2.
+
+
+## Layer-3 real-calligraphy realization outputs
+
+Layer 3 owns the concrete artifacts generated when a CES is executed by `real_calligraphy/` or another realization backend. These artifacts are downstream products of the Layer-2 notation instance; they are not notation instances and must never replace or modify the authoritative source score.
+
+The default repository workspace for these generated products is:
+
+```text
+layer3_implementation/
+└── outputs/
+    └── real_calligraphy/
+        └── <realization_id>/
+            ├── realization.json
+            ├── ces.json
+            ├── output.svg
+            └── [optional PNG, PDF, animation, or other media]
+```
+
+The exact files depend on the output formats produced. The output package should include a manifest (`realization.json`) that records at least:
+
+- unique realization ID and creation timestamp;
+- source Layer-2 notation instance ID, version, and content hash;
+- CES schema/version, CES ID, and content hash;
+- realization engine name/version and relevant dependency versions;
+- selected brush/material/performer/rendering configuration and random seed where applicable;
+- output file names, media types, and SHA-256 hashes;
+- links to provenance records for inferred, configured, and generated CES fields;
+- validation status and warnings.
+
+Keep the CES used for execution with the realization package, or retain an immutable, resolvable reference and hash if it is stored elsewhere. Preserve the original score unchanged. Distinct engine/configuration choices produce distinct realization IDs and outputs; do not overwrite a prior realization silently.
+
+Generated media may be large or reproducible. The output workspace is therefore a runtime artifact area, not a new source-of-truth directory: commit schemas, manifests/examples, and small intentional fixtures, but normally exclude generated run outputs from Git. Human-facing exports such as SVG, PNG, and PDF are derived from the CES and should retain their manifest provenance.
+
+The Layer-3 PDF score-sheet renderer remains separate: it renders a human-readable view of notation, whereas `outputs/real_calligraphy/` stores actual calligraphy produced by executing a CES.
