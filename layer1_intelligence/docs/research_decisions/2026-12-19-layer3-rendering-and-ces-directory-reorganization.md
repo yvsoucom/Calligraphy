@@ -57,3 +57,16 @@ Layer 3 explicitly owns generated real-calligraphy realization artifacts. The sh
 Each realization package should preserve its CES (or immutable CES reference and hash), source notation-instance identity/version/hash, engine and dependency versions, selected configuration, output media inventory and hashes, timestamp, and validation status. Inferred/configured/generated CES values retain their field-level provenance. Repeated runs or different configurations receive distinct realization IDs; existing outputs are not silently overwritten.
 
 The output directory is a runtime artifact area. Do not commit bulky generated outputs by default; commit schemas, manifests, small deterministic fixtures, and intentionally selected reference outputs. This decision defines the target directory and provenance contract; it does not claim that a complete CES executor or output-manifest writer has already been implemented.
+
+
+## Superseding layer-boundary decision (2026-12-19)
+
+The earlier decision in this record to place notation score-sheet renderers in Layer 3 is superseded. The correct boundary is based on the artifact being generated:
+
+- **Layer 1 owns notation-document generation.** Both `cwsr_score_renderer.py` (hierarchical CWSR PDF score sheet) and `symbol_score_renderer.py` (symbolic notation score exported as SVG/PDF/PNG/JPG) render human-readable representations of notation. They now live under `layer1_intelligence/notation_authoring/rendering/`.
+- **Layer 2 stores the notation instance and its human-readable counterpart.** The canonical machine-readable score remains authoritative; a PDF/SVG is a derived document associated with the same instance package.
+- **Layer 3 owns actual calligraphy realization only.** It interprets notation, resolves justified execution details, compiles CES, and generates physical/digital calligraphy media through `real_calligraphy/` (such as calligraphy SVG, PNG, or JPEG). It does not own notation score-sheet rendering.
+
+The implementations were copied into the Layer-1 package with the symbol-registry path adjusted for the new package depth. Root `tools/render_cwsr_score.py` and `tools/render_symbol_score.py` remain compatibility entry points, but now import from Layer 1. The CWSR renderer tests import the canonical Layer-1 module directly. The old `layer3_implementation/rendering/` package has been removed after migration.
+
+This superseding change preserves the shared artifact distinction: notation documents belong with Layer-2 instances; realized calligraphy artifacts belong in the repository-level `outputs/real_calligraphy/<realization_id>/` workspace.
