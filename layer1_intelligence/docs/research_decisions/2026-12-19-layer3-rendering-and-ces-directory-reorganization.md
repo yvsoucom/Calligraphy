@@ -1,0 +1,50 @@
+# Layer-3 Rendering and CES Directory Reorganization — 2026-12-19
+
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Scope:** incremental directory migration; `master` is intentionally untouched.
+
+## Decisions
+
+1. The generic hierarchical CWSR PDF score-sheet compiler is a Layer-3 rendering implementation, not a Layer-2 notation definition or Layer-1 authoring tool.
+2. The legacy symbolic score SVG/PDF/PNG/JPG renderer is also a Layer-3 rendering implementation.
+3. Layer 2 remains authoritative for notation definitions and machine-readable score instances. PDFs/SVGs produced by renderers are derived outputs and must not become authoritative notation sources.
+4. Keep root `tests/`, `benchmarks/`, and `tools/` as repository-wide collections. Root `tools/` may temporarily contain compatibility entry points; new layer-specific implementation belongs in its owning layer.
+5. Do not perform bulk Layer-1 knowledge or Layer-2 score moves until imports, schemas, references, provenance, and tests have been mapped.
+
+## Changes made
+
+- Added `layer3_implementation/rendering/pdf/` and moved the canonical CWSR score-sheet renderer implementation to `cwsr_score_renderer.py`.
+- Added `layer3_implementation/rendering/svg/` and moved the canonical symbolic score renderer implementation to `symbol_score_renderer.py`.
+- Kept `tools/render_cwsr_score.py` and `tools/render_symbol_score.py` as compatibility wrappers for existing imports and CLI invocations.
+- Updated the CWSR renderer's symbol-registry path for its new package depth.
+- Redirected CI's CWSR PDF render command to the Layer-3 module and standardized its output destination to `layer2_notation/notation_instance/outputs/pdf/`. The renderer creates the output directory when needed.
+- Updated project and architecture documentation to distinguish source score instances from rendered outputs.
+- Added the Layer-3 realization-knowledge and Calligraphy Execution Score (CES) pipeline contract to `THREE_LAYER_ARCHITECTURE.md`.
+
+## CES architecture
+
+The target pipeline is:
+
+`Layer 1 semantic authoring → Layer 2 notation validation/storage → Layer 3 interpretation and realization-knowledge resolution → CES compilation/validation → real_calligraphy realization → SVG/output → RSL evaluation and reviewed feedback`.
+
+Every CES field must identify its origin:
+- `explicit`: present in the Layer-2 score;
+- `inferred`: resolved by a named, versioned Layer-3 knowledge rule;
+- `configured`: selected by an explicit user/performer/engine profile;
+- `generated`: calculated by a deterministic implementation;
+- `unknown`: not resolvable from current evidence and configuration.
+
+Derived fields should retain source field, rule ID/version, confidence and transformation provenance. Unknown values must remain unknown. Multiple plausible realizations should be represented as separate variants where meaningful.
+
+## Not yet completed
+
+- `knowledge.py`, `interpretation.py`, `performance.py`, and `instance.py` remain at the Layer-3 package root pending a call-graph and schema review. In particular, the current geometry compiler in `instance.py` must not be assumed to be the final CES compiler.
+- `real_calligraphy/` and `rsl/` remain in place; their interfaces must be checked against CES before further moves.
+- Layer-1 overlapping knowledge directories and Layer-2 legacy score hierarchies remain unmoved until consumer/reference migration plans are complete.
+- Taxonomy validator scripts remain in root `tools/` for now; their canonical validation logic already lives under Layer 2.
+- No historical score, reference image, SVG, or PDF artifact was deleted.
+
+## Validation status
+
+The GitHub Actions workflow was triggered by the commits. At the time this record was written, the runs were still queued/in progress; no passing test result is claimed here. The compatibility wrappers preserve the previous import paths, but successful execution must be confirmed by CI before considering this migration validated.
