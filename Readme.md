@@ -71,7 +71,7 @@ The existing Layer-2 score history is preserved as an earlier beginner-baseline 
 - Expanded machine-score drafts: `libai_jingyesi_kaishu_machine_score_v0.4.json`
 - Human-readable symbolic score: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json`
 
-These artifacts retain their original historical status and must not be misrepresented as a score transcribed from Yan Zhenqing's rubbing. The general-purpose `tools/render_cwsr_score.py` compiles CWSR scores for arbitrary works and scripts into a hierarchical PDF event score. The new masterwork score will use this renderer after its source-backed Layer-2 notation is authored.
+These artifacts retain their original historical status and must not be misrepresented as a score transcribed from Yan Zhenqing's rubbing. The general-purpose `layer3_implementation/rendering/pdf/cwsr_score_renderer.py` compiles CWSR scores for arbitrary works and scripts into a hierarchical PDF event score. The new masterwork score will use this renderer after its source-backed Layer-2 notation is authored.
 
 
 ## Historical case study: 《快雪時晴帖》
@@ -126,7 +126,7 @@ Render the score as SVG (standard library only), or export PDF/PNG/JPG with the 
     python -m tools.render_symbol_score --formats svg pdf png
     python -m tools.render_symbol_score --formats svg jpg
 
-The default output directory is `layer2_notation/notation_instance/output/scores`. The renderer lays out the six editorial phrase groups for readability and labels them explicitly; this is a notation study sheet, not a reconstruction of the original page layout.
+The default output directory is `layer2_notation/notation_instance/outputs/pdf`. The renderer lays out the six editorial phrase groups for readability and labels them explicitly; this is a notation study sheet, not a reconstruction of the original page layout.
 
 Score data: `layer2_notation/notation_instance/scores/kuai_xue_shi_qing_xingshu_symbol_score.json`  
 Renderer: `tools/render_symbol_score.py`
