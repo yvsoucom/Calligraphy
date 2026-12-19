@@ -3,7 +3,7 @@
   "schema_version": "1.0.0",
   "calligraphers": [
     {"id":"wang_xizhi","name_zh":"王羲之","name_latin":"Wang Xizhi","work_ids":["kuai_xue_shi_qing"]},
-    {"id":"yan_zhenqing","name_zh":"顏真卿","name_latin":"Yan Zhenqing","work_ids":["yan_family_temple_stele_met","duobao_pagoda_stele","duobao_pagoda_stele_met","magu_altar_song_rubbing","yan_qinli_stele"]},
+    {"id":"yan_zhenqing","name_zh":"顏真卿","name_latin":"Yan Zhenqing","work_ids":["yan_family_temple_stele_met","duobao_pagoda_stele","magu_altar_song_rubbing","yan_qinli_stele"]},
     {"id":"huaisu","name_zh":"懷素","name_latin":"Huaisu","work_ids":["autobiography"]},
     {"id":"he_shaoji","name_zh":"何紹基","name_latin":"He Shaoji","work_ids":["clerical_script_horizontal"]},
     {"id":"deng_shiru","name_zh":"鄧石如","name_latin":"Deng Shiru","work_ids":["xunzi_seal_script"]}
