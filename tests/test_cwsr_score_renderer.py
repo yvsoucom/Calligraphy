@@ -8,7 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.render_cwsr_score import (
+from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer import (
     CJK_FONT, SYMBOL_FONT, _font_for_character, _register_render_fonts,
     build_event_stream, render_pdf,
 )
@@ -33,7 +33,7 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
             from reportlab.pdfbase.ttfonts import TTFont
         except ImportError:
             self.skipTest("ReportLab is not installed.")
-        from tools.render_cwsr_score import (
+        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer import (
             SYMBOL_FONT_PATH, LATIN_FALLBACK_FONT_PATH,
         )
         if not SYMBOL_FONT_PATH.exists() or not LATIN_FALLBACK_FONT_PATH.exists():
