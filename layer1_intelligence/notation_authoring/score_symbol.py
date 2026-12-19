@@ -2,7 +2,7 @@
 # Licensed under the MIT License.
 # See the LICENSE file in the project root for details.
 
-"""Generate the Wang Xizhi 24-character CWSR symbol-score example.
+"""Compile a supplied CWSR source score into machine-readable and human-readable forms.
 
 The authoring module consumes a provenance-bearing score draft. It does not
 infer historical stroke paths, lineation, brush pressure, or timing from text.
