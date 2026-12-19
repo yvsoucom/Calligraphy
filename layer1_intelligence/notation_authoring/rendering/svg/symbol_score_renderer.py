@@ -122,11 +122,11 @@ def main() -> None:
         required=True,
         help="Path to a CWSR symbolic score JSON file.",
     )
-    parser.add_argument("--output-dir", default="artifacts/symbol_scores")
+    parser.add_argument("--output-dir", default=None,\n                        help="Destination directory (defaults to the source notation instance directory).")
     parser.add_argument("--formats", nargs="+", choices=["svg", "pdf", "png", "jpg"],
                         default=["svg", "pdf", "png"])
     args = parser.parse_args()
-    paths = export_score(Path(args.score), Path(args.output_dir), args.formats)
+    score_path = Path(args.score)\n    output_dir = Path(args.output_dir) if args.output_dir else score_path.resolve().parent\n    paths = export_score(score_path, output_dir, args.formats)
     for path in paths:
         print(path)
 
