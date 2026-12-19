@@ -204,21 +204,31 @@ def validate_all() -> dict[str, Any]:
     strokes = load_json(STROKE_PATH)
     components = load_json(COMPONENT_PATH)
     schema = load_json(SCHEMA_PATH)
-    legacy = load_json(INSTANCE_PATH)
-    legacy_components = load_json(LEGACY_COMPONENT_PATH)
+
     stroke_errors = validate_stroke_registry(strokes)
     component_errors = validate_component_registry(components)
     stroke_ids = {item["id"] for item in strokes.get("stroke_types", []) if item.get("id")}
     component_ids = {item["id"] for item in components.get("components", []) if item.get("id")}
-    # The poem dataset is explicitly v1.0 and must resolve against its matching
-    # v1.0 registry; do not silently reinterpret old IDs using the expanded v1.1 set.
-    legacy_component_ids = {item["id"] for item in legacy_components.get("components", []) if item.get("id")}
-    legacy_errors = validate_legacy_decomposition(legacy, legacy_component_ids)
+
+    # Legacy poem/character datasets are optional historical inputs. The active
+    # Layer-2 instance tree may be intentionally empty during a clean authoring reset.
+    legacy_errors: list[str] = []
+    character_count = None
+    legacy_status = "not_present"
+    if INSTANCE_PATH.is_file():
+        legacy = load_json(INSTANCE_PATH)
+        legacy_components = load_json(LEGACY_COMPONENT_PATH)
+        legacy_component_ids = {item["id"] for item in legacy_components.get("components", []) if item.get("id")}
+        legacy_errors = validate_legacy_decomposition(legacy, legacy_component_ids)
+        character_count = len(legacy.get("characters", []))
+        legacy_status = "validated"
+
     return {
         "ok": not (stroke_errors or component_errors or legacy_errors),
         "stroke_count": len(stroke_ids),
         "component_count": len(component_ids),
-        "character_count": len(legacy.get("characters", [])),
+        "character_count": character_count,
+        "legacy_dataset_status": legacy_status,
         "errors": {
             "stroke_registry": stroke_errors,
             "component_registry": component_errors,
