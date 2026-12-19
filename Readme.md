@@ -29,7 +29,7 @@ The five-script scope includes 楷书、行书、草书、隶书、篆书. Share
 
 ## Three-layer architecture
 
-The implementation packages are named `layer1_intelligence/`, `layer2_notation/`, and `layer3_implementation/` to make each layer's role explicit. Raw/source score files live under `layer2_notation/notation_instance/raw_score/`; score-extraction utilities and authoring workflows, including `rawscoregen.py`, belong under `layer1_intelligence/notation_authoring/`. Shu Dao score artifacts are organized under `layer2_notation/notation_instance/shu_dao_score/`.
+The implementation packages are named `layer1_intelligence/`, `layer2_notation/`, and `layer3_implementation/` to make each layer's role explicit. New notation instances will be authored under `layer2_notation/notation_instance/instances/`. The historical Shu Dao score archive is preserved under `layer2_notation/notation_instance/shu_dao_score/`; retired non-legacy score examples have been removed from the active Layer-2 tree.
 
 - **Layer 1 — Intelligence:** one `layer1_intelligence/` package for dialogue capture, evidence-backed knowledge, notation-system development, notation authoring, and documentation. Notation-system development evolves the notation language; notation authoring uses an adopted version to create concrete scores and instances.
 - **Layer 2 — Notation (`layer2_notation/`):** define symbols, grammar and human-readable scores. Coordinates and device calibration are not mandatory.
@@ -65,13 +65,7 @@ The source manifest and rights/provenance policy are in the calligrapher-organiz
 
 Li Bai's 《静夜思》 (Jìng Yè Sī) is retained as a later experiment: after the system has learned and formalized Yan Zhenqing's Kaishu knowledge from a licensed masterwork, it will author new text using that learned knowledge. The poem contains 20 characters in four five-character verses. Its proposed one-page vertical layout is an editorial teaching choice, not a historical manuscript reconstruction.
 
-The existing Layer-2 score history is preserved as an earlier beginner-baseline research artifact, not deleted or overwritten:
-
-- Initial teaching instance: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v0.1.json`
-- Expanded machine-score drafts: `libai_jingyesi_kaishu_machine_score_v0.4.json`
-- Human-readable symbolic score: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json`
-
-These artifacts retain their original historical status and must not be misrepresented as a score transcribed from Yan Zhenqing's rubbing. The general-purpose `layer3_implementation/rendering/pdf/cwsr_score_renderer.py` compiles CWSR scores for arbitrary works and scripts into a hierarchical PDF event score. The new masterwork score will use this renderer after its source-backed Layer-2 notation is authored.
+The earlier Li Bai beginner-baseline and score-draft files have been retired from the active Layer-2 directory. Their deletion is recorded in Git history; they are not current notation instances and must not be used as evidence of a Yan Zhenqing transcription. Future score instances will be authored afresh under `layer2_notation/notation_instance/instances/<instance_id>/`, with source evidence linked through Layer-1 provenance metadata.
 
 
 ## Historical case study: 《快雪時晴帖》
@@ -99,37 +93,11 @@ The benchmark data lives in `benchmarks/kuai_xue_shi_qing.json`.
 
 ## Historical authored notation study: 《快雪時晴帖》
 
-The first authored Layer-2 instance is stored in `layer2_notation/notation_instance/instances/kuai_xue_shi_qing_master.json`. It fixes the 24-character main text, character order, separate four-character inscription, and one-page scope. Editorial phrase groups are not treated as the historical lineation; the four-line count is confirmed by the catalogue, while exact character-to-line breaks remain to be transcribed from the reference image.
-
-Five script-specific page-instance drafts are stored alongside it:
-
-- `kuai_xue_shi_qing_kaishu.json`
-- `kuai_xue_shi_qing_xingshu.json`
-- `kuai_xue_shi_qing_caoshu.json`
-- `kuai_xue_shi_qing_lishu.json`
-- `kuai_xue_shi_qing_zhuanshu.json`
-
-Each instance references the master text and preserves the separate inscription. These are authored notation drafts, not finished stroke scores or historical reconstructions. Stroke-level forms, character construction, lineation, page layout, rhythm and brush performance remain explicitly marked for evidence-backed authoring.
+Earlier draft files for this work have been removed from the active Layer-2 tree as part of the directory reset. Their Git history remains available, but they are not active score instances. Future work will use the new per-instance directory convention under `layer2_notation/notation_instance/instances/`.
 
 ## Script-specific reference catalog
 
 Initial institutional reference sources for 楷書、行書、草書、隸書、篆書 are catalogued in `layer1_intelligence/knowledge/script_reference_catalog.json`. The catalog identifies exemplar works and the scope each source can support. It is a research index, not yet a validated character/stroke library: each character form and stroke sequence must still be transcribed and checked against the selected exemplar.
-
-## Historical 24-character symbolic score: 《快雪時晴帖》
-
-The first CWSR symbolic score is stored at `layer2_notation/notation_instance/scores/kuai_xue_shi_qing_xingshu_symbol_score.json`. It records the 24-character main text in order, keeps the four-character inscription `山陰張侯` separate, and provides a compact symbol legend plus provisional phrase-level rhythm cues.
-
-**Important:** the six phrase groups are editorial reading groups, not the historical line breaks. The source is confirmed as four lines, but exact character-to-line mapping and character-specific stroke sequences remain pending transcription and review against the reference image. The phrase rhythm is an interpretation proposal, not a claim about Wang Xizhi's actual timing or brush actions. Empty stroke sequences are deliberate: the score does not invent historical stroke evidence.
-
-Render the score as SVG (standard library only), or export PDF/PNG/JPG with the optional `cairosvg` package (and `Pillow` for JPG):
-
-    python -m layer3_implementation.rendering.svg.symbol_score_renderer --formats svg pdf png
-    python -m layer3_implementation.rendering.svg.symbol_score_renderer --formats svg jpg
-
-The default output directory is `layer2_notation/notation_instance/outputs/pdf`. The renderer lays out the six editorial phrase groups for readability and labels them explicitly; this is a notation study sheet, not a reconstruction of the original page layout.
-
-Score data: `layer2_notation/notation_instance/scores/kuai_xue_shi_qing_xingshu_symbol_score.json`  
-Renderer: `layer3_implementation/rendering/svg/symbol_score_renderer.py`
 
 ## Quick start: generate performance variants
 
@@ -158,11 +126,7 @@ The initial profiles are restrained, expressive and free_flowing. They are illus
 
 ## Existing geometry compiler
 
-Compile the supplied geometry-based character example:
-
-    python -m layer3_implementation.cli layer2_notation/notation_instance/examples/notation/shi_kaishu.source.json -o layer2_notation/notation_instance/examples/notation/shi_kaishu.machine.json
-
-This compiler expands supplied stroke paths into ordered machine instructions, normalized and pixel coordinates, pressure/speed samples, brush settings, provenance and limitations. It is distinct from the symbolic score interpreter.
+The geometry compiler remains available for caller-supplied source data. The retired Layer-2 demonstration example has been removed; do not assume a bundled example score is present.
 
 ## Tests
 
