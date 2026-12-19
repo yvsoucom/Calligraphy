@@ -159,3 +159,8 @@ A machine-readable score is authoritative only when its instance metadata explic
 ## Layer-2 directory reset (2026-12-19)
 
 The active Layer-2 notation-instance tree has been reset: only the legacy Shu Dao archive is retained from the previous data directories. A fresh empty `instances/` directory is reserved for future instance packages. Retired non-legacy examples are removed from the working tree but remain recoverable from Git history. Original source witnesses remain in Layer 1 and are linked by provenance rather than copied into Layer 2.
+
+
+## Layer-2 directory reset (2026-12-19)
+
+The active Layer-2 notation-instance tree has been reset: only the legacy Shu Dao archive is retained from the previous data directories. A fresh empty `instances/` directory is reserved for future instance packages. Retired non-legacy examples are removed from the working tree but remain recoverable from Git history. Original source witnesses remain in Layer 1 and are linked by provenance rather than copied into Layer 2.
