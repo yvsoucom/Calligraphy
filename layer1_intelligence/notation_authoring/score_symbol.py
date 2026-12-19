@@ -28,9 +28,9 @@ from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, 
 
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_SOURCE = REPO_ROOT / "layer2_notation" / "notation_instance" / "scores" / "kuai_xue_shi_qing_xingshu_symbol_score.json"
+DEFAULT_SOURCE = None
 DEFAULT_SYMBOLS = REPO_ROOT / "layer2_notation" / "notation_system" / "taxonomy" / "symbols.json"
-DEFAULT_OUTPUT_DIR = REPO_ROOT / "layer2_notation" / "notation_instance" / "scores"
+DEFAULT_OUTPUT_DIR = REPO_ROOT / "layer2_notation" / "notation_instance" / "instances" / "new_instance"
 DEFAULT_STEM = "kuai_xue_shi_qing_24char_cwsr"
 CJK_FONT = "STSong-Light"
 
@@ -276,9 +276,11 @@ def render_human_pdf(score: dict[str, Any], output_path: Path) -> None:
     doc.build(story, onFirstPage=add_page_number, onLaterPages=add_page_number)
 
 
-def author_symbol_score(source_path: Path = DEFAULT_SOURCE, symbol_path: Path = DEFAULT_SYMBOLS,
+def author_symbol_score(source_path: Path, symbol_path: Path = DEFAULT_SYMBOLS,
                  output_dir: Path = DEFAULT_OUTPUT_DIR, output_stem: str = DEFAULT_STEM) -> tuple[Path, Path]:
     """Write canonical JSON and human-readable PDF into Layer 2."""
+    if source_path is None or not source_path.is_file():
+        raise FileNotFoundError("Provide an existing --input CWSR source score.")
     source = load_json(source_path)
     registry = load_json(symbol_path)
     validate_source_score(source, registry)
@@ -295,7 +297,7 @@ def author_symbol_score(source_path: Path = DEFAULT_SOURCE, symbol_path: Path = 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate the 24-character Wang Xizhi CWSR symbol score.")
-    parser.add_argument("--input", type=Path, default=DEFAULT_SOURCE)
+    parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--symbols", type=Path, default=DEFAULT_SYMBOLS)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     parser.add_argument("--output-stem", default=DEFAULT_STEM)
