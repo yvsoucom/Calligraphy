@@ -22,10 +22,6 @@ LATIN_FALLBACK_FONT = "CWSR-DejaVuSans"
 SYMBOL_FONT_PATH = Path("/usr/share/fonts/truetype/freefont/FreeSerif.ttf")
 LATIN_FALLBACK_FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
 SYMBOL_REGISTRY = Path(__file__).resolve().parents[4] / "layer2_notation/notation_system/taxonomy/symbols.json"
-DEFAULT_SCORE = Path(
-    "layer2_notation/notation_instance/instances/"
-    "libai_jingyesi_kaishu_symbolic_score_v0.5.json"
-)
 
 
 def _mapping(value: Any) -> dict[str, Any]:
