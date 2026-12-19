@@ -79,7 +79,7 @@ if __name__ == "__main__":
     CALLI_FIGURE_DIR = os.path.join(PROJECT_ROOT, "layer1_intelligence", "knowledge", "reference_data")
     os.makedirs(CALLI_FIGURE_DIR, exist_ok=True)  
 
-    RAW_BASE_DIR  = os.path.join(PROJECT_ROOT, "layer2_notation", "notation_instance", "raw_score")
+    RAW_BASE_DIR  = os.path.join(PROJECT_ROOT, "layer2_notation", "notation_instance", "shu_dao_score", "raw_shu_dao_score1")
 
     SHUDAO_BASE_DIR = os.path.join(PROJECT_ROOT, "layer2_notation", "notation_instance", "shu_dao_score")
 
