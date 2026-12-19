@@ -128,7 +128,8 @@ def main() -> None:
                         default=["svg", "pdf", "png"])
     args = parser.parse_args()
     score_path = Path(args.score)
-    output_dir = Path(args.output_dir) if args.output_dir else score_path.resolve().parent\n    paths = export_score(score_path, output_dir, args.formats)
+    output_dir = Path(args.output_dir) if args.output_dir else score_path.resolve().parent
+    paths = export_score(score_path, output_dir, args.formats)
     for path in paths:
         print(path)
 
