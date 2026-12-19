@@ -41,7 +41,6 @@ python -m layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_render
 
 python -m layer1_intelligence.notation_authoring.rendering.svg.symbol_score_renderer \
   --score <layer2-instance>/score.json \
-  --output-dir <layer2-instance>/rendered \
   --formats svg
 ```
 
