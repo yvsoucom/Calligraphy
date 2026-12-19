@@ -97,3 +97,53 @@ The sole Layer-1 implementation package is `layer1_intelligence/`:
 - `layer1_intelligence/notation_authoring/` — creation and editing of concrete notation scores and instances against an adopted notation-system version.
 
 The modules preserve source IDs, provenance, privacy, and validation status. Extracted candidates remain unverified until explicit review. The local SQLite database is not committed and does not imply automatic access to ChatGPT conversations.
+
+
+## Layer-3 realization knowledge and CES pipeline (2026-12-19)
+
+Layer 3 owns implementation knowledge and the transformation from semantic CWSR notation to executable realization instructions. This knowledge is distinct from Layer-2 notation definitions:
+
+- **Layer 2 answers:** what a CWSR symbol, structure, constraint, or score field means.
+- **Layer 3 answers:** how an implementation can realize that meaning using a selected brush model, stroke engine, material model, and rendering backend.
+
+The intended pipeline is:
+
+1. Layer 1 authors a semantic score using evidence-backed calligraphy knowledge.
+2. Layer 2 validates and stores the authoritative CWSR notation instance.
+3. Layer 3 interprets the score and resolves only fields that are genuinely underspecified.
+4. Layer 3 compiles a separate **Calligraphy Execution Score (CES)**.
+5. The CES is validated and passed to a realization engine (including `real_calligraphy/`) to produce SVG or another implementation artifact.
+6. RSL compares the result with a fixed reference and exports evidence-labelled feedback for Layer 1 review.
+
+### CES field provenance
+
+Every CES value that is not explicit in the source score must retain field-level provenance:
+
+- `explicit`: copied from an explicit Layer-2 score field;
+- `inferred`: supplied by a named Layer-3 realization-knowledge rule;
+- `configured`: selected through an explicit user, performer, or engine profile;
+- `generated`: calculated by a deterministic implementation algorithm;
+- `unknown`: not resolvable from current score, knowledge, or configuration.
+
+Derived values should include the source score/field, knowledge rule ID and version where applicable, confidence, and transformation record. Unknowns must remain unknown. Conflicting plausible realizations should be represented as separate CES variants rather than silently collapsed into one answer.
+
+### Layer-3 package responsibilities
+
+- `knowledge.py`: current read-only adapter; provisional generic rules only. It is not yet a complete versioned realization-knowledge repository.
+- `interpretation.py`: semantic score interpretation and knowledge-assisted inference.
+- `performance.py`: hardware-neutral performance event/timing compilation.
+- `instance.py`: current geometry-bearing machine-instance compiler. Its relationship to CES must be clarified before renaming or moving it.
+- `real_calligraphy/`: concrete brush, stroke-physics, and SVG realization backend.
+- `rsl/`: bounded recursive simulation/evaluation and feedback export bridge.
+- `rendering/pdf/`: human-readable score-sheet rendering. This is distinct from CES-driven calligraphy realization.
+
+Do not treat the existing `instance.py` output as a fully specified CES without a schema and field-level provenance review. The current geometry compiler accepts supplied geometry; it does not reliably infer missing geometry from semantic notation. The current `knowledge.py` defaults are explicitly provisional and must not be presented as historical or expert-validated rules.
+
+## Directory organization policy
+
+Keep repository-wide `tests/`, `benchmarks/`, and `tools/` at the root:
+- `tests/` is the cross-layer verification suite, with test modules grouped or named by layer and integration scope.
+- `benchmarks/` contains reproducible cross-layer evaluation cases and datasets.
+- `tools/` contains repository-wide maintenance utilities and temporary compatibility entry points. Layer-specific execution tools should live with their owning layer.
+
+Layer-3 implementation subpackages should be created when there is a real implementation boundary and callers/tests can be migrated. Avoid empty placeholder packages and avoid moving files solely for visual symmetry.
