@@ -17,19 +17,19 @@ This package uses a notation system; it does not independently redefine that sys
 ## Score symbol generation
 
 - `score_symbol.py` generates the Wang Xizhi 24-character 快雪時晴帖 CWSR symbol-score example.
-- Its JSON output is canonical; its PDF is a synchronized human-readable view.
-- Run from the repository root:
+- Its input and output paths must be supplied explicitly; it is not the current default instance generator.
+- Run from the repository root with an explicit source score:
 
-    python -m layer1_intelligence.notation_authoring.score_symbol
+    python -m layer1_intelligence.notation_authoring.score_symbol --input <source-score.json>
 
 - Optional arguments: `--input`, `--symbols`, `--output-dir`, and `--output-stem`. The PDF renderer requires ReportLab.
 
 ## General score authoring
 
-- `score_authoring.py` authors **Wang Xizhi's 快雪時晴帖** as the example score.
+- `score_authoring.py` is retained only as a legacy-format authoring utility; it does not define the new CWSR instance structure.
 - Its reference is `layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.json`. This file is used only to follow the established Shu Dao score schema and authoring conventions (`descriptive`, `paragraph`, `Art/Whole`, `lines`, `Zhangfa`, `sequence`, `character`, `interval`, `Structure`, `composition`, `hint`, and `strokes`). Its sample text and example-specific paper, brush, ink, rhythm, and performance values are not copied as facts.
-- The authoring output is a new JSON score and a human-readable PDF in `layer2_notation/notation_instance/scores/`. The raw Shu Dao reference is never overwritten.
-- The 24-character main text is authored as 快雪時晴帖. The recipient inscription 山陰張侯 is kept separate. Six editorial phrase groups are explicitly not treated as the historical lineation.
+- This script is retained as a legacy Shu Dao-format authoring utility. Its output is directed to `layer2_notation/notation_instance/shu_dao_score/legacy_authored_scores/`, not the new instance area. The raw Shu Dao reference is never overwritten. The generated legacy-format score remains in the legacy archive.
+- The 24-character 快雪時晴帖 draft is an archival example only. The recipient inscription 山陰張侯 is kept separate. Six editorial phrase groups are explicitly not treated as the historical lineation.
 - The source is reported as four lines, but exact character-to-line mapping remains untranscribed. The JSON uses one sequence container only to satisfy the baseline data shape; it is not a historical line assignment.
 - Stroke sequence, geometry, character structure, page layout, rhythm, brush, ink, and performance fields remain explicitly untranscribed until supported by source-witness evidence. Do not copy defaults from the Shu Dao sample as if they described 快雪時晴帖.
 
