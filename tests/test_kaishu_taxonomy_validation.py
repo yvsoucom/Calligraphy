@@ -31,7 +31,8 @@ class KaishuTaxonomyValidationTests(unittest.TestCase):
         self.assertTrue(report["ok"], report["errors"])
         self.assertEqual(report["stroke_count"], 32)
         self.assertEqual(report["component_count"], 67)
-        self.assertEqual(report["character_count"], 17)
+        self.assertIsNone(report["character_count"])
+        self.assertEqual(report["legacy_dataset_status"], "not_present")
 
     def test_duplicate_stroke_ids_are_rejected(self):
         registry = copy.deepcopy(self.strokes)
