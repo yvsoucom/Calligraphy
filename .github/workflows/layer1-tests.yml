@@ -21,25 +21,25 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Render Li Bai Kaishu symbol-first score PDF with generic CWSR compiler
         run: >-
-          python -m tools.render_cwsr_score
+          python -m layer3_implementation.rendering.pdf.cwsr_score_renderer
           --score layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json
-          --output layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf
+          --output layer2_notation/notation_instance/outputs/pdf/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf
       - name: Upload Li Bai score PDF
         uses: actions/upload-artifact@v4
         with:
           name: cwsr-symbolic-score-libai-jingyesi-v0.6
-          path: layer2_notation/notation_instance/output/scores/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf
+          path: layer2_notation/notation_instance/outputs/pdf/libai_jingyesi_kaishu_symbolic_score_v0.5.pdf
           if-no-files-found: error
           retention-days: 30
       - name: Render Lishu practice score PDF with generic CWSR compiler
         run: >-
-          python -m tools.render_cwsr_score
+          python -m layer3_implementation.rendering.pdf.cwsr_score_renderer
           --score layer2_notation/notation_instance/instances/practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json
-          --output layer2_notation/notation_instance/output/scores/practice_tiandixuanhuang_lishu_symbolic_score_v0.1.pdf
+          --output layer2_notation/notation_instance/outputs/pdf/practice_tiandixuanhuang_lishu_symbolic_score_v0.1.pdf
       - name: Upload Lishu practice score PDF
         uses: actions/upload-artifact@v4
         with:
           name: cwsr-symbolic-score-lishu-practice-v0.1
-          path: layer2_notation/notation_instance/output/scores/practice_tiandixuanhuang_lishu_symbolic_score_v0.1.pdf
+          path: layer2_notation/notation_instance/outputs/pdf/practice_tiandixuanhuang_lishu_symbolic_score_v0.1.pdf
           if-no-files-found: error
           retention-days: 30
