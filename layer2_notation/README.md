@@ -5,7 +5,7 @@ Layer 2 contains the notation-system definition, authored notation instances, an
 ## Three subdirectories
 
 - `notation_system/` — the abstract notation system: symbols, vocabulary, grammar, structural rules, constraints, and versioned specification. The current canonical definition is `notation_system/notation.json`.
-- `notation_instance/` — concrete authored or source notation data: character libraries, examples, notation instances, raw/source scores, symbolic scores, and preserved legacy Shu Dao artifacts. Derived renderings are associated with their source score but are not notation-system definitions.
+- `notation_instance/` — the active home for future concrete notation instances; the legacy Shu Dao archive is preserved separately inside it. New instances are organized as per-instance directories under `instances/`.
 - `registered_notation/` — formally registered, reviewed, and released versions of notation systems. A registered release is an immutable/versioned adoption record, distinct from an editable working specification and from a score authored with that specification.
 
 ## Current organization
@@ -17,12 +17,8 @@ layer2_notation/
 │   └── notation.json
 ├── notation_instance/
 │   ├── README.md
-│   ├── character_library/
-│   ├── examples/
-│   ├── instances/
-│   ├── raw_score/
-│   ├── scores/
-│   └── shu_dao_score/       # preserved legacy data; migration is pending
+│   ├── instances/            # empty; new instance packages go here
+│   └── shu_dao_score/        # preserved legacy archive
 └── registered_notation/
     └── README.md
 ```
@@ -41,4 +37,4 @@ This separation prevents copies from drifting and keeps the responsibilities dis
 4. A reviewed and validated specification may be registered in `registered_notation/`. Registration must not silently rewrite existing notation instances.
 5. Layer 3 interprets a notation instance using its declared system version and relevant implementation knowledge.
 
-The root `README.md` and `__init__.py` remain at the package root. Existing score and legacy data are preserved during the ongoing structural migration.
+The root `README.md` and `__init__.py` remain at the package root. Non-legacy examples from the previous active tree have been retired; their Git history remains available. The Shu Dao archive is retained.
