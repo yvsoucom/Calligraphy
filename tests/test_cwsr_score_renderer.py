@@ -16,7 +16,7 @@ from tools.render_cwsr_score import (
 
 ROOT = Path(__file__).resolve().parents[1]
 SCORE_PATH = (
-    ROOT / "layer2_notation/notation_instance/instances/"
+    ROOT / "tests/fixtures/notation_instances/"
     "libai_jingyesi_kaishu_symbolic_score_v0.5.json"
 )
 
@@ -230,7 +230,7 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
 
     def test_non_poem_lishu_practice_score_is_generic_and_schema_valid(self):
         practice_path = (
-            ROOT / "layer2_notation/notation_instance/instances/"
+            ROOT / "tests/fixtures/notation_instances/"
             "practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json"
         )
         practice = json.loads(practice_path.read_text(encoding="utf-8"))
