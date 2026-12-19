@@ -48,3 +48,12 @@ Derived fields should retain source field, rule ID/version, confidence and trans
 ## Validation status
 
 The GitHub Actions workflow was triggered by the commits. At the time this record was written, the runs were still queued/in progress; no passing test result is claimed here. The compatibility wrappers preserve the previous import paths, but successful execution must be confirmed by CI before considering this migration validated.
+
+
+## Real-calligraphy output ownership
+
+Layer 3 explicitly owns generated real-calligraphy realization artifacts. The default output workspace is `layer3_implementation/outputs/real_calligraphy/<realization_id>/`, separate from Layer-2 notation instances and separate from the PDF notation-score renderer.
+
+Each realization package should preserve its CES (or immutable CES reference and hash), source notation-instance identity/version/hash, engine and dependency versions, selected configuration, output media inventory and hashes, timestamp, and validation status. Inferred/configured/generated CES values retain their field-level provenance. Repeated runs or different configurations receive distinct realization IDs; existing outputs are not silently overwritten.
+
+The output directory is a runtime artifact area. Do not commit bulky generated outputs by default; commit schemas, manifests, small deterministic fixtures, and intentionally selected reference outputs. This decision defines the target directory and provenance contract; it does not claim that a complete CES executor or output-manifest writer has already been implemented.
