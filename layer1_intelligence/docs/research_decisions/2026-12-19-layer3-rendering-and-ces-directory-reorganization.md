@@ -52,7 +52,7 @@ The GitHub Actions workflow was triggered by the commits. At the time this recor
 
 ## Real-calligraphy output ownership
 
-Layer 3 explicitly owns generated real-calligraphy realization artifacts. The default output workspace is `layer3_implementation/outputs/real_calligraphy/<realization_id>/`, separate from Layer-2 notation instances and separate from the PDF notation-score renderer.
+Layer 3 explicitly owns generated real-calligraphy realization artifacts. The shared repository-level output workspace is `outputs/real_calligraphy/<realization_id>/`. The `outputs/` directory is outside the three implementation layers so UNH-AGI and other project-level orchestration can consume generated artifacts without coupling to Layer 3's internal package layout. Producer-specific subdirectories preserve ownership. It remains separate from Layer-2 notation instances and from notation-score-sheet rendering.
 
 Each realization package should preserve its CES (or immutable CES reference and hash), source notation-instance identity/version/hash, engine and dependency versions, selected configuration, output media inventory and hashes, timestamp, and validation status. Inferred/configured/generated CES values retain their field-level provenance. Repeated runs or different configurations receive distinct realization IDs; existing outputs are not silently overwritten.
 
