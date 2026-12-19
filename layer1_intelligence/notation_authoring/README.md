@@ -45,7 +45,7 @@ python -m layer1_intelligence.notation_authoring.rendering.svg.symbol_score_rend
   --formats svg
 ```
 
-The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Optional PDF/PNG/JPG conversion in the symbolic SVG renderer requires CairoSVG; JPG additionally requires Pillow.
+The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. When `--output-dir` is omitted, the symbolic SVG renderer writes beside the source score JSON in its Layer-2 instance directory. Optional PDF/PNG/JPG conversion in the symbolic SVG renderer requires CairoSVG; JPG additionally requires Pillow.
 
 ## General score authoring
 
