@@ -16,11 +16,11 @@ This package uses a notation system; it does not independently redefine that sys
 
 ## Score symbol generation
 
-- `score_symbol.py` generates the Wang Xizhi 24-character 快雪時晴帖 CWSR symbol-score example.
+- `score_symbol.py` compiles a supplied CWSR source score into a machine-readable score and human-readable PDF.
 - Its input and output paths must be supplied explicitly; it is not the current default instance generator.
 - Run from the repository root with an explicit source score:
 
-    python -m layer1_intelligence.notation_authoring.score_symbol --input <source-score.json> --input <source-score.json>
+    python -m layer1_intelligence.notation_authoring.score_symbol --input <source-score.json>
 
 - Optional arguments: `--input`, `--symbols`, `--output-dir`, and `--output-stem`. The PDF renderer requires ReportLab.
 
