@@ -137,7 +137,7 @@ Do not treat the existing `instance.py` output as a fully specified CES without 
 
 ## Directory organization policy
 
-Keep repository-wide `tests/`, `benchmarks/`, and `tools/` at the root:
+Keep repository-wide `tests/`, `benchmarks/`, `tools/`, and the shared runtime artifact workspace `outputs/` at the root:
 - `tests/` is the cross-layer verification suite, with test modules grouped or named by layer and integration scope.
 - `benchmarks/` contains reproducible cross-layer evaluation cases and datasets.
 - `tools/` contains repository-wide maintenance utilities and temporary compatibility entry points. Layer-specific execution tools should live with their owning layer.
@@ -166,12 +166,11 @@ The active Layer-2 notation-instance tree has been reset: only the legacy Shu Da
 
 Layer 3 owns the concrete artifacts generated when a CES is executed by `real_calligraphy/` or another realization backend. These artifacts are downstream products of the Layer-2 notation instance; they are not notation instances and must never replace or modify the authoritative source score.
 
-The default repository workspace for these generated products is:
+The repository-level `outputs/` directory is the shared runtime artifact workspace. It is intentionally outside the three implementation layers so that both this project and the broader UNH-AGI orchestration can consume generated results. Producer-specific subdirectories keep outputs organized:
 
 ```text
-layer3_implementation/
-└── outputs/
-    └── real_calligraphy/
+outputs/
+└── real_calligraphy/
         └── <realization_id>/
             ├── realization.json
             ├── ces.json
