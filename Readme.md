@@ -123,13 +123,13 @@ The first CWSR symbolic score is stored at `layer2_notation/notation_instance/sc
 
 Render the score as SVG (standard library only), or export PDF/PNG/JPG with the optional `cairosvg` package (and `Pillow` for JPG):
 
-    python -m tools.render_symbol_score --formats svg pdf png
-    python -m tools.render_symbol_score --formats svg jpg
+    python -m layer3_implementation.rendering.svg.symbol_score_renderer --formats svg pdf png
+    python -m layer3_implementation.rendering.svg.symbol_score_renderer --formats svg jpg
 
 The default output directory is `layer2_notation/notation_instance/outputs/pdf`. The renderer lays out the six editorial phrase groups for readability and labels them explicitly; this is a notation study sheet, not a reconstruction of the original page layout.
 
 Score data: `layer2_notation/notation_instance/scores/kuai_xue_shi_qing_xingshu_symbol_score.json`  
-Renderer: `tools/render_symbol_score.py`
+Renderer: `layer3_implementation/rendering/svg/symbol_score_renderer.py`
 
 ## Quick start: generate performance variants
 
