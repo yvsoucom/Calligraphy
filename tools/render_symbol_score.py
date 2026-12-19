@@ -4,7 +4,7 @@
 
 """Backward-compatible entry point for the Layer-3 symbolic score renderer."""
 from layer3_implementation.rendering.svg.symbol_score_renderer import (
-    PAGE_W, PAGE_H, render_svg, render_pdf, main,
+    PAGE_W, PAGE_H, render_svg, main,
 )
 
 if __name__ == "__main__":
