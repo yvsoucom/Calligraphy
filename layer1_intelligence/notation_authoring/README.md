@@ -24,6 +24,29 @@ This package uses a notation system; it does not independently redefine that sys
 
 - Optional arguments: `--input`, `--symbols`, `--output-dir`, and `--output-stem`. The PDF renderer requires ReportLab.
 
+## Human-readable notation rendering
+
+Notation-document renderers belong to Layer 1 because they produce human-readable representations of authored notation, not physical calligraphy. The rendering implementations are organized under `rendering/`:
+
+- `rendering/pdf/cwsr_score_renderer.py` compiles generic hierarchical CWSR JSON into a human-readable PDF score sheet.
+- `rendering/svg/symbol_score_renderer.py` renders the legacy symbolic-score layout to SVG and can optionally export PDF, PNG, or JPG.
+- `score_symbol.py` also contains a score-specific PDF authoring layout for its own CWSR draft format.
+
+The canonical JSON notation instance remains authoritative. Store a generated PDF/SVG counterpart with its Layer-2 notation instance, preserving the source score ID/version and renderer provenance. Example commands from the repository root:
+
+```bash
+python -m layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer \
+  --score <layer2-instance>/score.json \
+  --output <layer2-instance>/score.pdf
+
+python -m layer1_intelligence.notation_authoring.rendering.svg.symbol_score_renderer \
+  --score <layer2-instance>/score.json \
+  --output-dir <layer2-instance>/rendered \
+  --formats svg
+```
+
+The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Optional PDF/PNG/JPG conversion in the symbolic SVG renderer requires CairoSVG; JPG additionally requires Pillow.
+
 ## General score authoring
 
 - `score_authoring.py` is retained only as a legacy-format authoring utility; it does not define the new CWSR instance structure.
