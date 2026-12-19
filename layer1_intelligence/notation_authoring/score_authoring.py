@@ -31,7 +31,7 @@ DEFAULT_REFERENCE_JSON = (
     REPO_ROOT / "layer2_notation" / "notation_instance" / "shu_dao_score"
     / "raw_shu_dao_score1" / "shu_dao_score.json"
 )
-DEFAULT_OUTPUT_DIR = REPO_ROOT / "layer2_notation" / "notation_instance" / "scores"
+DEFAULT_OUTPUT_DIR = REPO_ROOT / "layer2_notation" / "notation_instance" / "shu_dao_score" / "legacy_authored_scores"
 DEFAULT_OUTPUT_STEM = "kuai_xue_shi_qing_24char_shu_dao_score"
 CJK_FONT = "STSong-Light"
 
