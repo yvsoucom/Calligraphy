@@ -247,3 +247,55 @@ Created `layer2_notation/notation_instance/performance_scenarios/` with:
 
 ### Recommended next step
 Review the three examples for semantic consistency, settle the shared field vocabulary and identifier/reference rules, then draft a formal JSON Schema and automated conformance tests before renderer or glyph integration.
+
+
+## 2026-12-22 — CWSR Scenario Contract, JSON Schema, and Conformance Tests
+
+**Record type:** Draft machine-readable contract and automated tests; practitioner review and CI run verification pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user approved reviewing the three scenario examples, standardizing shared fields and reference rules, drafting a formal JSON Schema and automated conformance tests, and saving this discussion.
+
+### Review findings and corrections
+The 0.1.0 examples had inconsistent field naming and risked conflating event semantics, scope, timing, epistemic status, and provenance. They also described invented scenario traces using statuses that could be misread as real observations. The examples were therefore upgraded to 0.2.0-draft:
+- `kind` became `rhythm_type`.
+- Event `scope` became `event_scope`; performance-session `scope` remains a session-level container field.
+- Relation fields became `relation_type`, `from_event`, and `to_event`.
+- Score-association `type` became `association_type`.
+- Singular `rhythm_ref` became `rhythm_refs`.
+- All invented event/rhythm records are explicitly labeled `synthetic_fixture`; provenance uses `source_type: synthetic_fixture`. They no longer claim documented observation or retrieved source knowledge.
+
+### Shared contract decisions
+1. **Three domains remain separate:** work structure, shared rhythm notation, and performance event stream.
+2. **Event semantics:** `event_type` identifies the action; `event_scope` identifies its scope; `temporal` carries sequence and optional time/duration.
+3. **Knowledge status:** `epistemic_status` records whether information is intended, observed/documented, retrieved, inferred, Layer-3-realized, unknown, or synthetic. `provenance` independently identifies the source and locator.
+4. **Rhythm:** `work_rhythm` and `performance_rhythm` are separate collections with typed `rhythm_type`, explicit `value_status`, and optional neutral duration/quantity. Work-level intent is not interchangeable with performance timing.
+5. **References:** stable IDs are local to their namespaces. Actor, rhythm, score-element and event-relation references are explicit. Cross-reference integrity is checked by tests in addition to JSON Schema validation.
+6. **Relations:** relation records use typed `relation_type` and explicit event endpoints. Allowed draft relations include temporal, structural and semantic links.
+7. **Concurrency:** sequence index does not imply overlap. Concurrent event records may share `concurrency_group` and use an explicit `overlaps` relation.
+8. **Normative context:** practice/normative status remains contextual metadata and is separate from epistemic status.
+
+### Repository changes
+- Created Draft 2020-12 schema: `layer2_notation/notation_system/schemas/cwsr-performance-example-0.2.0.schema.json`.
+- Upgraded the three scenario JSON files to `0.2.0-draft`.
+- Added `tests/test_cwsr_performance_scenarios.py`, using the repository's existing `jsonschema` dependency and unittest conventions. Tests check schema validity, event/relation/reference integrity, synthetic epistemic/provenance labeling, and explicit concurrency representation.
+- Updated the scenario README with the field contract and focused test command.
+- Added Sections 17 and 14, respectively, to the Performance Ontology and Performance Event Vocabulary, documenting the draft machine contract.
+
+### Validation status
+- Repository writes were accepted by GitHub.
+- The JSON files were parsed during transformation before updates.
+- The formal JSON Schema and test code have been committed, but a local execution of the test suite was not possible in this environment because the repository could not be cloned from GitHub.
+- The repository's existing GitHub Actions workflow installs `jsonschema` and runs `python -m unittest discover -s tests -v`; a workflow run must be checked before claiming automated tests passed.
+- JSON Schema checks structural shape and field types; the added tests separately check local cross-references and scenario-specific semantic invariants.
+- This remains a draft schema for the scenario example family, not a universal finalized CWSR score schema.
+
+### Boundaries
+- No glyphs or symbol registry entries were changed; `symbols.json` v0.4.0 remains untouched.
+- No renderer, existing score instances, PDFs or output geometry were changed.
+- No historical performance or practitioner evidence was invented.
+- All changes target `research/three-layer-agi`; `master` remains untouched.
+
+### Next review
+After the CI run is checked, review the schema against future examples and decide whether shared identifiers should become globally namespaced, how exact timestamps and clock domains should be represented, and whether a dedicated phase entity is needed before renderer integration.
