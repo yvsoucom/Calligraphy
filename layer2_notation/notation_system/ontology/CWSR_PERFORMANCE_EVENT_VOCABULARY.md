@@ -352,3 +352,12 @@ This contract is draft and scoped to the scenario example family. It does not fi
 ## 15. Follow-up Schema Conformance Corrections (2026-12-22)
 
 The 0.2.0-draft scenario contract standardizes every score association on the `refs` array, even for a single target. `illustrative_assumption` is permitted only as a contextual `practice_context.source_status` value in this example family; it remains separate from event epistemic status. Events may use `context_ref` to reference the contextual practice record, and tests verify that the target `context_id` exists. These changes preserve the distinction between an invented scenario premise and observed or retrieved knowledge.
+
+
+## 16. Identifier, time, and phase semantics for future schema revisions
+
+The 0.2.0-draft example contract uses document-local IDs resolved within typed entity collections. Future references across documents must be qualified by document identity and entity type; a bare local ID is not a global identifier.
+
+A sequence index is ordinal only. It cannot be interpreted as a timestamp, elapsed duration, beat position, or proof of non-overlap. Any future timestamp or synchronization value must declare its time basis and clock domain. Preserve the distinction between elapsed time, absolute instants, and media-synchronized positions; retain provenance and epistemic status for estimates and observations.
+
+Performance phases are proposed as optional named entities referenced by events, not as mandatory steps or a universal lifecycle. Phase membership is separate from event scope and from session/writing lifecycle semantics. See `CWSR_SCHEMA_DESIGN_REVIEW.md` for the full recommendation and proposed 0.3.0-draft tests.
