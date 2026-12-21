@@ -11,6 +11,7 @@ from pathlib import Path
 from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer import (
     CJK_FONT, SYMBOL_FONT, _font_for_character, _register_render_fonts,
     build_event_stream, render_pdf, _normalise_human_score,
+    _symbol_registry_payload, _symbol_glyphs, _used_symbol_ids,
 )
 
 
@@ -273,6 +274,43 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
         self.assertIn("×1", character["rhythm_notation"])
         self.assertIn("@1", character["rhythm_notation"])
         self.assertIn("mp", character["performance_notation"])
+
+    def test_symbol_registry_has_unique_glyphs_and_complete_semantics(self):
+        payload = _symbol_registry_payload()
+        self.assertEqual(payload["registry_version"], "0.4.0")
+        symbols = payload["symbols"]
+        self.assertGreaterEqual(len(symbols), 50)
+        ids = [item["id"] for item in symbols]
+        glyphs = [item["glyph"] for item in symbols]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(len(glyphs), len(set(glyphs)))
+        for item in symbols:
+            self.assertTrue(item.get("meaning_en") or item.get("meaning_zh"))
+            self.assertTrue(item.get("scope"))
+            self.assertTrue(item.get("example"))
+
+    def test_symbol_helpers_only_render_authored_ids_and_collect_legend(self):
+        registry = {
+            item["id"]: item for item in _symbol_registry_payload()["symbols"]
+        }
+        score = {
+            "pages": [{
+                "notation_symbols": ["white_space"],
+                "lines": [{
+                    "notation_symbols": ["visual_flow"],
+                    "characters": [{
+                        "glyph": "永", "notation_symbols": ["accent"]
+                    }],
+                }],
+            }],
+        }
+        self.assertEqual(_symbol_glyphs(["accent", "not-a-real-id"], registry), "●")
+        used = _used_symbol_ids(score, registry)
+        self.assertIn("white_space", used)
+        self.assertIn("visual_flow", used)
+        self.assertIn("accent", used)
+        self.assertIn("page_open", used)
+        self.assertNotIn("unknown", used)
 
     def test_score_pdf_contains_symbol_key_page(self):
         try:
