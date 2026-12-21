@@ -568,3 +568,46 @@ Preserve existing valid 0.7.0 score instances where practical. If the new contra
 
 ### Scope and status
 This entry records the user's clarification and the agreed implementation direction only. No schema, score instance, renderer, test, PDF or glyph registry was modified by this documentation update. All work targets `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Domain-Prefixed CWSR Symbol Identifiers
+
+**Record type:** Symbol-namespace design decision; registry/schema implementation pending  
+**Branch:** `research/three-layer-agi`
+
+### User question
+The user specified that symbol IDs should be unique within the three notation domains—work, rhythm and performance—and asked whether IDs should use prefixes. The user requested that this discussion be saved.
+
+### Recommended convention
+Adopt stable, lowercase, domain-prefixed canonical symbol IDs:
+- Work notation: `cwsr.work.*`
+- Rhythm notation: `cwsr.rhythm.*`
+- Performance notation: `cwsr.performance.*`
+
+Illustrative IDs:
+- `cwsr.work.stroke.start`
+- `cwsr.rhythm.rest`
+- `cwsr.performance.gesture`
+
+The prefix identifies the owning semantic domain and prevents collisions between domains. IDs should be machine-readable and stable across glyph redesigns, renderer changes and score instances.
+
+### Semantic boundary
+Keep **symbol identifiers** separate from **score-instance entity identifiers**:
+- A symbol ID identifies a reusable notation concept/type in the notation system or symbol registry.
+- A character occurrence, stroke occurrence, rhythm event, performance event, phase or other score entity has its own instance ID and typed references to the relevant symbol ID where applicable.
+
+Do not use a symbol ID as the unique ID of every occurrence of that symbol in a score. Domain prefixes for symbol IDs do not by themselves determine the namespace policy for score-instance IDs.
+
+### Display codes and glyphs
+Short display codes/family codes and visual glyph shapes may be associated with a canonical symbol ID as separate metadata. They must not replace the canonical ID or become its identity. A symbol's semantic identity should remain stable if its glyph or display label changes.
+
+### Implementation follow-up
+During the 0.7.0 schema enhancement and symbol-registry review:
+1. Audit existing symbol IDs and classify each by owning domain.
+2. Define the canonical prefix and identifier grammar in one shared registry convention.
+3. Add uniqueness checks within each domain and collision checks across the complete registry.
+4. Validate that score references resolve to an existing symbol ID of the expected domain.
+5. Define explicit aliases/migration mappings for any existing IDs that need renaming; do not silently break existing score references.
+
+### Scope and status
+This records the recommended domain-prefixed convention for review and implementation. No symbol registry, glyph, schema, score instance, renderer or test was changed by this documentation-only update. All work targets `research/three-layer-agi`; `master` remains untouched.
