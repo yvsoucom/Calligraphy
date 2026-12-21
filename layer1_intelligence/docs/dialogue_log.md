@@ -1025,3 +1025,32 @@ Do not infer missing symbol definitions from domain names, invent a supposedly c
 
 ### Status
 This entry records the user's clarification and the full three-domain implementation scope. It does not claim that the inventories or implementation are complete. No production registry, schema, score, renderer or validator is changed by this dialogue-log update. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Continue WORK/RHYTHM/PERFORMANCE Taxonomy Baseline Audit
+
+**Record type:** Repository source audit and implementation planning; complete inventories and production migration pending  
+**Branch:** `research/three-layer-agi`
+
+### User instruction
+The user asked to continue the agreed implementation work and save this discussion.
+
+### Work performed
+Inspected the current branch's taxonomy and symbol sources, existing domain-ownership inventory, 59-symbol semantic review, performance ontology/event vocabulary, three-scenario validation and schema design review. Added:
+`layer2_notation/notation_system/ontology/CWSR_THREE_DOMAIN_TAXONOMY_BASELINE_AUDIT.md`.
+
+### Baseline findings
+- The current CWSR taxonomy is one provisional taxonomy (0.3.0) with three dimensions—structure/work, rhythm and performance—applied across five composition levels.
+- The current symbol registry is 0.4.0 and contains 59 unique, unqualified IDs in one mixed registry. Its category field includes mixed labels and cannot be treated as canonical domain ownership.
+- Existing taxonomy material is substantial: five calligraphy scripts, five composition levels, nine shared stroke families, multi-scale work/rhythm/performance vocabulary, and script-specific candidate catalogues. The README explicitly identifies several catalogues as provisional and not exhaustive.
+- Existing rhythm taxonomy material includes temporal-event, pace, level and dimension vocabularies. Existing performance ontology and event vocabulary are useful drafts but are not integrated as a finalized symbol registry.
+- No three separate canonical WORK/RHYTHM/PERFORMANCE symbol registries are currently established.
+- The taxonomy README and `notation.json` still report symbol-registry version 0.2.0 while `symbols.json` reports 0.4.0. A previously audited score pins 0.3.3. This discrepancy requires history/pin review, not a blind version edit.
+- The existing row-by-row 59-symbol review's 18/10/13 candidate split, 12 proposed move-outs and six semantic refinements remain provisional. The two missing Li Bai references also remain unresolved.
+- Per-score occurrence IDs (document-local/entity-type-scoped) must remain distinct from reusable canonical symbol IDs (globally unique and domain-owned). The separate schema review's document-local ID rule does not contradict global canonical symbol uniqueness.
+
+### Decisions and safeguards
+Retain the three-domain target and proposed namespaces `cwsr.work.*`, `cwsr.rhythm.*`, and `cwsr.performance.*`. Do not force event types, hierarchy delimiters or epistemic metadata into symbol registries. Reuse cross-domain definitions only when semantics are identical. Preserve legacy IDs through explicit aliases/dispositions. Do not modify production registries, schemas, scores, renderers or validators until the complete source-occurrence audit and inventory review are ready.
+
+### Status
+This was a documentation/source-audit step. It does not claim complete inventories, final ownership assignments or successful production validation. All changes target `research/three-layer-agi`; `master` remains untouched.
