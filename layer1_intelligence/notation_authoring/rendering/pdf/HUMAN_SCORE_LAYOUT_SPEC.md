@@ -216,6 +216,6 @@ The PDF renderer now:
 Tests validate registry ID/glyph uniqueness, presence of meanings/scopes/examples, explicit-ID-only glyph resolution, legend symbol collection and PDF generation. CI must still be used to confirm the complete workflow and generated artifacts after these changes.
 
 
-### CI run note (2026-12-22)
+### CI validation (2026-12-22)
 
-The first workflow triggered during the rapid implementation commits compiled both example PDFs successfully, but was cancelled before artifact upload and unit tests completed because a newer branch push superseded it. A fresh workflow on the final implementation commit is required for complete validation.
+The final implementation was validated by GitHub Actions run **50875225190**, which completed successfully. Both Li Bai and Shu Dao PDFs compiled, the PDF artifact upload succeeded, the generated PDFs were committed, and the complete unittest suite passed.
