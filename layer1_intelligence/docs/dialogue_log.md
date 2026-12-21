@@ -257,3 +257,55 @@ The generated PDFs were committed as `1a2b6f56dbc990306fc7afa50a2f2f2798379a7f` 
 
 The successful workflow is available at https://github.com/yvsoucom/Calligraphy/actions/runs/50875225190.
 The final implementation is CI-validated; the registry itself remains a draft for domain review. `master` remains untouched.
+
+
+## 2026-12-22 — CWSR Performance Symbols and Multi-Row Overview Score Layout
+
+**Record type:** Human-score notation and layout requirements; implementation pending  
+**Branch:** `research/three-layer-agi`
+
+### User requirements
+The user identified two required refinements after the initial symbol registry v0.4.0 and PDF integration:
+
+1. A dedicated and sufficiently expressive family of **performance symbols** must be created.
+2. The score should be presented primarily through symbols, rather than relying on prose labels or a text/table report.
+3. The page/overview score layout must be corrected: score rows must not all be compressed or placed into one horizontal row. Multi-row scores should be organized in a readable sequence, taking inspiration from the multiple systems/rows of musical scores.
+
+### Performance-symbol design requirements
+- Define a coherent performance-symbol family in the versioned registry.
+- Candidate semantic dimensions include speed/tempo, pressure or intensity, emphasis/accent, continuity, transition, beginning/ending, pause/rest, and expressive change.
+- These are semantic categories to design and review, not a claim that every category or glyph is already implemented.
+- Each symbol requires a stable semantic ID, a distinct and legible glyph, a precise definition, applicable scope, allowed values where relevant, and usage examples.
+- Performance symbols must be usable consistently at the appropriate work, page, line and character scopes; stroke-level use remains optional and must not confuse Layer-2 expressive notation with Layer-3 measured physical behavior.
+- The same semantic ID must retain the same meaning across overview, multi-character line score, character detail and legend.
+- The machine-readable semantic ID/value is authoritative. The glyph is a replaceable visual rendering of that meaning.
+- Avoid ambiguous glyph reuse and avoid inventing performance values when the source score leaves them unspecified.
+
+### Symbol-first score presentation
+- The human score should communicate its content primarily through the registered notation symbols.
+- Symbols should be placed next to, above, below or otherwise unambiguously associated with the character/event they qualify.
+- Text should remain available where needed for character identity, headings, explanations, accessibility, and the notation key; it should not replace the symbolic score with a prose-heavy report.
+- The legend must explain every symbol used in the score, including its ID, meaning and scope.
+- Maintain grayscale/print legibility and a reliable fallback when a font lacks a glyph.
+
+### Multi-row overview layout
+- The page overview must preserve the actual multi-line/page composition instead of flattening all score lines into one horizontal row.
+- Arrange score lines as vertically stacked rows/systems, inspired by the sequential organization and readable line breaks of musical scores.
+- Keep character/event order, symbol association, alignment, spacing and row boundaries clear.
+- When a row reaches its available width, continue on a subsequent row/system or page according to deterministic layout rules; do not shrink or concatenate the entire work into one excessively long row.
+- Keep the distinction between page overview, multi-character line score and character-detail view. The overview summarizes the page composition; the line score presents a readable sequence; the detail view provides focused information.
+- This is inspiration from music-score layout, not a requirement to use a five-line musical staff or musical semantics for calligraphy.
+
+### Follow-up implementation and review
+1. Review the current v0.4.0 registry against calligraphy-domain knowledge and identify missing or weak performance concepts.
+2. Propose and review performance glyph designs before treating them as stable standard symbols.
+3. Extend the registry with versioned performance-symbol entries and validation for unique IDs/glyphs and complete definitions.
+4. Refactor the overview renderer to lay out multiple score rows/systems with deterministic wrapping and page continuation.
+5. Ensure all score views use symbols consistently and that the legend is complete.
+6. Add tests for performance-symbol mappings, scope, missing/unknown values, multi-row layout, row wrapping, ordering, page breaks, glyph fallback and legend completeness.
+7. Regenerate and visually inspect both Li Bai and Shu Dao PDFs.
+
+### Status and repository boundaries
+- This entry records requirements and design direction only. No registry, score JSON, renderer, PDF, test or workflow was changed as part of this discussion.
+- Symbol registry v0.4.0 remains a draft pending calligraphy-domain review; performance-symbol completeness and the corrected overview layout are not yet claimed as implemented.
+- All work remains on `research/three-layer-agi`; `master` remains untouched.
