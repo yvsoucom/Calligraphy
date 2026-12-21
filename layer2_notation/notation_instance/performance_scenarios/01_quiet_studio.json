@@ -1,0 +1,238 @@
+{
+  "cwsr_example_version": "0.1.0-draft",
+  "example_id": "scenario-quiet-studio-01",
+  "title": "Quiet traditional studio writing",
+  "status": "synthetic_design_example",
+  "disclaimer": "Illustrative invented scenario for semantic/schema review; not a historical record, practitioner protocol, or claim about a named tradition.",
+  "notation_domains": {
+    "work": {
+      "work_id": "work-example-01",
+      "structure": {
+        "pages": [
+          {
+            "page_id": "page-1",
+            "lines": [
+              {
+                "line_id": "line-1",
+                "direction": "unspecified",
+                "characters": [
+                  {
+                    "character_id": "char-1",
+                    "text": "甲"
+                  },
+                  {
+                    "character_id": "char-2",
+                    "text": "乙"
+                  },
+                  {
+                    "character_id": "char-3",
+                    "text": "丙"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notes": "Canonical work structure is independent of session events."
+    },
+    "rhythm": {
+      "domain_id": "rhythm-example-01",
+      "work_rhythm": [
+        {
+          "rhythm_id": "work-group-1",
+          "kind": "intended_grouping",
+          "applies_to": [
+            "char-1",
+            "char-2",
+            "char-3"
+          ],
+          "value": "one continuous group",
+          "epistemic_status": "authored_intention"
+        }
+      ],
+      "performance_rhythm": [
+        {
+          "rhythm_id": "session-timing-unknown",
+          "kind": "performance_timing",
+          "value_status": "unspecified",
+          "reason": "No measured or observed timing is supplied."
+        }
+      ]
+    },
+    "performance": {
+      "performance_id": "scenario-quiet-studio-01",
+      "scope": "session",
+      "context": {
+        "setting": "private studio",
+        "audience": "none_assumed",
+        "ceremony": "none_assumed"
+      },
+      "participants": [
+        {
+          "actor_id": "performer-1",
+          "role": "calligrapher"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "e1",
+          "event_type": "cwsr.perf.session.begin",
+          "scope": "session",
+          "temporal": {
+            "sequence_index": 1
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
+        },
+        {
+          "event_id": "e2",
+          "event_type": "cwsr.perf.prepare.materials",
+          "scope": "session",
+          "temporal": {
+            "sequence_index": 2
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ],
+          "target_refs": [
+            "ink",
+            "paper",
+            "brush"
+          ]
+        },
+        {
+          "event_id": "e3",
+          "event_type": "cwsr.perf.take.position",
+          "scope": "session",
+          "temporal": {
+            "sequence_index": 3
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
+        },
+        {
+          "event_id": "e4",
+          "event_type": "cwsr.perf.writing.begin",
+          "scope": "work",
+          "temporal": {
+            "sequence_index": 4
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ],
+          "score_associations": [
+            {
+              "type": "work",
+              "ref": "work-example-01"
+            }
+          ]
+        },
+        {
+          "event_id": "e5",
+          "event_type": "cwsr.perf.inspect",
+          "scope": "inter_element",
+          "temporal": {
+            "sequence_index": 5
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ],
+          "score_associations": [
+            {
+              "type": "between_characters",
+              "refs": [
+                "char-2",
+                "char-3"
+              ]
+            }
+          ]
+        },
+        {
+          "event_id": "e6",
+          "event_type": "cwsr.perf.writing.complete",
+          "scope": "work",
+          "temporal": {
+            "sequence_index": 6
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
+        },
+        {
+          "event_id": "e7",
+          "event_type": "cwsr.perf.session.complete",
+          "scope": "session",
+          "temporal": {
+            "sequence_index": 7
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "precedes",
+          "from": "e1",
+          "to": "e2"
+        },
+        {
+          "type": "precedes",
+          "from": "e2",
+          "to": "e3"
+        },
+        {
+          "type": "precedes",
+          "from": "e3",
+          "to": "e4"
+        },
+        {
+          "type": "precedes",
+          "from": "e4",
+          "to": "e5"
+        },
+        {
+          "type": "precedes",
+          "from": "e5",
+          "to": "e6"
+        },
+        {
+          "type": "precedes",
+          "from": "e6",
+          "to": "e7"
+        }
+      ]
+    }
+  }
+}
