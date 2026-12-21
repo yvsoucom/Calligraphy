@@ -24,11 +24,18 @@ jobs:
           PYTHONPATH=. python tools/render_cwsr_score.py \
             --score layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.8.0.json \
             --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
-      - name: Upload human-readable score PDF
+      - name: Compile legacy Shu Dao human-readable score PDF
+        run: |
+          PYTHONPATH=. python tools/render_cwsr_score.py \\
+            --score layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score.json \\
+            --output layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf
+      - name: Upload human-readable score PDFs
         uses: actions/upload-artifact@v4
         with:
-          name: libai-jingyesi-human-score-v0.8.0
-          path: layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
+          name: cwsr-human-score-pdfs
+          path: |
+            layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
+            layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf
           if-no-files-found: error
       - name: Commit generated PDF beside machine score
         if: github.event_name == 'push'
@@ -36,6 +43,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
+          git add layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf
           if ! git diff --cached --quiet; then
             git commit -m "Add generated Li Bai human score PDF [skip ci]"
             git push
