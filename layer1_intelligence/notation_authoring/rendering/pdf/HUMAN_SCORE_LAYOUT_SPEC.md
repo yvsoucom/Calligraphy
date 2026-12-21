@@ -135,3 +135,67 @@ Generated examples:
 - `layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf`
 
 The source score JSON files remain in their existing formats for now; canonical schema migration is a separate task. Legacy Shu Dao line-level Zhangfa is preserved and surfaced rather than destructively migrated.
+
+
+## 9. Visual symbolic notation language (new design requirement, 2026-12-22)
+
+### 9.1 Design objective
+
+Human-readable CWSR scores should use a beautiful, consistent visual symbol vocabulary to represent notation meanings, in the same broad spirit that musical scores use visual marks to communicate timing, rests, accents, dynamics and phrasing. The symbols are semantic notation—not decoration—and should make a score easier to scan and understand without replacing the underlying character text or explanatory labels.
+
+The PDF compiler must render these symbols in the page overview, multi-character line score and character-detail view wherever the corresponding meaning is explicitly present in the source score.
+
+### 9.2 Machine meaning versus visual glyph
+
+- The machine-readable score remains authoritative.
+- Store stable semantic symbol IDs/codes and their values in JSON; do not make a Unicode glyph or font character the semantic source of truth.
+- A symbol registry maps each semantic code to its display glyph/vector, name, definition, scope, permitted values, and rendering guidance.
+- The PDF renderer resolves semantic codes through this registry. This permits a glyph redesign or alternate font without changing score meaning.
+- Every symbol must have a documented, unambiguous meaning. Do not overload one glyph with unrelated meanings; use context-qualified variants only when the registry defines them.
+- Text labels and accessible descriptions should accompany unfamiliar or potentially ambiguous symbols, especially in the legend and detailed view.
+
+### 9.3 Initial symbol families to design
+
+The following are proposed semantic families, not a finalized glyph set:
+
+| Family | Meaning to communicate | Example visual direction |
+|---|---|---|
+| Rhythm and duration | Beat, duration, quick/slow pacing, sustained action | Note-like marks, dots, beams or horizontal duration strokes |
+| Rest and spacing | Pause, gap, breath, separation between occurrences | Rest-like marks, measured brackets or gap markers |
+| Accent and emphasis | Strong emphasis, light emphasis, focal character | Accent marks, weight/size variations or a distinct star-like mark |
+| Continuity and cadence | Connected flow, transition, phrase ending, cadence | Slurs, connecting curves, terminal marks |
+| Gesture and expressive direction | Rising/falling, opening/closing, flowing/firm movement | Directional curves and arrows with defined semantics |
+| Structure and components | Character grouping, component relation, hierarchy | Brackets, connectors and nested grouping marks |
+| Evidence and status | Explicit, source-backed, inferred, editorial, generated, unknown | A compact status mark plus a textual key; never rely on color alone |
+
+The actual glyphs and their semantics must be reviewed and fixed in a dedicated symbol registry before broad adoption. Musical notation may inspire visual clarity and compositional elegance, but CWSR must define its own domain-appropriate grammar rather than copying a musical staff or assuming that music symbols already have the desired calligraphic meaning.
+
+### 9.4 PDF legend and symbol presentation
+
+- Add a clearly organized **Symbol Legend / Notation Key** to every generated human-score PDF. For short scores it may appear on the first page or in a compact panel; for longer scores it may occupy a dedicated page.
+- The legend must show each glyph, its semantic ID/name, plain-language meaning, applicable scope, and a short example.
+- Use the same glyph and visual grammar consistently across all three PDF views.
+- Where a symbol appears inline, place it close to the character, event or annotation it qualifies. Avoid making readers search far away to determine its scope.
+- The character-detail view should retain readable text labels or descriptions alongside less familiar symbols.
+- Symbols must remain distinguishable in grayscale and in ordinary print. Do not encode meaning by color alone.
+- Use vector-drawn glyphs or a verified font with reliable glyph coverage; missing-glyph boxes or platform-dependent substitutions are unacceptable.
+- Provide a fallback textual rendering when a glyph cannot be rendered reliably.
+
+### 9.5 Semantic and rendering safeguards
+
+- A symbol may be emitted only when its corresponding meaning/value exists in the score or is explicitly derived under documented schema rules.
+- An absent or unknown value must not be represented by a symbol that implies a known value. Use a defined “unspecified” indication only if the schema explicitly distinguishes unspecified from unknown or not applicable.
+- Preserve the distinction between notation meaning in Layer 2 and physical stroke realization in Layer 3. A gesture symbol in Layer 2 expresses an intended performance quality; it does not by itself assert a measured brush trajectory or geometry.
+- Parent-scope symbols may govern child elements only through explicit inheritance rules. The PDF must make inherited scope visually clear.
+- Symbol registry versions and renderer versions should be recorded in PDF metadata or the score's generated-document information.
+
+### 9.6 Follow-up implementation sequence
+
+1. Define and review a versioned CWSR symbol registry, including semantic IDs, meanings, scope, values, glyph concepts and examples.
+2. Define the JSON representation for symbol annotations and their scope/inheritance.
+3. Implement a reusable symbol renderer and legend generator.
+4. Integrate symbols into page overview, line score and character-detail views.
+5. Add tests for semantic-to-glyph mapping, scope, missing/unknown values, grayscale legibility, font coverage and PDF legend completeness.
+6. Regenerate the Li Bai and Shu Dao example PDFs and inspect the visual result.
+
+**Status:** Design requirement recorded; glyph inventory, JSON schema and renderer integration are follow-up work. Existing PDFs have not yet been updated with the new symbol system.
