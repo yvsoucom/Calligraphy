@@ -560,6 +560,50 @@ def _draw_mixed_text(pdf: Any, x: float, y: float, value: str, size: float, pdfm
 
 
 
+
+
+def _symbol_registry_payload() -> dict[str, Any]:
+    if not SYMBOL_REGISTRY.exists():
+        raise FileNotFoundError(f"CWSR symbol registry not found: {SYMBOL_REGISTRY}")
+    payload = json.loads(SYMBOL_REGISTRY.read_text(encoding="utf-8"))
+    if not isinstance(payload.get("symbols"), list):
+        raise ValueError("CWSR symbol registry must contain a symbols list.")
+    return payload
+
+
+def _symbol_glyphs(annotation: Any, registry: dict[str, dict[str, Any]]) -> str:
+    """Render only explicitly authored semantic IDs; never infer meaning from prose."""
+    if isinstance(annotation, dict):
+        ids = annotation.get("ids", annotation.get("symbols", []))
+    else:
+        ids = annotation
+    if not isinstance(ids, list):
+        return ""
+    glyphs = []
+    for symbol_id in ids:
+        if isinstance(symbol_id, str) and symbol_id in registry:
+            glyphs.append(registry[symbol_id]["glyph"])
+    return " ".join(glyphs)
+
+
+def _used_symbol_ids(score: dict[str, Any], registry: dict[str, dict[str, Any]]) -> list[str]:
+    """Collect explicitly authored IDs plus the mandatory hierarchy delimiters."""
+    used = {"group_open", "group_close", "page_open", "page_close",
+            "line_open", "line_close", "character_open", "character_close"}
+    def visit(value: Any) -> None:
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key in ("notation_symbols", "symbol_ids", "symbols"):
+                    values = child if isinstance(child, list) else []
+                    used.update(item for item in values if isinstance(item, str) and item in registry)
+                visit(child)
+        elif isinstance(value, list):
+            for child in value:
+                visit(child)
+    visit(score)
+    return [symbol_id for symbol_id in registry if symbol_id in used]
+
+
 def _normalise_human_score(score: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
     """Return work/page metadata and normalized line records for current and legacy scores."""
     work = _mapping(score.get("work"))
@@ -658,6 +702,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
         from reportlab.lib.pagesizes import A4, landscape, portrait
         from reportlab.pdfbase import pdfmetrics
         from reportlab.pdfbase.cidfonts import UnicodeCIDFont
+        from reportlab.pdfbase.ttfonts import TTFont
         from reportlab.pdfgen import canvas
     except ImportError as exc:
         raise RuntimeError("PDF generation requires ReportLab: pip install reportlab") from exc
@@ -666,7 +711,10 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
     metadata, pages = _normalise_human_score(score)
     title = metadata["title"]
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    pdfmetrics.registerFont(UnicodeCIDFont(CJK_FONT))
+    _register_render_fonts(pdfmetrics, UnicodeCIDFont, TTFont)
+    registry_payload = _symbol_registry_payload()
+    registry = {item["id"]: item for item in registry_payload["symbols"]}
+    used_symbol_ids = _used_symbol_ids(score, registry)
     page_size = landscape(A4)
     width, height = page_size
     pdf = canvas.Canvas(str(output_path), pagesize=page_size)
@@ -678,8 +726,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
     bottom = 38
 
     def text(x: float, y: float, value: Any, size: float = 8, font: str = CJK_FONT) -> None:
-        pdf.setFont(font, size)
-        pdf.drawString(x, y, _display(value)[:180])
+        _draw_mixed_text(pdf, x, y, _display(value)[:180], size, pdfmetrics)
 
     def header(view: str, page_label: str = "") -> float:
         text(margin, height - 27, f"{title}  |  {metadata['script']}  |  CWSR", 13)
@@ -709,6 +756,10 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
         text(margin + 8, y, f"Page rhythm: {_first(page_meta, 'rhythm', 'page_rhythm', default='unspecified')}", 7)
         y -= 12
         text(margin + 8, y, f"Page performance: {_first(page_meta, 'performance', 'page_performance', default='unspecified')}", 7)
+        page_symbols = _symbol_glyphs(page_meta.get("notation_symbols", []), registry)
+        if page_symbols:
+            y -= 11
+            text(margin + 8, y, f"Notation: {page_symbols}", 11)
         legacy_zhangfa = [_mapping(item["line"].get("Zhangfa")) for item in page["lines"] if item["line"].get("Zhangfa")]
         if legacy_zhangfa and not page_meta:
             y -= 12
@@ -759,6 +810,10 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
             text(margin + 8, y, f"Line rhythm: {_first(line, 'rhythm', 'tempo_profile', 'rhythm_beats', default=_first(line_zhangfa, 'rhythm_beats', default='unspecified'))}", 7)
             y -= 11
             text(margin + 8, y, f"Line performance: {_first(line, 'performance', 'performance_plan', 'gesture', default=_first(line_zhangfa, 'gesture', default='unspecified'))}", 7)
+            line_symbols = _symbol_glyphs(line.get("notation_symbols", []), registry)
+            if line_symbols:
+                y -= 11
+                text(margin + 8, y, f"Notation: {line_symbols}", 11)
             y -= 20
             x = margin + 10
             for char in line_record["characters"]:
@@ -775,6 +830,9 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
                 text(x + 7, y + 20, char["glyph"], 17)
                 text(x + 5, y + 7, f"R: {_first(char, '_rhythm', 'rhythm', default='unspecified')}", 5)
                 text(x + 5, y - 1, f"P: {_first(char, '_performance', 'performance', default='unspecified')}", 5)
+                char_symbols = _symbol_glyphs(char.get("notation_symbols", []), registry)
+                if char_symbols:
+                    text(x + 5, y - 14, char_symbols, 9)
                 x += 82
             y -= 65
             text(margin + 8, y, f"Cadence / ending: {_first(line, 'cadence', 'ending_rhythm', default='unspecified')}", 7)
@@ -820,7 +878,8 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
                 status = _first(char, "evidence_status", "verification_status", "status", default="unspecified")
                 values = [
                     f"{page['page_number']} / {line_record['line_number']} / {position}",
-                    char["glyph"], structure, rhythm, performance, stroke_note, status,
+                    char["glyph"] + "  " + _symbol_glyphs(char.get("notation_symbols", []), registry),
+                    structure, rhythm, performance, stroke_note, status,
                 ]
                 rendered = [_display(value) for value in values]
                 # Wrap cells by approximate character width; row height follows the tallest cell.
@@ -838,6 +897,34 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
                 pdf.setStrokeColor(colors.lightgrey)
                 pdf.line(margin, y - row_height + 2, width - margin, y - row_height + 2)
                 y -= row_height
+    # VIEW D: registry-backed notation key. All glyph meanings are explained.
+    symbols_per_column = 25
+    columns_per_page = 2
+    per_page = symbols_per_column * columns_per_page
+    for page_start in range(0, len(used_symbol_ids), per_page):
+        y = next_page("D — SYMBOL LEGEND / NOTATION KEY",
+                      f"Registry {registry_payload.get('registry_version', 'unknown')}")
+        text(margin, y, "Glyphs are semantic notation marks. IDs are stable; glyphs are their visual forms.", 8)
+        y -= 20
+        batch = used_symbol_ids[page_start:page_start + per_page]
+        for index, symbol_id in enumerate(batch):
+            column = index // symbols_per_column
+            row = index % symbols_per_column
+            x = margin + column * ((width - 2 * margin) / columns_per_page)
+            row_y = y - row * 18
+            item = registry[symbol_id]
+            glyph = item.get("glyph", "")
+            glyph_ok = all(_font_for_character(char, pdfmetrics) != "Helvetica" for char in glyph)
+            rendered_glyph = glyph if glyph_ok else f"[{symbol_id}]"
+            _draw_mixed_text(pdf, x, row_y, rendered_glyph, 13, pdfmetrics)
+            meaning = item.get("meaning_en", item.get("meaning_zh", ""))
+            scope = ", ".join(item.get("scope", []))
+            description = f"{symbol_id} — {meaning} [{scope}]"
+            _draw_mixed_text(pdf, x + 38, row_y + 1, description[:86], 6.2, pdfmetrics)
+            example = item.get("example", "")
+            if example:
+                _draw_mixed_text(pdf, x + 38, row_y - 7, f"Example: {example}"[:86], 5.2, pdfmetrics)
+        pdf.showPage()
     pdf.save()
     return output_path
 
