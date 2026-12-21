@@ -45,3 +45,43 @@ Each derived element should retain source/provenance and, where appropriate, con
 - No source code, score files, schemas, tests, workflows or directory structures were changed as part of this discussion.
 - The existing Li Bai score's character/stroke hierarchy and current Shu Dao data are not modified by this record.
 - `master` remains untouched.
+
+
+## 2026-12-21 — CWSR Human PDF: Page Overview, Line Score and Character Rows
+
+**Record type:** Agreed human-score layout direction and implementation specification  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+- User accepted the recommendation to provide both a character-by-character detailed score and a multi-character continuous score view.
+- User requested implementation of the direction and preservation of the discussion.
+
+### Agreed PDF organization
+The human PDF is compiled from the canonical Layer-2 JSON and contains three primary views:
+
+1. **Page overview:** one overview per page, showing Zhangfa/page composition, declared writing direction, line arrangement, character order/positions, and page-level rhythm/performance.
+2. **Multi-character line score:** several characters displayed in sequence, with line rhythm/performance, character-level annotations, inter-character gaps/rests and cadence. It is analogous to a music score in sequential organization, but it is not forced into a musical staff.
+3. **Character-detail score:** one character occurrence per row. Each row presents character identity/structure information, rhythm, performance, position and evidence/verification status. Optional stroke annotations are supplementary.
+
+An optional stroke-by-stroke appendix may be retained for detailed symbolic stroke information. It must not replace the character-row primary view or confuse Layer-2 notation with Layer-3 geometry/trajectory realization.
+
+### Canonical hierarchy and dimension scope
+- Universal hierarchy: `work → pages[] → lines[] → characters[]`.
+- Single-page and single-line works use the same hierarchy.
+- Zhangfa/page composition belongs to the page level, not duplicated as a line-level field.
+- Traditional vertical writing direction is explicit metadata: characters top-to-bottom and lines right-to-left when declared.
+- Rhythm and performance are cross-cutting dimensions available at work, page, line and character levels; optional stroke-level annotations may also be represented.
+- Parent rhythm/performance may be inherited and refined by lower levels under explicit semantics. Missing values remain unspecified.
+- Inter-character gaps/rests are events/relations, not character elements.
+- Character is the minimum semantic Layer-2 element. Stroke descriptions are optional; Layer 3 may resolve characters using sourced knowledge and generate detailed physical realization.
+
+### Repository work performed
+- Inspected the existing Shu Dao score, the CWSR score schema and the Layer-1 PDF renderer on this branch.
+- Added `layer1_intelligence/notation_authoring/rendering/pdf/HUMAN_SCORE_LAYOUT_SPEC.md` as the implementation specification.
+- The specification defines the three PDF views, canonical hierarchy, rhythm/performance scope, provenance safeguards, legacy compatibility and acceptance tests.
+- The current renderer still emits a hierarchical event/stroke-row table. The specification explicitly identifies that as legacy/technical appendix output, not the agreed primary human-score layout. The renderer refactor and its tests remain follow-up implementation work; no claim is made that the new three-view PDF has already been generated.
+- No Layer-2 score instance or existing PDF was migrated in this commit.
+- `master` remains untouched.
+
+### Implementation specification
+`layer1_intelligence/notation_authoring/rendering/pdf/HUMAN_SCORE_LAYOUT_SPEC.md`
