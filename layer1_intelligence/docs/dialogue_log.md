@@ -299,3 +299,10 @@ The 0.1.0 examples had inconsistent field naming and risked conflating event sem
 
 ### Next review
 After the CI run is checked, review the schema against future examples and decide whether shared identifiers should become globally namespaced, how exact timestamps and clock domains should be represented, and whether a dedicated phase entity is needed before renderer integration.
+
+
+### Follow-up schema review correction
+
+A consistency pass over the upgraded examples found that the quiet-studio example uses `performance_timing` to explicitly record unspecified performance timing. This value was added to the schema's rhythm-type enumeration. The schema now also gives `context.practice_context` a defined object shape and a controlled `normative_status` vocabulary, rather than leaving all context metadata unconstrained. The conformance test now checks synthetic provenance for rhythm records as well as performance events.
+
+The existing workflow file `.github/workflows/layer1-tests.yml` already installs `jsonschema` and runs the complete unittest suite, so no workflow modification was needed. The GitHub Actions run lookup returned no run for the API-created commits at the time of this record. Therefore the tests are committed but **not yet reported as executed/passed**.
