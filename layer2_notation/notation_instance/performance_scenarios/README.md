@@ -46,3 +46,8 @@ Do not use these examples to finalize glyphs or modify `symbols.json`.
 ### Follow-up conformance corrections (2026-12-22)
 
 The quiet-studio writing-begin event now uses the schema-defined `refs` array for its score association. The contextual-presentation example retains `illustrative_assumption` as a distinct `practice_context.source_status`, rather than misclassifying it as event epistemic status. The schema explicitly permits that source-status value and defines `context_ref` on events. The reference-integrity test resolves every event `context_ref` against `performance.context.practice_context.context_id`. The JSON Schema dialect remains Draft 2020-12; this identifies the external specification, not the date of the CWSR schema.
+
+
+## Further schema design review
+
+The follow-up review of identifier scope, time/clock semantics, and optional performance phases is recorded in `layer2_notation/notation_system/ontology/CWSR_SCHEMA_DESIGN_REVIEW.md`. These are recommendations for a future 0.3.0-draft revision; the passing 0.2.0-draft contract remains unchanged.
