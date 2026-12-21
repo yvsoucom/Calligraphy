@@ -374,7 +374,7 @@ If these recommendations are accepted, design a coordinated 0.3.0-draft migratio
 
 ## 2026-12-22 — CWSR 0.3.0-draft Schema and Scenario Migration
 
-**Record type:** Coordinated draft schema migration, synthetic example update, and conformance-test expansion; CI execution pending  
+**Record type:** Coordinated draft schema migration, synthetic example update, conformance-test expansion, and successful GitHub Actions validation  
 **Branch:** `research/three-layer-agi`
 
 ### User request
@@ -390,7 +390,7 @@ The user asked to continue the next CWSR schema milestone and save this discussi
 - Updated the scenario README, performance ontology, event vocabulary, and schema design review with the 0.3.0-draft contract and migration boundary.
 
 ### Validation status
-The GitHub content writes are being applied on `research/three-layer-agi`. JSON/schema/test validation and a fresh GitHub Actions run are required before claiming this revision passes. The earlier 93-test CI result applies only to 0.2.0-draft. The 0.3.0-draft schema has not been validated by that earlier run.
+The 0.3.0-draft files were fetched again from GitHub after writing and verified on `research/three-layer-agi`. GitHub Actions run 719 (run ID `50907242600`) completed successfully. The full repository suite reported `Ran 97 tests in 0.822s`; all eight CWSR-specific tests passed, including schema conformance, typed/local ID uniqueness, typed references, four time bases, semantic clock-domain rejection, synthetic provenance, concurrency, and overlapping phase membership. The earlier 93-test run applied only to 0.2.0-draft. The workflow also regenerated and committed the two human-score PDFs as its configured build side effect (`Add generated CWSR human score PDFs [skip ci]`); no renderer source, score JSON, or glyph registry was edited in this migration.
 
 ### Boundaries
 No renderer integration, glyph registry update, score/PDF change, or master-branch change is included. The schema remains Draft 2020-12; that is the external JSON Schema dialect, independent of the project version. Practitioner review remains pending.
