@@ -335,3 +335,21 @@ The current work/rhythm/performance notation architecture and the proposed perfo
 The review confirms that work notation can remain structurally independent, rhythm notation is a shared peer domain, and performance notation models the complete session/event stream. It also identifies semantic refinements: typed pause/rest meanings; neutral time units with BPM optional rather than universal; distinct compositional, intended and observed accents; explicit qualitative semantics for borrowed dynamic marks; practice/normative status separate from epistemic provenance; support for overlapping events and external cues; and optional extensions for finishing, signing/sealing, correction/rework and assistants.
 
 This is a conceptual desk review, not practitioner endorsement or schema/software validation. No symbol registry entries, glyphs, schemas, score instances, renderer code or tests were changed. Registry v0.4.0 remains unchanged and draft.
+
+
+## 17. Draft machine-readable contract (0.2.0-draft)
+
+A Draft 2020-12 JSON Schema now defines the example-family contract at `layer2_notation/notation_system/schemas/cwsr-performance-example-0.2.0.schema.json`. It validates the coordinated `work`, `rhythm` and `performance` domains while keeping their semantic ownership separate.
+
+The contract standardizes:
+- `event_type` versus `event_scope`; `temporal` data is a separate object.
+- `epistemic_status` and `provenance` as separate fields. Synthetic fixtures use `synthetic_fixture` for both epistemic labeling and provenance source type; they do not claim to be observations.
+- `rhythm_type`, `value_status`, optional duration/quantity, and separate work/performance rhythm collections.
+- Stable local IDs and typed references for actors, rhythm records, work elements and performance-event relations.
+- Relation fields `relation_type`, `from_event`, and `to_event`.
+- Explicit concurrency via `concurrency_group` and/or `overlaps`; sequence indices alone do not prove concurrency or non-concurrency.
+- Contextual `normative_status` independently of epistemic status.
+
+The schema is deliberately scoped to this CWSR example family; it is not yet the universal schema for every CWSR score or all future notation domains. Cross-record reference integrity is tested separately because JSON Schema alone does not conveniently enforce all local ID-reference constraints.
+
+The three examples were upgraded to version 0.2.0-draft. Automated tests are in `tests/test_cwsr_performance_scenarios.py` and use the repository's existing `jsonschema` CI dependency. No glyph or registry decision follows from this schema draft.
