@@ -85,3 +85,56 @@ An optional stroke-by-stroke appendix may be retained for detailed symbolic stro
 
 ### Implementation specification
 `layer1_intelligence/notation_authoring/rendering/pdf/HUMAN_SCORE_LAYOUT_SPEC.md`
+
+
+## 2026-12-21 — Implement Three-View CWSR Human Score PDF and Regenerate Examples
+
+**Record type:** Implementation, tests, CI validation and generated artifacts  
+**Branch:** `research/three-layer-agi`
+
+### User request
+User approved implementing the previously agreed human PDF design and asked to save this discussion.
+
+### Implemented renderer behavior
+Updated `layer1_intelligence/notation_authoring/rendering/pdf/cwsr_score_renderer.py` to produce three primary views from the same input JSON:
+
+1. **Page/Zhangfa overview:** page composition and direction metadata, line arrangement and character positions. Legacy line-stored Zhangfa is surfaced as legacy data rather than silently reinterpreted.
+2. **Multi-character line score:** multiple characters in sequence, with line-level rhythm/performance, per-character rhythm/performance, and explicit gap/rest events.
+3. **Character detail:** one character occurrence per primary row, including page/line/position, glyph, structure/components, rhythm, performance, stroke-annotation availability and evidence/status.
+
+The renderer retains the existing `build_event_stream` API for legacy tests and symbolic event inspection. It supports canonical `pages[].lines[].characters[]`, existing Li Bai `systems[].characters[]`, generic root `lines[]`, and legacy Shu Dao `lines[].sequence[]` with `type=interval` records. Repeated occurrences remain separate. Stroke geometry is not promoted into Layer 2.
+
+### Tests added
+Updated `tests/test_cwsr_score_renderer.py` with tests for:
+- Canonical page/line/character normalization, including explicit gap events.
+- Legacy Shu Dao sequence normalization and interval preservation.
+- PDF generation from the legacy Shu Dao score.
+- Repeated glyph occurrences retaining distinct rhythm values.
+
+### CI and generated PDFs
+Updated `.github/workflows/layer1-tests.yml` to:
+- Compile the Li Bai v0.8.0 human score PDF.
+- Compile a Shu Dao human score PDF from the legacy Shu Dao JSON.
+- Upload both PDFs as one CI artifact.
+- Commit both generated PDFs beside their corresponding score data.
+- Serialize workflow runs and rebase artifact commits to avoid concurrent push races.
+
+GitHub Actions run **50788358252** completed successfully. Both PDF compilation steps, artifact upload, generated-PDF commit, and the complete `python -m unittest discover -s tests -v` suite succeeded.
+
+Generated and verified in the repository tree:
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf`
+- `layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf`
+
+### Implementation notes and boundaries
+- The existing Shu Dao source is still a legacy schema. Its line-level `Zhangfa` field has not been destructively migrated; the renderer preserves/displays that source information while using page-level layout metadata where available.
+- The existing Li Bai machine score remains in its current `systems[]` form and is supported by a compatibility adapter. It has not yet been migrated to canonical `pages[].lines[].characters[]`.
+- The PDFs are compiled presentations, not new independent notation sources.
+- No Layer-3 stroke geometry or trajectory data was added to Layer 2.
+- `master` remains untouched.
+
+### Main implementation commits
+- Renderer: `2317f0f`
+- Legacy Zhangfa handling: `a9a6ed1`
+- Tests: `217f1a4`
+- CI PDF generation and concurrency/rebase hardening: `70c4e21`, `4552148`, `2f12b69`, `2b80524`
+- Generated PDFs: `3cd5061`
