@@ -109,12 +109,17 @@ class CWSRPerformanceScenarioSchemaTests(unittest.TestCase):
             with self.subTest(example=path.name):
                 instance = load_json(path)
                 self.assertEqual(instance["record_status"], "synthetic_design_example")
-                for event in instance["notation_domains"]["performance"]["events"]:
-                    self.assertEqual(event["epistemic_status"], "synthetic_fixture")
+                records = (
+                    instance["notation_domains"]["performance"]["events"]
+                    + instance["notation_domains"]["rhythm"]["work_rhythm"]
+                    + instance["notation_domains"]["rhythm"]["performance_rhythm"]
+                )
+                for record in records:
+                    self.assertEqual(record["epistemic_status"], "synthetic_fixture")
                     self.assertTrue(
                         all(
                             item["source_type"] == "synthetic_fixture"
-                            for item in event["provenance"]
+                            for item in record["provenance"]
                         )
                     )
 
