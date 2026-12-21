@@ -489,3 +489,43 @@ Created `layer2_notation/notation_system/ontology/CWSR_UNIFIED_SCORE_SCHEMA_REVI
 - Preserve current renderer compatibility or add a tested normalization adapter; verify sequence-only and rhythm-rich scores do not require absolute timestamps.
 - Keep glyph-registry changes separate until schema/renderer compatibility is established.
 - All changes target `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Clarification: Do Not Replace the Canonical Score Schema with 0.3.0
+
+**Record type:** Architecture decision clarification; unified migration direction confirmed  
+**Branch:** `research/three-layer-agi`
+
+### User question
+The user asked whether everything should migrate to schema 0.3.0 and requested that this discussion be saved.
+
+### Decision clarification
+**Do not migrate the entire score system to the separate 0.3.0 performance-scenario schema.** The recommended direction is to retain `layer2_notation/notation_system/schemas/cwsr-score.schema.json` (currently the authoritative hierarchical score contract, with the existing score document version 0.7.0) as the canonical unified score schema.
+
+The useful semantics developed in the separate 0.3.0-draft should be migrated **into** the canonical score contract, not used to replace its root structure. In particular, preserve:
+- the renderer-compatible hierarchical work representation and existing score structure;
+- the distinct but coordinated work, rhythm and performance notation domains;
+- optional phases, typed/local identifiers and typed references where appropriate;
+- the four optional time bases (`sequence_only`, `elapsed`, `absolute`, `media_synchronized`) without requiring every event to carry a timestamp;
+- provenance and epistemic distinctions between authored intention, observation, inference and realization.
+
+The 0.3.0 scenario schema remains a useful draft/reference contract and migration source. It is not the target canonical root schema. Avoid maintaining two competing canonical score contracts after convergence; document the status and migration path of the scenario schema when implementation is performed.
+
+### Intended unified result
+Create three self-contained JSON score instances of Li Bai's `《静夜思》`, all validating against the one canonical unified `cwsr-score.schema.json`:
+1. Quiet studio: sequence-first, sparse/unspecified rhythm, minimal private-session performance context.
+2. Rhythm-authored: the same work hierarchy with authored relative grouping, cadence, accents, rests and durations, without requiring absolute timestamps.
+3. Live/contextual performance: the same work hierarchy with richer optional session, movement, tool/material, writing and presentation events; audience/context details remain optional and explicitly illustrative.
+
+These are three instances of one schema, not three schema variants. They must not be represented as historical accounts of Li Bai's own performance.
+
+### Implementation safeguards
+1. Define an explicit field-by-field migration map from the existing canonical score schema and 0.3.0-draft semantics.
+2. Preserve current renderer-compatible structures; if normalization is needed, implement and test an adapter rather than silently changing the renderer's input contract.
+3. Validate all three Li Bai instances against the same canonical schema.
+4. Test sequence-only, rhythm-rich and performance-rich rendering, including absence of absolute timestamps.
+5. Check existing score/PDF compatibility and document intentional output changes.
+6. Keep glyph-registry changes separate until schema and renderer compatibility are demonstrated.
+
+### Scope and status
+This entry records the decision and direction only. No schema, JSON instance, renderer, test, PDF or glyph registry was changed by this clarification. All work remains scoped to `research/three-layer-agi`; `master` remains untouched.
