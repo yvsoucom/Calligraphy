@@ -26,6 +26,32 @@ def assert_unique_ids(testcase, values, label):
     testcase.assertEqual(len(ids), len(set(ids)), f"{label} IDs must be unique")
 
 
+def temporal_basis_errors(performance):
+    basis = performance["time_model"]["basis"]
+    errors = []
+    for event in performance["events"]:
+        temporal = event["temporal"]
+        if basis == "sequence_only" and any(key in temporal for key in (
+            "duration", "elapsed_start", "elapsed_end",
+            "absolute_start", "absolute_end", "media_start", "media_end"
+        )):
+            errors.append(f"{event['event_id']}: clock/duration value in sequence_only model")
+        elif basis == "elapsed":
+            if "duration" in temporal and temporal["duration"]["unit"] != performance["time_model"]["unit"]:
+                errors.append(f"{event['event_id']}: duration unit differs from elapsed time_model")
+            if any(key in temporal for key in ("absolute_start", "absolute_end", "media_start", "media_end")):
+                errors.append(f"{event['event_id']}: mixed clock domains in elapsed model")
+        elif basis == "absolute" and any(key in temporal for key in (
+            "elapsed_start", "elapsed_end", "media_start", "media_end"
+        )):
+            errors.append(f"{event['event_id']}: mixed clock domains in absolute model")
+        elif basis == "media_synchronized" and any(key in temporal for key in (
+            "elapsed_start", "elapsed_end", "absolute_start", "absolute_end"
+        )):
+            errors.append(f"{event['event_id']}: mixed clock domains in media model")
+    return errors
+
+
 class CWSRPerformanceScenarioSchemaTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -135,31 +161,7 @@ class CWSRPerformanceScenarioSchemaTests(unittest.TestCase):
         for path in EXAMPLE_PATHS:
             with self.subTest(example=path.name):
                 performance = load_json(path)["notation_domains"]["performance"]
-                basis = performance["time_model"]["basis"]
-                for event in performance["events"]:
-                    temporal = event["temporal"]
-                    if basis == "sequence_only":
-                        self.assertFalse(
-                            any(key in temporal for key in (
-                                "duration", "elapsed_start", "elapsed_end",
-                                "absolute_start", "absolute_end", "media_start", "media_end"
-                            )),
-                            "sequence_only records must not assert clock or duration values",
-                        )
-                    elif basis == "elapsed":
-                        if "duration" in temporal:
-                            self.assertEqual(temporal["duration"]["unit"], performance["time_model"]["unit"])
-                        self.assertFalse(any(key in temporal for key in (
-                            "absolute_start", "absolute_end", "media_start", "media_end"
-                        )))
-                    elif basis == "absolute":
-                        self.assertFalse(any(key in temporal for key in (
-                            "elapsed_start", "elapsed_end", "media_start", "media_end"
-                        )))
-                    elif basis == "media_synchronized":
-                        self.assertFalse(any(key in temporal for key in (
-                            "elapsed_start", "elapsed_end", "absolute_start", "absolute_end"
-                        )))
+                self.assertEqual(temporal_basis_errors(performance), [])
 
     def test_schema_supports_all_four_declared_time_bases(self):
         base = load_json(EXAMPLE_PATHS[0])
@@ -218,13 +220,13 @@ class CWSRPerformanceScenarioSchemaTests(unittest.TestCase):
             {"phase-writing", "phase-audience"},
         )
 
-    def test_sequence_only_does_not_accept_elapsed_duration(self):
-        candidate = load_json(EXAMPLE_PATHS[0])
-        candidate["notation_domains"]["performance"]["events"][0]["temporal"]["duration"] = {
+    def test_sequence_only_rejects_elapsed_duration_semantically(self):
+        performance = load_json(EXAMPLE_PATHS[0])["notation_domains"]["performance"]
+        performance["events"][0]["temporal"]["duration"] = {
             "value": 2,
             "unit": "second",
         }
-        self.assertTrue(list(self.validator.iter_errors(candidate)) == [])
+        self.assertTrue(temporal_basis_errors(performance))
 
 
 if __name__ == "__main__":
