@@ -1169,3 +1169,25 @@ Commit adding the research draft:
 
 ### Next step
 Audit and reconcile the exact existing five-script profile files and detailed stroke/component catalogues; then select and document named exemplars and build script-specific WORK inventories before any canonical registry migration.
+
+
+### Follow-up: reconcile the WORK draft with existing five-script catalogues
+
+A second repository inspection located and reviewed the current script-specific candidate catalogues:
+- Kaishu component registry v1.1: 67 component records; status `expanded_candidate_inventory_pending_review`.
+- Xingshu: 12 stroke-realization records (4 sources) and 12 component candidates.
+- Caoshu: 12 stroke-realization records (3 sources) and 12 component candidates.
+- Lishu: 12 stroke-realization records (3 sources) and 12 component candidates.
+- Zhuanshu: 12 stroke-realization records (4 sources) and 12 component candidates.
+- The separate Kaishu stroke catalogue is mentioned in the README but its exact file path was not established in this pass.
+
+The four located non-Kaishu stroke catalogues therefore contain 48 realization records; the five located component catalogues contain 115 candidates. These are candidate records, not verified exhaustive inventories.
+
+Content-level reconciliation confirmed useful safeguards already present in the source catalogues:
+- Xingshu distinguishes visible inked connection, implied connection, no connection, abbreviation, merged stroke groups and lift/restart.
+- Caoshu explicitly rejects deriving cursive forms through arbitrary deletion of Kaishu strokes and distinguishes 章草/今草/狂草 model families.
+- Lishu is scoped to the 《曹全碑》 stele/rubbing witness and cautions that carved traces do not reveal original brush pressure, speed or lift.
+- Zhuanshu separates 《石鼓文》 large-seal and Qin small-seal traditions and distinguishes carved/cast/rubbing traces from brush performance.
+- Existing component IDs use script-local prefixes such as `KAI.COMP.*`, `XING.COMP.*`, `CAO.COMP.*`, `LI.COMP.*`, and `ZHUAN.COMP.*`; they are not yet global WORK canonical IDs.
+
+Updated `CWSR_WORK_TAXONOMY_RESEARCH.md` with Section 13, recording the catalogue counts, statuses, semantic observations and reconciliation rules. No existing candidate registry or production ID was changed.
