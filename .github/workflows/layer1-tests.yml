@@ -20,7 +20,7 @@ jobs:
       - name: Compile Li Bai human-readable score PDF
         run: |
           mkdir -p artifacts
-          python tools/render_cwsr_score.py \
+          PYTHONPATH=. python tools/render_cwsr_score.py \
             --score layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.8.0.json \
             --output artifacts/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
       - name: Upload human-readable score PDF
