@@ -271,3 +271,44 @@ The following sources informed this preliminary review. They are a starting bibl
 This vocabulary is **v0.1.0-draft**. Event IDs and family codes are proposals for review. No glyphs are approved, and no changes to `symbols.json`, machine schemas, score instances, renderers, PDFs or tests are implied.
 
 Next: practitioner/domain review of the event list; merge, split or rename event concepts; then create glyph sketches and integrate only the reviewed subset into a new registry version.
+
+
+## 12. Relationship to work notation and rhythm notation
+
+The performance event vocabulary is one of three coordinated notation domains:
+
+- **Work notation** describes the authored work and its structural organization (work, pages, lines and characters).
+- **Rhythm notation** is a distinct, shared temporal vocabulary for duration, interval, tempo, grouping, recurrence, accent, suspension, rest and temporal relations.
+- **Performance notation** describes the session and its events, including preparation, movement, tool/material actions, writing, expression, transitions and presentation.
+
+Rhythm notation is neither wholly contained by performance notation nor an unrelated system. Both work notation and performance notation may reference it.
+
+### 12.1 Work rhythm versus performance rhythm
+
+- **Intended/work rhythm:** temporal structure authored in the work or score, such as grouping, relative duration, recurring patterns, intended accents or rests.
+- **Performance timing/rhythm:** timing intended, observed or realized in a particular session, such as actual tempo, duration, acceleration, hesitation, pause, resumption or variation.
+
+An intended rest does not prove an actual pause. An observed pause does not automatically alter the work's canonical structure. Record epistemic status and provenance. Layer-3 timing estimates or generated motion remain realization data, not historical fact.
+
+### 12.2 Three-scenario validation matrix
+
+All three scenarios are required for the initial vocabulary review:
+
+| Scenario | Work notation | Rhythm notation | Performance notation |
+|---|---|---|---|
+| Quiet traditional studio writing | Work/page/line/character structure and layout | Optional intended grouping, pace or rests; actual timing may remain unspecified | Preparation, posture, tool handling, writing, inspection and completion; no audience or ceremony required |
+| Large-format live calligraphy with full-body movement and audience | Work structure and large-format/page composition | Intended/observed tempo, pauses, accents and synchronization only where supported | Body/arm movement, spatial repositioning, gestures, material replenishment, writing, audience interaction and presentation |
+| Structured ceremonial-style presentation | Work structure and explicitly authored sequence | Prescribed and/or observed timing and intervals, with provenance | Contextualized preparation, opening, object handling, writing, closing and presentation; culturally specific actions require attribution |
+
+The scenarios test different risks: over-ritualizing ordinary practice; reducing public performance to brush strokes; and universalizing a culturally specific procedure.
+
+### 12.3 Rules for vocabulary review
+
+1. Keep compositional rest, intended performer pause, observed performer pause and generated timing interval distinct.
+2. Keep body movement, gesture, brush movement and stroke geometry distinct.
+3. Allow rhythm references to be absent, partial or detailed.
+4. Do not duplicate an event merely because it references multiple work elements or rhythm patterns.
+5. Keep cultural/contextual events optional and attributed.
+6. Do not finalize glyphs until the three scenarios pass semantic review.
+
+No event IDs or glyphs are finalized by this architectural clarification.
