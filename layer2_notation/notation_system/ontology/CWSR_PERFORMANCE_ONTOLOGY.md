@@ -326,3 +326,12 @@ The third scenario tests whether the ontology can represent a structured ceremon
 For each scenario, reviewers should check whether the work can be described without inventing performance events; performance events can remain a parallel event structure; rhythm can be absent, partial or detailed; intended rhythm and realized/observed timing remain separate; compositional rests differ from performer pauses; body movement differs from brush/stroke movement; cultural actions remain optional and attributed; and one event can reference multiple work elements or rhythm patterns without duplication.
 
 This three-domain arrangement is the design decision for the next validation stage. Detailed schemas, final event IDs, rhythm vocabulary consolidation and glyph design remain pending review.
+
+
+## 16. Three-scenario validation outcome
+
+The current work/rhythm/performance notation architecture and the proposed performance event vocabulary have been desk-reviewed against (A) quiet traditional studio writing, (B) large-format live calligraphy with full-body movement and an audience, and (C) a structured culturally contextualized presentation. All three are representable at the conceptual level, with qualifications. The detailed scenario traces and findings are in `CWSR_THREE_SCENARIO_VALIDATION.md`.
+
+The review confirms that work notation can remain structurally independent, rhythm notation is a shared peer domain, and performance notation models the complete session/event stream. It also identifies semantic refinements: typed pause/rest meanings; neutral time units with BPM optional rather than universal; distinct compositional, intended and observed accents; explicit qualitative semantics for borrowed dynamic marks; practice/normative status separate from epistemic provenance; support for overlapping events and external cues; and optional extensions for finishing, signing/sealing, correction/rework and assistants.
+
+This is a conceptual desk review, not practitioner endorsement or schema/software validation. No symbol registry entries, glyphs, schemas, score instances, renderer code or tests were changed. Registry v0.4.0 remains unchanged and draft.
