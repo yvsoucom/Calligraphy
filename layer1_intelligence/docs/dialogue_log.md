@@ -529,3 +529,42 @@ These are three instances of one schema, not three schema variants. They must no
 
 ### Scope and status
 This entry records the decision and direction only. No schema, JSON instance, renderer, test, PDF or glyph registry was changed by this clarification. All work remains scoped to `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Enhance the Existing CWSR 0.7.0 Score Contract with 0.3.0 Semantics
+
+**Record type:** User-confirmed schema evolution direction; implementation not yet started  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user confirmed the intended direction: enhance the existing CWSR 0.7.0 score schema so that it includes the applicable content and capabilities developed in the separate 0.3.0-draft, rather than replacing the existing schema with the 0.3.0 schema.
+
+### Confirmed interpretation
+Treat the existing 0.7.0 hierarchical score contract as the baseline and evolve it in place as the single canonical unified CWSR score contract. Bring across the relevant 0.3.0 concepts and constraints—do not copy its incompatible root structure wholesale.
+
+The unified contract should retain the existing work/score hierarchy and renderer-facing structure while incorporating the applicable 0.3.0 semantics:
+- distinct but coordinated work, rhythm and performance domains;
+- typed, document-local identifiers and validated typed references;
+- optional first-class phases and phase membership, including overlapping phases where meaningful;
+- explicit optional time bases: `sequence_only`, `elapsed`, `absolute`, and `media_synchronized`;
+- sequence-first behavior, with rhythm and duration optional and no requirement for every event to have a timestamp;
+- explicit temporal units/origins or clock/media definitions when a non-sequence time basis is used;
+- provenance, epistemic status, normative/practice context and distinctions among authored intention, observation, inference and realization;
+- concurrency and cross-domain associations where supported by the existing ontology and use cases.
+
+### Versioning and compatibility
+The current 0.7.0 contract is the migration baseline, not a reason to label the result 0.3.0. During implementation, inspect the schema's own version metadata and the score-instance version field separately. Choose and document an appropriate forward version increment for the evolved canonical contract; do not silently change the meaning of 0.7.0 or confuse the external JSON Schema dialect (Draft 2020-12) with the project's schema/score version.
+
+Preserve existing valid 0.7.0 score instances where practical. If the new contract requires a breaking structural change, provide an explicit migration/compatibility strategy and tests rather than silently invalidating existing scores.
+
+### Implementation sequence
+1. Compare the current canonical schema, current 0.7.0 Li Bai score, and the separate 0.3.0-draft schema field by field.
+2. Produce a migration map identifying direct reuse, semantic adaptation, optional additions, rejected duplication and deprecated fields.
+3. Extend the canonical schema while preserving the hierarchical work representation and renderer contract.
+4. Migrate or add the three self-contained `《静夜思》` examples (quiet studio, rhythm-authored, live/contextual performance) so all validate against the one evolved canonical schema.
+5. Add conformance, reference-integrity, temporal-consistency, phase/concurrency and backward-compatibility tests.
+6. Verify renderer behavior for sequence-only, rhythm-rich and performance-rich cases; add a tested normalization adapter only if needed.
+7. Keep glyph-registry changes separate until the unified schema and renderer behavior are validated.
+
+### Scope and status
+This entry records the user's clarification and the agreed implementation direction only. No schema, score instance, renderer, test, PDF or glyph registry was modified by this documentation update. All work targets `research/three-layer-agi`; `master` remains untouched.
