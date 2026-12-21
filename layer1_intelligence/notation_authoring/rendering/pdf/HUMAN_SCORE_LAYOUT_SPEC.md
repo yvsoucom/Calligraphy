@@ -2,7 +2,7 @@
 
 **Copyright (c) 2025-2026 Lican Huang**  
 **License:** MIT  
-**Status:** Agreed design; implementation target  
+**Status:** Implemented and CI-validated (2026-12-21)  
 **Branch:** `research/three-layer-agi`
 
 ## 1. Purpose
@@ -116,3 +116,22 @@ The renderer refactor is complete when:
 The existing Shu Dao reference stores `Zhangfa` inside each line. In the normalized hierarchy, Zhangfa belongs to the page. A migration must move page-wide composition/layout information to the page object and retain genuinely line-specific direction, gesture, cadence or rhythm under the line. Do not mechanically copy identical page-level Zhangfa into every line.
 
 The existing PDF renderer currently produces a hierarchical event/stroke-row table. That output may be retained as a technical appendix during migration, but it is not the agreed primary human-score organization described here.
+
+
+## 8. Implementation status (2026-12-21)
+
+The three-view renderer is implemented in `cwsr_score_renderer.py`:
+
+- Page/Zhangfa overview.
+- Multi-character line score with rhythm/performance and gap/rest events.
+- Character-detail table with one character occurrence per row.
+
+Compatibility adapters support the current Li Bai `systems[]` score and legacy Shu Dao `lines[].sequence[]` score. Tests cover canonical hierarchy normalization, legacy Shu Dao normalization/PDF generation, explicit gaps and repeated character occurrences.
+
+GitHub Actions run `50788358252` passed: both example PDFs compiled, uploaded and committed, and the complete unittest suite passed.
+
+Generated examples:
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf`
+- `layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf`
+
+The source score JSON files remain in their existing formats for now; canonical schema migration is a separate task. Legacy Shu Dao line-level Zhangfa is preserved and surfaced rather than destructively migrated.
