@@ -263,3 +263,18 @@ A calligraphy performance may be private, informal, spontaneous, demonstrative, 
 
 This is a **conceptual ontology draft for review**, not a finalized schema or stable standard. No existing score JSON is migrated by this document. No new performance glyphs are declared approved. Registry v0.4.0 remains a draft. Renderer, PDF, schema and test changes should follow domain review of this ontology.
 
+
+
+## 14. Evidence review and first event vocabulary
+
+A preliminary practice review supports treating calligraphy performance as an embodied, temporal and socially situated artistic event, not merely brush execution. Chinese calligraphy sources discuss whole-body coordination, posture, balance, breathing, emotion and large-scale movement. Contemporary shodō performance sources describe live writing in relation to music, space and audience experience. Chadō motion and gesture studies provide comparative insight into preparation, deliberate object handling, gaze, gesture, sequence and smooth transitions.
+
+These sources support broadening the model; they do not establish a universal calligraphy protocol. Quiet/private practice, spontaneous writing, teaching, public performance and culturally contextualized presentations must all remain representable.
+
+The first proposed controlled event vocabulary and symbol-family architecture is maintained separately in:
+
+`CWSR_PERFORMANCE_EVENT_VOCABULARY.md`
+
+That proposal distinguishes session/phase lifecycle, preparation, embodied movement, tool/material interaction, writing/brush execution, temporal transitions, artistic expression, social presentation and culturally contextualized actions. It also proposes an initial review subset and source bibliography.
+
+The event IDs and family codes in that document are provisional. They are not approved registry entries or glyph assignments. Practitioner/domain review is required before registry integration.
