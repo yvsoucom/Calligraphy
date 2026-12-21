@@ -431,3 +431,61 @@ The renderer should be able to consume sequence-only scores without wall-clock t
 - Keep glyph-registry changes separate until the 0.3.0-draft contract has been reviewed against the actual score and renderer interfaces.
 - The next technical step is an interface compatibility review: map current score fields and renderer inputs/assumptions to sequence, rhythm, optional duration, phase references, and each time basis; identify gaps before deciding whether 0.3.0-draft is stable enough for renderer integration.
 - All documentation changes target `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Unified CWSR Score Schema and Three Li Bai Instances
+
+**Record type:** Actual score/renderer interface review and unified-schema architecture recommendation; migration pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user approved reviewing the 0.3.0-draft contract against the actual score and renderer interfaces, asked why three scenario JSON examples were used, and proposed one unified schema with three JSON instances based on Li Bai's poem.
+
+### Why there were three scenario JSON examples
+The original three files were semantic coverage fixtures for contrasting contexts (quiet studio, large-format live writing, and contextualized presentation). They were not intended to define three schema variants. Their different contexts test whether one notation model can represent optional audience, ceremony, movement, pauses and phases without making any of these universal requirements.
+
+### Actual interface review
+Reviewed:
+- `layer2_notation/notation_system/schemas/cwsr-score.schema.json`;
+- `tests/fixtures/notation_instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json` (score document version 0.7.0);
+- `layer1_intelligence/notation_authoring/rendering/pdf/cwsr_score_renderer.py`;
+- the 0.3.0-draft performance schema and all three scenario examples;
+- the renderer interface tests and compatibility wrapper.
+
+Findings:
+1. `cwsr-score.schema.json` is identified as the authoritative hierarchical score contract. The current Li Bai fixture uses the existing work/notation/performance-hierarchy/systems structure, character stroke plans and ordinal stroke indices, plus rhythm and performance annotations.
+2. The Layer-1 renderer currently accepts the existing hierarchical forms (`systems[]`, `pages[].lines[]`, or `lines[]`), expands strokes and gaps into an ordered event stream, and renders structure/rhythm/performance/epistemic lanes.
+3. The separate 0.3.0 scenario schema has a different root shape (`notation_domains.work/rhythm/performance`) and is not directly consumed by the current renderer.
+4. Therefore, direct renderer integration of 0.3.0 scenario JSON is not currently supported. The contracts need convergence before renderer integration.
+
+### Architecture recommendation
+Use one canonical `cwsr-score.schema.json` as the sole unified score contract. Keep the current renderer-compatible hierarchical work representation as the structural backbone, and incorporate the accepted 0.3.0 semantics as coordinated work, rhythm and performance sections within that same document. These remain three logically separate notation domains, not three separate schemas or necessarily three separate files.
+
+Adopt sequence-first temporal semantics:
+- ordinal sequence is sufficient for ordinary stroke and structural ordering;
+- rhythm is optional and may express qualitative/relative timing without absolute timestamps;
+- duration/elapsed time is optional;
+- absolute clock and media synchronization are specialized optional modes;
+- missing time is not zero duration, simultaneity or invalid notation;
+- work-level intended rhythm remains distinct from performance-level timing and evidence.
+
+Retain the four optional timing modes (`sequence_only`, `elapsed`, `absolute`, `media_synchronized`) from the 0.3.0 design, without requiring every event to carry a timestamp.
+
+### Three proposed Li Bai JSON instances
+Create three self-contained instances of the same poem `《静夜思》`, all validating against the one unified schema:
+1. **Quiet studio:** canonical poem/stroke hierarchy, sequence-first, sparse or unspecified rhythm, minimal private-session events, no assumed audience/music/ceremony.
+2. **Rhythm-authored:** same poem and hierarchy, with authored work-level grouping, relative durations, cadence, accents and rests; no absolute clock required. Editorial choices must not be presented as historical facts.
+3. **Live/contextual performance:** same poem and hierarchy, with richer optional performance events for preparation, embodied movement, tools/materials, writing, optional audience interaction and presentation. Context-specific actions remain attributed and optional; elapsed time is used only if deliberately specified.
+
+The three files are score instances, not schema variants. They share the same work content so that differences isolate rhythm/performance notation. Metadata must not imply that these are historical records of Li Bai's own performance. Initial files may repeat work metadata to remain self-contained; cross-document references can be considered later.
+
+### Documentation saved
+Created `layer2_notation/notation_system/ontology/CWSR_UNIFIED_SCORE_SCHEMA_REVIEW.md`, recording the interface findings, unified-schema recommendation, temporal policy, three Li Bai instance plan, renderer integration gates and glyph-registry boundary.
+
+### Boundaries and next steps
+- This is an interface review and architecture recommendation, not yet a schema migration.
+- No schema, score JSON, renderer source, generated PDF, tests or glyph registry were changed in this review.
+- Next implement the unified schema migration, then create the three Li Bai instances and tests against the same schema.
+- Preserve current renderer compatibility or add a tested normalization adapter; verify sequence-only and rhythm-rich scores do not require absolute timestamps.
+- Keep glyph-registry changes separate until schema/renderer compatibility is established.
+- All changes target `research/three-layer-agi`; `master` remains untouched.
