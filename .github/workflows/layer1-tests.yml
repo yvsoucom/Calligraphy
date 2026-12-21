@@ -45,7 +45,7 @@ jobs:
           git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
           git add layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf
           if ! git diff --cached --quiet; then
-            git commit -m "Add generated Li Bai human score PDF [skip ci]"
+            git commit -m "Add generated CWSR human score PDFs [skip ci]"
             git push
           fi
       - name: Run complete unittest suite
