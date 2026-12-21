@@ -278,3 +278,51 @@ The first proposed controlled event vocabulary and symbol-family architecture is
 That proposal distinguishes session/phase lifecycle, preparation, embodied movement, tool/material interaction, writing/brush execution, temporal transitions, artistic expression, social presentation and culturally contextualized actions. It also proposes an initial review subset and source bibliography.
 
 The event IDs and family codes in that document are provisional. They are not approved registry entries or glyph assignments. Practitioner/domain review is required before registry integration.
+
+
+## 15. Relationship among work, rhythm and performance notation
+
+The CWSR notation architecture should distinguish three coordinated domains:
+
+1. **Work notation** describes the work as an authored/compositional object: work identity, pages, lines, characters, ordering, layout, structural grouping and score-level relationships.
+2. **Rhythm notation** describes temporal organization shared by the work and its performance: duration, interval, tempo, grouping, recurrence, accent, suspension, rest and other defined temporal relationships.
+3. **Performance notation** describes the complete event of performing or making the work: session and phase lifecycle, preparation, bodily movement, gestures, material/tool interaction, writing actions, expression, transitions, audience interaction and presentation.
+
+Rhythm notation should **not** be wholly nested inside performance notation, nor treated as an unrelated subsystem. It is a coordinated, cross-cutting notation domain with its own semantic vocabulary. Work notation and performance notation may both reference it.
+
+### 15.1 Two distinct rhythmic perspectives
+
+- **Work-level / prescribed rhythm:** temporal relationships authored as part of the work or score, such as intended grouping, relative duration, spacing/rest relationships, recurring patterns or emphasis. These describe intended temporal organization, whether or not a particular performance follows it.
+- **Performance-level / realized rhythm:** timing as intended, observed or realized in a particular session, such as actual tempo, duration, acceleration, deceleration, hesitation, pause, resumption and temporal variation.
+
+These perspectives must not be conflated. A score's intended pause is not evidence that a performer actually paused; an observed pause does not automatically become part of the work's canonical structure. Each assertion retains its epistemic status and provenance. Layer 3 may estimate or generate timing, but that realization remains distinct from Layer-2 notation.
+
+### 15.2 Domain boundaries and references
+
+- Work notation owns the canonical work hierarchy and structural identity.
+- Rhythm notation owns definitions of temporal concepts, units, relations and rhythmic values.
+- Performance notation owns session/phase/event semantics and links to actors, tools, materials, spaces and presentation context.
+- A performance event can reference a rhythm value or temporal pattern; it does not redefine the rhythm vocabulary.
+- A work element can reference an intended rhythmic pattern without becoming a performance event.
+- A pause/rest must be typed by semantic context: compositional rest, intended performance pause, observed performer pause, or generated timing interval.
+- Shared identifiers and typed references connect the domains without duplicating semantic definitions.
+
+The three domains are coordinated peers at the notation-system level. Rhythm is cross-cutting in use, but has a distinct semantic responsibility.
+
+### 15.3 Validation against three contrasting practices
+
+All three scenarios are required in the first domain validation:
+
+| Scenario | Work notation | Rhythm notation | Performance notation |
+|---|---|---|---|
+| Quiet traditional studio writing | Work/page/line/character structure and intended layout | Optional intended grouping, pace or rests; actual timing may be unrecorded | Preparation, posture, tool handling, writing, inspection and completion; no audience or ceremony required |
+| Large-format live writing with full-body movement and audience | Work structure plus large-format/page composition | Intended and observed tempo, pauses, accents, synchronization or temporal variation when evidenced | Whole-body/arm movement, spatial repositioning, gestures, material replenishment, writing, audience interaction and presentation |
+| Structured ceremonial-style presentation | Work structure and any explicitly authored sequence | Timing and intervals prescribed by or observed in the documented presentation | Contextualized preparation/opening/handling/writing/closing/presentation events, with tradition-specific actions attributed to their source and context |
+
+The third scenario tests whether the ontology can represent a structured ceremonial presentation without treating its steps as universal. The first tests whether the model works without audience or ceremony. The second tests whether it can represent movement and social context beyond brush execution.
+
+### 15.4 Validation rules
+
+For each scenario, reviewers should check whether the work can be described without inventing performance events; performance events can remain a parallel event structure; rhythm can be absent, partial or detailed; intended rhythm and realized/observed timing remain separate; compositional rests differ from performer pauses; body movement differs from brush/stroke movement; cultural actions remain optional and attributed; and one event can reference multiple work elements or rhythm patterns without duplication.
+
+This three-domain arrangement is the design decision for the next validation stage. Detailed schemas, final event IDs, rhythm vocabulary consolidation and glyph design remain pending review.
