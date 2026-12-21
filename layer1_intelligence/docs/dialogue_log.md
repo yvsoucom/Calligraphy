@@ -676,3 +676,66 @@ Created `layer2_notation/notation_system/ontology/CWSR_SYMBOL_ID_DOMAIN_INVENTOR
 
 ### Scope boundary
 This is documentation and inventory only. No registry IDs, schema, score instances, renderer, PDFs, tests or workflows were changed. Provisional ownership groupings are not approved final mappings. All changes are on `research/three-layer-agi`; `master` remains untouched.
+
+## 2026-12-22 — Core-Event-to-Symbol References for Layer-3 Resolution
+
+**Record type:** Layer-boundary and identifier-reference design decision; schema and implementation pending  
+**Branch:** `research/three-layer-agi`
+
+### User question
+The user asked whether keeping core-event IDs separate from reusable symbol IDs requires a mapping table so Layer 3 can implement the notation, and requested that the discussion be saved.
+
+### Decision
+Layer 3 must have an explicit, machine-readable way to resolve each applicable score/core event to its reusable notation symbol definition. The identities remain separate:
+
+- **Reusable symbol ID** identifies a stable concept/type in the notation system or symbol registry, for example `cwsr.work.stroke.start`.
+- **Core-event ID** identifies one occurrence in a particular score, for example `stroke-001`.
+- Many score events may reference the same reusable symbol definition. A symbol definition is not copied or redefined for each occurrence.
+
+### Canonical representation
+The primary source of truth should be the typed symbol reference carried by the event record in the Layer-2 score, rather than a separately maintained manual mapping file. Illustrative representation:
+
+```json
+{
+  "id": "stroke-001",
+  "event_type": "stroke",
+  "symbol_ref": "cwsr.work.stroke.start",
+  "sequence_index": 1
+}
+```
+
+The exact property name and event shape remain subject to the unified schema review. The example demonstrates the relationship, not a finalized schema fragment.
+
+A derived mapping/index table may be generated for Layer-3 lookup, diagnostics, rendering or optimization. Such a table is a projection of the score's explicit references and registry definitions; it must not become a second independently edited source of truth.
+
+### Layer-3 resolution contract
+Layer 3 should:
+1. Read the score-local core-event ID and its typed symbol reference from the Layer-2 score.
+2. Resolve the symbol reference against the declared/versioned CWSR symbol registry.
+3. Check that the referenced symbol exists and that its owning domain is valid for the event's notation domain.
+4. Load the symbol's semantic definition and applicable realization/rendering instructions.
+5. Use the event's own score-local attributes (sequence, parent/target references, rhythm/performance associations, provenance and other context) to realize that occurrence.
+6. Preserve the core-event ID in generated output and feedback so results can be traced back to the exact Layer-2 occurrence and its reusable symbol definition.
+
+This creates a traceable chain:
+
+`Layer-2 core-event ID → symbol_ref → canonical symbol definition → Layer-3 realization`.
+
+### Important constraints
+- Do not use the reusable symbol ID as the occurrence ID.
+- Do not require every event to reference a symbol: some structural records, relationships or metadata may not be glyph-bearing notation symbols. These cases need explicit typed event semantics in the schema.
+- Do not infer symbol ownership solely from a registry category or display/family code.
+- Keep symbol ID, event ID, display code, glyph, and Layer-3 implementation identifier as distinct concepts.
+- If a derived lookup table is emitted, include the score/document identity and registry version so the mapping is reproducible and unambiguous.
+- Missing, unknown or domain-incompatible symbol references must produce explicit validation errors or declared fallback behavior, never silent reinterpretation.
+
+### Implementation sequence
+1. Finalize the core-event model and decide which event types require `symbol_ref`.
+2. Extend the canonical unified CWSR score schema with typed event-to-symbol references while preserving the existing hierarchical score contract.
+3. Add registry resolution and domain-ownership validation.
+4. Add a Layer-3 resolver/adapter that builds an efficient lookup index from score references and the versioned registry.
+5. Test many events referencing one symbol, missing/unknown symbols, invalid domain references, symbol aliases/migrations, non-symbol structural events, and traceability from generated output back to score events.
+6. Keep any generated mapping table derived and reproducible; do not maintain it manually as a parallel authority.
+
+### Scope and status
+This entry records the design decision and implementation requirements only. No production schema, symbol registry, score instance, Layer-3 resolver, renderer, tests or generated mapping table was changed. All changes target `research/three-layer-agi`; `master` remains untouched.
