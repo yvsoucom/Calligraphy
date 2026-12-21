@@ -115,3 +115,47 @@ The proposal recommends starting with session/phase boundaries, preparation/arra
 - No changes were made to `symbols.json`, machine schemas, score instances, renderer code, PDFs, tests or workflows.
 - Practitioner/domain review should precede final vocabulary and glyph design.
 - All changes are on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Three Notation Domains and Three-Scenario Performance Validation
+
+**Record type:** Notation architecture decision and validation plan; scenario review pending  
+**Branch:** research/three-layer-agi
+
+### User request
+The user confirmed that all three contrasting performance scenarios are needed and asked whether rhythm notation belongs inside performance notation or should be parallel to work notation and performance notation. The user also asked to save this discussion.
+
+### Architectural decision
+Use **three coordinated notation domains**:
+
+1. **Work notation** — the authored work and its structural organization: work identity, pages, lines, characters, ordering, layout and work-level relationships.
+2. **Rhythm notation** — a distinct shared temporal vocabulary: duration, interval, tempo, grouping, recurrence, accent, suspension, rest and temporal relationships.
+3. **Performance notation** — the complete session/event structure: preparation, posture and movement, gestures, tool/material interaction, writing actions, expression, transitions, social interaction and presentation.
+
+Rhythm notation is a peer domain at the notation-system level. It is not wholly nested inside performance notation and is not disconnected from it. Work notation and performance notation can both reference rhythm notation.
+
+### Essential distinction
+- **Work-level/intended rhythm** describes temporal organization authored as part of the work or score.
+- **Performance-level rhythm/timing** describes timing intended, observed or realized in a particular performance.
+
+These are related but not interchangeable. An intended rest does not prove that a performer paused; an observed pause does not automatically change the work's canonical structure. Preserve epistemic status and provenance. Layer-3 generated timing or motion remains a realization, not historical evidence.
+
+Also distinguish compositional rest, intended performance pause, observed performer pause and generated timing interval.
+
+### Three required validation scenarios
+1. **Quiet traditional studio writing:** tests whether preparation, posture, tool handling, writing, inspection and completion can be represented without requiring an audience or ceremony. Rhythm may be sparse or unspecified.
+2. **Large-format live calligraphy with full-body movement and audience:** tests body/arm movement, spatial repositioning, gestures, material replenishment, audience interaction, presentation and documented temporal variation beyond brush execution.
+3. **Structured ceremonial-style presentation:** tests ordered preparation/opening/handling/writing/closing/presentation and prescribed or observed timing while keeping tradition-specific actions attributed and contextualized. It must not turn ceremonial steps into universal calligraphy requirements.
+
+For every scenario, review whether work structure can stand independently, performance events can remain a parallel event stream, rhythm can be absent/partial/detailed, intended and observed timing remain distinct, and events can reference multiple score elements without duplication.
+
+### Repository documentation updated
+- Added Section 15 to the CWSR Performance Ontology, defining the three notation domains, work rhythm versus performance rhythm, cross-domain references and the three-scenario validation matrix.
+- Added Section 12 to the CWSR Performance Event Vocabulary, clarifying vocabulary boundaries and scenario-based review rules.
+- Appended this record to the project dialogue log.
+
+### Status and boundaries
+- The three-domain architecture is the recommended design decision recorded here; detailed schemas and the complete rhythm vocabulary still require review.
+- The three scenarios are required validation cases; their detailed event-by-event validation is the next task and is not claimed complete by this documentation update.
+- No glyphs, registry entries, score instances, renderer code, PDFs, tests or workflows were changed.
+- All updates target research/three-layer-agi; master remains untouched.
