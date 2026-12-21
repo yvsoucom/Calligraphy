@@ -353,3 +353,14 @@ The contract standardizes:
 The schema is deliberately scoped to this CWSR example family; it is not yet the universal schema for every CWSR score or all future notation domains. Cross-record reference integrity is tested separately because JSON Schema alone does not conveniently enforce all local ID-reference constraints.
 
 The three examples were upgraded to version 0.2.0-draft. Automated tests are in `tests/test_cwsr_performance_scenarios.py` and use the repository's existing `jsonschema` CI dependency. No glyph or registry decision follows from this schema draft.
+
+
+## 18. Follow-up Conformance Corrections (2026-12-22)
+
+The first local conformance run identified three mismatches between the 0.2.0-draft schema, examples, and tests. The contract is clarified as follows:
+
+- Score associations use `association_type` plus `refs` (an array), including when exactly one work/page/line/character reference is associated.
+- `practice_context.source_status` may be `illustrative_assumption` when the context premise is invented for a synthetic example. This is distinct from each event's `epistemic_status` and does not imply historical evidence.
+- An event may carry `context_ref`, which points to `performance.context.practice_context.context_id`; conformance tests resolve this reference.
+
+The schema continues to declare JSON Schema Draft 2020-12. That URI names the JSON Schema dialect and is not a project release date.
