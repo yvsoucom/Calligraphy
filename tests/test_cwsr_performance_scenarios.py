@@ -64,6 +64,10 @@ class CWSRPerformanceScenarioSchemaTests(unittest.TestCase):
                     for record in domains["rhythm"][key]
                 }
                 work_ids = {domains["work"]["work_id"]}
+                context_ids = set()
+                practice_context = performance.get("context", {}).get("practice_context")
+                if practice_context:
+                    context_ids.add(practice_context["context_id"])
                 page_ids = set()
                 line_ids = set()
                 character_ids = set()
@@ -79,6 +83,8 @@ class CWSRPerformanceScenarioSchemaTests(unittest.TestCase):
                 for event in events:
                     if "actor_ref" in event:
                         self.assertIn(event["actor_ref"], actor_ids)
+                    if "context_ref" in event:
+                        self.assertIn(event["context_ref"], context_ids)
                     for rhythm_ref in event.get("rhythm_refs", []):
                         self.assertIn(rhythm_ref, rhythm_ids)
                     for association in event.get("score_associations", []):
