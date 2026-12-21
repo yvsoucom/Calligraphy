@@ -334,3 +334,37 @@ Access date for all web sources below: **2026-12-22**.
 ## 12. Status and non-actions
 
 This file is a research draft. It does not claim a complete or validated symbol inventory. No production registry, score, schema, renderer, validator, PDF or test was changed. No legacy ID was migrated or removed. The draft's example IDs are not registered canonical IDs. Continue on `research/three-layer-agi`; keep `master` untouched.
+
+
+## 13. Reconciliation with existing script catalogues (2026-12-22)
+
+A focused branch-file audit located the following existing candidate inventories:
+
+| Script | Stroke-realization catalogue | Component catalogue | Current evidence/review status |
+|---|---|---|---|
+| 楷书 | A separate detailed v1.1 stroke catalogue is mentioned in the taxonomy README, but its exact path was not established in this pass | `kaishu_component_registry_v1.1.json`: 67 components | `expanded_candidate_inventory_pending_review`; component set includes standalone forms and positional variants |
+| 行书 | `xingshu_stroke_realization_registry_v1.0.json`: 12 realizations, 4 sources | `xingshu_component_registry_v1.0.json`: 12 candidates | Transmitted Lanting Xu / Shenlong witness tradition; direct image annotation and practitioner review pending |
+| 草书 | `caoshu_stroke_realization_registry_v1.0.json`: 12 realizations, 3 sources | `caoshu_component_registry_v1.0.json`: 12 candidates | Huaisu 《自叙帖》 / 今草 model family; image annotation and practitioner review pending |
+| 隶书 | `lishu_stroke_realization_registry_v1.0.json`: 12 realizations, 3 sources | `lishu_component_registry_v1.0.json`: 12 candidates | 《曹全碑》 stele/rubbing witness; carved trace must not be treated as direct brush-motion evidence |
+| 篆书 | `zhuanshu_stroke_realization_registry_v1.0.json`: 12 realizations, 4 sources | `zhuanshu_component_registry_v1.0.json`: 12 candidates | 《石鼓文》 large-seal and Qin small-seal are explicitly separated; carved/cast/rubbing limitations recorded |
+
+The four located non-Kaishu stroke catalogues contain 48 realization records in total. The located component catalogues contain 115 candidates in total (67 Kaishu + 12 for each of the other four scripts). These are existing candidate records, not 115 verified universal components and not a complete five-script inventory. The separate Kaishu stroke file remains to be located and inspected.
+
+### Important content-level observations
+
+- The Xingshu catalogue already distinguishes visible inked connection, implied connection, no connection, abbreviation, merged stroke groups, lift/restart and context-specific variants. Preserve these as distinct observable/work-form semantics; do not flatten them into one generic “continuity” symbol.
+- The Caoshu catalogue explicitly warns against arbitrary deletion of regular-script strokes and distinguishes character-specific cursive conventions, continuous gestures, intra-/inter-character links and substyle variants.
+- The Lishu catalogue scopes itself to the Cao Quan Stele witness and explicitly says a rubbing cannot reveal original pressure, speed or lift sequence.
+- The Zhuanshu catalogue separates large-seal and small-seal models and records that carved/cast contours are not direct brush-motion data.
+- The component catalogues are candidate inventories with positional and composite forms; their own status fields require image annotation and/or practitioner review. Component IDs such as `KAI.COMP.*`, `XING.COMP.*`, `CAO.COMP.*`, `LI.COMP.*` and `ZHUAN.COMP.*` are legacy/local catalogue IDs, not yet the proposed global `cwsr.work.*` canonical IDs.
+
+### Reconciliation rule
+
+Do not duplicate these catalogues blindly into a new master list. The next pass should map every existing candidate record to:
+1. a reusable component/stroke-form definition (or a project-defined descriptive feature);
+2. a script, substyle, named exemplar and witness;
+3. evidence and confidence status;
+4. a WORK-vs-PERFORMANCE ownership decision;
+5. a proposed canonical ID and explicit legacy alias.
+
+Where a current record describes a brush action (e.g. lift/restart, exposed entry or a physical gesture) rather than a visible work-form property, retain its source record but classify its semantic ownership carefully; the WORK record may link to a PERFORMANCE record instead of owning the concept.
