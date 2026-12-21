@@ -559,157 +559,282 @@ def _draw_mixed_text(pdf: Any, x: float, y: float, value: str, size: float, pdfm
         cursor += pdfmetrics.stringWidth(run, font_name, size)
 
 
+
+def _normalise_human_score(score: dict[str, Any]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Return work/page metadata and normalized line records for current and legacy scores."""
+    work = _mapping(score.get("work"))
+    art = _mapping(score.get("art_whole"))
+    descriptive = _mapping(score.get("descriptive"))
+    beginning = _mapping(descriptive.get("Beginning"))
+    title = _first(work, "title", default=_first(beginning, "title", default=score.get("score_id", "CWSR score")))
+    page_records: list[dict[str, Any]] = []
+
+    if isinstance(score.get("pages"), list) and score["pages"]:
+        for page_index, raw_page in enumerate(score["pages"], 1):
+            page = _mapping(raw_page)
+            page_records.append({
+                "page_number": _first(page, "page_index", "page_number", default=page_index),
+                "page": page,
+                "lines": [_mapping(line) for line in page.get("lines", [])],
+            })
+    elif isinstance(score.get("systems"), list) and score["systems"]:
+        page = _mapping(score.get("page")) or _mapping(_mapping(score.get("performance_hierarchy")).get("page"))
+        page_records.append({
+            "page_number": 1,
+            "page": page,
+            "lines": [_mapping(line) for line in score["systems"]],
+        })
+    elif isinstance(score.get("lines"), list) and score["lines"]:
+        page_records.append({
+            "page_number": 1, "page": _mapping(score.get("page")),
+            "lines": [_mapping(line) for line in score["lines"]],
+        })
+    elif isinstance(score.get("paragraph"), list) and isinstance(score.get("lines"), list):
+        # Reserved for legacy paragraph/lines scores; handled by the lines branch above.
+        pass
+    else:
+        raise ValueError("Human score needs pages[].lines[], systems[], or lines[].")
+
+    normalized = []
+    for page_record in page_records:
+        lines = []
+        for line_index, raw_line in enumerate(page_record["lines"], 1):
+            line = _mapping(raw_line)
+            raw_characters = line.get("characters")
+            if not isinstance(raw_characters, list):
+                raw_characters = line.get("sequence", [])
+            characters = []
+            for item in raw_characters:
+                item = _mapping(item)
+                if item.get("type") == "interval" or item.get("type") in ("gap", "rest"):
+                    characters.append({"_event_type": "gap", **item})
+                    continue
+                glyph = _first(item, "glyph", "character", "text")
+                if isinstance(glyph, str) and len(glyph) == 1:
+                    characters.append({
+                        **item, "glyph": glyph,
+                        "_structure": _first(item, "symbolic_character", "structure", "Structure", "composition"),
+                        "_rhythm": _first(item, "rhythm", "rhythmic_value", default=item.get("duration_beats")),
+                        "_performance": _first(item, "performance", "performance_plan", default=item.get("hint")),
+                        "_stroke_count": len(item.get("stroke_events", item.get("strokes", [])))
+                            if isinstance(item.get("stroke_events", item.get("strokes", [])), list) else None,
+                    })
+            if not characters and isinstance(line.get("text"), str):
+                characters = [{"glyph": glyph} for glyph in line["text"] if not glyph.isspace()]
+            lines.append({
+                "line_number": _first(line, "line_index", "line_number", "system_index", default=line_index),
+                "line": line,
+                "characters": characters,
+            })
+        normalized.append({**page_record, "lines": lines})
+    metadata = {
+        "title": title,
+        "script": _first(_mapping(score.get("script")), "name_zh", "id", default=_first(beginning, "category", default="unspecified")),
+        "score_version": _first(score, "score_version", "schema_version", default="legacy"),
+        "work": work,
+        "art": art,
+        "layout": _mapping(score.get("layout")) or _mapping(art.get("layout")),
+        "whole_rhythm": _first(_mapping(art.get("continuous_rhythm")), "profile", default=art.get("rhythm")),
+        "whole_performance": _first(art, "performance", default=score.get("whole_work_performance")),
+    }
+    return metadata, normalized
+
+
+def _display(value: Any) -> str:
+    if value is None or value == "":
+        return "unspecified"
+    if isinstance(value, dict):
+        # Keep human score compact while retaining authored fields.
+        return "; ".join(f"{key}: {_clean(item)}" for key, item in value.items())
+    if isinstance(value, list):
+        return "; ".join(_display(item) for item in value)
+    return str(value)
+
+
 def render_pdf(score_path: Path, output_path: Path) -> Path:
-    """Render a multi-page hierarchical score; one row per stroke event."""
+    """Compile page overview, multi-character line score and one-character-per-row detail views."""
     try:
         from reportlab.lib import colors
-        from reportlab.lib.pagesizes import A4, landscape
+        from reportlab.lib.pagesizes import A4, landscape, portrait
         from reportlab.pdfbase import pdfmetrics
         from reportlab.pdfbase.cidfonts import UnicodeCIDFont
-        from reportlab.pdfbase.ttfonts import TTFont
         from reportlab.pdfgen import canvas
     except ImportError as exc:
         raise RuntimeError("PDF generation requires ReportLab: pip install reportlab") from exc
 
     score = json.loads(score_path.read_text(encoding="utf-8"))
-    events = build_event_stream(score)
-    work = _mapping(score.get("work"))
-    title = _first(work, "title", default=score.get("score_id", "CWSR score"))
-    script = _first(_mapping(score.get("script")), "name_zh", "id", default="unspecified")
-    score_version = _first(score, "score_version", "schema_version", default="unspecified")
-    notation_version = _first(_mapping(score.get("notation")), "system_version", default="unspecified")
-
-    pdfmetrics.registerFont(UnicodeCIDFont(CJK_FONT))
+    metadata, pages = _normalise_human_score(score)
+    title = metadata["title"]
     output_path.parent.mkdir(parents=True, exist_ok=True)
+    pdfmetrics.registerFont(UnicodeCIDFont(CJK_FONT))
     page_size = landscape(A4)
-    page_width, page_height = page_size
+    width, height = page_size
     pdf = canvas.Canvas(str(output_path), pagesize=page_size)
-    pdf.setTitle(f"{title} — CWSR hierarchical score {score_version}")
+    pdf.setTitle(f"{title} — CWSR human score {metadata['score_version']}")
     pdf.setAuthor("Lican Huang")
-    pdf.setSubject("Generic CWSR hierarchical calligraphy performance score")
+    pdf.setSubject("CWSR page overview, line score and character detail")
 
-    margin = 28
-    header_height = 66
-    columns = [
-        ("#", 28),
-        ("Scope", 50),
-        ("Structure", 100),
-        ("Rhythm", 100),
-        ("Performance", 100),
-        ("Unit / event", 220),
-        ("Evidence", page_width - 2 * margin - 598),
-    ]
-    x_positions = [margin]
-    for _, width in columns:
-        x_positions.append(x_positions[-1] + width)
-    bottom = 34
+    margin = 34
+    bottom = 38
 
-    def draw_header(page_number: int) -> float:
-        _draw_mixed_text(pdf, margin, page_height - 27, f"{title}  |  CWSR", 13, pdfmetrics)
-        _draw_mixed_text(pdf, margin, page_height - 42,
-                         f"Script: {script} | Score: {score_version} | Notation: {notation_version} | Page {page_number}",
-                         7, pdfmetrics)
-        _draw_mixed_text(pdf, margin, page_height - 53,
-                         "⟦WORK⟧  【PAGE】  〈LINE〉  ⟨CHARACTER⟩  •STROKE   — UNSPECIFIED   ? UNKNOWN   ※ UNVERIFIED",
-                         7, pdfmetrics)
+    def text(x: float, y: float, value: Any, size: float = 8, font: str = CJK_FONT) -> None:
+        pdf.setFont(font, size)
+        pdf.drawString(x, y, _display(value)[:180])
+
+    def header(view: str, page_label: str = "") -> float:
+        text(margin, height - 27, f"{title}  |  {metadata['script']}  |  CWSR", 13)
+        text(margin, height - 42,
+             f"Score {metadata['score_version']}  |  {view}  |  {page_label}", 7)
         pdf.setStrokeColor(colors.grey)
-        pdf.line(margin, page_height - 60, page_width - margin, page_height - 60)
-        top = page_height - header_height - 8
-        pdf.setFillColor(colors.whitesmoke)
-        pdf.rect(margin, top - 16, page_width - 2 * margin, 16, fill=1, stroke=0)
-        pdf.setFillColor(colors.black)
-        pdf.setFont("Helvetica", 7)
-        for index, (label, _) in enumerate(columns):
-            pdf.drawString(x_positions[index] + 2, top - 11, label)
-        return top - 18
+        pdf.line(margin, height - 51, width - margin, height - 51)
+        return height - 70
 
-    def wrap_cell(value: str, width: float) -> list[str]:
-        max_chars = max(8, int((width - 5) / 3.7))
-        text = str(value).replace("\\n", " ").strip()
-        if not text:
-            return [""]
-        return [text[index:index + max_chars] for index in range(0, len(text), max_chars)]
+    def next_page(view: str, label: str = "") -> float:
+        pdf.showPage()
+        return header(view, label)
 
-    def prepare_row(event: dict[str, str], sequence: int) -> tuple[list[list[str]], float]:
-        values = [
-            str(sequence),
-            event["level"],
-            event.get("structure_notation", "—"),
-            event.get("rhythm_notation", "—"),
-            event.get("performance_notation", "—"),
-            event["unit"] if event["unit"] != "unspecified" else event["kind"],
-            " | ".join(
-                part for part in (event["evidence"], event["status"])
-                if part not in ("", "unspecified")
-            ),
-        ]
-        wrapped = [wrap_cell(value, columns[index][1]) for index, value in enumerate(values)]
-        height = max(18, max(len(lines) for lines in wrapped) * 8 + 7)
-        return wrapped, height
+    # VIEW A: page-level Zhangfa and spatial overview.
+    for page in pages:
+        page_meta = _mapping(page["page"])
+        y = header("A — PAGE / ZHANGFA OVERVIEW", f"Source page {page['page_number']}")
+        text(margin, y, "Zhangfa / composition:", 9)
+        y -= 14
+        text(margin + 8, y, _first(page_meta, "zhangfa", "composition", "structure",
+                                  default=_first(metadata["layout"], "symbolic_description", "composition",
+                                                 default=page_meta)), 8)
+        y -= 14
+        text(margin + 8, y, f"Direction: {_first(page_meta, 'character_direction', 'writing_direction', default=_first(metadata['layout'], 'direction', default='unspecified'))}; "
+                            f"line order: {_first(page_meta, 'line_order', 'line_direction', default=_first(metadata['layout'], 'line_direction', default='unspecified'))}", 7)
+        y -= 14
+        text(margin + 8, y, f"Page rhythm: {_first(page_meta, 'rhythm', 'page_rhythm', default='unspecified')}", 7)
+        y -= 12
+        text(margin + 8, y, f"Page performance: {_first(page_meta, 'performance', 'page_performance', default='unspecified')}", 7)
+        y -= 22
 
-    def draw_row(event: dict[str, str], wrapped: list[list[str]], height: float, y_pos: float) -> None:
-        kind = event["kind"]
-        if kind.endswith("_BEGIN") or kind.endswith("_END"):
-            pdf.setFillColor(colors.Color(0.90, 0.93, 0.97))
-        elif kind.endswith("_GAP") or kind == "LINE_CADENCE":
-            pdf.setFillColor(colors.Color(0.96, 0.95, 0.88))
-        elif kind == "STROKE":
-            pdf.setFillColor(colors.white)
-        else:
-            pdf.setFillColor(colors.whitesmoke)
-        pdf.rect(margin, y_pos - height + 2, page_width - 2 * margin, height, fill=1, stroke=0)
-        pdf.setFillColor(colors.black)
-        pdf.setFont(CJK_FONT, 6.2)
-        for index, cell_lines in enumerate(wrapped):
-            for line_index, line_text in enumerate(cell_lines):
-                pdf.drawString(x_positions[index] + 2, y_pos - 9 - line_index * 8, line_text)
-        pdf.setStrokeColor(colors.lightgrey)
-        pdf.line(margin, y_pos - height + 2, page_width - margin, y_pos - height + 2)
+        # Traditional vertical layout is drawn right-to-left only when declared.
+        direction = str(_first(page_meta, "line_order", "line_direction",
+                                default=_first(metadata["layout"], "line_direction", default=""))).lower()
+        vertical = str(_first(page_meta, "character_direction", "writing_direction",
+                              default=_first(metadata["layout"], "direction", default=""))).lower()
+        is_vertical = "vertical" in vertical or "top-to-bottom" in vertical or "top_to_bottom" in vertical
+        line_records = page["lines"]
+        available_height = max(100, y - bottom - 12)
+        cell = min(38, available_height / max(1, max((len(line["characters"]) for line in line_records), default=1)))
+        col_gap = 54
+        x_right = width - margin - 28
+        for line_pos, line_record in enumerate(line_records):
+            x = x_right - line_pos * col_gap if ("right-to-left" in direction or "right_to_left" in direction) else margin + 20 + line_pos * col_gap
+            line = line_record["line"]
+            text(x - 6, y, f"L{line_record['line_number']}", 7)
+            for char_pos, char in enumerate(line_record["characters"]):
+                if char.get("_event_type") == "gap":
+                    continue
+                cy = y - 18 - char_pos * cell if is_vertical else y - 18
+                if cy < bottom:
+                    break
+                pdf.setStrokeColor(colors.lightgrey)
+                pdf.roundRect(x - 8, cy - 5, 30, 30, 3, stroke=1, fill=0)
+                text(x, cy + 4, char["glyph"], 16)
+            if not is_vertical:
+                text(x, y - 46, "".join(c.get("glyph", "") for c in line_record["characters"] if c.get("_event_type") != "gap"), 10)
+        if not line_records:
+            text(margin, y, "No line records.", 8)
+        pdf.showPage()
 
-    page_number = 1
-    y = draw_header(page_number)
-    for sequence, event in enumerate(events, start=1):
-        wrapped, row_height = prepare_row(event, sequence)
-        if y - row_height < bottom:
-            pdf.showPage()
-            page_number += 1
-            y = draw_header(page_number)
-        draw_row(event, wrapped, row_height, y)
-        y -= row_height
-
-    # Compact legend page: prose explains stable glyphs; the score body is symbolic.
+    # VIEW B: multi-character line score, with character rhythm/performance and rests.
+    y = header("B — MULTI-CHARACTER LINE SCORE")
+    for page in pages:
+        for line_record in page["lines"]:
+            line = line_record["line"]
+            line_label = f"Page {page['page_number']} / Line {line_record['line_number']}"
+            if y < bottom + 100:
+                y = next_page("B — MULTI-CHARACTER LINE SCORE")
+            text(margin, y, line_label, 10)
+            y -= 14
+            text(margin + 8, y, f"Line rhythm: {_first(line, 'rhythm', 'tempo_profile', 'rhythm_beats', default='unspecified')}", 7)
+            y -= 11
+            text(margin + 8, y, f"Line performance: {_first(line, 'performance', 'performance_plan', 'gesture', default='unspecified')}", 7)
+            y -= 20
+            x = margin + 10
+            for char in line_record["characters"]:
+                if char.get("_event_type") == "gap":
+                    gap_label = f"REST / GAP  rhythm={_first(char, 'rhythm', default='unspecified')}"
+                    text(x, y, gap_label, 6)
+                    x += min(100, 35 + len(gap_label) * 2)
+                    continue
+                if x > width - margin - 90:
+                    y -= 64
+                    x = margin + 10
+                pdf.setStrokeColor(colors.lightgrey)
+                pdf.roundRect(x, y - 7, 72, 48, 3, stroke=1, fill=0)
+                text(x + 7, y + 20, char["glyph"], 17)
+                text(x + 5, y + 7, f"R: {_first(char, '_rhythm', 'rhythm', default='unspecified')}", 5)
+                text(x + 5, y - 1, f"P: {_first(char, '_performance', 'performance', default='unspecified')}", 5)
+                x += 82
+            y -= 65
+            text(margin + 8, y, f"Cadence / ending: {_first(line, 'cadence', 'ending_rhythm', default='unspecified')}", 7)
+            y -= 24
     pdf.showPage()
-    page_number += 1
-    y = draw_header(page_number)
-    _draw_mixed_text(pdf, margin, y - 4, "CWSR SYMBOL KEY", 11, pdfmetrics)
-    y -= 28
-    legend_ids = [
-        "group_open", "group_close", "page_open", "page_close",
-        "line_open", "line_close", "character_open", "character_close",
-        "stroke_event", "accent", "beat", "short_pause", "long_pause",
-        "continuity", "lift", "press", "accelerate", "decelerate",
-        "sustain", "cadence", "visual_flow", "section_boundary", "components",
-        "left_right", "top_bottom", "single_component", "semi_surrounding",
-        "tempo_mark", "dynamic_p", "dynamic_mp", "dynamic_mf", "dynamic_f", "beat_count",
-        "unspecified", "unknown", "unverified",
+
+    # VIEW C: one character occurrence per primary row.
+    y = header("C — CHARACTER DETAIL (ONE CHARACTER PER ROW)")
+    columns = [
+        ("Page / Line / Pos", 82), ("Character", 48), ("Structure / components", 190),
+        ("Rhythm", 125), ("Performance", 150), ("Stroke notes", 100), ("Evidence / status", width - 2 * margin - 695),
     ]
-    registry = _symbol_registry()
-    for symbol_id in legend_ids:
-        item = registry.get(symbol_id)
-        if not item:
-            continue
-        glyph = item["glyph"]
-        meaning = item.get("meaning_zh", "") + " / " + item.get("meaning_en", "")
-        _draw_mixed_text(pdf, margin + 8, y, glyph, 10, pdfmetrics)
-        _draw_mixed_text(pdf, margin + 48, y, f"{symbol_id}: {meaning}", 7, pdfmetrics)
-        y -= 15
-        if y < bottom + 20:
-            pdf.showPage()
-            page_number += 1
-            y = draw_header(page_number)
+    xs = [margin]
+    for _, col_width in columns:
+        xs.append(xs[-1] + col_width)
+
+    def draw_table_header() -> None:
+        nonlocal y
+        pdf.setFillColor(colors.whitesmoke)
+        pdf.rect(margin, y - 16, width - 2 * margin, 16, fill=1, stroke=0)
+        pdf.setFillColor(colors.black)
+        for idx, (label, _) in enumerate(columns):
+            text(xs[idx] + 2, y - 11, label, 6, "Helvetica")
+        y -= 20
+
+    draw_table_header()
+    occurrence = 0
+    for page in pages:
+        for line_record in page["lines"]:
+            for position, char in enumerate(line_record["characters"], 1):
+                if char.get("_event_type") == "gap":
+                    continue
+                occurrence += 1
+                if y < bottom + 25:
+                    y = next_page("C — CHARACTER DETAIL (ONE CHARACTER PER ROW)")
+                    draw_table_header()
+                line = line_record["line"]
+                structure = _first(char, "_structure", "Structure", "composition", "hint", default="unspecified")
+                rhythm = _first(char, "_rhythm", "rhythm", "duration_beats", default="unspecified")
+                performance = _first(char, "_performance", "performance", "hint", default="unspecified")
+                strokes = char.get("stroke_events", char.get("strokes", []))
+                stroke_note = f"{len(strokes)} annotated" if isinstance(strokes, list) and strokes else "unspecified"
+                status = _first(char, "evidence_status", "verification_status", "status", default="unspecified")
+                values = [
+                    f"{page['page_number']} / {line_record['line_number']} / {position}",
+                    char["glyph"], structure, rhythm, performance, stroke_note, status,
+                ]
+                rendered = [_display(value) for value in values]
+                # Wrap cells by approximate character width; row height follows the tallest cell.
+                wrapped = []
+                for idx, value in enumerate(rendered):
+                    max_chars = max(8, int((columns[idx][1] - 6) / 4.0))
+                    wrapped.append([value[i:i + max_chars] for i in range(0, len(value), max_chars)] or [""])
+                row_height = max(24, max(len(cell_lines) for cell_lines in wrapped) * 8 + 8)
+                pdf.setFillColor(colors.white if occurrence % 2 else colors.whitesmoke)
+                pdf.rect(margin, y - row_height + 2, width - 2 * margin, row_height, fill=1, stroke=0)
+                pdf.setFillColor(colors.black)
+                for idx, cell_lines in enumerate(wrapped):
+                    for row_idx, cell_text in enumerate(cell_lines):
+                        text(xs[idx] + 2, y - 9 - row_idx * 8, cell_text, 5.6)
+                pdf.setStrokeColor(colors.lightgrey)
+                pdf.line(margin, y - row_height + 2, width - margin, y - row_height + 2)
+                y -= row_height
     pdf.save()
     return output_path
-
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
