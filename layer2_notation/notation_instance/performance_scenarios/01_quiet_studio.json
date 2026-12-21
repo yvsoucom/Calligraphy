@@ -1,5 +1,5 @@
 {
-  "cwsr_example_version": "0.2.0-draft",
+  "cwsr_example_version": "0.3.0-draft",
   "example_id": "scenario-quiet-studio-01",
   "title": "Quiet traditional studio writing",
   "disclaimer": "Illustrative invented scenario for semantic/schema review; not a historical record, practitioner protocol, or claim about a named tradition.",
@@ -249,7 +249,10 @@
           "from_event": "e6",
           "to_event": "e7"
         }
-      ]
+      ],
+      "time_model": {
+        "basis": "sequence_only"
+      }
     }
   },
   "record_status": "synthetic_design_example"
