@@ -1191,3 +1191,71 @@ Content-level reconciliation confirmed useful safeguards already present in the 
 - Existing component IDs use script-local prefixes such as `KAI.COMP.*`, `XING.COMP.*`, `CAO.COMP.*`, `LI.COMP.*`, and `ZHUAN.COMP.*`; they are not yet global WORK canonical IDs.
 
 Updated `CWSR_WORK_TAXONOMY_RESEARCH.md` with Section 13, recording the catalogue counts, statuses, semantic observations and reconciliation rules. No existing candidate registry or production ID was changed.
+
+
+## 2026-12-22 — Continue WORK Research: Locate Kaishu Registry and Complete Five-Script Catalogue Audit
+
+**User instruction:** Continue the agreed research and save this discussion.  
+**Branch:** `research/three-layer-agi`.
+
+### Work completed
+1. Queried the taxonomy directory directly on the research branch and located the previously missing Kaishu stroke catalogue:
+   `layer2_notation/notation_system/taxonomy/kaishu_stroke_type_registry_v1.1.json`.
+2. Inspected Kaishu v1.1 and v1.0:
+   - v1.1 has 32 named stroke-type entries; status `expanded_reference_catalogue_pending_practitioner_and_glyph_review`.
+   - v1.0 has 9 entries and remains an older initial vocabulary.
+   - v1.1 additionally contains 8 brush-vocabulary terms, 5 qualitative pressure labels and 6 qualitative ink labels.
+3. Inspected all five script profiles under `taxonomy/scripts/`: kaishu, xingshu, caoshu, lishu and zhuanshu. All are marked `PROVISIONAL_SOURCE_SUPPORTED`; each has four broad realization descriptions, not a complete technical catalogue.
+4. Inspected the five component registries:
+   - Kaishu: 67 candidates.
+   - Xingshu: 12.
+   - Caoshu: 12.
+   - Lishu: 12.
+   - Zhuanshu: 12.
+   - Total: 115 candidate component records, all still subject to context/witness/practitioner review.
+5. Inspected exemplar character-study files:
+   - Xingshu Lanting: 12 candidate characters.
+   - Caoshu: 12.
+   - Lishu: 12.
+   - Zhuanshu: 12.
+   - Total 48 candidates. No Kaishu character-study file was found in the inspected taxonomy directory; create one only after the selected 多宝塔碑 witness is fixed and rights/provenance are verified.
+6. Confirmed the existing source register contains five institutional/educational sources: The Metropolitan Museum of Art, Asian Art Museum Education, Smithsonian National Museum of Asian Art (two resources), and Cleveland State University Pressbooks.
+
+### Important domain ownership finding
+The Kaishu v1.1 file mixes distinct semantic kinds:
+- The 32 named graphic stroke forms are WORK candidates.
+- 藏锋、露锋、中锋、侧锋、回锋、出锋、提按、转锋 are brush-entry/orientation/finish/pressure/turn methods and should be PERFORMANCE candidates.
+- Qualitative pressure labels describe PERFORMANCE when they refer to applied pressure; if used as visual line-weight labels, define a separate WORK appearance vocabulary.
+- Ink labels 浓、淡、润、燥、枯、飞白 describe visible appearance in WORK, while ink-load/material/handling causes belong to PERFORMANCE. Do not infer physical causes from appearance alone.
+
+The 32 named Kaishu stroke forms are distinct from the pedagogical eight categories in 永字八法. Smithsonian's standard-script teaching page identifies the eight categories 侧、勒、努、趯、策、掠、啄、磔; Asian Art Museum teaching material also presents an eight-basic-stroke framework. Preserve the relationship as two levels/models, not competing inventories.
+
+### Script-scope clarification
+Museum overviews sometimes count oracle-bone script as a sixth historical script family, whereas modern practical calligraphy instruction commonly presents five basic scripts. The project retains the user's five-script scope: 楷书、行书、草书、隶书、篆书. Oracle-bone script remains a possible historical/inscriptional extension, not silently added as a sixth peer profile. Within 篆书, 大篆 and 小篆 must remain distinguishable.
+
+### Research document update
+Expanded:
+`layer2_notation/notation_system/ontology/CWSR_WORK_TAXONOMY_RESEARCH.md`
+
+Added Section 14 (Kaishu catalogue discovery, 32 stroke types, WORK/PERFORMANCE ownership split, five profile statuses, component/study counts, five-vs-six historical scope, source register additions) and Section 15 (revised actions).
+
+Commit:
+`a0fb31b078669557404372066a5e432bbaebcd9f`.
+
+### Sources consulted in this pass
+- Smithsonian National Museum of Asian Art, “Standard Script (楷書)” — https://asia-archive.si.edu/learn/chinas-calligraphic-arts/standard-script/
+- Asian Art Museum Education, “Words as Art: An Introduction to Chinese Calligraphy” — https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Calligraphy-workshop.pdf
+- University of Michigan Museum of Art, “The Lo Chia-Lun Calligraphy Collection” — https://umma.umich.edu/support/donate/gifts-of-art/the-lo-chia-lun-calligraphy-collection/
+- Smarthistory, “Chinese calligraphy, an introduction” — https://smarthistory.org/chinese-calligraphy-intro/
+- Previously registered Met, Smithsonian, Asian Art Museum and CSU Pressbooks sources.
+
+Access date: 2026-12-22. Sources were paraphrased; no third-party image/diagram copied.
+
+### Safety/status
+- No production symbol registry, taxonomy JSON, score, schema, renderer, validator, test or score pin changed.
+- No legacy ID migrated or removed.
+- No image downloaded or reused in this pass.
+- All changes are documentation-only on `research/three-layer-agi`; `master` remains untouched.
+
+### Next research phase
+Normalize the 32 Kaishu stroke forms against the selected 多宝塔碑 witness and authoritative stroke nomenclature; expand other scripts using image-aligned named exemplars; build the Kaishu character-study set only after rights and source coordinates are verified; separate visible ink appearance from physical performance causes; define a robust source-witness alignment record; then draft the global WORK inventory and explicit legacy aliases. The RHYTHM and PERFORMANCE expansions remain pending.
