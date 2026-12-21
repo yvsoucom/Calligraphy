@@ -611,3 +611,42 @@ During the 0.7.0 schema enhancement and symbol-registry review:
 
 ### Scope and status
 This records the recommended domain-prefixed convention for review and implementation. No symbol registry, glyph, schema, score instance, renderer or test was changed by this documentation-only update. All work targets `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — CWSR Unified Schema Field Migration Map
+
+**Record type:** Field-level migration specification; implementation and domain review pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user approved continuing the unified CWSR schema work and asked that this discussion be saved.
+
+### Work completed
+Created `layer2_notation/notation_system/ontology/CWSR_UNIFIED_SCORE_SCHEMA_MIGRATION_MAP.md` as the next step after the unified-schema review. It maps the current canonical 0.7.0 contract to applicable concepts in the separate 0.3.0-draft contract.
+
+### Main migration decisions recorded
+- Preserve the existing 0.7.0 hierarchical work structure and renderer-facing `systems[]`, `pages[].lines[]` and `lines[]` forms.
+- Add coordinated work, rhythm and performance domains within one canonical score document; do not duplicate the work hierarchy in a second root tree.
+- Adapt 0.3.0 concepts such as optional phases, event relations, typed references, provenance, epistemic status and optional time bases.
+- Keep sequence-first semantics and permit scores with no timestamps.
+- Keep work-level intended rhythm distinct from performance-level intended, observed, inferred or realized timing.
+- Keep performance events parallel to the work hierarchy and link them to work entities only where meaningful.
+- Use domain-prefixed symbol IDs (`cwsr.work.*`, `cwsr.rhythm.*`, `cwsr.performance.*`) and distinguish reusable symbol IDs from score-local entity IDs.
+- Require global entity-ID uniqueness, typed reference resolution, symbol registry resolution and domain ownership checks.
+
+### Compatibility finding
+The current canonical schema's symbol-ID regular expression, `^[a-z][a-z0-9_]*$`, rejects the agreed dotted domain-prefixed IDs. The current renderer also resolves exact registry IDs and contains legacy symbol-token mappings. Therefore, symbol namespace adoption requires a coordinated schema/registry/renderer migration and explicit legacy aliases; it must not be done as a registry-only rename.
+
+### Recommended next implementation sequence
+1. Inventory existing score fixtures, symbol registry IDs and renderer mappings.
+2. Review/approve the migration map and exact canonical root layout.
+3. Finalize entity and symbol ID grammars, aliases and typed-reference rules.
+4. Evolve the canonical schema additively with a new forward schema version.
+5. Add semantic validation, migrate the three 《静夜思》 instances and test renderer compatibility.
+6. Only after validation, consider glyph registry changes.
+
+### Scope and status
+- Created the migration-map documentation file and appended this discussion log.
+- No schema, registry, score instance, renderer, PDF, test or workflow was changed.
+- No implementation or test success is claimed by this documentation-only step.
+- All changes are on `research/three-layer-agi`; `master` remains untouched.
