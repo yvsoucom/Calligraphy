@@ -963,3 +963,30 @@ This is a documentation-only review. No production symbol registry, canonical sc
 
 ### Next step
 Review and approve/refine the six ambiguous concepts and the proposed move-out decisions. Then produce a complete legacy-ID disposition/alias map and resolve the Li Bai missing references and registry-version pin before coordinated schema, registry, renderer and test migration.
+
+
+## 2026-12-22 — Complete three-notation symbol coverage and migration gate
+
+### User decision
+The user confirmed that the migration discussion and this decision should be saved in the repository. The symbol-system requirement is complete coverage of **all symbols in each of the three notation systems**, not merely representative examples or a small demonstration vocabulary.
+
+### Requirements reaffirmed
+- Establish a complete inventory for each of the three notation systems.
+- Give every canonical symbol a stable, unique ID and a formal definition, semantics, syntax/usage constraints, relationships, composition rules, and rendering/validation behavior as applicable.
+- Preserve aliases, historical names and legacy IDs through explicit migration records. Keep canonical IDs separate from glyphs and display codes.
+- Reuse genuinely shared canonical definitions where semantics are identical; retain notation-specific symbols and extensions where semantics differ. Do not force superficially similar concepts into one definition.
+- Examples and test fixtures demonstrate the complete formal systems; they do not replace their inventories.
+
+### Migration gate and coordinated work
+Before production implementation, complete and review:
+1. The six semantic refinements already identified in the CWSR semantic classification review: `continuity`, `sustain`, `transition`, `echo`, `variation`, and `release`.
+2. The 12 proposed move-outs, with each disposition checked against the source occurrences and surrounding data. The proposed structural/epistemic treatment remains a proposal until reviewed; hierarchy delimiters, `stroke_event`, and epistemic/verification values must not be silently reinterpreted or discarded.
+3. A complete legacy-ID disposition map covering all three notation systems, including aliases, typed-metadata conversions, unresolved items, and explicit no-migration cases.
+4. The Li Bai score's unresolved references (`sequence_cross_checked`, `stroke_subtype_pending`) and its registry-version pin (`0.3.3` versus the audited `0.4.0`) must be resolved through source inspection and a tested migration.
+
+After those review artifacts are complete and approved, implement the canonical registry, schemas, renderers and validators as one coordinated migration, with compatibility and regression tests. Do not perform partial production migrations or silently change historical score metadata.
+
+### Status and scope
+This entry records the user's architectural requirement and the implementation gate. It does not claim that the six concepts or 12 move-outs have received final semantic approval, and it does not authorize guessing the identities or inventories of the other notation systems. Retrieve and inventory their actual source definitions before producing the complete cross-notation map. No production registry, schema, renderer, score or validator was changed as part of this documentation update.
+
+All work remains on `research/three-layer-agi`; `master` remains untouched.
