@@ -48,7 +48,7 @@
           ],
           "value_status": "qualitative",
           "description": "A locally specified interval; no universal duration is implied.",
-          "epistemic_status": "source_knowledge"
+          "epistemic_status": "authored_intention"
         }
       ],
       "performance_rhythm": [
@@ -103,7 +103,7 @@
           "temporal": {
             "sequence_index": 2
           },
-          "epistemic_status": "source_knowledge",
+          "epistemic_status": "authored_intention",
           "provenance": [
             {
               "kind": "illustrative_assumption",
@@ -185,7 +185,7 @@
           "temporal": {
             "sequence_index": 7
           },
-          "epistemic_status": "source_knowledge",
+          "epistemic_status": "authored_intention",
           "provenance": [
             {
               "kind": "illustrative_assumption",
