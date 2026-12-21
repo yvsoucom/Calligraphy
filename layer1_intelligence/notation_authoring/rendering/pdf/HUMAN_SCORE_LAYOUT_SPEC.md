@@ -214,3 +214,8 @@ The PDF renderer now:
 - Uses coverage-aware mixed-font rendering for CJK, Latin and notation glyphs.
 
 Tests validate registry ID/glyph uniqueness, presence of meanings/scopes/examples, explicit-ID-only glyph resolution, legend symbol collection and PDF generation. CI must still be used to confirm the complete workflow and generated artifacts after these changes.
+
+
+### CI run note (2026-12-22)
+
+The first workflow triggered during the rapid implementation commits compiled both example PDFs successfully, but was cancelled before artifact upload and unit tests completed because a newer branch push superseded it. A fresh workflow on the final implementation commit is required for complete validation.
