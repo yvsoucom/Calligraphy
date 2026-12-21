@@ -1,4 +1,8 @@
 name: Calligraphy test suite
+
+concurrency:
+  group: calligraphy-pdf-${{ github.ref }}
+  cancel-in-progress: true
 on:
   push:
     branches: [research/three-layer-agi]
@@ -46,6 +50,7 @@ jobs:
           git add layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf
           if ! git diff --cached --quiet; then
             git commit -m "Add generated CWSR human score PDFs [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi
       - name: Run complete unittest suite
