@@ -328,3 +328,22 @@ The most important gaps are semantic rather than a lack of event names:
 - Consider optional extensions for signing, sealing, mounting, drying/setting aside, correction/rework and assistant actions; these are candidates, not approved core events.
 
 **Outcome:** the three-domain architecture and current event vocabulary pass a conceptual desk review with qualifications. This is not practitioner endorsement, schema validation or glyph approval. Registry v0.4.0 remains unchanged; no glyphs or event IDs are finalized by this review.
+
+
+## 14. Machine-readable event field contract (0.2.0-draft)
+
+The first Draft 2020-12 example schema is maintained at `layer2_notation/notation_system/schemas/cwsr-performance-example-0.2.0.schema.json`.
+
+For machine records, use distinct fields for:
+- `event_type`: semantic event identifier (provisional `cwsr.perf.*` vocabulary).
+- `event_scope`: the level to which the event applies (session, phase, work, page, line, character occurrence, inter-element relation or optional stroke).
+- `temporal`: sequence index and optional start/end/duration; a sequence index is not a clock timestamp.
+- `epistemic_status`: authored intention, documented observation, retrieved source knowledge, inference, Layer-3 realization, unknown, or synthetic fixture.
+- `provenance`: source type and source identifier/locator; it is not a substitute for epistemic status.
+- `score_associations`, `rhythm_refs`, `actor_ref`, and relation endpoints: typed references to stable IDs.
+
+Relations use `relation_type`, `from_event`, and `to_event`. The allowed relation vocabulary is provisional and includes temporal, structural and semantic links. Work-level and performance-level rhythm records are separate collections and use `rhythm_type` rather than the ambiguous earlier `kind` field.
+
+The examples are explicitly synthetic fixtures. They must not encode invented event traces as actual observed actions or retrieved source knowledge. Normative/practice status belongs to contextual metadata and remains independent of epistemic status.
+
+This contract is draft and scoped to the scenario example family. It does not finalize event IDs, glyphs or the full public vocabulary.
