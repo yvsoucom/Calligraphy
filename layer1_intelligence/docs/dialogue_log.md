@@ -1054,3 +1054,14 @@ Retain the three-domain target and proposed namespaces `cwsr.work.*`, `cwsr.rhyt
 
 ### Status
 This was a documentation/source-audit step. It does not claim complete inventories, final ownership assignments or successful production validation. All changes target `research/three-layer-agi`; `master` remains untouched.
+
+
+### Additional source-occurrence audit
+A recursive branch-tree review and focused consumer inspection were completed after the baseline report:
+- The Li Bai machine score has exactly 580 values in `notation_symbols[]` across 20 distinct IDs. Eighteen are in the current 0.4.0 registry; `sequence_cross_checked` and `stroke_subtype_pending` each occur 84 times and are absent from it.
+- The PDF renderer handles a subset of unqualified IDs and maps legacy uppercase tokens such as `RHYTHM.ACCENT`, `RHYTHM.CONTINUE`, `RHYTHM.PAUSE`, `RHYTHM.SUSTAIN`, `COMPOSITION.FLOW` and `COMPOSITION.SECTION`. No canonical domain-owner validation is present.
+- The current score schema accepts unqualified IDs and must be migrated together with registry and renderer if dotted domain-prefixed IDs are adopted.
+- The three performance scenario fixtures use a separate scenario contract and do not prove complete coverage of the canonical symbol registry. Legacy Shu Dao scores also use a different token convention and need explicit adapters/migration review.
+- The exact 580 count was computed only from arrays named `notation_symbols`; broad text matches in other files were not treated as semantic occurrences.
+
+The consumer audit is recorded in Section 12 of `CWSR_THREE_DOMAIN_TAXONOMY_BASELINE_AUDIT.md`. It remains an audit, not a production migration. The two missing IDs and their 168 score occurrences are preserved pending semantic disposition.
