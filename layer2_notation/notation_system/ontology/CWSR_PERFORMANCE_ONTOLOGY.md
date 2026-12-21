@@ -375,3 +375,12 @@ The review also confirms that `temporal.sequence_index` is an ordering index onl
 Finally, a future revision should support optional first-class performance phases. Events may reference phases, but phase membership must remain distinct from `event_scope`, session/writing lifecycle events, and event relations. No universal phase sequence is implied; phases may be absent and may overlap where the represented practice requires it.
 
 Detailed recommendations, migration cautions and test requirements are in `CWSR_SCHEMA_DESIGN_REVIEW.md`. The 0.2.0-draft schema remains unchanged pending acceptance and a coordinated 0.3.0-draft migration.
+
+
+## 20. CWSR scenario contract 0.3.0-draft
+
+The coordinated example-family schema is now versioned as 0.3.0-draft at `layer2_notation/notation_system/schemas/cwsr-performance-example-0.3.0.schema.json`. It retains document-local, entity-type-scoped identifiers and requires conformance tests to enforce uniqueness within each typed collection and resolution against the correct target collection.
+
+Each performance record declares a `time_model`: `sequence_only`, `elapsed`, `absolute`, or `media_synchronized`. Sequence indices remain ordinal only. Elapsed values require an explicit unit and origin; absolute instants use RFC 3339 with explicit offsets; media positions require a media reference and timeline unit. Event timing values must agree with the declared basis. The current examples do not claim absolute or media-synchronized timing.
+
+Optional first-class phases are represented in `performance.phases`; events may refer to one or more phases using `phase_refs`. Phases do not impose a universal sequence, replace lifecycle events, or imply mutual exclusivity. The live synthetic example demonstrates overlapping phase membership. The 0.2.0-draft schema is retained as a historical contract; renderer integration remains deferred pending review and validation of this revision.
