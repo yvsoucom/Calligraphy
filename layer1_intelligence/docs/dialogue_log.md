@@ -76,3 +76,26 @@ Use Li Bai's moonlight poem 《静夜思》 as the example, generate both human-
 - Confirm the branch workflow succeeds, including PDF compilation and the full unittest suite.
 - Inspect the generated PDF for CJK/symbol glyph coverage, page breaks, stroke-row readability and all 20 character occurrences.
 - Obtain qualified Kaishu review of stroke sequences, component structures and brush-performance annotations before promoting this score beyond draft status.
+
+## 2026-12-21 — Store Li Bai Human PDF Beside Canonical Machine Score
+
+**Record type:** User-requested repository layout decision and implementation
+**Branch:** research/three-layer-agi
+
+### User request and decision
+- User asked where the generated PDF is and whether it should be stored in the same directory as its machine-readable JSON.
+- [ACCEPTED] Keep the human-readable PDF beside its authoritative machine-readable JSON so the two representations of the same notation instance are discoverable together.
+
+### Canonical paired files
+- Machine score: layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.8.0.json
+- Human score: layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
+- The PDF remains a generated view compiled from the JSON; it is not independently authored and must be regenerated whenever the JSON score changes.
+
+### CI implementation
+- Update the branch workflow to render the PDF directly into the canonical instance directory, upload that same file as a workflow artifact, and commit the generated PDF on push events so it is present in the Git repository alongside the JSON.
+- Use the repository's GitHub Actions token with contents write permission; the generated-file commit uses a skip-CI marker to avoid a recursive workflow run.
+- Pull-request runs may generate and upload the PDF but do not push commits.
+- Preserve master as untouched baseline.
+
+### Validation
+- Confirm the PDF is committed at the canonical path and inspect the next workflow run, including the full test suite.
