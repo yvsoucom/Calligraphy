@@ -181,7 +181,7 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
 
     def test_libi_jingyesi_uses_source_transcribed_primary_feature_sequences(self):
         knowledge_path = (
-            ROOT / "layer1_intelligence/notation_authoring/reference_source/"
+            ROOT / "layer1_intelligence/knowledge/sources/calligraphy/foundations/"
             "character_stroke_sequences_gf0023_2020.json"
         )
         knowledge = json.loads(knowledge_path.read_text(encoding="utf-8"))
