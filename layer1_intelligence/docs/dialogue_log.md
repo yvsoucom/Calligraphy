@@ -884,3 +884,82 @@ Updated `layer2_notation/notation_system/ontology/CWSR_UNIFIED_SCORE_SCHEMA_MIGR
 
 ### Scope and status
 This is a design/documentation step, not production implementation. No production JSON Schema, symbol registry, Li Bai score instance, renderer, Layer-3 resolver, PDF or test was changed. No validation/test pass is claimed. The next gates are to finish symbol classification, approve event/symbol-use semantics and versioning, then implement schema plus semantic validation and Layer-3 resolution together. All changes target `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Complete First-Pass Semantic Review of All 59 CWSR Symbols
+
+**Record type:** Full registry semantic classification review; canonical migration pending user approval  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user approved proceeding with the detailed review of all 59 current CWSR registry entries and explicitly asked to save this discussion.
+
+### Audit source
+Reviewed the current `layer2_notation/notation_system/taxonomy/symbols.json` on `research/three-layer-agi`:
+- Registry version: `0.4.0`
+- Registry blob SHA at audit: `848fad51a3b8448a7c8d7d5c96897307da18f5a0`
+- Entries reviewed: 59
+- Existing duplicate IDs: none, as established by the prior inventory.
+
+Cross-checked the Li Bai machine score:
+- Score schema version: `0.7.0`
+- Score version: `0.8.0`
+- Declared symbol registry version: `0.3.3`
+- Distinct current symbol references: 20
+- References absent from the current 0.4.0 registry: `sequence_cross_checked` and `stroke_subtype_pending`.
+
+### Full review document
+Created:
+`layer2_notation/notation_system/ontology/CWSR_SYMBOL_SEMANTIC_CLASSIFICATION_REVIEW.md`
+
+The document reviews every one of the 59 entries in a row-by-row table, including current ID, glyph, meaning, proposed disposition, candidate canonical ID/representation, confidence and rationale.
+
+The corrected row-based tally is:
+- 18 WORK candidates.
+- 10 RHYTHM candidates.
+- 13 PERFORMANCE candidates.
+- 12 items proposed to move out of the symbol registry into hierarchy/container structure, event typing or epistemic/verification metadata.
+- 6 concepts requiring semantic refinement or splitting before canonicalization.
+- Total: 59.
+
+The six concepts requiring refinement are:
+- `continuity`: distinguish work continuity from performance continuity.
+- `sustain`: identify whether the sustained object is duration, gesture/pressure or visual state.
+- `transition`: distinguish work structure, brush action and temporal transition.
+- `echo`: distinguish visual/compositional echo from gestural echo.
+- `variation`: separate work-form variation from rhythm/tempo variation.
+- `release`: distinguish rhythmic resolution from physical brush/pressure release.
+
+### Structural and epistemic treatment proposed
+The review recommends moving paired hierarchy delimiters (`group_open/close`, `page_open/close`, `line_open/close`, `character_open/close`) out of the semantic symbol registry and representing them through typed hierarchy/container records. It recommends treating `stroke_event` as an event type, and `unspecified`, `unknown` and `unverified` as typed epistemic/verification metadata rather than symbol IDs.
+
+The renderer may still display brackets or marks as a visual convention, but those marks should not become domain-owned semantic symbols merely because they are rendered.
+
+### Missing Li Bai references and version mismatch
+Initial interpretation:
+- `sequence_cross_checked` likely represents a sequence validation/verification result.
+- `stroke_subtype_pending` likely represents an unresolved stroke-taxonomy classification state.
+
+These are hypotheses from names and context, not finalized migrations. Preserve both values until their exact occurrences and surrounding fields are inspected. Do not add them to the symbol registry or drop them without semantic confirmation.
+
+The score's registry version 0.3.3 must not be silently changed to 0.4.0. Locate or reconstruct the exact 0.3.3 snapshot, compare its definitions and references, and then determine whether the score is historically pinned or has stale metadata. Any version update must be part of a tested migration.
+
+### Ownership principles reaffirmed
+- A retained symbol has exactly one owning domain and a globally unique domain-prefixed canonical ID.
+- Descriptive `category` is not ownership.
+- Cross-domain use does not change a symbol's owner.
+- If one legacy term covers genuinely different concepts in different domains, split it into separately defined symbols rather than assigning one ID to multiple domains.
+- Glyphs/display codes remain separate from canonical IDs.
+- Structural events, event occurrence IDs and epistemic statuses are not automatically symbols.
+- Legacy IDs require explicit alias or typed-metadata migration rules; never silently reinterpret them.
+
+### Commits
+- Created the row-by-row review: `bfe63b0a7a2db50a882d0ef7245b87229b7a677b`.
+- Corrected the disposition tally and candidate lists: `474c9c38983f53dc7239757797467d77bbb4b089`.
+- The corrected review file blob SHA is `763a2ce2c71b9e6f8023179f07e6b186e36ea193`.
+
+### Scope and status
+This is a documentation-only review. No production symbol registry, canonical schema, Li Bai score, performance scenario, renderer, PDF, test or workflow was changed. No tests were run or claimed. No canonical ownership decision is treated as approved merely by appearing in the proposed review table. All changes target `research/three-layer-agi`; `master` remains untouched.
+
+### Next step
+Review and approve/refine the six ambiguous concepts and the proposed move-out decisions. Then produce a complete legacy-ID disposition/alias map and resolve the Li Bai missing references and registry-version pin before coordinated schema, registry, renderer and test migration.
