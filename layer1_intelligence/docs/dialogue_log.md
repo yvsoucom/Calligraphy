@@ -394,3 +394,40 @@ The 0.3.0-draft files were fetched again from GitHub after writing and verified 
 
 ### Boundaries
 No renderer source integration, glyph registry update, or score JSON change is included; the configured CI workflow did regenerate the two human-score PDFs as recorded above. No master-branch change was made. The schema remains Draft 2020-12; that is the external JSON Schema dialect, independent of the project version. Practitioner review remains pending.
+
+
+## 2026-12-22 — Flexible Time, Sequence, and Rhythm Policy for CWSR 0.3.0-draft
+
+**Record type:** Temporal-model clarification and renderer-integration review recommendation; interface review pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user questioned whether time is too strict when applied to every calligraphy operation, proposed using time for larger stages and sequence/rhythm for other operations, and asked that the discussion be saved.
+
+### Design clarification
+CWSR should not require every event, stroke, or operation to carry a timestamp or duration. Time, sequence, and rhythm are related but distinct dimensions:
+
+- **Large stages / session phases:** use stage boundaries or time when elapsed duration, scheduling, or synchronization is meaningful. A phase does not automatically require exact clock times.
+- **Sequence:** use ordinal ordering for stroke order, component order, dependencies, and event progression. Sequence establishes what precedes what; it does not by itself assert duration or concurrency.
+- **Rhythm:** express relative duration, interval, grouping, tempo, accent, suspension, rest, and expressive flow where relevant. Rhythm can be partial or unspecified and need not be reduced to absolute timestamps.
+- **Clock time / elapsed time:** record only when the use case needs actual measurement, scheduling, or synchronization.
+
+### Application to the existing 0.3.0-draft time bases
+Retain the four declared bases, but treat them as explicit alternatives rather than universal requirements:
+
+1. `sequence_only` — default for ordinary stroke and structural ordering when no clock is needed.
+2. `elapsed` — optional when relative measured or authored duration from a declared origin matters.
+3. `absolute` — only when real-world clock instants are meaningful.
+4. `media_synchronized` — only when alignment to an audio/video or other media timeline is needed.
+
+The chosen time basis applies to the relevant performance timeline; it must not force every event to have a timestamp. Events may carry sequence only, optional rhythm/duration data, or clock-domain positions as appropriate to the declared model. Avoid mixing incompatible clock domains without an explicit synchronization relation.
+
+### Renderer implications
+The renderer should be able to consume sequence-only scores without wall-clock timestamps. Where rhythm is present, it should preserve relative timing/expressive relationships; where elapsed or synchronized timing is explicitly supplied, it may use that data for playback or animation. Missing timing must not be interpreted as zero duration, simultaneous execution, or invalid notation. The precise mapping must be checked against the actual score and renderer interfaces before implementation.
+
+### Scope and boundaries
+- This is a semantic clarification/review recommendation, not a schema migration or a claim that the current renderer already supports all behaviors.
+- The 0.3.0-draft schema, three scenario JSON files, tests, renderer source, score JSON, PDFs, and glyph registry were not changed as part of this discussion.
+- Keep glyph-registry changes separate until the 0.3.0-draft contract has been reviewed against the actual score and renderer interfaces.
+- The next technical step is an interface compatibility review: map current score fields and renderer inputs/assumptions to sequence, rhythm, optional duration, phase references, and each time basis; identify gaps before deciding whether 0.3.0-draft is stable enough for renderer integration.
+- All documentation changes target `research/three-layer-agi`; `master` remains untouched.
