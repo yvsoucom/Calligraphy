@@ -309,3 +309,64 @@ The user identified two required refinements after the initial symbol registry v
 - This entry records requirements and design direction only. No registry, score JSON, renderer, PDF, test or workflow was changed as part of this discussion.
 - Symbol registry v0.4.0 remains a draft pending calligraphy-domain review; performance-symbol completeness and the corrected overview layout are not yet claimed as implemented.
 - All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Expand CWSR Performance Beyond Brush Technique to Artistic and Ceremonial Performance
+
+**Record type:** Conceptual clarification and design requirement; implementation pending  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user clarified that **performance is not only about the brush**. It must also account for movement and the calligrapher's artistic performance as a whole. The user specifically referred to Japanese **Chadō (茶道, the Way of Tea)** as an analogy/reference point, including the performance's beginning and its unfolding actions, rather than considering only the technical execution of brushstrokes.
+
+This clarification expands the meaning of CWSR performance. It does not assert that calligraphy is the same as Chadō, nor that every calligraphy presentation is a formal ceremony.
+
+### Expanded conceptual scope
+CWSR performance should be considered at several connected but distinguishable dimensions:
+
+1. **Physical and tool execution**
+   - Brush movement, stroke direction, speed, pressure, contact, continuity, transitions, pauses, and tool handling.
+   - These may inform Layer-3 realization when they specify or derive physical execution. A symbolic intention in Layer 2 must not be misrepresented as measured geometry or trajectory.
+
+2. **Embodied movement and performer action**
+   - The calligrapher's posture, body/arm/hand movement, gestures, spatial movement, preparation, positioning, and interaction with paper, brush, ink and other materials.
+   - These actions may occur before, during or after writing and are not reducible to individual strokes.
+
+3. **Artistic expression and presentation**
+   - The calligrapher's expressive choices, attention, restraint, spontaneity, concentration, dramatic emphasis, rhythm, tension, mood, and the way the work is presented to an observer.
+   - The notation should distinguish an intended expressive quality from a physical measurement or an interpretation inferred by an observer.
+
+4. **Opening, sequence and closure**
+   - The beginning/preparation of a performance, transitions between phases, pauses, resumption, completion, and closing/presentation.
+   - These are performance events that may organize an entire session and need not correspond to a character or stroke.
+
+5. **Ceremonial, spatial and social context**
+   - Where relevant, the setting, arrangement of materials, customary or ritualized actions, audience relationship, viewing/presentation conditions, and cultural context.
+   - Chadō offers a useful comparative reference for thinking about preparation, ordered actions, gestures, pauses, attention and the coherence of a complete artistic experience. These concepts should be adapted carefully and only where meaningful to calligraphy.
+
+### Notation and architecture implications
+- Do not define one narrow “brush performance” symbol family and treat it as the complete performance model.
+- Develop a layered performance vocabulary that can express both local execution and the larger artistic event.
+- Performance events may have work/session, phase, page, line, character, inter-character transition, gesture/action and optional stroke scopes. The schema should not force every event into the character/stroke hierarchy.
+- A possible session-level sequence is preparation/opening → performance actions and writing phases → pauses/transitions → completion/closing/presentation. This is a conceptual example, not a mandatory ceremony or fixed sequence.
+- Keep the semantic distinction between **what the performer intends or performs**, **what an observer can document**, and **what Layer 3 physically realizes or measures**.
+- Preserve provenance and epistemic status: explicitly authored intention, observed/documented action, retrieved cultural/domain knowledge, implementation inference, generated realization, and unknown/unresolved information must not be conflated.
+- Symbols should be designed for these different semantic dimensions and scopes. A symbol's ID and definition remain authoritative; its glyph is only the visual representation.
+- The symbol-first score can remain concise: use symbols and a clear event sequence as the primary presentation, with text used for headings, character identification, explanations and the notation key.
+
+### Relationship to prior requirements
+This clarification extends the 2026-12-22 requirements for performance symbols and multi-row score layout. It does not replace the three-view score design (page overview, multi-character line score and character detail), and it does not change the requirement that all views use one consistent semantic registry. The page overview and any future session/performance overview should be able to show the larger sequence of actions without flattening it into a single row.
+
+### Follow-up work (not performed in this discussion)
+1. Review calligraphy performance practice and relevant cultural references, using Chadō as a comparative model rather than a template to copy.
+2. Define the CWSR performance ontology: event types, phases, actors, objects/tools, temporal ordering, scope, relations and provenance.
+3. Separate performance-level, embodied-action, artistic-expression and brush-execution concepts in the semantic registry.
+4. Design symbol families and visual grammar for opening/closing, preparation, movement/gesture, action, transition, pause, expression and presentation; validate each glyph with domain review.
+5. Determine how session-level events relate to work/page/line/character scores without forcing unrelated events into character or stroke records.
+6. Update the human-score layout specification, machine schema, renderer and tests only after the ontology and symbol semantics are reviewed.
+
+### Status and repository boundaries
+- This entry records a conceptual clarification and requirements only.
+- No registry, schema, score JSON, renderer, PDF, test or workflow was changed as part of this discussion.
+- Symbol registry v0.4.0 remains a draft pending calligraphy-domain review; this broader performance model is not yet implemented or finalized.
+- All work remains on `research/three-layer-agi`; `master` remains untouched.
