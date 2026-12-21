@@ -1,0 +1,273 @@
+{
+  "cwsr_example_version": "0.1.0-draft",
+  "example_id": "scenario-contextual-presentation-01",
+  "title": "Structured culturally contextualized presentation",
+  "status": "synthetic_design_example",
+  "disclaimer": "Illustrative invented scenario for semantic/schema review; not a historical record, practitioner protocol, or claim about a named tradition.",
+  "notation_domains": {
+    "work": {
+      "work_id": "work-example-01",
+      "structure": {
+        "pages": [
+          {
+            "page_id": "page-1",
+            "lines": [
+              {
+                "line_id": "line-1",
+                "direction": "unspecified",
+                "characters": [
+                  {
+                    "character_id": "char-1",
+                    "text": "甲"
+                  },
+                  {
+                    "character_id": "char-2",
+                    "text": "乙"
+                  },
+                  {
+                    "character_id": "char-3",
+                    "text": "丙"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "notes": "Canonical work structure is independent of session events."
+    },
+    "rhythm": {
+      "domain_id": "rhythm-example-01",
+      "work_rhythm": [
+        {
+          "rhythm_id": "prescribed-interval-1",
+          "kind": "prescribed_interval",
+          "between_events": [
+            "e2",
+            "e3"
+          ],
+          "value_status": "qualitative",
+          "description": "A locally specified interval; no universal duration is implied.",
+          "epistemic_status": "source_knowledge"
+        }
+      ],
+      "performance_rhythm": [
+        {
+          "rhythm_id": "observed-interval-1",
+          "kind": "observed_performer_pause",
+          "value_status": "unspecified",
+          "epistemic_status": "unknown"
+        }
+      ]
+    },
+    "performance": {
+      "performance_id": "scenario-contextual-presentation-01",
+      "scope": "session",
+      "context": {
+        "setting": "context-specific presentation",
+        "practice_context": {
+          "context_id": "practice-context-1",
+          "name": "locally specified presentation convention",
+          "normative_status": "locally_adopted",
+          "scope": "this synthetic example only",
+          "source_status": "illustrative_assumption"
+        },
+        "audience": "optional"
+      },
+      "participants": [
+        {
+          "actor_id": "performer-1",
+          "role": "calligrapher"
+        }
+      ],
+      "events": [
+        {
+          "event_id": "e1",
+          "event_type": "cwsr.perf.session.begin",
+          "scope": "session",
+          "temporal": {
+            "sequence_index": 1
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
+        },
+        {
+          "event_id": "e2",
+          "event_type": "cwsr.perf.contextual.action",
+          "scope": "session",
+          "temporal": {
+            "sequence_index": 2
+          },
+          "epistemic_status": "source_knowledge",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ],
+          "context_ref": "practice-context-1",
+          "description": "Contextual opening action; exact action intentionally unspecified."
+        },
+        {
+          "event_id": "e3",
+          "event_type": "cwsr.perf.prepare.materials",
+          "scope": "session",
+          "temporal": {
+            "sequence_index": 3
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ],
+          "target_refs": [
+            "paper",
+            "brush",
+            "ink"
+          ]
+        },
+        {
+          "event_id": "e4",
+          "event_type": "cwsr.perf.take.position",
+          "scope": "session",
+          "temporal": {
+            "sequence_index": 4
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
+        },
+        {
+          "event_id": "e5",
+          "event_type": "cwsr.perf.writing.begin",
+          "scope": "work",
+          "temporal": {
+            "sequence_index": 5
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
+        },
+        {
+          "event_id": "e6",
+          "event_type": "cwsr.perf.writing.complete",
+          "scope": "work",
+          "temporal": {
+            "sequence_index": 6
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
+        },
+        {
+          "event_id": "e7",
+          "event_type": "cwsr.perf.contextual.action",
+          "scope": "session",
+          "temporal": {
+            "sequence_index": 7
+          },
+          "epistemic_status": "source_knowledge",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ],
+          "context_ref": "practice-context-1",
+          "description": "Contextual closing action; no universal ritual meaning is assigned."
+        },
+        {
+          "event_id": "e8",
+          "event_type": "cwsr.perf.work.present",
+          "scope": "session",
+          "temporal": {
+            "sequence_index": 8
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
+        },
+        {
+          "event_id": "e9",
+          "event_type": "cwsr.perf.session.close",
+          "scope": "session",
+          "temporal": {
+            "sequence_index": 9
+          },
+          "epistemic_status": "authored_intention",
+          "provenance": [
+            {
+              "kind": "illustrative_assumption",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
+        }
+      ],
+      "relations": [
+        {
+          "type": "precedes",
+          "from": "e1",
+          "to": "e2"
+        },
+        {
+          "type": "precedes",
+          "from": "e2",
+          "to": "e3"
+        },
+        {
+          "type": "precedes",
+          "from": "e3",
+          "to": "e4"
+        },
+        {
+          "type": "precedes",
+          "from": "e4",
+          "to": "e5"
+        },
+        {
+          "type": "precedes",
+          "from": "e5",
+          "to": "e6"
+        },
+        {
+          "type": "precedes",
+          "from": "e6",
+          "to": "e7"
+        },
+        {
+          "type": "precedes",
+          "from": "e7",
+          "to": "e8"
+        },
+        {
+          "type": "precedes",
+          "from": "e8",
+          "to": "e9"
+        }
+      ]
+    }
+  }
+}
