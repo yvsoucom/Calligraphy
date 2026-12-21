@@ -834,3 +834,53 @@ The composite sequence-plus-symbol format is accepted as a useful **display/diag
 
 ### Scope and status
 This entry records the design discussion only. No production schema, score instance, symbol registry, Layer-3 resolver, renderer, tests or generated IDs were changed. All changes target `research/three-layer-agi`; `master` remains untouched.
+
+## 2026-12-22 — Specify CWSR Event Identity and Symbol References for Layer 3
+
+**Record type:** Detailed identifier/reference design specification; production implementation pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user approved incorporating the four-part event identity model into the unified CWSR schema design, including ID generation, revision stability and Layer-3 resolution.
+
+### Repository inspection
+Inspected the current canonical `cwsr-score.schema.json`, unified-schema review and migration map, symbol-domain inventory, Li Bai machine score and Layer-1 PDF renderer.
+
+Relevant existing facts:
+- The canonical schema's `stroke` definition requires `sequence_index` and `notation_symbols`, but does not explicitly declare `stroke_id`.
+- The Li Bai score already supplies stroke occurrence IDs such as `char_01_s1`, a `sequence_index`, and a `notation_symbols[]` array. Character occurrences also have `event_id` values such as `char_01`.
+- One stroke can carry multiple current notation IDs; for example, the generic stroke marker and an epistemic/status marker can appear together. Therefore, a one-symbol-per-event assumption would not preserve current semantics.
+- The renderer traverses the nested score hierarchy and builds a render event stream, but it does not yet provide the proposed stable event identity and typed symbol-use resolution contract.
+
+### Design specification created
+Created `layer2_notation/notation_system/ontology/CWSR_EVENT_IDENTITY_AND_SYMBOL_REFERENCE_SPEC.md`.
+
+The proposed model separates:
+1. `event_id`: stable identity of a particular score occurrence.
+2. `event_type`: typed kind of record, not a symbol ID.
+3. `sequence_index`: current ordinal within a defined local ordering scope.
+4. `symbol_uses[]`: zero or more explicit reusable symbol references, each with a role.
+5. Generated `display_id`: optional readable composite such as `stroke-0001-cwsr.work.stroke.start`.
+6. Hierarchical parent/location: supplied by nesting or a derived path; not used as immutable identity.
+
+### Key decisions and safeguards
+- Keep occurrence identity independent of sequence number, hierarchy path, glyph and symbol ID. Reordering or moving an event must not silently change its identity.
+- Use a generated composite label for readability, not as the persistent key for references, generated artifacts or RSL feedback.
+- Use `symbol_uses[]` rather than assuming one `symbol_ref`, because existing score events may carry multiple symbol-like annotations. Final role vocabulary remains subject to symbol audit.
+- Permit structural/container/metadata events that do not require a glyph-bearing symbol.
+- Treat the current `stroke_id` as a legacy occurrence identifier to normalize into canonical `event_id`; retain compatibility reads during migration.
+- Migrate legacy `notation_symbols[]` only through explicit classification and alias rules. Status/epistemic markers and structural delimiters may need typed metadata/event structure rather than symbol-registry entries.
+- Scope event identity by `score_id`; require event IDs to be unique across the complete score document.
+- Keep `sequence_index` ordinal and local to a declared parent/sibling scope; do not use lexicographic ID sorting as ordering.
+- Layer 3 resolves each symbol reference against the score's declared registry version, checks domain ownership and event compatibility, and preserves `(score_id, event_id)` through SVG metadata, diagnostics and RSL feedback.
+- Any lookup table is generated from the score and versioned registry, never maintained as an independent source of truth.
+
+### Migration-map update
+Updated `layer2_notation/notation_system/ontology/CWSR_UNIFIED_SCORE_SCHEMA_MIGRATION_MAP.md` with a link and concise summary of the event identity/symbol-use contract.
+
+### Commits
+- Created the detailed specification: `4e3da51f72733f6afebad8611878306c846f141e`.
+- Updated the unified-schema migration map: `2d4a55e55cdf1d6cc53cd21e899f7fb0f64c0766`.
+
+### Scope and status
+This is a design/documentation step, not production implementation. No production JSON Schema, symbol registry, Li Bai score instance, renderer, Layer-3 resolver, PDF or test was changed. No validation/test pass is claimed. The next gates are to finish symbol classification, approve event/symbol-use semantics and versioning, then implement schema plus semantic validation and Layer-3 resolution together. All changes target `research/three-layer-agi`; `master` remains untouched.
