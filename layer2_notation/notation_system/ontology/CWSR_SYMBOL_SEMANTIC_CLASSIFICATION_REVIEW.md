@@ -103,14 +103,14 @@ Confidence refers to the proposed semantic owner/disposition, not to the validit
 
 | Disposition | Count | Treatment |
 |---|---:|---|
-| Retain as WORK candidates | 19 | Assign one WORK owner after approval; canonical IDs listed above. |
-| Retain as RHYTHM candidates | 12 | Assign one RHYTHM owner after approval; canonical IDs listed above. |
-| Retain as PERFORMANCE candidates | 11 | Assign one PERFORMANCE owner after approval; canonical IDs listed above. |
-| Move out of symbol registry | 11 | Represent as hierarchy/container structure, event type or epistemic/verification metadata. |
+| Retain as WORK candidates | 18 | Assign one WORK owner after approval; canonical IDs listed above. |
+| Retain as RHYTHM candidates | 10 | Assign one RHYTHM owner after approval; canonical IDs listed above. |
+| Retain as PERFORMANCE candidates | 13 | Assign one PERFORMANCE owner after approval; canonical IDs listed above. |
+| Move out of symbol registry | 12 | Represent as hierarchy/container structure, event type or epistemic/verification metadata. |
 | Refine/split before ownership | 6 | Do not assign canonical IDs until meaning is narrowed or split. |
 | **Total** | **59** | Every current registry entry reviewed. |
 
-The 11 PERFORMANCE candidates include `focus`, `expression_peak`, and four dynamic levels. The 19 WORK candidates include work segmentation and character/component structure. Counts are a review tally, not a registry migration operation.
+The 13 PERFORMANCE candidates include `focus`, `expression_peak`, and four dynamic levels. The 18 WORK candidates include work segmentation and character/component structure. Counts are a review tally, not a registry migration operation.
 
 ## 5. Specific treatment of the 6 concepts requiring refinement
 
@@ -187,24 +187,22 @@ Do not change the score's version field merely to make it match the latest file.
 
 Subject to approval and refinement, the following candidates are ready for canonical ID migration:
 
-### WORK candidates (19)
-`line_boundary`, `section_boundary`, `center_axis`, `balance`, `proportion`, `white_space`, `density`, `alignment`, `contrast`, `cluster`, `spread`, `compress`, `visual_flow`, `components`, `left_right`, `top_bottom`, `single_component`, `semi_surrounding`, plus any refined WORK-specific concept resulting from `continuity`, `transition`, `echo` or `variation` only after separate approval. (The strict count of 19 above excludes these unresolved candidates.)
+### WORK candidates (18)
+`line_boundary`, `section_boundary`, `center_axis`, `balance`, `proportion`, `white_space`, `density`, `alignment`, `contrast`, `cluster`, `spread`, `compress`, `visual_flow`, `components`, `left_right`, `top_bottom`, `single_component`, `semi_surrounding`.
 
-### RHYTHM candidates (12)
-`accent`, `beat`, `short_pause`, `long_pause`, `accelerate`, `decelerate`, `cadence`, `suspension`, `tempo_mark`, `beat_count`, plus `sustain` and/or `release` only after narrowing their meaning.
+### RHYTHM candidates (10)
+`accent`, `beat`, `short_pause`, `long_pause`, `accelerate`, `decelerate`, `cadence`, `suspension`, `tempo_mark`, `beat_count`.
 
-### PERFORMANCE candidates (11)
-`lift`, `press`, `brush_turn`, `brush_gesture`, `ink_wet`, `ink_dry`, `ink_flying_white`, `focus`, `expression_peak`, `dynamic_p`, `dynamic_mp`, `dynamic_mf`, `dynamic_f`. (This explicit list contains 13 entries; the summary count of 11 is therefore not correct and is corrected below.)
+### PERFORMANCE candidates (13)
+`lift`, `press`, `focus`, `brush_turn`, `brush_gesture`, `ink_wet`, `ink_dry`, `ink_flying_white`, `expression_peak`, `dynamic_p`, `dynamic_mp`, `dynamic_mf`, `dynamic_f`.
 
-**Count correction:** The detailed rows identify 13 PERFORMANCE candidates, not 11. Therefore the correct tally is:
-- WORK candidates: 19
-- RHYTHM candidates: 12
-- PERFORMANCE candidates: 13
-- MOVE OUT: 11
-- REFINE: 6
-- **Total: 61**, which exceeds the 59 registry entries because the candidate lists above include unresolved concepts in the domain candidate sections and the tally was inconsistent.
+### Move out of registry (12)
+`group_open`, `group_close`, `page_open`, `page_close`, `character_open`, `character_close`, `line_open`, `line_close`, `stroke_event`, `unspecified`, `unknown`, `unverified`.
 
-To avoid carrying an invalid tally, the authoritative count must be recomputed directly from the 59-row table before implementation. The row-level classifications, not the provisional summary, are the primary audit record.
+### Refine before canonicalization (6)
+`continuity`, `sustain`, `transition`, `echo`, `variation`, `release`.
+
+**Tally check:** 18 + 10 + 13 + 12 + 6 = 59. This row-based tally matches the 59 entries in the audited registry. No unresolved concept is counted as a ready-to-migrate canonical symbol.
 
 ## 10. Migration and validation requirements
 
