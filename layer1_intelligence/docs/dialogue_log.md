@@ -138,3 +138,47 @@ Generated and verified in the repository tree:
 - Tests: `217f1a4`
 - CI PDF generation and concurrency/rebase hardening: `70c4e21`, `4552148`, `2f12b69`, `2b80524`
 - Generated PDFs: `3cd5061`
+
+
+## 2026-12-22 — CWSR Human Scores: Beautiful Semantic Symbols and PDF Legend
+
+**Record type:** New human-score notation design requirement; implementation pending  
+**Branch:** `research/three-layer-agi`
+
+### User requirement
+The user specified that human scores should use beautiful symbols to represent meanings, in a way broadly comparable to musical scores, and that the meanings of those symbols should be added to the human-score PDF. The user requested that this discussion be saved.
+
+### Agreed design direction
+- Human-readable CWSR scores should develop a coherent visual symbolic notation language. Symbols should communicate meaning at a glance, not serve as decoration.
+- The visual language should be inspired by the clarity and compactness of musical notation, while remaining a CWSR-specific notation grammar rather than forcing calligraphy into a musical staff.
+- Candidate symbol families include rhythm/duration, rests and spacing, accent/emphasis, continuity/cadence, expressive gesture/direction, character structure/components, and evidence/provenance status.
+- The exact glyph inventory is not finalized. Each glyph must have one documented meaning, and its use must be consistent across page overview, multi-character line score and character-detail view.
+
+### Machine/PDF relationship
+- Machine-readable JSON remains authoritative and stores stable semantic symbol IDs/codes and values, not merely font glyphs.
+- A versioned symbol registry maps each semantic code to its glyph/vector, name, definition, scope, allowed values and rendering guidance.
+- The PDF compiler renders the glyphs from the semantic annotations.
+- Every PDF should include a Symbol Legend / Notation Key showing each glyph, its ID/name, plain-language meaning, applicable scope and a short example.
+- Symbols should appear close to the event or character they qualify. Less familiar symbols should retain text labels or explanations in the detailed view.
+- Symbols must be legible in grayscale and ordinary print; meaning must not depend on color alone. Missing-font glyphs require a reliable vector or textual fallback.
+
+### Semantic safeguards
+- Do not render a symbol unless its meaning is present in the score or explicitly derived under documented schema rules.
+- Distinguish unspecified, unknown and not-applicable states; do not imply a value where none exists.
+- Make parent/child scope and inheritance visually clear.
+- Keep Layer-2 expressive intention distinct from Layer-3 physical realization. A Layer-2 gesture symbol does not claim a measured stroke trajectory or geometry.
+- Record symbol-registry and renderer versions with generated-document metadata.
+
+### Follow-up work (not performed in this discussion)
+1. Design and review the first version of the CWSR symbol registry.
+2. Define JSON fields and scope/inheritance rules for symbol annotations.
+3. Implement symbol glyph rendering and automatic PDF legend generation.
+4. Integrate symbols into all three PDF views.
+5. Add tests for mappings, scope, unknown/missing values, grayscale legibility, font coverage and legend completeness.
+6. Regenerate and visually inspect the Li Bai and Shu Dao PDFs.
+
+### Repository changes
+- Updated `layer1_intelligence/notation_authoring/rendering/pdf/HUMAN_SCORE_LAYOUT_SPEC.md` with Section 9, “Visual symbolic notation language”.
+- Appended this discussion to `layer1_intelligence/docs/dialogue_log.md`.
+- This is a design/specification update only. Existing PDFs, score JSON files, renderer code and tests have not been changed.
+- Changes are on `research/three-layer-agi`; `master` remains untouched.
