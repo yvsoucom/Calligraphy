@@ -198,4 +198,19 @@ The actual glyphs and their semantics must be reviewed and fixed in a dedicated 
 5. Add tests for semantic-to-glyph mapping, scope, missing/unknown values, grayscale legibility, font coverage and PDF legend completeness.
 6. Regenerate the Li Bai and Shu Dao example PDFs and inspect the visual result.
 
-**Status:** Design requirement recorded; glyph inventory, JSON schema and renderer integration are follow-up work. Existing PDFs have not yet been updated with the new symbol system.
+**Status:** Registry v0.4.0 and PDF symbol/legend integration implemented on 2026-12-22; CI validation and regenerated example PDFs are tracked in the dialogue log.
+
+
+## 10. Initial registry and renderer implementation (2026-12-22)
+
+The initial registry is maintained at `layer2_notation/notation_system/taxonomy/symbols.json`, version **0.4.0** (draft for review), with 59 stable semantic IDs. Each entry now includes an example and rendering hint in addition to glyph, category, bilingual meaning and scope. Glyph collisions in the initial set were removed so each registered semantic ID has a distinct glyph in this registry version.
+
+The PDF renderer now:
+- Loads the registry as a required input and uses semantic IDs as the lookup key.
+- Places explicitly authored page, line and character symbols inline in the corresponding PDF views.
+- Adds a registry-backed Symbol Legend / Notation Key section to each PDF, including glyph, ID, Chinese and English meaning, scope and an example.
+- Paginates the legend when required and falls back to a readable ID label if a glyph is not covered by the installed symbol font.
+- Records the registry version in PDF subject metadata.
+- Uses coverage-aware mixed-font rendering for CJK, Latin and notation glyphs.
+
+Tests validate registry ID/glyph uniqueness, presence of meanings/scopes/examples, explicit-ID-only glyph resolution, legend symbol collection and PDF generation. CI must still be used to confirm the complete workflow and generated artifacts after these changes.
