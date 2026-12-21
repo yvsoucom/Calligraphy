@@ -650,3 +650,29 @@ The current canonical schema's symbol-ID regular expression, `^[a-z][a-z0-9_]*$`
 - No schema, registry, score instance, renderer, PDF, test or workflow was changed.
 - No implementation or test success is claimed by this documentation-only step.
 - All changes are on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Confirm Domain-Specific and Globally Unique CWSR Symbol IDs
+
+**Record type:** User-confirmed identifier policy and initial repository audit  
+**Branch:** `research/three-layer-agi`
+
+### User confirmation
+The user explicitly confirmed that CWSR symbol IDs must be domain-specific and unique. Canonical symbol IDs will use the owning domain prefix (`cwsr.work.*`, `cwsr.rhythm.*`, or `cwsr.performance.*`) and must be globally unique across the registry. Symbol IDs identify reusable notation concepts; score-local occurrences have separate unique instance IDs.
+
+### Inventory performed
+Audited the current symbol registry, Li Bai machine score, three 0.3.0-draft performance scenarios, CWSR PDF renderer and relevant tests.
+
+### Findings
+- Current registry contains 59 short unqualified IDs and no duplicate IDs, but has no canonical single-domain ownership field. Its current category values include mixed-domain labels, so category cannot be mechanically treated as ownership.
+- The Li Bai machine score has 20 distinct symbol references (580 occurrences); two references, `sequence_cross_checked` and `stroke_subtype_pending`, are absent from the current registry.
+- The Li Bai score declares symbol registry version 0.3.3, while the inspected registry file declares 0.4.0; this mismatch needs explanation before metadata changes.
+- The renderer resolves exact IDs, generates structural delimiter IDs and retains six legacy token mappings. It currently has no domain ownership validation.
+- The canonical schema's existing symbol-ID pattern rejects dotted domain-prefixed IDs.
+- The three separate 0.3.0-draft scenario files do not currently contain symbol references.
+
+### Repository documentation
+Created `layer2_notation/notation_system/ontology/CWSR_SYMBOL_ID_DOMAIN_INVENTORY.md` with the inventory, provisional ownership grouping, unresolved reference/version issues and coordinated migration requirements. Appended this record to `layer1_intelligence/docs/dialogue_log.md`.
+
+### Scope boundary
+This is documentation and inventory only. No registry IDs, schema, score instances, renderer, PDFs, tests or workflows were changed. Provisional ownership groupings are not approved final mappings. All changes are on `research/three-layer-agi`; `master` remains untouched.
