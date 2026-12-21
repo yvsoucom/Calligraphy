@@ -337,3 +337,35 @@ The user's supplied test output is the baseline failure report. The corrections 
 
 ### Boundaries
 No glyph registry, renderer, score output, PDFs, or `master` branch changes are intended. All repository writes target `research/three-layer-agi`.
+
+
+
+## 2026-12-22 — CWSR Schema Design Review: IDs, Time Domains, and Performance Phases
+
+**Record type:** Schema architecture review and recommendations for a future 0.3.0-draft; no schema migration performed  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user approved reviewing the remaining schema design questions—global identifier namespaces, clock/time-domain semantics, and dedicated phase entities—before renderer integration, and asked that the discussion be saved.
+
+### Review performed
+Reviewed the current Draft 2020-12 CWSR scenario schema 0.2.0-draft, all three machine-readable scenario examples, the conformance test, the scenario README, and the performance ontology/event vocabulary. The current examples use short IDs scoped by document and entity type; event timing currently uses sequence indices, with a single illustrative duration and no absolute timestamps or media clock; no dedicated phase collection exists.
+
+### Decisions recommended
+1. **Identifiers:** retain document-local, entity-type-scoped IDs. Require uniqueness within each target collection and validate typed references against the correct collection. Do not require global uniqueness across documents. Any future cross-document reference should include document identity and target entity type/ID.
+2. **Time:** define `sequence_index` as ordinal ordering only. A future revision should declare a time basis such as `sequence_only`, `elapsed`, `absolute`, or `media_synchronized`. Require explicit units/origin or timestamp standard/time zone/media reference as appropriate. Preserve uncertainty, epistemic status and provenance. BPM remains optional for music synchronization, not a universal clock. Do not give the current free-form `start`/`end` strings implicit semantics.
+3. **Phases:** introduce optional first-class phase entities in a future revision, with stable local IDs and event references (proposed `phase_refs`). Keep phase membership distinct from `event_scope`, lifecycle events and temporal relations. Do not require phases or impose a universal phase sequence; allow context-dependent and potentially overlapping phases.
+
+### Repository documentation updated
+- Created `layer2_notation/notation_system/ontology/CWSR_SCHEMA_DESIGN_REVIEW.md` with rationale, proposed semantics, migration cautions and a future test plan.
+- Added a cross-reference to the review in the performance ontology and event vocabulary.
+- Updated the performance-scenario README to point to the review.
+
+### Validation status and boundaries
+- The current 0.2.0-draft schema, scenario examples, and tests were not changed in this design-review update.
+- The preceding GitHub Actions run 703 completed successfully: all 93 repository tests passed, including all four CWSR scenario tests. This validates 0.2.0-draft, not the proposed future semantics.
+- No renderer integration, glyph registry update, score/PDF change, or schema migration was performed.
+- All changes target `research/three-layer-agi`; `master` remains untouched.
+
+### Next step
+If these recommendations are accepted, design a coordinated 0.3.0-draft migration: update schema and examples, add tests for typed/local IDs, time bases and clock-domain consistency, optional/overlapping phases, and provenance; only then integrate the renderer.
