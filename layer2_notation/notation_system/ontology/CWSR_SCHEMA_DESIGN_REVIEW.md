@@ -118,3 +118,21 @@ Do not integrate the renderer against provisional timestamp or phase semantics. 
 The existing GitHub Actions run for the 0.2.0-draft correction commit completed successfully: all 93 repository tests passed, including all four CWSR scenario conformance tests. That result validates the current 0.2.0-draft contract and repository suite; it does not validate the proposed 0.3.0-draft design in this note.
 
 No schema, scenario JSON, glyph registry, renderer, score output, PDF, or test code is changed by this design review. All documentation updates target `research/three-layer-agi`; `master` remains untouched.
+
+
+## 6. Coordinated 0.3.0-draft migration (2026-12-22)
+
+The recommendations above have been carried into a coordinated 0.3.0-draft example-family contract. The 0.2.0 schema remains available as a historical version; the three current examples and focused tests now target 0.3.0-draft.
+
+### Implemented contract
+
+- IDs remain document-local and entity-type-scoped. Tests require uniqueness within work, page, line, character, actor, event, rhythm and phase collections; typed references resolve only against their intended collection.
+- Each performance declares one `time_model`: `sequence_only`, `elapsed`, `absolute`, or `media_synchronized`. Elapsed models declare unit and origin; absolute models declare RFC 3339 and explicit-offset policy; media-synchronized models declare media reference and timeline unit. Tests reject clock-domain mixing and verify all four model shapes.
+- Optional phase entities carry local ID, label, epistemic status and provenance. Events use `phase_refs`; multi-phase membership is allowed and tested. No universal phase sequence is prescribed.
+- The quiet-studio and contextual-presentation examples remain sequence-only. The large-format live example declares elapsed seconds from a session-start origin to preserve its illustrative three-second pause, and demonstrates overlapping writing/audience-engagement phase membership.
+
+### Interpretation and limitations
+
+All examples remain synthetic fixtures. The elapsed pause is illustrative, not an observed measurement. The absolute and media-synchronized models are schema-supported and covered by synthetic conformance tests, but are not asserted by the three scenario records. Phase membership is a grouping relation; it does not establish precise phase boundaries or temporal overlap intervals. The test suite enforces semantic compatibility that JSON Schema alone cannot conveniently express across sibling objects.
+
+Renderer integration, glyph registry changes, score/PDF changes and practitioner review remain deferred. The 0.2.0 schema and earlier CI result do not validate this 0.3.0-draft revision.
