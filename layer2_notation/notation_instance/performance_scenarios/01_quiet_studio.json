@@ -1,8 +1,7 @@
 {
-  "cwsr_example_version": "0.1.0-draft",
+  "cwsr_example_version": "0.2.0-draft",
   "example_id": "scenario-quiet-studio-01",
   "title": "Quiet traditional studio writing",
-  "status": "synthetic_design_example",
   "disclaimer": "Illustrative invented scenario for semantic/schema review; not a historical record, practitioner protocol, or claim about a named tradition.",
   "notation_domains": {
     "work": {
@@ -41,22 +40,36 @@
       "work_rhythm": [
         {
           "rhythm_id": "work-group-1",
-          "kind": "intended_grouping",
           "applies_to": [
             "char-1",
             "char-2",
             "char-3"
           ],
           "value": "one continuous group",
-          "epistemic_status": "authored_intention"
+          "epistemic_status": "synthetic_fixture",
+          "rhythm_type": "intended_grouping",
+          "value_status": "specified",
+          "provenance": [
+            {
+              "source_type": "synthetic_fixture",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
         }
       ],
       "performance_rhythm": [
         {
           "rhythm_id": "session-timing-unknown",
-          "kind": "performance_timing",
           "value_status": "unspecified",
-          "reason": "No measured or observed timing is supplied."
+          "reason": "No measured or observed timing is supplied.",
+          "rhythm_type": "performance_timing",
+          "epistemic_status": "synthetic_fixture",
+          "provenance": [
+            {
+              "source_type": "synthetic_fixture",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
         }
       ]
     },
@@ -78,29 +91,28 @@
         {
           "event_id": "e1",
           "event_type": "cwsr.perf.session.begin",
-          "scope": "session",
           "temporal": {
             "sequence_index": 1
           },
-          "epistemic_status": "authored_intention",
+          "epistemic_status": "synthetic_fixture",
           "provenance": [
             {
-              "kind": "illustrative_assumption",
+              "source_type": "synthetic_fixture",
               "source_id": "synthetic-example-authoring"
             }
-          ]
+          ],
+          "event_scope": "session"
         },
         {
           "event_id": "e2",
           "event_type": "cwsr.perf.prepare.materials",
-          "scope": "session",
           "temporal": {
             "sequence_index": 2
           },
-          "epistemic_status": "authored_intention",
+          "epistemic_status": "synthetic_fixture",
           "provenance": [
             {
-              "kind": "illustrative_assumption",
+              "source_type": "synthetic_fixture",
               "source_id": "synthetic-example-authoring"
             }
           ],
@@ -108,131 +120,135 @@
             "ink",
             "paper",
             "brush"
-          ]
+          ],
+          "event_scope": "session"
         },
         {
           "event_id": "e3",
           "event_type": "cwsr.perf.take.position",
-          "scope": "session",
           "temporal": {
             "sequence_index": 3
           },
-          "epistemic_status": "authored_intention",
+          "epistemic_status": "synthetic_fixture",
           "provenance": [
             {
-              "kind": "illustrative_assumption",
+              "source_type": "synthetic_fixture",
               "source_id": "synthetic-example-authoring"
             }
-          ]
+          ],
+          "event_scope": "session"
         },
         {
           "event_id": "e4",
           "event_type": "cwsr.perf.writing.begin",
-          "scope": "work",
           "temporal": {
             "sequence_index": 4
           },
-          "epistemic_status": "authored_intention",
+          "epistemic_status": "synthetic_fixture",
           "provenance": [
             {
-              "kind": "illustrative_assumption",
+              "source_type": "synthetic_fixture",
               "source_id": "synthetic-example-authoring"
             }
           ],
           "score_associations": [
             {
-              "type": "work",
-              "ref": "work-example-01"
+              "ref": "work-example-01",
+              "association_type": "work"
             }
-          ]
+          ],
+          "event_scope": "work"
         },
         {
           "event_id": "e5",
           "event_type": "cwsr.perf.inspect",
-          "scope": "inter_element",
           "temporal": {
             "sequence_index": 5
           },
-          "epistemic_status": "authored_intention",
+          "epistemic_status": "synthetic_fixture",
           "provenance": [
             {
-              "kind": "illustrative_assumption",
+              "source_type": "synthetic_fixture",
               "source_id": "synthetic-example-authoring"
             }
           ],
           "score_associations": [
             {
-              "type": "between_characters",
               "refs": [
                 "char-2",
                 "char-3"
-              ]
+              ],
+              "association_type": "inter_element"
             }
-          ]
+          ],
+          "event_scope": "inter_element",
+          "actor_ref": "performer-1"
         },
         {
           "event_id": "e6",
           "event_type": "cwsr.perf.writing.complete",
-          "scope": "work",
           "temporal": {
             "sequence_index": 6
           },
-          "epistemic_status": "authored_intention",
+          "epistemic_status": "synthetic_fixture",
           "provenance": [
             {
-              "kind": "illustrative_assumption",
+              "source_type": "synthetic_fixture",
               "source_id": "synthetic-example-authoring"
             }
-          ]
+          ],
+          "event_scope": "work",
+          "actor_ref": "performer-1"
         },
         {
           "event_id": "e7",
           "event_type": "cwsr.perf.session.complete",
-          "scope": "session",
           "temporal": {
             "sequence_index": 7
           },
-          "epistemic_status": "authored_intention",
+          "epistemic_status": "synthetic_fixture",
           "provenance": [
             {
-              "kind": "illustrative_assumption",
+              "source_type": "synthetic_fixture",
               "source_id": "synthetic-example-authoring"
             }
-          ]
+          ],
+          "event_scope": "session"
         }
       ],
       "relations": [
         {
-          "type": "precedes",
-          "from": "e1",
-          "to": "e2"
+          "relation_type": "precedes",
+          "from_event": "e1",
+          "to_event": "e2"
         },
         {
-          "type": "precedes",
-          "from": "e2",
-          "to": "e3"
+          "relation_type": "precedes",
+          "from_event": "e2",
+          "to_event": "e3"
         },
         {
-          "type": "precedes",
-          "from": "e3",
-          "to": "e4"
+          "relation_type": "precedes",
+          "from_event": "e3",
+          "to_event": "e4"
         },
         {
-          "type": "precedes",
-          "from": "e4",
-          "to": "e5"
+          "relation_type": "precedes",
+          "from_event": "e4",
+          "to_event": "e5"
         },
         {
-          "type": "precedes",
-          "from": "e5",
-          "to": "e6"
+          "relation_type": "precedes",
+          "from_event": "e5",
+          "to_event": "e6"
         },
         {
-          "type": "precedes",
-          "from": "e6",
-          "to": "e7"
+          "relation_type": "precedes",
+          "from_event": "e6",
+          "to_event": "e7"
         }
       ]
     }
-  }
+  },
+  "record_status": "synthetic_design_example"
 }
