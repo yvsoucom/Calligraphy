@@ -306,3 +306,34 @@ After the CI run is checked, review the schema against future examples and decid
 A consistency pass over the upgraded examples found that the quiet-studio example uses `performance_timing` to explicitly record unspecified performance timing. This value was added to the schema's rhythm-type enumeration. The schema now also gives `context.practice_context` a defined object shape and a controlled `normative_status` vocabulary, rather than leaving all context metadata unconstrained. The conformance test now checks synthetic provenance for rhythm records as well as performance events.
 
 The existing workflow file `.github/workflows/layer1-tests.yml` already installs `jsonschema` and runs the complete unittest suite, so no workflow modification was needed. The GitHub Actions run lookup returned no run for the API-created commits at the time of this record. Therefore the tests are committed but **not yet reported as executed/passed**.
+
+
+
+## 2026-12-22 — CWSR Scenario Conformance Fixes After Local Test Run
+
+**Record type:** Corrective schema/example/test update; automated rerun pending  
+**Branch:** `research/three-layer-agi`
+
+### User request and test evidence
+The user reported running `python -m unittest discover -s tests -p "test_cwsr_performance_scenarios.py" -v`. The run exposed three contract mismatches:
+- `01_quiet_studio.json` used singular `score_associations[].ref`, while the schema and test require `refs`.
+- `03_contextual_presentation.json` used `illustrative_assumption` for `practice_context.source_status`, which was not in that enum.
+- Two contextual events used `context_ref`, which the event schema rejected.
+
+The user asked for the corrections, testing, and preservation of this discussion.
+
+### Corrections applied
+1. Changed the quiet-studio work association from `ref` to the canonical `refs` array; retained the referenced work ID.
+2. Added `illustrative_assumption` to the `practice_context.source_status` vocabulary, with a description limiting its meaning to an invented contextual premise. It is not an event epistemic status and does not claim historical observation.
+3. Added optional event property `context_ref` to the schema.
+4. Extended the reference-integrity test to resolve every event `context_ref` against `performance.context.practice_context.context_id`.
+5. Updated the scenario README and the CWSR ontology/event vocabulary documentation.
+
+### JSON Schema dialect clarification
+The schema declaration remains `https://json-schema.org/draft/2020-12/schema`. `2020-12` identifies the official JSON Schema dialect, not the date of this project's schema. The project schema remains versioned independently as `0.2.0-draft`.
+
+### Validation status
+The user's supplied test output is the baseline failure report. The corrections have been prepared for the `research/three-layer-agi` branch. A fresh focused test run and full unittest run must be obtained before reporting success; no passing result is assumed in this record.
+
+### Boundaries
+No glyph registry, renderer, score output, PDFs, or `master` branch changes are intended. All repository writes target `research/three-layer-agi`.
