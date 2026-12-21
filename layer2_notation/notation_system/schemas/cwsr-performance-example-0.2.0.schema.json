@@ -213,7 +213,8 @@
             "recurrence",
             "suspension",
             "generated_interval",
-            "other"
+            "other",
+            "performance_timing"
           ]
         },
         "applies_to": {
