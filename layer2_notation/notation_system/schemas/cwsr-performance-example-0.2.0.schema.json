@@ -345,7 +345,63 @@
         },
         "context": {
           "type": "object",
-          "additionalProperties": true
+          "additionalProperties": true,
+          "properties": {
+            "setting": {
+              "type": "string"
+            },
+            "audience": {
+              "type": "string"
+            },
+            "ceremony": {
+              "type": "string"
+            },
+            "music": {
+              "type": "string"
+            },
+            "practice_context": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "context_id",
+                "name",
+                "normative_status"
+              ],
+              "properties": {
+                "context_id": {
+                  "$ref": "#/$defs/id"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "normative_status": {
+                  "enum": [
+                    "prescribed",
+                    "customary",
+                    "optional",
+                    "locally_adopted",
+                    "contested",
+                    "unknown",
+                    "not_applicable"
+                  ]
+                },
+                "scope": {
+                  "type": "string"
+                },
+                "source_status": {
+                  "enum": [
+                    "authored_intention",
+                    "observed_documentation",
+                    "retrieved_source_knowledge",
+                    "inference",
+                    "synthetic_fixture",
+                    "unknown"
+                  ]
+                }
+              }
+            }
+          }
         },
         "participants": {
           "type": "array",
