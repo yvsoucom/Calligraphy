@@ -1259,3 +1259,47 @@ Access date: 2026-12-22. Sources were paraphrased; no third-party image/diagram 
 
 ### Next research phase
 Normalize the 32 Kaishu stroke forms against the selected 多宝塔碑 witness and authoritative stroke nomenclature; expand other scripts using image-aligned named exemplars; build the Kaishu character-study set only after rights and source coordinates are verified; separate visible ink appearance from physical performance causes; define a robust source-witness alignment record; then draft the global WORK inventory and explicit legacy aliases. The RHYTHM and PERFORMANCE expansions remain pending.
+
+
+## 2026-12-22 — Cross-Domain Brush Concepts and Layer-1 Taxonomy/Symbol Hierarchy
+
+**User instruction:** Clarify whether brush terms can belong to both WORK and PERFORMANCE, propose a hierarchical Layer-1 directory structure for taxonomy and symbols, and save this discussion.  
+**Branch:** `research/three-layer-agi`.
+
+### Domain clarification
+
+The user correctly observed that 藏锋、露锋、中锋、侧锋、回锋、出锋、提按 and 转锋 also have a WORK-side relevance. The resolution is **one semantic owner per definition, with explicit cross-domain links**, not duplicate symbol definitions.
+
+- PERFORMANCE owns the physical/embodied action or method: brush entry, orientation, return/exit, pressure modulation and turning.
+- WORK owns separately observable graphic features of the resulting written trace: stroke-start appearance, contour/edge, width/weight variation, terminal shape and directional transition, where supported by the actual witness.
+- A relation record links the PERFORMANCE action to a possible or evidenced WORK result (e.g. `may_produce_visible_result`, `observable_as`). It must not imply that a visible trace proves one unique physical action.
+- Ambiguous source labels must be split into distinct semantic records with preserved source wording, rather than overloading one canonical ID.
+- The same observation/process distinction applies to ink: visible 浓、淡、润、燥、枯、飞白 can be WORK appearance; ink loading/material handling and physical causes belong to PERFORMANCE unless evidence warrants a more precise distinction.
+
+### Layer-1 hierarchy proposal
+
+Created:
+`layer1_intelligence/notation_system_develop/CWSR_LAYER1_TAXONOMY_AND_SYMBOL_HIERARCHY.md`
+
+The document proposes a semantic directory hierarchy under `layer1_intelligence/notation_system_develop/taxonomy/`, with shared taxonomy/relation/alias/review areas and separate CWSR domain trees for WORK, RHYTHM and PERFORMANCE. Each domain contains concept/symbol definitions and domain-specific subtypes; cross-domain relations live in one shared location.
+
+It also distinguishes taxonomy (classification and relationships), concept records (meaning and evidence), reusable symbol definitions (stable token semantics and syntax), notation occurrences (specific uses in Layer-2 score instances), and cross-domain relations (links between distinct concepts).
+
+### Layer boundary safeguard
+
+Layer 1 is the research, knowledge-engineering and notation-authoring source. Layer 2 remains the home of released/versioned normative notation-system specifications, canonical production registries and concrete notation instances. Approved Layer-1 research definitions are released to Layer 2 through a versioned, traceable process; do not maintain two competing production registries.
+
+### Commit and status
+
+Architecture proposal commit:
+`ae994198419d1527b5e7b19d1fca8ea6ed2e5b93`.
+
+This is documentation-only. The proposed directories have not been created, no existing files were moved, and no production registry, symbol ID, score, schema, renderer or validator was changed. The existing WORK/PERFORMANCE candidate classification remains provisional pending witness-level evidence and full inventory review. The master branch remains untouched.
+
+### Next steps
+
+1. Review/approve the proposed hierarchy and Layer-1/Layer-2 boundary.
+2. Audit existing Layer-1 knowledge and Layer-2 taxonomy files before creating directories or moving files.
+3. Define the cross-domain relation schema and semantic ownership rules.
+4. Map each existing candidate record to one owner, related facets, evidence status and legacy alias.
+5. Complete all three domain inventories before any production registry migration.
