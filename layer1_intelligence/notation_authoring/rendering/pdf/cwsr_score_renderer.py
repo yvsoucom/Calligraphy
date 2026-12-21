@@ -720,7 +720,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
     pdf = canvas.Canvas(str(output_path), pagesize=page_size)
     pdf.setTitle(f"{title} — CWSR human score {metadata['score_version']}")
     pdf.setAuthor("Lican Huang")
-    pdf.setSubject("CWSR page overview, line score and character detail")
+    pdf.setSubject(f"CWSR page overview, line score, character detail and symbol registry {registry_payload.get('registry_version', 'unknown')}")
 
     margin = 34
     bottom = 38
@@ -826,7 +826,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
                     y -= 64
                     x = margin + 10
                 pdf.setStrokeColor(colors.lightgrey)
-                pdf.roundRect(x, y - 7, 72, 48, 3, stroke=1, fill=0)
+                pdf.roundRect(x, y - 20, 72, 61, 3, stroke=1, fill=0)
                 text(x + 7, y + 20, char["glyph"], 17)
                 text(x + 5, y + 7, f"R: {_first(char, '_rhythm', 'rhythm', default='unspecified')}", 5)
                 text(x + 5, y - 1, f"P: {_first(char, '_performance', 'performance', default='unspecified')}", 5)
@@ -918,12 +918,13 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
             rendered_glyph = glyph if glyph_ok else f"[{symbol_id}]"
             _draw_mixed_text(pdf, x, row_y, rendered_glyph, 13, pdfmetrics)
             meaning = item.get("meaning_en", item.get("meaning_zh", ""))
+            meaning_zh = item.get("meaning_zh", "")
             scope = ", ".join(item.get("scope", []))
-            description = f"{symbol_id} — {meaning} [{scope}]"
-            _draw_mixed_text(pdf, x + 38, row_y + 1, description[:86], 6.2, pdfmetrics)
+            description = f"{symbol_id} — {meaning_zh} / {meaning} [{scope}]"
+            _draw_mixed_text(pdf, x + 38, row_y + 1, description[:104], 5.8, pdfmetrics)
             example = item.get("example", "")
             if example:
-                _draw_mixed_text(pdf, x + 38, row_y - 7, f"Example: {example}"[:86], 5.2, pdfmetrics)
+                _draw_mixed_text(pdf, x + 38, row_y - 7, f"Example: {example}"[:104], 4.8, pdfmetrics)
         pdf.showPage()
     pdf.save()
     return output_path
