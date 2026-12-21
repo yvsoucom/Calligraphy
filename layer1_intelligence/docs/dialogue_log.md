@@ -990,3 +990,38 @@ After those review artifacts are complete and approved, implement the canonical 
 This entry records the user's architectural requirement and the implementation gate. It does not claim that the six concepts or 12 move-outs have received final semantic approval, and it does not authorize guessing the identities or inventories of the other notation systems. Retrieve and inventory their actual source definitions before producing the complete cross-notation map. No production registry, schema, renderer, score or validator was changed as part of this documentation update.
 
 All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+## 2026-12-22 — Confirm the Three Coordinated Notation Domains: WORK, RHYTHM and PERFORMANCE
+
+**Record type:** User clarification and scope confirmation; complete taxonomy/registry implementation pending the established review and migration gates  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user corrected the previous interpretation: the three notation domains are **WORK, RHYTHM and PERFORMANCE**. They are not three subject areas such as calligraphy, music and painting/Chadō. The user asks whether all three taxonomies and their symbols can be implemented, and requests that this clarification be saved.
+
+### Scope confirmed
+The project must develop and implement complete, coherent taxonomies and symbol inventories for all three coordinated notation domains:
+
+1. **WORK** — symbols and semantic structures describing the authored work and its organization, including work-level composition, pages, lines, characters, ordering, layout and visual/compositional relationships.
+2. **RHYTHM** — symbols and semantic structures describing temporal organization, including duration, intervals, tempo, grouping, recurrence, accents, rests/suspensions and temporal relationships. It is a peer domain, not merely a subset of PERFORMANCE.
+3. **PERFORMANCE** — symbols and semantic structures describing a particular performance/session, including phases, actions, embodied movement, gestures, tool/material interaction, writing actions, expression, transitions and presentation.
+
+The three domains must work together while preserving distinct semantic ownership. WORK and PERFORMANCE may both reference RHYTHM; work-intended rhythm, performance-intended timing, observed timing and generated realization must remain distinguishable.
+
+### Implementation requirement
+The target is not a partial example or a list of representative glyphs. It is a complete, machine-usable taxonomy and symbol system for each domain, including:
+- canonical domain-prefixed IDs, stable definitions and semantic ownership;
+- glyph/display forms kept separate from canonical identity;
+- syntax, parameters, constraints, relationships and composition rules;
+- cross-domain references and explicit shared definitions only where meanings are genuinely identical;
+- aliases, legacy IDs and explicit migration/disposition rules;
+- renderer/display behavior and machine validation rules;
+- complete inventories, schemas, documentation and conformance/regression tests.
+
+### Execution order and safeguards
+Proceed by auditing the actual source material and existing registry entries for all three domains; completing the WORK/RHYTHM/PERFORMANCE inventories; resolving ambiguous concepts and proposed move-outs against their real score occurrences; preparing the complete legacy-ID map; and then implementing registry, schemas, renderers, validators and compatibility tests as a coordinated migration.
+
+Do not infer missing symbol definitions from domain names, invent a supposedly complete inventory from examples, silently reinterpret or discard legacy IDs, or partially migrate production scores. Preserve historical registry-version pins until an explicit, tested migration is approved.
+
+### Status
+This entry records the user's clarification and the full three-domain implementation scope. It does not claim that the inventories or implementation are complete. No production registry, schema, score, renderer or validator is changed by this dialogue-log update. All work remains on `research/three-layer-agi`; `master` remains untouched.
