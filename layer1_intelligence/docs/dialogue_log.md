@@ -1065,3 +1065,50 @@ A recursive branch-tree review and focused consumer inspection were completed af
 - The exact 580 count was computed only from arrays named `notation_symbols`; broad text matches in other files were not treated as semantic occurrences.
 
 The consumer audit is recorded in Section 12 of `CWSR_THREE_DOMAIN_TAXONOMY_BASELINE_AUDIT.md`. It remains an audit, not a production migration. The two missing IDs and their 168 score occurrences are preserved pending semantic disposition.
+
+
+## 2026-12-22 — Expand Domain-Specific Taxonomies and Migrate Legacy IDs
+
+**Record type:** User direction and research/implementation requirements; inventory expansion and migration pending  
+**Branch:** `research/three-layer-agi`
+
+### User's clarification and direction
+The user proposes that legacy symbol IDs should be migrated to **domain-specific, globally unique canonical IDs**, and that both the taxonomies and symbol inventories should be expanded substantially. The user explicitly encourages researching reliable external knowledge sources to enrich and improve the taxonomies.
+
+### Canonical identity and migration direction
+- Each reusable symbol must receive a stable canonical ID that identifies its owning domain: WORK, RHYTHM or PERFORMANCE. The proposed namespace pattern remains `cwsr.work.*`, `cwsr.rhythm.*` and `cwsr.performance.*`.
+- Canonical IDs must be globally unique across the combined registry; no two domain inventories may define the same canonical ID.
+- Legacy IDs must be migrated through an explicit old-ID → canonical-ID mapping, with aliases/deprecation metadata and documented dispositions for IDs that become typed structural metadata, event types or epistemic states rather than symbols.
+- Score occurrence IDs, entity IDs, glyphs/display strings and renderer tokens remain separate identity layers.
+- Update score schemas, notation manifests, renderers, validators, fixtures, tests and historical-version compatibility together. Do not perform a partial or silent migration.
+
+### Taxonomy and inventory expansion
+The target is a materially richer, evidence-based taxonomy and symbol inventory in all three domains, not merely renaming the current 59 entries.
+
+**WORK** expansion should include, among other relevant concepts:
+- stroke taxonomy and stroke realization distinctions across all five scripts: 楷书、行书、草书、隶书、篆书;
+- shared stroke families plus script-specific forms, variants, methods, entry/path/turning/ending/connection features;
+- a much broader character-component inventory, component identities, topology, containment/surrounding relations, ordering, composition patterns and script-dependent variants;
+- character, line, page and whole-work organization, layout and visual/compositional relations.
+
+**RHYTHM** expansion should cover a principled temporal vocabulary: duration, intervals, ordering versus elapsed time, pace/tempo, grouping, accent, pause/rest, suspension, recurrence, cadence, variation, synchronization and temporal relations, while distinguishing intended, observed and realized timing.
+
+**PERFORMANCE** expansion should cover sessions, phases, action/event types, embodied movement, gesture, tool/material interaction, writing/brush actions, pressure and ink interaction, expressive dynamics, transitions, presentation and contextual conditions. Keep reusable symbol definitions separate from event occurrences, actor/tool entities and Layer-3 geometry/trajectory.
+
+The inventories should also define cross-domain links and shared concepts only where semantics are genuinely identical; similar words with different domain meanings must be separate concepts.
+
+### External research and evidence policy
+The user authorizes external knowledge research to improve the taxonomies. Research should prioritize authoritative and citable sources, including specialist calligraphy references/catalogues and museum or collection documentation for script/stroke/component evidence; established music-theory or temporal-notation references where they inform general rhythm concepts; and scholarly/technical sources for movement, gesture and performance concepts.
+
+For every externally informed entry, preserve source title/creator/institution, stable URL or identifier, access/retrieval date, relevant page/section or object identifier, the claim supported, and license/reuse status where source material or images are reused. Distinguish source-attested facts from project-defined abstractions and provisional expert-review candidates. Do not copy protected catalogues or images wholesale; do not infer a universal taxonomy from one exemplar or one school/style.
+
+### Required workflow and safeguards
+1. Complete the source-occurrence audit and legacy-ID disposition map.
+2. Research and expand the WORK, RHYTHM and PERFORMANCE concept taxonomies, recording evidence and uncertainty.
+3. Produce reviewed domain inventories with definitions, parameters/value models, syntax, constraints, relations, display/rendering mappings and validation rules.
+4. Review shared definitions, domain ownership and the full migration map.
+5. Only after review, implement the new canonical registry/registries and coordinated schema, renderer, validator, score and compatibility-test migration.
+6. Run regression tests against current Li Bai, Shu Dao and performance-scenario instances; preserve old-version read compatibility or provide explicit versioned adapters.
+
+### Status
+This entry records the user's direction and research authorization. It does not claim that external research has been performed or that inventories are complete. No production symbol IDs, registries, scores, schemas, renderers or validators were changed by this discussion entry. Continue on `research/three-layer-agi`; leave `master` untouched.
