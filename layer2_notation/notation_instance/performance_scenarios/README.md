@@ -41,3 +41,8 @@ The test suite uses the repository's existing `jsonschema` CI dependency and che
 These are invented design fixtures, not recordings, practitioner protocols, or approved cultural practices. The schema is a draft contract for this example family, not yet a universal finalized CWSR score schema. Practitioner review and future compatibility review remain necessary.
 
 Do not use these examples to finalize glyphs or modify `symbols.json`.
+
+
+### Follow-up conformance corrections (2026-12-22)
+
+The quiet-studio writing-begin event now uses the schema-defined `refs` array for its score association. The contextual-presentation example retains `illustrative_assumption` as a distinct `practice_context.source_status`, rather than misclassifying it as event epistemic status. The schema explicitly permits that source-status value and defines `context_ref` on events. The reference-integrity test resolves every event `context_ref` against `performance.context.practice_context.context_id`. The JSON Schema dialect remains Draft 2020-12; this identifies the external specification, not the date of the CWSR schema.
