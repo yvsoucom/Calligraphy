@@ -153,8 +153,10 @@
           ],
           "score_associations": [
             {
-              "ref": "work-example-01",
-              "association_type": "work"
+              "association_type": "work",
+              "refs": [
+                "work-example-01"
+              ]
             }
           ],
           "event_scope": "work"
