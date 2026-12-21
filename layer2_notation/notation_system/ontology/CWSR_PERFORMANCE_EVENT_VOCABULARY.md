@@ -361,3 +361,10 @@ The 0.2.0-draft example contract uses document-local IDs resolved within typed e
 A sequence index is ordinal only. It cannot be interpreted as a timestamp, elapsed duration, beat position, or proof of non-overlap. Any future timestamp or synchronization value must declare its time basis and clock domain. Preserve the distinction between elapsed time, absolute instants, and media-synchronized positions; retain provenance and epistemic status for estimates and observations.
 
 Performance phases are proposed as optional named entities referenced by events, not as mandatory steps or a universal lifecycle. Phase membership is separate from event scope and from session/writing lifecycle semantics. See `CWSR_SCHEMA_DESIGN_REVIEW.md` for the full recommendation and proposed 0.3.0-draft tests.
+
+
+## 17. 0.3.0-draft temporal and phase contract
+
+The 0.3.0-draft example schema requires each performance record to declare a time basis. `sequence_only` means that only ordinal ordering is asserted; `elapsed` values require a unit and origin; `absolute` values use RFC 3339 instants with explicit offsets; and `media_synchronized` positions require a media reference and timeline unit. A sequence index is never a timestamp or proof of non-overlap. Event timing values must match the declared basis.
+
+Optional phase entities are referenced through `phase_refs`, not by overloading `event_scope`. An event may belong to multiple phases. Phases are context-dependent groupings, not universal lifecycle stages; their epistemic status and provenance are retained. The schema and tests are documented in the scenario README. These are draft example-family semantics, not finalized universal CWSR vocabulary.
