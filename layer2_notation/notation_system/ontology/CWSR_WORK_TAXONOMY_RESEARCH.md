@@ -368,3 +368,114 @@ Do not duplicate these catalogues blindly into a new master list. The next pass 
 5. a proposed canonical ID and explicit legacy alias.
 
 Where a current record describes a brush action (e.g. lift/restart, exposed entry or a physical gesture) rather than a visible work-form property, retain its source record but classify its semantic ownership carefully; the WORK record may link to a PERFORMANCE record instead of owning the concept.
+
+
+## 14. Complete five-script catalogue discovery and Kaishu audit (2026-12-22)
+
+### 14.1 Kaishu stroke catalogue located
+
+The previously missing file is:
+`layer2_notation/notation_system/taxonomy/kaishu_stroke_type_registry_v1.1.json`
+
+- Version 1.1.0; status: `expanded_reference_catalogue_pending_practitioner_and_glyph_review`.
+- Contains 32 named stroke-type records, 8 brush-vocabulary records, 5 qualitative-pressure labels, 6 qualitative-ink labels, 3 references and 4 cautions.
+- The older v1.0.0 file contains 9 stroke-type records and is explicitly marked as an initial vocabulary. Treat v1.1 as the expanded candidate catalogue, but preserve v1.0 as history rather than deleting it.
+
+The 32 v1.1 stroke-type entries are:
+点、横、竖、撇、捺、提、横折、横撇、横钩、横折钩、横折提、横折弯、横折折、横斜钩、横折弯钩、横撇弯钩、横折折撇、横折折折钩、横折折折、竖提、竖折、竖钩、竖弯、竖弯钩、竖折撇、竖折折、竖折折钩、撇点、撇折、斜钩、弯钩、卧钩。
+
+These are a useful practical stroke-type inventory for the selected Kaishu catalogue. They should not be confused with the traditional eight brushstroke categories illustrated through 永 (永字八法). The Smithsonian's Kaishu teaching page describes eight types—侧、勒、努、趯、策、掠、啄、磔—as a teaching framework for the brush movements in standard script. The Asian Art Museum teaching material also uses an eight-basic-stroke introduction. The 32-entry catalogue is a finer-grained named-form vocabulary, not a contradiction or a replacement for the pedagogical eight.
+
+### 14.2 Kaishu ownership split: WORK vs PERFORMANCE
+
+The same Kaishu registry currently combines several semantic categories. Preserve the data, but classify it into separate domain concepts during the future migration:
+
+| Existing vocabulary | Proposed owner | Treatment |
+|---|---|---|
+| 32 named stroke forms (点、横、竖、撇、捺、提 and compound forms) | WORK | Retain as script-specific graphic/stroke-form definitions, with exemplar variation |
+| 藏锋、露锋 | PERFORMANCE | Brush-entry method/action; a visible result may be separately annotated in WORK |
+| 中锋、侧锋 | PERFORMANCE | Brush-orientation/method actions |
+| 回锋、出锋 | PERFORMANCE | Brush finishing/exit actions; visible terminal shape can be described independently in WORK |
+| 提按 | PERFORMANCE | Pressure modulation/action; do not encode as a stroke family |
+| 转锋 | PERFORMANCE | Physical brush turning action; a visible angular/rounded turn is a separate WORK observation |
+| 轻、中、重、提、按 | PERFORMANCE when describing applied pressure | If used as visual weight/line-width labels, define a separate WORK appearance scale; do not reuse one ID for both |
+| 浓、淡、润、燥、枯、飞白 | WORK for visible ink appearance; PERFORMANCE for ink-load/material/handling causes | Split observed appearance from inferred physical cause; avoid inferring pressure or speed from appearance alone |
+
+This split is an ownership recommendation for the three-domain model, not a claim that calligraphy scholarship uses these terms in only one way. A single physical event may have a PERFORMANCE description and a visible WORK result linked by provenance.
+
+### 14.3 Five-script profile files inspected
+
+The five profile files under `taxonomy/scripts/` are all present:
+
+| Script | Profile | Current status | Existing broad profile |
+|---|---|---|---|
+| 楷书 | `scripts/kaishu.json` | `PROVISIONAL_SOURCE_SUPPORTED` | Clearly articulated individual strokes; distinct units and balanced character structure |
+| 行书 | `scripts/xingshu.json` | `PROVISIONAL_SOURCE_SUPPORTED` | Semi-cursive continuum; abbreviation, connection and implied links |
+| 草书 | `scripts/caoshu.json` | `PROVISIONAL_SOURCE_SUPPORTED` | Strong abbreviation/transformation; continuous and cross-character links possible |
+| 隶书 | `scripts/lishu.json` | `PROVISIONAL_SOURCE_SUPPORTED` | Often horizontally expansive/flattened; model-specific wave-like terminals |
+| 篆书 | `scripts/zhuanshu.json` | `PROVISIONAL_SOURCE_SUPPORTED` | Often even line weight, rounded turns and balanced organization; large/small seal distinctions |
+
+All five profiles cite the existing taxonomy source register. They are useful script overviews, but each has only four broad `stroke_realization` entries. They are not complete stroke-type catalogues. Their `performance_focus` arrays contain action-oriented descriptions and should be split from WORK ownership when the three-domain registry is designed.
+
+### 14.4 Component catalogue status
+
+Five script-specific component catalogues are present:
+- Kaishu v1.1: 67 candidate components.
+- Xingshu v1.0: 12 candidates.
+- Caoshu v1.0: 12 candidates.
+- Lishu v1.0: 12 candidates.
+- Zhuanshu v1.0: 12 candidates.
+
+Total: 115 candidate records. The Kaishu v1.1 file explicitly supports positional variants, contextual variants and multiple decompositions, and cautions that component analysis is not the same as radical indexing or etymology. The other four are also candidate sets awaiting witness/image annotation and practitioner review.
+
+### 14.5 Exemplar character-study coverage
+
+Located character-study files:
+- Xingshu Lanting: 12 character candidates.
+- Caoshu exemplar: 12 character candidates.
+- Lishu exemplar: 12 character candidates.
+- Zhuanshu exemplar: 12 character candidates.
+
+Total: 48 candidate character studies. The inspected directory listing did not show a corresponding Kaishu character-study dataset. The Xingshu file is marked `textual_candidate_set_pending_witness_alignment`; the other three are marked as pending witness alignment. These records must not be described as image-verified glyph studies until each character is aligned to a specific page/line/position in the actual witness.
+
+### 14.6 Script taxonomy boundary: five practical scripts vs six historical script families
+
+Some museum overviews describe six major historical scripts by counting oracle-bone script separately, while practical modern calligraphy teaching commonly presents five basic scripts: seal, clerical, running, cursive and standard. This project’s five-script inventory remains consistent with the user's scope. Oracle-bone script should be documented as a historical/inscriptional source tradition or future extension, not silently inserted as a sixth peer profile. Large-seal and small-seal are sub-traditions that must remain distinguishable within the Zhuanshu profile. Sources: Smithsonian National Museum of Asian Art, “China's Calligraphic Arts” and “Understanding Chinese Characters”; Asian Art Museum Education, “An Introduction to Chinese Calligraphy”; The Metropolitan Museum of Art, “Chinese Calligraphy”.
+
+### 14.7 Updated inventory counts and caveats
+
+The repository currently contains:
+- 32 Kaishu named stroke forms in v1.1;
+- 48 stroke-realization records across the four non-Kaishu script catalogues (12 each);
+- 115 script-specific component candidates (67 + 12 × 4);
+- 48 candidate exemplar character studies (12 × 4, with no Kaishu study file located);
+- five broad script profiles.
+
+These counts describe current repository records only. They do not constitute a total canonical WORK inventory: the 32 Kaishu entries are named stroke types, while the other 48 are realization descriptions; these are not necessarily comparable one-to-one units. Component candidates are not exhaustive, and character-study candidates are not verified glyph annotations.
+
+### 14.8 Source register additions and confirmation
+
+The existing `taxonomy/sources.json` includes five sources:
+- The Metropolitan Museum of Art, “Chinese Calligraphy”.
+- Asian Art Museum Education, “Five Basic Scripts”.
+- Smithsonian National Museum of Asian Art, “China's Calligraphic Arts”.
+- Smithsonian National Museum of Asian Art, “Understanding Chinese Characters: Chinese Scripts Styles”.
+- Cleveland State University Pressbooks, “Introduction to Chinese Scripts and Basic Writing Skills”.
+
+This research pass additionally consulted:
+- Smithsonian National Museum of Asian Art, “Standard Script (楷書)” — https://asia-archive.si.edu/learn/chinas-calligraphic-arts/standard-script/ — supports the Yong-based eight-stroke teaching model and Kaishu's distinct, balanced strokes.
+- Asian Art Museum Education, “Words as Art: An Introduction to Chinese Calligraphy” — https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Calligraphy-workshop.pdf — supports an eight-basic-stroke teaching model.
+- University of Michigan Museum of Art, “The Lo Chia-Lun Calligraphy Collection” — https://umma.umich.edu/support/donate/gifts-of-art/the-lo-chia-lun-calligraphy-collection/ — provides a concise five-script educational comparison.
+- Smarthistory, “Chinese calligraphy, an introduction” — https://smarthistory.org/chinese-calligraphy-intro/ — supports script distinctions and notes mixed-script regions/colophons in individual works.
+
+Access date for these additional sources: 2026-12-22. Sources are paraphrased; no third-party image or diagram is reproduced. Institutional overviews support broad script tendencies, not exhaustive technical definitions.
+
+## 15. Revised next actions
+
+1. Keep the five-script profile files as orientation summaries, but make detailed stroke forms, structural relations, visual attributes and physical brush actions separate typed inventories.
+2. Normalize the 32 Kaishu stroke names against the adopted reference standard and selected Yan Zhenqing 多宝塔碑 witness; identify forms that are generic stroke types versus model-specific realizations.
+3. For Xingshu/Caoshu/Lishu/Zhuanshu, expand beyond 12 generic realization descriptions through image-aligned, named-exemplar annotations—not by inventing parallel lists of Kaishu stroke names.
+4. Create the missing Kaishu exemplar character-study set only after the 多宝塔碑 source image's object/provenance/reuse status and page/character coordinates are fixed.
+5. Reclassify existing brush vocabulary and `performance_focus` arrays as PERFORMANCE candidates; split observed ink appearance from inferred material/gesture causes.
+6. Define a source-witness alignment schema: collection/object ID, work/title, calligrapher/attribution, date/period, witness type (original/stele/cast/rubbing/copybook/facsimile), page/leaf/line/character coordinates, image URL, license/reuse status, retrieval date, image hash, annotation version and reviewer.
+7. Only after the above, prepare a candidate global `cwsr.work.*` inventory and alias map. Do not yet change the 59-symbol production registry or score pins.
