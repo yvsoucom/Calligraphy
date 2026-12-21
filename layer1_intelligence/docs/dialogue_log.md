@@ -210,3 +210,40 @@ The three-domain architecture and proposed performance event vocabulary pass thi
 
 ### Recommended next step
 Incorporate the accepted semantic clarifications into a revised ontology/vocabulary draft, then create three small machine-readable scenario examples and review their schema semantics before glyph design or registry integration.
+
+
+## 2026-12-22 — Three Machine-Readable CWSR Performance Scenario Examples
+
+**Record type:** Synthetic notation-instance examples for semantic review; formal schema validation pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user approved creating three small machine-readable examples based on the prior three-scenario desk validation and asked that this discussion be saved.
+
+### Work performed
+Created `layer2_notation/notation_instance/performance_scenarios/` with:
+1. `01_quiet_studio.json` — quiet/private studio writing without requiring an audience, music, or ceremony.
+2. `02_large_format_live.json` — large-format public writing with audience interaction, concurrent body/arm movement, a pause, material replenishment, and resumption.
+3. `03_contextual_presentation.json` — a structured presentation with explicitly context-bound opening/closing actions and separate normative metadata; it does not prescribe a universal ritual.
+4. `README.md` — documents the example purpose, three-domain model, semantic distinctions, and validation limitations.
+
+### Representation decisions demonstrated
+- Each example keeps the canonical work hierarchy (`work → pages → lines → characters`) separate from performance events.
+- Rhythm is a distinct domain with separate work-level and performance-level records/references.
+- Performance is a parallel event stream; events can be associated with work elements without being nested under each character or stroke.
+- Event type, scope, temporal data, epistemic status, provenance, and contextual/normative status are represented as separate properties.
+- Work-level intended grouping/accent is not equated with session timing or an observed pause.
+- The live example includes concurrent movement events using a shared concurrency group and an explicit `overlaps` relation.
+- The contextual example marks its convention as locally adopted **within this synthetic example only**; no real-world tradition or universal ceremony is asserted.
+- Since all three records are invented fixtures, purported observations/source knowledge were not represented as actual evidence: event epistemic statuses were adjusted to authored intention or inference, with illustrative provenance.
+
+### Validation and boundaries
+- All three JSON documents were parsed successfully before creation and their repository writes returned commit identifiers.
+- This is a structural JSON parse check only. No formal JSON Schema exists yet, and no full reference/cardinality/conformance validator, renderer integration, CI test, or practitioner review was performed.
+- The examples are synthetic design fixtures, not historical records, field observations, or approved protocols.
+- No symbol registry or glyphs were changed; `symbols.json` v0.4.0 remains untouched.
+- No existing score instances, renderer, PDFs, tests, or workflows were changed.
+- All changes target `research/three-layer-agi`; `master` remains untouched.
+
+### Recommended next step
+Review the three examples for semantic consistency, settle the shared field vocabulary and identifier/reference rules, then draft a formal JSON Schema and automated conformance tests before renderer or glyph integration.
