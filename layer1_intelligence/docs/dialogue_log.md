@@ -45,3 +45,73 @@ Created a conceptual model with:
 - No renderer, PDF, test or workflow was changed, and no CI validation is claimed for this documentation-only update.
 - Domain review is required before implementing schema, symbol families or renderer behavior.
 - All changes are on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Practice Review and First CWSR Performance Event Vocabulary
+
+**Record type:** Preliminary domain-source review and vocabulary proposal; practitioner review pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user approved reviewing the CWSR Performance Ontology against real calligraphy practices, deriving an initial event vocabulary and symbol-family proposal, and saving this discussion.
+
+### Preliminary practice review
+Reviewed sources on:
+- Chinese calligraphy as embodied practice, including posture, whole-body coordination, balance, breathing, emotion and movement.
+- Ephemeral water calligraphy and large-format/public practice, including walking, arm/body movement, pauses and material replenishment.
+- Contemporary Japanese shodō performance as live expression involving large paper, music, spatial atmosphere and audience experience.
+- Japanese Chadō motion analysis and gesture research, including preparation, deliberate object handling, gaze, gesture, sequence, attention and smooth transitions.
+
+The review supports a whole-performance model. Chadō is used only as a comparative reference for embodied procedure and event sequence; tea-specific ritual or etiquette is not imposed on calligraphy. CWSR must represent quiet/private, informal, spontaneous, instructional, public and culturally contextualized practices.
+
+### New vocabulary proposal
+Created `layer2_notation/notation_system/ontology/CWSR_PERFORMANCE_EVENT_VOCABULARY.md`, version 0.1.0-draft.
+
+The proposal separates these event families:
+1. Session lifecycle and phase control.
+2. Preparation, orientation and arrangement.
+3. Embodied movement and gesture.
+4. Material and tool interaction.
+5. Writing and brush execution.
+6. Temporal events and transitions.
+7. Artistic and expressive action.
+8. Audience, social interaction and presentation.
+9. Contextual and tradition-specific actions.
+
+It proposes provisional `cwsr.perf.*` event IDs and family codes (`PF`, `PA`, `PB`, `PT`, `PW`, `PX`, `PE`, `PS`, `PC`). These are design identifiers for review, not approved public standard IDs or glyphs.
+
+### Key semantic distinctions
+- Session begin is distinct from writing begin; writing completion is distinct from session completion/closure.
+- A pause in the performer’s activity is distinct from a compositional rest between score elements.
+- Body/arm/hand movement and gestures are distinct from brush movement and stroke geometry.
+- Tool/material preparation and handling are first-class events, not merely stroke annotations.
+- Artistic qualities such as intensity, restraint, mood and spontaneity require attribution and must not be treated as objective measurements by default.
+- Audience interaction, music, public presentation and culturally specific practices are optional contextual dimensions.
+- Event type, event value, time, scope, actor, target, expression, provenance and realization reference are separate properties.
+- Layer-2 intention/observation remains distinct from Layer-3 generated kinematics or geometry.
+
+### Initial recommended implementation subset
+The proposal recommends starting with session/phase boundaries, preparation/arrangement, movement/gesture, tool/material interaction, writing lifecycle, pause/transition, expressive emphasis/dynamics, and work reveal/presentation. Detailed anatomical tracking, measured pressure/trajectory and universal emotion taxonomies are deferred.
+
+### Repository changes performed
+1. Created `layer2_notation/notation_system/ontology/CWSR_PERFORMANCE_EVENT_VOCABULARY.md`.
+2. Updated `layer2_notation/notation_system/ontology/CWSR_PERFORMANCE_ONTOLOGY.md` with Section 14 linking the practice review and event vocabulary.
+3. Appended this record to `layer1_intelligence/docs/dialogue_log.md`.
+
+### Sources consulted
+- Shi, Xiongbo, *The Embodied Art*, University of Canterbury thesis: https://ir.canterbury.ac.nz/bitstream/handle/10092/14659/Shi%2C%20Xiongbo%20final%20PhD%20thesis.pdf
+- “Self-cultivation through art: Chinese calligraphy and the body” (2021): https://doi.org/10.1080/00131857.2021.1977624
+- “Locating vernacular creativity outside the ‘urban cool’ in Beijing: ephemeral water calligraphy” (2022): https://pmc.ncbi.nlm.nih.gov/articles/PMC9436388/
+- “VR Body Calligraphy – Somatic Grammar of Performative Chinese Calligraphy”: https://scholars.cityu.edu.hk/en/studentTheses/vr-body-calligraphy-somatic-grammar-of-performative-chinese-calli/
+- *Highlighting Japan*, “Shodo Performance — A World of Vibrant Brushstrokes” (October 2025): https://www.gov-online.go.jp/hlj/en/october_2025/october_2025-10.html
+- *Highlighting Japan*, “Experience the World of Calligraphy with All Five Senses” (September 2025): https://www.gov-online.go.jp/hlj/en/september_2025/september_2025-10.html
+- Ota et al., “Motion Analysis of the ‘Temae’ in Japanese Tea Ceremony” (2008): https://doi.org/10.1299/jsmedmc.2008._323-1_
+- Chen, “Environmentally coupled depictive gestures in tea ceremony lessons” (2025): https://doi.org/10.1075/gest.24029.che
+- “Site-Specific Performance of Chinese Calligraphy,” *Brush-and-Ink: Materiality and Multimodality*: https://scholars.hkbu.edu.hk/files/130847303/Brush-and-Ink_Materiality_and_Multimodality_Volume_1.pdf
+
+### Status and boundaries
+- This is a preliminary source review and vocabulary proposal, not a comprehensive systematic literature review or practitioner consensus.
+- Proposed event IDs and symbol families remain draft; no glyphs are approved.
+- No changes were made to `symbols.json`, machine schemas, score instances, renderer code, PDFs, tests or workflows.
+- Practitioner/domain review should precede final vocabulary and glyph design.
+- All changes are on `research/three-layer-agi`; `master` remains untouched.
