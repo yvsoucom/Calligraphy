@@ -240,3 +240,20 @@ The code, registry and tests have been committed to `research/three-layer-agi`. 
 - Added a font-coverage fallback to inline page, line and character symbol rendering. If the configured Unicode fonts cannot display a registered glyph, the PDF shows its stable `[symbol_id]` label instead of a missing-glyph box.
 - The workflow run triggered during the rapid implementation pushes successfully compiled both Li Bai and Shu Dao PDFs, but was cancelled before artifact upload and unit tests completed by a later push. Full CI validation is therefore still pending; do not treat that partial run as a passing suite.
 - Latest renderer refinement commit: `cf6e499`.
+
+
+### Final CI validation and regenerated examples (2026-12-22)
+GitHub Actions run **50875225190** completed with conclusion `success`:
+- Dependency/font installation succeeded.
+- Li Bai human-score PDF compilation succeeded.
+- Shu Dao human-score PDF compilation succeeded.
+- PDF artifact upload succeeded.
+- Generated PDF commit succeeded.
+- Complete unittest suite succeeded.
+
+The generated PDFs were committed as `1a2b6f56dbc990306fc7afa50a2f2f2798379a7f` and verified in the branch tree:
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf` (50,124 bytes).
+- `layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf` (27,716 bytes).
+
+The successful workflow is available at https://github.com/yvsoucom/Calligraphy/actions/runs/50875225190.
+The final implementation is CI-validated; the registry itself remains a draft for domain review. `master` remains untouched.
