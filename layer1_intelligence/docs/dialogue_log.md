@@ -99,3 +99,22 @@ Use Li Bai's moonlight poem 《静夜思》 as the example, generate both human-
 
 ### Validation
 - Confirm the PDF is committed at the canonical path and inspect the next workflow run, including the full test suite.
+
+## 2026-12-21 — Consolidate Layer 2 Shu Dao Score Directory
+
+**Record type:** User-requested repository cleanup  
+**Branch:** research/three-layer-agi
+
+### Decision and implementation
+- User confirmed that the Layer 2 Shu Dao score area should retain only one top-level score directory, named `shu_dao_score1`, and remove the other sibling subdirectories.
+- Renamed the former `raw_shu_dao_score1` directory to `shu_dao_score1` by preserving its Git tree and contents.
+- Removed the sibling directories `authored_shu_dao_score1`, `legacy_authored_scores`, and `legacy_raw_score_examples`.
+- Retained the existing raw score JSON/PDF/SVG files and the nested AI score records/renders under the single canonical directory.
+- The cleanup applies only to `research/three-layer-agi`; `master` remains untouched.
+
+### Canonical location
+`layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/`
+
+### Validation
+- Inspected the committed recursive Git tree after the change.
+- Confirmed that `shu_dao_score1` is now the only top-level subdirectory under `shu_dao_score`.
