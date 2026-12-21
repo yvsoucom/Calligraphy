@@ -369,3 +369,28 @@ Reviewed the current Draft 2020-12 CWSR scenario schema 0.2.0-draft, all three m
 
 ### Next step
 If these recommendations are accepted, design a coordinated 0.3.0-draft migration: update schema and examples, add tests for typed/local IDs, time bases and clock-domain consistency, optional/overlapping phases, and provenance; only then integrate the renderer.
+
+
+
+## 2026-12-22 — CWSR 0.3.0-draft Schema and Scenario Migration
+
+**Record type:** Coordinated draft schema migration, synthetic example update, and conformance-test expansion; CI execution pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user asked to continue the next CWSR schema milestone and save this discussion. The agreed scope was a coordinated 0.3.0-draft update covering typed/local identifiers, explicit time bases, optional phases, migrated examples, and focused tests before renderer integration.
+
+### Repository changes
+- Added `layer2_notation/notation_system/schemas/cwsr-performance-example-0.3.0.schema.json`; retained the 0.2.0-draft schema as a historical contract.
+- Migrated all three scenario records to `0.3.0-draft`.
+- Added required `performance.time_model` with four bases: `sequence_only`, `elapsed`, `absolute`, and `media_synchronized`. Each non-sequence basis declares its unit/origin, timestamp standard/offset policy, or media reference/timeline unit as appropriate. Event temporal properties distinguish elapsed offsets, absolute instants and media positions; the old free-form `start`/`end` strings are not carried forward.
+- Quiet studio and contextual presentation remain sequence-only. The large-format live fixture uses elapsed seconds from a declared session-start origin to represent its illustrative three-second pause. This is synthetic data, not a measured observation.
+- Added optional `performance.phases` and event `phase_refs`. The live fixture demonstrates that writing and audience-engagement phases can both apply to the same events. Phase membership is not a universal lifecycle or a claim of exact temporal boundaries.
+- Expanded `tests/test_cwsr_performance_scenarios.py` to cover collection-local ID uniqueness, typed reference resolution, all four time-model shapes, time-basis consistency, phase references/overlap, and synthetic provenance.
+- Updated the scenario README, performance ontology, event vocabulary, and schema design review with the 0.3.0-draft contract and migration boundary.
+
+### Validation status
+The GitHub content writes are being applied on `research/three-layer-agi`. JSON/schema/test validation and a fresh GitHub Actions run are required before claiming this revision passes. The earlier 93-test CI result applies only to 0.2.0-draft. The 0.3.0-draft schema has not been validated by that earlier run.
+
+### Boundaries
+No renderer integration, glyph registry update, score/PDF change, or master-branch change is included. The schema remains Draft 2020-12; that is the external JSON Schema dialect, independent of the project version. Practitioner review remains pending.
