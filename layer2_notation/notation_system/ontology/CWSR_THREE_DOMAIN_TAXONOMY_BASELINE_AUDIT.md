@@ -129,3 +129,34 @@ The separate scenario-schema review's `0.2.0-draft`/`0.3.0-draft` versions conce
 ## 11. Changes and validation boundary
 
 This document records the baseline audit only. It does not finalize any symbol ownership, claim exhaustive coverage, change registry versions or authorize production migration. No production registry, taxonomy JSON, schema, score, renderer, PDF or test was changed by this audit. No test pass is claimed. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 12. First-pass consumer/occurrence audit
+
+The branch tree was inspected recursively (291 paths; tree was not truncated). A focused consumer set was fetched, including the current Li Bai machine score, three performance scenario instances, legacy Shu Dao score JSONs, score grammar/schema, notation manifest, PDF/SVG renderers and CWSR tests.
+
+### Confirmed machine-score references
+
+The current Li Bai machine score contains exactly **580 values in `notation_symbols[]` across 20 distinct IDs**. The current registry contains 18 of those IDs; two referenced values are absent:
+- `sequence_cross_checked`: 84 occurrences.
+- `stroke_subtype_pending`: 84 occurrences.
+
+This confirms that these are not merely stray strings: they occur as repeated score annotations. Their exact semantic role and migration target still require inspecting their containing records and neighboring fields. Preserve all 168 occurrences until a typed replacement or explicit canonical definition is approved.
+
+The other 18 distinct score references currently found in the registry are:
+`stroke_event`, `unverified`, `unspecified`, `components`, `accent`, `semi_surrounding`, `dynamic_mp`, `sustain`, `left_right`, `single_component`, `top_bottom`, `cadence`, `short_pause`, `visual_flow`, `continuity`, `dynamic_p`, `dynamic_mf`, and `section_boundary`.
+
+### Consumer findings
+
+- `notation.json` embeds a compatibility copy of the symbol list and points to the registry; its registry version is stale relative to the actual 0.4.0 file.
+- `cwsr_score_renderer.py` directly handles a subset of current IDs and includes legacy token mappings such as `RHYTHM.ACCENT`, `RHYTHM.CONTINUE`, `RHYTHM.PAUSE`, `RHYTHM.SUSTAIN`, `COMPOSITION.FLOW` and `COMPOSITION.SECTION`. It currently resolves unqualified IDs; it has no canonical domain-owner check.
+- `cwsr-score.schema.json` currently constrains symbol IDs to an unqualified identifier pattern, so dotted canonical IDs such as `cwsr.work.*` will require a coordinated schema change.
+- The three performance scenario examples are governed by their own scenario schema and do not establish coverage of the canonical `notation_symbols[]` registry.
+- The legacy Shu Dao score files use a different token/score convention. They must be inventoried and migrated through explicit adapters where necessary, not treated as if they already use the canonical symbol-ID field.
+- The SVG symbol renderer and test fixtures also need separate review; a simple substring match is not sufficient to establish semantic symbol use.
+
+### Audit method and limits
+
+The 580-occurrence count was obtained by traversing the Li Bai JSON and counting exact string values only in arrays named `notation_symbols`. Other consumer-file scans were used to identify candidate literal references, not to assert structured semantic use. The 59-symbol row-by-row review remains the authoritative first-pass semantic classification; the consumer scan supplements it with source locations and migration impact.
+
+No production files were changed during this consumer audit.
