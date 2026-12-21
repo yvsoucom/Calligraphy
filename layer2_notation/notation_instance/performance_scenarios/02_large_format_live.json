@@ -1,5 +1,5 @@
 {
-  "cwsr_example_version": "0.2.0-draft",
+  "cwsr_example_version": "0.3.0-draft",
   "example_id": "scenario-large-format-live-01",
   "title": "Large-format live calligraphy with movement and audience",
   "disclaimer": "Illustrative invented scenario for semantic/schema review; not a historical record, practitioner protocol, or claim about a named tradition.",
@@ -178,7 +178,11 @@
           "actor_ref": "performer-1",
           "concurrency_group": "cg-1",
           "description": "Performer repositions across the writing area.",
-          "event_scope": "session"
+          "event_scope": "session",
+          "phase_refs": [
+            "phase-writing",
+            "phase-audience"
+          ]
         },
         {
           "event_id": "e6",
@@ -196,7 +200,11 @@
           "actor_ref": "performer-1",
           "concurrency_group": "cg-1",
           "description": "Broad arm movement during writing; no trajectory is asserted.",
-          "event_scope": "work"
+          "event_scope": "work",
+          "phase_refs": [
+            "phase-writing",
+            "phase-audience"
+          ]
         },
         {
           "event_id": "e7",
@@ -329,6 +337,39 @@
           "from_event": "e4",
           "to_event": "e3",
           "basis": "illustrative only; replace with an evidenced cue if used"
+        }
+      ],
+      "time_model": {
+        "basis": "elapsed",
+        "unit": "second",
+        "origin": "performance-session-start"
+      },
+      "phases": [
+        {
+          "phase_id": "phase-writing",
+          "label": "Writing activity",
+          "description": "The calligraphy-writing portion of this illustrative session.",
+          "sequence_index": 1,
+          "epistemic_status": "synthetic_fixture",
+          "provenance": [
+            {
+              "source_type": "synthetic_fixture",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
+        },
+        {
+          "phase_id": "phase-audience",
+          "label": "Audience engagement",
+          "description": "Audience-facing activity that may overlap with writing.",
+          "sequence_index": 2,
+          "epistemic_status": "synthetic_fixture",
+          "provenance": [
+            {
+              "source_type": "synthetic_fixture",
+              "source_id": "synthetic-example-authoring"
+            }
+          ]
         }
       ]
     }
