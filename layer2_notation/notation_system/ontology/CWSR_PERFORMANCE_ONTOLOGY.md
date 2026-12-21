@@ -364,3 +364,14 @@ The first local conformance run identified three mismatches between the 0.2.0-dr
 - An event may carry `context_ref`, which points to `performance.context.practice_context.context_id`; conformance tests resolve this reference.
 
 The schema continues to declare JSON Schema Draft 2020-12. That URI names the JSON Schema dialect and is not a project release date.
+
+
+## 19. Schema design review: identifiers, temporal domains, and phases
+
+The post-0.2.0 design review recommends retaining document-local, entity-type-scoped identifiers. References must resolve against the target collection identified by the typed reference property. Bare IDs are not globally resolvable outside their containing document; any future cross-document reference must carry document identity and target type explicitly.
+
+The review also confirms that `temporal.sequence_index` is an ordering index only. It is not a timestamp or a duration and does not imply non-overlap. A future schema revision should declare an explicit time basis (sequence-only, elapsed, absolute, or media-synchronized) before accepting timestamps or media positions. Units, origin/anchor, clock/time-zone or media reference, uncertainty, epistemic status and provenance must remain explicit. BPM is optional music synchronization, not a universal clock.
+
+Finally, a future revision should support optional first-class performance phases. Events may reference phases, but phase membership must remain distinct from `event_scope`, session/writing lifecycle events, and event relations. No universal phase sequence is implied; phases may be absent and may overlap where the represented practice requires it.
+
+Detailed recommendations, migration cautions and test requirements are in `CWSR_SCHEMA_DESIGN_REVIEW.md`. The 0.2.0-draft schema remains unchanged pending acceptance and a coordinated 0.3.0-draft migration.
