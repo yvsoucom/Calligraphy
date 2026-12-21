@@ -396,8 +396,10 @@
                     "retrieved_source_knowledge",
                     "inference",
                     "synthetic_fixture",
-                    "unknown"
-                  ]
+                    "unknown",
+                    "illustrative_assumption"
+                  ],
+                  "description": "Epistemic/source characterization of this contextual metadata; illustrative_assumption marks an invented contextual premise in a synthetic example."
                 }
               }
             }
@@ -555,6 +557,10 @@
             "unknown",
             "not_applicable"
           ]
+        },
+        "context_ref": {
+          "$ref": "#/$defs/id",
+          "description": "Reference to performance.context.practice_context.context_id when contextual metadata applies to this event."
         }
       }
     },
