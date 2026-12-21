@@ -10,7 +10,7 @@ from pathlib import Path
 
 from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer import (
     CJK_FONT, SYMBOL_FONT, _font_for_character, _register_render_fonts,
-    build_event_stream, render_pdf,
+    build_event_stream, render_pdf, _normalise_human_score,
 )
 
 
@@ -338,6 +338,100 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
             self.assertTrue(output.exists())
             self.assertGreater(output.stat().st_size, 1000)
             self.assertEqual(output.read_bytes()[:5], b"%PDF-")
+
+
+    def test_three_view_normalizer_supports_canonical_pages_lines_characters(self):
+        score = {
+            "score_id": "three-view-test",
+            "score_version": "1.0",
+            "work": {"title": "三层测试"},
+            "script": {"name_zh": "楷书"},
+            "pages": [{
+                "page_index": 1,
+                "zhangfa": {"composition": "balanced"},
+                "rhythm": {"status": "specified", "value": "steady"},
+                "performance": {"status": "specified", "value": "restrained"},
+                "lines": [{
+                    "line_index": 1,
+                    "text": "甲乙",
+                    "rhythm": {"meter": "4/4"},
+                    "performance": {"dynamic": "mp"},
+                    "characters": [
+                        {"glyph": "甲", "structure": {"components": ["甲"]},
+                         "rhythm": {"duration_beats": 1},
+                         "performance": {"dynamic": "mp"}},
+                        {"type": "gap", "rhythm": {"pause": "short"}},
+                        {"glyph": "乙", "structure": {"components": ["乙"]},
+                         "rhythm": {"duration_beats": 2},
+                         "performance": {"dynamic": "mf"}},
+                    ],
+                }],
+            }],
+        }
+        metadata, pages = _normalise_human_score(score)
+        self.assertEqual(metadata["title"], "三层测试")
+        self.assertEqual(len(pages), 1)
+        self.assertEqual(len(pages[0]["lines"]), 1)
+        self.assertEqual(
+            [item.get("_event_type", "character") for item in pages[0]["lines"][0]["characters"]],
+            ["character", "gap", "character"],
+        )
+        self.assertEqual(pages[0]["lines"][0]["characters"][0]["glyph"], "甲")
+        self.assertEqual(pages[0]["lines"][0]["characters"][2]["glyph"], "乙")
+
+    def test_legacy_shu_dao_sequence_is_normalized_as_character_occurrences(self):
+        legacy_path = (
+            ROOT / "layer2_notation/notation_instance/shu_dao_score/"
+            "shu_dao_score1/shu_dao_score.json"
+        )
+        if not legacy_path.exists():
+            self.skipTest("Legacy Shu Dao score is not present in this checkout.")
+        legacy = json.loads(legacy_path.read_text(encoding="utf-8"))
+        _, pages = _normalise_human_score(legacy)
+        self.assertEqual(len(pages), 1)
+        self.assertGreater(len(pages[0]["lines"]), 0)
+        chars = [
+            item for line in pages[0]["lines"] for item in line["characters"]
+            if item.get("_event_type") != "gap"
+        ]
+        self.assertTrue(chars)
+        self.assertEqual(chars[0]["glyph"], "永")
+        self.assertTrue(any(item.get("_event_type") == "gap"
+                            for line in pages[0]["lines"] for item in line["characters"]))
+
+    def test_shu_dao_human_pdf_is_generated_from_legacy_score(self):
+        try:
+            import reportlab  # noqa: F401
+        except ImportError:
+            self.skipTest("ReportLab is not installed.")
+        legacy_path = (
+            ROOT / "layer2_notation/notation_instance/shu_dao_score/"
+            "shu_dao_score1/shu_dao_score.json"
+        )
+        if not legacy_path.exists():
+            self.skipTest("Legacy Shu Dao score is not present in this checkout.")
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "shu-dao-human-score.pdf"
+            render_pdf(legacy_path, output)
+            self.assertTrue(output.exists())
+            self.assertGreater(output.stat().st_size, 1000)
+            self.assertEqual(output.read_bytes()[:5], b"%PDF-")
+
+    def test_character_detail_normalizer_keeps_repeated_occurrences_separate(self):
+        score = {
+            "work": {"title": "重复字"},
+            "pages": [{"lines": [{"characters": [
+                {"glyph": "一", "rhythm": {"duration_beats": 1}},
+                {"glyph": "一", "rhythm": {"duration_beats": 2}},
+            ]}]}],
+        }
+        _, pages = _normalise_human_score(score)
+        occurrences = pages[0]["lines"][0]["characters"]
+        self.assertEqual(len(occurrences), 2)
+        self.assertEqual([item["glyph"] for item in occurrences], ["一", "一"])
+        self.assertEqual(occurrences[0]["_rhythm"], {"duration_beats": 1})
+        self.assertEqual(occurrences[1]["_rhythm"], {"duration_beats": 2})
+
 
 
 if __name__ == "__main__":
