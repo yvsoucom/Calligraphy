@@ -219,3 +219,20 @@ Tests validate registry ID/glyph uniqueness, presence of meanings/scopes/example
 ### CI validation (2026-12-22)
 
 The final implementation was validated by GitHub Actions run **50875225190**, which completed successfully. Both Li Bai and Shu Dao PDFs compiled, the PDF artifact upload succeeded, the generated PDFs were committed, and the complete unittest suite passed.
+
+
+## 11. Expanded performance ontology (design draft, 2026-12-22)
+
+Performance is broader than brush technique. It describes the complete artistic event through which a calligrapher prepares, acts, writes, expresses and presents a work. Brush/stroke execution is one facet among embodied movement, gesture, material/tool interaction, artistic expression, temporal phases, transitions, pauses, spatial/social context and presentation.
+
+A separate ontology draft defines the model:
+`layer2_notation/notation_system/ontology/CWSR_PERFORMANCE_ONTOLOGY.md`.
+
+Key design constraints:
+- Model session-level phases and events in a parallel event structure linked to the canonical work/page/line/character hierarchy. Do not force every event under a character or stroke.
+- Support optional preparation/opening, writing/making, pauses, transitions, review, completion/closing and presentation; no phase or ceremony is mandatory.
+- Treat Japanese Chadō (茶道) as a comparative reference for considering preparation, ordered gestures, attention, space, intervals and closure—not as a ritual template for calligraphy.
+- Distinguish authored intention, observed/documented action, retrieved source knowledge, inference and Layer-3 generated realization.
+- Keep Layer-2 semantic intention separate from Layer-3 physical movement, geometry and trajectory.
+- Derive future performance symbols from reviewed ontology concepts. Stable semantic IDs/definitions are authoritative; glyphs are replaceable.
+- The ontology and symbol vocabulary remain drafts pending domain review. No machine schema or existing score migration is implied by this specification section.
