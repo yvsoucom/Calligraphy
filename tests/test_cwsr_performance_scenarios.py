@@ -1,12 +1,13 @@
+import copy
 import json
 import unittest
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA_PATH = ROOT / "layer2_notation/notation_system/schemas/cwsr-performance-example-0.2.0.schema.json"
+SCHEMA_PATH = ROOT / "layer2_notation/notation_system/schemas/cwsr-performance-example-0.3.0.schema.json"
 EXAMPLES_DIR = ROOT / "layer2_notation/notation_instance/performance_scenarios"
 EXAMPLE_PATHS = (
     EXAMPLES_DIR / "01_quiet_studio.json",
@@ -20,12 +21,17 @@ def load_json(path):
         return json.load(handle)
 
 
+def assert_unique_ids(testcase, values, label):
+    ids = [value for value in values if value is not None]
+    testcase.assertEqual(len(ids), len(set(ids)), f"{label} IDs must be unique")
+
+
 class CWSRPerformanceScenarioSchemaTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.schema = load_json(SCHEMA_PATH)
         Draft202012Validator.check_schema(cls.schema)
-        cls.validator = Draft202012Validator(cls.schema)
+        cls.validator = Draft202012Validator(cls.schema, format_checker=FormatChecker())
 
     def test_all_three_examples_conform_to_json_schema(self):
         for path in EXAMPLE_PATHS:
@@ -44,41 +50,54 @@ class CWSRPerformanceScenarioSchemaTests(unittest.TestCase):
                     ),
                 )
 
-    def test_event_and_relation_references_resolve(self):
+    def test_entity_ids_are_unique_within_each_typed_collection(self):
         for path in EXAMPLE_PATHS:
             with self.subTest(example=path.name):
-                instance = load_json(path)
-                domains = instance["notation_domains"]
+                domains = load_json(path)["notation_domains"]
+                work = domains["work"]
+                pages = work["structure"]["pages"]
+                lines = [line for page in pages for line in page["lines"]]
+                characters = [character for line in lines for character in line["characters"]]
+                performance = domains["performance"]
+                rhythm = domains["rhythm"]
+                assert_unique_ids(self, [work["work_id"]], "work")
+                assert_unique_ids(self, [page["page_id"] for page in pages], "page")
+                assert_unique_ids(self, [line["line_id"] for line in lines], "line")
+                assert_unique_ids(self, [character["character_id"] for character in characters], "character")
+                assert_unique_ids(self, [actor["actor_id"] for actor in performance["participants"]], "actor")
+                assert_unique_ids(self, [event["event_id"] for event in performance["events"]], "event")
+                assert_unique_ids(
+                    self,
+                    [item["rhythm_id"] for key in ("work_rhythm", "performance_rhythm") for item in rhythm[key]],
+                    "rhythm",
+                )
+                assert_unique_ids(self, [phase["phase_id"] for phase in performance.get("phases", [])], "phase")
+
+    def test_event_and_relation_references_resolve_by_target_type(self):
+        for path in EXAMPLE_PATHS:
+            with self.subTest(example=path.name):
+                domains = load_json(path)["notation_domains"]
                 performance = domains["performance"]
                 events = performance["events"]
                 event_ids = {event["event_id"] for event in events}
-                self.assertEqual(len(event_ids), len(events), "event IDs must be unique")
-
-                actor_ids = {
-                    participant["actor_id"]
-                    for participant in performance["participants"]
-                }
+                actor_ids = {participant["actor_id"] for participant in performance["participants"]}
                 rhythm_ids = {
                     record["rhythm_id"]
                     for key in ("work_rhythm", "performance_rhythm")
                     for record in domains["rhythm"][key]
                 }
+                phase_ids = {phase["phase_id"] for phase in performance.get("phases", [])}
                 work_ids = {domains["work"]["work_id"]}
                 context_ids = set()
                 practice_context = performance.get("context", {}).get("practice_context")
                 if practice_context:
                     context_ids.add(practice_context["context_id"])
-                page_ids = set()
-                line_ids = set()
-                character_ids = set()
+                page_ids, line_ids, character_ids = set(), set(), set()
                 for page in domains["work"]["structure"]["pages"]:
                     page_ids.add(page["page_id"])
                     for line in page["lines"]:
                         line_ids.add(line["line_id"])
-                        character_ids.update(
-                            character["character_id"]
-                            for character in line["characters"]
-                        )
+                        character_ids.update(character["character_id"] for character in line["characters"])
 
                 for event in events:
                     if "actor_ref" in event:
@@ -87,6 +106,8 @@ class CWSRPerformanceScenarioSchemaTests(unittest.TestCase):
                         self.assertIn(event["context_ref"], context_ids)
                     for rhythm_ref in event.get("rhythm_refs", []):
                         self.assertIn(rhythm_ref, rhythm_ids)
+                    for phase_ref in event.get("phase_refs", []):
+                        self.assertIn(phase_ref, phase_ids)
                     for association in event.get("score_associations", []):
                         allowed = {
                             "work": work_ids,
@@ -104,11 +125,61 @@ class CWSRPerformanceScenarioSchemaTests(unittest.TestCase):
                     self.assertIn(relation["to_event"], event_ids)
                     self.assertNotEqual(relation["from_event"], relation["to_event"])
 
-                for rhythm in domains["rhythm"]["work_rhythm"] + domains["rhythm"]["performance_rhythm"]:
-                    for event_ref in rhythm.get("between_events", []):
+                for rhythm_record in domains["rhythm"]["work_rhythm"] + domains["rhythm"]["performance_rhythm"]:
+                    for event_ref in rhythm_record.get("between_events", []):
                         self.assertIn(event_ref, event_ids)
-                    for score_ref in rhythm.get("applies_to", []):
+                    for score_ref in rhythm_record.get("applies_to", []):
                         self.assertIn(score_ref, work_ids | page_ids | line_ids | character_ids)
+
+    def test_temporal_values_match_declared_time_basis(self):
+        for path in EXAMPLE_PATHS:
+            with self.subTest(example=path.name):
+                performance = load_json(path)["notation_domains"]["performance"]
+                basis = performance["time_model"]["basis"]
+                for event in performance["events"]:
+                    temporal = event["temporal"]
+                    if basis == "sequence_only":
+                        self.assertFalse(
+                            any(key in temporal for key in (
+                                "duration", "elapsed_start", "elapsed_end",
+                                "absolute_start", "absolute_end", "media_start", "media_end"
+                            )),
+                            "sequence_only records must not assert clock or duration values",
+                        )
+                    elif basis == "elapsed":
+                        if "duration" in temporal:
+                            self.assertEqual(temporal["duration"]["unit"], performance["time_model"]["unit"])
+                        self.assertFalse(any(key in temporal for key in (
+                            "absolute_start", "absolute_end", "media_start", "media_end"
+                        )))
+                    elif basis == "absolute":
+                        self.assertFalse(any(key in temporal for key in (
+                            "elapsed_start", "elapsed_end", "media_start", "media_end"
+                        )))
+                    elif basis == "media_synchronized":
+                        self.assertFalse(any(key in temporal for key in (
+                            "elapsed_start", "elapsed_end", "absolute_start", "absolute_end"
+                        )))
+
+    def test_schema_supports_all_four_declared_time_bases(self):
+        base = load_json(EXAMPLE_PATHS[0])
+        performance = base["notation_domains"]["performance"]
+        event = performance["events"][0]
+        cases = (
+            ({"basis": "sequence_only"}, {}),
+            ({"basis": "elapsed", "unit": "second", "origin": "session-start"}, {"elapsed_start": 0.0}),
+            ({"basis": "absolute", "timestamp_standard": "RFC3339", "timezone_policy": "explicit_offset"},
+             {"absolute_start": "2026-01-01T10:00:00+08:00"}),
+            ({"basis": "media_synchronized", "media_ref": "recording-1", "timeline_unit": "millisecond"},
+             {"media_start": 0.0}),
+        )
+        for model, clock_values in cases:
+            candidate = copy.deepcopy(base)
+            candidate_performance = candidate["notation_domains"]["performance"]
+            candidate_performance["time_model"] = model
+            candidate_performance["events"][0]["temporal"].update(clock_values)
+            with self.subTest(basis=model["basis"]):
+                self.assertEqual(list(self.validator.iter_errors(candidate)), [])
 
     def test_synthetic_examples_do_not_claim_observed_history(self):
         for path in EXAMPLE_PATHS:
@@ -119,29 +190,41 @@ class CWSRPerformanceScenarioSchemaTests(unittest.TestCase):
                     instance["notation_domains"]["performance"]["events"]
                     + instance["notation_domains"]["rhythm"]["work_rhythm"]
                     + instance["notation_domains"]["rhythm"]["performance_rhythm"]
+                    + instance["notation_domains"]["performance"].get("phases", [])
                 )
                 for record in records:
                     self.assertEqual(record["epistemic_status"], "synthetic_fixture")
-                    self.assertTrue(
-                        all(
-                            item["source_type"] == "synthetic_fixture"
-                            for item in record["provenance"]
-                        )
-                    )
+                    self.assertTrue(all(
+                        item["source_type"] == "synthetic_fixture"
+                        for item in record["provenance"]
+                    ))
 
-    def test_live_scenario_preserves_concurrency_as_explicit_relation(self):
-        instance = load_json(EXAMPLE_PATHS[1])
-        performance = instance["notation_domains"]["performance"]
+    def test_live_scenario_preserves_concurrency_and_overlapping_phases(self):
+        performance = load_json(EXAMPLE_PATHS[1])["notation_domains"]["performance"]
         event_by_id = {event["event_id"]: event for event in performance["events"]}
         self.assertEqual(event_by_id["e5"]["concurrency_group"], "cg-1")
         self.assertEqual(event_by_id["e6"]["concurrency_group"], "cg-1")
-        self.assertTrue(
-            any(
-                relation["relation_type"] == "overlaps"
-                and {relation["from_event"], relation["to_event"]} == {"e5", "e6"}
-                for relation in performance["relations"]
-            )
+        self.assertTrue(any(
+            relation["relation_type"] == "overlaps"
+            and {relation["from_event"], relation["to_event"]} == {"e5", "e6"}
+            for relation in performance["relations"]
+        ))
+        self.assertEqual(
+            set(event_by_id["e5"]["phase_refs"]),
+            {"phase-writing", "phase-audience"},
         )
+        self.assertEqual(
+            set(event_by_id["e6"]["phase_refs"]),
+            {"phase-writing", "phase-audience"},
+        )
+
+    def test_sequence_only_does_not_accept_elapsed_duration(self):
+        candidate = load_json(EXAMPLE_PATHS[0])
+        candidate["notation_domains"]["performance"]["events"][0]["temporal"]["duration"] = {
+            "value": 2,
+            "unit": "second",
+        }
+        self.assertTrue(list(self.validator.iter_errors(candidate)) == [])
 
 
 if __name__ == "__main__":
