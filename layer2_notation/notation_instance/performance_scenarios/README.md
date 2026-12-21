@@ -1,6 +1,6 @@
 # CWSR Performance Scenario Examples (Draft)
 
-**Version:** 0.1.0-draft  
+**Version:** 0.2.0-draft  
 **Branch:** `research/three-layer-agi`
 
 Three synthetic machine-readable examples exercise the coordinated work, rhythm, and performance notation domains:
@@ -9,19 +9,35 @@ Three synthetic machine-readable examples exercise the coordinated work, rhythm,
 2. `02_large_format_live.json` — public large-format writing, concurrent movement, audience interaction, and a pause.
 3. `03_contextual_presentation.json` — structured, explicitly context-bound presentation; not a universal ritual.
 
-## Representation rules demonstrated
+## Shared representation contract
 
 - Work structure remains canonical: `work → pages → lines → characters`.
-- Rhythm is a distinct domain with separate work-level and performance-level references.
-- Performance is a parallel event stream linked to work elements where useful.
-- Event type, scope, temporal position, epistemic status, provenance, and contextual/normative status are separate.
-- Intended, observed, prescribed, unknown, and unspecified timing are not interchangeable.
-- Concurrent events use a shared `concurrency_group` and/or an `overlaps` relation.
-- No generated trajectory, measured brush pressure, or historical fact is inferred.
-- `normative_status` is separate from `epistemic_status`.
+- Rhythm is a distinct domain with separate `work_rhythm` and `performance_rhythm` collections.
+- Performance is a parallel event stream linked to work elements through explicit score associations.
+- Event type (`event_type`), semantic scope (`event_scope`), temporal data (`temporal`), epistemic status, provenance, and normative status are separate.
+- Event relations use `relation_type`, `from_event`, and `to_event`; all endpoints must resolve to event IDs in the same performance record.
+- Actor, rhythm, work/page/line/character, and event references use stable IDs within their respective namespaces.
+- Work-level intended rhythm is not interchangeable with performance timing. Prescribed, intended, observed, inferred, Layer-3-realized, unknown, and synthetic-fixture information must remain distinguishable.
+- Concurrency is expressed through `concurrency_group` and/or an explicit `overlaps` relation; sequence index alone does not imply non-overlap.
+- Context-specific `normative_status` is distinct from epistemic status.
+- No generated trajectory, measured brush pressure, or historical fact is inferred from these examples.
 
-## Validation status
+## JSON Schema and tests
 
-These are invented design examples, not recordings or approved protocols. They support manual semantic review and future JSON Schema design. Event IDs and fields remain draft. They have not been validated by a formal JSON Schema, application code, practitioner interviews, or CI conformance tests.
+The Draft 2020-12 schema is:
+
+`layer2_notation/notation_system/schemas/cwsr-performance-example-0.2.0.schema.json`
+
+Run the focused conformance tests:
+
+```bash
+python -m unittest discover -s tests -p "test_cwsr_performance_scenarios.py" -v
+```
+
+The test suite uses the repository's existing `jsonschema` CI dependency and checks schema conformance, reference integrity, synthetic epistemic labeling, and explicit concurrency representation.
+
+## Status and limitations
+
+These are invented design fixtures, not recordings, practitioner protocols, or approved cultural practices. The schema is a draft contract for this example family, not yet a universal finalized CWSR score schema. Practitioner review and future compatibility review remain necessary.
 
 Do not use these examples to finalize glyphs or modify `symbols.json`.
