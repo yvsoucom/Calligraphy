@@ -1112,3 +1112,60 @@ For every externally informed entry, preserve source title/creator/institution, 
 
 ### Status
 This entry records the user's direction and research authorization. It does not claim that external research has been performed or that inventories are complete. No production symbol IDs, registries, scores, schemas, renderers or validators were changed by this discussion entry. Continue on `research/three-layer-agi`; leave `master` untouched.
+
+
+## 2026-12-22 — Begin Evidence-Based Expansion of the WORK Taxonomy
+
+**Record type:** External research synthesis and expanded WORK-domain taxonomy draft; expert and exemplar review pending  
+**Branch:** `research/three-layer-agi`
+
+### User instruction
+The user approved beginning the expanded WORK/RHYTHM/PERFORMANCE taxonomy and symbol-inventory work, starting with WORK, and explicitly asked that this discussion be saved.
+
+### Research performed
+Conducted an initial source review focused on Chinese calligraphy scripts, stroke families, character components and component-composition grammar. Sources included:
+- Asian Art Museum Education, “An Introduction to Chinese Calligraphy” and “An Introduction to Chinese Character and Brushstrokes”.
+- Smithsonian National Museum of Asian Art, “China’s Calligraphic Arts” and “Understanding Chinese Characters”.
+- The Metropolitan Museum of Art, Dawn Delbanco, “Chinese Calligraphy”.
+- Unicode Consortium, Unicode 16.0 Core Specification, Chapter 18 (Ideographic Description Sequences).
+- Unicode Ideographic Research Group, IRGN2438, HKSCS-2016 IDS assignment principles.
+- GB/T 12200.2-94, government-hosted PDF, for terminology distinguishing strokes, stroke order, components and indexing radicals. Current standard status remains to be checked.
+
+### Research conclusions
+1. The five script profiles require independent realization catalogues. Shared stroke families are useful as a cross-script index, but not as a claim that all five scripts use identical forms or conventions.
+2. WORK must distinguish the graphic stroke/character form from the physical brush action. Brush entry, pressure, speed, lift and trajectory belong to PERFORMANCE; elapsed intervals and pacing belong to RHYTHM.
+3. Component identity, dictionary radical/indexing role, semantic/phonetic function, script-specific component form and component occurrence are distinct concepts.
+4. Unicode IDS provides a useful abstract grammar for spatial composition (left/right, above/below, multi-part, enclosure and overlap). IDS is not a rendered calligraphic form, not a unique decomposition authority and not a record of actual stroke order. Alternative decompositions and source provenance must be preserved.
+5. Script-specific cataloguing must distinguish at least: 行书's visible/implied/absent connections; 草书's 章草/今草/狂草 where evidenced; 隶书's period/model-specific forms and terminal treatments; 篆书's 大篆/小篆 and inscriptional-source distinctions; and named 楷书 models/calligrapher variants.
+6. Component and stroke lists in this first pass are coverage candidates, not exhaustive inventories. Each detailed variant needs a named exemplar, evidence record and review status.
+
+### Repository change
+Created:
+`layer2_notation/notation_system/ontology/CWSR_WORK_TAXONOMY_RESEARCH.md`
+
+The draft defines:
+- WORK scope and five composition levels;
+- shared stroke families, a feature model and compound/conventional stroke candidate families;
+- separate profiles and evidence cautions for all five scripts;
+- stroke-order and graphic-relation semantics;
+- component identity classes, candidate component families and composition topology;
+- Unicode IDS operator mapping and its limitations;
+- character structure and multi-scale line/page/whole-work vocabularies;
+- proposed canonical ID patterns (examples only; not registered);
+- a suggested machine model separating reusable definitions from score occurrences;
+- source register, retrieval date, reuse notes, gaps and next research steps.
+
+Commit adding the research draft:
+`68358a17bb0c38b4e7502c3af6a5f65d82ea2a9f`.
+
+### Status and boundaries
+- This is an initial evidence-based research draft, not a complete or expert-validated WORK inventory.
+- No production `symbols.json`, taxonomy JSON, score, schema, renderer, validator, PDF or test was changed.
+- No legacy ID was migrated or removed. Proposed IDs are examples only and are not registered.
+- No third-party image or protected diagram was copied into the repository.
+- External source reuse/license status is recorded at the level currently known; the current validity of GB/T 12200.2-94 and exemplar-specific image rights still require verification.
+- The RHYTHM and PERFORMANCE inventories have not yet been expanded in this research pass.
+- All work targets `research/three-layer-agi`; `master` remains untouched.
+
+### Next step
+Audit and reconcile the exact existing five-script profile files and detailed stroke/component catalogues; then select and document named exemplars and build script-specific WORK inventories before any canonical registry migration.
