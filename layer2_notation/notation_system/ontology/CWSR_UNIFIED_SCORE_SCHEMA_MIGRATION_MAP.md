@@ -147,3 +147,16 @@ Only after these gates pass should the three score instances and renderer output
 ## 9. Scope boundary
 
 This document is a migration specification, not an implementation. It does not itself change the canonical schema, 0.3.0 draft, registry, score instances, renderer, PDFs, tests or workflows. All subsequent implementation must remain on `research/three-layer-agi`; `master` remains untouched.
+
+## 10. Event identity and symbol-use contract
+
+See the detailed design specification in [CWSR Event Identity and Symbol Reference Specification](CWSR_EVENT_IDENTITY_AND_SYMBOL_REFERENCE_SPEC.md).
+
+The unified contract should distinguish:
+- stable score-local occurrence identity (`event_id`);
+- current local order (`sequence_index`);
+- zero or more typed reusable symbol references (`symbol_uses[].symbol_ref`);
+- an optional generated sequence-plus-symbol `display_id`;
+- the event's hierarchical parent/location, which is a locator rather than its immutable identity.
+
+The detailed specification also defines revision stability, legacy `stroke_id` compatibility, migration from `notation_symbols[]`, Layer-3 registry resolution, derived lookup indexes and required semantic tests. These are proposed design rules; no production schema or score has yet been migrated.
