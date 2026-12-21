@@ -312,3 +312,19 @@ The scenarios test different risks: over-ritualizing ordinary practice; reducing
 6. Do not finalize glyphs until the three scenarios pass semantic review.
 
 No event IDs or glyphs are finalized by this architectural clarification.
+
+
+## 13. Three-scenario validation findings (2026-12-22)
+
+The proposed vocabulary was desk-reviewed against quiet traditional studio writing, large-format live calligraphy with full-body movement and audience, and a structured culturally contextualized presentation. All three scenarios are representable at the conceptual level, with qualifications. The review is documented in `CWSR_THREE_SCENARIO_VALIDATION.md`.
+
+The most important gaps are semantic rather than a lack of event names:
+- Distinguish compositional rest, prescribed interval, intended performer pause, observed performer pause and Layer-3 generated interval.
+- Do not make quarter-note BPM the universal time model. Use neutral time/duration values; BPM is optional when explicitly synchronized with music.
+- Distinguish compositional emphasis, intended expressive accent and observed/realized attack.
+- Define borrowed `p/mp/mf/f` dynamics as qualitative expressive levels if retained; do not imply sound volume or measured brush pressure.
+- Add optional practice/normative metadata (prescribed, customary, optional, locally adopted, contested, unknown) separately from epistemic status and provenance.
+- Support overlapping events, actor-specific actions and external cue references with a `synchronized_with` relation when evidenced.
+- Consider optional extensions for signing, sealing, mounting, drying/setting aside, correction/rework and assistant actions; these are candidates, not approved core events.
+
+**Outcome:** the three-domain architecture and current event vocabulary pass a conceptual desk review with qualifications. This is not practitioner endorsement, schema validation or glyph approval. Registry v0.4.0 remains unchanged; no glyphs or event IDs are finalized by this review.
