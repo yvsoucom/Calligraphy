@@ -790,3 +790,47 @@ Retain separate score-event and reusable symbol identities. Exploit the hierarch
 
 ### Scope and status
 This entry records the design clarification only. No production schema, score instance, symbol registry, Layer-3 resolver, renderer, tests or generated index was changed. All changes target `research/three-layer-agi`; `master` remains untouched.
+
+## 2026-12-22 — Composite, Sequence-and-Symbol-Based Score Instance Labels
+
+**Record type:** Identifier-format proposal; canonical schema decision pending  
+**Branch:** `research/three-layer-agi`
+
+### User question
+The user asked whether a score-instance ID should be prefixed with its sequence number and symbol ID, and requested that this discussion be saved.
+
+### Assessment
+A composite identifier containing sequence information and the reusable symbol ID is useful for readability, debugging, deterministic traversal and Layer-3 diagnostics. Example display labels:
+
+- `stroke-0001-cwsr.work.stroke.start`
+- `stroke-0002-cwsr.work.stroke.start`
+- `stroke-0003-cwsr.work.stroke.end`
+
+This visibly communicates event order and notation meaning. However, sequence and symbol meaning are mutable attributes: inserting/reordering events can change sequence numbers, and a notation migration can change a symbol reference through an explicit alias or version transition. Therefore, the composite should not automatically be the immutable canonical identity if other records, RSL feedback or generated artifacts depend on it.
+
+### Recommended four-part model
+Keep these concepts explicit:
+
+1. **`event_id`** — stable identity of one occurrence, independent of its current position and symbol label; for example, `stroke-7f31a2` (illustrative only).
+2. **`sequence_index`** — the event's current ordinal position, for example `1`, `2`, `3`.
+3. **`symbol_ref`** — the reusable, domain-prefixed symbol definition, for example `cwsr.work.stroke.start`.
+4. **`display_id`** — an optional generated human-readable composite, for example `stroke-0001-cwsr.work.stroke.start`.
+
+The composite `display_id` should be derived from the event type, formatted sequence index and canonical symbol reference. It is not a second independently assigned identity and should be regenerated when sequence or symbol reference changes.
+
+### Layer-3 use
+Layer 3 should use `event_id` for persistent traceability and references; `sequence_index` (or the explicit hierarchy/order relations) for traversal; and `symbol_ref` for registry resolution. It may display or log `display_id` for convenient human inspection. RSL outputs should retain the stable `event_id` and record the relevant score/registry versions; they should not rely solely on a sequence-derived display label.
+
+### Constraints and open questions
+- Define whether event IDs are globally unique within a score document and how they are generated.
+- Define whether event IDs must remain stable across score revisions; if so, specify revision and copy/fork behavior.
+- Define canonical sequence semantics separately from string sorting; zero-padding is for display only.
+- Define a safe encoding for dotted symbol IDs if used in display labels.
+- Do not require every structural event or metadata item to have a symbol reference.
+- The exact field names and format remain subject to the unified CWSR schema design and compatibility review.
+
+### Decision status
+The composite sequence-plus-symbol format is accepted as a useful **display/diagnostic ID proposal**, not yet approved as the canonical immutable event ID. The recommended architecture keeps stable event identity, sequence position and symbol reference separate, with a generated composite label for convenience.
+
+### Scope and status
+This entry records the design discussion only. No production schema, score instance, symbol registry, Layer-3 resolver, renderer, tests or generated IDs were changed. All changes target `research/three-layer-agi`; `master` remains untouched.
