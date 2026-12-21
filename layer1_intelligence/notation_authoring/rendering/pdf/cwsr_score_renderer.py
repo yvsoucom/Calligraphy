@@ -571,8 +571,11 @@ def _symbol_registry_payload() -> dict[str, Any]:
     return payload
 
 
-def _symbol_glyphs(annotation: Any, registry: dict[str, dict[str, Any]]) -> str:
-    """Render only explicitly authored semantic IDs; never infer meaning from prose."""
+def _symbol_glyphs(annotation: Any, registry: dict[str, dict[str, Any]], pdfmetrics: Any = None) -> str:
+    """Render only explicitly authored semantic IDs; never infer meaning from prose.
+
+    If a configured font lacks a glyph, render its stable ID as a readable fallback.
+    """
     if isinstance(annotation, dict):
         ids = annotation.get("ids", annotation.get("symbols", []))
     else:
@@ -582,7 +585,12 @@ def _symbol_glyphs(annotation: Any, registry: dict[str, dict[str, Any]]) -> str:
     glyphs = []
     for symbol_id in ids:
         if isinstance(symbol_id, str) and symbol_id in registry:
-            glyphs.append(registry[symbol_id]["glyph"])
+            glyph = registry[symbol_id]["glyph"]
+            if pdfmetrics is not None and any(
+                _font_for_character(char, pdfmetrics) == "Helvetica" for char in glyph
+            ):
+                glyph = f"[{symbol_id}]"
+            glyphs.append(glyph)
     return " ".join(glyphs)
 
 
@@ -756,7 +764,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
         text(margin + 8, y, f"Page rhythm: {_first(page_meta, 'rhythm', 'page_rhythm', default='unspecified')}", 7)
         y -= 12
         text(margin + 8, y, f"Page performance: {_first(page_meta, 'performance', 'page_performance', default='unspecified')}", 7)
-        page_symbols = _symbol_glyphs(page_meta.get("notation_symbols", []), registry)
+        page_symbols = _symbol_glyphs(page_meta.get("notation_symbols", []), registry, pdfmetrics)
         if page_symbols:
             y -= 11
             text(margin + 8, y, f"Notation: {page_symbols}", 11)
@@ -810,7 +818,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
             text(margin + 8, y, f"Line rhythm: {_first(line, 'rhythm', 'tempo_profile', 'rhythm_beats', default=_first(line_zhangfa, 'rhythm_beats', default='unspecified'))}", 7)
             y -= 11
             text(margin + 8, y, f"Line performance: {_first(line, 'performance', 'performance_plan', 'gesture', default=_first(line_zhangfa, 'gesture', default='unspecified'))}", 7)
-            line_symbols = _symbol_glyphs(line.get("notation_symbols", []), registry)
+            line_symbols = _symbol_glyphs(line.get("notation_symbols", []), registry, pdfmetrics)
             if line_symbols:
                 y -= 11
                 text(margin + 8, y, f"Notation: {line_symbols}", 11)
@@ -830,7 +838,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
                 text(x + 7, y + 20, char["glyph"], 17)
                 text(x + 5, y + 7, f"R: {_first(char, '_rhythm', 'rhythm', default='unspecified')}", 5)
                 text(x + 5, y - 1, f"P: {_first(char, '_performance', 'performance', default='unspecified')}", 5)
-                char_symbols = _symbol_glyphs(char.get("notation_symbols", []), registry)
+                char_symbols = _symbol_glyphs(char.get("notation_symbols", []), registry, pdfmetrics)
                 if char_symbols:
                     text(x + 5, y - 14, char_symbols, 9)
                 x += 82
