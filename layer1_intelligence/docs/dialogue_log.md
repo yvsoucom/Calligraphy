@@ -739,3 +739,54 @@ This creates a traceable chain:
 
 ### Scope and status
 This entry records the design decision and implementation requirements only. No production schema, symbol registry, score instance, Layer-3 resolver, renderer, tests or generated mapping table was changed. All changes target `research/three-layer-agi`; `master` remains untouched.
+
+## 2026-12-22 — Hierarchical Score-Event IDs Versus Reusable Symbol IDs
+
+**Record type:** Identifier architecture clarification; schema and implementation pending  
+**Branch:** `research/three-layer-agi`
+
+### User question
+The user asked whether, because score IDs are hierarchical and sequential, the score should reuse the same IDs as symbols to simplify Layer-3 implementation, and requested that this discussion be saved.
+
+### Clarification
+The hierarchical and sequential structure of a score should indeed be used to make Layer-3 traversal and resolution straightforward. However, a hierarchical score-event ID and a reusable symbol ID identify different things:
+
+- A **score-event ID** identifies one particular occurrence at a location in a score hierarchy and/or sequence.
+- A **symbol ID** identifies the reusable notation concept/type used by that occurrence.
+
+The two should not be collapsed into one identity. A reusable symbol can appear in many score locations; using the same symbol ID as every occurrence ID would make those occurrences indistinguishable and would prevent reliable event-specific references, feedback and realization tracking.
+
+### Recommended representation
+Use a deterministic, hierarchical or path-like score-event ID (or an equivalent stable typed path) and a direct symbol reference on the event. Illustrative example only:
+
+```json
+{
+  "id": "work/page-001/line-001/character-001/stroke-001",
+  "event_type": "stroke",
+  "sequence_index": 1,
+  "symbol_ref": "cwsr.work.stroke.start"
+}
+```
+
+Here the hierarchical ID answers **which occurrence and where in the score**; `symbol_ref` answers **which reusable notation definition applies**. The exact path grammar, escaping, stability rules and field names remain to be finalized in the canonical schema.
+
+### Layer-3 implementation benefit
+Layer 3 can traverse the score hierarchy and sequence directly, use each event's `symbol_ref` for constant-time or indexed registry lookup, and preserve the hierarchical event ID in all generated geometry, SVG elements, diagnostics and RSL feedback. This is simpler and safer than deriving symbol meaning from the event ID or maintaining a hand-authored external mapping table.
+
+A derived index may map:
+`hierarchical event ID → symbol_ref → registry definition`.
+It should be generated from the score and versioned registry, not maintained as a second source of truth.
+
+### Additional design rules
+1. The score-event ID must be unique within its declared scope (preferably globally unique within the score document) and stable enough for references and feedback.
+2. Sequence order should be represented explicitly or unambiguously by the hierarchy/sequence fields; do not rely on lexicographic sorting of IDs unless the grammar guarantees it.
+3. The symbol reference should be validated against the declared registry version and owning domain.
+4. Not every structural event or metadata record necessarily requires a symbol reference.
+5. If a symbol changes its display glyph or implementation, score-event identity remains unchanged; if an event is moved or reordered, the project must define whether its path ID is stable identity or a derived locator. A robust design may therefore keep an immutable event ID plus a separate hierarchical path/locator.
+6. Do not encode the reusable symbol ID into the event ID as a substitute for an explicit typed reference. It may be included in a generated display/debug path, but must not become the canonical identity rule.
+
+### Decision
+Retain separate score-event and reusable symbol identities. Exploit the hierarchical/sequential score structure for event location and traversal, and place an explicit `symbol_ref` on applicable events. This preserves occurrence identity while keeping Layer-3 symbol resolution direct and efficient.
+
+### Scope and status
+This entry records the design clarification only. No production schema, score instance, symbol registry, Layer-3 resolver, renderer, tests or generated index was changed. All changes target `research/three-layer-agi`; `master` remains untouched.
