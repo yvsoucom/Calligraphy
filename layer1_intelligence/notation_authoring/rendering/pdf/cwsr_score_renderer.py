@@ -709,6 +709,10 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
         text(margin + 8, y, f"Page rhythm: {_first(page_meta, 'rhythm', 'page_rhythm', default='unspecified')}", 7)
         y -= 12
         text(margin + 8, y, f"Page performance: {_first(page_meta, 'performance', 'page_performance', default='unspecified')}", 7)
+        legacy_zhangfa = [_mapping(item["line"].get("Zhangfa")) for item in page["lines"] if item["line"].get("Zhangfa")]
+        if legacy_zhangfa and not page_meta:
+            y -= 12
+            text(margin + 8, y, f"Legacy Zhangfa (stored on lines): {_display(legacy_zhangfa[0])}", 7)
         y -= 22
 
         # Traditional vertical layout is drawn right-to-left only when declared.
@@ -751,9 +755,10 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
                 y = next_page("B — MULTI-CHARACTER LINE SCORE")
             text(margin, y, line_label, 10)
             y -= 14
-            text(margin + 8, y, f"Line rhythm: {_first(line, 'rhythm', 'tempo_profile', 'rhythm_beats', default='unspecified')}", 7)
+            line_zhangfa = _mapping(line.get("Zhangfa"))
+            text(margin + 8, y, f"Line rhythm: {_first(line, 'rhythm', 'tempo_profile', 'rhythm_beats', default=_first(line_zhangfa, 'rhythm_beats', default='unspecified'))}", 7)
             y -= 11
-            text(margin + 8, y, f"Line performance: {_first(line, 'performance', 'performance_plan', 'gesture', default='unspecified')}", 7)
+            text(margin + 8, y, f"Line performance: {_first(line, 'performance', 'performance_plan', 'gesture', default=_first(line_zhangfa, 'gesture', default='unspecified'))}", 7)
             y -= 20
             x = margin + 10
             for char in line_record["characters"]:
