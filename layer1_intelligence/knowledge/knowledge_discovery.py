@@ -50,6 +50,7 @@ def assess_local_knowledge_coverage(
             row = {
                 "task_id": task.get("task_id"), "scope": task.get("scope"),
                 "node_id": task.get("node_id"), "domain": domain,
+                "scope_content": task.get("scope_content"),
                 "local_knowledge_ids": matches,
             }
             if matches:
@@ -76,6 +77,7 @@ def build_web_search_queries(
         terms = [str(x or "").strip() for x in (
             title, script_profile, style, exemplar,
             str(gap.get("scope") or "").replace("_", " "),
+            gap.get("scope_content"),
             gap.get("domain"),
         ) if str(x or "").strip()]
         domain = gap.get("domain")
@@ -143,6 +145,7 @@ def collect_web_candidates(
                 candidates.append({
                     "candidate_id": f"web-{len(candidates) + 1:05d}",
                     "task_id": request.get("task_id"),
+                    "target_task_ids": request.get("target_task_ids", [request.get("task_id", "")]),
                     "scope": request.get("scope"),
                     "node_id": request.get("node_id"),
                     "domain": request.get("domain"),
