@@ -244,5 +244,91 @@
       "additionalProperties": false
     }
   },
-  "additionalProperties": false
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "WORK"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "concepts": {
+            "items": {
+              "properties": {
+                "domain": {
+                  "const": "WORK"
+                },
+                "id": {
+                  "pattern": "^cwsr\\.work\\."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "RHYTHM"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "concepts": {
+            "items": {
+              "properties": {
+                "domain": {
+                  "const": "RHYTHM"
+                },
+                "id": {
+                  "pattern": "^cwsr\\.rhythm\\."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "PERFORMANCE"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "concepts": {
+            "items": {
+              "properties": {
+                "domain": {
+                  "const": "PERFORMANCE"
+                },
+                "id": {
+                  "pattern": "^cwsr\\.performance\\."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
