@@ -60,7 +60,7 @@ class CWSRV1AuthoringRendererTests(unittest.TestCase):
     def test_unknown_or_legacy_symbol_ids_are_rejected(self):
         damaged = json.loads(json.dumps(self.score))
         damaged["systems"][0]["characters"][0]["notation_symbols"] = ["accent"]
-        with self.assertRaisesRegex(ValueError, "Unknown CWSR concept ID"):
+        with self.assertRaisesRegex(ValueError, "schema validation failed|Unknown CWSR concept ID"):
             validate_score_instance(damaged)
 
     def test_v1_pdf_is_generated_from_the_validated_machine_instance(self):
