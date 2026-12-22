@@ -81,15 +81,18 @@ Implemented in `claim_knowledge.py`:
 
 Tests are added in `tests/test_claim_knowledge.py` for evidence requirements, pending status, domain constraints and the review/promotion gate.
 
+## Current orchestration integration
+
+The claim agent is wired into `NotationResearchAgent` and exposed through `NotationSystemAgent`. A single synthesis response supplies claim candidates; the candidates are validated against source IDs inspected during that run and submitted to the configured JSONL review queue. The default synthesizer still returns no claims, so no factual claims are fabricated without a reasoning backend. Integration tests are added in `tests/test_claim_research_integration.py`.
+
 ## Open implementation work
 
-1. Integrate the claim agent into `NotationResearchAgent` and `NotationSystemAgent` so a single research run reads pages, extracts candidates and returns source-linked claims.
-2. Improve document readers to preserve paragraph/section/page boundaries and expose stable locators; PDF, IIIF/image and OCR readers need format-specific provenance.
-3. Add a persistent contradiction queue and reviewer workflow for claim relations.
-4. Add claim revision/supersession and duplicate-claim handling without destroying provenance.
-5. Define the canonical accepted-corpus schema, indexing/retrieval API and migration path from existing evidence JSONL records.
-6. Run the new and existing tests in a repository checkout/CI. Adding tests is not evidence that they have passed.
-7. Add review UX and controlled promotion into the reusable Layer-1 knowledge store.
+1. Improve document readers to preserve page/paragraph/section boundaries and expose stable locators; PDF, IIIF/image and OCR readers need format-specific provenance.
+2. Add a persistent contradiction queue and reviewer resolution workflow; the current comparator is an injected primitive, not yet connected to the research-run UI.
+3. Add claim revision/supersession and duplicate-claim handling without destroying provenance.
+4. Define the canonical accepted-corpus schema, indexing/retrieval API and migration path from existing evidence JSONL records.
+5. Run the new and existing tests in a repository checkout/CI. Adding tests is not evidence that they have passed.
+6. Add review UX and controlled promotion into the reusable Layer-1 knowledge store.
 
 ## Safeguards
 
