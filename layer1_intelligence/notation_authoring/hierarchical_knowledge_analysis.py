@@ -44,6 +44,20 @@ def _read_json(path: Path) -> Any | None:
         return None
 
 
+def _contains_profile(value: Any, profile: str) -> bool:
+    if isinstance(value, dict):
+        return any(
+            (key in {"script", "script_profile", "scripts"} and
+             ((isinstance(child, str) and child.casefold() == profile) or
+              (isinstance(child, list) and any(isinstance(x, str) and x.casefold() == profile for x in child))))
+            or _contains_profile(child, profile)
+            for key, child in value.items()
+        )
+    if isinstance(value, list):
+        return any(_contains_profile(child, profile) for child in value)
+    return False
+
+
 def _relative(path: Path, root: Path) -> str:
     try:
         return path.resolve().relative_to(root.resolve()).as_posix()
@@ -80,7 +94,7 @@ def _work_evidence(request: Any, knowledge_root: Path) -> list[dict[str, str]]:
             continue
         serialized = json.dumps(data, ensure_ascii=False).casefold()
         reasons = []
-        if profile and profile in serialized:
+        if profile and _contains_profile(data, profile):
             reasons.append("script_profile_reference")
         if any(term in serialized for term in query_terms):
             reasons.append("work_style_or_exemplar_candidate")
