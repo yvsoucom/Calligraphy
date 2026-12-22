@@ -3932,3 +3932,7 @@ This entry records the agreed design only. No composer code, request files, test
 - The scenario composer preserves explicitly authored line-rhythm relations when it adds line-level rhythm annotations.
 - Positional compatibility for the existing AuthoringRequest constructor is retained by placing the new optional scenario field after the existing title field; scenario validation still rejects a missing value at composition time.
 - The latest branch status query returned no associated push workflow run or status checks for the current implementation commit. Runtime test success is therefore **not yet verified**; run the focused test modules in the repository environment before treating this phase as complete.
+
+- The three generated score IDs include their scenario names to avoid collisions when the same work and script are authored under multiple scenarios.
+- The qualitative rhythm arc uses "steady" rather than "measured" to avoid implying measured timing.
+- The retained poem-specific fixture clears the quiet-studio performance event when building its rhythm-authored example and records the correct scenario label for each legacy fixture.
