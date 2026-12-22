@@ -18,7 +18,18 @@
     "unregistered_ids": [
       "sequence_cross_checked",
       "stroke_subtype_pending"
-    ]
+    ],
+    "duplicate_legacy_field": {
+      "field_path": "systems[].characters[].stroke_events[]",
+      "canonical_field_path": "systems[].characters[].stroke_plan.stroke_events[]",
+      "duplicate_event_records": 42,
+      "matching_stroke_ids": 42,
+      "mismatched_records": 0,
+      "raw_symbol_occurrences_in_duplicate_records": 126,
+      "canonical_stroke_event_records": 153,
+      "canonical_notation_symbol_occurrences_after_removing_duplicate_records": 454,
+      "explanation": "The deprecated stroke_events array duplicates 42 records already present in stroke_plan.stroke_events. The duplicate records carry stroke_event, sequence_cross_checked and stroke_subtype_pending once each. Remove the deprecated array during the no-backward-compatibility migration; retain the canonical stroke_plan records and migrate their typed fields."
+    }
   },
   "policy": {
     "backward_compatibility": false,
@@ -424,7 +435,9 @@
       "mapping_status": "move_out_candidate",
       "target_representation": "event_type: stroke plus event_id",
       "score_occurrences_in_libai_v0_8": 195,
-      "rationale": "Event kind/occurrence identity, not a reusable symbol."
+      "rationale": "Event kind/occurrence identity, not a reusable symbol. Raw count includes 42 duplicate legacy stroke_events records; canonical stroke_plan has 153 stroke events.",
+      "canonical_field_occurrences": 153,
+      "duplicate_legacy_field_occurrences": 42
     },
     {
       "legacy_id": "unspecified",
@@ -525,8 +538,10 @@
       "candidate_domain": null,
       "mapping_status": "unresolved",
       "score_occurrences_in_libai_v0_8": 84,
-      "target_representation_candidate": "typed sequence-order validation result with method, status and provenance",
-      "rationale": "Not present in the 59-entry registry. Inspect all 84 exact occurrences and surrounding fields before replacing; do not assume it is a symbol."
+      "target_representation_candidate": "typed sequence verification field (candidate: sequence_verification_status: cross_checked) on canonical stroke_plan.stroke_events; inspect exact semantics before approval",
+      "rationale": "Not present in the 59-entry registry. Inspect all 84 exact occurrences and surrounding fields before replacing; do not assume it is a symbol. The 84 raw tokens are 42 canonical stroke records plus 42 duplicates in the deprecated stroke_events array; their verification_status string is sequence_cross_checked_stroke_subtype_pending.",
+      "canonical_field_occurrences": 42,
+      "duplicate_legacy_field_occurrences": 42
     },
     {
       "legacy_id": "stroke_subtype_pending",
@@ -534,8 +549,10 @@
       "candidate_domain": null,
       "mapping_status": "unresolved",
       "score_occurrences_in_libai_v0_8": 84,
-      "target_representation_candidate": "typed stroke-subtype classification state with known subtype kept separate",
-      "rationale": "Not present in the 59-entry registry. Inspect all 84 exact occurrences and surrounding fields before replacing; do not assume it is a symbol."
+      "target_representation_candidate": "typed stroke subtype classification field (candidate: stroke_subtype_status: pending) on canonical stroke_plan.stroke_events; inspect exact semantics before approval",
+      "rationale": "Not present in the 59-entry registry. Inspect all 84 exact occurrences and surrounding fields before replacing; do not assume it is a symbol. The 84 raw tokens are 42 canonical stroke records plus 42 duplicates in the deprecated stroke_events array; their verification_status string is sequence_cross_checked_stroke_subtype_pending.",
+      "canonical_field_occurrences": 42,
+      "duplicate_legacy_field_occurrences": 42
     }
   ],
   "cleanup_gate": [
