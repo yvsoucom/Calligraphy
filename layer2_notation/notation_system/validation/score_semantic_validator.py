@@ -105,13 +105,13 @@ def validate_score(
                     pending_provenance.append((ref, path))
 
     pending_provenance: list[tuple[Any, str]] = []
-    concept_uses: list[tuple[str, str, str]] = []
+    concept_uses: list[tuple[Any, str, str, str]] = []
 
     def add_annotation(annotation: dict[str, Any], domain: str, scope: str, path: str, id_key: str | None) -> None:
         if id_key and id_key in annotation:
             register(annotation[id_key], f"{path}.{id_key}")
         cid = annotation.get("concept_id")
-        concept_uses.append((cid, scope, f"{path}.concept_id"))
+        concept_uses.append((cid, scope, f"{path}.concept_id", domain))
         check_provenance_refs(annotation, path)
 
     def add_rhythm(container: Any, scope: str, path: str) -> None:
@@ -127,7 +127,7 @@ def validate_score(
         for i, event in enumerate(container.get("events", [])):
             if isinstance(event, dict):
                 register(event.get("event_id"), f"{path}.events[{i}].event_id")
-                concept_uses.append((event.get("concept_id"), scope, f"{path}.events[{i}].concept_id"))
+                concept_uses.append((event.get("concept_id"), scope, f"{path}.events[{i}].concept_id", "PERFORMANCE"))
                 check_provenance_refs(event, f"{path}.events[{i}]")
                 # Target resolution is deferred until all structural IDs are known.
                 for target in event.get("target_ids", []):
@@ -174,7 +174,7 @@ def validate_score(
                     process_scope(stroke, "stroke", f"{path}.stroke_plan.strokes[{i}]")
                     stroke_type = stroke.get("stroke_type_concept_id")
                     if stroke_type:
-                        concept_uses.append((stroke_type, "stroke", f"{path}.stroke_plan.strokes[{i}].stroke_type_concept_id"))
+                        concept_uses.append((stroke_type, "stroke", f"{path}.stroke_plan.strokes[{i}].stroke_type_concept_id", "WORK"))
 
     register(score.get("score_id"), "$.score_id")
     root = score.get("work")
@@ -197,14 +197,14 @@ def validate_score(
         if target not in structural_ids:
             errors.append(f"{path}: unresolved structural target ID {target!r}")
 
-    for cid, required_scope, path in concept_uses:
+    for cid, required_scope, path, expected_domain in concept_uses:
         if not isinstance(cid, str) or cid not in concepts:
             errors.append(f"{path}: unknown concept ID {cid!r}")
             continue
         actual_domain, concept = concepts[cid]
         expected_domain = "WORK" if cid.startswith("cwsr.work.") else "RHYTHM" if cid.startswith("cwsr.rhythm.") else "PERFORMANCE" if cid.startswith("cwsr.performance.") else None
         if actual_domain != expected_domain:
-            errors.append(f"{path}: concept domain/ID mismatch for {cid!r}")
+            errors.append(f"{path}: expected {expected_domain} concept, got {actual_domain} for {cid!r}")
         allowed_scopes = concept.get("scope", [])
         if required_scope not in allowed_scopes:
             errors.append(f"{path}: {cid!r} is not declared for scope {required_scope!r}")
