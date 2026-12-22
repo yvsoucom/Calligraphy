@@ -617,11 +617,21 @@
     },
     {
       "legacy_id": "sustain",
-      "candidate_new_id": null,
-      "candidate_domain": null,
-      "mapping_status": "needs_semantic_review",
+      "candidate_new_id": "cwsr.rhythm.sustain",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 12,
-      "rationale": "Specify whether temporal duration, brush/gesture maintenance or visual state is intended."
+      "rationale": "All 12 Li Bai v0.8.0 occurrences are character-level symbolic_character.rhythm_token values of RHYTHM.SUSTAIN; in this score the intended facet is temporal/rhythmic maintenance, not brush holding or visual persistence. This mapping is score-context-specific and should not be generalized to every use of the legacy label.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "sustain",
+      "contextual_evidence": {
+        "occurrence_count": 12,
+        "field": "systems[].characters[].symbolic_character.rhythm_token",
+        "value": "RHYTHM.SUSTAIN",
+        "domain_interpretation": "RHYTHM",
+        "physical_brush_hold_inferred": false
+      }
     },
     {
       "legacy_id": "transition",
