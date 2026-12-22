@@ -196,8 +196,8 @@ class NotationSystemAgent:
         elif plan.task == "source-profile":
             if self.trusted_source_verification_backend is None:
                 raise RuntimeError("source-profile requires a trusted-source verification backend")
-            if not request.trusted_source_candidate or not request.trusted_source_queries:
-                raise ValueError("source-profile requires trusted_source_candidate and trusted_source_queries")
+            if not request.trusted_source_candidate:
+                raise ValueError("source-profile requires trusted_source_candidate; discovery queries are generated automatically when omitted")
             registry = TrustedSourceRegistry(request.trusted_source_registry)
             discovery = TrustedSourceDiscoveryAgent(
                 self._providers(request), self.reader,
