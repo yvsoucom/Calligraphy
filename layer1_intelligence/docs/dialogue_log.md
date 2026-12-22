@@ -4229,3 +4229,12 @@ No pull request was created and no merge was performed during this check because
 ### Follow-up
 
 Recheck run \`51180941074\` for a terminal success/failure result. If successful, compare the exact PR head SHA with the tested commit before merging; do not merge a branch head that has moved beyond the tested commit without a new passing run.
+
+
+## 2026-12-23 — CI Recheck and Target-Branch Verification
+
+The first workflow attempt (\`51180941074\`) reached successful completion of every listed test/build step, including the complete unittest suite, but the workflow run itself was subsequently marked \`cancelled\` when a newer branch commit triggered a replacement run. It is therefore not treated as the final passing gate.
+
+A new workflow run for the latest branch commit \`7ed740234c64aa025f8276132444a019d1ffaaa6\` is \`51181564851\` (run 1269). At the latest check, dependency installation was in progress and the schema/semantic tests and full unittest suite had not yet run. No merge is authorized until this latest run reaches a terminal successful conclusion.
+
+Branch discovery returned \`master\` and a backup branch, but no branch named \`main\`. This matters because the user's request explicitly names \`main\`, while prior project direction has kept \`master\` untouched. Do not silently substitute \`master\` for \`main\`. Once CI passes, ask for confirmation of the intended target branch (or create/use a \`main\` branch only if that is explicitly requested and appropriate). No pull request or merge has been created.
