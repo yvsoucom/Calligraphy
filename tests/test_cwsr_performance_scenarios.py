@@ -7,7 +7,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA_PATH = ROOT / "layer2_notation/notation_system/schemas/cwsr-performance-example-0.3.0.schema.json"
+SCHEMA_PATH = ROOT / "layer2_notation/notation_system/schemas/legacy/cwsr-performance-example-0.3.0.schema.json"
 EXAMPLES_DIR = ROOT / "layer2_notation/notation_instance/performance_scenarios"
 EXAMPLE_PATHS = (
     EXAMPLES_DIR / "01_quiet_studio.json",
