@@ -1,8 +1,8 @@
 # Legacy notation-authoring utilities
 
-These modules are retained for historical reproducibility and inspection. They are not the active CWSR v1.2.0 authoring pipeline.
+These modules are retained for historical reproducibility and inspection. They are not the active CWSR v1.2.1 authoring pipeline.
 
-Use `layer1_intelligence.notation_authoring.general_cwsr_composer` for new CWSR v1.2.0 work.
+Use `layer1_intelligence.notation_authoring.general_cwsr_composer` for new CWSR v1.2.1 work.
 
 ## Archived modules
 
@@ -19,6 +19,6 @@ The archive preserves source behavior except for the archived `rawscoregen.py` i
 - `notation_authoring/score_json/` remains as compatibility re-exports; the implementation now lives in `legacy/score_json/`.
 - `layer1_intelligence/agents/gen_score_agent.py` remains as a compatibility re-export; the implementation now lives in Layer 3 because it generates realization parameters.
 - `../libai_jingyesi_v1_2_1_scenarios.py` is retained as a poem-specific historical fixture generator. The active scenario regression tests now exercise the three human-readable request files through the general composer. The fixture is not moved or deleted until a complete active-branch consumer audit is available.
-- The v1.2.0 composer and its tests remain active.
+- The v1.2.1 general composer and its tests are the active authoring path.
 
 Do not restore archived modules as competing production authoring paths. Any future migration or deletion requires a separate consumer and artifact audit.
