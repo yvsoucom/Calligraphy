@@ -18,7 +18,7 @@ Whole work → page → line → character → stroke, including explicit begin/
 ## Usage
 
 ```bash
-python -m layer1_intelligence.notation_authoring.cwsr_instance_authoring \
+python -m layer1_intelligence.notation_authoring.general_cwsr_composer \
   --score <layer2-instance>/score.json
 
 python -m layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer \
