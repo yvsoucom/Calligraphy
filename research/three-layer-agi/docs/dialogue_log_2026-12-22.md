@@ -170,3 +170,14 @@ Implemented on `research/three-layer-agi`:
 The search provider is intentionally injected rather than tied to one vendor or API. Search results remain unreviewed candidates; snippets are not evidence claims. The module does not automatically download copyrighted material or promote records to trusted knowledge. Actual web retrieval, source-page inspection, evidence extraction, human review, and corpus curation remain distinct next steps. GitHub Actions verification is pending; do not claim tests pass until the workflow finishes.
 
 All changes remain on `research/three-layer-agi`; `master` remains untouched.
+
+
+## Web provider execution and CI follow-up — 2026-12-23
+
+Continued implementation by reusing the existing Layer-1 Brave Search adapter and safe HTTP document reader. Added `execute_web_discovery()` to bridge CWSR task/domain search requests into the existing provider interfaces. Composer CLI now supports opt-in `--web-search` and bounded `--web-read-limit`; live Brave Search requires `BRAVE_SEARCH_API_KEY`. The existing public URL/redirect safety checks, timeout and byte limits remain in force.
+
+Identical scope/domain/query requests are grouped and retain all target task IDs. Scope summaries (including character glyphs and line text) are included in targeted searches. Retrieved pages are recorded as `retrieved_unreviewed` excerpts; no facts are synthesized or verified, no sources are automatically promoted, and no files are downloaded.
+
+Added tests for query grouping and injected provider/reader execution. In the previous full CI run, all eight initial discovery tests and all six hierarchical planner tests passed; three older tests failed because they referenced the pre-archive migration fixture path. The fixture exists at `layer2_notation/notation_instance/legacy/obsolete_score_drafts/`, so both affected test files have been corrected. Fresh CI verification remains pending.
+
+All changes remain on `research/three-layer-agi`; `master` remains untouched.
