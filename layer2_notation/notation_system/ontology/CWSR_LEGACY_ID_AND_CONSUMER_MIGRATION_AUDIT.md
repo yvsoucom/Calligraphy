@@ -184,3 +184,14 @@ The 41 candidate mappings marked `proposed` in the temporary worksheet now have 
 Added `tests/test_cwsr_domain_taxonomies.py` with standard-library structural checks for unique domain-qualified IDs, optional embedded symbols, no aliases/runtime resolution, dotted score IDs, and rejection of the duplicate stroke field.
 
 The target files are intentionally versioned separately from the current production manifest/schema. The legacy score, old taxonomy/registry, original schema, `notation.json`, authoring code, PDF renderer, validators and fixtures have not yet been migrated. This phase does not claim that old IDs have been replaced in any production score.
+
+ 
+## 11. Contextual review of ambiguous IDs in Li Bai v0.8.0
+
+Inspected every Li Bai v0.8.0 occurrence of the six IDs previously marked for semantic refinement. Only `continuity` and `sustain` occur in this score.
+
+- `sustain`: all 12 occurrences are in `systems[].characters[].symbolic_character.rhythm_token` with value `RHYTHM.SUSTAIN`. A score-context-specific proposal `cwsr.rhythm.sustain` was added to the RHYTHM taxonomy with a definition that explicitly does not imply a physical brush hold. The temporary mapping status is now `proposed`.
+- `continuity`: four of five occurrences are at line/system level and corroborated by `symbolic_line.rhythm = RHYTHM.CONTINUE`. A context-specific proposal `cwsr.rhythm.continuity` was added to the RHYTHM taxonomy for those four occurrences. The fifth occurrence is at `art_whole.notation_symbols`; its associated whole-work PERFORMANCE model does not disambiguate gesture continuity from visual/work continuity. The legacy ID remains `needs_semantic_review` and the fifth occurrence is unresolved.
+- `transition`, `echo`, `variation` and `release` have zero occurrences in the active Li Bai v0.8.0 score. Their legacy definitions remain semantically overloaded across domains; no new canonical concepts were forced.
+
+Updated RHYTHM taxonomy count: 34 concepts, 12 symbol-bearing. Updated three-domain total: 140 concepts, 43 symbol-bearing. All are still `PROPOSED`; no production score was rewritten.
