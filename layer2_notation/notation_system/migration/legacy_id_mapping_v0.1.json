@@ -52,7 +52,10 @@
       "candidate_domain": "RHYTHM",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 8,
-      "rationale": "Temporal emphasis; retain separate from visual focus."
+      "rationale": "Temporal emphasis; retain separate from visual focus.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "accent"
     },
     {
       "legacy_id": "beat",
@@ -60,7 +63,10 @@
       "candidate_domain": "RHYTHM",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Temporal beat/boundary."
+      "rationale": "Temporal beat/boundary.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "beat"
     },
     {
       "legacy_id": "short_pause",
@@ -68,7 +74,10 @@
       "candidate_domain": "RHYTHM",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 8,
-      "rationale": "Brief temporal pause."
+      "rationale": "Brief temporal pause.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "short_pause"
     },
     {
       "legacy_id": "long_pause",
@@ -76,7 +85,10 @@
       "candidate_domain": "RHYTHM",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Candidate only after narrowing to a temporal hold, not structural separation."
+      "rationale": "Candidate only after narrowing to a temporal hold, not structural separation.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "long_pause"
     },
     {
       "legacy_id": "lift",
@@ -84,7 +96,10 @@
       "candidate_domain": "PERFORMANCE",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Brush/tool action or intended gesture."
+      "rationale": "Brush/tool action or intended gesture.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "lift"
     },
     {
       "legacy_id": "press",
@@ -92,7 +107,10 @@
       "candidate_domain": "PERFORMANCE",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Pressure intention; not calibrated force."
+      "rationale": "Pressure intention; not calibrated force.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "press"
     },
     {
       "legacy_id": "accelerate",
@@ -100,7 +118,10 @@
       "candidate_domain": "RHYTHM",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Temporal rate change, not geometric acceleration."
+      "rationale": "Temporal rate change, not geometric acceleration.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "accelerate"
     },
     {
       "legacy_id": "decelerate",
@@ -108,7 +129,10 @@
       "candidate_domain": "RHYTHM",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Temporal rate change."
+      "rationale": "Temporal rate change.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "decelerate"
     },
     {
       "legacy_id": "focus",
@@ -116,7 +140,10 @@
       "candidate_domain": "PERFORMANCE",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Candidate for expressive performance emphasis; narrow definition."
+      "rationale": "Candidate for expressive performance emphasis; narrow definition.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "focus"
     },
     {
       "legacy_id": "line_boundary",
@@ -124,7 +151,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Editorial/authored segmentation; not proof of historical lineation."
+      "rationale": "Editorial/authored segmentation; not proof of historical lineation.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "line_boundary"
     },
     {
       "legacy_id": "section_boundary",
@@ -132,7 +162,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 1,
-      "rationale": "Authored work segmentation."
+      "rationale": "Authored work segmentation.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "section_boundary"
     },
     {
       "legacy_id": "center_axis",
@@ -140,7 +173,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Spatial/compositional relation."
+      "rationale": "Spatial/compositional relation.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "center_axis"
     },
     {
       "legacy_id": "balance",
@@ -148,7 +184,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Perceived compositional balance."
+      "rationale": "Perceived compositional balance.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "balance"
     },
     {
       "legacy_id": "proportion",
@@ -156,7 +195,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Relative proportion among work units."
+      "rationale": "Relative proportion among work units.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "proportion"
     },
     {
       "legacy_id": "white_space",
@@ -164,7 +206,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Observable negative-space organization."
+      "rationale": "Observable negative-space organization.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "white_space"
     },
     {
       "legacy_id": "density",
@@ -172,7 +217,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Visual density/openness, not temporal event density."
+      "rationale": "Visual density/openness, not temporal event density.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "density"
     },
     {
       "legacy_id": "alignment",
@@ -180,7 +228,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Spatial/layout relation."
+      "rationale": "Spatial/layout relation.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "alignment"
     },
     {
       "legacy_id": "contrast",
@@ -188,7 +239,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Compositional comparison."
+      "rationale": "Compositional comparison.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "contrast"
     },
     {
       "legacy_id": "cluster",
@@ -196,7 +250,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Compositional grouping, not syntax container."
+      "rationale": "Compositional grouping, not syntax container.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "cluster"
     },
     {
       "legacy_id": "spread",
@@ -204,7 +261,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Spatial expansion."
+      "rationale": "Spatial expansion.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "spread"
     },
     {
       "legacy_id": "compress",
@@ -212,7 +272,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Spatial compression."
+      "rationale": "Spatial compression.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "compress"
     },
     {
       "legacy_id": "visual_flow",
@@ -220,7 +283,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 4,
-      "rationale": "Visual reading path, not physical brush trajectory."
+      "rationale": "Visual reading path, not physical brush trajectory.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "visual_flow"
     },
     {
       "legacy_id": "cadence",
@@ -228,7 +294,10 @@
       "candidate_domain": "RHYTHM",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 3,
-      "rationale": "Temporal/phrase-like closure."
+      "rationale": "Temporal/phrase-like closure.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "cadence"
     },
     {
       "legacy_id": "suspension",
@@ -236,7 +305,10 @@
       "candidate_domain": "RHYTHM",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Temporal suspension/held expectation."
+      "rationale": "Temporal suspension/held expectation.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "suspension"
     },
     {
       "legacy_id": "brush_turn",
@@ -244,7 +316,10 @@
       "candidate_domain": "PERFORMANCE",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Brush redirection action."
+      "rationale": "Brush redirection action.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "brush_turn"
     },
     {
       "legacy_id": "brush_gesture",
@@ -252,7 +327,10 @@
       "candidate_domain": "PERFORMANCE",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Gesture/movement intention, not geometry."
+      "rationale": "Gesture/movement intention, not geometry.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "brush_gesture"
     },
     {
       "legacy_id": "ink_wet",
@@ -260,7 +338,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Provisional WORK-side visible appearance only; physical wetness/material handling is a distinct PERFORMANCE concept."
+      "rationale": "Provisional WORK-side visible appearance only; physical wetness/material handling is a distinct PERFORMANCE concept.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "ink_wet"
     },
     {
       "legacy_id": "ink_dry",
@@ -268,7 +349,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Provisional WORK-side visible appearance only; do not infer material handling from appearance."
+      "rationale": "Provisional WORK-side visible appearance only; do not infer material handling from appearance.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "ink_dry"
     },
     {
       "legacy_id": "ink_flying_white",
@@ -276,7 +360,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Provisional visible trace feature; any physical cause belongs to a separately evidenced PERFORMANCE concept."
+      "rationale": "Provisional visible trace feature; any physical cause belongs to a separately evidenced PERFORMANCE concept.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "ink_flying_white"
     },
     {
       "legacy_id": "expression_peak",
@@ -284,7 +371,10 @@
       "candidate_domain": "PERFORMANCE",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Expressive performance emphasis; distinguish a purely compositional focal point."
+      "rationale": "Expressive performance emphasis; distinguish a purely compositional focal point.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "expression_peak"
     },
     {
       "legacy_id": "components",
@@ -292,7 +382,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 8,
-      "rationale": "Character component structure."
+      "rationale": "Character component structure.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "components"
     },
     {
       "legacy_id": "left_right",
@@ -300,7 +393,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 5,
-      "rationale": "Left-right character structure."
+      "rationale": "Left-right character structure.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "left_right"
     },
     {
       "legacy_id": "top_bottom",
@@ -308,7 +404,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 7,
-      "rationale": "Top-bottom character structure."
+      "rationale": "Top-bottom character structure.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "top_bottom"
     },
     {
       "legacy_id": "single_component",
@@ -316,7 +415,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 4,
-      "rationale": "Single-component character structure."
+      "rationale": "Single-component character structure.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "single_component"
     },
     {
       "legacy_id": "semi_surrounding",
@@ -324,7 +426,10 @@
       "candidate_domain": "WORK",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 1,
-      "rationale": "Semi-surrounding character structure."
+      "rationale": "Semi-surrounding character structure.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "semi_surrounding"
     },
     {
       "legacy_id": "tempo_mark",
@@ -332,7 +437,10 @@
       "candidate_domain": "RHYTHM",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Retain BPM semantics only when explicitly declared; CWSR time is not universally musical BPM."
+      "rationale": "Retain BPM semantics only when explicitly declared; CWSR time is not universally musical BPM.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "tempo_mark"
     },
     {
       "legacy_id": "dynamic_p",
@@ -340,7 +448,10 @@
       "candidate_domain": "PERFORMANCE",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 12,
-      "rationale": "Qualitative authored/observed dynamic level; not measured sound volume or brush force."
+      "rationale": "Qualitative authored/observed dynamic level; not measured sound volume or brush force.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "dynamic_p"
     },
     {
       "legacy_id": "dynamic_mp",
@@ -348,7 +459,10 @@
       "candidate_domain": "PERFORMANCE",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 6,
-      "rationale": "Qualitative dynamic level."
+      "rationale": "Qualitative dynamic level.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "dynamic_mp"
     },
     {
       "legacy_id": "dynamic_mf",
@@ -356,7 +470,10 @@
       "candidate_domain": "PERFORMANCE",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 6,
-      "rationale": "Qualitative dynamic level."
+      "rationale": "Qualitative dynamic level.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "dynamic_mf"
     },
     {
       "legacy_id": "dynamic_f",
@@ -364,7 +481,10 @@
       "candidate_domain": "PERFORMANCE",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Qualitative dynamic level."
+      "rationale": "Qualitative dynamic level.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "dynamic_f"
     },
     {
       "legacy_id": "beat_count",
@@ -372,7 +492,10 @@
       "candidate_domain": "RHYTHM",
       "mapping_status": "proposed",
       "score_occurrences_in_libai_v0_8": 0,
-      "rationale": "Define count/ratio semantics and units before release."
+      "rationale": "Define count/ratio semantics and units before release.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "beat_count"
     },
     {
       "legacy_id": "group_open",
@@ -561,5 +684,24 @@
     "No production consumer loads this worksheet or accepts old IDs.",
     "All validation and rendering checks pass.",
     "Delete this worksheet in a separate cleanup commit; Git history retains the audit record."
-  ]
+  ],
+  "implementation_snapshot": {
+    "created_taxonomy_files": [
+      {
+        "path": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+        "concept_count": 77
+      },
+      {
+        "path": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+        "concept_count": 32
+      },
+      {
+        "path": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+        "concept_count": 29
+      }
+    ],
+    "taxonomy_schema": "layer2_notation/notation_system/schemas/cwsr-domain-taxonomy.schema.json",
+    "forward_only_score_schema": "layer2_notation/notation_system/schemas/cwsr-score-v1.0.0.schema.json",
+    "note": "Taxonomy seed records are PROPOSED and are not yet production score migrations. Existing legacy taxonomy.json, symbols.json, scores and consumers remain unchanged."
+  }
 }
