@@ -2999,3 +2999,43 @@ Created `layer1_intelligence/docs/research_decisions/2026-12-22-cwsr-v1.1.0-taxo
 
 ### Boundaries
 No production schema, taxonomy, score instance, authoring code, renderer, validator, test or CI workflow was changed. No executable JSON Schema conformance or end-to-end validation was run. All changes target `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — CWSR v1.2.0 Taxonomy-Pinned Schema and Semantic Validator
+
+**Record type:** New versioned score schema, semantic validator and focused unit tests; full repository migration pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user approved implementing the recommended v1.2.0 revision and asked that this discussion be saved.
+
+### Implementation
+Created:
+- `layer2_notation/notation_system/schemas/cwsr-score-v1.2.0.schema.json`
+- `layer2_notation/notation_system/validation/score_semantic_validator.py`
+- `layer2_notation/notation_system/validation/tests/test_score_semantic_validator.py`
+- `layer1_intelligence/docs/research_decisions/2026-12-22-cwsr-v1.2.0-taxonomy-pinned-schema-and-semantic-validation.md`
+
+### Contract decisions
+- Preserve the canonical nested WORK hierarchy: whole work → page → line → character → optional stroke.
+- Every level supports optional scope information, WORK concept annotations, RHYTHM annotations and PERFORMANCE events.
+- Page composition, line flow and character structure are typed WORK concept-annotation arrays.
+- Known stroke types use WORK concept IDs; missing stroke type remains unknown/unrecorded.
+- Remove the ambiguous `notation_symbols` field. Concept glyphs remain owned by taxonomy records and are not copied into score instances.
+- Require top-level taxonomy manifest version and exact WORK/RHYTHM/PERFORMANCE domain versions; optionally pin the top-level manifest's exact bytes by SHA-256.
+- Preserve RHYTHM and PERFORMANCE as separate peer domains with their own concept ID namespaces.
+
+### Semantic validator
+The new validator loads the existing manifest-declared taxonomy and checks concept existence/domain, declared scope, concept governance status, score-wide uniqueness of IDs, performance target resolution, provenance-reference resolution and taxonomy pins/digest. REJECTED concepts always fail. PROPOSED concepts require explicit draft mode; approved-only validation requires SOURCE_SUPPORTED, EXPERT_REVIEWED or VALIDATED concepts.
+
+The shared scope level convention is recorded as level 1 = most granular (stroke) through level 5 = broadest (whole_work).
+
+### Tests authored
+Focused tests cover glyph-only records, unknown concepts, wrong-scope concepts, duplicate IDs, mismatched taxonomy pins, rejected concepts, unresolved performance targets and unresolved provenance references. These tests still need to be executed in the repository runtime; their creation is not evidence of a passing test run.
+
+### Boundaries
+- v1.1.0 remains unchanged as a historical draft.
+- Existing production schemas, taxonomy files, score instances, authoring builder, renderer, PDFs and CI are not migrated in this change.
+- No compatibility aliases, legacy-ID resolver, second concept registry or automatic fact inference is introduced.
+- The taxonomy remains PROPOSED; draft-mode validation is for research review only, not normative release.
+- All changes target `research/three-layer-agi`; `master` remains untouched.
