@@ -1,0 +1,18 @@
+# One request selects one CWSR authoring scenario.
+title: 李白《静夜思》
+creator: 李白
+language: zh-Hans
+script_profile: kaishu
+scenario: rhythm_authored
+style: 颜体
+exemplar: 颜真卿《多宝塔碑》
+authoring_intent: Rhythm-authored: express relative pacing, line grouping, selected accents, pauses, and cadence as authored qualitative notation; do not impose clock time, seconds, or BPM.
+evidence_constraints: Treat the requested style and scenario as authored intent, not historical evidence. Do not infer stroke order, pressure, speed, brush angle, trajectory, or measured timing from a static image.
+composition.orientation: vertical
+composition.density: open
+
+text: |
+  床前明月光
+  疑是地上霜
+  举头望明月
+  低头思故乡
