@@ -1355,3 +1355,49 @@ Updated `layer2_notation/notation_system/taxonomy/README.md` with the three-doma
 ### Safety and implementation status
 
 This pass is documentation-only. Existing taxonomy v0.3.0, symbol registry v0.4.0, script catalogues, IDs, scores, schemas, renderers and validators remain unchanged. No directories or production files have been moved yet. The next required step is a complete repository consumer/path audit and explicit old-path/old-ID migration map; then create compatibility adapters and migrate in a tested coordinated change. The master branch remains untouched.
+
+
+## 2026-12-22 — Consolidate Taxonomy Concepts and Their Symbols
+
+**User request:** Revisit why taxonomy and symbol definitions are stored in different directories/files; consider putting each symbol directly into its taxonomy concept as a field. Explain the design and save this discussion.  
+**Branch:** `research/three-layer-agi`.
+
+### Review of current design
+The current Layer-2 design document proposes parallel taxonomy and symbol areas. The implementation still has:
+- `layer2_notation/notation_system/taxonomy/taxonomy.json` — taxonomy v0.3.0, containing concepts and classifications across scripts, composition levels and notation dimensions.
+- `layer2_notation/notation_system/taxonomy/symbols.json` — symbol registry v0.4.0, containing 59 provisional symbol records.
+
+The original separation was intended to distinguish semantic classification/definition from notation encoding/glyph rendering. That distinction is conceptually valid, but it does not require two physical files or parallel directories.
+
+### Design decision recommended in this discussion
+For the current CWSR project, **co-locate a concept's optional symbol definition inside that concept's taxonomy record**. Keep the semantic distinction in the data model, not by forcing a second file lookup.
+
+A taxonomy concept may contain:
+- its stable semantic `id`, names and definition;
+- domain/family/category ownership and applicable scope;
+- evidence, provenance, status and cross-domain relations;
+- an optional `symbol` object, containing the stable symbol ID, glyph and rendering metadata.
+
+A concept without an established or useful glyph simply omits `symbol`. If a concept genuinely needs multiple notational forms, use a `symbols[]` collection or a structured symbol object with variants rather than duplicating the concept. Scores continue to store semantic IDs and values/parameters, not font-dependent glyph strings.
+
+### Why this is preferable now
+- One obvious source of truth for each concept and its optional notation representation.
+- Avoids synchronization errors between taxonomy and symbol files.
+- Easier authoring, review, validation, and navigation.
+- Preserves the important semantic distinction: a concept is not identical to its glyph.
+- Avoids requiring every taxonomy concept to have a symbol.
+
+### Important boundary
+This proposal does **not** mean putting score occurrences into the taxonomy. Reusable concept definitions and their optional symbol metadata belong together in the notation-system taxonomy; actual uses/occurrences remain in Layer-2 notation instances. Rendering logic remains in the appropriate renderer. Cross-domain relations still link distinct concepts without duplicating their definitions.
+
+### Migration safeguards and unresolved work
+- Do not delete or overwrite the existing 59-entry `symbols.json` yet.
+- First map every existing symbol record to its canonical taxonomy concept, including ambiguous, move-out and legacy records.
+- Preserve all 580 existing Li Bai score `notation_symbols[]` occurrences and the two currently unregistered IDs during migration; do not silently drop, rename or reinterpret them.
+- Preserve globally unique domain-qualified canonical IDs, scope restrictions, glyph uniqueness rules where applicable, aliases, provenance and version history.
+- Some existing symbols may not map one-to-one to a single taxonomy concept; review those cases explicitly.
+- Update validators, schemas, renderers, examples, documentation and legacy consumers together, with compatibility adapters/tests before removing the old registry.
+- The exact physical file layout (one consolidated taxonomy file versus one file per domain) remains a repository-organization choice. The key decision is that taxonomy concept and its optional symbol definition should not be maintained as competing parallel registries.
+
+### Status
+This is an architecture recommendation recorded for review, not an executed migration. No taxonomy JSON, symbol registry, score, schema, renderer, validator, test or directory was changed in this discussion. All work remains on `research/three-layer-agi`; `master` remains untouched.
