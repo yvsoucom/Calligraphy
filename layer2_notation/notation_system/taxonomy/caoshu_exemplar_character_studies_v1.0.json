@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "caoshu_exemplar_character_studies_v1",
+  "script": "caoshu",
+  "exemplar_ref": "CAO.EXEMPLAR.HUAISU.ZIXU_TIE",
+  "status": "candidate_character_set_pending_witness_alignment",
+  "characters": [
+    {
+      "record_id": "CAOSHU.CHAR.01",
+      "glyph": "永",
+      "script": "caoshu",
+      "study_reason": "Representative character candidate for later comparison; presence in the selected exemplar must be checked against its exact transcription and image.",
+      "alignment_status": "pending_witness_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "No component segmentation is asserted before locating the character in the selected witness."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_named_witness_image",
+          "note": "No character-specific sequence or brush action has been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "CAOSHU.CHAR.02",
+      "glyph": "之",
+      "script": "caoshu",
+      "study_reason": "Representative character candidate for later comparison; presence in the selected exemplar must be checked against its exact transcription and image.",
+      "alignment_status": "pending_witness_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "No component segmentation is asserted before locating the character in the selected witness."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_named_witness_image",
+          "note": "No character-specific sequence or brush action has been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "CAOSHU.CHAR.03",
+      "glyph": "人",
+      "script": "caoshu",
+      "study_reason": "Representative character candidate for later comparison; presence in the selected exemplar must be checked against its exact transcription and image.",
+      "alignment_status": "pending_witness_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "No component segmentation is asserted before locating the character in the selected witness."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_named_witness_image",
+          "note": "No character-specific sequence or brush action has been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "CAOSHU.CHAR.04",
+      "glyph": "山",
+      "script": "caoshu",
+      "study_reason": "Representative character candidate for later comparison; presence in the selected exemplar must be checked against its exact transcription and image.",
+      "alignment_status": "pending_witness_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "No component segmentation is asserted before locating the character in the selected witness."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_named_witness_image",
+          "note": "No character-specific sequence or brush action has been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "CAOSHU.CHAR.05",
+      "glyph": "水",
+      "script": "caoshu",
+      "study_reason": "Representative character candidate for later comparison; presence in the selected exemplar must be checked against its exact transcription and image.",
+      "alignment_status": "pending_witness_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "No component segmentation is asserted before locating the character in the selected witness."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_named_witness_image",
+          "note": "No character-specific sequence or brush action has been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "CAOSHU.CHAR.06",
+      "glyph": "日",
+      "script": "caoshu",
+      "study_reason": "Representative character candidate for later comparison; presence in the selected exemplar must be checked against its exact transcription and image.",
+      "alignment_status": "pending_witness_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "No component segmentation is asserted before locating the character in the selected witness."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_named_witness_image",
+          "note": "No character-specific sequence or brush action has been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "CAOSHU.CHAR.07",
+      "glyph": "月",
+      "script": "caoshu",
+      "study_reason": "Representative character candidate for later comparison; presence in the selected exemplar must be checked against its exact transcription and image.",
+      "alignment_status": "pending_witness_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "No component segmentation is asserted before locating the character in the selected witness."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_named_witness_image",
+          "note": "No character-specific sequence or brush action has been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "CAOSHU.CHAR.08",
+      "glyph": "木",
+      "script": "caoshu",
+      "study_reason": "Representative character candidate for later comparison; presence in the selected exemplar must be checked against its exact transcription and image.",
+      "alignment_status": "pending_witness_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "No component segmentation is asserted before locating the character in the selected witness."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_named_witness_image",
+          "note": "No character-specific sequence or brush action has been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "CAOSHU.CHAR.09",
+      "glyph": "天",
+      "script": "caoshu",
+      "study_reason": "Representative character candidate for later comparison; presence in the selected exemplar must be checked against its exact transcription and image.",
+      "alignment_status": "pending_witness_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "No component segmentation is asserted before locating the character in the selected witness."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_named_witness_image",
+          "note": "No character-specific sequence or brush action has been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "CAOSHU.CHAR.10",
+      "glyph": "地",
+      "script": "caoshu",
+      "study_reason": "Representative character candidate for later comparison; presence in the selected exemplar must be checked against its exact transcription and image.",
+      "alignment_status": "pending_witness_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "No component segmentation is asserted before locating the character in the selected witness."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_named_witness_image",
+          "note": "No character-specific sequence or brush action has been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "CAOSHU.CHAR.11",
+      "glyph": "大",
+      "script": "caoshu",
+      "study_reason": "Representative character candidate for later comparison; presence in the selected exemplar must be checked against its exact transcription and image.",
+      "alignment_status": "pending_witness_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "No component segmentation is asserted before locating the character in the selected witness."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_named_witness_image",
+          "note": "No character-specific sequence or brush action has been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "CAOSHU.CHAR.12",
+      "glyph": "小",
+      "script": "caoshu",
+      "study_reason": "Representative character candidate for later comparison; presence in the selected exemplar must be checked against its exact transcription and image.",
+      "alignment_status": "pending_witness_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "No component segmentation is asserted before locating the character in the selected witness."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_named_witness_image",
+          "note": "No character-specific sequence or brush action has been verified."
+        }
+      ]
+    }
+  ],
+  "policy": "These are study candidates, not a verified transcription of the exemplar. Replace/add entries only after text-to-image alignment; absent glyphs must be marked not_present rather than assumed."
+}

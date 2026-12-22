@@ -6,6 +6,9 @@ from dataclasses import dataclass, field
 from typing import List, Protocol
 from .research_models import NotationChangeProposal, SourceRecord
 from .research_workflow import JsonlResearchStore, discover_sources, record_evidence
+from .claim_knowledge import (
+    AgentClaimReviewAgent, ClaimLevelKnowledgeAgent, ClaimReviewQueue,
+)
 
 
 class ReasoningBackend(Protocol):
@@ -20,6 +23,7 @@ class ResearchReport:
     evidence: list = field(default_factory=list)
     synthesis: dict = field(default_factory=dict)
     proposals: list = field(default_factory=list)
+    claims: list = field(default_factory=list)
     limitations: list = field(default_factory=list)
 
 
@@ -46,9 +50,12 @@ class EvidenceSynthesizer:
 
 
 class NotationResearchAgent:
-    def __init__(self, providers, reader, store=None, synthesizer=None):
+    def __init__(self, providers, reader, store=None, synthesizer=None,
+                 claim_review_queue=None, claim_review_agent=None):
         self.providers=list(providers); self.reader=reader; self.store=store
         self.synthesizer=synthesizer or EvidenceSynthesizer()
+        self.claim_review_queue=claim_review_queue
+        self.claim_review_agent=claim_review_agent
     def run(self, question, read_limit=8):
         plan=ResearchPlanner().plan(question)
         report=ResearchReport(question=question)
@@ -69,6 +76,32 @@ class NotationResearchAgent:
             except Exception as exc:
                 report.limitations.append(f"{source.uri}: {exc}")
         report.synthesis=self.synthesizer.synthesize(question,report.inspected)
+        # Reuse the single synthesis response: extraction must not trigger a
+        # second, potentially divergent model call for the same source set.
+        class _SynthesisClaims:
+            def extract(self, _question, _sources):
+                return report.synthesis.get("claims", [])
+        report.claims = ClaimLevelKnowledgeAgent(_SynthesisClaims()).extract(
+            question, report.inspected
+        )
+        source_ids = {item["source_id"] for item in report.inspected}
+        for claim in report.claims:
+            missing = {e.source_id for e in claim.evidence} - source_ids
+            if missing:
+                raise ValueError(
+                    "Claim evidence references sources not inspected in this run: "
+                    + ", ".join(sorted(missing))
+                )
+        if self.claim_review_queue is not None and report.claims:
+            self.claim_review_queue.submit(report.claims)
+            if self.claim_review_agent is not None:
+                for claim in report.claims:
+                    decision = self.claim_review_agent.review(claim, report.inspected)
+                    self.claim_review_queue.review(
+                        claim, decision["decision"], decision["reviewer"],
+                        decision["rationale"], review_method=decision["review_method"],
+                        source_assessments=decision["source_assessments"],
+                    )
         return report
 
 

@@ -1,0 +1,228 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "components",
+  "concepts": [
+    {
+      "id": "cwsr.work.character.component.unit",
+      "domain": "WORK",
+      "family": "component_structure",
+      "name": {
+        "zh": "构形部件",
+        "en": "Graphic component unit"
+      },
+      "definition": {
+        "zh": "指构成一个字形的可识别图形单元；部件边界须依据字形证据与所采用的分析模型确定。",
+        "en": "An identifiable graphic unit composing a character form; component boundaries must be determined from glyph evidence and the declared analysis model."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.subcomponent",
+      "domain": "WORK",
+      "family": "component_structure",
+      "name": {
+        "zh": "子部件",
+        "en": "Subcomponent"
+      },
+      "definition": {
+        "zh": "指较大部件内部可继续分解的图形单元；应保留父子层级，避免将所有部件强制压平为单层列表。",
+        "en": "A graphic unit that can be further segmented within a larger component; preserve parent-child hierarchy rather than flattening all components into one level."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.positional_allograph",
+      "domain": "WORK",
+      "family": "component_variant",
+      "name": {
+        "zh": "部件位置变体",
+        "en": "Positional component allograph"
+      },
+      "definition": {
+        "zh": "记录同一部件因处于左旁、右旁、字头、字底或包围位置而形成的可见异形，如水与氵；具体形式按书体和字例核验。",
+        "en": "Records visible allographic changes of a component caused by left, right, top, bottom or enclosing position, such as 水 versus 氵; verify each form by script and character occurrence."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.historical_allograph",
+      "domain": "WORK",
+      "family": "component_variant",
+      "name": {
+        "zh": "历史部件异体",
+        "en": "Historical component allograph"
+      },
+      "definition": {
+        "zh": "记录部件在甲骨、金文、大篆、小篆、隶书、楷书等历史书体中的形体差异；不可用现代楷书部件替代历史字形。",
+        "en": "Records historical changes in component form across oracle-bone, bronze, large-seal, small-seal, clerical, regular and other traditions; modern regular-script components must not replace historical glyph forms."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.semantic_function",
+      "domain": "WORK",
+      "family": "component_linguistic_role",
+      "name": {
+        "zh": "形旁／意符",
+        "en": "Semantic component"
+      },
+      "definition": {
+        "zh": "记录部件在形声或相关构形分析中承担的语义提示功能；这是有来源的文字学标注，不是单凭图像即可确定的视觉属性。",
+        "en": "Records a component's semantic-indication role in phonosemantic or related character analysis; this is sourced orthographic knowledge, not a visual property inferable from the image alone."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.phonetic_function",
+      "domain": "WORK",
+      "family": "component_linguistic_role",
+      "name": {
+        "zh": "声旁／声符",
+        "en": "Phonetic component"
+      },
+      "definition": {
+        "zh": "记录部件在形声构形中承担的读音提示功能；须允许历史音变、声韵关系及例外，不把提示等同于现代普通话同音。",
+        "en": "Records a component's phonetic-indication role in phonosemantic formation; account for historical sound change and exceptions rather than equating it with modern Mandarin homophony."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.radical_indexing_role",
+      "domain": "WORK",
+      "family": "component_linguistic_role",
+      "name": {
+        "zh": "部首检字角色",
+        "en": "Radical indexing role"
+      },
+      "definition": {
+        "zh": "记录某部件在特定字典或检字体系中作为部首的索引角色；部首身份不必等于该字的全部图形构件或语义部件。",
+        "en": "Records a component's indexing role as a radical in a specified dictionary or lookup system; radical status need not equal the character's full graphic decomposition or semantic component."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.position",
+      "domain": "WORK",
+      "family": "component_structure",
+      "name": {
+        "zh": "部件位置",
+        "en": "Component position"
+      },
+      "definition": {
+        "zh": "描述部件在字形空间中的位置关系，如左、右、上、下、中、左上、左下及包围位置；使用具体字形坐标时由Layer 3实现。",
+        "en": "Describes a component's spatial role within the character, such as left, right, top, bottom, center, upper-left, lower-left or enclosing; concrete coordinates are realized in Layer 3."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.order",
+      "domain": "WORK",
+      "family": "component_structure",
+      "name": {
+        "zh": "部件次序",
+        "en": "Component order"
+      },
+      "definition": {
+        "zh": "描述部件在字形构成或书写组织中的顺序，并与笔画次序分别记录；依据字例和书体规范确定。",
+        "en": "Describes component ordering in character construction or writing organization, separately from stroke order; determine it from the exemplar and script convention."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.reduction",
+      "domain": "WORK",
+      "family": "component_variant",
+      "name": {
+        "zh": "部件省变",
+        "en": "Component reduction or transformation"
+      },
+      "definition": {
+        "zh": "记录特定书体尤其草书中依约定发生的部件简化、缩减或形体转换；必须保留原字对应关系和字例来源。",
+        "en": "Records conventional component simplification, reduction or transformation in a specific script, especially cursive; preserve the source-character correspondence and exemplar provenance."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    }
+  ]
+}

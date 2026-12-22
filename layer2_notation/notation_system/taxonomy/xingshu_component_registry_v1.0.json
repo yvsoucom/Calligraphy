@@ -1,0 +1,1421 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "xingshu_component_candidate_registry",
+  "script": "xingshu",
+  "exemplar_ref": "XING.EXEMPLAR.LANTING_XU.SHENLONG_TRADITION",
+  "status": "candidate_inventory_pending_direct_image_annotation_and_practitioner_review",
+  "scope": "Reusable candidate structural units for analysis of the transmitted Lanting Xu witness tradition. These are not asserted to be fixed component shapes or definitive decompositions.",
+  "component_model": "Keep conventional component identity, running-script allograph, character context, and observed stroke connections as separate fields. A component may be abbreviated, connected, displaced, or integrated into a whole-character gesture. Cross-script identity is separated from script-specific allograph: entries added in this expansion use a modern reference glyph only, leave script_allograph null, and require direct exemplar annotation. Recursive subcomponents and decomposition may vary historically.",
+  "components": [
+    {
+      "id": "XING.COMP.REN_BIAN",
+      "glyph": "亻",
+      "label": "person-side",
+      "role": "positional_variant",
+      "script": "xingshu",
+      "context_examples": "何、俯",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Candidate positional form; exact Lanting Xu allograph requires image annotation.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.HE",
+      "glyph": "亻可",
+      "label": "person plus 可",
+      "role": "composite_candidate",
+      "script": "xingshu",
+      "context_examples": "何",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Analytical grouping only; do not assume the transmitted brush form preserves a separable boundary.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.AN_TOP",
+      "glyph": "宀",
+      "label": "roof",
+      "role": "positional_variant",
+      "script": "xingshu",
+      "context_examples": "宙（宀形候选；需图像确认）",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Use 宙 as the candidate in-text context from 宇宙; exact allograph and segmentation require inspection.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.NU",
+      "glyph": "女",
+      "label": "woman",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "context_examples": "女（if present in selected transcription）",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Keep as a reusable script component; confirm occurrence and exact form against the chosen witness.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.MU",
+      "glyph": "木",
+      "label": "wood",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "context_examples": "林",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Candidate semantic/structural unit; two occurrences within 林 need not be identical.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.LIN",
+      "glyph": "林",
+      "label": "wood pair",
+      "role": "composite_candidate",
+      "script": "xingshu",
+      "context_examples": "林",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Composite candidate; internal stroke grouping and order require direct annotation.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.SHAN",
+      "glyph": "山",
+      "label": "mountain",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "context_examples": "山",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Candidate unit; preserve character-specific proportions and stroke relations.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.ZHU",
+      "glyph": "竹",
+      "label": "bamboo",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "context_examples": "竹",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Candidate unit; do not equate cursive abbreviations with regular-script component strokes.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.CAO",
+      "glyph": "艹",
+      "label": "grass-top",
+      "role": "positional_variant",
+      "script": "xingshu",
+      "context_examples": "茂",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Candidate positional form; confirm the selected witness's exact allograph.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.SHUI",
+      "glyph": "水",
+      "label": "water",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "context_examples": "水（非本文独立字例；语义相关候选）",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "General reusable candidate only; the selected text contains water-related vocabulary but does not provide 水 as a standalone glyph example.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.YI",
+      "glyph": "一",
+      "label": "one/horizontal",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "context_examples": "一",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Single-stroke character candidate; its expressive form belongs to the exemplar-specific record.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.ZHI",
+      "glyph": "之",
+      "label": "whole-character recurring form family",
+      "role": "whole_character_variant_family",
+      "script": "xingshu",
+      "context_examples": "之（multiple occurrences）",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "note": "Do not decompose into a fixed component recipe. Repeated instances are intentionally variable and should be registered separately by occurrence after image annotation.",
+      "evidence": [
+        "textbook_xingshu_features",
+        "hku_lanting_collection"
+      ]
+    },
+    {
+      "id": "XING.COMP.SHU",
+      "glyph": "丨",
+      "label": "丨 component identity",
+      "role": "vertical/basic",
+      "script": "xingshu",
+      "canonical_identity": "丨",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "中、申、串",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.DIAN",
+      "glyph": "丶",
+      "label": "丶 component identity",
+      "role": "dot/basic",
+      "script": "xingshu",
+      "canonical_identity": "丶",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "主、玉、永",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.PIE",
+      "glyph": "丿",
+      "label": "丿 component identity",
+      "role": "left-falling/basic",
+      "script": "xingshu",
+      "canonical_identity": "丿",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "人、入、禾",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.NA",
+      "glyph": "乀",
+      "label": "乀 component identity",
+      "role": "right-falling/basic",
+      "script": "xingshu",
+      "canonical_identity": "乀",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "大、天、木",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.GOU",
+      "glyph": "亅",
+      "label": "亅 component identity",
+      "role": "hook/basic",
+      "script": "xingshu",
+      "canonical_identity": "亅",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "事、了、予",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.ER",
+      "glyph": "二",
+      "label": "二 component identity",
+      "role": "numeral/component",
+      "script": "xingshu",
+      "canonical_identity": "二",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "云、井、亚",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.SAN",
+      "glyph": "三",
+      "label": "三 component identity",
+      "role": "numeral/component",
+      "script": "xingshu",
+      "canonical_identity": "三",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "森、叁",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.SHI",
+      "glyph": "十",
+      "label": "十 component identity",
+      "role": "cross/component",
+      "script": "xingshu",
+      "canonical_identity": "十",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "古、直、南",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.REN",
+      "glyph": "人",
+      "label": "人 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "人",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "从、休、众",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.DA",
+      "glyph": "大",
+      "label": "大 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "大",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "天、太、夷",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.XIAO",
+      "glyph": "小",
+      "label": "小 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "小",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "尖、尘、少",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.ZI",
+      "glyph": "子",
+      "label": "子 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "子",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "字、学、孩",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.YOU",
+      "glyph": "又",
+      "label": "又 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "又",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "双、友、取",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.DAO",
+      "glyph": "刀",
+      "label": "刀 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "刀",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "分、切、初",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.LI",
+      "glyph": "力",
+      "label": "力 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "力",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "加、助、男",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.GONG",
+      "glyph": "弓",
+      "label": "弓 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "弓",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "引、张、强",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.KOU",
+      "glyph": "口",
+      "label": "口 component identity",
+      "role": "enclosure_or_component",
+      "script": "xingshu",
+      "canonical_identity": "口",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "品、回、问",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.WEI",
+      "glyph": "囗",
+      "label": "囗 component identity",
+      "role": "enclosure",
+      "script": "xingshu",
+      "canonical_identity": "囗",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "国、園、回",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.RI",
+      "glyph": "日",
+      "label": "日 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "日",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "明、時、星",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.YUE",
+      "glyph": "月",
+      "label": "月 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "月",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "明、期、朋",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.HUO",
+      "glyph": "火",
+      "label": "火 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "火",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "炎、燈、然",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.TU",
+      "glyph": "土",
+      "label": "土 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "土",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "地、城、型",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.CHUAN",
+      "glyph": "川",
+      "label": "川 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "川",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "州、順",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.SHI_STONE",
+      "glyph": "石",
+      "label": "石 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "石",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "碑、破、碧",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.YU",
+      "glyph": "玉",
+      "label": "玉 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "玉",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "珠、理、現",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.MI",
+      "glyph": "米",
+      "label": "米 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "米",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "粉、精、糖",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.YU_RAIN",
+      "glyph": "雨",
+      "label": "雨 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "雨",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "雪、雷、雲",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.XIN",
+      "glyph": "心",
+      "label": "心 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "心",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "想、思、意",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.SHOU",
+      "glyph": "手",
+      "label": "手 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "手",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "掌、拳、拿",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.ZU",
+      "glyph": "足",
+      "label": "足 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "足",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "路、跑、距",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.YAN",
+      "glyph": "言",
+      "label": "言 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "言",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "語、說、詩",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.NIU",
+      "glyph": "牛",
+      "label": "牛 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "牛",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "物、特、牧",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.YANG",
+      "glyph": "羊",
+      "label": "羊 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "羊",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "美、群、義",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.QUAN",
+      "glyph": "犬",
+      "label": "犬 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "犬",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "犬、狀、獨",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.NIAO",
+      "glyph": "鳥",
+      "label": "鳥 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "鳥",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "鳳、鳴、雞",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.YU_FISH",
+      "glyph": "魚",
+      "label": "魚 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "魚",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "鮮、鯉、鯨",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.CHONG",
+      "glyph": "虫",
+      "label": "虫 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "虫",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "虹、蚊、蝶",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.BEI",
+      "glyph": "貝",
+      "label": "貝 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "貝",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "財、貨、貴",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.CHE",
+      "glyph": "車",
+      "label": "車 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "車",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "輛、轉、輪",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.MEN",
+      "glyph": "門",
+      "label": "門 component identity",
+      "role": "enclosure_or_component",
+      "script": "xingshu",
+      "canonical_identity": "門",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "問、間、閑",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.GUANG",
+      "glyph": "广",
+      "label": "广 component identity",
+      "role": "component_identity_candidate",
+      "script": "xingshu",
+      "canonical_identity": "广",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "店、府、庭",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.CHUO",
+      "glyph": "辶",
+      "label": "辶 component identity",
+      "role": "component_identity_candidate",
+      "script": "xingshu",
+      "canonical_identity": "辶",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "近、道、運",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.YI_CLOTHES",
+      "glyph": "衣",
+      "label": "衣 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "衣",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "表、袋、裳",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.SHI_RITUAL",
+      "glyph": "示",
+      "label": "示 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "示",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "神、社、祈",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.ZUO",
+      "glyph": "走",
+      "label": "走 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "走",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "起、超、趣",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.CHI",
+      "glyph": "彳",
+      "label": "彳 component identity",
+      "role": "component_identity_candidate",
+      "script": "xingshu",
+      "canonical_identity": "彳",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "行、往、徑",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.WEN",
+      "glyph": "文",
+      "label": "文 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "文",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "斑、紋、斈",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.FANG",
+      "glyph": "方",
+      "label": "方 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "方",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "放、旅、旗",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.GONG_TOOL",
+      "glyph": "工",
+      "label": "工 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "工",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "功、左、巧",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.JIN",
+      "glyph": "金",
+      "label": "金 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "金",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "銅、銀、鐵",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.SHI_SILK",
+      "glyph": "糸",
+      "label": "糸 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "糸",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "紙、紅、經",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.GE",
+      "glyph": "革",
+      "label": "革 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "革",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "鞋、鞭、鞍",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.YOU_HAND",
+      "glyph": "攴",
+      "label": "攴 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "攴",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "收、改、教",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.QIAN",
+      "glyph": "欠",
+      "label": "欠 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "欠",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "次、歡、歌",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.YE",
+      "glyph": "頁",
+      "label": "頁 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "頁",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "頭、題、顏",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.SHI_FOOD",
+      "glyph": "食",
+      "label": "食 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "食",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "飯、飲、餅",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.YOU_WINE",
+      "glyph": "酉",
+      "label": "酉 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "酉",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "酒、醒、醇",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.GU",
+      "glyph": "骨",
+      "label": "骨 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "骨",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "體、骼、髓",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.ROU",
+      "glyph": "肉",
+      "label": "肉 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "肉",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "肝、肺、腸",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.FENG",
+      "glyph": "風",
+      "label": "風 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "風",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "風、颱、飄",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    },
+    {
+      "id": "XING.COMP.LONG",
+      "glyph": "龍",
+      "label": "龍 component identity",
+      "role": "standalone_or_component",
+      "script": "xingshu",
+      "canonical_identity": "龍",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "籠、龐、龖",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ]
+    }
+  ],
+  "rules": [
+    "A candidate is not a verified decomposition.",
+    "The same character may have multiple valid model-specific analyses or written forms.",
+    "Do not infer component boundaries from semantic/radical analysis alone.",
+    "Do not encode coordinates, vector paths, grids, numeric pressure, or physical trajectories in Layer 2.",
+    "The modern reference glyph in canonical_identity/glyph identifies a component family; it is not evidence for its shape in this script.",
+    "Populate script_allograph only from a named, directly inspected exemplar; preserve multiple historical or model-specific allographs as separate records.",
+    "Do not equate a dictionary radical, semantic component, phonetic component and visual graphic unit.",
+    "Candidate inventory coverage is progressive and open-ended; no entry count constitutes a claim of completeness."
+  ]
+}

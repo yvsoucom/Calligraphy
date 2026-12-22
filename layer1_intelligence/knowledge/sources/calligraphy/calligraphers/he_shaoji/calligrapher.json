@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/calligrapher.schema.json",
+  "id": "he_shaoji",
+  "name_zh": "何紹基",
+  "name_latin": "He Shaoji",
+  "identity_status": "historical_calligrapher",
+  "works": ["clerical_script_horizontal"]
+}

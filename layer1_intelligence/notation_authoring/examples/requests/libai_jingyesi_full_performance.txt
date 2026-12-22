@@ -1,0 +1,18 @@
+# One request selects one CWSR authoring scenario.
+title: 李白《静夜思》
+creator: 李白
+language: zh-Hans
+script_profile: kaishu
+scenario: full_performance
+style: 颜体
+exemplar: 颜真卿《多宝塔碑》
+authoring_intent: Full performance: represent optional preparation, embodied movement, semantic brush handling, writing, review, and presentation; leave grip, force, brush angle, geometry, and kinematics unspecified.
+evidence_constraints: Treat the requested style and scenario as authored intent, not historical evidence. Do not infer stroke order, pressure, speed, brush angle, trajectory, or measured timing from a static image.
+composition.orientation: vertical
+composition.density: open
+
+text: |
+  床前明月光
+  疑是地上霜
+  举头望明月
+  低头思故乡

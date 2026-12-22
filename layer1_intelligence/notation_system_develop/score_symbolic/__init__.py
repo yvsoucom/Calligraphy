@@ -2,4 +2,7 @@
 # Licensed under the MIT License.
 # See the LICENSE file in the project root for details.
 
-"""Symbolic notation vocabulary and score-rendering development tools."""
+"""Compatibility namespace for legacy symbolic score rendering.
+
+The implementation now lives in notation_authoring.rendering.pdf.legacy_symbolic.
+"""

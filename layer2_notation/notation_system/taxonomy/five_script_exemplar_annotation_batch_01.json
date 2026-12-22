@@ -1,0 +1,1260 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "five_script_exemplar_annotation_batch_01",
+  "status": "textual_occurrence_alignment_and_component_candidates_pending_direct_character_crop_annotation",
+  "created_on": "2026-12-22",
+  "branch": "research/three-layer-agi",
+  "purpose": "First corpus-aligned annotation batch across all five scripts. It links named witnesses and transcribed excerpts to occurrence-indexed character records and conservative component identity candidates; it does not claim completed visual segmentation.",
+  "architecture": {
+    "layer1": "Select and document sources, transcriptions, component knowledge and review decisions.",
+    "layer2": "Record character occurrences, candidate component identities, visible WORK annotations and provenance.",
+    "layer3": "Later interpret reviewed WORK notation to generate stroke geometry and rendered output.",
+    "domain_boundaries": "This batch concerns WORK character structure only. Physical brush action belongs to PERFORMANCE; timing belongs to RHYTHM."
+  },
+  "annotation_policy": [
+    "Occurrence index is local to the stated excerpt, not a global position in the entire work.",
+    "Candidate component glyphs are modern orthographic identity aids only, not verified historical decomposition or script-specific segmentation.",
+    "script_allograph remains null until a direct crop from the named witness is annotated.",
+    "Do not project modern regular-script decomposition into historical or cursive witnesses without evidence.",
+    "Keep repeated occurrences separate; do not collapse them into one glyph template.",
+    "Record uncertainty and illegibility explicitly; never silently normalize unclear or variant characters.",
+    "Identify rubbing, tracing, copy and later transmitted witnesses; do not call them autographs.",
+    "Image rights apply to the exact digital rendition, not merely the underlying historical work."
+  ],
+  "works": [
+    {
+      "script": "kaishu",
+      "exemplar_id": "KAI.EXEMPLAR.MET.DUOBAOTA_1977_375_13",
+      "calligrapher": "顏真卿",
+      "title": "多寶塔碑",
+      "source_witness": "The Metropolitan Museum of Art object 1977.375.13: a 20th-century rubbing, not an autograph manuscript.",
+      "image_source": {
+        "url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/64028/1686093/main-image",
+        "rights": "Public Domain (The Met Open Access)",
+        "local_asset_status": "not_downloaded"
+      },
+      "text_source": {
+        "source_id": "npm_33063_duobao_transcription",
+        "relationship": "Transcription from a separate Ming-dynasty rubbing of the same stele; align against the Met image before making occurrence-specific claims."
+      },
+      "transcription": "大唐西京千福寺多寶佛塔感應碑文",
+      "transcription_status": "parallel_witness_transcription_pending_image_alignment",
+      "witness_observations": [
+        "Met identifies the object as a 20th-century rubbing and marks the image Public Domain.",
+        "Palace Museum describes the monument's structure as dense and compact with plump, angular strokes; this is contextual, not a per-character annotation."
+      ],
+      "sources": [
+        "met_64028_duobao",
+        "npm_33063_duobao_transcription"
+      ],
+      "characters": [
+        {
+          "record_id": "KAISHU.B01.CHAR.001",
+          "occurrence_index_in_excerpt": 1,
+          "glyph": "大",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.002",
+          "occurrence_index_in_excerpt": 2,
+          "glyph": "唐",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.003",
+          "occurrence_index_in_excerpt": 3,
+          "glyph": "西",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.004",
+          "occurrence_index_in_excerpt": 4,
+          "glyph": "京",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "亠",
+            "口",
+            "小"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.005",
+          "occurrence_index_in_excerpt": 5,
+          "glyph": "千",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "丿",
+            "十"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.006",
+          "occurrence_index_in_excerpt": 6,
+          "glyph": "福",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "礻",
+            "畐"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.007",
+          "occurrence_index_in_excerpt": 7,
+          "glyph": "寺",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "土",
+            "寸"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.008",
+          "occurrence_index_in_excerpt": 8,
+          "glyph": "多",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "夕",
+            "夕"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.009",
+          "occurrence_index_in_excerpt": 9,
+          "glyph": "寶",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.010",
+          "occurrence_index_in_excerpt": 10,
+          "glyph": "佛",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "亻",
+            "弗"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.011",
+          "occurrence_index_in_excerpt": 11,
+          "glyph": "塔",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "土",
+            "荅"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.012",
+          "occurrence_index_in_excerpt": 12,
+          "glyph": "感",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "咸",
+            "心"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.013",
+          "occurrence_index_in_excerpt": 13,
+          "glyph": "應",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.014",
+          "occurrence_index_in_excerpt": 14,
+          "glyph": "碑",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "石",
+            "卑"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "KAISHU.B01.CHAR.015",
+          "occurrence_index_in_excerpt": 15,
+          "glyph": "文",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        }
+      ]
+    },
+    {
+      "script": "xingshu",
+      "exemplar_id": "XING.EXEMPLAR.NPM.KUAI_XUE_SHI_QING_19",
+      "calligrapher": "王羲之（傳）",
+      "title": "快雪時晴帖",
+      "source_witness": "National Palace Museum object 故書000141; transmitted witness, not asserted to be Wang Xizhi's autograph.",
+      "image_source": {
+        "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P",
+        "rights": "NPM 1MP CC0; 6MP CC BY 4.0 with attribution",
+        "local_asset_status": "not_downloaded"
+      },
+      "text_source": {
+        "source_id": "npm_19_kuai_xue",
+        "relationship": "Institutional transcription and image belong to the same collection record."
+      },
+      "transcription": "羲之頓首快雪時晴佳想安善未果為結力不次王羲之頓首山陰張侯",
+      "transcription_status": "institutional_transcription",
+      "witness_observations": [
+        "NPM classifies the work as 行書 and supplies the main-text transcription.",
+        "HKU describes round/blunt appearances in selected dots and hooks and balanced character forms; these are witness-level contextual observations."
+      ],
+      "sources": [
+        "npm_19_kuai_xue"
+      ],
+      "characters": [
+        {
+          "record_id": "XINGSHU.B01.CHAR.001",
+          "occurrence_index_in_excerpt": 1,
+          "glyph": "快",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "忄",
+            "夬"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "XINGSHU.B01.CHAR.002",
+          "occurrence_index_in_excerpt": 2,
+          "glyph": "雪",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "雨",
+            "彐"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "XINGSHU.B01.CHAR.003",
+          "occurrence_index_in_excerpt": 3,
+          "glyph": "時",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "日",
+            "寺"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "XINGSHU.B01.CHAR.004",
+          "occurrence_index_in_excerpt": 4,
+          "glyph": "晴",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "日",
+            "青"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "XINGSHU.B01.CHAR.005",
+          "occurrence_index_in_excerpt": 5,
+          "glyph": "佳",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "亻",
+            "圭"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "XINGSHU.B01.CHAR.006",
+          "occurrence_index_in_excerpt": 6,
+          "glyph": "想",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "相",
+            "心"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "XINGSHU.B01.CHAR.007",
+          "occurrence_index_in_excerpt": 7,
+          "glyph": "安",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "宀",
+            "女"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "XINGSHU.B01.CHAR.008",
+          "occurrence_index_in_excerpt": 8,
+          "glyph": "善",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "XINGSHU.B01.CHAR.009",
+          "occurrence_index_in_excerpt": 9,
+          "glyph": "未",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "XINGSHU.B01.CHAR.010",
+          "occurrence_index_in_excerpt": 10,
+          "glyph": "果",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "田",
+            "木"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        }
+      ]
+    },
+    {
+      "script": "caoshu",
+      "exemplar_id": "CAO.EXEMPLAR.NPM.HUAISU_ZIXU_14901",
+      "calligrapher": "懷素",
+      "title": "自敘帖",
+      "source_witness": "National Palace Museum object 故書000062; Tang handscroll traditionally dated 777. Exact leaf/image selection remains pending.",
+      "image_source": {
+        "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/14901?dep=P",
+        "rights": "NPM 1MP CC0; 6MP CC BY 4.0 with attribution",
+        "local_asset_status": "not_downloaded"
+      },
+      "text_source": {
+        "source_id": "npm_14901_huaisu",
+        "relationship": "Opening excerpt from institutional work record; not a complete scroll transcription."
+      },
+      "transcription": "懷素家長沙幼而事佛經禪",
+      "transcription_status": "opening_excerpt_pending_character_image_alignment",
+      "witness_observations": [
+        "NPM classifies the work as 草書.",
+        "Commons identifies the work as Huaisu's cursive handscroll; selected leaf and character crops still need exact alignment."
+      ],
+      "sources": [
+        "npm_14901_huaisu"
+      ],
+      "characters": [
+        {
+          "record_id": "CAOSHU.B01.CHAR.001",
+          "occurrence_index_in_excerpt": 1,
+          "glyph": "懷",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "CAOSHU.B01.CHAR.002",
+          "occurrence_index_in_excerpt": 2,
+          "glyph": "素",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "CAOSHU.B01.CHAR.003",
+          "occurrence_index_in_excerpt": 3,
+          "glyph": "家",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "宀",
+            "豕"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "CAOSHU.B01.CHAR.004",
+          "occurrence_index_in_excerpt": 4,
+          "glyph": "長",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "CAOSHU.B01.CHAR.005",
+          "occurrence_index_in_excerpt": 5,
+          "glyph": "沙",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "氵",
+            "少"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "CAOSHU.B01.CHAR.006",
+          "occurrence_index_in_excerpt": 6,
+          "glyph": "幼",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "幺",
+            "力"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "CAOSHU.B01.CHAR.007",
+          "occurrence_index_in_excerpt": 7,
+          "glyph": "而",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "CAOSHU.B01.CHAR.008",
+          "occurrence_index_in_excerpt": 8,
+          "glyph": "事",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "CAOSHU.B01.CHAR.009",
+          "occurrence_index_in_excerpt": 9,
+          "glyph": "佛",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "亻",
+            "弗"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "CAOSHU.B01.CHAR.010",
+          "occurrence_index_in_excerpt": 10,
+          "glyph": "經",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "糸",
+            "巠"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "CAOSHU.B01.CHAR.011",
+          "occurrence_index_in_excerpt": 11,
+          "glyph": "禪",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "礻",
+            "單"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        }
+      ]
+    },
+    {
+      "script": "lishu",
+      "exemplar_id": "LI.EXEMPLAR.NPM.HE_SHAOJI_31713",
+      "calligrapher": "何紹基",
+      "title": "清何紹基隸書橫幅",
+      "source_witness": "National Palace Museum object 贈書000260, 1871. Main text is 隸書; colophon is separately identified as 行書.",
+      "image_source": {
+        "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/31713?dep=P&mode=full",
+        "rights": "NPM 1MP CC0; 6MP CC BY 4.0 with attribution",
+        "local_asset_status": "not_downloaded"
+      },
+      "text_source": {
+        "source_id": "npm_31713_he_shaoji",
+        "relationship": "Institutional transcription; unclear opening glyph omitted; colophon excluded."
+      },
+      "transcription": "中條之山蓋華岳之軆石",
+      "transcription_status": "excerpt_from_institutional_transcription_unclear_initial_glyph_omitted",
+      "witness_observations": [
+        "NPM identifies the main text as 隸書 and the colophon as 行書.",
+        "The uncertain opening glyph in the official transcription is not guessed or silently normalized."
+      ],
+      "sources": [
+        "npm_31713_he_shaoji"
+      ],
+      "characters": [
+        {
+          "record_id": "LISHU.B01.CHAR.001",
+          "occurrence_index_in_excerpt": 1,
+          "glyph": "中",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "口",
+            "丨"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "LISHU.B01.CHAR.002",
+          "occurrence_index_in_excerpt": 2,
+          "glyph": "條",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "亻",
+            "攸"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "LISHU.B01.CHAR.003",
+          "occurrence_index_in_excerpt": 3,
+          "glyph": "之",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "LISHU.B01.CHAR.004",
+          "occurrence_index_in_excerpt": 4,
+          "glyph": "山",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "LISHU.B01.CHAR.005",
+          "occurrence_index_in_excerpt": 5,
+          "glyph": "蓋",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "艹",
+            "盍"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "LISHU.B01.CHAR.006",
+          "occurrence_index_in_excerpt": 6,
+          "glyph": "華",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "LISHU.B01.CHAR.007",
+          "occurrence_index_in_excerpt": 7,
+          "glyph": "岳",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "丘",
+            "山"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "LISHU.B01.CHAR.008",
+          "occurrence_index_in_excerpt": 8,
+          "glyph": "之",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "LISHU.B01.CHAR.009",
+          "occurrence_index_in_excerpt": 9,
+          "glyph": "軆",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "身",
+            "豊"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "LISHU.B01.CHAR.010",
+          "occurrence_index_in_excerpt": 10,
+          "glyph": "石",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        }
+      ]
+    },
+    {
+      "script": "zhuanshu",
+      "exemplar_id": "ZHUAN.EXEMPLAR.DPM.DENG_SHIRU_XUNZI_228213",
+      "calligrapher": "鄧石如",
+      "title": "《荀子》宥坐篇軸",
+      "source_witness": "Palace Museum object 新00187665; early seal-script work described by the museum as traditional 玉箸篆.",
+      "image_source": {
+        "url": "https://commons.wikimedia.org/wiki/File:Ancient_prose_from_the_Xunzi,_in_seal_script.jpg",
+        "rights": "Commons reports Public Domain Mark; exact rendition and jurisdictional reuse review still required",
+        "local_asset_status": "not_downloaded"
+      },
+      "text_source": {
+        "source_id": "dpm_228213_deng_shiru",
+        "relationship": "Museum transcription and object record for the same work."
+      },
+      "transcription": "孔子觀於魯桓公之廟有欹器",
+      "transcription_status": "opening_excerpt_from_palace_museum_transcription",
+      "witness_observations": [
+        "Palace Museum describes fine, even, rounded strokes, slightly flared terminals and tightly controlled structure in this work.",
+        "This early 玉箸篆 profile must not be generalized to all seal-script traditions."
+      ],
+      "sources": [
+        "dpm_228213_deng_shiru"
+      ],
+      "characters": [
+        {
+          "record_id": "ZHUANSHU.B01.CHAR.001",
+          "occurrence_index_in_excerpt": 1,
+          "glyph": "孔",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "子",
+            "乚"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "ZHUANSHU.B01.CHAR.002",
+          "occurrence_index_in_excerpt": 2,
+          "glyph": "子",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "ZHUANSHU.B01.CHAR.003",
+          "occurrence_index_in_excerpt": 3,
+          "glyph": "觀",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "雚",
+            "見"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "ZHUANSHU.B01.CHAR.004",
+          "occurrence_index_in_excerpt": 4,
+          "glyph": "於",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "ZHUANSHU.B01.CHAR.005",
+          "occurrence_index_in_excerpt": 5,
+          "glyph": "魯",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "魚",
+            "日"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "ZHUANSHU.B01.CHAR.006",
+          "occurrence_index_in_excerpt": 6,
+          "glyph": "桓",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "木",
+            "亘"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "ZHUANSHU.B01.CHAR.007",
+          "occurrence_index_in_excerpt": 7,
+          "glyph": "公",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "八",
+            "厶"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "ZHUANSHU.B01.CHAR.008",
+          "occurrence_index_in_excerpt": 8,
+          "glyph": "之",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "ZHUANSHU.B01.CHAR.009",
+          "occurrence_index_in_excerpt": 9,
+          "glyph": "廟",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "广",
+            "朝"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "ZHUANSHU.B01.CHAR.010",
+          "occurrence_index_in_excerpt": 10,
+          "glyph": "有",
+          "component_segmentation_status": "unresolved",
+          "candidate_component_glyphs": [],
+          "component_analysis_basis": "No decomposition asserted in this first pass.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "ZHUANSHU.B01.CHAR.011",
+          "occurrence_index_in_excerpt": 11,
+          "glyph": "欹",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "奇",
+            "欠"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        },
+        {
+          "record_id": "ZHUANSHU.B01.CHAR.012",
+          "occurrence_index_in_excerpt": 12,
+          "glyph": "器",
+          "component_segmentation_status": "candidate_identity_only",
+          "candidate_component_glyphs": [
+            "口",
+            "口",
+            "口",
+            "口",
+            "犬"
+          ],
+          "component_analysis_basis": "Modern orthographic decomposition candidate for indexing only; not verified against this script's historical/witness-specific graphic segmentation.",
+          "image_alignment_status": "pending_character_crop_alignment",
+          "image_crop_locator": null,
+          "script_allograph": null,
+          "script_allograph_status": "pending_direct_witness_crop_annotation",
+          "stroke_order": [],
+          "stroke_order_status": "not_assessed",
+          "notes": [
+            "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+          ]
+        }
+      ]
+    }
+  ]
+}

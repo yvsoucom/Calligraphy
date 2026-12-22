@@ -1,0 +1,323 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "lanting_xu_xingshu_character_studies_v1",
+  "exemplar_ref": "XING.EXEMPLAR.LANTING_XU.SHENLONG_TRADITION",
+  "script": "xingshu",
+  "status": "textual_candidate_set_pending_witness_alignment",
+  "text_scope": "Candidate characters selected from the standard transcription of Lanting Xu for later image-aligned analysis; this is not a claim that each entry has already been visually located or annotated.",
+  "characters": [
+    {
+      "record_id": "XING.CHAR.ZHI.01",
+      "glyph": "之",
+      "script": "xingshu",
+      "study_reason": "recurring_character_form",
+      "alignment_status": "pending_image_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "Await direct annotation of the selected transmitted witness; no component or stroke sequence is asserted."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_selected_witness_image",
+          "note": "No character-specific stroke sequence or brush action has yet been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "XING.CHAR.ZHI.02",
+      "glyph": "之",
+      "script": "xingshu",
+      "study_reason": "recurring_character_form",
+      "alignment_status": "pending_image_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "Await direct annotation of the selected transmitted witness; no component or stroke sequence is asserted."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_selected_witness_image",
+          "note": "No character-specific stroke sequence or brush action has yet been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "XING.CHAR.ZHI.03",
+      "glyph": "之",
+      "script": "xingshu",
+      "study_reason": "recurring_character_form",
+      "alignment_status": "pending_image_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "Await direct annotation of the selected transmitted witness; no component or stroke sequence is asserted."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_selected_witness_image",
+          "note": "No character-specific stroke sequence or brush action has yet been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "XING.CHAR.YI.01",
+      "glyph": "一",
+      "script": "xingshu",
+      "study_reason": "single_stroke_character",
+      "alignment_status": "pending_image_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "Await direct annotation of the selected transmitted witness; no component or stroke sequence is asserted."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_selected_witness_image",
+          "note": "No character-specific stroke sequence or brush action has yet been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "XING.CHAR.SHAN.01",
+      "glyph": "山",
+      "script": "xingshu",
+      "study_reason": "candidate_component_example",
+      "alignment_status": "pending_image_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "Await direct annotation of the selected transmitted witness; no component or stroke sequence is asserted."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_selected_witness_image",
+          "note": "No character-specific stroke sequence or brush action has yet been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "XING.CHAR.LIN.01",
+      "glyph": "林",
+      "script": "xingshu",
+      "study_reason": "candidate_composite_example",
+      "alignment_status": "pending_image_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "Await direct annotation of the selected transmitted witness; no component or stroke sequence is asserted."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_selected_witness_image",
+          "note": "No character-specific stroke sequence or brush action has yet been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "XING.CHAR.ZHU.01",
+      "glyph": "竹",
+      "script": "xingshu",
+      "study_reason": "candidate_component_example",
+      "alignment_status": "pending_image_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "Await direct annotation of the selected transmitted witness; no component or stroke sequence is asserted."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_selected_witness_image",
+          "note": "No character-specific stroke sequence or brush action has yet been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "XING.CHAR.MAO.01",
+      "glyph": "茂",
+      "script": "xingshu",
+      "study_reason": "candidate_component_example",
+      "alignment_status": "pending_image_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "Await direct annotation of the selected transmitted witness; no component or stroke sequence is asserted."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_selected_witness_image",
+          "note": "No character-specific stroke sequence or brush action has yet been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "XING.CHAR.AN.01",
+      "glyph": "安",
+      "script": "xingshu",
+      "study_reason": "candidate_component_example",
+      "alignment_status": "pending_image_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "Await direct annotation of the selected transmitted witness; no component or stroke sequence is asserted."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_selected_witness_image",
+          "note": "No character-specific stroke sequence or brush action has yet been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "XING.CHAR.HE.01",
+      "glyph": "何",
+      "script": "xingshu",
+      "study_reason": "candidate_component_example",
+      "alignment_status": "pending_image_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "Await direct annotation of the selected transmitted witness; no component or stroke sequence is asserted."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_selected_witness_image",
+          "note": "No character-specific stroke sequence or brush action has yet been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "XING.CHAR.YANG.01",
+      "glyph": "仰",
+      "script": "xingshu",
+      "study_reason": "candidate_component_example",
+      "alignment_status": "pending_image_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "Await direct annotation of the selected transmitted witness; no component or stroke sequence is asserted."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_selected_witness_image",
+          "note": "No character-specific stroke sequence or brush action has yet been verified."
+        }
+      ]
+    },
+    {
+      "record_id": "XING.CHAR.FU.01",
+      "glyph": "俯",
+      "script": "xingshu",
+      "study_reason": "candidate_component_example",
+      "alignment_status": "pending_image_alignment",
+      "decomposition_status": "unresolved",
+      "elements": [
+        {
+          "element_type": "unresolved_element",
+          "ref_id": null,
+          "sequence_index": 1,
+          "evidence_status": "unknown",
+          "context_note": "Await direct annotation of the selected transmitted witness; no component or stroke sequence is asserted."
+        }
+      ],
+      "stroke_order": [],
+      "stroke_order_status": "unknown",
+      "evidence": [
+        {
+          "kind": "unknown",
+          "source": "pending_selected_witness_image",
+          "note": "No character-specific stroke sequence or brush action has yet been verified."
+        }
+      ]
+    }
+  ],
+  "policy": "After selecting a stable image edition, add image_locator, occurrence_index, component observations, stroke instances, connection states (inked/implied/absent/uncertain), and evidence per event. Keep every repeated 之 as a separate occurrence; do not normalize them into one glyph template."
+}

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/implementation-instance.schema.json",
+  "title": "CWSR Layer-3 Implementation Instance",
+  "description": "Detailed executable interpretation derived from, but separate from, a Layer-2 CWSR score.",
+  "type": "object",
+  "required": ["implementation_instance_version", "instance_id", "source_score", "backend", "characters", "simulation_artifacts", "provenance_policy"],
+  "properties": {
+    "implementation_instance_version": {"type": "string"},
+    "instance_id": {"type": "string"},
+    "source_score": {
+      "type": "object",
+      "required": ["score_id", "sha256"],
+      "properties": {
+        "score_id": {"type": ["string", "null"]},
+        "score_version": {"type": ["string", "null"]},
+        "schema_version": {"type": ["string", "null"]},
+        "sha256": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "backend": {"type": "object"},
+    "characters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["character_id", "glyph", "events"],
+        "properties": {
+          "character_id": {"type": "string"},
+          "glyph": {"type": ["string", "null"]},
+          "source_stroke_plan_status": {"type": ["string", "null"]},
+          "expected_stroke_count": {"type": ["integer", "null"]},
+          "source_score_stroke_count": {"type": "integer", "minimum": 0},
+          "simulated_stroke_count": {"type": "integer", "minimum": 0},
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["stroke_id", "sequence_index", "stroke_family", "execution_status"],
+              "properties": {
+                "stroke_id": {"type": ["string", "null"]},
+                "sequence_index": {"type": "integer", "minimum": 1},
+                "stroke_family": {"type": ["string", "null"]},
+                "execution_status": {"enum": ["simulated", "unresolved_geometry"]},
+                "geometry": {
+                  "type": "object",
+                  "required": ["coordinate_space", "points", "provenance"],
+                  "properties": {
+                    "coordinate_space": {"const": "normalized_character_grid"},
+                    "points": {
+                      "type": "array",
+                      "minItems": 2,
+                      "items": {
+                        "type": "array",
+                        "prefixItems": [{"type": "number"}, {"type": "number"}],
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "provenance": {"enum": ["source_observed", "knowledge_derived", "profile_selected", "procedural_generated", "unresolved"]},
+                    "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+                    "source_refs": {"type": "array", "items": {"type": "string"}}
+                  },
+                  "additionalProperties": true
+                }
+              },
+              "additionalProperties": true
+            }
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "simulation_artifacts": {"type": "object"},
+    "provenance_policy": {
+      "type": "object",
+      "required": ["source_score_is_immutable", "procedural_geometry_is_not_historical_evidence", "unknown_geometry_is_left_unresolved"],
+      "properties": {
+        "source_score_is_immutable": {"const": true},
+        "procedural_geometry_is_not_historical_evidence": {"const": true},
+        "unknown_geometry_is_left_unresolved": {"const": true}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

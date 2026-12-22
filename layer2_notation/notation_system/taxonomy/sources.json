@@ -65,6 +65,310 @@
         "regular-script distinct strokes"
       ],
       "limitations": "Introductory textbook chapter; individual calligraphers and historical periods vary."
+    },
+    {
+      "id": "moe_tw_stroke_order_2025",
+      "title": "Basic Rules of Stroke Order",
+      "publisher": "Ministry of Education, Taiwan — Learning Program for Stroke of Chinese Characters",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1",
+      "supports": [
+        "17 published stroke-order principles",
+        "relative order of strokes and components",
+        "enclosure and multi-component sequencing"
+      ],
+      "limitations": "Stroke-order reference, not a complete calligraphy stroke taxonomy or a script-specific allograph dictionary."
+    },
+    {
+      "id": "motalova_matouskova_written_chinese_2014",
+      "title": "An Application of the Menzerath–Altmann Law to Contemporary Written Chinese",
+      "publisher": "Palacký University Olomouc, Edice Qfwfq, 2014",
+      "url": "https://kol.upol.cz/fileadmin/userdata/FF/katedry/kol/publikace/publ_qfwfq/WrittenChinese_final.pdf",
+      "supports": [
+        "discussion of basic and compound stroke classification",
+        "eight basic stroke families illustrated through 永",
+        "distinction between basic and compound stroke forms"
+      ],
+      "limitations": "A linguistic/quantitative study rather than an exhaustive brush-calligraphy manual; classification traditions and terminology vary."
+    },
+    {
+      "id": "cheng_tsui_character_structures",
+      "title": "Integrated Chinese 1 — Basic Character Structures",
+      "publisher": "Cheng & Tsui",
+      "url": "https://www.cheng-tsui.com/sites/default/files/ic_1_tb_simplified4th_edition.pdf",
+      "supports": [
+        "common single-component, left-right, top-bottom, enclosing and multi-part character layouts"
+      ],
+      "limitations": "Introductory teaching classification; explicitly non-exhaustive and not a calligraphy-specific script-variant catalogue."
+    },
+    {
+      "id": "smithsonian_running_script",
+      "title": "Running Script (行書)",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/running-script/",
+      "supports": [
+        "running-script stroke condensation",
+        "joining of separate characters by linking strokes"
+      ],
+      "limitations": "Museum overview; not a complete character-level allograph inventory."
+    },
+    {
+      "id": "smithsonian_cursive_script",
+      "title": "Cursive Script (草書)",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/cursive-script/",
+      "supports": [
+        "cursive script abbreviation",
+        "continuous brush movement and reduced stroke structure"
+      ],
+      "limitations": "Museum overview; direct exemplar annotation is still required."
+    },
+    {
+      "id": "smithsonian_clerical_script",
+      "title": "Clerical Script (隸書)",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/clerical-script/",
+      "supports": [
+        "modulated and tapered clerical strokes",
+        "distinct downward sweeping strokes",
+        "clerical development from seal script"
+      ],
+      "limitations": "Museum overview; individual stele and calligrapher forms vary."
+    },
+    {
+      "id": "smithsonian_seal_script",
+      "title": "Seal Script (篆書)",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/seal-script/",
+      "supports": [
+        "large-seal and small-seal distinction",
+        "Qin small-seal standardization",
+        "symmetrical structure and thin even lines in small seal"
+      ],
+      "limitations": "Museum overview; large-seal is a broad family and requires witness-specific identification."
+    },
+    {
+      "id": "chinaculture_cursive_subtypes",
+      "title": "Evolution of Chinese Script: Caoshu and Xingshu",
+      "publisher": "China Culture",
+      "url": "https://en.chinaculture.org/sgfw/2004-06/28/content_256108_2.htm",
+      "supports": [
+        "Zhangcao, Jincao and Kuangcao subtypes",
+        "historical and stylistic distinctions among cursive forms"
+      ],
+      "limitations": "General cultural overview; subtype definitions should be cross-checked against scholarly and exemplar sources."
+    },
+    {
+      "id": "unicode_small_seal_data",
+      "title": "Unicode UAX #60: Data for East Asian Scripts — Small Seal",
+      "publisher": "Unicode Consortium",
+      "url": "https://www.unicode.org/reports/tr60/",
+      "supports": [
+        "structured source identifiers for Small Seal character datasets",
+        "distinction of Small Seal data sources"
+      ],
+      "limitations": "Encoding/data-source reference, not a calligraphy stroke taxonomy."
+    },
+    {
+      "id": "unicode_shuowen_character_variants",
+      "title": "Mapping Principles of Small Seal Glyphs in Different Shuowen Versions (WG2 N5307)",
+      "publisher": "ISO/IEC JTC 1/SC 2/WG 2",
+      "url": "https://www.unicode.org/wg2/docs/n5307_Mapping%20Principles%20of%20Small%20Seal%20Glyphs%20in%20Different%20Shuowen%20Versions.pdf",
+      "supports": [
+        "version-dependent Small Seal glyph forms",
+        "separate treatment of Zhengzhuan, Guwen and Zhouwen",
+        "historical character-form and component-structure variation"
+      ],
+      "limitations": "Character encoding harmonization proposal; not a full paleographic component dictionary."
+    },
+    {
+      "id": "shuowen_warring_states_components",
+      "title": "The Shuowen Jiezi in the Light of the Warring States Manuscripts",
+      "publisher": "De Gruyter",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/9783110459302-003/html",
+      "supports": [
+        "historical variation in component decomposition",
+        "differences between Small Seal and later character component analyses"
+      ],
+      "limitations": "Specialist historical-linguistic study; individual component claims must be checked against the cited character and edition."
+    },
+    {
+      "id": "textbook_xingshu_features",
+      "title": "Chinese Senior High School Art Textbook — 行书 features",
+      "publisher": "China Education resource repository",
+      "url": "https://v3.ykt.cbern.com.cn/65/document/f7a761c407d34224a489ce4b0df0e105/pdf.pdf",
+      "supports": [
+        "running-script reduction and connection",
+        "component echo, balance, avoidance and density"
+      ],
+      "limitations": "Textbook source; claims require checking against the named transmitted witness."
+    },
+    {
+      "id": "palace_museum_lanting_record",
+      "title": "Lanting Xu (蘭亭集序) resource",
+      "publisher": "The Palace Museum",
+      "url": "https://young.dpm.org.cn/en/info/1082",
+      "supports": [
+        "transmission history and attribution context for Lanting Xu"
+      ],
+      "limitations": "The Wang Xizhi autograph is lost; surviving copies are witnesses, not the original."
+    },
+    {
+      "id": "national_palace_museum_dingwu",
+      "title": "Lanting Xu and Dingwu transmission",
+      "publisher": "National Palace Museum",
+      "url": "https://south.npm.gov.tw/english/ExhibitionsDetailE003110.aspx?Cond=44394d27-cc5d-42cf-bffa-a967969d4275&State=2&appname=Exhibition3113EN",
+      "supports": [
+        "transmitted copy and rubbing tradition of Lanting Xu"
+      ],
+      "limitations": "Collection/history reference; does not provide exhaustive character-level allograph annotation."
+    },
+    {
+      "id": "hku_lanting_collection",
+      "title": "Lanting Xu collection record",
+      "publisher": "The University of Hong Kong",
+      "url": "https://www.learning.hku.hk/ccch9051/group-24/exhibits/show/chinesecalligraphydevelopment/item/34",
+      "supports": [
+        "work structure and surviving copy/rubbing context"
+      ],
+      "limitations": "Collection overview; not a direct annotation dataset."
+    },
+    {
+      "id": "smarthistory_cursive",
+      "title": "Chinese Calligraphy: An Introduction",
+      "publisher": "Smarthistory",
+      "url": "https://smarthistory.org/chinese-calligraphy-intro",
+      "supports": [
+        "cursive script abbreviation, expressive freedom and character ligatures"
+      ],
+      "limitations": "General art-history overview; not a formal cursive glyph dictionary."
+    },
+    {
+      "id": "asian_art_scripts",
+      "title": "Five Basic Scripts",
+      "publisher": "Asian Art Museum Education Department",
+      "url": "https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf",
+      "supports": [
+        "visual comparison of the five basic scripts"
+      ],
+      "limitations": "Introductory teaching resource; tendencies are not universal rules."
+    },
+    {
+      "id": "smarthistory_lishu",
+      "title": "Chinese Calligraphy: An Introduction",
+      "publisher": "Smarthistory",
+      "url": "https://smarthistory.org/chinese-calligraphy-intro",
+      "supports": [
+        "historical and visual context for clerical script"
+      ],
+      "limitations": "General art-history overview; individual stele forms require direct inspection."
+    },
+    {
+      "id": "cao_quan_stele_museum",
+      "title": "Cao Quan Stele (曹全碑) resource",
+      "publisher": "Chinese Textual and Written Materials",
+      "url": "https://www.ctwm.org.tw/en/%E6%9D%B1%E6%BC%A2/stele-of-cao-quan",
+      "supports": [
+        "named Han clerical stele exemplar"
+      ],
+      "limitations": "Stele-specific evidence; do not generalize one model to all clerical script."
+    },
+    {
+      "id": "met_shigu_wen",
+      "title": "Stone Drum Inscriptions (石鼓文)",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/39890",
+      "supports": [
+        "named large-seal/stone-drum witness context"
+      ],
+      "limitations": "Object-specific source; image annotation must identify the exact object and inscription."
+    },
+    {
+      "id": "kyoto_shigu_wen",
+      "title": "Stone Drum Inscriptions (石鼓文)",
+      "publisher": "Kyoto National Museum",
+      "url": "https://knmdb.kyohaku.go.jp/eng/3580.html",
+      "supports": [
+        "named stone-drum witness and collection context"
+      ],
+      "limitations": "Collection record; not a comprehensive large-seal character catalogue."
+    },
+    {
+      "id": "common_component_reference",
+      "title": "Chinese Character Component Teaching/Reference Inventory",
+      "publisher": "Beijing Language and Culture University resource",
+      "url": "https://manage.eblcu.cn/specls/cls/401013/course/002_01.html",
+      "supports": [
+        "general reference background for character construction and component analysis"
+      ],
+      "limitations": "Teaching reference; not a historical paleographic authority or a complete calligraphic allograph inventory."
+    },
+    {
+      "id": "met_64028_duobao",
+      "title": "Stele for the Duobao Pagoda of the Qianfusi, in Shensi (object 1977.375.13)",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/64028",
+      "supports": [
+        "Public Domain image of a 20th-century rubbing of the Duobao Pagoda Stele",
+        "identified object and source-witness metadata"
+      ],
+      "limitations": "The Met image is a 20th-century rubbing, not the original Tang stele or Yan Zhenqing's autograph."
+    },
+    {
+      "id": "npm_33063_duobao_transcription",
+      "title": "Ming Dynasty Ink Rubbing of Tang Dynasty Yan Zhenqing's Duobao Pagoda",
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/33063?dep=P",
+      "supports": [
+        "inscription transcription of the Duobao Pagoda Stele",
+        "attribution to Cen Xun, Yan Zhenqing and Xu Hao"
+      ],
+      "limitations": "A separate rubbing witness from the Met object; use its transcription as a text reference, then align against the Met image before claiming exact visual correspondence."
+    },
+    {
+      "id": "npm_19_kuai_xue",
+      "title": "晉王羲之快雪時晴帖　冊 (故書000141)",
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P",
+      "supports": [
+        "official 行書 classification",
+        "main-text transcription and 28-character text",
+        "1MP CC0 and 6MP CC BY 4.0 image options"
+      ],
+      "limitations": "The surviving object is a transmitted witness traditionally attributed to Wang Xizhi; record the collection's witness identity and do not call it an autograph without qualification."
+    },
+    {
+      "id": "npm_14901_huaisu",
+      "title": "唐懷素自敘帖　卷 (故書000062)",
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/14901?dep=P",
+      "supports": [
+        "official 草書 classification and work identity",
+        "institutional collection record and transcription"
+      ],
+      "limitations": "A specific handscroll witness; character crops and transcription alignment must be recorded against the selected leaf/image."
+    },
+    {
+      "id": "npm_31713_he_shaoji",
+      "title": "清何紹基隸書　橫幅 (贈書000260)",
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/31713?dep=P&mode=full",
+      "supports": [
+        "official 隸書 classification and transcription",
+        "1871 date and author metadata",
+        "1MP CC0 and 6MP CC BY 4.0 image options"
+      ],
+      "limitations": "The inscription includes one uncertain/illegible character in the institutional transcription; the colophon is identified separately as 行書."
+    },
+    {
+      "id": "dpm_228213_deng_shiru",
+      "title": "邓琰篆书荀子宥坐篇轴 (新00187665)",
+      "publisher": "The Palace Museum, Beijing",
+      "url": "https://www.dpm.org.cn/collection/handwriting/228213.html",
+      "supports": [
+        "official 篆書 identification and full transcription",
+        "curatorial description of early 玉箸篆 features"
+      ],
+      "limitations": "The museum page does not state a reuse license for its image. The associated Wikimedia Commons reproduction has a Public Domain Mark assertion; verify the exact image file and jurisdictional status before redistribution."
     }
   ]
 }

@@ -1,0 +1,325 @@
+{
+  "schema_version": "0.1.0",
+  "manifest_id": "libai-jingyesi-kaishu-reference-set",
+  "reference_policy": "One immutable original reference image per selected exemplar; never use generated outputs as reference.",
+  "status": "reference_source_selected_pending_local_acquisition",
+  "work": {
+    "title": "静夜思",
+    "script": "kaishu",
+    "text": "床前明月光，疑是地上霜。举头望明月，低头思故乡。"
+  },
+  "reference_asset": {
+    "path": null,
+    "source_url": "https://photocdn.sohu.com/20150615/mp18899341_1434357444192_27.jpeg",
+    "source_page": "https://mt.sohu.com/20150615/n415052981.shtml",
+    "sha256": null,
+    "immutable": true,
+    "status": "selected_external_reference_pending_local_acquisition_and_rights_review",
+    "title": "李白《静夜思》欧体楷书作品",
+    "attributed_calligrapher": "田英章",
+    "source_attribution": "搜狐页面标题为“田英章《欧体楷书作品100幅》”；页面图片组中该图为《静夜思》",
+    "selection_reason": "Contains the complete 20-character poem in legible regular script and is explicitly attributed by the hosting page to Tian Yingzhang's Ouyang-style regular-script collection.",
+    "rights": "Copyright/licensing permission is not established by the source page. Do not commit or redistribute the image in this repository until permission or a suitable license is confirmed. Source URL and metadata may be recorded for research provenance.",
+    "use_scope": "Provisional visual comparison target only; not evidence of Tang-dynasty calligraphic appearance."
+  },
+  "registration": {
+    "method": "foreground_bbox_scale_translate",
+    "rotation_degrees": 0,
+    "allow_nonuniform_scale": false,
+    "background_estimation": "border_median",
+    "threshold_method": "otsu_or_explicit",
+    "immutable_sha256": null
+  },
+  "comparison_levels": [
+    "whole_work",
+    "page",
+    "line",
+    "character",
+    "component",
+    "stroke"
+  ],
+  "metric_policy": {
+    "supported_only": true,
+    "unsupported_omitted": true,
+    "similarity_range": [
+      0,
+      1
+    ],
+    "metrics": {
+      "silhouette_iou": "binary foreground intersection over union after registration",
+      "chamfer_similarity": "exp(-symmetric_chamfer_distance / diagonal)",
+      "projection_similarity": "mean horizontal and vertical projection cosine similarity",
+      "stroke_coverage": "candidate/reference foreground overlap; only if stroke segmentation is available"
+    },
+    "weights": {
+      "silhouette_iou": 0.4,
+      "chamfer_similarity": 0.35,
+      "projection_similarity": 0.25
+    },
+    "note": "Weights are initial engineering defaults, not validated quality criteria. Stroke-level scores are omitted unless trustworthy stroke correspondence exists.",
+    "line_aggregation": "mean of available character metrics within each poem line; omit line when no character crops are available"
+  },
+  "review": {
+    "machine_findings_pending_human_review": true,
+    "score_changes_require_review": true
+  },
+  "characters": [
+    {
+      "crop_id": "crop_01",
+      "character_index": 1,
+      "glyph": "床",
+      "line_index": 1,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_02",
+      "character_index": 2,
+      "glyph": "前",
+      "line_index": 1,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_03",
+      "character_index": 3,
+      "glyph": "明",
+      "line_index": 1,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_04",
+      "character_index": 4,
+      "glyph": "月",
+      "line_index": 1,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_05",
+      "character_index": 5,
+      "glyph": "光",
+      "line_index": 1,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_06",
+      "character_index": 6,
+      "glyph": "疑",
+      "line_index": 2,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_07",
+      "character_index": 7,
+      "glyph": "是",
+      "line_index": 2,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_08",
+      "character_index": 8,
+      "glyph": "地",
+      "line_index": 2,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_09",
+      "character_index": 9,
+      "glyph": "上",
+      "line_index": 2,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_10",
+      "character_index": 10,
+      "glyph": "霜",
+      "line_index": 2,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_11",
+      "character_index": 11,
+      "glyph": "举",
+      "line_index": 3,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_12",
+      "character_index": 12,
+      "glyph": "头",
+      "line_index": 3,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_13",
+      "character_index": 13,
+      "glyph": "望",
+      "line_index": 3,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_14",
+      "character_index": 14,
+      "glyph": "明",
+      "line_index": 3,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_15",
+      "character_index": 15,
+      "glyph": "月",
+      "line_index": 3,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_16",
+      "character_index": 16,
+      "glyph": "低",
+      "line_index": 4,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_17",
+      "character_index": 17,
+      "glyph": "头",
+      "line_index": 4,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_18",
+      "character_index": 18,
+      "glyph": "思",
+      "line_index": 4,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_19",
+      "character_index": 19,
+      "glyph": "故",
+      "line_index": 4,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    },
+    {
+      "crop_id": "crop_20",
+      "character_index": 20,
+      "glyph": "乡",
+      "line_index": 4,
+      "reference_bbox": null,
+      "candidate_bbox": null,
+      "status": "awaiting_reference_image_download_and_character_alignment"
+    }
+  ],
+  "reference_sha256": null,
+  "reference_models": [
+    {
+      "id": "ouyang-xun-jiuchenggong",
+      "artist": "歐陽詢",
+      "work": "九成宮醴泉銘",
+      "role": "historical Kaishu style exemplar; individual glyph and structural knowledge reference, not a whole-poem layout target",
+      "source": "https://commons.wikimedia.org/wiki/File:China_9seikyu_Laisenmei.jpg",
+      "rights_note": "Wikimedia Commons page labels the image public domain under Japanese copyright term; retain source/license evidence with any local copy."
+    },
+    {
+      "id": "yan-zhenqing-duobaota",
+      "artist": "顏真卿",
+      "work": "多寶塔碑",
+      "role": "historical Kaishu style exemplar; stroke and structure comparison, not a whole-poem layout target",
+      "source": "https://commons.wikimedia.org/wiki/File:多宝塔碑.唐.颜真卿.书.清中晚期拓片.东京国立博物馆藏.jpg",
+      "rights_note": "The calligraphy is a Tang work and the linked rubbing is identified as a Qing-era rubbing; verify the exact Commons license/rights statement before redistribution."
+    }
+  ],
+  "reference_research": {
+    "researched_on": "2026-12-18",
+    "exact_poem_candidates": [
+      {
+        "artist": "葛学功",
+        "title": "颜体大楷书李白《静夜思》",
+        "source_page": "https://www.sohu.com/a/150648221_99923051",
+        "suitability": "Complete poem in large regular script; exact-text candidate if image provenance and permissions are cleared.",
+        "rights_status": "Unverified; do not redistribute or commit the image without permission or a suitable license."
+      },
+      {
+        "artist": "苏波",
+        "title": "李白《静夜思》楷书作品",
+        "source_page": "https://blog.sina.com.cn/s/blog_644479fa0102yv2e.html",
+        "suitability": "Complete poem in regular script; page describes the work and image variants.",
+        "rights_status": "Contemporary work; permission/license not established. Do not redistribute without clearance."
+      }
+    ],
+    "historical_kaishu_sources": [
+      {
+        "artist": "欧阳询",
+        "work": "《九成宫醴泉铭》",
+        "institutional_source": "https://www.dpm.org.cn/journal_detail/111880.html",
+        "image_source": "https://commons.wikimedia.org/wiki/File:China_9seikyu_Laisenmei.jpg",
+        "role": "Primary historical Kaishu style exemplar for stroke and character-structure study; not a whole-poem layout target.",
+        "evidence": "The Palace Museum describes the inscription as a 632 CE Kaishu stele by Ouyang Xun and discusses its brushwork and structure.",
+        "rights_status": "Commons source previously recorded as public domain; verify exact file page and reuse terms before storing a local copy."
+      },
+      {
+        "artist": "欧阳询",
+        "work": "《卜商读书帖页》",
+        "institutional_source": "https://www.dpm.org.cn/collection/handwriting/234554.html",
+        "article_source": "https://www.dpm.org.cn/explode/others/256953.html",
+        "role": "Institutional reference for Ouyang Xun's regular script and historical attribution; not a complete poem target.",
+        "rights_status": "Museum page provides collection information; image reuse terms must be checked separately."
+      },
+      {
+        "artist": "颜真卿",
+        "work": "《多宝塔碑》",
+        "institutional_source": "https://www.dpm.org.cn/collection/handwriting/232855.html",
+        "image_source": "https://commons.wikimedia.org/wiki/File:多宝塔碑.唐.颜真卿.书.清中晚期拓片.东京国立博物馆藏.jpg",
+        "role": "Secondary historical Kaishu exemplar for Yan-style stroke and structure comparison.",
+        "rights_status": "Verify the exact image file's license before local redistribution."
+      },
+      {
+        "artist": "欧阳询、欧阳通、颜真卿、柳公权、赵孟頫",
+        "work": "Regular-script comparative samples",
+        "image_source": "https://commons.wikimedia.org/wiki/File:Regular-script-samples.svg",
+        "role": "Overview of several major Kaishu traditions; modern vector tracings of pre-modern source inscriptions, not primary manuscript scans.",
+        "rights_status": "Commons page states source inscriptions are public domain and identifies the SVG as uploader-created vector tracings; verify the SVG's own license before reuse."
+      }
+    ],
+    "selection_decision": {
+      "whole_poem": "Retain the already selected Tian Yingzhang complete-poem image as a provisional comparison candidate, pending local acquisition and rights review. The newly found Ge Xuegong and Su Bo examples are alternatives, not automatically cleared assets.",
+      "historical_style": "Use Ouyang Xun's 《九成宫醴泉铭》 as the primary historical Kaishu model; use Yan Zhenqing's 《多宝塔碑》 as a secondary contrasting model.",
+      "separation": "Do not conflate exact-text composition reference, historical style exemplars, and individual-glyph knowledge sources."
+    }
+  }
+}

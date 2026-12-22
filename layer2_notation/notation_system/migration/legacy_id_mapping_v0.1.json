@@ -1,0 +1,758 @@
+{
+  "migration_map_id": "cwsr.legacy_id_migration",
+  "version": "0.1.0-draft",
+  "status": "TEMPORARY_REVIEW_WORKSHEET_NOT_FOR_RUNTIME",
+  "created_on": "2026-12-22",
+  "branch": "research/three-layer-agi",
+  "source_registry": {
+    "path": "layer2_notation/notation_system/taxonomy/symbols.json",
+    "version": "0.4.0",
+    "entry_count": 59
+  },
+  "score_snapshot": {
+    "path": "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.8.0.json",
+    "score_version": "0.8.0",
+    "declared_symbol_registry_version": "0.3.3",
+    "notation_symbols_occurrences": 580,
+    "distinct_ids": 20,
+    "unregistered_ids": [
+      "sequence_cross_checked",
+      "stroke_subtype_pending"
+    ],
+    "duplicate_legacy_field": {
+      "field_path": "systems[].characters[].stroke_events[]",
+      "canonical_field_path": "systems[].characters[].stroke_plan.stroke_events[]",
+      "duplicate_event_records": 42,
+      "matching_stroke_ids": 42,
+      "mismatched_records": 0,
+      "raw_symbol_occurrences_in_duplicate_records": 126,
+      "canonical_stroke_event_records": 153,
+      "canonical_notation_symbol_occurrences_after_removing_duplicate_records": 454,
+      "explanation": "The deprecated stroke_events array duplicates 42 records already present in stroke_plan.stroke_events. The duplicate records carry stroke_event, sequence_cross_checked and stroke_subtype_pending once each. Remove the deprecated array during the no-backward-compatibility migration; retain the canonical stroke_plan records and migrate their typed fields."
+    }
+  },
+  "policy": {
+    "backward_compatibility": false,
+    "legacy_aliases": false,
+    "runtime_resolver": false,
+    "old_ids_must_be_replaced": true,
+    "temporary_file_only": true,
+    "delete_after_verified_migration": true
+  },
+  "field_definitions": {
+    "legacy_id": "Original identifier found in the v0.4.0 registry or a score instance.",
+    "candidate_new_id": "Proposed canonical ID only; not approved for production until reviewed.",
+    "mapping_status": "proposed, move_out_candidate, needs_semantic_review or unresolved.",
+    "score_occurrences_in_libai_v0_8": "Occurrence count in the inspected Li Bai v0.8.0 score; zero means not used in that score, not unused repository-wide."
+  },
+  "entries": [
+    {
+      "legacy_id": "accent",
+      "candidate_new_id": "cwsr.rhythm.accent",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 8,
+      "rationale": "Temporal emphasis; retain separate from visual focus.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "accent"
+    },
+    {
+      "legacy_id": "beat",
+      "candidate_new_id": "cwsr.rhythm.beat",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Temporal beat/boundary.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "beat"
+    },
+    {
+      "legacy_id": "short_pause",
+      "candidate_new_id": "cwsr.rhythm.short_pause",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 8,
+      "rationale": "Brief temporal pause.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "short_pause"
+    },
+    {
+      "legacy_id": "long_pause",
+      "candidate_new_id": "cwsr.rhythm.long_pause",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Candidate only after narrowing to a temporal hold, not structural separation.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "long_pause"
+    },
+    {
+      "legacy_id": "lift",
+      "candidate_new_id": "cwsr.performance.lift",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Brush/tool action or intended gesture.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "lift"
+    },
+    {
+      "legacy_id": "press",
+      "candidate_new_id": "cwsr.performance.press",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Pressure intention; not calibrated force.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "press"
+    },
+    {
+      "legacy_id": "accelerate",
+      "candidate_new_id": "cwsr.rhythm.accelerate",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Temporal rate change, not geometric acceleration.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "accelerate"
+    },
+    {
+      "legacy_id": "decelerate",
+      "candidate_new_id": "cwsr.rhythm.decelerate",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Temporal rate change.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "decelerate"
+    },
+    {
+      "legacy_id": "focus",
+      "candidate_new_id": "cwsr.performance.focus",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Candidate for expressive performance emphasis; narrow definition.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "focus"
+    },
+    {
+      "legacy_id": "line_boundary",
+      "candidate_new_id": "cwsr.work.line_boundary",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Editorial/authored segmentation; not proof of historical lineation.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "line_boundary"
+    },
+    {
+      "legacy_id": "section_boundary",
+      "candidate_new_id": "cwsr.work.section_boundary",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 1,
+      "rationale": "Authored work segmentation.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "section_boundary"
+    },
+    {
+      "legacy_id": "center_axis",
+      "candidate_new_id": "cwsr.work.center_axis",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Spatial/compositional relation.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "center_axis"
+    },
+    {
+      "legacy_id": "balance",
+      "candidate_new_id": "cwsr.work.balance",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Perceived compositional balance.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "balance"
+    },
+    {
+      "legacy_id": "proportion",
+      "candidate_new_id": "cwsr.work.proportion",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Relative proportion among work units.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "proportion"
+    },
+    {
+      "legacy_id": "white_space",
+      "candidate_new_id": "cwsr.work.white_space",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Observable negative-space organization.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "white_space"
+    },
+    {
+      "legacy_id": "density",
+      "candidate_new_id": "cwsr.work.density",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Visual density/openness, not temporal event density.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "density"
+    },
+    {
+      "legacy_id": "alignment",
+      "candidate_new_id": "cwsr.work.alignment",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Spatial/layout relation.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "alignment"
+    },
+    {
+      "legacy_id": "contrast",
+      "candidate_new_id": "cwsr.work.contrast",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Compositional comparison.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "contrast"
+    },
+    {
+      "legacy_id": "cluster",
+      "candidate_new_id": "cwsr.work.cluster",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Compositional grouping, not syntax container.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "cluster"
+    },
+    {
+      "legacy_id": "spread",
+      "candidate_new_id": "cwsr.work.spread",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Spatial expansion.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "spread"
+    },
+    {
+      "legacy_id": "compress",
+      "candidate_new_id": "cwsr.work.compress",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Spatial compression.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "compress"
+    },
+    {
+      "legacy_id": "visual_flow",
+      "candidate_new_id": "cwsr.work.visual_flow",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 4,
+      "rationale": "Visual reading path, not physical brush trajectory.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "visual_flow"
+    },
+    {
+      "legacy_id": "cadence",
+      "candidate_new_id": "cwsr.rhythm.cadence",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 3,
+      "rationale": "Temporal/phrase-like closure.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "cadence"
+    },
+    {
+      "legacy_id": "suspension",
+      "candidate_new_id": "cwsr.rhythm.suspension",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Temporal suspension/held expectation.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "suspension"
+    },
+    {
+      "legacy_id": "brush_turn",
+      "candidate_new_id": "cwsr.performance.brush_turn",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Brush redirection action.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "brush_turn"
+    },
+    {
+      "legacy_id": "brush_gesture",
+      "candidate_new_id": "cwsr.performance.brush_gesture",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Gesture/movement intention, not geometry.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "brush_gesture"
+    },
+    {
+      "legacy_id": "ink_wet",
+      "candidate_new_id": "cwsr.work.ink_appearance.wet",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Provisional WORK-side visible appearance only; physical wetness/material handling is a distinct PERFORMANCE concept.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "ink_wet"
+    },
+    {
+      "legacy_id": "ink_dry",
+      "candidate_new_id": "cwsr.work.ink_appearance.dry",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Provisional WORK-side visible appearance only; do not infer material handling from appearance.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "ink_dry"
+    },
+    {
+      "legacy_id": "ink_flying_white",
+      "candidate_new_id": "cwsr.work.ink_appearance.flying_white",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Provisional visible trace feature; any physical cause belongs to a separately evidenced PERFORMANCE concept.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "ink_flying_white"
+    },
+    {
+      "legacy_id": "expression_peak",
+      "candidate_new_id": "cwsr.performance.expression_peak",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Expressive performance emphasis; distinguish a purely compositional focal point.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "expression_peak"
+    },
+    {
+      "legacy_id": "components",
+      "candidate_new_id": "cwsr.work.character.components",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 8,
+      "rationale": "Character component structure.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "components"
+    },
+    {
+      "legacy_id": "left_right",
+      "candidate_new_id": "cwsr.work.character.structure.left_right",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 5,
+      "rationale": "Left-right character structure.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "left_right"
+    },
+    {
+      "legacy_id": "top_bottom",
+      "candidate_new_id": "cwsr.work.character.structure.top_bottom",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 7,
+      "rationale": "Top-bottom character structure.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "top_bottom"
+    },
+    {
+      "legacy_id": "single_component",
+      "candidate_new_id": "cwsr.work.character.structure.single_component",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 4,
+      "rationale": "Single-component character structure.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "single_component"
+    },
+    {
+      "legacy_id": "semi_surrounding",
+      "candidate_new_id": "cwsr.work.character.structure.semi_surrounding",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 1,
+      "rationale": "Semi-surrounding character structure.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "semi_surrounding"
+    },
+    {
+      "legacy_id": "tempo_mark",
+      "candidate_new_id": "cwsr.rhythm.tempo_mark",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Retain BPM semantics only when explicitly declared; CWSR time is not universally musical BPM.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "tempo_mark"
+    },
+    {
+      "legacy_id": "dynamic_p",
+      "candidate_new_id": "cwsr.performance.dynamic_p",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 12,
+      "rationale": "Qualitative authored/observed dynamic level; not measured sound volume or brush force.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "dynamic_p"
+    },
+    {
+      "legacy_id": "dynamic_mp",
+      "candidate_new_id": "cwsr.performance.dynamic_mp",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 6,
+      "rationale": "Qualitative dynamic level.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "dynamic_mp"
+    },
+    {
+      "legacy_id": "dynamic_mf",
+      "candidate_new_id": "cwsr.performance.dynamic_mf",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 6,
+      "rationale": "Qualitative dynamic level.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "dynamic_mf"
+    },
+    {
+      "legacy_id": "dynamic_f",
+      "candidate_new_id": "cwsr.performance.dynamic_f",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Qualitative dynamic level.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "dynamic_f"
+    },
+    {
+      "legacy_id": "beat_count",
+      "candidate_new_id": "cwsr.rhythm.beat_count",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Define count/ratio semantics and units before release.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "beat_count"
+    },
+    {
+      "legacy_id": "group_open",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "score_hierarchy.group/container structure",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Syntax/container delimiter, not a domain concept."
+    },
+    {
+      "legacy_id": "group_close",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "score_hierarchy.group/container structure",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Syntax/container delimiter, not a domain concept."
+    },
+    {
+      "legacy_id": "page_open",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "work.pages[] hierarchy",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Page is a typed work node."
+    },
+    {
+      "legacy_id": "page_close",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "work.pages[] hierarchy",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Page is a typed work node."
+    },
+    {
+      "legacy_id": "character_open",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "work.characters[] hierarchy",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Character occurrence is a typed work node."
+    },
+    {
+      "legacy_id": "character_close",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "work.characters[] hierarchy",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Character occurrence is a typed work node."
+    },
+    {
+      "legacy_id": "stroke_event",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "event_type: stroke plus event_id",
+      "score_occurrences_in_libai_v0_8": 195,
+      "rationale": "Event kind/occurrence identity, not a reusable symbol. Raw count includes 42 duplicate legacy stroke_events records; canonical stroke_plan has 153 stroke events.",
+      "canonical_field_occurrences": 153,
+      "duplicate_legacy_field_occurrences": 42
+    },
+    {
+      "legacy_id": "unspecified",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "typed epistemic/status field: unspecified",
+      "score_occurrences_in_libai_v0_8": 16,
+      "rationale": "All 16 Li Bai v0.8.0 occurrences are on gap_after records where rhythm.status, performance.status, spacing.status and the gap status are already explicitly typed as unspecified. Remove the redundant notation_symbols marker; retain the typed status values.",
+      "contextual_evidence": {
+        "occurrences": 16,
+        "all_paths": "systems[].characters[].gap_after",
+        "all_dimension_statuses": "rhythm/performance/spacing = unspecified",
+        "all_gap_statuses": "unspecified"
+      }
+    },
+    {
+      "legacy_id": "unknown",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "typed epistemic/status field: unknown",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Must remain distinct from unspecified and unverified."
+    },
+    {
+      "legacy_id": "unverified",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "needs_semantic_review",
+      "target_representation": "aspect-specific evidence/verification field, not a generic event-level unverified status",
+      "score_occurrences_in_libai_v0_8": 111,
+      "rationale": "All 111 Li Bai v0.8.0 occurrences are on stroke records whose verification_status is primary_feature_transcribed and whose source_reference is moe_gf0023_2020. The legacy unverified marker therefore cannot safely replace the record-level verification_status. It may refer to exemplar-specific calligraphic realization or another untranscribed aspect; define the exact verification dimension before migration.",
+      "contextual_evidence": {
+        "occurrences": 111,
+        "unique_stroke_records": 111,
+        "verification_status_value": "primary_feature_transcribed",
+        "source_reference_source_id": "moe_gf0023_2020",
+        "stroke_variant": null,
+        "required_review": "Identify which aspect is unverified (e.g. exemplar-specific realization) and model that aspect as a typed field."
+      }
+    },
+    {
+      "legacy_id": "line_open",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "work.lines[] hierarchy",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Line is a typed work node."
+    },
+    {
+      "legacy_id": "line_close",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "work.lines[] hierarchy",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Line is a typed work node."
+    },
+    {
+      "legacy_id": "continuity",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "needs_semantic_review",
+      "score_occurrences_in_libai_v0_8": 5,
+      "rationale": "The legacy ID is overloaded in the Li Bai score. Four line-level occurrences have explicit RHYTHM.CONTINUE corroboration and can be proposed as cwsr.rhythm.continuity; one whole-work occurrence remains ambiguous between PERFORMANCE gesture continuity and WORK visual continuity. Split by occurrence context; do not force one replacement.",
+      "contextual_mappings": [
+        {
+          "occurrences": 4,
+          "location": "systems[].notation_symbols",
+          "corroborating_field": "symbolic_line.rhythm",
+          "corroborating_value": "RHYTHM.CONTINUE",
+          "candidate_new_id": "cwsr.rhythm.continuity",
+          "candidate_domain": "RHYTHM",
+          "status": "context_supported_proposal",
+          "rationale": "Four line-level occurrences explicitly pair continuity with RHYTHM.CONTINUE; map these occurrences to temporal continuation.",
+          "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+          "embedded_symbol": "continuity"
+        },
+        {
+          "occurrences": 1,
+          "location": "art_whole.notation_symbols",
+          "candidate_new_id": null,
+          "candidate_domain": null,
+          "status": "unresolved",
+          "rationale": "The whole-work record has a PERFORMANCE object describing controlled/fluid gesture and body/brush action, but no field disambiguates whether continuity means gesture continuity or work-level visual continuity. Do not assign a single-domain ID until reviewed."
+        }
+      ]
+    },
+    {
+      "legacy_id": "sustain",
+      "candidate_new_id": "cwsr.rhythm.sustain",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 12,
+      "rationale": "All 12 Li Bai v0.8.0 occurrences are character-level symbolic_character.rhythm_token values of RHYTHM.SUSTAIN; in this score the intended facet is temporal/rhythmic maintenance, not brush holding or visual persistence. This mapping is score-context-specific and should not be generalized to every use of the legacy label.",
+      "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+      "taxonomy_record_status": "PROPOSED",
+      "embedded_symbol": "sustain",
+      "contextual_evidence": {
+        "occurrence_count": 12,
+        "field": "systems[].characters[].symbolic_character.rhythm_token",
+        "value": "RHYTHM.SUSTAIN",
+        "domain_interpretation": "RHYTHM",
+        "physical_brush_hold_inferred": false
+      }
+    },
+    {
+      "legacy_id": "transition",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "needs_semantic_review",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Distinguish WORK structural transition, RHYTHM temporal transition and PERFORMANCE brush turn."
+    },
+    {
+      "legacy_id": "echo",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "needs_semantic_review",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Separate visual/compositional echo from repeated or imitative gesture."
+    },
+    {
+      "legacy_id": "variation",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "needs_semantic_review",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Separate work-form variation from rhythm/tempo variation."
+    },
+    {
+      "legacy_id": "release",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "needs_semantic_review",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Separate RHYTHM resolution/release from PERFORMANCE physical release; do not conflate with lift."
+    },
+    {
+      "legacy_id": "sequence_cross_checked",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "unresolved",
+      "score_occurrences_in_libai_v0_8": 84,
+      "target_representation_candidate": "typed sequence verification field (candidate: sequence_verification_status: cross_checked) on canonical stroke_plan.stroke_events; inspect exact semantics before approval",
+      "rationale": "Not present in the 59-entry registry. Inspect all 84 exact occurrences and surrounding fields before replacing; do not assume it is a symbol. The 84 raw tokens are 42 canonical stroke records plus 42 duplicates in the deprecated stroke_events array; their verification_status string is sequence_cross_checked_stroke_subtype_pending.",
+      "canonical_field_occurrences": 42,
+      "duplicate_legacy_field_occurrences": 42
+    },
+    {
+      "legacy_id": "stroke_subtype_pending",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "unresolved",
+      "score_occurrences_in_libai_v0_8": 84,
+      "target_representation_candidate": "typed stroke subtype classification field (candidate: stroke_subtype_status: pending) on canonical stroke_plan.stroke_events; inspect exact semantics before approval",
+      "rationale": "Not present in the 59-entry registry. Inspect all 84 exact occurrences and surrounding fields before replacing; do not assume it is a symbol. The 84 raw tokens are 42 canonical stroke records plus 42 duplicates in the deprecated stroke_events array; their verification_status string is sequence_cross_checked_stroke_subtype_pending.",
+      "canonical_field_occurrences": 42,
+      "duplicate_legacy_field_occurrences": 42
+    }
+  ],
+  "cleanup_gate": [
+    "All affected score instances migrated with no occurrence loss.",
+    "All schemas, authoring code, renderers, validators, tests, examples, manifests and documentation use canonical IDs or typed non-symbol fields.",
+    "No production consumer loads this worksheet or accepts old IDs.",
+    "All validation and rendering checks pass.",
+    "Delete this worksheet in a separate cleanup commit; Git history retains the audit record."
+  ],
+  "implementation_snapshot": {
+    "created_taxonomy_files": [
+      {
+        "path": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
+        "concept_count": 77,
+        "symbol_bearing_concepts": 21
+      },
+      {
+        "path": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+        "concept_count": 34,
+        "symbol_bearing_concepts": 12
+      },
+      {
+        "path": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
+        "concept_count": 29,
+        "symbol_bearing_concepts": 10
+      }
+    ],
+    "taxonomy_schema": "layer2_notation/notation_system/schemas/cwsr-domain-taxonomy.schema.json",
+    "forward_only_score_schema": "layer2_notation/notation_system/schemas/cwsr-score-v1.0.0.schema.json",
+    "note": "Taxonomy seed records are PROPOSED and are not yet production score migrations. Existing legacy taxonomy.json, symbols.json, scores and consumers remain unchanged.",
+    "total_concepts": 140,
+    "symbol_bearing_concepts": 43
+  }
+}

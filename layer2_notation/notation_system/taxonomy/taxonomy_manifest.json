@@ -1,0 +1,16 @@
+{
+  "taxonomy_system": "CWSR",
+  "taxonomy_manifest_version": "1.0.0-draft",
+  "status": "PROPOSED",
+  "description": "One canonical CWSR taxonomy composed of three domain manifests and shared resources.",
+  "domains": {
+    "WORK": "work/manifest.json",
+    "RHYTHM": "rhythm/manifest.json",
+    "PERFORMANCE": "performance/manifest.json"
+  },
+  "shared_resources": {
+    "scope_axis": "shared/scopes.json"
+  },
+  "schema": "../schemas/cwsr-domain-taxonomy.schema.json",
+  "loading_rule": "A domain is complete only after every concept file listed by its manifest has been loaded and validated."
+}

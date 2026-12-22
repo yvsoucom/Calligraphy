@@ -1,0 +1,758 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-performance-example-0.3.0.schema.json",
+  "title": "CWSR Coordinated Work, Rhythm, and Performance Example",
+  "description": "Draft 0.3.0 schema for synthetic or documented CWSR examples. Work, rhythm, and performance remain distinct coordinated notation domains; identifiers are document-local and type-scoped, and temporal values use an explicit time model.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "cwsr_example_version",
+    "example_id",
+    "title",
+    "record_status",
+    "disclaimer",
+    "notation_domains"
+  ],
+  "properties": {
+    "cwsr_example_version": {
+      "const": "0.3.0-draft"
+    },
+    "example_id": {
+      "$ref": "#/$defs/id"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_status": {
+      "enum": [
+        "synthetic_design_example",
+        "authored_score",
+        "documented_performance",
+        "research_record"
+      ]
+    },
+    "disclaimer": {
+      "type": "string",
+      "minLength": 1
+    },
+    "notation_domains": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work",
+        "rhythm",
+        "performance"
+      ],
+      "properties": {
+        "work": {
+          "$ref": "#/$defs/work"
+        },
+        "rhythm": {
+          "$ref": "#/$defs/rhythm"
+        },
+        "performance": {
+          "$ref": "#/$defs/performance"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9._:-]*$"
+    },
+    "refList": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "uniqueItems": true
+    },
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_id",
+        "structure"
+      ],
+      "properties": {
+        "work_id": {
+          "$ref": "#/$defs/id"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "structure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pages"
+          ],
+          "properties": {
+            "pages": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "page_id",
+                  "lines"
+                ],
+                "properties": {
+                  "page_id": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "lines": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "line_id",
+                        "direction",
+                        "characters"
+                      ],
+                      "properties": {
+                        "line_id": {
+                          "$ref": "#/$defs/id"
+                        },
+                        "direction": {
+                          "enum": [
+                            "top_to_bottom",
+                            "bottom_to_top",
+                            "left_to_right",
+                            "right_to_left",
+                            "unspecified"
+                          ]
+                        },
+                        "characters": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "character_id",
+                              "text"
+                            ],
+                            "properties": {
+                              "character_id": {
+                                "$ref": "#/$defs/id"
+                              },
+                              "text": {
+                                "type": "string",
+                                "minLength": 1
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rhythm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain_id",
+        "work_rhythm",
+        "performance_rhythm"
+      ],
+      "properties": {
+        "domain_id": {
+          "$ref": "#/$defs/id"
+        },
+        "work_rhythm": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rhythmRecord"
+          }
+        },
+        "performance_rhythm": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rhythmRecord"
+          }
+        }
+      }
+    },
+    "rhythmRecord": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rhythm_id",
+        "rhythm_type",
+        "value_status",
+        "epistemic_status"
+      ],
+      "properties": {
+        "rhythm_id": {
+          "$ref": "#/$defs/id"
+        },
+        "rhythm_type": {
+          "enum": [
+            "intended_grouping",
+            "intended_compositional_accent",
+            "compositional_rest",
+            "prescribed_interval",
+            "intended_performance_pause",
+            "observed_performer_pause",
+            "performance_tempo",
+            "duration",
+            "interval",
+            "recurrence",
+            "suspension",
+            "generated_interval",
+            "other",
+            "performance_timing"
+          ]
+        },
+        "applies_to": {
+          "$ref": "#/$defs/refList"
+        },
+        "between_events": {
+          "$ref": "#/$defs/refList"
+        },
+        "value_status": {
+          "enum": [
+            "specified",
+            "qualitative",
+            "unspecified",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "value": {},
+        "description": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "duration": {
+          "$ref": "#/$defs/quantity"
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "epistemic_status": {
+          "$ref": "#/$defs/epistemicStatus"
+        },
+        "provenance": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/provenance"
+          }
+        }
+      }
+    },
+    "quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "enum": [
+            "millisecond",
+            "second",
+            "minute",
+            "beat",
+            "bar",
+            "other"
+          ]
+        }
+      }
+    },
+    "epistemicStatus": {
+      "enum": [
+        "authored_intention",
+        "observed_documentation",
+        "retrieved_source_knowledge",
+        "inference",
+        "layer3_realization",
+        "unknown",
+        "synthetic_fixture"
+      ]
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_type",
+        "source_id"
+      ],
+      "properties": {
+        "source_type": {
+          "enum": [
+            "user_authored",
+            "documented_observation",
+            "published_source",
+            "inference_basis",
+            "layer3_run",
+            "synthetic_fixture",
+            "unknown"
+          ]
+        },
+        "source_id": {
+          "$ref": "#/$defs/id"
+        },
+        "locator": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string",
+          "format": "date"
+        }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "performance_id",
+        "scope",
+        "context",
+        "participants",
+        "events",
+        "relations",
+        "time_model"
+      ],
+      "properties": {
+        "performance_id": {
+          "$ref": "#/$defs/id"
+        },
+        "scope": {
+          "const": "session"
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": true,
+          "properties": {
+            "setting": {
+              "type": "string"
+            },
+            "audience": {
+              "type": "string"
+            },
+            "ceremony": {
+              "type": "string"
+            },
+            "music": {
+              "type": "string"
+            },
+            "practice_context": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "context_id",
+                "name",
+                "normative_status"
+              ],
+              "properties": {
+                "context_id": {
+                  "$ref": "#/$defs/id"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "normative_status": {
+                  "enum": [
+                    "prescribed",
+                    "customary",
+                    "optional",
+                    "locally_adopted",
+                    "contested",
+                    "unknown",
+                    "not_applicable"
+                  ]
+                },
+                "scope": {
+                  "type": "string"
+                },
+                "source_status": {
+                  "enum": [
+                    "authored_intention",
+                    "observed_documentation",
+                    "retrieved_source_knowledge",
+                    "inference",
+                    "synthetic_fixture",
+                    "unknown",
+                    "illustrative_assumption"
+                  ],
+                  "description": "Epistemic/source characterization of this contextual metadata; illustrative_assumption marks an invented contextual premise in a synthetic example."
+                }
+              }
+            }
+          }
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "actor_id",
+              "role"
+            ],
+            "properties": {
+              "actor_id": {
+                "$ref": "#/$defs/id"
+              },
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relation"
+          }
+        },
+        "time_model": {
+          "$ref": "#/$defs/timeModel"
+        },
+        "phases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/phase"
+          },
+          "description": "Optional, document-local phases. No universal sequence or mutual exclusivity is implied."
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event_type",
+        "event_scope",
+        "temporal",
+        "epistemic_status",
+        "provenance"
+      ],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/id"
+        },
+        "event_type": {
+          "type": "string",
+          "pattern": "^cwsr\\.perf\\.[a-z0-9_.-]+$"
+        },
+        "event_scope": {
+          "enum": [
+            "session",
+            "phase",
+            "work",
+            "page",
+            "line",
+            "character_occurrence",
+            "inter_element",
+            "stroke"
+          ]
+        },
+        "temporal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sequence_index"
+          ],
+          "properties": {
+            "sequence_index": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "duration": {
+              "$ref": "#/$defs/quantity"
+            },
+            "elapsed_start": {
+              "type": "number",
+              "minimum": 0
+            },
+            "elapsed_end": {
+              "type": "number",
+              "minimum": 0
+            },
+            "absolute_start": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "absolute_end": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "media_start": {
+              "type": "number",
+              "minimum": 0
+            },
+            "media_end": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "epistemic_status": {
+          "$ref": "#/$defs/epistemicStatus"
+        },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/provenance"
+          }
+        },
+        "actor_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "target_refs": {
+          "$ref": "#/$defs/refList"
+        },
+        "score_associations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "association_type",
+              "refs"
+            ],
+            "properties": {
+              "association_type": {
+                "enum": [
+                  "work",
+                  "page",
+                  "line",
+                  "character_occurrence",
+                  "inter_element",
+                  "stroke"
+                ]
+              },
+              "refs": {
+                "$ref": "#/$defs/refList"
+              }
+            }
+          }
+        },
+        "rhythm_refs": {
+          "$ref": "#/$defs/refList"
+        },
+        "concurrency_group": {
+          "$ref": "#/$defs/id"
+        },
+        "description": {
+          "type": "string"
+        },
+        "normative_status": {
+          "enum": [
+            "prescribed",
+            "customary",
+            "optional",
+            "locally_adopted",
+            "contested",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "context_ref": {
+          "$ref": "#/$defs/id",
+          "description": "Reference to performance.context.practice_context.context_id when contextual metadata applies to this event."
+        },
+        "phase_refs": {
+          "$ref": "#/$defs/refList",
+          "description": "References to one or more optional phases in this performance record; membership may overlap."
+        }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation_type",
+        "from_event",
+        "to_event"
+      ],
+      "properties": {
+        "relation_type": {
+          "enum": [
+            "precedes",
+            "follows",
+            "overlaps",
+            "contains",
+            "pauses",
+            "resumes",
+            "transitions_to",
+            "acts_on",
+            "uses",
+            "occurs_at",
+            "expresses",
+            "associated_with",
+            "synchronized_with"
+          ]
+        },
+        "from_event": {
+          "$ref": "#/$defs/id"
+        },
+        "to_event": {
+          "$ref": "#/$defs/id"
+        },
+        "basis": {
+          "type": "string"
+        }
+      }
+    },
+    "timeModel": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "basis"
+          ],
+          "properties": {
+            "basis": {
+              "const": "sequence_only"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "basis",
+            "unit",
+            "origin"
+          ],
+          "properties": {
+            "basis": {
+              "const": "elapsed"
+            },
+            "unit": {
+              "enum": [
+                "millisecond",
+                "second",
+                "minute"
+              ]
+            },
+            "origin": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "basis",
+            "timestamp_standard",
+            "timezone_policy"
+          ],
+          "properties": {
+            "basis": {
+              "const": "absolute"
+            },
+            "timestamp_standard": {
+              "const": "RFC3339"
+            },
+            "timezone_policy": {
+              "const": "explicit_offset"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "basis",
+            "media_ref",
+            "timeline_unit"
+          ],
+          "properties": {
+            "basis": {
+              "const": "media_synchronized"
+            },
+            "media_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeline_unit": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phase_id",
+        "label",
+        "epistemic_status",
+        "provenance"
+      ],
+      "properties": {
+        "phase_id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        },
+        "sequence_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Optional ordinal ordering hint only; not a timestamp."
+        },
+        "epistemic_status": {
+          "$ref": "#/$defs/epistemicStatus"
+        },
+        "provenance": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/provenance"
+          }
+        }
+      }
+    }
+  }
+}

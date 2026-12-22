@@ -1,0 +1,97 @@
+{
+  "$comment": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.",
+  "catalogue_version": "0.2.0",
+  "description": "Layer-1 catalogue of calligraphy exemplars. Entries describe research roles and source leads; image reuse rights must be verified per specific digital asset.",
+  "exemplars": [
+    {
+      "exemplar_id": "yan_zhenqing_yan_family_temple_stele",
+      "knowledge_scope": "calligrapher_style_knowledge",
+      "calligrapher": "颜真卿",
+      "work": "颜家庙碑",
+      "script": "kaishu",
+      "role": "primary_first_masterwork_reference",
+      "source_leads": [
+        {
+          "source_id": "met_yan_family_temple_stele_1977_375_14",
+          "url": "https://www.metmuseum.org/art/collection/search/64029?showOnly=openAccess",
+          "source_type": "institutional_open_access_image"
+        },
+        {
+          "source_id": "met_open_access_policy",
+          "url": "https://www.metmuseum.org/policies/frequently-asked-questions-image-and-data-resources",
+          "source_type": "rights_policy"
+        }
+      ],
+      "rights_status": "public_domain_open_access_confirmed_on_object_page",
+      "local_asset": null,
+      "hash_sha256": null,
+      "permitted_claim_scope": "Describe this specific rubbing witness and visible calligraphic forms; distinguish institutional attribution from contested historical authenticity.",
+      "status": "selected_primary_reference_image_pending_download_and_hash",
+      "caveats": [
+        "20th-century rubbing of a stele dated 780, not an autograph sheet.",
+        "Scholarly transmission/authenticity questions must remain visible in provenance notes.",
+        "The National Palace Museum Research Quarterly discusses the possibility that the transmitted Yan Family Temple Stele may be a later recarved imitation; use as a documented rubbing witness, not uncontested autograph evidence. https://www.npm.gov.tw/NewChineseArtDownload.ashx?bid=4016"
+      ],
+      "historical_authenticity_status": "SCHOLARLY_DEBATE_REQUIRES_REVIEW"
+    },
+    {
+      "exemplar_id": "yan_zhenqing_duobaota_bei",
+      "knowledge_scope": "calligrapher_style_knowledge",
+      "calligrapher": "颜真卿",
+      "work": "多宝塔碑",
+      "script": "kaishu",
+      "role": "alternate_historical_style_exemplar",
+      "source_leads": [
+        {
+          "source_id": "smithsonian_freer_duobaota_f1976_26",
+          "url": "https://asia-archive.si.edu/object/F1976.26/",
+          "source_type": "institutional_object_and_image_page"
+        },
+        {
+          "source_id": "smithsonian_image_permissions",
+          "url": "https://asia.si.edu/research/research-resources/image-services-and-permissions/",
+          "source_type": "rights_policy"
+        }
+      ],
+      "rights_status": "unresolved_conflicting_media_labels_do_not_redistribute",
+      "local_asset": null,
+      "hash_sha256": null,
+      "permitted_claim_scope": "Observations about this identified rubbing/work only after a suitable image is rights-cleared; not a universal definition of Kaishu.",
+      "status": "alternate_reference_pending_rights_clarification"
+    },
+    {
+      "exemplar_id": "ouyang_xun_jiuchenggong_lichuan_ming",
+      "knowledge_scope": "calligrapher_style_knowledge",
+      "calligrapher": "欧阳询",
+      "work": "九成宫醴泉铭",
+      "script": "kaishu",
+      "role": "secondary_contrasting_historical_style_exemplar",
+      "source_leads": [
+        {
+          "source_id": "palace_museum_jiuchenggong_overview",
+          "url": "https://www.dpm.org.cn/journal_detail/111880.html",
+          "source_type": "institutional_context"
+        },
+        {
+          "source_id": "commons_9seikyu_laisenmei",
+          "url": "https://commons.wikimedia.org/wiki/File:China_9seikyu_Laisenmei.jpg",
+          "source_type": "image_file_page"
+        }
+      ],
+      "rights_status": "not_yet_verified_for_repository_asset",
+      "local_asset": null,
+      "hash_sha256": null,
+      "permitted_claim_scope": "Observations about this inscription and cautiously cross-checked Ouyang Xun style characteristics; not a universal definition of Kaishu.",
+      "status": "secondary_research_target"
+    }
+  ],
+  "policy": {
+    "public_visibility_is_not_reuse_permission": true,
+    "do_not_commit_unlicensed_images": true,
+    "do_not_infer_dynamic_brush_actions_from_static_images_alone": true,
+    "keep_whole_poem_layout_reference_separate_from_historical_style_exemplars": true,
+    "record_hash_only_after_local_asset_acquisition": true,
+    "preserve_source_witness_identity_and_scholarly_disputes": true,
+    "historical_authenticity_review_required": true
+  }
+}

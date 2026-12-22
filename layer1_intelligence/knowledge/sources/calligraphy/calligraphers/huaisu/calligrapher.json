@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schemas/calligrapher.schema.json",
+  "id": "huaisu",
+  "name_zh": "懷素",
+  "name_latin": "Huaisu",
+  "identity_status": "historical_calligrapher",
+  "works": ["autobiography"]
+}

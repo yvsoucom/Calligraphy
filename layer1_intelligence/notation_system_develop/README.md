@@ -37,7 +37,7 @@ from layer1_intelligence.notation_system_develop import discover_sources
 from layer1_intelligence.notation_system_develop.source_adapters import LocalCatalogSearch
 
 provider = LocalCatalogSearch(
-    "layer1_intelligence/knowledge/script_reference_catalog.json"
+    "layer1_intelligence/knowledge/catalogs/script_reference_catalog.json"
 )
 sources = discover_sources("Wang Xizhi running script", [provider])
 for source in sources:
@@ -133,3 +133,45 @@ python -m layer1_intelligence.notation_system_develop.cli agent \
 ```
 
 For code review, provide `--target-path`; for a patch draft, also provide `--replacement-file`. Patch output is a diff for human review only. The agent does not write source files, accept notation proposals, or claim tests passed. All workflows return an execution plan and review-required status.
+
+
+## Claim-level knowledge extraction and review
+
+See [CLAIM_LEVEL_KNOWLEDGE_AGENT.md](CLAIM_LEVEL_KNOWLEDGE_AGENT.md) for the claim model and lifecycle. The implementation in `claim_knowledge.py` supports autonomous claim review using claim-specific source-trust assessments. Human review is an optional escalation, not a universal acceptance gate. The initial acceptance policy requires one verified high-trust source authoritative for the narrow claim scope, or corroboration from at least two independent medium-trust source groups. WORK, RHYTHM and PERFORMANCE are peer domains. Claim classes distinguish direct observations, scholarly interpretations and pedagogical principles.
+
+The claim extraction path is wired into `NotationResearchAgent` and exposed through `NotationSystemAgent`; a single synthesis response supplies the claim candidates, which are validated against sources inspected in that run and submitted to the JSONL review queue. An optional `claim_review_backend` enables autonomous evidence review and records its decision, rationale and source assessments. Without that backend, claims remain pending; the default synthesizer still emits no claims. Document readers need richer page/paragraph locators, and contradiction orchestration plus accepted-corpus promotion UX remain follow-up work. Tests have been added but are not reported as executed or passing.
+
+
+## Reusable trusted-source registry
+
+`trusted_source_registry.py` provides an append-only, versioned registry for source identity, official URLs/domains, declared expertise and bounded authority scopes, verification evidence, independence groups and review dates. It is consulted by the autonomous claim reviewer when configured through `NotationSystemAgent`. Registry identity verification is distinct from the review backend's claim-specific assessment of relevance, entailment and authority. Stale, ambiguous, provisional, retired or unregistered sources cannot qualify for the high-trust identity gate. The default JSONL registry is intentionally empty; no institution is pre-approved. See [CLAIM_LEVEL_KNOWLEDGE_AGENT.md](CLAIM_LEVEL_KNOWLEDGE_AGENT.md). Tests are added but not yet executed.
+
+
+The reviewer also rejects the registry identity gate when its source-category assessment conflicts with the matched profile. Profile categories are validated against the supported vocabulary.
+
+
+## Automated trusted-source discovery
+
+`trusted_source_discovery.py` discovers official identity and publication pages, reads them, and asks an injected verification backend to produce evidence-linked profile proposals. The `source-profile` task in `NotationSystemAgent` exposes this workflow. Search snippets are discovery leads only. Verified registration requires inspected excerpts for identity, official domain, publication and bounded authority scope, with corroboration across at least two hosts. Provisional/deferred/rejected profiles remain in a separate append-only proposal queue and are not promoted into the registry. Verification is evidence-qualified agent assessment, not cryptographic identity proof. See [CLAIM_LEVEL_KNOWLEDGE_AGENT.md](CLAIM_LEVEL_KNOWLEDGE_AGENT.md).
+
+
+## Trusted-source identity verification backend
+
+`trusted_source_discovery.py` implements evidence-led source-profile discovery and deterministic validation. A concrete OpenAI-compatible Chat Completions adapter is available in `openai_compatible_source_verifier.py` and is automatically selected by `NotationSystemAgent` when credentials and a model are configured.
+
+Configure the runtime environment (never commit credentials):
+
+```bash
+export CALLIGRAPHY_VERIFIER_API_KEY='…'   # or OPENAI_API_KEY
+export CALLIGRAPHY_VERIFIER_MODEL='…'     # or OPENAI_MODEL
+export CALLIGRAPHY_VERIFIER_BASE_URL='https://api.openai.com/v1'  # optional
+export BRAVE_SEARCH_API_KEY='…'           # required for live web discovery
+```
+
+Then submit a `source-profile` `AgentRequest` with a candidate, `use_web=True`, and a bounded `authority_scopes` list. The adapter sends inspected page text to the configured endpoint; check the provider's data-handling terms and only process material you are permitted to submit. The model proposes a decision; the discovery workflow independently checks source IDs, exact URIs/titles, excerpt presence, official-host consistency, required evidence roles and multi-host corroboration. A model response alone cannot bypass these checks. No API key or source text is logged by the adapter.
+
+The adapter is OpenAI Chat Completions-compatible, not proof that the remote model is reliable. The repository does not contain credentials, and a live institutional pilot remains pending until a user-configured endpoint and search provider are available. Unit tests use a mocked HTTP response and make no network calls.
+
+## Legacy symbolic PDF renderer
+
+The former `score_symbolic/` directory contained symbol-drawing helpers and a human-readable legacy PDF renderer, not notation-system research logic. Its implementation now lives under `notation_authoring/rendering/pdf/legacy_symbolic/`. The old package path is retained only as a compatibility re-export. The current CWSR notation grammar and canonical PDF renderer are maintained separately.

@@ -34,9 +34,25 @@ These are initial study directions, not a claim that one master represents an en
 
 For every asset, record artist attribution, work title, date/period if supported, institution/collection, source URL, image rights/license, reproduction type (original, rubbing, copy, photograph, digital reproduction), image resolution, SHA-256, and review status.
 
-## 2A. First pilot: 顏真卿 regular script
+## 2A. Contemporary reference track: 田英章 (Tian Yingzhang)
 
-The first end-to-end master study is 顏真卿 (Yan Zhenqing), beginning with 楷書. The starter source manifest is `layer1_intelligence/notation_authoring/reference_source/yan_zhenqing_training/corpus.json`.
+田英章 (1950–2024) is registered as a **contemporary calligrapher**, distinct from historical masters. His practice is strongly associated with 欧楷 (a modern regular-script approach rooted in 歐陽詢's tradition). His published teaching examples can be useful for studying modern, systematic regular-script instruction, stroke presentation, character construction and pedagogical notation. They are not a substitute for historical exemplars or evidence of Tang-dynasty calligraphy.
+
+The artist record is `layer1_intelligence/knowledge/sources/calligraphy/calligraphers/tian_yingzhang/calligrapher.json`. A user-provided ChatGPT conversation is retained there as a research lead; its full transcript and the exact work/image discussed have not yet been independently retrieved or verified. The conversation URL alone is not evidence of image ownership or reuse permission.
+
+Publisher catalogue records identify Tian Yingzhang as the author of contemporary regular-script and running-script teaching materials, including:
+- [Shanghai Jiao Tong University Press: 当代书坛名家钢笔书法教程（第一辑）](https://www.jiaodapress.com.cn/Data/BookContent/12495)
+- [Shanghai Jiao Tong University Press: 田英章硬笔书法入门教程（楷书笔画偏旁）](https://www.jiaodapress.com.cn/Data/BookContent/12111)
+
+A 2024 report records his death on 28 September 2024. The corpus must therefore describe him as a deceased contemporary calligrapher, not a living artist. See [The Paper, 2024-09-29](https://www.thepaper.cn/newsDetail_forward_28895607).
+
+**Corpus status:** artist identity registered; no individual work or image has yet been admitted. Before adding a work, identify its exact title/edition/publisher, determine whether it is brush or hard-pen calligraphy, acquire a lawful source, and record image-level rights, provenance, retrieval date and SHA-256. Do not assume that a publicly viewable copybook page is licensed for redistribution, model training or derivative use. Keep hard-pen and brush-written examples in separate media categories.
+
+This track is a modern pedagogical/style reference. It does not replace the first historical master-specific pilot, 顏真卿楷書, described below.
+
+## 2B. First historical pilot: 顏真卿 regular script
+
+The first end-to-end master study is 顏真卿 (Yan Zhenqing), beginning with 楷書. The starter source manifest is `layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/corpus.json`.
 
 Initial source candidates:
 - 《多寶塔碑》 — Smithsonian Freer Gallery, F1976.26; a 20th-century rubbing of the 752 inscription; the object page states CC0 1.0.
@@ -44,7 +60,7 @@ Initial source candidates:
 - 《大字麻姑仙壇記》 — CUHK Art Museum, 1994.0061; a Song rubbing of the 771 inscription; metadata only until image reuse rights are confirmed.
 - 《顏勤禮碑》 — Smithsonian F1980.31.1a–d; museum-attributed but subject to scholarly authenticity/transmission discussion and media usage conditions; not gold-standard training until reviewed.
 
-The first two are the rights-cleared starter download candidates. They establish source acquisition and provenance handling, not a sufficient training set. Expand to multiple works and witnesses before training; do not treat different rubbings or recut editions as interchangeable.
+The Met 顏家廟碑 image has been acquired and its SHA-256 recorded; it is a 20th-century rubbing and remains subject to historical transmission/authenticity review. A Smithsonian 多寶塔碑 image was previously acquired but its individual media rights are unresolved, so it is retained as archival material and excluded from redistribution/training until clarified. These assets establish source handling only, not a sufficient expert-reviewed training set. Expand to multiple works and witnesses before training; do not treat different rubbings or recut editions as interchangeable.
 
 ### Pilot learning and generalization protocol
 1. Acquire and checksum the rights-cleared full-work images; preserve source originals unchanged.
@@ -52,8 +68,9 @@ The first two are the rights-cleared starter download candidates. They establish
 3. Have a calligraphy expert review a representative annotation subset before treating it as ground truth.
 4. Construct a master-specific style profile from multiple works, keeping each work/witness separately identifiable.
 5. Hold out an entire work or source witness—not random crops from the same rubbing—for evaluation.
-6. Ask the system to write a short, previously unseen text in the learned Yan-style regular script; evaluate text correctness, character structure, style consistency, rhythm and composition separately.
+6. Ask the system to write a short, previously unseen text in the learned Yan-style regular script; evaluate text correctness, character structure, style consistency, rhythm and composition.
 7. Do not claim successful learning or generalization until held-out evaluation and human review have been completed.
+
 ## 3. Learning progression
 
 ### Phase A — Source acquisition and curation

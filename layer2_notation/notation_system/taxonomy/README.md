@@ -1,51 +1,41 @@
-# CWSR Taxonomy and Symbols
+# CWSR Taxonomy
 
-This directory contains the controlled classification vocabulary and semantic symbol registry for the Calligraphy Writing Score Representation (CWSR).
+This directory contains the modular draft canonical taxonomy for one CWSR notation system. The taxonomy has three peer semantic domains: WORK, RHYTHM and PERFORMANCE.
 
-## Files
+## Entry point and organization
 
-- `taxonomy.json` — five scripts, five composition levels, three dimensions, stroke-family index, multi-scale structure/rhythm/performance vocabularies, and evidence policy.
-- `symbols.json` — stable semantic IDs, display glyphs, scopes, and score syntax.
+- taxonomy_manifest.json declares the three domain manifests and shared resources.
+- shared/scopes.json defines the common scope axis once: stroke, character, line, page and whole work.
+- work/manifest.json declares WORK concept partitions and the five script profiles.
+- rhythm/manifest.json declares RHYTHM concepts.
+- performance/manifest.json declares PERFORMANCE concepts.
 
-## Five composition levels
+Each domain remains one logical taxonomy even when concepts are distributed across files. Its manifest is authoritative for the complete file set. A single partition is not a complete domain taxonomy.
 
-1. Stroke — 笔画
-2. Character — 字法
-3. Line — 行气
-4. Page — 章法
-5. Whole work — 全篇章法
+## Concept and symbol ownership
 
-Structure (结构), rhythm (节奏), and performance (表现) apply at every level. The line-level concept 行气 concerns the flow and relations within a line; page-level 章法 concerns the arrangement of lines, columns, blank space, and overall page composition.
+Each concept record owns its semantic definition, canonical domain-qualified ID, evidence, relations, status and optional embedded symbol object. Concepts without a glyph omit symbol. There is no standalone canonical symbol registry, no per-domain symbol registry, no duplicated glyph inventory, no aliases and no runtime legacy-ID resolver.
 
-## Multi-scale taxonomy
+Score instances reference concept IDs, not paths or copied symbol records. File organization can change without changing concept IDs.
 
-- **Character:** component topology, proportion, center axis, opening/closure, white-space distribution, density, balance, stroke grouping, local rhythm, brush gesture, and ink expression.
-- **Line:** character sequence, line axis, inter-character spacing, size/orientation variation, continuity and discontinuity, grouping, pulse, tempo curve, ink sequence, and transfer of gesture.
-- **Page / 章法:** column order and shape, margins, density map, blank-space network, visual center, balance, inscription/signature/seal placement, page-wide rhythm, visual route, and energy.
-- **Whole work:** format, textual architecture, section sequence, opening/development/climax/resolution where appropriate, inscription relationships, macro-rhythm, expressive development, and coherence.
+## Current draft partition
 
-These are descriptive dimensions, not mandatory formulas. A work may not exhibit every category. Interpretations should account for format, script, period, school, calligrapher, and exemplar.
+| Domain | Concept files | Concepts | Status |
+|---|---:|---:|---|
+| WORK | 7 family partitions | 119 | PROPOSED |
+| RHYTHM | 1 | 37 | PROPOSED |
+| PERFORMANCE | 1 | 31 | PROPOSED |
 
-## Rhythm and performance
-
-Rhythm is modeled at all five levels: stroke, character, line, page, and whole work. Its vocabulary includes tempo, duration, accent, pause, continuity, grouping, density, momentum, cadence, suspension, and release.
-
-Performance describes intended or inferred brush action and expression: gesture, entry, pressure intention, speed intention, brush orientation, turning, lifting, connection, ink condition, and expressive quality. Terms such as pressure and speed are qualitative unless an instance explicitly supplies measured values and units. Layer 2 is not a device-control protocol; Layer 3 interprets scores into execution.
-
-## Symbol policy
-
-Machine data must use stable symbol IDs; glyphs are visual renderings only. A symbol/event must carry a hierarchy scope and target unit where relevant. Glyph reuse is permitted only when IDs/categories disambiguate the meaning. Symbols do not imply fixed duration, force, speed, or coordinates.
-
-Grouping and line-boundary marks are editorial score notation. They must not be mistaken for historical manuscript layout unless verified from the source. Numeric parameters are optional instance-level values with units, provenance, and uncertainty.
+WORK partitions are grouped by core concepts, stroke forms/visible ink, components, character structure, line composition, page composition and whole-work composition. RHYTHM and PERFORMANCE remain compact single files until independent maintenance needs justify splitting them.
 
 ## Five script profiles
 
-The `scripts/` directory contains separate qualitative profiles for kaishu, xingshu, caoshu, lishu, and zhuanshu. Shared stroke families are cross-script indexes only. Specific forms and performance conventions require exemplar evidence; large-seal and small-seal traditions must remain distinguishable.
+The five profiles (楷书、行书、草书、隶书、篆书) are WORK profiles stored under work/script_profiles/. They do not form additional notation domains. Script-specific realization/component/exemplar catalogues elsewhere in this directory remain supporting research catalogues and are not silently promoted into the canonical concept taxonomy.
 
-## Status and versioning
+## Loader and validation
 
-- Taxonomy: **0.3.0**, provisional.
-- Symbol registry: **0.2.0**, provisional.
-- CWSR notation system: **0.2.0**.
+Use layer2_notation.notation_system.validation.taxonomy_loader to load complete domain taxonomies. The loader reads only manifest-declared files, checks path containment, domain ownership, unique concept IDs and declared counts. The shared taxonomy schema validates the assembled domain object; structural loading does not constitute expert or practitioner approval.
 
-These are working definitions, not formally registered or expert-validated releases. Existing notation instances must retain the notation-system version against which they were authored.
+## Legacy production resources
+
+The older taxonomy.json and symbols.json files remain legacy production resources until the coordinated score/schema/authoring/renderer migration is completed. They are not part of the modular draft taxonomy and are not loaded by the modular taxonomy loader.

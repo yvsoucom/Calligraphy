@@ -1,0 +1,82 @@
+"""Structural checks for manifest-driven modular CWSR taxonomies."""
+from __future__ import annotations
+import json
+import re
+import unittest
+from pathlib import Path
+from layer2_notation.notation_system.validation.taxonomy_loader import TAXONOMY_ROOT, load_all_domain_taxonomies, load_taxonomy_manifest
+
+ROOT=Path(__file__).resolve().parents[1]
+SCHEMA_DIR=ROOT/"layer2_notation"/"notation_system"/"schemas"
+
+def iter_notation_symbol_arrays(value):
+    if isinstance(value,dict):
+        for key,child in value.items():
+            if key=="notation_symbols" and isinstance(child,list): yield child
+            yield from iter_notation_symbol_arrays(child)
+    elif isinstance(value,list):
+        for child in value: yield from iter_notation_symbol_arrays(child)
+
+class TestCWSRDomainTaxonomies(unittest.TestCase):
+    def test_manifest_declares_exactly_three_domains(self):
+        m=load_taxonomy_manifest()
+        self.assertEqual(set(m["domains"]),{"WORK","RHYTHM","PERFORMANCE"})
+        for path in m["domains"].values(): self.assertTrue((TAXONOMY_ROOT/path).is_file())
+
+    def test_all_domain_concepts_load_once_with_canonical_ids(self):
+        expected={"WORK":119,"RHYTHM":37,"PERFORMANCE":31}
+        for domain,data in load_all_domain_taxonomies().items():
+            with self.subTest(domain=domain):
+                ids=[x["id"] for x in data["concepts"]]
+                self.assertEqual(len(ids),expected[domain]);self.assertEqual(len(ids),len(set(ids)))
+                self.assertTrue(all(x.startswith(f"cwsr.{domain.lower()}.") for x in ids))
+                self.assertTrue(all(x["domain"]==domain for x in data["concepts"]))
+                self.assertEqual(data["status"],"PROPOSED");self.assertEqual(len(data["scope_axis"]),5)
+
+    def test_concepts_own_optional_symbols(self):
+        for data in load_all_domain_taxonomies().values():
+            for c in data["concepts"]:
+                self.assertNotIn("aliases",c)
+                if "symbol" in c: self.assertTrue(c["symbol"].get("glyph"))
+
+    def test_five_scripts_are_work_profiles(self):
+        m=json.loads((TAXONOMY_ROOT/"work"/"manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(m["script_profiles"]["profile_files"]),{"kaishu","xingshu","caoshu","lishu","zhuanshu"})
+        for p in m["script_profiles"]["profile_files"].values(): self.assertTrue((TAXONOMY_ROOT/"work"/p).is_file())
+
+    def test_schema_and_forward_only_score_contract(self):
+        schema=json.loads((SCHEMA_DIR/"cwsr-domain-taxonomy.schema.json").read_text(encoding="utf-8"))
+        g=schema["properties"]["governance"]["properties"]
+        self.assertIs(g["concept_owns_optional_symbol"]["const"],True)
+        self.assertIs(g["standalone_symbol_registry"]["const"],False)
+        self.assertIs(g["legacy_aliases"]["const"],False)
+        self.assertIs(g["runtime_legacy_id_resolution"]["const"],False)
+        score=json.loads((SCHEMA_DIR/"legacy"/"cwsr-score-v1.0.0.schema.json").read_text(encoding="utf-8"))
+        self.assertIn("conceptIds",score["$defs"]);self.assertNotIn("symbolIds",score["$defs"])
+        self.assertNotIn("stroke_events",score["$defs"]["character"].get("properties",{}))
+        self.assertEqual(score["$defs"]["character"]["not"],{"required":["stroke_events"]})
+
+class TestLiBaiV1MigrationDraft(unittest.TestCase):
+    def test_candidate_uses_domain_qualified_concepts_only(self):
+        path=ROOT/"layer2_notation"/"notation_instance"/"legacy"/"obsolete_score_drafts"/"libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json"
+        score=json.loads(path.read_text(encoding="utf-8"))
+        allowed=re.compile(r"^cwsr\.(work|rhythm|performance)\.[a-z0-9]+(?:[._][a-z0-9]+)*$")
+        for symbols in iter_notation_symbol_arrays(score):
+            for sid in symbols: self.assertRegex(sid,allowed.pattern)
+
+    def test_candidate_preserves_unresolved_review(self):
+        path=ROOT/"layer2_notation"/"notation_instance"/"legacy"/"obsolete_score_drafts"/"libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json"
+        score=json.loads(path.read_text(encoding="utf-8"))
+        review=score["migration_review"]["unresolved_legacy_annotations"]
+        unverified=next(x for x in review if x["legacy_id"]=="unverified")
+        self.assertEqual(len(unverified["stroke_ids"]),111)
+        self.assertEqual(len(score["systems"]),4)
+        for line in score["systems"]:
+            for character in line["characters"]:
+                self.assertNotIn("stroke_events",character)
+                for stroke in character["stroke_plan"]["stroke_events"]:
+                    if stroke.get("sequence_verification_status")=="cross_checked":
+                        self.assertEqual(stroke["stroke_subtype_status"],"pending")
+                        self.assertEqual(stroke["verification_status"],"primary_feature_transcribed")
+
+if __name__=="__main__": unittest.main()

@@ -1,0 +1,96 @@
+{
+  "grammar_id": "cwsr.calligraphy_score",
+  "grammar_version": "0.5.0",
+  "legend_ref": "../legends/cwsr_calligraphy_symbol_legend_v0.5.json",
+  "score_levels": [
+    "stroke",
+    "character",
+    "line",
+    "page",
+    "whole_work"
+  ],
+  "dimensions": [
+    "structure",
+    "rhythm",
+    "brush_method",
+    "ink",
+    "composition",
+    "evidence"
+  ],
+  "layer2_excludes": [
+    "geometry",
+    "coordinates",
+    "vector_paths",
+    "grids",
+    "normalized_cells",
+    "pixel_measurements",
+    "numeric_pressure",
+    "brush_trajectory"
+  ],
+  "record_conventions": {
+    "stroke": {
+      "required": [
+        "sequence_index",
+        "stroke_family_token",
+        "variant_token",
+        "evidence_status"
+      ],
+      "optional": [
+        "brush_method_tokens",
+        "pressure_token",
+        "ink_token",
+        "rhythm_token"
+      ],
+      "unknown_policy": "Use null or empty list with EVIDENCE.UNKNOWN; do not invent stroke assignments."
+    },
+    "character": {
+      "required": [
+        "glyph",
+        "component_description",
+        "structure_token",
+        "evidence_status"
+      ],
+      "optional": [
+        "rhythm_token",
+        "performance_note"
+      ]
+    },
+    "line": {
+      "required": [
+        "character_order",
+        "rhythm_token",
+        "flow_description",
+        "phrase_boundary"
+      ]
+    },
+    "page": {
+      "required": [
+        "format_description",
+        "reading_order",
+        "composition_tokens",
+        "qualitative_white_space_description"
+      ]
+    },
+    "whole_work": {
+      "required": [
+        "materials_and_tools",
+        "artistic_sections",
+        "ink_quality_vocabulary",
+        "closing_description"
+      ]
+    }
+  },
+  "symbol_syntax": {
+    "token": "Stable namespaced ASCII token",
+    "glyph": "Human-facing symbol or Chinese calligraphy term",
+    "annotation": "Short natural-language remark",
+    "evidence": "standard_teaching_knowledge | source_observation | editorial_choice | simulation_inference | unknown"
+  },
+  "rules": [
+    "All tokens must resolve in the legend version named by the score.",
+    "The five levels are hierarchical but not geometric.",
+    "Use qualitative language for character structure and page 章法; do not require a grid.",
+    "Traditional brush and ink terms describe taught methods or visible qualities, not measured physical parameters.",
+    "Music notation is an organizational analogy; calligraphy semantics are defined by this grammar."
+  ]
+}

@@ -1,0 +1,940 @@
+"""General-purpose CWSR v1.2.1 authoring pipeline.
+
+This composer turns user-supplied text into a schema-pinned hierarchical score.
+Exact source-backed primary-feature sequences may be represented as partial
+stroke plans; unresolved subtypes and component structures remain explicit.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import textwrap
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Iterable
+from jsonschema import Draft202012Validator
+
+try:
+    from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
+        build_hierarchical_analysis_plan,
+    )
+    from layer1_intelligence.knowledge.knowledge_discovery import (
+        assess_local_knowledge_coverage, build_web_search_queries,
+        execute_web_discovery, load_reviewed_knowledge,
+    )
+except ImportError:
+    from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan
+    from layer1_intelligence.knowledge.knowledge_discovery import (
+        assess_local_knowledge_coverage, build_web_search_queries,
+        execute_web_discovery, load_reviewed_knowledge,
+    )
+
+try:
+    from layer2_notation.notation_system.validation.taxonomy_loader import (
+        load_all_domain_taxonomies, load_taxonomy_manifest,
+    )
+    from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
+except ImportError:  # module execution from package root is preferred
+    from taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest
+    from score_semantic_validator import validate_score
+
+try:
+    from layer1_intelligence.notation_authoring.character_knowledge_resolver import (
+        resolve_character_knowledge, run_notation_agent_for_character_gaps,
+    )
+except ImportError:
+    from character_knowledge_resolver import (
+        resolve_character_knowledge, run_notation_agent_for_character_gaps,
+    )
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+KNOWLEDGE_ROOT = REPO_ROOT / "layer1_intelligence" / "knowledge"
+SCRIPT_PROFILES = {"kaishu", "xingshu", "caoshu", "lishu", "zhuanshu", "other"}
+SCENARIO_PROFILES = {"quiet_studio", "rhythm_authored", "full_performance"}
+RHYTHM_CONCEPTS = {
+    "macro_tempo_arc": "cwsr.rhythm.whole_work.rhythm.macro_tempo_arc",
+    "line_pause_grouping": "cwsr.rhythm.line.rhythm.pause_grouping",
+    "line_tempo_curve": "cwsr.rhythm.line.rhythm.tempo_curve",
+    "character_pulse": "cwsr.rhythm.character.rhythm.intra_character_pulse",
+    "cadence": "cwsr.rhythm.cadence",
+    "continuity": "cwsr.rhythm.continuity",
+}
+PERFORMANCE_CONCEPTS = {
+    "work_expression": "cwsr.performance.whole_work.performance.work_wide_expression",
+    "line_gesture": "cwsr.performance.line.performance.continuous_gesture",
+    "character_gesture": "cwsr.performance.character.performance.brush_gesture",
+}
+SCRIPT_NAMES = {"kaishu": {"kaishu", "楷书", "楷書"}, "xingshu": {"xingshu", "行书", "行書"}, "caoshu": {"caoshu", "草书", "草書"}, "lishu": {"lishu", "隶书", "隸書"}, "zhuanshu": {"zhuanshu", "篆书", "篆書"}, "other": {"other"}}
+SCHEMA_ID = "cwsr.calligraphy_score"
+SCHEMA_VERSION = "1.2.1"
+SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
+
+
+@dataclass
+class AuthoringRequest:
+    text: str
+    script_profile: str
+    title: str | None = None
+    scenario: str | None = None
+    language: str | None = None
+    style: str | None = None
+    exemplar: str | None = None
+    creator: str | None = None
+    authoring_intent: str | None = None
+    evidence_constraints: str | None = None
+    score_id: str | None = None
+    score_version: str = "1.2.1-draft"
+    composition: dict[str, Any] = field(default_factory=dict)
+    rhythm: dict[str, Any] | None = None
+    performance: dict[str, Any] | None = None
+    page_work_relations: list[dict[str, Any]] = field(default_factory=list)
+    line_work_relations: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
+    line_rhythm_relations: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
+    source_refs: list[str] = field(default_factory=list)
+    knowledge_roots: list[str] = field(default_factory=list)
+
+
+def _slug(value: str) -> str:
+    value = re.sub(r"[^a-zA-Z0-9_-]+", "-", value.strip()).strip("-").lower()
+    return value or "authored-work"
+
+
+def _taxonomy_pins() -> dict[str, Any]:
+    manifest = load_taxonomy_manifest()
+    domains = load_all_domain_taxonomies()
+    return {
+        "taxonomy_manifest_version": manifest["taxonomy_manifest_version"],
+        "domains": {name: domains[name]["taxonomy_version"]
+                    for name in ("WORK", "RHYTHM", "PERFORMANCE")},
+    }
+
+
+def parse_text(text: str) -> list[str]:
+    """Split only on explicit line breaks; preserve punctuation and blank lines."""
+    if not isinstance(text, str) or not text:
+        raise ValueError("text must be a non-empty string")
+    # Normalize platform line endings only. Do not trim, reflow, or remove punctuation.
+    return text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+
+
+def _compose_node_recursively(
+    spec: dict[str, Any],
+    *,
+    parent_id: str | None = None,
+    depth: int = 0,
+    traversal: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Compose one typed node and recursively compose its children depth-first.
+
+    The helper is schema-neutral: node builders provide payloads and child keys;
+    this function owns deterministic traversal, parent context and trace output.
+    """
+    if traversal is None:
+        traversal = []
+    node_type = spec["node_type"]
+    node = dict(spec.get("payload", {}))
+    id_field = spec["id_field"]
+    node_id = node[id_field]
+    traversal.append({
+        "event": "enter", "node_type": node_type, "node_id": node_id,
+        "parent_id": parent_id, "depth": depth,
+    })
+    child_specs = spec.get("children", [])
+    child_key = spec.get("children_key")
+    if child_specs:
+        if not child_key:
+            raise ValueError(f"Recursive node {node_id!r} has children but no children_key")
+        node[child_key] = [
+            _compose_node_recursively(
+                child, parent_id=node_id, depth=depth + 1, traversal=traversal
+            )
+            for child in child_specs
+        ]
+    elif child_key:
+        node[child_key] = []
+    traversal.append({
+        "event": "return", "node_type": node_type, "node_id": node_id,
+        "parent_id": parent_id, "depth": depth,
+    })
+    return node
+
+
+def _trace_score_hierarchy(
+    work: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Return a depth-first enter/return trace, including supported stroke-plan nodes."""
+    events: list[dict[str, Any]] = []
+
+    def visit(
+        node_type: str,
+        node: dict[str, Any],
+        parent_id: str | None,
+        depth: int,
+    ) -> None:
+        id_field = {
+            "whole_work": "work_id", "page": "page_id", "line": "line_id",
+            "character": "character_id", "stroke": "stroke_id",
+        }[node_type]
+        node_id = node.get(id_field, node_type)
+        events.append({
+            "event": "enter", "node_type": node_type, "node_id": node_id,
+            "parent_id": parent_id, "depth": depth,
+        })
+        if node_type == "whole_work":
+            children = [("page", item) for item in node.get("pages", [])]
+        elif node_type == "page":
+            children = [("line", item) for item in node.get("lines", [])]
+        elif node_type == "line":
+            children = [("character", item) for item in node.get("characters", [])]
+        elif node_type == "character":
+            children = [
+                ("stroke", item)
+                for item in (node.get("stroke_plan") or {}).get("strokes", [])
+            ]
+        else:
+            children = []
+        for child_type, child in children:
+            visit(child_type, child, node_id, depth + 1)
+        events.append({
+            "event": "return", "node_type": node_type, "node_id": node_id,
+            "parent_id": parent_id, "depth": depth,
+        })
+
+    visit("whole_work", work, None, 0)
+    return events
+
+
+def _build_recursive_work_tree(
+    request: AuthoringRequest,
+    lines: list[str],
+    work_id: str,
+    work_slug: str,
+) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Build work/page/line/character nodes through one generic recursive composer.
+
+    composition.page_line_counts is an optional explicit partition, e.g. [2, 3].
+    It must account for every source line exactly once and never changes text.
+    """
+    requested_counts = request.composition.get("page_line_counts")
+    if requested_counts is None:
+        page_line_counts = [len(lines)]
+    else:
+        if (not isinstance(requested_counts, list) or not requested_counts
+                or any(type(value) is not int or value < 1 for value in requested_counts)):
+            raise ValueError("composition.page_line_counts must be a non-empty list of positive integers")
+        if sum(requested_counts) != len(lines):
+            raise ValueError(
+                "composition.page_line_counts must sum to the number of source lines "
+                f"({len(lines)}); received {sum(requested_counts)}"
+            )
+        page_line_counts = list(requested_counts)
+
+    page_attributes = {
+        key: request.composition[key]
+        for key in ("orientation", "density") if key in request.composition
+    }
+    page_specs: list[dict[str, Any]] = []
+    line_specs_flat: list[dict[str, Any]] = []
+    line_cursor = 0
+    global_line_index = 0
+    for page_index, line_count in enumerate(page_line_counts, start=1):
+        page_id = f"page-{page_index}"
+        line_specs: list[dict[str, Any]] = []
+        for _ in range(line_count):
+            line_text = lines[line_cursor]
+            line_cursor += 1
+            global_line_index += 1
+            line_id = f"line-{global_line_index}"
+            character_specs = [
+                {
+                    "node_type": "character",
+                    "id_field": "character_id",
+                    "payload": {
+                        "character_id": f"{line_id}-char-{char_index}",
+                        "character_index": char_index,
+                        "glyph": glyph,
+                        "information": {
+                            "epistemic_status": "authored",
+                            "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
+                        },
+                    },
+                }
+                for char_index, glyph in enumerate(line_text, start=1)
+            ]
+            line_spec = {
+                "node_type": "line", "id_field": "line_id",
+                "payload": {
+                    "line_id": line_id, "line_index": global_line_index,
+                    "text": line_text,
+                },
+                "children_key": "characters", "children": character_specs,
+            }
+            line_specs.append(line_spec)
+            line_specs_flat.append(line_spec)
+        page_payload: dict[str, Any] = {
+            "page_id": page_id, "page_index": page_index,
+        }
+        if page_attributes:
+            page_payload["information"] = {"attributes": dict(page_attributes)}
+        page_specs.append({
+            "node_type": "page", "id_field": "page_id",
+            "payload": page_payload, "children_key": "lines",
+            "children": line_specs,
+        })
+
+    work_payload = {
+        "work_id": work_id,
+        "title": request.title or work_slug,
+        "text": request.text,
+        "information": {
+            "epistemic_status": "authored",
+            "notes": "Text structure preserves user-provided line breaks and punctuation.",
+            "attributes": {
+                key: value for key, value in (
+                    ("requested_style", request.style),
+                    ("requested_exemplar", request.exemplar),
+                    ("authoring_scenario", request.scenario),
+                    ("authoring_intent", request.authoring_intent),
+                    ("evidence_constraints", request.evidence_constraints),
+                ) if value is not None
+            },
+        },
+    }
+    traversal: list[dict[str, Any]] = []
+    work = _compose_node_recursively({
+        "node_type": "whole_work", "id_field": "work_id",
+        "payload": work_payload, "children_key": "pages",
+        "children": page_specs,
+    }, traversal=traversal)
+    return work, traversal, line_specs_flat
+
+
+def _walk_records(value: Any, path: str = "$") -> Iterable[tuple[str, dict[str, Any]]]:
+    if isinstance(value, dict):
+        yield path, value
+        for key, child in value.items():
+            yield from _walk_records(child, f"{path}.{key}")
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from _walk_records(child, f"{path}[{index}]")
+
+
+def retrieve_knowledge(
+    request: AuthoringRequest,
+    knowledge_root: Path | None = None,
+) -> dict[str, Any]:
+    """Find potentially relevant Layer-1 JSON records without treating them as truth.
+
+    The retrieval report is deliberately conservative: matching metadata creates
+    a review candidate, not a verified character/stroke transcription.
+    """
+    root = knowledge_root or KNOWLEDGE_ROOT
+    roots = [Path(p) if Path(p).is_absolute() else REPO_ROOT / p
+             for p in request.knowledge_roots] or [root]
+    candidates: list[dict[str, Any]] = []
+    script_references: list[dict[str, Any]] = []
+    style_references: list[dict[str, Any]] = []
+    errors: list[str] = []
+    glyphs = {ch for ch in request.text if not ch.isspace() and not ch in "，。！？；：、,.!?;:"}
+    for base in roots:
+        if not base.exists():
+            errors.append(f"Knowledge location unavailable: {base}")
+            continue
+        # The reference catalog is style/script-level evidence, not character transcription.
+        catalog_path = base / "script_reference_catalog.json"
+        if catalog_path.exists():
+            try:
+                catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+                script_data = catalog.get("scripts", {}).get(request.script_profile, {})
+                for item in script_data.get("reference_works", []):
+                    reference = {
+                        "title": item.get("title"),
+                        "artist": item.get("artist"),
+                        "institution": item.get("institution"),
+                        "url": item.get("url"),
+                        "evidence_scope": item.get("evidence_scope"),
+                        "validation_status": item.get("validation_status"),
+                        "knowledge_level": "script_or_style_reference",
+                    }
+                    script_references.append(reference)
+                    if request.style and isinstance(item.get("artist"), str) and request.style.casefold() in item["artist"].casefold():
+                        style_references.append(reference)
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                errors.append(f"Could not read script reference catalog: {catalog_path}")
+        for path in sorted(base.rglob("*.json")):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                continue
+            for node_path, record in _walk_records(data):
+                glyph = record.get("glyph") or record.get("character") or record.get("字")
+                if not isinstance(glyph, str) or glyph not in glyphs:
+                    continue
+                script = record.get("script_profile") or record.get("script")
+                if isinstance(script, str):
+                    script = script.lower()
+                    if script not in SCRIPT_NAMES[request.script_profile]:
+                        continue
+                style = record.get("style") or record.get("calligrapher") or record.get("exemplar")
+                if request.style and isinstance(style, str):
+                    if request.style.casefold() not in style.casefold():
+                        continue
+                candidates.append({
+                    "glyph": glyph,
+                    "record_path": str(path.relative_to(REPO_ROOT)) if path.is_relative_to(REPO_ROOT) else str(path),
+                    "record_pointer": node_path,
+                    "script_match": script == request.script_profile if isinstance(script, str) else None,
+                    "style_match": bool(request.style and isinstance(style, str) and request.style.casefold() in style.casefold()),
+                    "epistemic_status": record.get("epistemic_status") or record.get("status") or "unclassified",
+                    "review_required": True,
+                    "stroke_plan_imported": False,
+                })
+    return {
+        "candidate_count": len(candidates),
+        "script_reference_count": len(script_references),
+        "script_references": script_references,
+        "style_reference_count": len(style_references),
+        "style_references": style_references,
+        "matched_glyphs": sorted({item["glyph"] for item in candidates}),
+        "unmatched_glyphs": sorted(glyphs - {item["glyph"] for item in candidates}),
+        "candidates": candidates,
+        "warnings": errors + (["Retrieved records are review candidates; no stroke plan is imported automatically."]
+                              if candidates else ["No matching Layer-1 character records found; character-level score only."])
+                    + (["Script/style references support context only; they do not validate character-specific stroke order."]
+                       if script_references else ["No script-level reference catalog entry found for this profile."]),
+    }
+
+
+def _validate_request(request: AuthoringRequest) -> None:
+    if request.script_profile not in SCRIPT_PROFILES:
+        raise ValueError(f"Unsupported script_profile {request.script_profile!r}; choose one of {sorted(SCRIPT_PROFILES)}")
+    if request.scenario not in SCENARIO_PROFILES:
+        raise ValueError(
+            f"Missing or unsupported scenario {request.scenario!r}; "
+            f"choose one of {sorted(SCENARIO_PROFILES)}"
+        )
+    if not request.text:
+        raise ValueError("text must not be empty")
+    if request.rhythm is not None and not isinstance(request.rhythm, dict):
+        raise ValueError("rhythm must be an authored CWSR rhythm object")
+    if request.performance is not None and not isinstance(request.performance, dict):
+        raise ValueError("performance must be an authored CWSR performance object")
+
+
+def compose_score(
+    request: AuthoringRequest,
+    *,
+    allow_proposed: bool = True,
+    knowledge_root: Path | None = None,
+    research_agent: Any = None,
+    use_web_research: bool = False,
+    research_read_limit: int = 5,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
+    _validate_request(request)
+    lines = parse_text(request.text)
+    work_slug = _slug(request.title or request.text[:32])
+    work_id = f"work-{work_slug}"
+    work, recursive_traversal, _line_specs = _build_recursive_work_tree(
+        request, lines, work_id, work_slug
+    )
+    pages = work["pages"]
+    all_lines = [line for page in pages for line in page["lines"]]
+    # Pairwise relations are accepted only as explicit author input. Legacy
+    # page-level relations target page 1; line indexes remain global across pages.
+    if request.page_work_relations:
+        pages[0]["work_relations"] = request.page_work_relations
+    for line_index, relations in request.line_work_relations.items():
+        index = int(line_index)
+        if index < 1 or index > len(all_lines):
+            raise ValueError(f"line_work_relations references unknown line index {index}")
+        all_lines[index - 1]["work_relations"] = relations
+    for line_index, relations in request.line_rhythm_relations.items():
+        index = int(line_index)
+        if index < 1 or index > len(all_lines):
+            raise ValueError(f"line_rhythm_relations references unknown line index {index}")
+        all_lines[index - 1].setdefault("rhythm", {})["relations"] = relations
+    metadata: dict[str, Any] = {
+        "title": request.title or work_slug,
+        "script_profile": request.script_profile,
+        "description": "General-purpose authored CWSR score. Script selection is an authoring constraint, not evidence of a particular calligrapher or historical execution.",
+    }
+    if request.language:
+        metadata["language"] = request.language
+    if request.creator:
+        metadata["creator"] = request.creator
+    if request.source_refs:
+        metadata["source_refs"] = list(request.source_refs)
+    if request.style:
+        metadata["description"] += f" Requested style: {request.style}."
+    if request.exemplar:
+        metadata["description"] += f" Requested exemplar: {request.exemplar}."
+    metadata["description"] += f" Authoring scenario: {request.scenario}."
+    if request.authoring_intent:
+        metadata["description"] += f" Authoring intent: {request.authoring_intent}"
+    if request.evidence_constraints:
+        metadata["description"] += f" Evidence constraints: {request.evidence_constraints}"
+    if request.composition:
+        # Composition is authored intent. It is stored only if the caller supplies
+        # canonical WORK annotations in the v1.2.1 annotation shape.
+        annotations = request.composition.get("annotations", [])
+        if annotations:
+            pages[0]["composition"] = annotations
+        for key in ("notes",):
+            if key in request.composition:
+                pages[0].setdefault("information", {})[key] = request.composition[key]
+    score = {
+        "schema_id": SCHEMA_ID,
+        "schema_version": SCHEMA_VERSION,
+        "score_id": request.score_id or f"cwsr-{work_slug}-{request.script_profile}-{request.scenario}-v1-2-1",
+        "score_version": request.score_version,
+        "taxonomy_versions": _taxonomy_pins(),
+        "metadata": metadata,
+        "work": work,
+        "provenance": [{
+            "provenance_id": "prov-user-authored-text",
+            "epistemic_status": "authored",
+            "source": "user-supplied authoring request",
+            "description": "Text and selected authoring constraints supplied explicitly for this score.",
+        }],
+    }
+    if request.rhythm is not None:
+        score["rhythm"] = request.rhythm
+    if request.performance is not None:
+        score["performance"] = request.performance
+    _apply_scenario_profile(score, request)
+    effective_knowledge_root = knowledge_root or KNOWLEDGE_ROOT
+    character_knowledge = resolve_character_knowledge(
+        score,
+        request,
+        knowledge_root=effective_knowledge_root,
+        repo_root=REPO_ROOT,
+    )
+    coverage = retrieve_knowledge(request, knowledge_root)
+    coverage["character_knowledge"] = character_knowledge
+    recursive_traversal = _trace_score_hierarchy(score["work"])
+    coverage["recursive_composition"] = {
+        "strategy": "depth_first_recursive",
+        "canonical_hierarchy": ["whole_work", "page", "line", "character", "optional_stroke"],
+        "page_line_counts": [len(page.get("lines", [])) for page in pages],
+        "node_events": recursive_traversal,
+        "node_count": sum(event["event"] == "enter" for event in recursive_traversal),
+        "traversal_order": "source_order_depth_first_with_parent_return",
+        "optional_strokes_included": any(
+            event["node_type"] == "stroke" and event["event"] == "enter"
+            for event in recursive_traversal
+        ),
+    }
+    coverage["analysis_plan"] = build_hierarchical_analysis_plan(
+        score,
+        request,
+        knowledge_root=knowledge_root or KNOWLEDGE_ROOT,
+        include_optional_strokes=True,
+    )
+    character_knowledge_by_glyph = {
+        item["glyph"]: item
+        for item in character_knowledge.get("occurrences", [])
+    }
+    for task in coverage["analysis_plan"].get("tasks", []):
+        if task.get("scope") == "character":
+            glyph_knowledge = character_knowledge_by_glyph.get(
+                task.get("scope_content"), {}
+            )
+            task["character_knowledge"] = {
+                "knowledge_status": glyph_knowledge.get("knowledge_status"),
+                "stroke_plan_added": glyph_knowledge.get("stroke_plan_added", False),
+                "source_records": glyph_knowledge.get("source_records", []),
+                "gaps": glyph_knowledge.get("gaps", []),
+            }
+    reviewed_records = load_reviewed_knowledge(effective_knowledge_root)
+    coverage["local_knowledge_coverage"] = assess_local_knowledge_coverage(
+        coverage["analysis_plan"], reviewed_records
+    )
+    coverage["web_discovery_requests"] = build_web_search_queries(
+        coverage["local_knowledge_coverage"]["gaps"],
+        title=request.title or work_slug,
+        script_profile=request.script_profile,
+        style=request.style,
+        exemplar=request.exemplar,
+    )
+    coverage["web_discovery_policy"] = (
+        "Requests are generated only for task/domain gaps not covered by reviewed "
+        "Layer-1 knowledge. An external search provider must collect candidates; "
+        "candidates require claim-level review before use or corpus promotion."
+    )
+    if research_agent is not None:
+        coverage["character_agent_research"] = run_notation_agent_for_character_gaps(
+            character_knowledge,
+            repository_root=REPO_ROOT,
+            use_web=use_web_research,
+            read_limit=research_read_limit,
+            agent=research_agent,
+        )
+    stroke_plan_count = sum(
+        1
+        for page in score.get("work", {}).get("pages", [])
+        for line in page.get("lines", [])
+        for character in line.get("characters", [])
+        if character.get("stroke_plan")
+    )
+    coverage.update({
+        "script_profile": request.script_profile,
+        "scenario": request.scenario,
+        "style": request.style,
+        "exemplar": request.exemplar,
+        "score_level": "partial_stroke" if stroke_plan_count else "character",
+        "stroke_plans_composed": stroke_plan_count,
+        "reason": (
+            "Only exact, internally consistent source-backed primary-feature sequences were "
+            "authored as partial stroke plans. Detailed stroke subtypes and character component "
+            "decomposition remain unresolved unless separately supported and reviewed."
+            if stroke_plan_count else
+            "No exact, taxonomy-compatible character stroke sequence was available. "
+            "The character hierarchy is retained and unresolved details remain explicit."
+        ),
+    })
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    schema_errors = sorted(
+        Draft202012Validator(schema).iter_errors(score),
+        key=lambda error: str(list(error.absolute_path)),
+    )
+    if schema_errors:
+        details = [f"{list(error.absolute_path)}: {error.message}" for error in schema_errors]
+        raise ValueError("Composed score failed CWSR JSON Schema validation:\n- " + "\n- ".join(details))
+    errors = validate_score(score, allow_proposed=allow_proposed)
+    if errors:
+        raise ValueError("Composed score failed CWSR semantic validation:\n- " + "\n- ".join(errors))
+    return score, coverage
+
+
+def _scenario_annotation(annotation_id: str, concept_id: str, value: Any, notes: str) -> dict[str, Any]:
+    return {
+        "annotation_id": annotation_id,
+        "concept_id": concept_id,
+        "value": value,
+        "notes": notes,
+        "provenance_refs": ["prov-user-authored-text"],
+    }
+
+
+def _scenario_event(
+    event_id: str, concept_id: str, sequence_index: int,
+    target_ids: list[str], notes: str,
+) -> dict[str, Any]:
+    return {
+        "event_id": event_id,
+        "concept_id": concept_id,
+        "actor_id": "calligrapher",
+        "target_ids": target_ids,
+        "sequence_index": sequence_index,
+        "epistemic_status": "authored",
+        "normative_status": "optional",
+        "notes": notes,
+        "provenance_refs": ["prov-user-authored-text"],
+    }
+
+
+def _validate_scenario_concepts(score: dict[str, Any]) -> None:
+    taxonomy = load_all_domain_taxonomies()
+    index = {
+        concept["id"]: (domain, concept)
+        for domain, payload in taxonomy.items()
+        for concept in payload["concepts"]
+    }
+    scenario = score["work"]["information"]["attributes"]["authoring_scenario"]
+    expected: dict[str, tuple[str, str]] = {}
+    if scenario == "quiet_studio":
+        expected[RHYTHM_CONCEPTS["continuity"]] = ("RHYTHM", "whole_work")
+        expected[PERFORMANCE_CONCEPTS["work_expression"]] = ("PERFORMANCE", "whole_work")
+    elif scenario == "rhythm_authored":
+        expected.update({
+            RHYTHM_CONCEPTS["macro_tempo_arc"]: ("RHYTHM", "whole_work"),
+            RHYTHM_CONCEPTS["cadence"]: ("RHYTHM", "whole_work"),
+            RHYTHM_CONCEPTS["line_pause_grouping"]: ("RHYTHM", "line"),
+            RHYTHM_CONCEPTS["line_tempo_curve"]: ("RHYTHM", "line"),
+            RHYTHM_CONCEPTS["character_pulse"]: ("RHYTHM", "character"),
+        })
+    elif scenario == "full_performance":
+        expected.update({
+            RHYTHM_CONCEPTS["macro_tempo_arc"]: ("RHYTHM", "whole_work"),
+            PERFORMANCE_CONCEPTS["work_expression"]: ("PERFORMANCE", "whole_work"),
+            PERFORMANCE_CONCEPTS["line_gesture"]: ("PERFORMANCE", "line"),
+            PERFORMANCE_CONCEPTS["character_gesture"]: ("PERFORMANCE", "character"),
+        })
+    for concept_id, (domain, scope) in expected.items():
+        if concept_id not in index or index[concept_id][0] != domain:
+            raise ValueError(f"Required {domain} scenario concept is absent: {concept_id}")
+        if scope not in index[concept_id][1].get("scope", []):
+            raise ValueError(f"Scenario concept {concept_id} is not declared for {scope} scope")
+
+
+def _apply_scenario_profile(score: dict[str, Any], request: AuthoringRequest) -> None:
+    """Apply one reusable, explicitly selected CWSR scenario to one score."""
+    work = score["work"]
+    work_id = work["work_id"]
+    lines = [line for page in work.get("pages", []) for line in page.get("lines", [])]
+    work.setdefault("information", {}).setdefault("attributes", {})["authoring_scenario"] = request.scenario
+
+    if request.scenario == "quiet_studio":
+        work["rhythm"] = {"annotations": [
+            _scenario_annotation(
+                "scenario-rhythm-continuity", RHYTHM_CONCEPTS["continuity"],
+                {"mode": "qualitative", "scope": "whole_work"},
+                "A continuous authored work sequence; no measured or prescribed clock time.",
+            )
+        ]}
+        work["performance"] = {"events": [
+            _scenario_event(
+                "scenario-quiet-writing-session", PERFORMANCE_CONCEPTS["work_expression"],
+                1, [work_id],
+                "Quiet individual writing session; no audience, ceremony, posture, or brush technique is assumed.",
+            )
+        ]}
+    elif request.scenario == "rhythm_authored":
+        work["rhythm"] = {"annotations": [
+            _scenario_annotation(
+                "scenario-macro-tempo-arc", RHYTHM_CONCEPTS["macro_tempo_arc"],
+                {"relative_profile": ["steady", "slightly_suspended", "renewed", "settled"],
+                 "clock_required": False},
+                "An authored relative pacing arc; labels are interpretive notation, not measured timing.",
+            ),
+            _scenario_annotation(
+                "scenario-cadence", RHYTHM_CONCEPTS["cadence"],
+                {"closure": "settled", "relative_duration": 1.25, "unit": "relative_unit"},
+                "Relative closing weight; no seconds, BPM, or absolute start time is specified.",
+            ),
+        ]}
+        for line_index, line in enumerate(lines, start=1):
+            line.setdefault("rhythm", {})["annotations"] = [
+                _scenario_annotation(
+                    f"scenario-line-{line_index}-grouping",
+                    RHYTHM_CONCEPTS["line_pause_grouping"],
+                    {"grouping": "authored_line", "relative_profile": "even"},
+                    "Line grouping is an authored structural choice; no absolute duration is asserted.",
+                ),
+                _scenario_annotation(
+                    f"scenario-line-{line_index}-tempo",
+                    RHYTHM_CONCEPTS["line_tempo_curve"],
+                    {"profile": "authored_qualitative", "clock_required": False},
+                    "Qualitative pacing contour only; not a historical or measured performance claim.",
+                ),
+            ]
+        nonempty = [line for line in lines if line.get("characters")]
+        if nonempty:
+            first_chars = nonempty[0]["characters"]
+            first_chars[0].setdefault("rhythm", {})["annotations"] = [
+                _scenario_annotation(
+                    "scenario-opening-character-pulse", RHYTHM_CONCEPTS["character_pulse"],
+                    {"accent": "opening emphasis", "relative_duration": 1.0,
+                     "unit": "relative_unit"},
+                    "An explicitly authored relative accent, not a measured duration or stroke instruction.",
+                )
+            ]
+            last_chars = nonempty[-1]["characters"]
+            if last_chars[-1] is not first_chars[0]:
+                last_chars[-1].setdefault("rhythm", {})["annotations"] = [
+                    _scenario_annotation(
+                        "scenario-closing-character-pulse", RHYTHM_CONCEPTS["character_pulse"],
+                        {"accent": "final settling", "relative_duration": 1.0,
+                         "unit": "relative_unit"},
+                        "An explicitly authored relative accent, not a measured duration or stroke instruction.",
+                    )
+                ]
+    elif request.scenario == "full_performance":
+        work["performance"] = {"events": [
+            _scenario_event(
+                "scenario-preparation", PERFORMANCE_CONCEPTS["work_expression"],
+                1, [work_id],
+                "Optional preparation and arrangement of the writing space and materials; exact procedure is not prescribed.",
+            ),
+            _scenario_event(
+                "scenario-writing", PERFORMANCE_CONCEPTS["work_expression"],
+                4, [work_id],
+                "Writing proceeds through the authored lines in order; no stroke geometry or trajectory is encoded.",
+            ),
+            _scenario_event(
+                "scenario-review", PERFORMANCE_CONCEPTS["work_expression"],
+                5, [work_id], "Optional completion and review of the written work.",
+            ),
+            _scenario_event(
+                "scenario-presentation", PERFORMANCE_CONCEPTS["work_expression"],
+                6, [work_id], "Optional audience-facing presentation; no audience or public setting is assumed.",
+            ),
+        ]}
+        for line_index, line in enumerate(lines, start=1):
+            line["performance"] = {"events": [
+                _scenario_event(
+                    f"scenario-line-{line_index}-movement",
+                    PERFORMANCE_CONCEPTS["line_gesture"],
+                    2, [line["line_id"]],
+                    "Optional embodied repositioning and coordinated movement; no trajectory or measured kinematics is asserted.",
+                )
+            ]}
+        first_nonempty = next((line for line in lines if line.get("characters")), None)
+        if first_nonempty is not None:
+            first_character = first_nonempty["characters"][0]
+            first_character["performance"] = {"events": [
+                _scenario_event(
+                    "scenario-brush-handling",
+                    PERFORMANCE_CONCEPTS["character_gesture"],
+                    3, [first_character["character_id"]],
+                    "Brush handling is a semantic performance intention; grip, force, orientation, and exact technique remain unspecified.",
+                )
+            ]}
+        work["rhythm"] = {"annotations": [
+            _scenario_annotation(
+                "scenario-performance-sequence-rhythm",
+                RHYTHM_CONCEPTS["macro_tempo_arc"],
+                {"sequence": "preparation_to_writing_to_optional_presentation",
+                 "clock_required": False},
+                "Ordinal event sequence only; event order does not imply elapsed time.",
+            )
+        ]}
+    else:
+        raise ValueError(f"Unsupported scenario profile: {request.scenario!r}")
+
+    _validate_scenario_concepts(score)
+
+
+def load_text_request(path: Path) -> AuthoringRequest:
+    """Parse a strict human-readable request file with an explicit scenario field.
+
+    Header fields use key/value pairs; text: | starts the final multiline work-text
+    block. No scenario is inferred from prose and no default is supplied.
+    """
+    raw = path.read_text(encoding="utf-8")
+    lines = raw.splitlines()
+    fields: dict[str, str] = {}
+    text_start = None
+    for index, line in enumerate(lines):
+        if line.strip() in {"text: |", "text:"}:
+            text_start = index + 1
+            break
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if ":" not in line:
+            raise ValueError(f"Invalid request header at line {index + 1}: expected key: value")
+        key, value = line.split(":", 1)
+        key, value = key.strip(), value.strip()
+        if key in fields:
+            raise ValueError(f"Duplicate request field {key!r}")
+        fields[key] = value
+    if text_start is None:
+        raise ValueError("Text request is missing the required text: | block")
+    work_text = textwrap.dedent("\n".join(lines[text_start:]))
+    if not work_text:
+        raise ValueError("Text request contains an empty work-text block")
+    allowed_fields = {
+        "title", "creator", "language", "script_profile", "scenario",
+        "style", "exemplar", "score_id", "score_version",
+        "authoring_intent", "evidence_constraints",
+        "composition.orientation", "composition.density",
+        "composition.page_line_counts",
+    }
+    unknown = set(fields) - allowed_fields
+    if unknown:
+        raise ValueError(f"Unknown text request fields: {sorted(unknown)}")
+    missing = {"script_profile", "scenario"} - set(fields)
+    if missing:
+        raise ValueError(f"Text request is missing required fields: {sorted(missing)}")
+    composition = {
+        key.split(".", 1)[1]: value
+        for key, value in fields.items() if key.startswith("composition.")
+    }
+    if "page_line_counts" in composition:
+        raw_counts = composition["page_line_counts"]
+        try:
+            composition["page_line_counts"] = [
+                int(value.strip()) for value in raw_counts.split(",")
+            ]
+        except (AttributeError, ValueError) as exc:
+            raise ValueError(
+                "composition.page_line_counts must be comma-separated positive integers"
+            ) from exc
+    request_values: dict[str, Any] = {
+        key: value for key, value in fields.items()
+        if key in {
+            "title", "creator", "language", "script_profile", "scenario",
+            "style", "exemplar", "score_id", "score_version",
+            "authoring_intent", "evidence_constraints",
+        }
+    }
+    request_values["text"] = work_text
+    request_values["composition"] = composition
+    request = AuthoringRequest(**request_values)
+    _validate_request(request)
+    return request
+
+
+def load_request(path: Path) -> AuthoringRequest:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("Request JSON must be an object")
+    allowed = set(AuthoringRequest.__dataclass_fields__)
+    unknown = set(data) - allowed
+    if unknown:
+        raise ValueError(f"Unknown request fields: {sorted(unknown)}")
+    return AuthoringRequest(**data)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Compose a general CWSR v1.2.1 score from user text, script and optional style.")
+    parser.add_argument("--request", type=Path, required=True, help="JSON or human-readable text authoring request")
+    parser.add_argument("--output", type=Path, required=True, help="Output score JSON")
+    parser.add_argument("--coverage-report", type=Path, help="Optional knowledge coverage JSON")
+    parser.add_argument("--approved-only", action="store_true", help="Reject PROPOSED taxonomy concepts")
+    parser.add_argument("--web-search", action="store_true",
+                        help="Execute targeted public-web discovery for local knowledge gaps (requires BRAVE_SEARCH_API_KEY)")
+    parser.add_argument("--web-read-limit", type=int, default=5,
+                        help="Maximum number of discovered source pages to inspect (default: 5)")
+    parser.add_argument(
+        "--no-agent-research", action="store_true",
+        help="Disable the automatic Layer-1 NotationSystemAgent fallback for unresolved character knowledge",
+    )
+    args = parser.parse_args(argv)
+    request = load_text_request(args.request) if args.request.suffix.lower() == ".txt" else load_request(args.request)
+    research_agent = None
+    use_agent_web = args.web_search or bool(os.environ.get("BRAVE_SEARCH_API_KEY"))
+    if not args.no_agent_research:
+        # The implemented Layer-1 research agent is invoked only for exact-glyph
+        # knowledge gaps. Web search is used when explicitly requested or when
+        # a provider credential is already configured in the runtime.
+        from layer1_intelligence.notation_system_develop.notation_system_agent import (
+            NotationSystemAgent,
+        )
+        research_agent = NotationSystemAgent()
+    score, coverage = compose_score(
+        request,
+        allow_proposed=not args.approved_only,
+        research_agent=research_agent,
+        use_web_research=use_agent_web,
+        research_read_limit=max(1, min(args.web_read_limit, 20)),
+    )
+    if args.web_search:
+        # Character-specific gaps are handled by NotationSystemAgent above;
+        # the lower-level discovery bridge handles the remaining scope/domain gaps.
+        remaining_requests = [
+            item for item in coverage.get("web_discovery_requests", [])
+            if not (
+                not args.no_agent_research
+                and item.get("scope") == "character"
+                and item.get("domain") == "WORK"
+            )
+        ]
+        coverage["web_discovery"] = execute_web_discovery(
+            remaining_requests,
+            read_limit=max(0, min(args.web_read_limit, 20)),
+        )
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    analysis_path = args.coverage_report or args.output.with_name(args.output.stem + ".analysis.json")
+    analysis_path.parent.mkdir(parents=True, exist_ok=True)
+    analysis_path.write_text(json.dumps(coverage, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {args.output}; analysis plan={analysis_path}; pending analysis tasks={coverage['analysis_plan']['task_count']}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

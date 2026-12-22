@@ -1,0 +1,382 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "line_composition",
+  "concepts": [
+    {
+      "id": "cwsr.work.line.feature.character_orientation",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "字势方向",
+        "en": "character_orientation"
+      },
+      "definition": {
+        "zh": "字势方向",
+        "en": "Orientation and directional relation among neighboring characters."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.feature.character_scale_sequence",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "字形大小变化",
+        "en": "character_scale_sequence"
+      },
+      "definition": {
+        "zh": "字形大小变化",
+        "en": "Relative character scale and its progression."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.feature.character_sequence",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "字序与行列",
+        "en": "character_sequence"
+      },
+      "definition": {
+        "zh": "字序与行列",
+        "en": "Order and placement of characters within a line."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.feature.inter_character_spacing",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "字距",
+        "en": "inter_character_spacing"
+      },
+      "definition": {
+        "zh": "字距",
+        "en": "Relative intervals and local spacing patterns."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.feature.line_axis",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "行轴",
+        "en": "line_axis"
+      },
+      "definition": {
+        "zh": "行轴",
+        "en": "Vertical, tilted, curved, or shifting line trajectory."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.feature.line_start_end",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "行首行尾",
+        "en": "line_start_end"
+      },
+      "definition": {
+        "zh": "行首行尾",
+        "en": "Opening and closure behavior of a line."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.feature.linkage_pattern",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "连带关系",
+        "en": "linkage_pattern"
+      },
+      "definition": {
+        "zh": "连带关系",
+        "en": "Visible or implied links between characters; distinguish ink connection from compositional continuity."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.relation.alignment",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "alignment",
+        "en": "alignment"
+      },
+      "definition": {
+        "zh": "alignment",
+        "en": "A alignment relation or feature within the line scope."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.relation.character_clustering",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "character_clustering",
+        "en": "character clustering"
+      },
+      "definition": {
+        "zh": "character_clustering",
+        "en": "A character clustering relation or feature within the line scope."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.relation.contrast",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "contrast",
+        "en": "contrast"
+      },
+      "definition": {
+        "zh": "contrast",
+        "en": "A contrast relation or feature within the line scope."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.relation.discontinuity",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "discontinuity",
+        "en": "discontinuity"
+      },
+      "definition": {
+        "zh": "discontinuity",
+        "en": "A discontinuity relation or feature within the line scope."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.relation.lean_and_counterlean",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "lean_and_counterlean",
+        "en": "lean and counterlean"
+      },
+      "definition": {
+        "zh": "lean_and_counterlean",
+        "en": "A lean and counterlean relation or feature within the line scope."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.relation.line_axis_shift",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "line_axis_shift",
+        "en": "line axis shift"
+      },
+      "definition": {
+        "zh": "line_axis_shift",
+        "en": "A line axis shift relation or feature within the line scope."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.relation.line_ending",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "line_ending",
+        "en": "line ending"
+      },
+      "definition": {
+        "zh": "line_ending",
+        "en": "A line ending relation or feature within the line scope."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.relation.orientation_variation",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "orientation_variation",
+        "en": "orientation variation"
+      },
+      "definition": {
+        "zh": "orientation_variation",
+        "en": "A orientation variation relation or feature within the line scope."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.relation.size_variation",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "size_variation",
+        "en": "size variation"
+      },
+      "definition": {
+        "zh": "size_variation",
+        "en": "A size variation relation or feature within the line scope."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.line.relation.spacing",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "spacing",
+        "en": "spacing"
+      },
+      "definition": {
+        "zh": "spacing",
+        "en": "A spacing relation or feature within the line scope."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    }
+  ]
+}

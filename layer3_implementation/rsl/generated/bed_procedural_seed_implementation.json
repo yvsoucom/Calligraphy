@@ -1,0 +1,288 @@
+{
+  "implementation_instance_version": "0.1.0",
+  "instance_id": "cwsr-implementation-bed-procedural-seed-v1",
+  "source_score": {
+    "score_id": "libai_jingyesi_kaishu",
+    "score_version": "0.7.0",
+    "schema_version": "0.7.0",
+    "character": "床",
+    "sha256": "not-recomputed"
+  },
+  "generation_status": "illustrative_procedural_seed_not_backend_verified",
+  "backend": {
+    "name": "CWSR procedural seed geometry",
+    "profile_id": "bootstrap-family-spread-v1",
+    "canvas_size": 256,
+    "coordinate_space": "normalized_character_grid"
+  },
+  "characters": [
+    {
+      "character_id": "char_01",
+      "glyph": "床",
+      "script": "kaishu",
+      "source_stroke_plan_status": "primary_feature_sequence_transcribed_with_subtype_pending",
+      "expected_stroke_count": 7,
+      "source_score_stroke_count": 7,
+      "simulated_stroke_count": 7,
+      "events": [
+        {
+          "stroke_id": "char_01_s1",
+          "sequence_index": 1,
+          "stroke_family": "dian",
+          "execution_status": "simulated",
+          "geometry": {
+            "coordinate_space": "normalized_character_grid",
+            "points": [
+              [
+                0.42,
+                0.24
+              ],
+              [
+                0.55,
+                0.43
+              ]
+            ],
+            "provenance": "procedural_generated",
+            "confidence": 0.05,
+            "source_refs": []
+          },
+          "brush_parameters": {
+            "stroke_width": 5,
+            "pressure_curve": {
+              "start": 0.8,
+              "peak": 1.15,
+              "end": 0.65
+            },
+            "wetness": 0.8,
+            "feibai": 0.05,
+            "motion": "controlled"
+          },
+          "source_event_evidence": "GF 0023-2020 primary feature sequence; detailed subtype and execution unresolved"
+        },
+        {
+          "stroke_id": "char_01_s2",
+          "sequence_index": 2,
+          "stroke_family": "heng",
+          "execution_status": "simulated",
+          "geometry": {
+            "coordinate_space": "normalized_character_grid",
+            "points": [
+              [
+                0.15,
+                0.25
+              ],
+              [
+                0.85,
+                0.25
+              ]
+            ],
+            "provenance": "procedural_generated",
+            "confidence": 0.05,
+            "source_refs": []
+          },
+          "brush_parameters": {
+            "stroke_width": 5,
+            "pressure_curve": {
+              "start": 0.8,
+              "peak": 1.15,
+              "end": 0.65
+            },
+            "wetness": 0.8,
+            "feibai": 0.05,
+            "motion": "controlled"
+          },
+          "source_event_evidence": "GF 0023-2020 primary feature sequence; detailed subtype and execution unresolved"
+        },
+        {
+          "stroke_id": "char_01_s3",
+          "sequence_index": 3,
+          "stroke_family": "pie",
+          "execution_status": "simulated",
+          "geometry": {
+            "coordinate_space": "normalized_character_grid",
+            "points": [
+              [
+                0.72,
+                0.16
+              ],
+              [
+                0.5,
+                0.48
+              ],
+              [
+                0.24,
+                0.84
+              ]
+            ],
+            "provenance": "procedural_generated",
+            "confidence": 0.05,
+            "source_refs": []
+          },
+          "brush_parameters": {
+            "stroke_width": 5,
+            "pressure_curve": {
+              "start": 0.8,
+              "peak": 1.15,
+              "end": 0.65
+            },
+            "wetness": 0.8,
+            "feibai": 0.05,
+            "motion": "controlled"
+          },
+          "source_event_evidence": "GF 0023-2020 primary feature sequence; detailed subtype and execution unresolved"
+        },
+        {
+          "stroke_id": "char_01_s4",
+          "sequence_index": 4,
+          "stroke_family": "heng",
+          "execution_status": "simulated",
+          "geometry": {
+            "coordinate_space": "normalized_character_grid",
+            "points": [
+              [
+                0.15,
+                0.75
+              ],
+              [
+                0.85,
+                0.75
+              ]
+            ],
+            "provenance": "procedural_generated",
+            "confidence": 0.05,
+            "source_refs": []
+          },
+          "brush_parameters": {
+            "stroke_width": 5,
+            "pressure_curve": {
+              "start": 0.8,
+              "peak": 1.15,
+              "end": 0.65
+            },
+            "wetness": 0.8,
+            "feibai": 0.05,
+            "motion": "controlled"
+          },
+          "source_event_evidence": "GF 0023-2020 primary feature sequence; detailed subtype and execution unresolved"
+        },
+        {
+          "stroke_id": "char_01_s5",
+          "sequence_index": 5,
+          "stroke_family": "shu",
+          "execution_status": "simulated",
+          "geometry": {
+            "coordinate_space": "normalized_character_grid",
+            "points": [
+              [
+                0.25,
+                0.15
+              ],
+              [
+                0.25,
+                0.85
+              ]
+            ],
+            "provenance": "procedural_generated",
+            "confidence": 0.05,
+            "source_refs": []
+          },
+          "brush_parameters": {
+            "stroke_width": 5,
+            "pressure_curve": {
+              "start": 0.8,
+              "peak": 1.15,
+              "end": 0.65
+            },
+            "wetness": 0.8,
+            "feibai": 0.05,
+            "motion": "controlled"
+          },
+          "source_event_evidence": "GF 0023-2020 primary feature sequence; detailed subtype and execution unresolved"
+        },
+        {
+          "stroke_id": "char_01_s6",
+          "sequence_index": 6,
+          "stroke_family": "pie",
+          "execution_status": "simulated",
+          "geometry": {
+            "coordinate_space": "normalized_character_grid",
+            "points": [
+              [
+                0.72,
+                0.16
+              ],
+              [
+                0.5,
+                0.48
+              ],
+              [
+                0.24,
+                0.84
+              ]
+            ],
+            "provenance": "procedural_generated",
+            "confidence": 0.05,
+            "source_refs": []
+          },
+          "brush_parameters": {
+            "stroke_width": 5,
+            "pressure_curve": {
+              "start": 0.8,
+              "peak": 1.15,
+              "end": 0.65
+            },
+            "wetness": 0.8,
+            "feibai": 0.05,
+            "motion": "controlled"
+          },
+          "source_event_evidence": "GF 0023-2020 primary feature sequence; detailed subtype and execution unresolved"
+        },
+        {
+          "stroke_id": "char_01_s7",
+          "sequence_index": 7,
+          "stroke_family": "dian",
+          "execution_status": "simulated",
+          "geometry": {
+            "coordinate_space": "normalized_character_grid",
+            "points": [
+              [
+                0.42,
+                0.24
+              ],
+              [
+                0.55,
+                0.43
+              ]
+            ],
+            "provenance": "procedural_generated",
+            "confidence": 0.05,
+            "source_refs": []
+          },
+          "brush_parameters": {
+            "stroke_width": 5,
+            "pressure_curve": {
+              "start": 0.8,
+              "peak": 1.15,
+              "end": 0.65
+            },
+            "wetness": 0.8,
+            "feibai": 0.05,
+            "motion": "controlled"
+          },
+          "source_event_evidence": "GF 0023-2020 primary feature sequence; detailed subtype and execution unresolved"
+        }
+      ]
+    }
+  ],
+  "provenance_policy": {
+    "source_score_is_immutable": true,
+    "procedural_geometry_is_not_historical_evidence": true,
+    "unknown_geometry_is_left_unresolved": true
+  },
+  "limitations": [
+    "Generic family seed geometry only; not a reconstruction of 床.",
+    "No source image was aligned or compared.",
+    "No renderer/backend execution or tests were run in this research-stage update.",
+    "Suitable only as an initial RSL candidate."
+  ]
+}

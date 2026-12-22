@@ -1,0 +1,484 @@
+"""Exact-glyph knowledge retrieval and conservative CWSR character enrichment.
+
+The resolver consumes structured Layer-1 character records. It may author a
+partial stroke plan only when a source provides a count and a complete ordered
+primary-feature sequence. It never upgrades primary feature codes into detailed
+stroke subtypes or invents component decomposition.
+"""
+from __future__ import annotations
+
+from dataclasses import asdict
+import hashlib
+import json
+from pathlib import Path
+from typing import Any, Iterable
+
+PRIMARY_FEATURES = {
+    "dian": "点",
+    "heng": "横",
+    "shu": "竖",
+    "pie": "撇",
+    "na": "捺",
+    "ti": "提",
+    "zhe": "折",
+}
+FEATURE_FAMILY_CONCEPTS = {
+    "dian": "cwsr.work.stroke.family.dot",
+    "heng": "cwsr.work.stroke.family.horizontal",
+    "shu": "cwsr.work.stroke.family.vertical",
+    "pie": "cwsr.work.stroke.family.left_falling",
+    "na": "cwsr.work.stroke.family.right_falling",
+    "ti": "cwsr.work.stroke.family.rising",
+    "zhe": "cwsr.work.stroke.family.turning",
+}
+SCRIPT_ALIASES = {
+    "kaishu": {"kaishu", "楷书", "楷書"},
+    "xingshu": {"xingshu", "行书", "行書"},
+    "caoshu": {"caoshu", "草书", "草書"},
+    "lishu": {"lishu", "隶书", "隸書"},
+    "zhuanshu": {"zhuanshu", "篆书", "篆書"},
+}
+SEQUENCE_FILE = Path("sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json")
+SOURCE_REGISTRY_FILE = Path("sources/calligraphy/source_registry/sources.json")
+
+
+def _walk_dicts(value: Any) -> Iterable[dict[str, Any]]:
+    if isinstance(value, dict):
+        yield value
+        for child in value.values():
+            yield from _walk_dicts(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from _walk_dicts(child)
+
+
+def _read_json(path: Path) -> Any | None:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return None
+
+
+def _script_matches(value: Any, requested: str) -> bool:
+    if not isinstance(value, str) or not value.strip():
+        return False
+    aliases = SCRIPT_ALIASES.get(requested, {requested})
+    return value.casefold() in {item.casefold() for item in aliases}
+
+
+def _source_metadata(knowledge_root: Path, source_id: str) -> dict[str, Any]:
+    data = _read_json(knowledge_root / SOURCE_REGISTRY_FILE) or {}
+    for source in data.get("sources", []):
+        if source.get("id") == source_id:
+            return source
+    return {"id": source_id, "title": source_id, "limitations": "Source metadata not found in the local registry."}
+
+
+def _load_exact_glyph_records(
+    glyph: str, script_profile: str, knowledge_root: Path
+) -> list[tuple[Path, dict[str, Any]]]:
+    """Return exact glyph-key matches; prose/string containment is not a record match."""
+    records: list[tuple[Path, dict[str, Any]]] = []
+    source_root = knowledge_root / "sources" / "calligraphy"
+    search_roots = [source_root, knowledge_root / "records", knowledge_root / "foundations"]
+    seen: set[tuple[str, str]] = set()
+    for root in search_roots:
+        if not root.exists():
+            continue
+        for path in sorted(root.rglob("*.json")):
+            data = _read_json(path)
+            if data is None or path.name.endswith(".schema.json"):
+                continue
+            for record in _walk_dicts(data):
+                record_glyph = record.get("glyph") or record.get("character") or record.get("字")
+                if record_glyph != glyph or not _script_matches(
+                    record.get("script_profile") or record.get("script"), script_profile
+                ):
+                    continue
+                key = (str(path.resolve()), json.dumps(record, ensure_ascii=False, sort_keys=True))
+                if key not in seen:
+                    seen.add(key)
+                    records.append((path, record))
+    return records
+
+
+def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, Any]:
+    from layer2_notation.notation_system.validation.taxonomy_loader import (
+        load_all_domain_taxonomies, load_taxonomy_manifest,
+    )
+
+    manifest = load_taxonomy_manifest()
+    domains = load_all_domain_taxonomies()
+    work_index = {
+        item.get("id"): item
+        for item in domains["WORK"].get("concepts", [])
+        if isinstance(item, dict)
+    }
+    family_checks = {}
+    for feature, concept_id in FEATURE_FAMILY_CONCEPTS.items():
+        concept = work_index.get(concept_id)
+        family_checks[feature] = {
+            "concept_id": concept_id,
+            "exists": concept is not None,
+            "stroke_scope": bool(concept and "stroke" in concept.get("scope", [])),
+            "status": concept.get("status") if concept else "missing",
+            "used_as_exact_stroke_type": False,
+        }
+
+    script_registry = {}
+    if script_profile == "kaishu":
+        registry_path = repo_root / "layer2_notation" / "notation_system" / "taxonomy" / "kaishu_stroke_type_registry_v1.1.json"
+        registry = _read_json(registry_path) or {}
+        from layer2_notation.notation_system.validation.kaishu_taxonomy import (
+            validate_stroke_registry,
+        )
+        script_registry = {
+            "path": str(registry_path.relative_to(repo_root)),
+            "script": registry.get("script"),
+            "status": registry.get("status"),
+            "stroke_type_count": len(registry.get("stroke_types", [])),
+            "feature_names_present": sorted({
+                item.get("name_zh") for item in registry.get("stroke_types", [])
+                if isinstance(item, dict) and item.get("name_zh")
+            }),
+            "validation_errors": validate_stroke_registry(registry),
+        }
+    return {
+        "taxonomy_manifest_version": manifest.get("taxonomy_manifest_version"),
+        "work_stroke_family_checks": family_checks,
+        "script_stroke_registry": script_registry,
+        "policy": (
+            "CWSR family concepts are checked for existence and stroke scope. "
+            "PROPOSED concepts are reported but not emitted as canonical stroke types. "
+            "A five-feature standard sequence is not promoted to detailed script-specific stroke subtypes."
+        ),
+    }
+
+
+def _load_component_registry(script_profile: str, repo_root: Path) -> dict[str, Any]:
+    if script_profile != "kaishu":
+        return {"status": "not_available_for_script", "components": []}
+    path = repo_root / "layer2_notation" / "notation_system" / "taxonomy" / "kaishu_component_registry_v1.1.json"
+    data = _read_json(path) or {}
+    from layer2_notation.notation_system.validation.kaishu_taxonomy import (
+        validate_component_registry,
+    )
+    return {
+        "status": data.get("status", "unavailable"),
+        "validation_errors": validate_component_registry(data),
+        "component_count": len(data.get("components", [])),
+        "component_names": sorted({
+            str(item.get("name") or item.get("label") or item.get("glyph"))
+            for item in data.get("components", [])
+            if isinstance(item, dict) and (item.get("name") or item.get("label") or item.get("glyph"))
+        }),
+        "contains_character_specific_decomposition": False,
+        "path": str(path.relative_to(repo_root)),
+    }
+
+
+def _validate_sequence(record: dict[str, Any], taxonomy: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    count = record.get("stroke_count")
+    codes = record.get("sequence_codes")
+    features = record.get("primary_feature_sequence")
+    names = record.get("primary_feature_names_zh")
+    if not isinstance(count, int) or count < 1:
+        errors.append("stroke_count must be a positive integer")
+    if not isinstance(codes, list) or not isinstance(features, list):
+        errors.append("sequence_codes and primary_feature_sequence must be arrays")
+        return errors
+    if count != len(codes) or count != len(features):
+        errors.append("stroke_count must equal the lengths of sequence_codes and primary_feature_sequence")
+    if names is not None and (not isinstance(names, list) or len(names) != len(features)):
+        errors.append("primary_feature_names_zh must align with the primary feature sequence")
+    code_to_feature = {1: "heng", 2: "shu", 3: "pie", 4: "dian", 5: "zhe"}
+    for index, feature in enumerate(features):
+        if isinstance(codes, list) and index < len(codes):
+            if code_to_feature.get(codes[index]) != feature:
+                errors.append(
+                    f"sequence code/feature mismatch at index {index + 1}: "
+                    f"{codes[index]!r} != {feature!r}"
+                )
+        if isinstance(names, list) and index < len(names):
+            if names[index] != PRIMARY_FEATURES.get(feature):
+                errors.append(
+                    f"Chinese primary-feature name mismatch at index {index + 1}: "
+                    f"{names[index]!r} != {PRIMARY_FEATURES.get(feature)!r}"
+                )
+        if feature not in PRIMARY_FEATURES:
+            errors.append(f"unsupported primary feature at index {index + 1}: {feature!r}")
+            continue
+        check = taxonomy["work_stroke_family_checks"].get(feature, {})
+        if not check.get("exists") or not check.get("stroke_scope"):
+            errors.append(f"primary feature {feature!r} has no matching CWSR WORK stroke-family concept")
+    if not record.get("source_id") or not record.get("source_locator"):
+        errors.append("character sequence record must identify source_id and source_locator")
+    return errors
+
+
+def resolve_character_knowledge(
+    score: dict[str, Any],
+    request: Any,
+    *,
+    knowledge_root: Path,
+    repo_root: Path,
+) -> dict[str, Any]:
+    """Enrich character nodes only with exact, internally consistent source records."""
+    taxonomy = _load_taxonomy_context(request.script_profile, repo_root)
+    component_registry = _load_component_registry(request.script_profile, repo_root)
+    occurrences: list[dict[str, Any]] = []
+    punctuation = set("，。！？；：、,.!?;:")
+    unique_glyphs = list(dict.fromkeys(
+        character.get("glyph", "")
+        for page in score.get("work", {}).get("pages", [])
+        for line in page.get("lines", [])
+        for character in line.get("characters", [])
+        if character.get("glyph")
+        and not str(character.get("glyph")).isspace()
+        and character.get("glyph") not in punctuation
+    ))
+    added_provenance: set[str] = set()
+
+    for glyph in unique_glyphs:
+        matches = _load_exact_glyph_records(glyph, request.script_profile, knowledge_root)
+        sequence_matches = [
+            (path, record) for path, record in matches
+            if isinstance(record.get("primary_feature_sequence"), list)
+            or isinstance(record.get("sequence_codes"), list)
+        ]
+        structure_matches = [
+            (path, record) for path, record in matches
+            if any(key in record for key in ("components", "component_structure", "structure"))
+        ]
+        glyph_row: dict[str, Any] = {
+            "glyph": glyph,
+            "script_profile": request.script_profile,
+            "exact_record_match_count": len(matches),
+            "sequence_record_count": len(sequence_matches),
+            "component_record_count": len(structure_matches),
+            "stroke_plan_added": False,
+            "knowledge_status": "not_found",
+            "taxonomy_validation": taxonomy,
+            "component_registry": component_registry,
+            "gaps": [],
+            "source_records": [],
+        }
+
+        valid_sequences = []
+        invalid_sequence_records = []
+        for path, record in sequence_matches:
+            errors = _validate_sequence(record, taxonomy)
+            source_id = str(record.get("source_id") or "")
+            source_meta = _source_metadata(knowledge_root, source_id) if source_id else {}
+            glyph_row["source_records"].append({
+                "path": str(path.relative_to(repo_root)) if path.is_relative_to(repo_root) else str(path),
+                "source_id": source_id,
+                "source_title": source_meta.get("title"),
+                "source_url": source_meta.get("url"),
+                "source_publisher": source_meta.get("publisher"),
+                "source_standard": source_meta.get("standard"),
+                "source_limitations": source_meta.get("limitations"),
+                "source_locator": record.get("source_locator"),
+                "character_form": record.get("character_form"),
+                "jurisdiction": record.get("jurisdiction"),
+                "sequence_status": record.get("sequence_status"),
+                "full_stroke_subtype_status": record.get("full_stroke_subtype_status"),
+                "confidence": record.get("confidence"),
+                "validation_errors": errors,
+            })
+            if errors:
+                invalid_sequence_records.append((path, record, errors))
+            else:
+                valid_sequences.append((path, record))
+
+        # Never choose silently between two differing source sequences.
+        distinct_sequences = {
+            tuple(item[1].get("primary_feature_sequence", []))
+            for item in valid_sequences
+        }
+        selected = valid_sequences[0] if len(valid_sequences) == 1 or len(distinct_sequences) == 1 else None
+        if len(distinct_sequences) > 1:
+            glyph_row["knowledge_status"] = "conflicting_sequences"
+            glyph_row["gaps"].append("Multiple exact-glyph records contain conflicting primary-feature sequences.")
+        elif selected:
+            path, record = selected
+            source_id = str(record["source_id"])
+            source_meta = _source_metadata(knowledge_root, source_id)
+            provenance_id = f"prov-knowledge-{source_id.replace(chr(95), chr(45))}"
+            if provenance_id not in added_provenance:
+                score.setdefault("provenance", []).append({
+                    "provenance_id": provenance_id,
+                    "epistemic_status": "sourced",
+                    "source": source_meta.get("title") or source_id,
+                    "description": (
+                        f"Character-specific primary stroke-feature sequence transcribed from "
+                        f"{source_meta.get('standard') or source_id}. This record does not provide "
+                        "complete subordinate stroke subtypes or historical brush execution."
+                    ),
+                    "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                })
+                added_provenance.add(provenance_id)
+
+            added_for_glyph = False
+            for page in score.get("work", {}).get("pages", []):
+                for line in page.get("lines", []):
+                    for character in line.get("characters", []):
+                        if character.get("glyph") != glyph:
+                            continue
+                        # Preserve any existing author-supplied stroke plan.
+                        if character.get("stroke_plan"):
+                            glyph_row["gaps"].append(
+                                f"{character.get('character_id')}: existing stroke_plan retained; automatic enrichment skipped."
+                            )
+                            continue
+                        strokes = []
+                        names = record.get("primary_feature_names_zh") or [
+                            PRIMARY_FEATURES[feature] for feature in record["primary_feature_sequence"]
+                        ]
+                        for index, (code, feature, name) in enumerate(zip(
+                            record["sequence_codes"], record["primary_feature_sequence"], names
+                        ), start=1):
+                            strokes.append({
+                                "stroke_id": f"{character['character_id']}-stroke-{index}",
+                                "stroke_index": index,
+                                "information": {
+                                    "epistemic_status": "sourced",
+                                    "notes": (
+                                        "Source provides a primary stroke-feature category only; "
+                                        "detailed Kaishu stroke subtype remains unresolved."
+                                    ),
+                                    "attributes": {
+                                        "primary_feature_code": code,
+                                        "primary_feature": feature,
+                                        "primary_feature_name_zh": name,
+                                        "sequence_status": record.get("sequence_status"),
+                                        "full_stroke_subtype_status": record.get("full_stroke_subtype_status"),
+                                        "source_locator": record.get("source_locator"),
+                                        "unicode_codepoint": record.get("unicode_codepoint"),
+                                        "jurisdiction": record.get("jurisdiction"),
+                                        "character_form": record.get("character_form"),
+                                        "confidence": record.get("confidence"),
+                                    },
+                                    "source_refs": [source_id],
+                                    "provenance_refs": [provenance_id],
+                                },
+                                "source_refs": [source_id],
+                            })
+                        character["stroke_plan"] = {
+                            "plan_status": "partial" if record.get("full_stroke_subtype_status") != "complete" else "complete",
+                            "source_refs": [source_id],
+                            "strokes": strokes,
+                        }
+                        added_for_glyph = True
+            glyph_row["stroke_plan_added"] = added_for_glyph
+            glyph_row["knowledge_status"] = (
+                "partial_source_sequence"
+                if record.get("full_stroke_subtype_status") != "complete"
+                else "complete_source_sequence"
+            )
+            if record.get("full_stroke_subtype_status") != "complete":
+                glyph_row["gaps"].append("Full script-specific stroke subtype mapping remains unresolved.")
+        elif not sequence_matches:
+            glyph_row["knowledge_status"] = "no_exact_character_sequence"
+            glyph_row["gaps"].append("No exact-glyph character-specific stroke sequence record was found.")
+        elif invalid_sequence_records:
+            glyph_row["knowledge_status"] = "invalid_or_unmapped_sequence"
+            glyph_row["gaps"].append("Exact-glyph sequence records failed structural or taxonomy validation.")
+
+        if not structure_matches:
+            glyph_row["gaps"].append("No exact-glyph component decomposition record was found; do not infer component membership from the reusable registry.")
+        else:
+            glyph_row["component_structure_status"] = "candidate_record_requires_review"
+
+        occurrences.append(glyph_row)
+
+    return {
+        "resolver": "exact_glyph_layer1_knowledge_with_cwsr_taxonomy_checks",
+        "script_profile": request.script_profile,
+        "unique_glyph_count": len(unique_glyphs),
+        "stroke_plans_added": sum(1 for item in occurrences if item["stroke_plan_added"]),
+        "occurrences": occurrences,
+        "evidence_policy": (
+            "Only exact structured glyph records are considered character-specific knowledge. "
+            "A primary-feature sequence can create a partial stroke plan, but no detailed stroke "
+            "subtype, component decomposition, geometry, pressure, speed, brush angle or trajectory "
+            "is inferred. Conflicts and missing knowledge remain explicit."
+        ),
+    }
+
+
+def run_notation_agent_for_character_gaps(
+    character_knowledge: dict[str, Any],
+    *,
+    repository_root: Path,
+    use_web: bool = False,
+    read_limit: int = 5,
+    agent: Any = None,
+) -> dict[str, Any]:
+    """Use the implemented Layer-1 NotationSystemAgent for unresolved character gaps.
+
+    The default agent retrieves and records source evidence but has no default
+    reasoning backend. Therefore results remain review-required and are never
+    merged into the score automatically.
+    """
+    gaps = []
+    for item in character_knowledge.get("occurrences", []):
+        if item.get("gaps"):
+            gaps.append({
+                "glyph": item.get("glyph"),
+                "script_profile": item.get("script_profile"),
+                "gaps": list(item["gaps"]),
+            })
+    if not gaps:
+        return {"status": "not_needed", "gap_count": 0, "sources": [], "claims": []}
+
+    instruction_lines = [
+        "Research the following character-specific CWSR knowledge gaps. "
+        "Prioritize official character-form and script-specific sources. "
+        "Separate primary stroke features from full stroke subtypes and distinguish "
+        "character component decomposition from a reusable component catalogue. "
+        "Return only source-supported claims with exact source locators; do not infer "
+        "stroke order, components, brush execution or historical performance from general rules."
+    ]
+    for item in gaps:
+        instruction_lines.append(
+            f"Character {item['glyph']} ({item['script_profile']}): " + "; ".join(item["gaps"])
+        )
+    instruction = "\n".join(instruction_lines)
+
+    try:
+        if agent is None:
+            from layer1_intelligence.notation_system_develop.notation_system_agent import (
+                AgentRequest, NotationSystemAgent,
+            )
+            agent = NotationSystemAgent()
+        from layer1_intelligence.notation_system_develop.notation_system_agent import AgentRequest
+        request = AgentRequest(
+            instruction=instruction,
+            task="research",
+            use_web=use_web,
+            repository_root=str(repository_root),
+            catalog_path=str(repository_root / "layer1_intelligence" / "knowledge" / "catalogs" / "script_reference_catalog.json"),
+            read_limit=max(1, min(int(read_limit), 20)),
+            evidence_store=str(repository_root / "layer1_intelligence" / "notation_system_develop" / "research_data" / "evidence.jsonl"),
+            claim_review_queue=str(repository_root / "layer1_intelligence" / "notation_system_develop" / "research_data" / "claim_review.jsonl"),
+            trusted_source_registry=str(repository_root / "layer1_intelligence" / "notation_system_develop" / "research_data" / "trusted_sources.jsonl"),
+        )
+        result = agent.run(request)
+        payload = asdict(result)
+        payload["knowledge_gap_count"] = len(gaps)
+        payload["promotion_policy"] = (
+            "Agent discoveries and extracted claims remain review-required. "
+            "No agent output is automatically promoted into the CWSR score or verified corpus."
+        )
+        return payload
+    except Exception as exc:
+        return {
+            "status": "agent_unavailable",
+            "knowledge_gap_count": len(gaps),
+            "error": str(exc),
+            "sources": [],
+            "claims": [],
+            "promotion_policy": "No evidence was promoted; unresolved character fields remain unknown.",
+        }

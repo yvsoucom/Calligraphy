@@ -1,0 +1,200 @@
+{
+  "schema_version": "1.1.0",
+  "sources": [
+    {
+      "id": "moe_tw_stroke_order_2025",
+      "title": "Basic Rules of Stroke Order",
+      "publisher": "Taiwan Ministry of Education",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1",
+      "supports": [
+        "17 conventional stroke-order principles",
+        "character component ordering"
+      ],
+      "limitations": "Standard character-form guidance; not an exact transcription of historical xingshu or caoshu."
+    },
+    {
+      "id": "moe_tw_stroke_order_faq",
+      "title": "Frequently Asked Questions",
+      "publisher": "Taiwan Ministry of Education",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=47&la=1",
+      "supports": [
+        "stroke-order variants",
+        "reasons for sequence variation",
+        "acknowledgment of accepted alternatives"
+      ],
+      "limitations": "Pedagogical standardization; not an exemplar-specific historical sequence."
+    },
+    {
+      "id": "yale_basic_strokes_excerpt",
+      "title": "Learn to Write Chinese — The Basic Strokes (excerpt)",
+      "publisher": "Yale University Press",
+      "url": "https://drupal.yalebooks.yale.edu/sites/default/files/files/Media/9780300057713_Bjorksten_Learn%20to%20Write%20Chinese/978030057713_Excerpt.pdf",
+      "supports": [
+        "traditional eight basic stroke families",
+        "basic stroke pedagogy"
+      ],
+      "limitations": "Introductory instructional taxonomy."
+    },
+    {
+      "id": "columbia_asia_for_educators",
+      "title": "Asia for Educators: Calligraphy",
+      "publisher": "Columbia University",
+      "url": "https://afe.easia.columbia.edu/special/china_1000bce_calligraphy.htm",
+      "supports": [
+        "basic stroke families",
+        "brush movement explanation"
+      ],
+      "limitations": "Introductory teaching resource."
+    },
+    {
+      "id": "smithsonian_scripts",
+      "title": "Understanding Chinese Characters — Chinese Scripts",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/lesson-plans/understanding-chinese-characters/",
+      "supports": [
+        "xingshu stroke condensation and character linking",
+        "caoshu abbreviation and continuous brush movement",
+        "script distinctions"
+      ],
+      "limitations": "Broad script characteristics, not stroke-by-stroke dictionaries."
+    },
+    {
+      "id": "csu_calligraphy_pressbooks",
+      "title": "Introduction to Chinese Scripts and Basic Writing Skills",
+      "publisher": "Cleveland State University Pressbooks",
+      "url": "https://pressbooks.ulib.csuohio.edu/intro-to-chinese-calligraphy/chapter/introduction-to-scripts-skills/",
+      "supports": [
+        "character composition",
+        "general stroke-order rules",
+        "warning that calligraphic stroke order may differ from regular writing"
+      ],
+      "limitations": "Introductory learning resource; consult character-specific and specialist sources."
+    },
+    {
+      "id": "asian_art_scripts",
+      "title": "Five Basic Scripts",
+      "publisher": "Asian Art Museum Education Department",
+      "url": "https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf",
+      "supports": [
+        "distinctions among seal, clerical, standard, running, and cursive scripts"
+      ],
+      "limitations": "Broad script comparison."
+    },
+    {
+      "id": "moe_gf0023_2020",
+      "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+      "publisher": "Ministry of Education and National Language Commission, People's Republic of China",
+      "standard": "GF 0023-2020",
+      "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf",
+      "supports": [
+        "stroke orders for 8,105 standardized characters",
+        "definitions of stroke, stroke feature, stroke order and stroke combination",
+        "five primary regular-script stroke features",
+        "character-specific numeric primary-feature sequences and standard stroke counts for located character rows"
+      ],
+      "limitations": "Applies to standardized forms in the Commonly Used Standard Chinese Character Table; not a historical or script-specific brush-execution sequence.",
+      "data_interpretation": "Sequence digits 1-5 represent primary feature codes (横、竖、撇、点、折). They are not full subordinate stroke-form labels."
+    },
+    {
+      "id": "moe_gf0017_2013",
+      "title": "识字教学用通用键盘汉字字形输入系统评测规则",
+      "publisher": "Ministry of Education and National Language Commission, People's Republic of China",
+      "standard": "GF 0017-2013",
+      "url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/03/02/20150302164910787.pdf",
+      "supports": [
+        "formal definitions of stroke, stroke feature and stroke order",
+        "references to GF 3002-1999 and character-component standards"
+      ],
+      "limitations": "Literacy-oriented input-system evaluation standard, not a complete calligraphy dictionary."
+    },
+    {
+      "id": "moe_tw_stroke_order_2025",
+      "title": "Basic Rules of Stroke Order — Learning Program for Stroke of Chinese Characters",
+      "publisher": "Taiwan Ministry of Education",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1",
+      "supports": [
+        "17 basic stroke-order principles",
+        "component and character ordering examples"
+      ],
+      "limitations": "Taiwan regular-script teaching guidance; distinct from Mainland GF 0023-2020."
+    },
+    {
+      "id": "moe_tw_stroke_order_faq",
+      "title": "Frequently Asked Questions — Learning Program for Stroke of Chinese Characters",
+      "publisher": "Taiwan Ministry of Education",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=47&la=1",
+      "supports": [
+        "stroke-order animations for 6,063 characters",
+        "scope of regular-script learning resource",
+        "accepted alternative sequences for some characters",
+        "character-specific and historical/script-dependent exceptions"
+      ],
+      "limitations": "Not a complete historical calligraphy sequence archive."
+    },
+    {
+      "id": "smithsonian_duobao_pagoda_f1976_26",
+      "title": "The Duobao Pagoda Stele in standard script",
+      "publisher": "Smithsonian National Museum of Asian Art, Freer Gallery of Art",
+      "url": "https://asia-archive.si.edu/object/F1976.26/",
+      "source_type": "museum_collection_record",
+      "supports": [
+        "Object identification for Yan Zhenqing's Duobao Pagoda Stele",
+        "Maker attribution as Yan Zhenqing (709–785)",
+        "Inscription dated 752; extant museum object is a 20th-century rubbing in ink on paper",
+        "Accession number F1976.26 and collection provenance"
+      ],
+      "limitations": "The museum object is a 20th-century rubbing of a Tang inscription, not the original stele or an autograph manuscript. Object metadata does not establish the exact brush gestures used in 752.",
+      "accessed_date": "2026-12-23",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "met_chinese_calligraphy_delbanco_2008",
+      "title": "Chinese Calligraphy",
+      "publisher": "The Metropolitan Museum of Art; essay by Dawn Delbanco, Department of Art History and Archaeology, Columbia University",
+      "url": "https://www.metmuseum.org/essays/chinese-calligraphy",
+      "source_type": "museum_art_history_essay",
+      "publication_date": "2008-04-01",
+      "supports": [
+        "Five major script styles and their historical development",
+        "Kaishu articulated brushstrokes integrated into a dynamically balanced whole",
+        "Brush flexibility, tip/side use, speed and pressure as variables in brush effects",
+        "Stroke order, balance, proportion, uninterrupted flow and rhythm"
+      ],
+      "limitations": "A broad art-history overview. It does not provide measured timing or reconstruct the exact performance of a particular historical work.",
+      "accessed_date": "2026-12-23",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "columbia_asia_for_educators_calligraphy_technique",
+      "title": "Chinese Calligraphy: Introduction and Technique",
+      "publisher": "Columbia University, Asia for Educators",
+      "url": "https://afe.easia.columbia.edu/special/china_1000bce_calligraphy.htm",
+      "source_type": "university_educational_resource",
+      "supports": [
+        "Introductory brush handling and vertical brush position",
+        "Pedagogical examples of pressure, lifting, speed and continuous movement",
+        "Basic stroke-order examples and component sequencing"
+      ],
+      "limitations": "Introductory teaching material. Its exercise instructions are general pedagogy and must not be represented as historical evidence about Yan Zhenqing's execution.",
+      "accessed_date": "2026-12-23",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "npm_ming_duobao_pagoda_rubbing_33063",
+      "title": "明拓唐顏真卿多寶塔墨拓本 冊 / Ming Dynasty Ink Rubbing of Tang Dynasty Yan Zhenqing's Duobao Pagoda Stele",
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/33063?dep=P",
+      "source_type": "museum_collection_record_and_digitized_text",
+      "supports": [
+        "A separately identified Ming-dynasty rubbing of the Duobao Pagoda inscription",
+        "Full transcribed inscription including its dated colophon",
+        "Page-level usage terms distinguishing 1-megapixel CC0 image from 6-megapixel CC BY 4.0 image and CC BY 4.0 text attribution"
+      ],
+      "limitations": "This is a Ming-dynasty rubbing, distinct from the Smithsonian's 20th-century rubbing. The displayed rights conditions are asset-specific; verify the exact selected image rendition before reuse.",
+      "accessed_date": "2026-12-23",
+      "review_status": "reviewed"
+    }
+  ],
+  "accessed_date": "2026-12-23",
+  "license_notice": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License."
+}

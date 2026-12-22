@@ -1,0 +1,783 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "PERFORMANCE",
+  "role": "all_performance_concepts",
+  "concepts": [
+    {
+      "id": "cwsr.performance.action.connect",
+      "domain": "PERFORMANCE",
+      "family": "brush_action",
+      "name": {
+        "zh": "connect",
+        "en": "connect"
+      },
+      "definition": {
+        "zh": "connect",
+        "en": "A connect relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.action.enter",
+      "domain": "PERFORMANCE",
+      "family": "brush_action",
+      "name": {
+        "zh": "enter",
+        "en": "enter"
+      },
+      "definition": {
+        "zh": "enter",
+        "en": "A enter relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.action.finish",
+      "domain": "PERFORMANCE",
+      "family": "brush_action",
+      "name": {
+        "zh": "finish",
+        "en": "finish"
+      },
+      "definition": {
+        "zh": "finish",
+        "en": "A finish relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.action.move",
+      "domain": "PERFORMANCE",
+      "family": "brush_action",
+      "name": {
+        "zh": "move",
+        "en": "move"
+      },
+      "definition": {
+        "zh": "move",
+        "en": "A move relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.brush_gesture",
+      "domain": "PERFORMANCE",
+      "family": "brush_gesture",
+      "name": {
+        "zh": "笔势",
+        "en": "Brush gesture"
+      },
+      "definition": {
+        "en": "Gesture/movement intention, not geometry.",
+        "zh": "笔势；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "〰",
+        "rendering": "inline",
+        "meaning_zh": "笔势",
+        "meaning_en": "gesture or movement intention; interpret by category and token id"
+      }
+    },
+    {
+      "id": "cwsr.performance.brush_turn",
+      "domain": "PERFORMANCE",
+      "family": "brush_turn",
+      "name": {
+        "zh": "转锋",
+        "en": "Brush turn"
+      },
+      "definition": {
+        "zh": "描述运笔中转锋、换向或调整笔锋方向的实际/意向动作；其可见结果由WORK中的笔画转折形态等概念描述。",
+        "en": "Describes the actual or intended action of turning or redirecting the brush tip during execution; its visible result is described separately by WORK concepts such as stroke turning geometry."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "↻",
+        "rendering": "inline",
+        "meaning_zh": "转锋",
+        "meaning_en": "turning or redirecting brush movement"
+      }
+    },
+    {
+      "id": "cwsr.performance.character.performance.brush_gesture",
+      "domain": "PERFORMANCE",
+      "family": "character_performance",
+      "name": {
+        "zh": "笔势",
+        "en": "brush_gesture"
+      },
+      "definition": {
+        "zh": "笔势",
+        "en": "Intended gesture and directional energy across strokes."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.character.performance.brush_orientation",
+      "domain": "PERFORMANCE",
+      "family": "character_performance",
+      "name": {
+        "zh": "锋向",
+        "en": "brush_orientation"
+      },
+      "definition": {
+        "zh": "描述单笔或字内运笔过程中笔锋相对于运动方向的朝向及其变化，例如中锋、侧锋；这是操作/状态描述，不是笔画轮廓或轴迹。",
+        "en": "Describes brush-tip orientation relative to the direction of movement, at stroke or character scope, including center-tip and side-tip use. This is an operational/state description, not stroke contour or axis trace."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.character.performance.expressive_tension",
+      "domain": "PERFORMANCE",
+      "family": "character_performance",
+      "name": {
+        "zh": "势态",
+        "en": "expressive_tension"
+      },
+      "definition": {
+        "zh": "势态",
+        "en": "Tension, ease, restraint, and vitality."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.character.performance.ink_effect",
+      "domain": "PERFORMANCE",
+      "family": "character_performance",
+      "name": {
+        "zh": "墨韵",
+        "en": "ink_effect"
+      },
+      "definition": {
+        "zh": "墨韵",
+        "en": "Qualitative ink and moisture effects within the character."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.character.performance.pressure_intention",
+      "domain": "PERFORMANCE",
+      "family": "character_performance",
+      "name": {
+        "zh": "提按",
+        "en": "pressure_intention"
+      },
+      "definition": {
+        "zh": "描述运笔过程中提按等施压/减压动作或意图；不将其等同于WORK中的笔画宽度变化，也不假定已测得物理力值。",
+        "en": "Describes lifting/pressing and other pressure-increasing or pressure-releasing actions or intentions during execution. It is not the same as WORK-side width variation and does not imply calibrated force measurement."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.dynamic_f",
+      "domain": "PERFORMANCE",
+      "family": "dynamic_f",
+      "name": {
+        "zh": "强",
+        "en": "Strong dynamic"
+      },
+      "definition": {
+        "en": "Qualitative dynamic level.",
+        "zh": "强；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "f",
+        "rendering": "inline",
+        "meaning_zh": "强",
+        "meaning_en": "strong dynamic"
+      }
+    },
+    {
+      "id": "cwsr.performance.dynamic_mf",
+      "domain": "PERFORMANCE",
+      "family": "dynamic_mf",
+      "name": {
+        "zh": "中强",
+        "en": "Moderately strong dynamic"
+      },
+      "definition": {
+        "en": "Qualitative dynamic level.",
+        "zh": "中强；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "mf",
+        "rendering": "inline",
+        "meaning_zh": "中强",
+        "meaning_en": "moderately strong dynamic"
+      }
+    },
+    {
+      "id": "cwsr.performance.dynamic_mp",
+      "domain": "PERFORMANCE",
+      "family": "dynamic_mp",
+      "name": {
+        "zh": "中弱",
+        "en": "Moderately soft dynamic"
+      },
+      "definition": {
+        "en": "Qualitative dynamic level.",
+        "zh": "中弱；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "mp",
+        "rendering": "inline",
+        "meaning_zh": "中弱",
+        "meaning_en": "moderately soft dynamic"
+      }
+    },
+    {
+      "id": "cwsr.performance.dynamic_p",
+      "domain": "PERFORMANCE",
+      "family": "dynamic_p",
+      "name": {
+        "zh": "弱",
+        "en": "Soft dynamic"
+      },
+      "definition": {
+        "en": "Qualitative authored/observed dynamic level; not measured sound volume or brush force.",
+        "zh": "弱；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "p",
+        "rendering": "inline",
+        "meaning_zh": "弱",
+        "meaning_en": "soft dynamic"
+      }
+    },
+    {
+      "id": "cwsr.performance.expression_peak",
+      "domain": "PERFORMANCE",
+      "family": "expression_peak",
+      "name": {
+        "zh": "表现峰值",
+        "en": "Expressive peak"
+      },
+      "definition": {
+        "en": "Expressive performance emphasis; distinguish a purely compositional focal point.",
+        "zh": "表现峰值；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "✦",
+        "rendering": "inline",
+        "meaning_zh": "表现峰值",
+        "meaning_en": "local expressive peak or emphasis"
+      }
+    },
+    {
+      "id": "cwsr.performance.focus",
+      "domain": "PERFORMANCE",
+      "family": "focus",
+      "name": {
+        "zh": "表现重点",
+        "en": "Expressive focus"
+      },
+      "definition": {
+        "en": "Candidate for expressive performance emphasis; narrow definition.",
+        "zh": "表现重点；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "◎",
+        "rendering": "inline",
+        "meaning_zh": "表现重点",
+        "meaning_en": "expressive focus"
+      }
+    },
+    {
+      "id": "cwsr.performance.lift",
+      "domain": "PERFORMANCE",
+      "family": "lift",
+      "name": {
+        "zh": "提笔",
+        "en": "Brush lift"
+      },
+      "definition": {
+        "en": "Brush/tool action or intended gesture.",
+        "zh": "提笔；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "↑",
+        "rendering": "inline",
+        "meaning_zh": "提笔或释放",
+        "meaning_en": "lift or release"
+      }
+    },
+    {
+      "id": "cwsr.performance.line.performance.continuous_gesture",
+      "domain": "PERFORMANCE",
+      "family": "line_performance",
+      "name": {
+        "zh": "连续笔势",
+        "en": "continuous_gesture"
+      },
+      "definition": {
+        "zh": "连续笔势",
+        "en": "Gesture continuity across stroke and character boundaries."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.line.performance.energy_transfer",
+      "domain": "PERFORMANCE",
+      "family": "line_performance",
+      "name": {
+        "zh": "势能传递",
+        "en": "energy_transfer"
+      },
+      "definition": {
+        "zh": "势能传递",
+        "en": "Perceived transfer of movement and emphasis from one character to the next."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.line.performance.ink_sequence",
+      "domain": "PERFORMANCE",
+      "family": "line_performance",
+      "name": {
+        "zh": "墨色序列",
+        "en": "ink_sequence"
+      },
+      "definition": {
+        "zh": "墨色序列",
+        "en": "Changes in wetness, dryness, and ink concentration."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.line.performance.lift_connect_pattern",
+      "domain": "PERFORMANCE",
+      "family": "line_performance",
+      "name": {
+        "zh": "提按连断",
+        "en": "lift_connect_pattern"
+      },
+      "definition": {
+        "zh": "提按连断",
+        "en": "Pattern of lifting, connecting, and separating."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.page.performance.gesture_scale",
+      "domain": "PERFORMANCE",
+      "family": "page_performance",
+      "name": {
+        "zh": "运笔尺度",
+        "en": "gesture_scale"
+      },
+      "definition": {
+        "zh": "运笔尺度",
+        "en": "Qualitative change in gesture scale across the composition."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.page.performance.ink_balance",
+      "domain": "PERFORMANCE",
+      "family": "page_performance",
+      "name": {
+        "zh": "墨色呼应",
+        "en": "ink_balance"
+      },
+      "definition": {
+        "zh": "墨色呼应",
+        "en": "Distribution and interaction of ink effects across lines."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.page.performance.page_wide_energy",
+      "domain": "PERFORMANCE",
+      "family": "page_performance",
+      "name": {
+        "zh": "通篇气势",
+        "en": "page_wide_energy"
+      },
+      "definition": {
+        "zh": "通篇气势",
+        "en": "Perceived energy and gesture carried across the page."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.press",
+      "domain": "PERFORMANCE",
+      "family": "press",
+      "name": {
+        "zh": "按压意图",
+        "en": "Pressure intention"
+      },
+      "definition": {
+        "en": "Pressure intention; not calibrated force.",
+        "zh": "按压意图；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "↓",
+        "rendering": "inline",
+        "meaning_zh": "按压意图",
+        "meaning_en": "press or increase pressure intention"
+      }
+    },
+    {
+      "id": "cwsr.performance.whole_work.performance.expressive_development",
+      "domain": "PERFORMANCE",
+      "family": "whole_work_performance",
+      "name": {
+        "zh": "表现发展",
+        "en": "expressive_development"
+      },
+      "definition": {
+        "zh": "表现发展",
+        "en": "Evolution of gesture, energy, and expressive intensity."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.whole_work.performance.material_continuity",
+      "domain": "PERFORMANCE",
+      "family": "whole_work_performance",
+      "name": {
+        "zh": "墨与笔的贯通",
+        "en": "material_continuity"
+      },
+      "definition": {
+        "zh": "墨与笔的贯通",
+        "en": "Work-wide continuity of brush and ink character."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.whole_work.performance.work_wide_expression",
+      "domain": "PERFORMANCE",
+      "family": "whole_work_performance",
+      "name": {
+        "zh": "整体表现",
+        "en": "work_wide_expression"
+      },
+      "definition": {
+        "zh": "整体表现",
+        "en": "Consistent or deliberately changing expressive character."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.brush.entry_method",
+      "domain": "PERFORMANCE",
+      "family": "brush_method",
+      "name": {
+        "zh": "起笔方法",
+        "en": "Brush entry method"
+      },
+      "definition": {
+        "zh": "描述毛笔进入笔画时的身体与笔锋操作方式，例如藏锋、露锋等；应记录为有证据支持的动作或意图，不由起笔外观反向唯一推断。",
+        "en": "Describes embodied brush and tip operations at stroke entry, such as concealed or exposed entry. Record as evidenced action or intention; do not infer it uniquely from the visible start shape."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.brush.finishing_method",
+      "domain": "PERFORMANCE",
+      "family": "brush_method",
+      "name": {
+        "zh": "收笔方法",
+        "en": "Brush finishing method"
+      },
+      "definition": {
+        "zh": "描述毛笔结束笔画时的操作方式，例如回锋、出锋等；应与WORK中的收笔外观分开记录。",
+        "en": "Describes the brush operation used to finish a stroke, such as returning or releasing the tip; keep distinct from the WORK-side terminal appearance."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
+    }
+  ]
+}

@@ -1,15 +1,56 @@
 # Notation System
 
-This directory contains the abstract, reusable notation-system definition: symbols, vocabulary, grammar, structural levels, rhythm/performance semantics, constraints, and version information.
+This directory contains the abstract, reusable CWSR notation-system definition, schemas, grammar, legends, ontology specifications, taxonomy and validation tools. Concrete notation instances belong in ../notation_instance/; reviewed releases belong in ../registered_notation/.
 
-- `notation.json` is the current canonical working specification moved from the former Layer-2 root.
-- Research and proposed changes are developed in Layer 1.
-- This working definition is not automatically a formally registered release.
-- Concrete scores and works belong in `../notation_instance/`.
-- Reviewed, validated, frozen releases belong in `../registered_notation/`.
+## CWSR taxonomy
 
-A notation instance should identify the notation-system name and version it conforms to. Do not silently change the interpretation of previously authored instances when this working specification evolves.
+The forward-only taxonomy draft is manifest-driven:
+- taxonomy/taxonomy_manifest.json is the top-level entry point.
+- taxonomy/work/manifest.json, taxonomy/rhythm/manifest.json and taxonomy/performance/manifest.json define the three peer domains.
+- Shared scope definitions are stored once under taxonomy/shared/.
+- WORK owns the five script profiles under taxonomy/work/script_profiles/.
 
-## Taxonomy and symbol registry
+A concept owns its canonical domain-qualified ID and optional embedded symbol object. Score instances reference concept IDs; renderers resolve glyph metadata from the concept. There is no standalone canonical symbol registry, duplicate symbol inventory, legacy alias table or runtime legacy-ID resolver in the target model.
 
-The controlled CWSR classification and symbol vocabulary are maintained in [`taxonomy/`](taxonomy/): `taxonomy.json` defines the calligraphy taxonomy and `symbols.json` defines stable semantic symbol IDs and their display glyphs. These registries are provisional and versioned independently. The legacy `visual_symbols` field in `notation.json` remains temporarily for compatibility.
+The modular draft taxonomy contains 119 WORK, 37 RHYTHM and 31 PERFORMANCE concepts. All remain PROPOSED; this packaging update does not imply expert approval or completion of score migration.
+
+## CWSR score schema versions
+
+- `schemas/cwsr-score-v1.2.1.schema.json` is the active forward-only hierarchical score contract. Its semantic checks are implemented in `validation/score_semantic_validator.py`.
+- `schemas/cwsr-domain-taxonomy.schema.json` remains active for the modular taxonomy.
+- `schemas/cwsr-character-notation-record.schema.json` remains a separate active character-record contract; it is not the whole-work score schema.
+- Superseded CWSR score/performance/character-composition schemas are archived under `schemas/legacy/`. They are historical references only and are not active validation targets.
+
+The legacy directory contains the former `cwsr-score.schema.json`, score v1.0.0 and v1.1.0, performance-example schemas 0.2.0 and 0.3.0, and the standalone character-composition schema v1.0. These files were moved without changing their contents. New score instances must target v1.2.1; v1.2.0 is retired from active authoring and validation. Do not add compatibility aliases or runtime legacy-ID resolution.
+
+## Legacy taxonomy and production resources
+
+The older `notation.json`, `taxonomy/taxonomy.json` and `taxonomy/symbols.json` resources remain in the legacy production path pending coordinated migration of scores, authoring, renderers, validators and consumers. They are intentionally not deleted by the taxonomy packaging update.
+
+## Character notation records
+
+- schemas/cwsr-character-notation-record.schema.json defines the structure-first, sequence-second character record.
+- validation/character_record.py checks cross-field invariants that JSON Schema cannot express, including event coverage, component membership and component-local order relative to the authoritative whole-character sequence.
+- Layer 2 records symbolic stroke identity and evidence only; geometry and physical brush trajectories remain outside this character record.
+
+## Hierarchical knowledge-analysis authoring
+
+The v1.2.1 score structure already provides WORK, RHYTHM and PERFORMANCE containers at whole-work, page, line, character and optional stroke scopes. The general Layer-1 composer now emits a separate hierarchical analysis-plan sidecar with one pending analysis task for the whole artwork, every page, every line, every character occurrence, and any existing stroke occurrences when stroke analysis is selected.
+
+Each task requires all three domains and carries parent-context IDs, source-candidate pointers, domain guidance, and explicit instructions to record unknown/unsupported properties rather than inventing details. Retrieved source matches are candidates only; they are not treated as verified facts. The sidecar is a work plan, not a completed score and not a substitute for human/agent domain analysis. Completed, evidence-backed findings belong in the corresponding scope's CWSR domain containers and information/provenance fields.
+
+The current generic composer still constructs a single page from plain text line breaks. Multi-page scores supplied through other authoring paths are analyzed page by page by the planner; explicit page-layout/pagination authoring remains a follow-up capability.
+
+
+## Local-first knowledge gap and web discovery
+
+Layer-1 authoring now includes a local knowledge coverage assessment and emits targeted web research requests for each uncovered task/domain. Only explicitly reviewed/verified knowledge records matching the domain and scope count as coverage; source candidates alone do not.
+
+The discovery utility normalizes injected search-provider results into provenance-aware, unreviewed candidates. It records source identity, URL, dates, locator, language, rights/license status, and task/domain association. Claims require explicit evidence text and locators; verification requires corroboration and cannot bypass rights restrictions. Search snippets are discovery leads, not verified evidence. The utility exposes unresolved outcomes such as unknown after search, conflicting sources, rights blocked, and search unavailable.
+
+The composer currently creates research requests in its analysis sidecar. A configured runtime search provider and subsequent source inspection/review workflow are needed to execute searches and curate reusable knowledge. Search results are not automatically promoted into the trusted corpus.
+
+
+### Optional web-assisted knowledge discovery
+
+The generic CWSR composer can execute its local knowledge-gap requests using the existing Layer-1 Brave Search provider and safe public-document reader. Run with `--web-search` and set `BRAVE_SEARCH_API_KEY`; use `--web-read-limit` to bound source-page retrieval. The analysis sidecar records source candidates and retrieved excerpts with unreviewed status. Retrieval does not itself create verified claims or promote knowledge into the trusted corpus. Grouped queries preserve their target task IDs and use the relevant line/character context.

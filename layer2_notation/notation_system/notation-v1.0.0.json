@@ -1,0 +1,407 @@
+{
+  "notation_name": "CWSR — Calligraphy Writing Score Representation",
+  "notation_version": "1.0.0",
+  "domain": "chinese_calligraphy",
+  "purpose": "Represent both the structural organization and the temporal, gestural and expressive performance of calligraphy. Layer 2 is a human-readable score; it does not require coordinates or machine calibration.",
+  "scripts": [
+    "kaishu",
+    "xingshu",
+    "caoshu",
+    "lishu",
+    "zhuanshu"
+  ],
+  "hierarchy": [
+    {
+      "level": 1,
+      "id": "stroke",
+      "name_zh": "笔画",
+      "scope": "stroke form, brush entry, movement, turning, pressure intention and ending"
+    },
+    {
+      "level": 2,
+      "id": "character",
+      "name_zh": "字法",
+      "scope": "stroke order, structure, proportion, balance, spacing and intra-character rhythm"
+    },
+    {
+      "level": 3,
+      "id": "line",
+      "name_zh": "行气",
+      "scope": "character sequence, continuity, spacing, size variation and line rhythm"
+    },
+    {
+      "level": 4,
+      "id": "page",
+      "name_zh": "章法",
+      "scope": "relationships among lines, margins, columns, density, blank space and page-wide visual movement"
+    },
+    {
+      "level": 5,
+      "id": "whole_work",
+      "name_zh": "全篇章法",
+      "scope": "overall artistic arc, opening, development, climax, resolution, inscription, signature and seals"
+    }
+  ],
+  "dimensions": {
+    "structure": {
+      "description": "What is written and how its parts are organized.",
+      "applies_to": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    "rhythm": {
+      "description": "Temporal relationships: duration, pace, acceleration, deceleration, pause, continuity and grouping.",
+      "applies_to": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    },
+    "performance": {
+      "description": "How the score is embodied: brush gesture, pressure intention, entry, turning, lift, ink behavior and expression.",
+      "applies_to": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ]
+    }
+  },
+  "scripts_notes": {
+    "shared_stroke_families": [
+      "dian",
+      "heng",
+      "shu",
+      "pie",
+      "na",
+      "ti",
+      "zhe",
+      "gou",
+      "compound"
+    ],
+    "principle": "Shared families are a cross-script index only. Stroke forms, variants, connections and conventions must be specified and validated separately for each script."
+  },
+  "stroke_types": [
+    {
+      "id": "dian",
+      "name_zh": "点",
+      "name_en": "dot"
+    },
+    {
+      "id": "heng",
+      "name_zh": "横",
+      "name_en": "horizontal"
+    },
+    {
+      "id": "shu",
+      "name_zh": "竖",
+      "name_en": "vertical"
+    },
+    {
+      "id": "pie",
+      "name_zh": "撇",
+      "name_en": "left_falling"
+    },
+    {
+      "id": "na",
+      "name_zh": "捺",
+      "name_en": "right_falling"
+    },
+    {
+      "id": "ti",
+      "name_zh": "提",
+      "name_en": "rising"
+    },
+    {
+      "id": "zhe",
+      "name_zh": "折",
+      "name_en": "turn"
+    },
+    {
+      "id": "gou",
+      "name_zh": "钩",
+      "name_en": "hook"
+    },
+    {
+      "id": "compound",
+      "name_zh": "复合笔画",
+      "name_en": "compound"
+    }
+  ],
+  "performance_vocabulary": {
+    "actions": [
+      "enter",
+      "press",
+      "move",
+      "accelerate",
+      "decelerate",
+      "turn",
+      "pause",
+      "lift",
+      "connect",
+      "finish"
+    ],
+    "dynamics": [
+      "very_light",
+      "light",
+      "medium",
+      "heavy",
+      "very_heavy"
+    ],
+    "pace": [
+      "very_slow",
+      "slow",
+      "moderate",
+      "quick",
+      "very_quick"
+    ],
+    "ink_states": [
+      "wet",
+      "moist",
+      "dry",
+      "flying_white"
+    ],
+    "expression": [
+      "calm",
+      "restrained",
+      "lively",
+      "vigorous",
+      "solemn",
+      "free"
+    ],
+    "ink_states_note": "This vocabulary is limited to physical material condition/handling when directly evidenced. Observable ink appearance in a completed work is a WORK concept; do not infer material handling from visible traces."
+  },
+  "score_instance_guidance": {
+    "required": [
+      "script",
+      "hierarchy_level",
+      "content"
+    ],
+    "optional": [
+      "character",
+      "stroke_type",
+      "rhythm",
+      "performance",
+      "structure",
+      "source"
+    ],
+    "rule": "A score may describe any hierarchy level. Higher-level scores may contain nested lower-level units. Coordinates, pressure curves, speed curves and device parameters belong to Layer 3, not mandatory Layer-2 fields."
+  },
+  "machine_boundary": {
+    "layer2": "Human-readable symbolic score and semantic intentions.",
+    "layer3": "Interpretation into timed events, brush-action profiles, geometry and device-specific execution.",
+    "uncertainty": "Underspecified performance details must be marked as inferred, with provenance and confidence; they must not be silently presented as historical facts."
+  },
+  "validation_rules": [
+    "Use one of the five declared script identifiers.",
+    "Use the five hierarchy levels with distinct meanings; line-level 行气 is not page-level 章法.",
+    "Rhythm and performance may be specified at every hierarchy level.",
+    "Every notation_symbols entry must be a canonical domain-qualified concept ID present in exactly one domain taxonomy.",
+    "A glyph may be rendered only when the referenced concept record contains an embedded symbol object; concepts without a glyph remain valid concepts.",
+    "Do not maintain a standalone canonical symbol registry, duplicate symbol inventory or legacy alias table.",
+    "Post-migration scores and consumers must reject legacy unqualified symbol IDs; no runtime legacy-ID resolver is permitted.",
+    "Layer-2 scores must not require normalized coordinates or device-specific calibration.",
+    "Script-specific stroke variants require evidence and validation; do not infer that all scripts share identical stroke execution.",
+    "Instances retain source provenance and validation status.",
+    "The machine-readable JSON score is the authoritative notation instance; PDF is compiled from it.",
+    "Every hierarchy level (whole work, page, line, character, stroke) exposes structure, rhythm and performance, including explicit typed unspecified states where not yet authored.",
+    "Inter-character and inter-line gaps are explicit machine-readable events with structure/spacing, rhythm, performance, evidence and status.",
+    "Every declared stroke is a distinct ordered event in stroke_plan.stroke_events; event identity is structural and is not represented by a symbol ID.",
+    "Deprecated duplicate character.stroke_events fields are forbidden in the forward-only score format.",
+    "Sequence verification and stroke-subtype classification are separate typed fields; do not encode their combined state as a symbol ID or composite status string.",
+    "Parent-level intentions contextualize child-level performance; child-level refinements must not silently contradict parent intent.",
+    "Human PDF scores are symbol-first: structural, rhythmic and performance meaning is expressed primarily with concept-owned CWSR glyphs and nested delimiters.",
+    "Use distinct typed states for unspecified, unknown and unverified; these states must never be conflated.",
+    "Stroke rows remain individually ordered; untranscribed strokes are represented as typed unverified records, not an unverified symbol."
+  ],
+  "hierarchical_performance_sequence": {
+    "name": "CWSR nested performance event sequence",
+    "purpose": "Define the ordered, nested performance score from whole artwork to page, line, character and stroke. Rhythm, structure and performance may be specified at every level.",
+    "canonical_order": [
+      "WHOLE_WORK_BEGIN",
+      "PAGE_BEGIN",
+      "LINE_BEGIN",
+      "CHARACTER_BEGIN",
+      "STROKE[1..n]",
+      "CHARACTER_END",
+      "CHARACTER_GAP (between adjacent characters)",
+      "LINE_END",
+      "LINE_GAP (between adjacent lines)",
+      "PAGE_END",
+      "WHOLE_WORK_END"
+    ],
+    "nesting": "WHOLE_WORK contains one or more PAGE units; PAGE contains one or more LINE units; LINE contains one or more CHARACTER units; CHARACTER contains its ordered STROKE events. Gap events occur between sibling units at their containing level.",
+    "stroke_row_rule": "A human-readable score renderer must allocate one distinct score row to every declared stroke event, in the character's declared stroke order. If only an expected count is known, placeholder rows must be marked untranscribed/unverified and must not be represented as verified strokes.",
+    "gap_rule": "Inter-character and inter-line gaps are explicit temporal/compositional events. They may carry structure (spacing/white-space relation), rhythm (duration/pause/continuity), performance (release/reorientation/breath/brush preparation), evidence and status. Missing values remain explicitly unspecified; renderers must not invent durations or spacing.",
+    "inheritance_rule": "Higher-level artistic, structural, rhythmic and performance context applies to its nested units unless a lower level explicitly refines it. A lower-level value must not silently overwrite the higher-level intention.",
+    "page_sequence_rule": "A multi-page score repeats PAGE_BEGIN ... PAGE_END within the enclosing WHOLE_WORK_BEGIN ... WHOLE_WORK_END. Each page contains its lines in declared reading/performance order.",
+    "rendering_rule": "The PDF is a human-readable compilation of the score event hierarchy. It must be generic across works, texts, scripts and score instances; the PDF is derived from JSON and is not an independent source of notation.",
+    "evidence_rule": "Editorial intentions, source observations, standard teaching knowledge, simulation inferences and unknown values remain distinguishable at every level."
+  },
+  "score_instance_contract": {
+    "name": "CWSR hierarchical machine score contract",
+    "purpose": "The JSON score is the authoritative notation instance. Human-readable PDF and Layer-3 execution representations are compiled from this data; neither may replace or silently diverge from it.",
+    "required_hierarchy": [
+      "whole_work",
+      "page",
+      "line",
+      "character",
+      "stroke"
+    ],
+    "required_dimensions": [
+      "structure",
+      "rhythm",
+      "performance"
+    ],
+    "representation": {
+      "whole_work": "May reference whole-work structure, global rhythm and artistic/performance intentions.",
+      "page": "Must carry page composition/structure and explicit page rhythm/performance fields, even when their values are unspecified.",
+      "line": "Must carry line structure, rhythm, performance and explicit inter-line gap events where adjacent lines exist.",
+      "character": "Must carry character structure, rhythm, performance and explicit inter-character gap events where adjacent characters exist.",
+      "stroke": "Each declared stroke is an ordered machine-readable event with its own structure/type, rhythm and performance fields. Untranscribed strokes remain unverified placeholders."
+    },
+    "gaps": {
+      "rule": "Inter-character and inter-line gaps are first-class score events, not implicit whitespace.",
+      "fields": [
+        "gap_id",
+        "gap_type",
+        "rhythm",
+        "performance",
+        "spacing",
+        "status"
+      ],
+      "unknown_values": "Unknown or unauthored values use status=unspecified, value=null and evidence=unknown. A renderer or interpreter must not fill them with fabricated values."
+    },
+    "evidence": {
+      "allowed_classes": [
+        "standard_teaching_knowledge",
+        "source_observation",
+        "editorial_choice",
+        "simulation_inference",
+        "unknown"
+      ],
+      "rule": "Keep observed, conventional, editorial, inferred and unknown values distinguishable at every hierarchy level."
+    },
+    "inheritance": "Parent-level intentions contextualize child-level performance. Child-level detail may refine parent intent but must not silently contradict it.",
+    "compilation": "The PDF is a projection of the JSON event hierarchy. Any PDF-only information is a defect; changes to notation must first be authored in the machine JSON.",
+    "human_score_rendering": {
+      "principle": "Symbol-first, music-score-like notation. Glyphs and grouping marks are the primary carrier of structure, rhythm and performance; natural-language explanations are confined to title/source metadata, evidence notes and a compact symbol legend.",
+      "scope_delimiters": {
+        "whole_work": [
+          "⟦",
+          "⟧"
+        ],
+        "page": [
+          "【",
+          "】"
+        ],
+        "line": [
+          "〈",
+          "〉"
+        ],
+        "character": [
+          "⟨",
+          "⟩"
+        ],
+        "stroke": "•"
+      },
+      "epistemic_symbols": {
+        "unspecified": "—",
+        "unknown": "?",
+        "unverified": "※"
+      },
+      "gap_symbols": "Use pause/cadence glyphs only when supported by authored score data; use — when gap timing/performance/spacing is unspecified.",
+      "rule": "Do not invent semantic glyphs from prose by guesswork. Every rendered glyph must resolve to a stable symbol ID in the canonical symbol registry.",
+      "character_structure_symbols": [
+        "components",
+        "left_right",
+        "top_bottom",
+        "single_component",
+        "semi_surrounding"
+      ],
+      "rhythm_lane": [
+        "beat",
+        "tempo_mark",
+        "beat_count",
+        "accent",
+        "short_pause",
+        "long_pause",
+        "accelerate",
+        "decelerate",
+        "sustain",
+        "cadence"
+      ],
+      "performance_lane": [
+        "lift",
+        "press",
+        "brush_turn",
+        "ink_wet",
+        "ink_dry",
+        "dynamic_p",
+        "dynamic_mp",
+        "dynamic_mf",
+        "dynamic_f"
+      ]
+    },
+    "symbol_resolution": "Each concept reference resolves against one domain taxonomy; the optional embedded symbol object supplies its glyph and rendering hints.",
+    "legacy_policy": "Forward-only v1.0.0. Old unqualified IDs and duplicate stroke event fields are invalid."
+  },
+  "layer3_interpretation_contract": {
+    "contract_version": "0.1.0",
+    "purpose": "Define how Layer 3 consumes Layer-2 symbolic instances without placing implementation geometry in the notation system.",
+    "canonical_character_stroke_path": "systems[].characters[].stroke_plan.stroke_events[]",
+    "stroke_event_identity": "stroke_id",
+    "ordering_field": "sequence_index",
+    "source_semantics": "stroke_family and stroke_feature_code describe the source-backed primary feature only; stroke_variant, brush method and geometry remain unresolved unless separately evidenced.",
+    "layer3_outputs": "A separate detailed implementation instance references the source score hash and each source stroke_id, and records resolved geometry, timing, brush/ink parameters, provenance, confidence and unresolved fields.",
+    "geometry_boundary": "Coordinates, medians, control points, device calibration and raster/SVG implementation parameters are Layer-3 data, never silently added to the authored Layer-2 score.",
+    "provenance_values": [
+      "source_observed",
+      "standard_transcribed",
+      "knowledge_derived",
+      "profile_selected",
+      "procedural_generated",
+      "unresolved"
+    ],
+    "feedback": "Layer-3 comparisons return evidence-labelled findings to Layer 1; machine findings remain pending review before verified knowledge or notation is changed."
+  },
+  "taxonomy_files": {
+    "WORK": {
+      "path": "taxonomy/work/manifest.json",
+      "version": "0.1.0-draft",
+      "format": "domain_manifest"
+    },
+    "RHYTHM": {
+      "path": "taxonomy/rhythm/manifest.json",
+      "version": "0.1.0-draft",
+      "format": "domain_manifest"
+    },
+    "PERFORMANCE": {
+      "path": "taxonomy/performance/manifest.json",
+      "version": "0.1.0-draft",
+      "format": "domain_manifest"
+    }
+  },
+  "score_schema": {
+    "path": "schemas/cwsr-score-v1.0.0.schema.json",
+    "version": "1.0.0"
+  },
+  "symbol_model": {
+    "principle": "A concept record owns its optional symbol object. The glyph is a presentation of the concept, not its semantic identity.",
+    "resolution": "Resolve notation_symbols entries to domain-qualified concept IDs in the corresponding domain taxonomy; render only when the referenced concept defines symbol.glyph.",
+    "standalone_registry": false,
+    "legacy_aliases": false,
+    "runtime_legacy_id_resolution": false
+  },
+  "taxonomy_manifest": {
+    "path": "taxonomy/taxonomy_manifest.json",
+    "version": "1.0.0-draft"
+  }
+}

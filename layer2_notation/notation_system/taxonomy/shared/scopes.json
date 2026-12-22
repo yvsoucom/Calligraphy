@@ -1,0 +1,77 @@
+{
+  "resource": "CWSR shared scope axis",
+  "version": "1.0.0-draft",
+  "scope_axis": [
+    {
+      "id": "stroke",
+      "level": 1,
+      "name_zh": "笔画",
+      "scope": [
+        "stroke family",
+        "script-specific visible form",
+        "stroke segmentation and connection",
+        "compound-stroke segment sequence",
+        "contour and path geometry",
+        "start and terminal appearance",
+        "width and ink appearance"
+      ]
+    },
+    {
+      "id": "character",
+      "level": 2,
+      "name_zh": "字法",
+      "scope": [
+        "character identity and script allograph",
+        "stroke and component order",
+        "component identity, role and hierarchy",
+        "component topology and positional variants",
+        "proportion",
+        "balance",
+        "spacing",
+        "enclosure"
+      ]
+    },
+    {
+      "id": "line",
+      "level": 3,
+      "name_zh": "行气",
+      "scope": [
+        "character sequence",
+        "inter-character relation",
+        "visible continuity and connection",
+        "spacing",
+        "size and orientation variation"
+      ]
+    },
+    {
+      "id": "page",
+      "level": 4,
+      "name_zh": "章法",
+      "scope": [
+        "line arrangement",
+        "columns",
+        "margins",
+        "density",
+        "blank space",
+        "visual movement",
+        "page balance"
+      ]
+    },
+    {
+      "id": "whole_work",
+      "level": 5,
+      "name_zh": "全篇章法",
+      "scope": [
+        "overall organization",
+        "opening",
+        "development",
+        "climax",
+        "resolution",
+        "inscription",
+        "signature",
+        "seals",
+        "work-wide coherence"
+      ]
+    }
+  ]
+}

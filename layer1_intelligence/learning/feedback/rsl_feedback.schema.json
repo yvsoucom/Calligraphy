@@ -1,0 +1,69 @@
+{
+  "$comment": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsou.com/schemas/calligraphy/rsl-feedback.schema.json",
+  "title": "Calligraphy Recursive Self-Loop Feedback",
+  "description": "Reference-grounded findings routed from Layer 3 simulation to Layer 1.",
+  "type": "object",
+  "required": ["feedback_id", "iteration", "reference", "candidate", "metrics", "findings", "review_status"],
+  "properties": {
+    "feedback_id": {"type": "string", "minLength": 1},
+    "iteration": {"type": "integer", "minimum": 1},
+    "reference": {
+      "type": "object",
+      "required": ["asset_id", "immutable_hash"],
+      "properties": {
+        "asset_id": {"type": "string"},
+        "immutable_hash": {"type": "string"},
+        "crop": {"type": ["object", "null"]},
+        "alignment_method": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "candidate": {
+      "type": "object",
+      "required": ["score_hash", "detailed_instance_hash", "simulation_hash"],
+      "properties": {
+        "score_hash": {"type": "string"},
+        "detailed_instance_hash": {"type": "string"},
+        "simulation_hash": {"type": "string"},
+        "notation_system_version": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "metrics": {
+      "type": "object",
+      "description": "Similarity metrics in [0,1]. Unsupported metrics must be omitted, not guessed.",
+      "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding_type", "scope", "description", "evidence_status"],
+        "properties": {
+          "finding_type": {"enum": ["observed_discrepancy", "uncertain_correspondence", "simulation_limitation", "notation_gap", "knowledge_gap", "possible_source_ambiguity", "unclassified_machine_finding"]},
+          "scope": {"enum": ["whole_work", "page", "line", "character", "component", "stroke", "unspecified"]},
+          "target_id": {"type": ["string", "null"]},
+          "description": {"type": "string"},
+          "evidence_status": {"enum": ["directly_observed", "machine_measured", "inferred", "unresolved"]},
+          "confidence": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+          "proposed_layer1_action": {"type": ["string", "null"]},
+          "source_refs": {"type": "array", "items": {"type": "string"}},
+          "curriculum_weakness_signals": {
+            "type": "array",
+            "description": "Explicit mapping selected during human review; every signal must exist in the active curriculum.",
+            "uniqueItems": true,
+            "items": {"type": "string"}
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "review_status": {"enum": ["machine_generated_pending_review", "human_reviewed", "accepted", "rejected"]},
+    "review_notes": {"type": "string"},
+    "created_by": {"type": "string"},
+    "created_at": {"type": "string", "format": "date-time"}
+  },
+  "additionalProperties": true
+}

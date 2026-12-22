@@ -15,7 +15,7 @@ def build_parser():
     agent.add_argument("instruction")
     agent.add_argument("--task", choices=["auto", "research", "notation", "code-review", "patch-draft"], default="auto")
     agent.add_argument("--web", action="store_true")
-    agent.add_argument("--catalog", default="layer1_intelligence/knowledge/script_reference_catalog.json")
+    agent.add_argument("--catalog", default="layer1_intelligence/knowledge/catalogs/script_reference_catalog.json")
     agent.add_argument("--target-system", default="Calligraphy Notation")
     agent.add_argument("--target-version", default="")
     agent.add_argument("--target-path", default="")

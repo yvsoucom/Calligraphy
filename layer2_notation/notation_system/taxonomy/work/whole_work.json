@@ -1,0 +1,118 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "whole_work",
+  "concepts": [
+    {
+      "id": "cwsr.work.whole_work.feature.inscription_relationship",
+      "domain": "WORK",
+      "family": "whole_work_structure",
+      "name": {
+        "zh": "题跋关系",
+        "en": "inscription_relationship"
+      },
+      "definition": {
+        "zh": "题跋关系",
+        "en": "Relationship of main text, inscription, signature, and seals."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.section_sequence",
+      "domain": "WORK",
+      "family": "whole_work_structure",
+      "name": {
+        "zh": "段落布局",
+        "en": "section_sequence"
+      },
+      "definition": {
+        "zh": "段落布局",
+        "en": "Organization and relation of sections or compositional units."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.textual_architecture",
+      "domain": "WORK",
+      "family": "whole_work_structure",
+      "name": {
+        "zh": "文本结构",
+        "en": "textual_architecture"
+      },
+      "definition": {
+        "zh": "文本结构",
+        "en": "Textual divisions and their relation to visual composition."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.work_coherence",
+      "domain": "WORK",
+      "family": "whole_work_structure",
+      "name": {
+        "zh": "全篇统一",
+        "en": "work_coherence"
+      },
+      "definition": {
+        "zh": "全篇统一",
+        "en": "Coherence and variation across the complete work."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.work_format",
+      "domain": "WORK",
+      "family": "whole_work_structure",
+      "name": {
+        "zh": "幅式",
+        "en": "work_format"
+      },
+      "definition": {
+        "zh": "幅式",
+        "en": "Scroll, album leaf, hanging format, handscroll, or other documented format."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    }
+  ]
+}

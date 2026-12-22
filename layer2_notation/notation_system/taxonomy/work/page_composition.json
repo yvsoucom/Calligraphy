@@ -1,0 +1,404 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "page_composition",
+  "concepts": [
+    {
+      "id": "cwsr.work.page.feature.column_order",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "行列次序",
+        "en": "column_order"
+      },
+      "definition": {
+        "zh": "行列次序",
+        "en": "Arrangement and reading order of columns or lines."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.feature.column_shape",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "行列形态",
+        "en": "column_shape"
+      },
+      "definition": {
+        "zh": "行列形态",
+        "en": "Relative length, curvature, inclination, and spacing of columns."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.feature.density_map",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "疏密布局",
+        "en": "density_map"
+      },
+      "definition": {
+        "zh": "疏密布局",
+        "en": "Distribution of visual density across the page."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.feature.margin_frame",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "边界与留白",
+        "en": "margin_frame"
+      },
+      "definition": {
+        "zh": "边界与留白",
+        "en": "Margins, edges, and intentional open areas."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.feature.overall_balance",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "整体平衡",
+        "en": "overall_balance"
+      },
+      "definition": {
+        "zh": "整体平衡",
+        "en": "Tension, counterweight, and compositional balance across the sheet."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.feature.seal_inscription_placement",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "题款钤印位置",
+        "en": "seal_inscription_placement"
+      },
+      "definition": {
+        "zh": "题款钤印位置",
+        "en": "Placement and scale relations of inscription, signature, and seals."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.feature.visual_center",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "视觉重心",
+        "en": "visual_center"
+      },
+      "definition": {
+        "zh": "视觉重心",
+        "en": "Page-level center of gravity and its displacement."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.feature.white_space_network",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "虚实关系",
+        "en": "white_space_network"
+      },
+      "definition": {
+        "zh": "虚实关系",
+        "en": "Relationships among written areas and blank spaces."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.relation.blank_space",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "blank_space",
+        "en": "blank space"
+      },
+      "definition": {
+        "zh": "blank_space",
+        "en": "A blank space relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.relation.column_alignment",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "column_alignment",
+        "en": "column alignment"
+      },
+      "definition": {
+        "zh": "column_alignment",
+        "en": "A column alignment relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.relation.column_length_variation",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "column_length_variation",
+        "en": "column length variation"
+      },
+      "definition": {
+        "zh": "column_length_variation",
+        "en": "A column length variation relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.relation.column_spacing",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "column_spacing",
+        "en": "column spacing"
+      },
+      "definition": {
+        "zh": "column_spacing",
+        "en": "A column spacing relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.relation.density",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "density",
+        "en": "density"
+      },
+      "definition": {
+        "zh": "density",
+        "en": "A density relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.relation.directional_flow",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "directional_flow",
+        "en": "directional flow"
+      },
+      "definition": {
+        "zh": "directional_flow",
+        "en": "A directional flow relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.relation.margin",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "margin",
+        "en": "margin"
+      },
+      "definition": {
+        "zh": "margin",
+        "en": "A margin relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.relation.open_area",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "open_area",
+        "en": "open area"
+      },
+      "definition": {
+        "zh": "open_area",
+        "en": "A open area relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.relation.visual_anchor",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "visual_anchor",
+        "en": "visual anchor"
+      },
+      "definition": {
+        "zh": "visual_anchor",
+        "en": "A visual anchor relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.relation.visual_balance",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "visual_balance",
+        "en": "visual balance"
+      },
+      "definition": {
+        "zh": "visual_balance",
+        "en": "A visual balance relation or feature within the page scope."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    }
+  ]
+}

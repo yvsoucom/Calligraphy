@@ -1,0 +1,610 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "character_structure",
+  "concepts": [
+    {
+      "id": "cwsr.work.character.components",
+      "domain": "WORK",
+      "family": "character",
+      "name": {
+        "zh": "部件组合",
+        "en": "Character components"
+      },
+      "definition": {
+        "en": "Character component structure.",
+        "zh": "部件组合；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "⊞",
+        "rendering": "inline",
+        "meaning_zh": "部件组合",
+        "meaning_en": "character composed of multiple structural components"
+      }
+    },
+    {
+      "id": "cwsr.work.character.feature.center_axis",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "中轴",
+        "en": "center_axis"
+      },
+      "definition": {
+        "zh": "中轴",
+        "en": "Central tendency, axis shift, and intentional asymmetry."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.feature.component_interpenetration",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "穿插避让",
+        "en": "component_interpenetration"
+      },
+      "definition": {
+        "zh": "穿插避让",
+        "en": "Interlocking, overlap, avoidance, and spatial accommodation."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.feature.component_proportion",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "部件比例",
+        "en": "component_proportion"
+      },
+      "definition": {
+        "zh": "部件比例",
+        "en": "Relative width, height, scale, and visual weight of components."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.feature.cross_component_echo",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "部件呼应",
+        "en": "cross_component_echo"
+      },
+      "definition": {
+        "zh": "部件呼应",
+        "en": "Visual and directional correspondence among components."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.feature.gravity_balance",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "重心",
+        "en": "gravity_balance"
+      },
+      "definition": {
+        "zh": "重心",
+        "en": "Perceived center of mass, stability, tilt, and counterbalance."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.feature.opening_closure",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "开合",
+        "en": "opening_closure"
+      },
+      "definition": {
+        "zh": "开合",
+        "en": "Openness, enclosure, and internal spatial organization."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.feature.stroke_density",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "笔画疏密",
+        "en": "stroke_density"
+      },
+      "definition": {
+        "zh": "笔画疏密",
+        "en": "Relative concentration and openness of strokes."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.feature.white_space",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "布白",
+        "en": "white_space"
+      },
+      "definition": {
+        "zh": "布白",
+        "en": "Distribution and shape of internal and surrounding negative space."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.relation.interlocking_or_overlapping",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "穿插或交叠",
+        "en": "interlocking_or_overlapping"
+      },
+      "definition": {
+        "zh": "穿插或交叠",
+        "en": "interlocking_or_overlapping"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.relation.left_middle_right",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "左中右结构",
+        "en": "left_middle_right"
+      },
+      "definition": {
+        "zh": "左中右结构",
+        "en": "left_middle_right"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.relation.left_right",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "左右结构",
+        "en": "left_right"
+      },
+      "definition": {
+        "zh": "左右结构",
+        "en": "left_right"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.relation.semi_surrounding",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "半包围结构",
+        "en": "semi_surrounding"
+      },
+      "definition": {
+        "zh": "半包围结构",
+        "en": "semi_surrounding"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.relation.single_component",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "独体",
+        "en": "single_component"
+      },
+      "definition": {
+        "zh": "独体",
+        "en": "single_component"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.relation.surrounding",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "包围结构",
+        "en": "surrounding"
+      },
+      "definition": {
+        "zh": "包围结构",
+        "en": "surrounding"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.relation.top_bottom",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "上下结构",
+        "en": "top_bottom"
+      },
+      "definition": {
+        "zh": "上下结构",
+        "en": "top_bottom"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.relation.top_middle_bottom",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "上中下结构",
+        "en": "top_middle_bottom"
+      },
+      "definition": {
+        "zh": "上中下结构",
+        "en": "top_middle_bottom"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.structure.left_right",
+      "domain": "WORK",
+      "family": "character.structure",
+      "name": {
+        "zh": "左右结构",
+        "en": "Left-right structure"
+      },
+      "definition": {
+        "en": "Left-right character structure.",
+        "zh": "左右结构；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "↔",
+        "rendering": "inline",
+        "meaning_zh": "左右结构",
+        "meaning_en": "left-right character structure"
+      }
+    },
+    {
+      "id": "cwsr.work.character.structure.semi_surrounding",
+      "domain": "WORK",
+      "family": "character.structure",
+      "name": {
+        "zh": "半包围结构",
+        "en": "Semi-surrounding structure"
+      },
+      "definition": {
+        "en": "Semi-surrounding character structure.",
+        "zh": "半包围结构；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "⊏",
+        "rendering": "inline",
+        "meaning_zh": "半包围结构",
+        "meaning_en": "semi-surrounding character structure"
+      }
+    },
+    {
+      "id": "cwsr.work.character.structure.single_component",
+      "domain": "WORK",
+      "family": "character.structure",
+      "name": {
+        "zh": "独体结构",
+        "en": "Single-component structure"
+      },
+      "definition": {
+        "en": "Single-component character structure.",
+        "zh": "独体结构；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "○",
+        "rendering": "inline",
+        "meaning_zh": "独体结构",
+        "meaning_en": "single-component character structure"
+      }
+    },
+    {
+      "id": "cwsr.work.character.structure.top_bottom",
+      "domain": "WORK",
+      "family": "character.structure",
+      "name": {
+        "zh": "上下结构",
+        "en": "Top-bottom structure"
+      },
+      "definition": {
+        "en": "Top-bottom character structure.",
+        "zh": "上下结构；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "⇵",
+        "rendering": "inline",
+        "meaning_zh": "上下结构",
+        "meaning_en": "top-bottom character structure"
+      }
+    },
+    {
+      "id": "cwsr.work.character.structure.nested_composition",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "嵌套构形",
+        "en": "Nested component composition"
+      },
+      "definition": {
+        "zh": "描述部件内部继续包含子部件的多层构形关系；结构可递归，但具体分解深度由证据和分析目的决定。",
+        "en": "Describes multi-level character composition in which components contain subcomponents; the structure may be recursive, while segmentation depth depends on evidence and analytical purpose."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.structure.repeated_component",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "重复部件结构",
+        "en": "Repeated-component structure"
+      },
+      "definition": {
+        "zh": "描述两个或多个相同或同源部件重复组合形成的字形结构，如林、森；须保留重复单元之间的位置和层级关系。",
+        "en": "Describes a character structure formed by repeating two or more identical or related components, such as 林 or 森; preserve the positions and hierarchy of the repeated units."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.structure.multi_component_layout",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "多部件组合结构",
+        "en": "Multi-component layout"
+      },
+      "definition": {
+        "zh": "描述三个及以上部件在横向、纵向、中心—两侧或复合布局中的组织方式；不得仅以左右、上下二分法概括所有结构。",
+        "en": "Describes arrangements of three or more components in horizontal, vertical, center-and-side or mixed layouts; not all structures should be reduced to a simple left-right or top-bottom split."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.structure.directional_enclosure",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "包围方向结构",
+        "en": "Directional enclosure structure"
+      },
+      "definition": {
+        "zh": "描述包围部件的开口方向与围合范围，如上包围、下包围、左上包围、左下包围及全包围；具体子型按字例定义。",
+        "en": "Describes the opening direction and extent of an enclosing component, such as upper, lower, upper-left, lower-left or full enclosure; define subtypes from character examples."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.structure.component_spacing",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "部件间距",
+        "en": "Inter-component spacing"
+      },
+      "definition": {
+        "zh": "描述同一字内相邻部件之间的可见间距、疏密和空隙分布；不等同于部件自身比例或整字留白。",
+        "en": "Describes visible spacing, density and gaps between adjacent components within a character; distinct from component proportions and whole-character white space."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    }
+  ]
+}

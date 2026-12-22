@@ -1,0 +1,962 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "RHYTHM",
+  "role": "all_rhythm_concepts",
+  "concepts": [
+    {
+      "id": "cwsr.rhythm.accelerate",
+      "domain": "RHYTHM",
+      "family": "accelerate",
+      "name": {
+        "zh": "加速",
+        "en": "Acceleration"
+      },
+      "definition": {
+        "en": "Temporal rate change, not geometric acceleration.",
+        "zh": "加速；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "↗",
+        "rendering": "inline",
+        "meaning_zh": "加速",
+        "meaning_en": "accelerate"
+      }
+    },
+    {
+      "id": "cwsr.rhythm.accent",
+      "domain": "RHYTHM",
+      "family": "accent",
+      "name": {
+        "zh": "强调",
+        "en": "Accent"
+      },
+      "definition": {
+        "en": "Temporal emphasis; retain separate from visual focus.",
+        "zh": "强调；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "●",
+        "rendering": "inline",
+        "meaning_zh": "强调",
+        "meaning_en": "emphasized attack or moment"
+      }
+    },
+    {
+      "id": "cwsr.rhythm.beat",
+      "domain": "RHYTHM",
+      "family": "beat",
+      "name": {
+        "zh": "节拍",
+        "en": "Beat"
+      },
+      "definition": {
+        "en": "Temporal beat/boundary.",
+        "zh": "节拍；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "│",
+        "rendering": "inline",
+        "meaning_zh": "节拍或时间界标",
+        "meaning_en": "beat or marked temporal boundary"
+      }
+    },
+    {
+      "id": "cwsr.rhythm.beat_count",
+      "domain": "RHYTHM",
+      "family": "beat_count",
+      "name": {
+        "zh": "节拍数量",
+        "en": "Beat count"
+      },
+      "definition": {
+        "en": "Define count/ratio semantics and units before release.",
+        "zh": "节拍数量；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "×",
+        "rendering": "inline",
+        "meaning_zh": "节拍数量",
+        "meaning_en": "number of beats or beat-duration multiplier"
+      }
+    },
+    {
+      "id": "cwsr.rhythm.cadence",
+      "domain": "RHYTHM",
+      "family": "cadence",
+      "name": {
+        "zh": "节律收束",
+        "en": "Cadence"
+      },
+      "definition": {
+        "en": "Temporal/phrase-like closure.",
+        "zh": "节律收束；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "⌁",
+        "rendering": "inline",
+        "meaning_zh": "节律收束",
+        "meaning_en": "cadence or phrase-like rhythmic closure"
+      }
+    },
+    {
+      "id": "cwsr.rhythm.character.rhythm.accent_distribution",
+      "domain": "RHYTHM",
+      "family": "character_rhythm",
+      "name": {
+        "zh": "轻重分布",
+        "en": "accent_distribution"
+      },
+      "definition": {
+        "zh": "轻重分布",
+        "en": "Distribution of emphasis across the character."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.character.rhythm.intra_character_pulse",
+      "domain": "RHYTHM",
+      "family": "character_rhythm",
+      "name": {
+        "zh": "字内节拍",
+        "en": "intra_character_pulse"
+      },
+      "definition": {
+        "zh": "字内节拍",
+        "en": "Relative emphasis and pacing among strokes or components."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.character.rhythm.pause_and_release",
+      "domain": "RHYTHM",
+      "family": "character_rhythm",
+      "name": {
+        "zh": "顿挫",
+        "en": "pause_and_release"
+      },
+      "definition": {
+        "zh": "顿挫",
+        "en": "Local hesitation, pause, release, and continuation."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.character.rhythm.stroke_grouping",
+      "domain": "RHYTHM",
+      "family": "character_rhythm",
+      "name": {
+        "zh": "笔组",
+        "en": "stroke_grouping"
+      },
+      "definition": {
+        "zh": "笔组",
+        "en": "Grouping of strokes into perceptual or gestural units."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.continuity",
+      "domain": "RHYTHM",
+      "family": "temporal_continuity",
+      "name": {
+        "zh": "节奏连续",
+        "en": "Rhythmic continuity"
+      },
+      "definition": {
+        "zh": "指定层级中时间或节奏过程的延续与承接；不等同于视觉流向或笔毫物理连续运动。",
+        "en": "Continuation of a temporal or rhythmic process at the specified score level; distinct from visual flow and from continuous physical brush motion."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Four Li Bai v0.8.0 line-level records pair the legacy token with symbolic_line.rhythm=RHYTHM.CONTINUE",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "→",
+        "rendering": "inline",
+        "meaning_zh": "节奏连续",
+        "meaning_en": "temporal continuation"
+      }
+    },
+    {
+      "id": "cwsr.rhythm.decelerate",
+      "domain": "RHYTHM",
+      "family": "decelerate",
+      "name": {
+        "zh": "减速",
+        "en": "Deceleration"
+      },
+      "definition": {
+        "en": "Temporal rate change.",
+        "zh": "减速；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "↘",
+        "rendering": "inline",
+        "meaning_zh": "减速",
+        "meaning_en": "decelerate"
+      }
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.density_wave",
+      "domain": "RHYTHM",
+      "family": "line_rhythm",
+      "name": {
+        "zh": "疏密节律",
+        "en": "density_wave"
+      },
+      "definition": {
+        "zh": "疏密节律",
+        "en": "Alternation of dense and open intervals."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.line_pulse",
+      "domain": "RHYTHM",
+      "family": "line_rhythm",
+      "name": {
+        "zh": "行内节拍",
+        "en": "line_pulse"
+      },
+      "definition": {
+        "zh": "行内节拍",
+        "en": "Recurring or irregular accents across a line."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.momentum",
+      "domain": "RHYTHM",
+      "family": "line_rhythm",
+      "name": {
+        "zh": "行气动势",
+        "en": "momentum"
+      },
+      "definition": {
+        "zh": "行气动势",
+        "en": "Accumulation, release, and redirection of visual-temporal energy."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.pause_grouping",
+      "domain": "RHYTHM",
+      "family": "line_rhythm",
+      "name": {
+        "zh": "停连分组",
+        "en": "pause_grouping"
+      },
+      "definition": {
+        "zh": "停连分组",
+        "en": "Phrase-like grouping, pauses, and continuation."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.line.rhythm.tempo_curve",
+      "domain": "RHYTHM",
+      "family": "line_rhythm",
+      "name": {
+        "zh": "速度曲线",
+        "en": "tempo_curve"
+      },
+      "definition": {
+        "zh": "速度曲线",
+        "en": "Qualitative changes of pace across successive characters."
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.long_pause",
+      "domain": "RHYTHM",
+      "family": "long_pause",
+      "name": {
+        "zh": "长暂停顿",
+        "en": "Long pause"
+      },
+      "definition": {
+        "en": "Candidate only after narrowing to a temporal hold, not structural separation.",
+        "zh": "长暂停顿；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "∥",
+        "rendering": "inline",
+        "meaning_zh": "较长停顿或分隔",
+        "meaning_en": "held pause or separation"
+      }
+    },
+    {
+      "id": "cwsr.rhythm.page.rhythm.column_rhythm",
+      "domain": "RHYTHM",
+      "family": "page_rhythm",
+      "name": {
+        "zh": "行列节奏",
+        "en": "column_rhythm"
+      },
+      "definition": {
+        "zh": "行列节奏",
+        "en": "Variation in column length, spacing, and visual weight."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.page.rhythm.compositional_accents",
+      "domain": "RHYTHM",
+      "family": "page_rhythm",
+      "name": {
+        "zh": "章法重音",
+        "en": "compositional_accents"
+      },
+      "definition": {
+        "zh": "章法重音",
+        "en": "Dominant and subordinate areas that structure attention."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.page.rhythm.page_density_rhythm",
+      "domain": "RHYTHM",
+      "family": "page_rhythm",
+      "name": {
+        "zh": "全页疏密节奏",
+        "en": "page_density_rhythm"
+      },
+      "definition": {
+        "zh": "全页疏密节奏",
+        "en": "Large-scale alternation of dense and open regions."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.page.rhythm.pause_areas",
+      "domain": "RHYTHM",
+      "family": "page_rhythm",
+      "name": {
+        "zh": "停驻空间",
+        "en": "pause_areas"
+      },
+      "definition": {
+        "zh": "停驻空间",
+        "en": "Areas where blank space creates a visual pause."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.page.rhythm.visual_route",
+      "domain": "RHYTHM",
+      "family": "page_rhythm",
+      "name": {
+        "zh": "视觉行进路线",
+        "en": "visual_route"
+      },
+      "definition": {
+        "zh": "视觉行进路线",
+        "en": "Suggested path of attention across the page."
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.short_pause",
+      "domain": "RHYTHM",
+      "family": "short_pause",
+      "name": {
+        "zh": "短暂停顿",
+        "en": "Short pause"
+      },
+      "definition": {
+        "en": "Brief temporal pause.",
+        "zh": "短暂停顿；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "·",
+        "rendering": "inline",
+        "meaning_zh": "短暂停顿",
+        "meaning_en": "brief pause"
+      }
+    },
+    {
+      "id": "cwsr.rhythm.suspension",
+      "domain": "RHYTHM",
+      "family": "suspension",
+      "name": {
+        "zh": "悬停",
+        "en": "Suspension"
+      },
+      "definition": {
+        "en": "Temporal suspension/held expectation.",
+        "zh": "悬停；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "…",
+        "rendering": "inline",
+        "meaning_zh": "悬停",
+        "meaning_en": "suspension or held expectation"
+      }
+    },
+    {
+      "id": "cwsr.rhythm.sustain",
+      "domain": "RHYTHM",
+      "family": "temporal_continuity",
+      "name": {
+        "zh": "节奏持续",
+        "en": "Rhythmic sustain"
+      },
+      "definition": {
+        "zh": "在指定层级维持节奏或时间过程的延续；不表示物理笔毫保持不动。",
+        "en": "Continuation or maintenance of a temporal/rhythmic process at the specified score level; it does not imply that the brush is physically held still."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Li Bai v0.8.0 score context: 12 character-level RHYTHM.SUSTAIN tokens",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "≈",
+        "rendering": "inline",
+        "meaning_zh": "节奏持续",
+        "meaning_en": "sustain or maintain a temporal process"
+      }
+    },
+    {
+      "id": "cwsr.rhythm.tempo_mark",
+      "domain": "RHYTHM",
+      "family": "tempo_mark",
+      "name": {
+        "zh": "速度标记",
+        "en": "Tempo mark"
+      },
+      "definition": {
+        "en": "Retain BPM semantics only when explicitly declared; CWSR time is not universally musical BPM.",
+        "zh": "速度标记；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "♩=",
+        "rendering": "inline",
+        "meaning_zh": "速度标记",
+        "meaning_en": "tempo in quarter-note beats per minute"
+      }
+    },
+    {
+      "id": "cwsr.rhythm.temporal.duration",
+      "domain": "RHYTHM",
+      "family": "temporal_event",
+      "name": {
+        "zh": "duration",
+        "en": "duration"
+      },
+      "definition": {
+        "zh": "duration",
+        "en": "A duration relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.temporal.grouping",
+      "domain": "RHYTHM",
+      "family": "temporal_event",
+      "name": {
+        "zh": "grouping",
+        "en": "grouping"
+      },
+      "definition": {
+        "zh": "grouping",
+        "en": "A grouping relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.temporal.pulse",
+      "domain": "RHYTHM",
+      "family": "temporal_event",
+      "name": {
+        "zh": "pulse",
+        "en": "pulse"
+      },
+      "definition": {
+        "zh": "pulse",
+        "en": "A pulse relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.temporal.steady_pace",
+      "domain": "RHYTHM",
+      "family": "temporal_event",
+      "name": {
+        "zh": "steady_pace",
+        "en": "steady pace"
+      },
+      "definition": {
+        "zh": "steady_pace",
+        "en": "A steady pace relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.temporal.syncopation",
+      "domain": "RHYTHM",
+      "family": "temporal_event",
+      "name": {
+        "zh": "syncopation",
+        "en": "syncopation"
+      },
+      "definition": {
+        "zh": "syncopation",
+        "en": "A syncopation relation or feature within the stroke scope."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.whole_work.rhythm.macro_tempo_arc",
+      "domain": "RHYTHM",
+      "family": "whole_work_rhythm",
+      "name": {
+        "zh": "整体节奏弧线",
+        "en": "macro_tempo_arc"
+      },
+      "definition": {
+        "zh": "整体节奏弧线",
+        "en": "Large-scale pacing and temporal development."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.whole_work.rhythm.sectional_pause",
+      "domain": "RHYTHM",
+      "family": "whole_work_rhythm",
+      "name": {
+        "zh": "篇章停顿",
+        "en": "sectional_pause"
+      },
+      "definition": {
+        "zh": "篇章停顿",
+        "en": "Compositional pauses between sections or visual episodes."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.whole_work.rhythm.tension_arc",
+      "domain": "RHYTHM",
+      "family": "whole_work_rhythm",
+      "name": {
+        "zh": "气势起伏",
+        "en": "tension_arc"
+      },
+      "definition": {
+        "zh": "气势起伏",
+        "en": "Accumulation, contrast, release, and resolution."
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.stroke.phase_timing",
+      "domain": "RHYTHM",
+      "family": "stroke_timing",
+      "name": {
+        "zh": "笔画阶段时序",
+        "en": "Stroke phase timing"
+      },
+      "definition": {
+        "zh": "描述一笔内部起始、行进与收束等阶段的时间分配、边界及相互关系；阶段仅用于时间描述，不规定具体笔法。",
+        "en": "Temporal allocation, boundaries and relations among entry, travel and finishing phases within a stroke; phases describe timing and do not prescribe brush technique."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.stroke.action_transition_timing",
+      "domain": "RHYTHM",
+      "family": "stroke_timing",
+      "name": {
+        "zh": "动作转换时序",
+        "en": "Action transition timing"
+      },
+      "definition": {
+        "zh": "描述同一笔画或相邻动作之间转换的时间位置、间隔、衔接或停顿；不定义转换所执行的身体或毛笔动作。",
+        "en": "Timing, interval, continuity or pause at transitions within a stroke or between adjacent actions; does not define the embodied or brush action being performed."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.stroke.temporal_rate_profile",
+      "domain": "RHYTHM",
+      "family": "stroke_timing",
+      "name": {
+        "zh": "笔画时间速率曲线",
+        "en": "Stroke temporal rate profile"
+      },
+      "definition": {
+        "zh": "描述笔画执行过程中的时间速率变化及其分布；不等同于几何曲率、笔画宽度或施加压力。",
+        "en": "Temporal rate variation and its distribution during stroke execution; distinct from geometric curvature, stroke width and applied pressure."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
+    }
+  ]
+}

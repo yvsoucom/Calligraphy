@@ -1,0 +1,9 @@
+{
+  "$schema": "../../schemas/calligrapher.schema.json",
+  "id": "tian_yingzhang",
+  "name_zh": "田英章",
+  "name_latin": "Tian Yingzhang",
+  "dates": "1950–2024",
+  "identity_status": "contemporary_calligrapher",
+  "works": []
+}

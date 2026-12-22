@@ -1,0 +1,22 @@
+{
+  "knowledge_record_version": "0.1.0",
+  "record_id": "kaishu-primary-stroke-families-gf0023-2020",
+  "title": "Kaishu primary stroke-feature families",
+  "scope": {"script":"kaishu","tradition":"modern standard-character stroke-feature classification","character_example":"床","not_universal_across_scripts":true},
+  "claims": [
+    {"claim_id":"kaishu-primary-feature-codes","claim":"GF 0023-2020 defines five primary stroke-feature codes: 横、竖、撇、点、折.","status":"source_supported","source":{"source_id":"moe_gf0023_2020","title":"GF 0023-2020","publisher":"国家语言文字工作委员会","url":"https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"},"limitation":"Primary feature classes are not detailed calligraphic subtypes or brush-execution instructions."},
+    {"claim_id":"bed-character-floor-sequence","claim":"床 has the primary-feature sequence 点、横、撇、横、竖、撇、点.","status":"source_transcribed_in_existing_score","source":{"source_id":"moe_gf0023_2020","standard":"GF 0023-2020","character":"床","feature_codes":[4,1,3,1,2,3,4]},"confidence":0.95,"limitation":"Does not establish detailed variants, entry/exit, pressure, speed, or exemplar-specific execution."}
+  ],
+  "semantic_inventory":{"stroke_events":[
+    {"sequence":1,"family":"dian","name_zh":"点","primary_feature_code":4},
+    {"sequence":2,"family":"heng","name_zh":"横","primary_feature_code":1},
+    {"sequence":3,"family":"pie","name_zh":"撇","primary_feature_code":3},
+    {"sequence":4,"family":"heng","name_zh":"横","primary_feature_code":1},
+    {"sequence":5,"family":"shu","name_zh":"竖","primary_feature_code":2},
+    {"sequence":6,"family":"pie","name_zh":"撇","primary_feature_code":3},
+    {"sequence":7,"family":"dian","name_zh":"点","primary_feature_code":4}
+  ]},
+  "layer_responsibilities":{"layer1":"Owns semantic knowledge, script/tradition context, evidence, confidence and review state.","layer2":"Encodes ordered semantic stroke events using versioned CWSR vocabulary.","layer3":"Generates candidate geometry and physical execution from symbolic events and selected models."},
+  "prohibited_inferences":["Do not infer detailed subtype from primary feature code alone.","Do not reuse this Kaishu sequence as authoritative for Xingshu, Caoshu, Lishu or Zhuanshu.","Do not treat generated geometry as source-observed or historically verified."],
+  "review":{"status":"partially_source_supported","human_review_required_for":["detailed Kaishu stroke variants","exemplar-specific execution","component structure and proportion","brush gesture and expressive intent"]}
+}

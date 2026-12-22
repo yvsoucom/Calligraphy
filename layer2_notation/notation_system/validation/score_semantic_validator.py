@@ -1,0 +1,260 @@
+"""Semantic validation for CWSR v1.2.1 scores.
+
+The manifest-loaded modular taxonomy is authoritative. This module does not
+create aliases, repair IDs, or infer missing concepts.
+"""
+from __future__ import annotations
+
+import hashlib
+from pathlib import Path
+from typing import Any
+
+try:
+    from .taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest, TAXONOMY_ROOT
+except ImportError:  # direct script execution from this directory
+    from taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest, TAXONOMY_ROOT
+
+
+APPROVED_STATUSES = {"SOURCE_SUPPORTED", "EXPERT_REVIEWED", "VALIDATED"}
+ALL_STATUSES = APPROVED_STATUSES | {"PROPOSED", "REJECTED"}
+SCOPE_BY_NODE = {
+    "work": "whole_work",
+    "page": "page",
+    "line": "line",
+    "character": "character",
+    "stroke": "stroke",
+}
+
+
+def _walk(value: Any, path: str = "$"):
+    if isinstance(value, dict):
+        yield path, value
+        for key, child in value.items():
+            yield from _walk(child, f"{path}.{key}")
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from _walk(child, f"{path}[{index}]")
+
+
+def validate_score(
+    score: dict[str, Any],
+    *,
+    allow_proposed: bool = False,
+    taxonomy: dict[str, dict[str, Any]] | None = None,
+    manifest: dict[str, Any] | None = None,
+) -> list[str]:
+    """Return semantic errors; an empty list means semantic checks passed.
+
+    Set allow_proposed=True only for explicitly labelled research/draft review.
+    REJECTED concepts are errors in every mode.
+    """
+    errors: list[str] = []
+    if score.get("schema_id") != "cwsr.calligraphy_score":
+        errors.append("$.schema_id: must be cwsr.calligraphy_score")
+    if score.get("schema_version") != "1.2.1":
+        errors.append("$.schema_version: must be 1.2.1")
+    taxonomy = taxonomy if taxonomy is not None else load_all_domain_taxonomies()
+    manifest = manifest if manifest is not None else load_taxonomy_manifest()
+
+    pins = score.get("taxonomy_versions")
+    if not isinstance(pins, dict):
+        errors.append("$.taxonomy_versions: required taxonomy pins are missing")
+    else:
+        if pins.get("taxonomy_manifest_version") != manifest.get("taxonomy_manifest_version"):
+            errors.append("$.taxonomy_versions.taxonomy_manifest_version: does not match loaded manifest")
+        domain_pins = pins.get("domains", {})
+        if not isinstance(domain_pins, dict):
+            errors.append("$.taxonomy_versions.domains: must be an object")
+            domain_pins = {}
+        for domain in ("WORK", "RHYTHM", "PERFORMANCE"):
+            expected = taxonomy.get(domain, {}).get("taxonomy_version")
+            if domain_pins.get(domain) != expected:
+                errors.append(f"$.taxonomy_versions.domains.{domain}: expected {expected!r}")
+        digest = pins.get("manifest_sha256")
+        if digest:
+            raw = (TAXONOMY_ROOT / "taxonomy_manifest.json").read_bytes()
+            actual = hashlib.sha256(raw).hexdigest()
+            if digest.lower() != actual:
+                errors.append("$.taxonomy_versions.manifest_sha256: does not match taxonomy_manifest.json")
+
+    # Build authoritative concept lookup and enforce domain ownership from loaded files.
+    concepts: dict[str, tuple[str, dict[str, Any]]] = {}
+    for domain, domain_taxonomy in taxonomy.items():
+        for concept in domain_taxonomy.get("concepts", []):
+            cid = concept.get("id")
+            if cid in concepts:
+                errors.append(f"taxonomy: duplicate canonical concept ID {cid!r}")
+            else:
+                concepts[cid] = (domain, concept)
+
+    # Collect all IDs that must be unique within the score.
+    seen_ids: dict[str, str] = {}
+    structural_ids: set[str] = set()
+    provenance_ids: set[str] = set()
+
+    def register(identifier: Any, path: str, structural: bool = False) -> None:
+        if not isinstance(identifier, str) or not identifier:
+            errors.append(f"{path}: missing/non-empty ID")
+            return
+        if identifier in seen_ids:
+            errors.append(f"{path}: duplicate ID {identifier!r}; first used at {seen_ids[identifier]}")
+        else:
+            seen_ids[identifier] = path
+        if structural:
+            structural_ids.add(identifier)
+
+    def check_provenance_refs(obj: dict[str, Any], path: str) -> None:
+        refs = obj.get("provenance_refs", [])
+        if isinstance(refs, list):
+            for ref in refs:
+                if ref not in provenance_ids:
+                    # Defer until all provenance declarations have been collected.
+                    pending_provenance.append((ref, path))
+
+    pending_provenance: list[tuple[Any, str]] = []
+    concept_uses: list[tuple[Any, str, str, str]] = []
+
+    def add_annotation(annotation: dict[str, Any], domain: str, scope: str, path: str, id_key: str | None) -> None:
+        if id_key and id_key in annotation:
+            register(annotation[id_key], f"{path}.{id_key}")
+        cid = annotation.get("concept_id")
+        concept_uses.append((cid, scope, f"{path}.concept_id", domain))
+        check_provenance_refs(annotation, path)
+
+    def add_rhythm(container: Any, scope: str, path: str) -> None:
+        if not isinstance(container, dict):
+            return
+        for i, annotation in enumerate(container.get("annotations", [])):
+            if isinstance(annotation, dict):
+                add_annotation(annotation, "RHYTHM", scope, f"{path}.annotations[{i}]", "annotation_id")
+
+    def add_performance(container: Any, scope: str, path: str) -> None:
+        if not isinstance(container, dict):
+            return
+        for i, event in enumerate(container.get("events", [])):
+            if isinstance(event, dict):
+                register(event.get("event_id"), f"{path}.events[{i}].event_id")
+                concept_uses.append((event.get("concept_id"), scope, f"{path}.events[{i}].concept_id", "PERFORMANCE"))
+                check_provenance_refs(event, f"{path}.events[{i}]")
+                # Target resolution is deferred until all structural IDs are known.
+                for target in event.get("target_ids", []):
+                    pending_targets.append((target, f"{path}.events[{i}].target_ids"))
+
+    pending_targets: list[tuple[Any, str]] = []
+
+    def process_scope(node: dict[str, Any], kind: str, path: str) -> None:
+        scope = SCOPE_BY_NODE[kind]
+        id_key = {"work": "work_id", "page": "page_id", "line": "line_id",
+                  "character": "character_id", "stroke": "stroke_id"}[kind]
+        register(node.get(id_key), f"{path}.{id_key}", structural=True)
+        information = node.get("information")
+        if isinstance(information, dict):
+            check_provenance_refs(information, f"{path}.information")
+        for i, annotation in enumerate(node.get("work_concept_annotations", [])):
+            if isinstance(annotation, dict):
+                add_annotation(annotation, "WORK", scope, f"{path}.work_concept_annotations[{i}]", "annotation_id")
+        # Page composition, line flow and character structure are typed WORK annotations.
+        special_key = {"page": "composition", "line": "flow", "character": "structure"}.get(kind)
+        if special_key:
+            for i, annotation in enumerate(node.get(special_key, [])):
+                if isinstance(annotation, dict):
+                    add_annotation(annotation, "WORK", scope, f"{path}.{special_key}[{i}]", "annotation_id")
+        add_rhythm(node.get("rhythm"), scope, f"{path}.rhythm")
+        add_performance(node.get("performance"), scope, f"{path}.performance")
+        # v1.2.1: explicit pairwise relations; never infer from adjacency.
+        child_key = {"page": "lines", "line": "characters"}.get(kind)
+        child_kind = {"page": "line", "line": "character"}.get(kind)
+        child_nodes = node.get(child_key, []) if child_key else []
+        child_id_key = {"line": "line_id", "character": "character_id"}.get(child_kind)
+        sibling_ids = [item.get(child_id_key) for item in child_nodes if isinstance(item, dict) and isinstance(item.get(child_id_key), str)]
+        sibling_positions = {identifier: index for index, identifier in enumerate(sibling_ids)}
+        work_relations = node.get("work_relations", [])
+        if work_relations and kind not in ("page", "line"): errors.append(f"{path}.work_relations: allowed only on page and line scopes")
+        for i, relation in enumerate(work_relations if isinstance(work_relations, list) else []):
+            if not isinstance(relation, dict): errors.append(f"{path}.work_relations[{i}]: must be an object"); continue
+            rpath = f"{path}.work_relations[{i}]"
+            register(relation.get("relation_id"), f"{rpath}.relation_id")
+            concept_uses.append((relation.get("concept_id"), scope, f"{rpath}.concept_id", "WORK"))
+            start, finish = relation.get("from_id"), relation.get("to_id")
+            if start == finish: errors.append(f"{rpath}: endpoints must be distinct")
+            if not isinstance(start, str) or not isinstance(finish, str) or start not in sibling_positions or finish not in sibling_positions: errors.append(f"{rpath}: endpoints must identify sibling {child_kind} occurrences in this {kind}")
+            elif sibling_positions[start] >= sibling_positions[finish]: errors.append(f"{rpath}: from_id must precede to_id in declared sibling order")
+            value = relation.get("value", {})
+            if isinstance(value, dict) and value.get("measurement") is not None and (not value.get("unit") or not value.get("reference_frame")): errors.append(f"{rpath}.value: numeric measurement requires unit and reference_frame")
+            check_provenance_refs(relation, rpath)
+        rhythm_relations = node.get("rhythm", {}).get("relations", []) if isinstance(node.get("rhythm"), dict) else []
+        if rhythm_relations and kind not in ("page", "line"): errors.append(f"{path}.rhythm.relations: allowed only on page and line scopes")
+        for i, relation in enumerate(rhythm_relations if isinstance(rhythm_relations, list) else []):
+            if not isinstance(relation, dict): errors.append(f"{path}.rhythm.relations[{i}]: must be an object"); continue
+            rpath = f"{path}.rhythm.relations[{i}]"
+            register(relation.get("relation_id"), f"{rpath}.relation_id")
+            concept_uses.append((relation.get("concept_id"), scope, f"{rpath}.concept_id", "RHYTHM"))
+            start, finish = relation.get("from_id"), relation.get("to_id")
+            if start == finish: errors.append(f"{rpath}: endpoints must be distinct")
+            if not isinstance(start, str) or not isinstance(finish, str) or start not in sibling_positions or finish not in sibling_positions: errors.append(f"{rpath}: endpoints must identify sibling {child_kind} occurrences in this {kind}")
+            elif sibling_positions[start] >= sibling_positions[finish]: errors.append(f"{rpath}: from_id must precede to_id in declared sibling order")
+            if isinstance(relation.get("value"), (int, float)) and not relation.get("unit"): errors.append(f"{rpath}: numeric temporal value requires a unit")
+            if isinstance(relation.get("time"), dict) and any(k in relation["time"] for k in ("start", "duration", "end")) and not relation["time"].get("unit"): errors.append(f"{rpath}.time: time values require an explicit unit")
+            check_provenance_refs(relation, rpath)
+
+        if kind == "work":
+            for i, page in enumerate(node.get("pages", [])):
+                if isinstance(page, dict):
+                    process_scope(page, "page", f"{path}.pages[{i}]")
+        elif kind == "page":
+            for i, line in enumerate(node.get("lines", [])):
+                if isinstance(line, dict):
+                    process_scope(line, "line", f"{path}.lines[{i}]")
+        elif kind == "line":
+            for i, char in enumerate(node.get("characters", [])):
+                if isinstance(char, dict):
+                    process_scope(char, "character", f"{path}.characters[{i}]")
+        elif kind == "character":
+            plan = node.get("stroke_plan", {})
+            for i, stroke in enumerate(plan.get("strokes", []) if isinstance(plan, dict) else []):
+                if isinstance(stroke, dict):
+                    process_scope(stroke, "stroke", f"{path}.stroke_plan.strokes[{i}]")
+                    stroke_type = stroke.get("stroke_type_concept_id")
+                    if stroke_type:
+                        concept_uses.append((stroke_type, "stroke", f"{path}.stroke_plan.strokes[{i}].stroke_type_concept_id", "WORK"))
+
+    register(score.get("score_id"), "$.score_id")
+    root = score.get("work")
+    if isinstance(root, dict):
+        process_scope(root, "work", "$.work")
+    add_rhythm(score.get("rhythm"), "whole_work", "$.rhythm")
+    add_performance(score.get("performance"), "whole_work", "$.performance")
+
+    for i, record in enumerate(score.get("provenance", [])):
+        if isinstance(record, dict):
+            pid = record.get("provenance_id")
+            register(pid, f"$.provenance[{i}].provenance_id")
+            if isinstance(pid, str):
+                provenance_ids.add(pid)
+
+    for ref, path in pending_provenance:
+        if ref not in provenance_ids:
+            errors.append(f"{path}.provenance_refs: unresolved provenance ID {ref!r}")
+    for target, path in pending_targets:
+        if target not in structural_ids:
+            errors.append(f"{path}: unresolved structural target ID {target!r}")
+
+    for cid, required_scope, path, expected_domain in concept_uses:
+        if not isinstance(cid, str) or cid not in concepts:
+            errors.append(f"{path}: unknown concept ID {cid!r}")
+            continue
+        actual_domain, concept = concepts[cid]
+        if actual_domain != expected_domain:
+            errors.append(f"{path}: expected {expected_domain} concept, got {actual_domain} for {cid!r}")
+        allowed_scopes = concept.get("scope", [])
+        if required_scope not in allowed_scopes:
+            errors.append(f"{path}: {cid!r} is not declared for scope {required_scope!r}")
+        status = concept.get("status")
+        if status == "REJECTED":
+            errors.append(f"{path}: rejected concept {cid!r} cannot be used")
+        elif status == "PROPOSED" and not allow_proposed:
+            errors.append(f"{path}: proposed concept {cid!r} requires explicit draft mode")
+        elif status not in (APPROVED_STATUSES | ({"PROPOSED"} if allow_proposed else set())):
+            errors.append(f"{path}: unsupported/unapproved concept status {status!r} for {cid!r}")
+
+    return errors
