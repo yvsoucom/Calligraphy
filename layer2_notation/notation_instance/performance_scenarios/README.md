@@ -1,6 +1,7 @@
 # CWSR Performance Scenario Examples (Draft)
 
 **Version:** 0.3.0-draft  
+**Status:** Historical schema-design fixtures; not active Layer-2 score instances  
 **Branch:** `research/three-layer-agi`
 
 Three synthetic machine-readable examples exercise the coordinated work, rhythm, and performance notation domains:
@@ -25,9 +26,9 @@ Three synthetic machine-readable examples exercise the coordinated work, rhythm,
 
 ## JSON Schema and tests
 
-The Draft 2020-12 schema is:
+The Draft 2020-12 schema is archived at:
 
-`layer2_notation/notation_system/schemas/cwsr-performance-example-0.3.0.schema.json`
+`layer2_notation/notation_system/schemas/legacy/cwsr-performance-example-0.3.0.schema.json`
 
 Run the focused conformance tests:
 
@@ -39,7 +40,7 @@ The test suite uses the repository's existing `jsonschema` CI dependency and che
 
 ## Status and limitations
 
-These are invented design fixtures, not recordings, practitioner protocols, or approved cultural practices. The 0.3.0 schema is a draft contract for this example family, not yet a universal finalized CWSR score schema. Practitioner review and future compatibility review remain necessary.
+These are invented historical design fixtures, not recordings, practitioner protocols, approved cultural practices, or active CWSR v1.2.1 notation instances. Their schema is archived under `schemas/legacy/`; the test suite retains them only as historical regression examples. Do not use this separate `notation_domains` root format for new authoring. New scores use the canonical CWSR v1.2.1 schema and `general_cwsr_composer.py`.
 
 Do not use these examples to finalize glyphs or modify `symbols.json`.
 
@@ -51,8 +52,11 @@ The quiet-studio writing-begin event now uses the schema-defined `refs` array fo
 
 ## 0.3.0-draft migration
 
-The 0.3.0-draft schema supersedes 0.2.0-draft for the current examples while retaining the older schema as a historical version. Every performance record declares `time_model`; sequence-only records cannot carry clock/duration values, elapsed records use an explicit unit and origin, absolute instants use RFC 3339 with explicit offsets, and media positions require a media reference and timeline unit. Optional phases have document-local IDs, labels, epistemic status and provenance. Events may reference multiple phases. Tests enforce typed local IDs/references and time-domain consistency.
+At the time these fixtures were created, the 0.3.0-draft schema superseded 0.2.0-draft for this example family. Both belong to the historical draft lineage and neither is the current CWSR score contract. Every performance record declares `time_model`; sequence-only records cannot carry clock/duration values, elapsed records use an explicit unit and origin, absolute instants use RFC 3339 with explicit offsets, and media positions require a media reference and timeline unit. Optional phases have document-local IDs, labels, epistemic status and provenance. Events may reference multiple phases. Tests enforce typed local IDs/references and time-domain consistency.
 
 ## Further schema design review
 
-The follow-up review of identifier scope, time/clock semantics, and optional performance phases is recorded in `layer2_notation/notation_system/ontology/CWSR_SCHEMA_DESIGN_REVIEW.md`. These are recommendations for a future 0.3.0-draft revision; the passing 0.2.0-draft contract remains unchanged.
+The follow-up review of identifier scope, time/clock semantics, and optional performance phases is recorded in `layer2_notation/ontology/CWSR_SCHEMA_DESIGN_REVIEW.md` as historical design research.
+
+
+**Lifecycle rule:** retain these files for regression/provenance, but keep them outside active authoring, active instance selection, and current-schema validation workflows except for the explicitly named legacy regression test.
