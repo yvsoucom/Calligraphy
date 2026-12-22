@@ -80,3 +80,32 @@ Layer-2 archive paths:
 The v1.2.0 score schema was moved to `notation_system/schemas/legacy/`. The active Layer-2 instance examples are the v1.2.1 Li Bai scenarios; reusable `performance_scenarios/` remains active. The legacy README records why each archive was moved. Taxonomy relation concepts remain PROPOSED and require normal evidence/review; no expert approval is implied. `master` remains untouched.
 
 Detailed record: `layer1_intelligence/docs/cwsr_v12_1_implementation_and_layer2_legacy_consolidation_2026-12-22.md`. GitHub Actions verification is pending; do not report success until completed.
+
+
+## Hierarchical knowledge-analysis authoring for CWSR instances — 2026-12-22
+
+The user identified that the current instance scores are too simple. Authoring must not merely fill isolated fields or record local facts. It must call domain-knowledge analysis at each level of the artwork hierarchy:
+
+**Whole artwork → Page → Line → Character → Stroke (optional)**
+
+Required analysis operations:
+- Whole-artwork analysis authors the whole-artwork part.
+- Page analysis is performed for every page and authors that page's part in whole-work context.
+- Line analysis is performed for every line and authors that line's part in page/work context.
+- Character analysis is performed for every character occurrence and authors that character's part in line/page/work context.
+- Stroke analysis is optional and is performed for selected strokes/characters when required by the task, source evidence, or realization fidelity.
+
+Crucially, each level's analysis must consider all three coordinated CWSR domains—not only local WORK facts:
+- **WORK:** written content and structure, script, composition/layout, and applicable stroke/character/line/page organization.
+- **RHYTHM:** grouping, continuity, pace, duration, pauses, transitions, emphasis, and applicable temporal relations.
+- **PERFORMANCE:** brush actions/gestures, movement quality, pressure/energy, expressive emphasis, transitions, and performance instructions.
+
+Lower-level analyses must use enclosing context and contribute back to it. Page analysis relates to whole-work composition; line analysis to page/work organization; character analysis to line/page/work structure and expression; optional stroke analysis to the character's structure and execution. The authoring system must distinguish inherited context/constraints, local analysis, explicit cross-level relations, and derived observations. It must not copy parent descriptions mechanically into children.
+
+Proposed process: establish source/provenance and evidence limits; analyze the whole work; analyze each page, line, and character in context; optionally analyze strokes; reconcile cross-level relations and contradictions; validate the coordinated domain content; preserve evidence, provenance, uncertainty, and status. Use top-down contextual analysis plus bottom-up consistency checks. Do not invent historical brushwork, stroke geometry, timing, or performance details.
+
+This is an authoring-depth requirement layered on the v1.2.1 direction, not a claim that the current schema already supports every dimension. Next step is to audit v1.2.1 schema, composer, validator, PDF renderer, and tests against this hierarchy and the three domains. Do not bump the schema version or claim implementation completion until that audit determines the smallest justified change.
+
+Detailed design record: `layer1_intelligence/docs/cwsr_hierarchical_knowledge_analysis_authoring_2026-12-22.md`.
+
+No code/schema/test implementation is claimed by this discussion. Active branch: `research/three-layer-agi`; `master` remains untouched.
