@@ -2081,6 +2081,50 @@
         "review_required": true
       },
       "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.path_geometry",
+      "domain": "WORK",
+      "family": "stroke_geometry",
+      "name": {
+        "zh": "笔画路径几何",
+        "en": "Stroke path geometry"
+      },
+      "definition": {
+        "zh": "描述可见笔画中心路径或轮廓所需的几何形状、控制点、曲率及空间约束；不等同于毛笔锋的实际运动轨迹。",
+        "en": "Geometric shape, control points, curvature and spatial constraints sufficient to describe the visible stroke path or contour; not the actual physical trajectory of the brush tip."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.edge_character",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "笔画边缘特征",
+        "en": "Stroke edge character"
+      },
+      "definition": {
+        "zh": "描述墨迹边缘可观察的锐钝、平滑、毛涩、破碎及局部边缘变化；不据此单独推断用笔动作或材料原因。",
+        "en": "Observable edge qualities of the ink trace, such as sharpness, smoothness, roughness, fragmentation and local edge variation; does not by itself infer brush action or material cause."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
     }
   ],
   "governance": {
