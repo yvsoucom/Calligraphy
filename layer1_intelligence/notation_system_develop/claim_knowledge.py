@@ -1,0 +1,228 @@
+# Copyright (c) 2025-2026 Lican Huang
+# Licensed under the MIT License.
+# See the LICENSE file in the project root for details.
+"""Claim-level evidence, review, contradiction, and corpus-promotion primitives.
+
+This module deliberately does not implement an LLM. A configured extraction
+backend may propose claims; all proposals remain pending human review.
+"""
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timezone
+import json
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Optional
+from uuid import uuid4
+
+
+DOMAINS = {"WORK", "RHYTHM", "PERFORMANCE"}
+CLAIM_KINDS = {
+    "direct_observation",
+    "scholarly_interpretation",
+    "pedagogical_principle",
+}
+REVIEW_STATUSES = {"pending", "accepted", "rejected", "revision_requested", "deferred"}
+CONTRADICTION_TYPES = {
+    "direct_conflict", "scope_difference", "historical_change",
+    "terminology_difference", "methodological_difference", "apparent_conflict",
+}
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+@dataclass
+class EvidenceLocation:
+    """A precise, source-relative location supporting or qualifying one claim."""
+    source_id: str
+    source_uri: str
+    source_title: str
+    quote: str
+    paragraph: Optional[int] = None
+    page: Optional[str] = None
+    section: str = ""
+    line_start: Optional[int] = None
+    line_end: Optional[int] = None
+    locator_note: str = ""
+    accessed_at: str = ""
+    license: str = ""
+
+    def validate(self) -> None:
+        if not self.source_id or not self.source_uri or not self.source_title:
+            raise ValueError("Evidence must identify its source by id, URI, and title")
+        if not self.quote.strip():
+            raise ValueError("Evidence must include an exact, non-empty supporting quotation")
+        if self.paragraph is not None and self.paragraph < 1:
+            raise ValueError("paragraph must be a 1-based positive integer")
+        if self.line_start is not None and self.line_start < 1:
+            raise ValueError("line_start must be positive")
+        if self.line_end is not None and self.line_start is not None and self.line_end < self.line_start:
+            raise ValueError("line_end cannot precede line_start")
+
+
+@dataclass
+class KnowledgeClaim:
+    """A single bounded proposition; never treated as accepted by extraction."""
+    text: str
+    domain: str
+    claim_kind: str
+    evidence: List[EvidenceLocation]
+    scope_level: str = ""
+    script: str = ""
+    tradition_or_style: str = ""
+    historical_period: str = ""
+    qualifications: List[str] = field(default_factory=list)
+    uncertainty: str = ""
+    confidence: Optional[float] = None
+    review_status: str = "pending"
+    reviewer: str = ""
+    review_note: str = ""
+    claim_id: str = field(default_factory=lambda: str(uuid4()))
+    created_at: str = field(default_factory=_now)
+    accepted_at: str = ""
+
+    def validate(self) -> None:
+        if self.domain not in DOMAINS:
+            raise ValueError(f"domain must be one of {sorted(DOMAINS)}")
+        if self.claim_kind not in CLAIM_KINDS:
+            raise ValueError(f"claim_kind must be one of {sorted(CLAIM_KINDS)}")
+        if self.review_status not in REVIEW_STATUSES:
+            raise ValueError(f"review_status must be one of {sorted(REVIEW_STATUSES)}")
+        if not self.text.strip():
+            raise ValueError("claim text must not be empty")
+        if not self.evidence:
+            raise ValueError("every claim must have at least one evidence location")
+        if self.confidence is not None and not 0 <= self.confidence <= 1:
+            raise ValueError("confidence must be between 0 and 1")
+        for location in self.evidence:
+            location.validate()
+        if self.review_status == "accepted" and not (self.reviewer and self.accepted_at):
+            raise ValueError("accepted claims require reviewer identity and accepted_at")
+
+
+@dataclass
+class ClaimRelation:
+    """An explicit relation between two claims, including unresolved conflicts."""
+    claim_id_a: str
+    claim_id_b: str
+    relation_type: str
+    explanation: str
+    status: str = "unresolved"
+    relation_id: str = field(default_factory=lambda: str(uuid4()))
+    created_at: str = field(default_factory=_now)
+
+    def validate(self) -> None:
+        if self.claim_id_a == self.claim_id_b:
+            raise ValueError("a claim cannot contradict itself")
+        if self.relation_type not in CONTRADICTION_TYPES:
+            raise ValueError(f"relation_type must be one of {sorted(CONTRADICTION_TYPES)}")
+        if self.status not in {"unresolved", "reviewed", "resolved", "not_a_conflict"}:
+            raise ValueError("unsupported contradiction review status")
+
+
+class ClaimExtractionBackend:
+    """Protocol-like base class: implement extract(question, inspected_sources)."""
+    def extract(self, question: str, inspected_sources: List[dict]) -> List[dict]:
+        raise NotImplementedError
+
+
+class ClaimLevelKnowledgeAgent:
+    """Turns already-read source pages into evidence-linked review candidates."""
+    def __init__(self, backend=None):
+        self.backend = backend
+
+    def extract(self, question: str, inspected_sources: List[dict]) -> List[KnowledgeClaim]:
+        if self.backend is None:
+            return []
+        raw = self.backend.extract(question, inspected_sources)
+        if not isinstance(raw, list):
+            raise TypeError("Extraction backend must return a list of claim objects")
+        claims = []
+        for item in raw:
+            if not isinstance(item, dict):
+                raise TypeError("Each extracted claim must be an object")
+            evidence = [EvidenceLocation(**entry) for entry in item.get("evidence", [])]
+            claim = KnowledgeClaim(
+                text=str(item.get("text", "")),
+                domain=str(item.get("domain", "")),
+                claim_kind=str(item.get("claim_kind", "")),
+                evidence=evidence,
+                scope_level=str(item.get("scope_level", "")),
+                script=str(item.get("script", "")),
+                tradition_or_style=str(item.get("tradition_or_style", "")),
+                historical_period=str(item.get("historical_period", "")),
+                qualifications=[str(x) for x in item.get("qualifications", [])],
+                uncertainty=str(item.get("uncertainty", "")),
+                confidence=item.get("confidence"),
+            )
+            claim.validate()
+            claims.append(claim)
+        return claims
+
+
+class ClaimReviewQueue:
+    """Append-only JSONL review queue; updates are recorded as new events."""
+    def __init__(self, path: str):
+        self.path = Path(path)
+
+    def submit(self, claims: Iterable[KnowledgeClaim]) -> int:
+        count = 0
+        for claim in claims:
+            claim.validate()
+            if claim.review_status != "pending":
+                raise ValueError("only pending claims may be submitted")
+            self._append({"event": "claim_submitted", "claim": asdict(claim), "at": _now()})
+            count += 1
+        return count
+
+    def review(self, claim: KnowledgeClaim, status: str, reviewer: str, note: str = "") -> None:
+        if status not in REVIEW_STATUSES - {"pending"}:
+            raise ValueError("review status must be a reviewer decision")
+        if not reviewer.strip():
+            raise ValueError("reviewer is required")
+        claim.review_status = status
+        claim.reviewer = reviewer
+        claim.review_note = note
+        if status == "accepted":
+            claim.accepted_at = _now()
+        claim.validate()
+        self._append({"event": "claim_reviewed", "claim": asdict(claim), "at": _now()})
+
+    def _append(self, record: Dict[str, Any]) -> None:
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+
+class AcceptedKnowledgeCorpus:
+    """Append accepted claims only; no extraction or pending claim can enter."""
+    def __init__(self, path: str):
+        self.path = Path(path)
+
+    def promote(self, claim: KnowledgeClaim) -> None:
+        claim.validate()
+        if claim.review_status != "accepted":
+            raise ValueError("only explicitly accepted claims can be promoted")
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        with self.path.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps({
+                "record_type": "accepted_knowledge_claim",
+                "schema_version": "1.0.0",
+                "claim": asdict(claim),
+                "promoted_at": _now(),
+            }, ensure_ascii=False) + "\n")
+
+
+def detect_candidate_contradictions(claims: Iterable[KnowledgeClaim], backend=None) -> List[ClaimRelation]:
+    """Use a supplied comparator; never infer contradiction from keyword overlap."""
+    claims = list(claims)
+    if backend is None:
+        return []
+    raw = backend.compare(claims)
+    relations = [ClaimRelation(**item) for item in raw]
+    known = {claim.claim_id for claim in claims}
+    for relation in relations:
+        relation.validate()
+        if relation.claim_id_a not in known or relation.claim_id_b not in known:
+            raise ValueError("contradiction relation references an unknown claim")
+    return relations
