@@ -20,6 +20,7 @@ from .research_agents import (
 from .research_models import to_dict
 from .research_workflow import JsonlResearchStore
 from .claim_knowledge import AgentClaimReviewAgent, ClaimReviewQueue
+from .trusted_source_registry import TrustedSourceRegistry
 from .source_adapters import BraveWebSearch, HttpDocumentReader, LocalCatalogSearch
 
 
@@ -41,6 +42,7 @@ class AgentRequest:
     read_limit: int = 5
     evidence_store: str = "layer1_intelligence/notation_system_develop/research_data/evidence.jsonl"
     claim_review_queue: str = "layer1_intelligence/notation_system_develop/research_data/claim_review.jsonl"
+    trusted_source_registry: str = "layer1_intelligence/notation_system_develop/research_data/trusted_sources.jsonl"
 
 
 @dataclass
@@ -150,8 +152,12 @@ class NotationSystemAgent:
             store = JsonlResearchStore(request.evidence_store)
             synthesizer = EvidenceSynthesizer(self.reasoning_backend)
             review_queue = ClaimReviewQueue(request.claim_review_queue)
-            claim_reviewer = (AgentClaimReviewAgent(self.claim_review_backend)
-                              if self.claim_review_backend is not None else None)
+            source_registry = TrustedSourceRegistry(request.trusted_source_registry)
+            claim_reviewer = (
+                AgentClaimReviewAgent(
+                    self.claim_review_backend, source_registry=source_registry
+                ) if self.claim_review_backend is not None else None
+            )
             report = NotationResearchAgent(
                 providers, self.reader, store=store, synthesizer=synthesizer,
                 claim_review_queue=review_queue, claim_review_agent=claim_reviewer,
