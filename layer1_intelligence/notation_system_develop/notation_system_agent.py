@@ -21,10 +21,13 @@ from .research_models import to_dict
 from .research_workflow import JsonlResearchStore
 from .claim_knowledge import AgentClaimReviewAgent, ClaimReviewQueue
 from .trusted_source_registry import TrustedSourceRegistry
+from .trusted_source_discovery import (
+    ProfileProposalQueue, TrustedSourceDiscoveryAgent,
+)
 from .source_adapters import BraveWebSearch, HttpDocumentReader, LocalCatalogSearch
 
 
-VALID_TASKS = {"auto", "research", "notation", "code-review", "patch-draft"}
+VALID_TASKS = {"auto", "research", "notation", "code-review", "patch-draft", "source-profile"}
 
 
 @dataclass
@@ -43,6 +46,10 @@ class AgentRequest:
     evidence_store: str = "layer1_intelligence/notation_system_develop/research_data/evidence.jsonl"
     claim_review_queue: str = "layer1_intelligence/notation_system_develop/research_data/claim_review.jsonl"
     trusted_source_registry: str = "layer1_intelligence/notation_system_develop/research_data/trusted_sources.jsonl"
+    trusted_source_proposal_queue: str = "layer1_intelligence/notation_system_develop/research_data/trusted_source_proposals.jsonl"
+    trusted_source_candidate: dict = field(default_factory=dict)
+    trusted_source_queries: list = field(default_factory=list)
+    trusted_source_review_days: int = 180
 
 
 @dataclass
@@ -111,6 +118,9 @@ class AgentRouter:
                          "draft notation proposals"],
             "code-review": ["inspect Python source", "create code optimization proposal"],
             "patch-draft": ["compare supplied replacement text", "create reviewable unified diff"],
+            "source-profile": ["discover official identity and publication records",
+                               "read candidate pages", "verify cited profile evidence",
+                               "propose or register a bounded trusted-source profile"],
         }[task]
         return AgentPlan(task=task, rationale=rationale, actions=actions)
 
@@ -119,10 +129,12 @@ class NotationSystemAgent:
     """One agent route that coordinates every current research-system capability."""
 
     def __init__(self, *, reasoning_backend=None, routing_backend=None,
-                 claim_review_backend=None, reader=None, providers=None):
+                 claim_review_backend=None, trusted_source_verification_backend=None,
+                 reader=None, providers=None):
         self.reasoning_backend = reasoning_backend
         self.routing_backend = routing_backend
         self.claim_review_backend = claim_review_backend
+        self.trusted_source_verification_backend = trusted_source_verification_backend
         self.reader = reader or HttpDocumentReader()
         self.providers = list(providers) if providers is not None else None
 
@@ -181,6 +193,25 @@ class NotationSystemAgent:
                         "No notation proposal was generated. A reasoning backend must return "
                         "reviewed 'notation_proposals' entries; no proposal is inferred from search snippets."
                     )
+        elif plan.task == "source-profile":
+            if self.trusted_source_verification_backend is None:
+                raise RuntimeError("source-profile requires a trusted-source verification backend")
+            if not request.trusted_source_candidate or not request.trusted_source_queries:
+                raise ValueError("source-profile requires trusted_source_candidate and trusted_source_queries")
+            registry = TrustedSourceRegistry(request.trusted_source_registry)
+            discovery = TrustedSourceDiscoveryAgent(
+                self._providers(request), self.reader,
+                self.trusted_source_verification_backend,
+                ProfileProposalQueue(request.trusted_source_proposal_queue),
+                registry,
+            )
+            result.research = discovery.discover(
+                request.trusted_source_candidate, request.trusted_source_queries,
+                read_limit=request.read_limit,
+                review_days=request.trusted_source_review_days,
+            )
+            result.status = result.research["status"]
+            result.limitations.extend(result.research.get("limitations", []))
         elif plan.task == "code-review":
             if not request.target_path:
                 raise ValueError("code-review requires target_path")
