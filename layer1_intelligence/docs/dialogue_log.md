@@ -4402,3 +4402,8 @@ Work and page scopes may contain multiple metadata/annotation rows. Each line ha
 - CI for the multi-row character-table implementation must be checked separately. No successful CI or visual PDF inspection is claimed in this record.
 - The CWSR v1.2.1 machine schema is unchanged.
 - All updates are on research/three-layer-agi; master is unchanged.
+
+
+### Pagination refinement — 2026-12-23
+
+A follow-up renderer commit, 5354ff9fe974f05155f1bec7a13632ac544777d0, repeats the actual character identity cells when a multi-row character table continues onto another physical PDF page. This keeps every continuation page independently readable while preserving the same logical table and character-column order. CI and visual PDF verification remain pending.
