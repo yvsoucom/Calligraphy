@@ -1,4 +1,4 @@
-"""General-purpose CWSR v1.2.0 authoring pipeline.
+"""General-purpose CWSR v1.2.1 authoring pipeline.
 
 This composer turns user-supplied text and explicit authoring choices into a
 canonical score. It retrieves Layer-1 records for coverage/review, but never
@@ -28,8 +28,8 @@ KNOWLEDGE_ROOT = REPO_ROOT / "layer1_intelligence" / "knowledge"
 SCRIPT_PROFILES = {"kaishu", "xingshu", "caoshu", "lishu", "zhuanshu", "other"}
 SCRIPT_NAMES = {"kaishu": {"kaishu", "楷书", "楷書"}, "xingshu": {"xingshu", "行书", "行書"}, "caoshu": {"caoshu", "草书", "草書"}, "lishu": {"lishu", "隶书", "隸書"}, "zhuanshu": {"zhuanshu", "篆书", "篆書"}, "other": {"other"}}
 SCHEMA_ID = "cwsr.calligraphy_score"
-SCHEMA_VERSION = "1.2.0"
-SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.0.schema.json"
+SCHEMA_VERSION = "1.2.1"
+SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
 
 
 @dataclass
@@ -42,7 +42,7 @@ class AuthoringRequest:
     exemplar: str | None = None
     creator: str | None = None
     score_id: str | None = None
-    score_version: str = "1.2.0-draft"
+    score_version: str = "1.2.1-draft"
     composition: dict[str, Any] = field(default_factory=dict)
     rhythm: dict[str, Any] | None = None
     performance: dict[str, Any] | None = None
@@ -186,7 +186,7 @@ def compose_score(
     allow_proposed: bool = True,
     knowledge_root: Path | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Compose and validate one generic CWSR v1.2.0 score plus coverage report."""
+    """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
     _validate_request(request)
     lines = parse_text(request.text)
     work_slug = _slug(request.title or request.text[:32])
@@ -255,7 +255,7 @@ def compose_score(
     }
     if request.composition:
         # Composition is authored intent. It is stored only if the caller supplies
-        # canonical WORK annotations in the v1.2.0 annotation shape.
+        # canonical WORK annotations in the v1.2.1 annotation shape.
         annotations = request.composition.get("annotations", [])
         if annotations:
             page["composition"] = annotations
@@ -316,7 +316,7 @@ def load_request(path: Path) -> AuthoringRequest:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Compose a general CWSR v1.2.0 score from user text, script and optional style.")
+    parser = argparse.ArgumentParser(description="Compose a general CWSR v1.2.1 score from user text, script and optional style.")
     parser.add_argument("--request", type=Path, required=True, help="JSON authoring request")
     parser.add_argument("--output", type=Path, required=True, help="Output score JSON")
     parser.add_argument("--coverage-report", type=Path, help="Optional knowledge coverage JSON")
