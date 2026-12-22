@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class KaishuBeginnerKnowledgeTests(unittest.TestCase):
     def setUp(self):
         self.knowledge = json.loads(
-            (ROOT / "layer1_intelligence/notation_system_develop/knowledge/"
+            (ROOT / "layer1_intelligence/knowledge/foundations/kaishu/"
              "kaishu_beginner_knowledge_v1.json").read_text(encoding="utf-8")
         )
 

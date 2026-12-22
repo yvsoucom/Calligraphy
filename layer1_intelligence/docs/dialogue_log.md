@@ -3661,3 +3661,30 @@ The user approved implementing automatic discovery of official institutional rec
 - The current phase updates the catalogue path and documentation as a single Git tree/commit.
 - Runtime tests and CI have not yet been run for this phase; no validation result is claimed here.
 - No directory or substantive source file has been deleted.
+
+
+## 2026-12-23 — Layer-1 knowledge consolidation, phase 2
+
+**User request:** Continue implementing the Layer-1 directory audit and save this discussion.
+
+### Validation baseline
+- The prior script-reference catalogue move at `ee546ad` completed GitHub Actions successfully (run 51161224639).
+- Work remains confined to `research/three-layer-agi`; `master` is not modified.
+
+### Phase 2 ownership decisions and moves
+- Moved the reusable beginner Kaishu knowledge package and its validator from `notation_system_develop/knowledge/` to `knowledge/foundations/kaishu/`.
+- Moved the independent Li Bai 《静夜思》 source-grounded study and the 床 learning-output record to `knowledge/records/studies/`. These are research/learning records, not canonical source artifacts or brush-rendered output.
+- Moved the GF 0023-2020 primary-stroke knowledge record to `knowledge/records/kaishu/`.
+- Moved the shared brush/ink and exemplar/style record schemas to `knowledge/schemas/`.
+- Kept the calligraphy source corpus, including its source-specific `foundations/`, `schemas/`, catalogues, acquisition data and source registry, under `knowledge/sources/calligraphy/`; these are not duplicates of the generic Layer-1 knowledge locations.
+- Added a knowledge package README and updated the Kaishu validator's repository-root calculation, knowledge path, README command, and test fixture path.
+- The curriculum exercise schema remains with the curriculum material for the next learning-subsystem consolidation. The curriculum and feedback directories are not moved in this phase.
+
+### Safeguards
+- No source-corpus data, canonical Layer-2 notation instance, generated calligraphy rendering, or legacy authoring module was deleted or rewritten.
+- No content was promoted from research baseline to verified notation merely because it was relocated.
+- Evidence limitations and unresolved brush-performance fields remain unchanged.
+
+### Validation status
+- GitHub Actions run 51161224639 passed before this phase.
+- This phase requires a new CI run; no test success is claimed until that run completes.

@@ -1,7 +1,7 @@
 {
   "$comment": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.",
 "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/yvsoucom/Calligraphy/blob/research/three-layer-agi/layer1_intelligence/notation_authoring/knowledge_records/schemas/brush-ink-knowledge.schema.json",
+  "$id": "https://github.com/yvsoucom/Calligraphy/blob/research/three-layer-agi/layer1_intelligence/knowledge/schemas/brush-ink-knowledge.schema.json",
   "title": "Brush and Ink Knowledge Record",
   "description": "Layer-1 evidence-aware knowledge about brush and ink; distinguishes visible outcomes from documented or inferred dynamics.",
   "type": "object",

@@ -27,7 +27,7 @@ A static image can support analysis of visible form and composition, but cannot 
 Run the structural consistency checks from the repository root:
 
 ```bash
-python -m layer1_intelligence.notation_system_develop.knowledge.validate_kaishu_package
+python -m layer1_intelligence.knowledge.foundations.kaishu.validate_kaishu_package
 python -m unittest tests.test_kaishu_beginner_package
 ```
 

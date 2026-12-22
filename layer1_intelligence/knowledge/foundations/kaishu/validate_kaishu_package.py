@@ -6,8 +6,8 @@ import json
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[3]
-KNOWLEDGE_PATH = ROOT / "layer1_intelligence/notation_system_develop/knowledge/kaishu_beginner_knowledge_v1.json"
+ROOT = Path(__file__).resolve().parents[4]
+KNOWLEDGE_PATH = ROOT / "layer1_intelligence/knowledge/foundations/kaishu/kaishu_beginner_knowledge_v1.json"
 SCORE_PATH = ROOT / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v0.1.json"
 
 
