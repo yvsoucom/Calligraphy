@@ -4278,3 +4278,45 @@ The user explicitly instructed: merge `research/three-layer-agi` into `master`, 
 ### Scope and follow-up
 
 The entire `research/three-layer-agi` branch was merged into `master` through PR #3. The source branch was not deleted. This record is appended on the research branch to preserve the project discussion and audit trail. The merge itself is complete; any post-merge verification or future development should use the resulting `master` head and should not assume that this merge completes the still-pending WORK/RHYTHM/PERFORMANCE reviewed-evidence execution integration.
+
+
+## 2026-12-23 — Remove Obsolete v1.0.0 Migration and Legacy Shu Dao CI Checks
+
+**Record type:** CI scope cleanup decision and workflow update  
+**Branch:** `research/three-layer-agi`  
+**Active schema:** CWSR v1.2.1
+
+### User request
+
+The user identified two no-longer-used CI checks from the previous successful workflow report:
+- CWSR v1.0.0 migration validation.
+- Legacy Shu Dao PDF compilation.
+
+The user asked whether these were still needed, requested their removal, and asked that this discussion be saved on the research branch.
+
+### Decision and changes
+
+The active project validation target is CWSR v1.2.1. The obsolete v1.0.0 migration candidate is retained as historical/legacy material, not treated as an active CI conformance target. Legacy Shu Dao is likewise retained as a historical notation instance, not a required current renderer regression artifact.
+
+Updated `.github/workflows/layer1-tests.yml` on `research/three-layer-agi`:
+1. Removed the v1.0.0 migration-candidate validation step.
+2. Removed the v1.0.0 migration-draft PDF compilation step, because it existed only to exercise that obsolete migration candidate.
+3. Removed the legacy Shu Dao PDF compilation step.
+4. Removed the corresponding two obsolete PDF paths from the workflow artifact upload list.
+
+Preserved:
+- CWSR v1.2.1 schema and semantic conformance tests.
+- Current scenario generation and v1.2.1 human-readable score PDF compilation.
+- The complete unittest suite.
+- Other active CI checks and artifact handling for current outputs.
+
+### Scope boundary
+
+This is a CI cleanup only. It does **not** delete the v1.0.0 migration draft, legacy Shu Dao score, legacy authoring code, or other archived research assets. Those may remain useful for historical reference or a separately invoked migration exercise, but they no longer gate the normal research-branch CI workflow.
+
+### Commit and validation status
+
+- Workflow update commit: `b66bbba2bb7dd43bcb90a7f9b45512730166b8bd`.
+- The workflow change is committed to `research/three-layer-agi`.
+- The push-triggered CI run must complete before claiming the revised workflow passes. No new CI result is claimed in this record.
+- `master` is not modified by this change.
