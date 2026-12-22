@@ -356,10 +356,10 @@ def main(argv: list[str] | None = None) -> int:
     score, coverage = compose_score(request, allow_proposed=not args.approved_only)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    if args.coverage_report:
-        args.coverage_report.parent.mkdir(parents=True, exist_ok=True)
-        args.coverage_report.write_text(json.dumps(coverage, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {args.output}; knowledge candidates={coverage['candidate_count']}, unmatched glyphs={len(coverage['unmatched_glyphs'])}")
+    analysis_path = args.coverage_report or args.output.with_name(args.output.stem + ".analysis.json")
+    analysis_path.parent.mkdir(parents=True, exist_ok=True)
+    analysis_path.write_text(json.dumps(coverage, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {args.output}; analysis plan={analysis_path}; pending analysis tasks={coverage['analysis_plan']['task_count']}")
     return 0
 
 
