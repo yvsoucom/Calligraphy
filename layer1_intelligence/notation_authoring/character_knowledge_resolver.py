@@ -104,9 +104,10 @@ def _load_exact_glyph_records(
 
 def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, Any]:
     from layer2_notation.notation_system.validation.taxonomy_loader import (
-        load_all_domain_taxonomies,
+        load_all_domain_taxonomies, load_taxonomy_manifest,
     )
 
+    manifest = load_taxonomy_manifest()
     domains = load_all_domain_taxonomies()
     work_index = {
         item.get("id"): item
@@ -258,9 +259,15 @@ def resolve_character_knowledge(
         for path, record in sequence_matches:
             errors = _validate_sequence(record, taxonomy)
             source_id = str(record.get("source_id") or "")
+            source_meta = _source_metadata(knowledge_root, source_id) if source_id else {}
             glyph_row["source_records"].append({
                 "path": str(path.relative_to(repo_root)) if path.is_relative_to(repo_root) else str(path),
                 "source_id": source_id,
+                "source_title": source_meta.get("title"),
+                "source_url": source_meta.get("url"),
+                "source_publisher": source_meta.get("publisher"),
+                "source_standard": source_meta.get("standard"),
+                "source_limitations": source_meta.get("limitations"),
                 "source_locator": record.get("source_locator"),
                 "character_form": record.get("character_form"),
                 "jurisdiction": record.get("jurisdiction"),
@@ -302,6 +309,7 @@ def resolve_character_knowledge(
                 })
                 added_provenance.add(provenance_id)
 
+            added_for_glyph = False
             for page in score.get("work", {}).get("pages", []):
                 for line in page.get("lines", []):
                     for character in line.get("characters", []):
@@ -351,7 +359,8 @@ def resolve_character_knowledge(
                             "source_refs": [source_id],
                             "strokes": strokes,
                         }
-            glyph_row["stroke_plan_added"] = True
+                        added_for_glyph = True
+            glyph_row["stroke_plan_added"] = added_for_glyph
             glyph_row["knowledge_status"] = (
                 "partial_source_sequence"
                 if record.get("full_stroke_subtype_status") != "complete"
