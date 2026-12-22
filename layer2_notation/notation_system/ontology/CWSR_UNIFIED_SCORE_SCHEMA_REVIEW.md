@@ -1,6 +1,8 @@
+> Historical review of the pre-v1.2.1 design. Do not use the schema paths or migration state below as current implementation guidance. The active schema is `schemas/cwsr-score-v1.2.1.schema.json`.
+
 # CWSR Unified Score Schema Review
 
-**Status:** Architecture recommendation; implementation not yet migrated  
+**Status:** Historical architecture review; superseded by the implemented CWSR v1.2.1 contract. Retained for design history.  
 **Target branch:** `research/three-layer-agi`
 
 ## Purpose
