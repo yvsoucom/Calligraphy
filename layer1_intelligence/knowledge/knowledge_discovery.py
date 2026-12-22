@@ -8,6 +8,7 @@ Search hits are candidates, never verified knowledge.
 from __future__ import annotations
 
 from datetime import datetime, timezone
+import hashlib
 from typing import Any, Callable, Iterable
 from urllib.parse import urlparse
 
@@ -331,8 +332,10 @@ def execute_web_discovery(
                 "source_title": source.title,
                 "retrieval_status": "retrieved_unreviewed",
                 "content_type": "public_html_or_text",
-                "text_excerpt": body[:12000],
-                "text_truncated": len(body) > 12000,
+                "text_excerpt": " ".join(body.split()[:20]),
+                "text_word_count": len(body.split()),
+                "text_sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
+                "text_truncated": len(body.split()) > 20,
                 "review_status": "needs_claim_level_review",
                 "warning": "Retrieved text is unreviewed source material, not an accepted factual claim.",
             })
