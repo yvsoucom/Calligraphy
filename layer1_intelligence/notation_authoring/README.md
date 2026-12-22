@@ -23,20 +23,20 @@ Superseded or example-specific authoring utilities have been moved to `legacy/` 
 - `legacy/score_authoring.py` — Wang Xizhi 快雪時晴帖 authoring in the historical Shu Dao JSON format.
 - `legacy/rawscoregen.py` and `legacy/raw_score_gen/` — preliminary image-extraction/orchestration workflow. Extracted candidates are not validated notation or historically authoritative transcription.
 
-Do not use these modules for new work. New CWSR v1.2.0 documents must use `general_cwsr_composer.py`.
+Do not use these modules for new work. New CWSR v1.2.1 documents must use `general_cwsr_composer.py`.
 
 ## Historical and current human-readable notation rendering
 
 Notation-document renderers belong to Layer 1 because they produce human-readable representations of authored notation, not physical calligraphy. The rendering implementations are organized under `rendering/`:
 
-The PDF renderer now supports three distinct input generations: archived pre-v1.0.0 scores, forward-only v1.0.0 instances, and canonical CWSR v1.2.0 instances. The v1.2.0 path compiles the `work.pages[].lines[].characters[]` hierarchy and resolves concept glyphs from the manifest-loaded domain taxonomies.
+The PDF renderer now supports three distinct input generations: archived pre-v1.0.0 scores, forward-only v1.0.0 instances, and canonical CWSR v1.2.1 instances. The v1.2.1 path compiles the `work.pages[].lines[].characters[]` hierarchy and resolves concept glyphs from the manifest-loaded domain taxonomies.
 
-- `rendering/pdf/cwsr_score_renderer.py` dispatches v1.2.0 instances to `rendering/pdf/cwsr_score_renderer_v1_2.py` and v1.0.0 instances to `rendering/pdf/cwsr_score_renderer_v1.py`. Both current paths resolve optional glyphs from taxonomy concepts and do not load the retired standalone symbol registry.
+- `rendering/pdf/cwsr_score_renderer.py` dispatches v1.2.1 instances to `rendering/pdf/cwsr_score_renderer_v1_2.py` and v1.0.0 instances to `rendering/pdf/cwsr_score_renderer_v1.py`. Both current paths resolve optional glyphs from taxonomy concepts and do not load the retired standalone symbol registry.
 - The original renderer path remains available for archived pre-v1.0.0 scores; that legacy path is not the v1 notation contract.
 - `rendering/svg/symbol_score_renderer.py` renders the legacy symbolic-score layout to SVG and can optionally export PDF, PNG, or JPG.
 - `score_symbol.py` also contains a score-specific PDF authoring layout for its own CWSR draft format.
 
-The canonical JSON notation instance remains authoritative. Store a generated PDF/SVG counterpart with its Layer-2 notation instance, preserving the source score ID/version and renderer provenance. The v1.2.0 PDF has page overview, multi-character line score, one-character-per-row detail, and a taxonomy-concept key. Example commands from the repository root:
+The canonical JSON notation instance remains authoritative. Store a generated PDF/SVG counterpart with its Layer-2 notation instance, preserving the source score ID/version and renderer provenance. The v1.2.1 PDF has page overview, multi-character line score, one-character-per-row detail, and a taxonomy-concept key. Example commands from the repository root:
 
 ```bash
 python -m layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer \
@@ -58,9 +58,9 @@ The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Whe
 - Every authored Layer-2 instance should preserve source traceability in its provenance metadata: stable source ID, source role, Layer-1 relative path or public URL, rights/license, retrieval date, and checksum when available. Do not use machine-specific absolute paths.
 
 
-## CWSR v1.2.0 Li Bai scenario fixtures
+## CWSR v1.2.1 Li Bai scenario fixtures
 
-- `libai_jingyesi_v12_scenarios.py` is a **poem-specific regression fixture generator**, not the general-purpose authoring engine. Its poem text, lineation, Kaishu selection, three scenarios, concept IDs and annotations are deliberately hard-coded to exercise the v1.2.0 schema and semantic validator.
+- `libai_jingyesi_v12_scenarios.py` is a **poem-specific regression fixture generator**, not the general-purpose authoring engine. Its poem text, lineation, Kaishu selection, three scenarios, concept IDs and annotations are deliberately hard-coded to exercise the v1.2.1 schema and semantic validator.
 - It generates three examples:
   1. `01_quiet_studio.json` — sequence-first, with sparse rhythm/performance annotations.
   2. `02_rhythm_authored.json` — relative duration, grouping, accents, pauses and cadence; no compulsory clock or BPM.
@@ -71,15 +71,15 @@ The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Whe
 
 - These fixtures remain useful regression examples. Do not extend this file into a collection of poem-specific production generators. New user works should be authored through the implemented `general_cwsr_composer.py` entry point.
 
-## General-purpose CWSR v1.2.0 composer — implemented
+## General-purpose CWSR v1.2.1 composer — implemented
 
 The required authoring system is a reusable notation composer, analogous to a musician composing a score from an idea and musical knowledge. Its inputs include user text/work content, script, optional style/calligrapher/exemplar, composition preferences, optional rhythm/performance intentions, and source/evidence constraints.
 
-The general pipeline must parse the user's text, resolve script and style independently, retrieve applicable Layer-1 knowledge, compose the most detailed knowledge-supported WORK/RHYTHM/PERFORMANCE notation, preserve provenance and uncertainty, validate against the manifest-pinned CWSR v1.2.0 contract, and serialize the canonical Layer-2 instance.
+The general pipeline must parse the user's text, resolve script and style independently, retrieve applicable Layer-1 knowledge, compose the most detailed knowledge-supported WORK/RHYTHM/PERFORMANCE notation, preserve provenance and uncertainty, validate against the manifest-pinned CWSR v1.2.1 contract, and serialize the canonical Layer-2 instance.
 
 The same engine must handle different texts, scripts and styles without editing its source code. If character or stroke knowledge is missing, it must report the gap or leave that level unresolved rather than inventing a sequence or physical execution. Layer 3 remains responsible for implementation-specific geometry and realization.
 
-**Implemented entry point:** general_cwsr_composer.py is the reusable CWSR v1.2.0 authoring pipeline. It accepts arbitrary user text, a script profile, optional style/exemplar, composition preferences, and optional explicitly authored RHYTHM/PERFORMANCE objects. It preserves supplied line breaks and punctuation, creates work/page/line/character nodes, pins loaded taxonomy versions, validates the result against both the JSON Schema and semantic contract, and writes canonical JSON plus an optional knowledge-coverage report.
+**Implemented entry point:** general_cwsr_composer.py is the reusable CWSR v1.2.1 authoring pipeline. It accepts arbitrary user text, a script profile, optional style/exemplar, composition preferences, and optional explicitly authored RHYTHM/PERFORMANCE objects. It preserves supplied line breaks and punctuation, creates work/page/line/character nodes, pins loaded taxonomy versions, validates the result against both the JSON Schema and semantic contract, and writes canonical JSON plus an optional knowledge-coverage report.
 
 Run from the repository root:
 
@@ -96,6 +96,6 @@ The request JSON uses AuthoringRequest fields. For example:
       "composition": {"orientation": "vertical", "density": "open"}
     }
 
-Knowledge retrieval is conservative: the selected script's institutional reference-catalog entries and matching style/exemplar references are reported as contextual evidence; matching character records are reported as review candidates, not automatically treated as verified facts. The first implementation deliberately emits character-level scores and does not synthesize stroke sequences or geometry from ambiguous records. A human-reviewed knowledge resolver is still required before stroke plans can be emitted. Script and style are separate inputs; style/exemplar intent is preserved in work information attributes. RHYTHM/PERFORMANCE can be supplied as explicit canonical v1.2.0 objects and are not inferred from text. The three Li Bai examples now call this common composer for their shared text structure and remain scenario-specific regression fixtures.
+Knowledge retrieval is conservative: the selected script's institutional reference-catalog entries and matching style/exemplar references are reported as contextual evidence; matching character records are reported as review candidates, not automatically treated as verified facts. The first implementation deliberately emits character-level scores and does not synthesize stroke sequences or geometry from ambiguous records. A human-reviewed knowledge resolver is still required before stroke plans can be emitted. Script and style are separate inputs; style/exemplar intent is preserved in work information attributes. RHYTHM/PERFORMANCE can be supplied as explicit canonical v1.2.1 objects and are not inferred from text. The three Li Bai examples now call this common composer for their shared text structure and remain scenario-specific regression fixtures.
 
 Tests are in tests/test_general_cwsr_composer.py. Superseded authoring utilities are preserved under [legacy/](legacy/README.md), outside the active authoring path. See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for design, boundaries and remaining work.
