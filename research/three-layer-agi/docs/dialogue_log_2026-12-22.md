@@ -222,3 +222,9 @@ The composer still needs a claim-extraction/reasoning review stage and a control
 ### Query batching refinement — 2026-12-23
 
 Search generation now batches related gaps by hierarchy scope and CWSR domain. It aggregates distinct line/character summaries into a single query and retains all target task IDs. This avoids issuing a separate external request for each character while preserving evidence-to-task traceability. Tests cover multiple glyphs in one grouped query.
+
+### Evidence completeness and branch-safety check — 2026-12-23
+
+Added an explicit `coverage_complete` gate. Reviewed evidence with `coverage_complete=false` is retained as partial evidence and cannot close a task/domain gap; framework-only records remain context. The initial Smithsonian and National Palace Museum records are marked partial, since object metadata alone does not complete whole-artwork WORK analysis.
+
+The external research JSON is stored on `research/three-layer-agi`. Verified the `master` ref remains at baseline SHA `d1e8c283ad1093292acd5e8233282d528b81b682`; all intended project changes are on the research branch.
