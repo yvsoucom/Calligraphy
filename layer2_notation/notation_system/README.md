@@ -14,9 +14,18 @@ A concept owns its canonical domain-qualified ID and optional embedded symbol ob
 
 The modular draft taxonomy contains 119 WORK, 37 RHYTHM and 31 PERFORMANCE concepts. All remain PROPOSED; this packaging update does not imply expert approval or completion of score migration.
 
-## Legacy production path
+## CWSR score schema versions
 
-The older notation.json, taxonomy/taxonomy.json and taxonomy/symbols.json resources remain in the legacy production path pending coordinated migration of scores, schemas, authoring, renderers, validators and consumers. They are intentionally not deleted by the taxonomy packaging update.
+- `schemas/cwsr-score-v1.2.0.schema.json` is the current forward-only hierarchical score contract. Its semantic checks are implemented in `validation/score_semantic_validator.py`.
+- `schemas/cwsr-domain-taxonomy.schema.json` remains active for the modular taxonomy.
+- `schemas/cwsr-character-notation-record.schema.json` remains a separate active character-record contract; it is not the whole-work score schema.
+- Superseded CWSR score/performance/character-composition schemas are archived under `schemas/legacy/`. They are historical references only and are not active validation targets.
+
+The legacy directory contains the former `cwsr-score.schema.json`, score v1.0.0 and v1.1.0, performance-example schemas 0.2.0 and 0.3.0, and the standalone character-composition schema v1.0. These files were moved without changing their contents. New score instances must target v1.2.0; do not add compatibility aliases or runtime legacy-ID resolution.
+
+## Legacy taxonomy and production resources
+
+The older `notation.json`, `taxonomy/taxonomy.json` and `taxonomy/symbols.json` resources remain in the legacy production path pending coordinated migration of scores, authoring, renderers, validators and consumers. They are intentionally not deleted by the taxonomy packaging update.
 
 ## Character notation records
 
