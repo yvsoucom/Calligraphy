@@ -4,7 +4,7 @@
 """Tests for the provisional Xingshu/Lanting Xu taxonomy."""
 import copy
 import unittest
-from layer2_notation.notation_system.validation.xingshu_taxonomy import validate, _load, STROKES, COMPONENTS
+from layer2_notation.notation_system.validation.xingshu_taxonomy import validate, _load, STROKES, COMPONENTS, CHARACTERS
 
 class XingshuTaxonomyTests(unittest.TestCase):
     def test_catalogues_are_structurally_valid(self):
