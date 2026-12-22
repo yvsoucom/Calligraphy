@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-domain-taxonomy.schema.json",
+  "title": "CWSR Domain Taxonomy",
+  "type": "object",
+  "required": [
+    "taxonomy_system",
+    "taxonomy_version",
+    "status",
+    "domain",
+    "domain_definition",
+    "scope_axis",
+    "concepts",
+    "governance"
+  ],
+  "properties": {
+    "taxonomy_system": {
+      "const": "CWSR"
+    },
+    "taxonomy_version": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "PROPOSED",
+        "PROVISIONAL",
+        "ACTIVE"
+      ]
+    },
+    "notation_version": {
+      "type": "string"
+    },
+    "domain": {
+      "enum": [
+        "WORK",
+        "RHYTHM",
+        "PERFORMANCE"
+      ]
+    },
+    "domain_definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scope_axis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "level",
+          "name_zh",
+          "scope"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "stroke",
+              "character",
+              "line",
+              "page",
+              "whole_work"
+            ]
+          },
+          "level": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          },
+          "name_zh": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "script_profiles": {
+      "type": "object"
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/concept"
+      },
+      "uniqueItems": true
+    },
+    "governance": {
+      "type": "object",
+      "required": [
+        "concept_owns_optional_symbol",
+        "standalone_symbol_registry",
+        "legacy_aliases",
+        "runtime_legacy_id_resolution",
+        "migration_policy",
+        "evidence_policy"
+      ],
+      "properties": {
+        "concept_owns_optional_symbol": {
+          "const": true
+        },
+        "standalone_symbol_registry": {
+          "const": false
+        },
+        "legacy_aliases": {
+          "const": false
+        },
+        "runtime_legacy_id_resolution": {
+          "const": false
+        },
+        "migration_policy": {
+          "type": "string"
+        },
+        "evidence_policy": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "concept": {
+      "type": "object",
+      "required": [
+        "id",
+        "domain",
+        "family",
+        "name",
+        "definition",
+        "scope",
+        "status",
+        "evidence",
+        "relations"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^cwsr\\.(work|rhythm|performance)\\.[a-z0-9_.]+$"
+        },
+        "domain": {
+          "enum": [
+            "WORK",
+            "RHYTHM",
+            "PERFORMANCE"
+          ]
+        },
+        "family": {
+          "type": "string"
+        },
+        "name": {
+          "type": "object",
+          "required": [
+            "zh",
+            "en"
+          ],
+          "properties": {
+            "zh": {
+              "type": "string"
+            },
+            "en": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "definition": {
+          "type": "object",
+          "required": [
+            "en",
+            "zh"
+          ],
+          "properties": {
+            "en": {
+              "type": "string"
+            },
+            "zh": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "stroke",
+              "character",
+              "line",
+              "page",
+              "whole_work"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "status": {
+          "enum": [
+            "PROPOSED",
+            "SOURCE_SUPPORTED",
+            "EXPERT_REVIEWED",
+            "VALIDATED",
+            "REJECTED"
+          ]
+        },
+        "evidence": {
+          "type": "object"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "symbol": {
+          "type": "object",
+          "required": [
+            "glyph"
+          ],
+          "properties": {
+            "glyph": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rendering": {
+              "type": "string"
+            },
+            "meaning_zh": {
+              "type": "string"
+            },
+            "meaning_en": {
+              "type": "string"
+            },
+            "parameters": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
