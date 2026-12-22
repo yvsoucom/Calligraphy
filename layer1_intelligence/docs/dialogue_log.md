@@ -4155,3 +4155,54 @@ Keep the CWSR v1.2.1 serialized score compliant. Internal traversal metadata may
 This is an architecture clarification saved to the dialogue log. It does not claim that recursive composition has already been implemented or tested. The next implementation review must inspect the existing composer and task planner before deciding whether to refactor the current construction into a recursive node composer or introduce a recursive orchestration layer around existing node builders.
 
 All work remains on `research/three-layer-agi`; leave `master` untouched.
+
+
+## 2026-12-23 — Implement Generic Recursive CWSR Composition
+
+**Record type:** Implementation and regression-test record  \\
+**Branch:** \`research/three-layer-agi\`  \\
+**Schema:** CWSR v1.2.1
+
+### Implemented
+
+The general composer now builds the canonical WORK hierarchy through a generic recursive node composer rather than directly constructing one fixed page with nested loops.
+
+- Added a reusable typed-node recursive composition helper. It composes a node, recursively composes its children in source order, and records deterministic enter/return events with node type, stable ID, parent ID and depth.
+- Refactored the work skeleton builder to compose \`whole_work → page → line → character\` through that helper. It is independent of poem title, text, script and example-specific fixtures.
+- Added explicit multi-page partitioning through \`composition.page_line_counts\`. For example, \`[2, 3]\` partitions five existing source lines into two pages. Counts must be positive integers and sum exactly to the parsed source-line count. The composer does not reflow, trim, rewrite or infer line breaks.
+- Existing single-page requests remain compatible when no page partition is supplied.
+- Line IDs and line indexes remain globally deterministic across pages; character IDs remain occurrence-specific. Explicit line relations continue to use global 1-based line indexes.
+- Updated scenario authoring to visit lines across all pages, not only page 1.
+- After exact-glyph knowledge resolution, the recursive hierarchy trace includes only stroke-plan nodes that actually exist. Unsupported stroke details remain absent; no geometry, subtype, pressure, trajectory or gesture is invented.
+- The execution report now includes the recursive depth-first enter/return trace, page line counts, node count and whether optional stroke branches were present. This metadata remains outside the CWSR v1.2.1 score object.
+- Human-readable request files may specify \`composition.page_line_counts: 2,3\`; JSON requests may supply the corresponding integer array.
+
+### Regression coverage added
+
+Added \`tests/test_recursive_general_cwsr_composer.py\` with tests for:
+
+1. Arbitrary non-example text and exact source-text/punctuation/blank-line preservation across multiple pages.
+2. Deterministic depth-first page → line → character order, including return from one page before entering the next.
+3. Rejection of page partitions that do not cover every source line or contain invalid counts.
+4. Inclusion of optional stroke nodes in the recursive trace only when exact-glyph knowledge resolution actually created a stroke plan.
+
+The composer continues to use the active CWSR v1.2.1 schema and semantic validation after composition. WORK/RHYTHM/PERFORMANCE task planning and reviewed-evidence execution remain separate; this change does not claim that the previously identified review-to-execution integration is complete.
+
+### Validation and commits
+
+Implementation commits on this branch:
+
+- \`6214b5955df89d631a8e3c5b9e27b7b1f6ebe62d\` — recursive WORK tree composition and explicit page partitioning.
+- \`07eab378f5c47696e5bd662aa8ed923cfd310d4f\` — final hierarchy trace including optional stroke branches and text-request parsing.
+- \`db041af15acad7631327fd925654dcaa53f44c59\` — recursive composer regression tests.
+- \`a4210a3e7bbeef5a18f7bd216a761659128cf54c\` — corrected expected depth-first trace, including empty source lines.
+- \`b473e48987149f05acd068d05fe8cb738e459f08\` — cleanup of recursive score assembly.
+
+GitHub Actions run \`51180941074\` was started for the implementation commit and was still in progress at the time of this entry; no pass/fail result is claimed here. An earlier run was cancelled after a subsequent push superseded it. Final test status must be read from the latest completed run.
+
+### Boundaries
+
+- All changes are on \`research/three-layer-agi\`; \`master\` was not modified.
+- Page splitting is explicit and deterministic; automatic layout optimization is not introduced.
+- Recursive composition constructs the structural hierarchy. The analysis planner still creates pending WORK/RHYTHM/PERFORMANCE tasks; it does not yet execute all reviewed knowledge/research findings into a fully completed notation instance.
+- PERFORMANCE remains a parallel score/event domain rather than being forced into the WORK child tree.
