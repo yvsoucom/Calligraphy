@@ -7,6 +7,7 @@ from layer1_intelligence.knowledge.knowledge_discovery import (
     build_web_search_queries,
     classify_unresolved_gap,
     collect_web_candidates,
+    execute_web_discovery,
 )
 
 
@@ -99,6 +100,37 @@ class TestKnowledgeDiscovery(unittest.TestCase):
             gap, reason="conflicting_sources")["gap_status"])
         self.assertEqual("blocked_by_rights", classify_unresolved_gap(
             gap, reason="rights_restricted")["gap_status"])
+
+
+    def test_same_scope_domain_queries_are_grouped_without_losing_task_targets(self):
+        gaps = [
+            {"task_id": "t1", "scope": "character", "node_id": "c1", "domain": "WORK"},
+            {"task_id": "t2", "scope": "character", "node_id": "c2", "domain": "WORK"},
+        ]
+        queries = build_web_search_queries(gaps, title="静夜思", script_profile="kaishu")
+        self.assertEqual(1, len(queries))
+        self.assertEqual(["t1", "t2"], queries[0]["target_task_ids"])
+
+    def test_execute_web_discovery_reuses_provider_and_reader_contracts(self):
+        from layer1_intelligence.notation_system_develop.research_models import SourceRecord
+
+        class Provider:
+            def search(self, query):
+                return [SourceRecord(title="Museum record", uri="https://museum.example/item",
+                                     publisher="Museum", evidence_scope="Catalogue entry")]
+
+        class Reader:
+            def read(self, source):
+                return "Public catalogue text describing a calligraphy work."
+
+        requests = [{"task_id": "t1", "target_task_ids": ["t1"], "scope": "work",
+                     "node_id": "work-1", "domain": "WORK", "query": "calligraphy catalogue"}]
+        result = execute_web_discovery(requests, provider=Provider(), reader=Reader(), read_limit=1)
+        self.assertEqual(1, result["candidate_count"])
+        self.assertEqual(1, result["inspected_source_count"])
+        self.assertEqual("retrieved_unreviewed", result["inspected_sources"][0]["retrieval_status"])
+        self.assertEqual("discovered_unreviewed", result["candidates"][0]["review_status"])
+        self.assertIn("not an accepted factual claim", result["inspected_sources"][0]["warning"])
 
 
 if __name__ == "__main__":
