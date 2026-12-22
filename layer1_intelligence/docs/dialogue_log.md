@@ -1864,3 +1864,36 @@ The three domains remain valid as a general CWSR architecture, but they are not 
 - Do not add temporal or physical-action fields to a static score merely to make it appear complete.
 - No taxonomy, score instance, schema, renderer, tests or runtime files were changed by this discussion-only record.
 - All updates target `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Shared Scope Levels Across WORK, RHYTHM and PERFORMANCE
+
+**Record type:** Cross-domain architecture clarification; schema review pending  
+**Branch:** `research/three-layer-agi`
+
+### User question
+The user observed that stroke, character, line and page can each have rhythm and performance information, and asked whether these categories should therefore belong to PERFORMANCE notation.
+
+### Clarification and decision
+Keep the existing three-domain architecture. **Stroke, character, line, page and whole work are shared scope levels, not categories owned by PERFORMANCE.** They identify the level or target to which a notation statement applies. Each domain may describe a different facet at the same scope:
+
+- **WORK:** the written artifact and its observable/static properties at that scope.
+- **RHYTHM:** temporal properties and relations at that scope, when applicable.
+- **PERFORMANCE:** actions, events and process properties associated with that scope, when applicable.
+
+For example, a stroke may have a WORK description of its visible shape, a RHYTHM description of its duration or temporal relation, and a PERFORMANCE description of the brush action. Equivalent cross-domain annotation is possible at character, line, page and whole-work scopes.
+
+### Modeling rules
+- Do not move the shared structural hierarchy or scope categories into PERFORMANCE.
+- Do not create three duplicated work hierarchies. Keep one canonical work structure and let RHYTHM/PERFORMANCE records refer to its work elements or scope targets.
+- Domain ownership is determined by semantic meaning, not by the scope level. A stroke-shaped visual property belongs to WORK; a temporal property belongs to RHYTHM; an embodied action/event belongs to PERFORMANCE.
+- Cross-domain references associate distinct facets with the same scope; they do not make the concepts identical.
+- Rhythm and performance annotations are optional. Do not require every stroke, character, line or page to have a rhythm or performance record when no such information is present or relevant.
+- Preserve epistemic status and provenance: authored intention, observed/documented event, inference and Layer-3 realization must remain distinguishable.
+
+### Status and boundaries
+- This clarifies the conceptual model; it does not change the decision that WORK alone can be sufficient for static image rendering.
+- It does not imply that every score must populate all three domains.
+- No taxonomy, schema, score instance, renderer, tests or runtime files were changed by this discussion-only record.
+- A future schema audit should confirm that shared scope references can be expressed without duplicating the canonical work hierarchy.
+- All updates target `research/three-layer-agi`; `master` remains untouched.
