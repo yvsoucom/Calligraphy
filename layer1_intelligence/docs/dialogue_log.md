@@ -4335,3 +4335,15 @@ This is a CI cleanup only. It does **not** delete the v1.0.0 migration draft, le
 - **Implementation commit:** 35c91d9e068d81e35ab0d34db4d568396b7611bd.
 - **Validation status:** Renderer implementation is committed, but CI for this new PDF layout has not yet completed. Do not treat the earlier passing CI as validation of this new renderer change. The next step is to run/inspect the full workflow, then review the generated PDF artifact visually.
 - **Branch discipline:** Changes remain on research/three-layer-agi; master is unchanged by this PDF layout work.
+
+## 2026-12-23 — Correction: One Recursive PDF View, Not Multiple Views
+
+- **User correction:** The PDF must not present work, page, line, and character as separate views/sections. It must be one integrated recursive view.
+- **Canonical display traversal:** `whole_work → page → line → character sequence`, then repeat `line → character sequence` for each next line, then repeat the page subtree for each next page. In shorthand: WORK; PAGE 1; LINE 1; its one-row character sequence; LINE 2; its one-row character sequence; ...; PAGE 2; LINE 1; its character sequence; and so on.
+- **Row rules:** Work and page scopes may have multiple metadata/annotation rows. Each line has one principal line row. Immediately beneath it, its characters appear in one horizontal row with one column per character occurrence. Character detail annotations, if present, remain immediately associated with that character sequence before the next line.
+- **Rhythm notation:** Explicit inter-character elapsed/rest relations appear in connector gaps between character columns. Explicit inter-line relations appear between the corresponding line subtrees. No duration is inferred from layout or adjacency.
+- **Pagination:** PDF physical page breaks are continuations of this same recursive view, not new semantic views. Preserve depth-first order and source order across page breaks. Long character sequences may use continuation bands only when physical width requires it.
+- **Implementation correction:** Replaced the previous four-section presentation with a single depth-first hierarchical traversal in `layer1_intelligence/notation_authoring/rendering/pdf/cwsr_score_renderer_v1_2_1.py`.
+- **Implementation commit:** 416fa122a6b0e9b3dc55ef780dbbc37ece1359bb.
+- **Validation:** New renderer CI and generated-PDF visual inspection remain pending; prior CI success validates only the earlier baseline, not this correction.
+- **Branch:** `research/three-layer-agi`; `master` unchanged.
