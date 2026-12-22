@@ -7,6 +7,7 @@ resolution.
 from __future__ import annotations
 
 import json
+import re
 import unittest
 from pathlib import Path
 
@@ -14,6 +15,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TAXONOMY_DIR = ROOT / "layer2_notation" / "notation_system" / "taxonomy"
 SCHEMA_DIR = ROOT / "layer2_notation" / "notation_system" / "schemas"
+
+def iter_notation_symbol_arrays(value):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            if key == "notation_symbols" and isinstance(child, list):
+                yield child
+            yield from iter_notation_symbol_arrays(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from iter_notation_symbol_arrays(child)
+
 
 DOMAIN_FILES = {
     "WORK": TAXONOMY_DIR / "work_taxonomy.json",
@@ -87,3 +99,35 @@ class TestCWSRDomainTaxonomies(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestLiBaiV1MigrationDraft(unittest.TestCase):
+    def test_candidate_uses_domain_qualified_concepts_only(self) -> None:
+        path = ROOT / "layer2_notation" / "notation_instance" / "instances" / "libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json"
+        score = json.loads(path.read_text(encoding="utf-8"))
+        allowed = re.compile(r"^cwsr\\.(work|rhythm|performance)\\.[a-z0-9]+(?:[._][a-z0-9]+)*$")
+        for symbols in iter_notation_symbol_arrays(score):
+            for symbol_id in symbols:
+                self.assertRegex(symbol_id, allowed.pattern)
+
+    def test_candidate_preserves_unresolved_review_and_typed_stroke_status(self) -> None:
+        path = ROOT / "layer2_notation" / "notation_instance" / "instances" / "libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json"
+        score = json.loads(path.read_text(encoding="utf-8"))
+        review = score["migration_review"]["unresolved_legacy_annotations"]
+        unverified = next(item for item in review if item["legacy_id"] == "unverified")
+        self.assertEqual(len(unverified["stroke_ids"]), 111)
+        self.assertEqual(len(score["systems"]), 4)
+        for line in score["systems"]:
+            for character in line["characters"]:
+                self.assertNotIn("stroke_events", character)
+                for stroke in character["stroke_plan"]["stroke_events"]:
+                    if stroke.get("sequence_verification_status") == "cross_checked":
+                        self.assertEqual(stroke["stroke_subtype_status"], "pending")
+                        self.assertEqual(stroke["verification_status"], "primary_feature_transcribed")
+
+    def test_v1_hierarchy_references_domain_taxonomies_not_symbol_registry(self) -> None:
+        path = SCHEMA_DIR / "cwsr-score-v1.0.0.schema.json"
+        schema = json.loads(path.read_text(encoding="utf-8"))
+        representation = schema["properties"]["performance_hierarchy"]["properties"]["symbolic_representation"]
+        self.assertIn("domain_taxonomies", representation["required"])
+        self.assertNotIn("registry", representation["required"])
