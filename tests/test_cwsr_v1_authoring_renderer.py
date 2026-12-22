@@ -8,6 +8,7 @@ from pathlib import Path
 
 from layer1_intelligence.notation_authoring.cwsr_instance_authoring import (
     author_instance,
+    build_score_instance,
     load_json,
     validate_score_instance,
 )
@@ -64,6 +65,28 @@ class CWSRV1AuthoringRendererTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "schema validation failed|Unknown CWSR concept ID"):
             validate_score_instance(damaged)
 
+
+
+    def test_builder_creates_only_structural_defaults_and_typed_unknowns(self):
+        draft = {
+            "score_id": "minimal-cwsr-test",
+            "score_version": "1.0.0-draft",
+            "work": {"title": "测试作品", "text": "永"},
+            "systems": [{
+                "text": "永",
+                "characters": [{"glyph": "永"}],
+            }],
+        }
+        score = build_score_instance(draft)
+        report = validate_score_instance(score)
+        character = score["systems"][0]["characters"][0]
+        self.assertEqual(report["schema_version"], "1.0.0")
+        self.assertEqual(character["rhythm"]["status"], "unspecified")
+        self.assertEqual(character["performance"]["status"], "unspecified")
+        self.assertEqual(character["stroke_plan"]["transcription_status"], "not_transcribed")
+        self.assertEqual(character["stroke_plan"]["stroke_events"], [])
+        self.assertNotIn("geometry", character["stroke_plan"])
+        self.assertNotIn("symbol_legend", score)
 
     def test_authoring_handoff_preserves_authored_and_unresolved_content(self):
         with tempfile.TemporaryDirectory() as directory:
