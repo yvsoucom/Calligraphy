@@ -1,0 +1,429 @@
+{
+  "taxonomy_system": "CWSR",
+  "taxonomy_version": "0.1.0-draft",
+  "status": "PROPOSED",
+  "notation_version": "0.2.0",
+  "domain": "PERFORMANCE",
+  "domain_definition": "Concepts describing embodied actions, gesture, pressure intention and expressive performance. These concepts do not imply calibrated physical measurements.",
+  "scope_axis": [
+    {
+      "id": "stroke",
+      "level": 1,
+      "name_zh": "笔画",
+      "scope": [
+        "stroke family",
+        "script-specific form",
+        "brush entry",
+        "path intention",
+        "turning",
+        "ending",
+        "connection"
+      ]
+    },
+    {
+      "id": "character",
+      "level": 2,
+      "name_zh": "字法",
+      "scope": [
+        "stroke or component order",
+        "component topology",
+        "proportion",
+        "balance",
+        "spacing",
+        "enclosure",
+        "character rhythm"
+      ]
+    },
+    {
+      "id": "line",
+      "level": 3,
+      "name_zh": "行气",
+      "scope": [
+        "character sequence",
+        "inter-character relation",
+        "continuity",
+        "spacing",
+        "size and orientation variation",
+        "line rhythm"
+      ]
+    },
+    {
+      "id": "page",
+      "level": 4,
+      "name_zh": "章法",
+      "scope": [
+        "line arrangement",
+        "columns",
+        "margins",
+        "density",
+        "blank space",
+        "visual movement",
+        "page balance"
+      ]
+    },
+    {
+      "id": "whole_work",
+      "level": 5,
+      "name_zh": "全篇章法",
+      "scope": [
+        "overall organization",
+        "opening",
+        "development",
+        "climax",
+        "resolution",
+        "inscription",
+        "signature",
+        "seals",
+        "work-wide coherence"
+      ]
+    }
+  ],
+  "script_profiles": {
+    "status": "PROVISIONAL_SOURCE_SUPPORTED",
+    "directory": "scripts/",
+    "source_register": "sources.json",
+    "profile_files": {
+      "kaishu": "scripts/kaishu.json",
+      "xingshu": "scripts/xingshu.json",
+      "caoshu": "scripts/caoshu.json",
+      "lishu": "scripts/lishu.json",
+      "zhuanshu": "scripts/zhuanshu.json"
+    },
+    "description": "Initial source-backed qualitative profiles of script-specific stroke realization and execution tendencies. These are not exhaustive stroke dictionaries or universal rules."
+  },
+  "concepts": [
+    {
+      "id": "cwsr.performance.brush_gesture",
+      "domain": "PERFORMANCE",
+      "family": "brush_gesture",
+      "name": {
+        "zh": "笔势",
+        "en": "Brush gesture"
+      },
+      "definition": {
+        "en": "Gesture/movement intention, not geometry.",
+        "zh": "笔势；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "〰",
+        "rendering": "inline",
+        "meaning_zh": "笔势",
+        "meaning_en": "gesture or movement intention; interpret by category and token id"
+      }
+    },
+    {
+      "id": "cwsr.performance.brush_turn",
+      "domain": "PERFORMANCE",
+      "family": "brush_turn",
+      "name": {
+        "zh": "转锋",
+        "en": "Brush turn"
+      },
+      "definition": {
+        "en": "Brush redirection action.",
+        "zh": "转锋；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "↻",
+        "rendering": "inline",
+        "meaning_zh": "转锋",
+        "meaning_en": "turning or redirecting brush movement"
+      }
+    },
+    {
+      "id": "cwsr.performance.dynamic_f",
+      "domain": "PERFORMANCE",
+      "family": "dynamic_f",
+      "name": {
+        "zh": "强",
+        "en": "Strong dynamic"
+      },
+      "definition": {
+        "en": "Qualitative dynamic level.",
+        "zh": "强；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "f",
+        "rendering": "inline",
+        "meaning_zh": "强",
+        "meaning_en": "strong dynamic"
+      }
+    },
+    {
+      "id": "cwsr.performance.dynamic_mf",
+      "domain": "PERFORMANCE",
+      "family": "dynamic_mf",
+      "name": {
+        "zh": "中强",
+        "en": "Moderately strong dynamic"
+      },
+      "definition": {
+        "en": "Qualitative dynamic level.",
+        "zh": "中强；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "mf",
+        "rendering": "inline",
+        "meaning_zh": "中强",
+        "meaning_en": "moderately strong dynamic"
+      }
+    },
+    {
+      "id": "cwsr.performance.dynamic_mp",
+      "domain": "PERFORMANCE",
+      "family": "dynamic_mp",
+      "name": {
+        "zh": "中弱",
+        "en": "Moderately soft dynamic"
+      },
+      "definition": {
+        "en": "Qualitative dynamic level.",
+        "zh": "中弱；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "mp",
+        "rendering": "inline",
+        "meaning_zh": "中弱",
+        "meaning_en": "moderately soft dynamic"
+      }
+    },
+    {
+      "id": "cwsr.performance.dynamic_p",
+      "domain": "PERFORMANCE",
+      "family": "dynamic_p",
+      "name": {
+        "zh": "弱",
+        "en": "Soft dynamic"
+      },
+      "definition": {
+        "en": "Qualitative authored/observed dynamic level; not measured sound volume or brush force.",
+        "zh": "弱；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "p",
+        "rendering": "inline",
+        "meaning_zh": "弱",
+        "meaning_en": "soft dynamic"
+      }
+    },
+    {
+      "id": "cwsr.performance.expression_peak",
+      "domain": "PERFORMANCE",
+      "family": "expression_peak",
+      "name": {
+        "zh": "表现峰值",
+        "en": "Expressive peak"
+      },
+      "definition": {
+        "en": "Expressive performance emphasis; distinguish a purely compositional focal point.",
+        "zh": "表现峰值；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "✦",
+        "rendering": "inline",
+        "meaning_zh": "表现峰值",
+        "meaning_en": "local expressive peak or emphasis"
+      }
+    },
+    {
+      "id": "cwsr.performance.focus",
+      "domain": "PERFORMANCE",
+      "family": "focus",
+      "name": {
+        "zh": "表现重点",
+        "en": "Expressive focus"
+      },
+      "definition": {
+        "en": "Candidate for expressive performance emphasis; narrow definition.",
+        "zh": "表现重点；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "◎",
+        "rendering": "inline",
+        "meaning_zh": "表现重点",
+        "meaning_en": "expressive focus"
+      }
+    },
+    {
+      "id": "cwsr.performance.lift",
+      "domain": "PERFORMANCE",
+      "family": "lift",
+      "name": {
+        "zh": "提笔",
+        "en": "Brush lift"
+      },
+      "definition": {
+        "en": "Brush/tool action or intended gesture.",
+        "zh": "提笔；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "↑",
+        "rendering": "inline",
+        "meaning_zh": "提笔或释放",
+        "meaning_en": "lift or release"
+      }
+    },
+    {
+      "id": "cwsr.performance.press",
+      "domain": "PERFORMANCE",
+      "family": "press",
+      "name": {
+        "zh": "按压意图",
+        "en": "Pressure intention"
+      },
+      "definition": {
+        "en": "Pressure intention; not calibrated force.",
+        "zh": "按压意图；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "↓",
+        "rendering": "inline",
+        "meaning_zh": "按压意图",
+        "meaning_en": "press or increase pressure intention"
+      }
+    }
+  ],
+  "governance": {
+    "concept_owns_optional_symbol": true,
+    "standalone_symbol_registry": false,
+    "legacy_aliases": false,
+    "runtime_legacy_id_resolution": false,
+    "migration_policy": "Forward-only direct replacement; old IDs are not accepted after migration.",
+    "evidence_policy": {
+      "statuses": [
+        "PROPOSED",
+        "SOURCE_SUPPORTED",
+        "EXPERT_REVIEWED",
+        "VALIDATED",
+        "REJECTED"
+      ],
+      "required_for_script_variant": [
+        "variant_id",
+        "script",
+        "definition",
+        "source_or_expert",
+        "provenance",
+        "review_status"
+      ],
+      "rule": "Do not promote an editorial or inferred category to a historical or authoritative fact without supporting evidence and review."
+    },
+    "note": "This domain taxonomy is a draft target structure. PROPOSED concepts and embedded glyphs are not approved production semantics until reviewed."
+  }
+}
