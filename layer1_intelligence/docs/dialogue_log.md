@@ -2625,3 +2625,40 @@ These failures concern the existing script-specific research catalogues and thei
 - No local test execution was necessary for this result; the actual GitHub Actions run and logs were inspected.
 - No code changes were made in response to the five failures during this diagnostic step.
 
+
+
+## 2026-12-22 — Prioritize Authoring-Instance and PDF Renderer Migration to Modular CWSR
+
+**User decision/question:** Before auditing the five legacy script-catalogue CI failures, should the authoring-instance code and PDF-generation code be migrated for consistency with the new CWSR schema and modular taxonomies, and should this discussion be saved?
+
+**Agreed priority:** Yes. The coordinated Layer-1 authoring / Layer-2 instance / human-score PDF migration is the next priority. It should precede unrelated cleanup of the five existing script-catalogue test failures, because the modular taxonomy structure is not fully adopted while production authoring and rendering still depend on the old score/taxonomy/symbol conventions.
+
+### Current branch state inspected
+- Branch: `research/three-layer-agi`
+- Head at time of this review: `f9885f03302209ac0b906e86a95e2afa032536ea`
+- The head is a GitHub Actions bot commit titled "Add generated CWSR human score PDFs [skip ci]", parent `badb39ee78d90c847d5e7f24c48678f83ae3787d`. This is newer than the previously recorded head and must be used as the migration base.
+- `tools/render_cwsr_score.py` is now a backward-compatible entry point importing the canonical Layer-1 renderer from `layer1_intelligence/notation_authoring/rendering/pdf/cwsr_score_renderer.py`.
+- The canonical renderer currently still loads `layer2_notation/notation_system/taxonomy/symbols.json` through `SYMBOL_REGISTRY` / `_symbol_registry()`, and retains legacy symbol-ID mappings. This is a concrete migration dependency to remove or replace in accordance with the normative concept-owned optional `symbol` design. The target design has no standalone canonical symbol registry.
+- The renderer currently accepts legacy `systems[]`, `lines[]`, and `pages[].lines[]` layouts. This compatibility behavior must be audited against the new CWSR 1.0.0 schema rather than assumed to be correct.
+- The immutable Li Bai v0.8.0 baseline remains at `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.8.0.json`.
+- The existing v1.0.0 migration draft remains at `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json`, with status `MIGRATION_DRAFT_PENDING_REVIEW_AND_VALIDATION`. It already declares CWSR schema 1.0.0 and domain taxonomy versions, but must be checked against the current schema, manifests, and actual renderer behavior before promotion.
+- The modular taxonomy layout and loader are present under `layer2_notation/notation_system/taxonomy/`; the domain manifest structure is already committed. The five script profiles are under WORK.
+
+### Migration sequence
+1. Inventory and audit authoring-instance generation, score schemas, taxonomy loader, symbol lookup, PDF rendering, compatibility wrappers, generated artifacts and tests. Trace actual call paths before changing files.
+2. Migrate the authoring code to emit the current CWSR 1.0.0 score contract and resolve concepts through the manifest-loaded WORK, RHYTHM and PERFORMANCE taxonomies. Keep concept IDs domain-qualified and stable. Preserve the five scripts as WORK profiles.
+3. Migrate PDF rendering to consume the same validated machine-readable instance. Resolve glyphs only from each referenced concept's optional embedded `symbol` object. Do not add a new standalone registry, aliases, or parallel symbol tables. Remove legacy symbol-registry dependencies only after all callers and tests have been migrated.
+4. Verify machine/PDF consistency: whole-work/page/line/character/stroke ordering and identity, concept references, displayed symbols, timing/performance lanes, explicit gaps, and uncertainty/review annotations. Missing information must remain visibly unspecified or review-gated; no semantic or historical evidence may be invented.
+5. Update tests, fixtures, documentation and generated human-score PDFs in a coordinated change. Preserve compatibility wrappers only where needed and document their deprecation/role.
+6. Run GitHub Actions and inspect the actual run/logs. Distinguish code changes, static inspection, generated artifacts, and passing tests accurately.
+
+### Architectural boundaries and preservation
+- Layer 1 authors notation instances and renders human-readable/symbolic notation PDFs.
+- Layer 2 stores canonical notation instances and their schema-governed data.
+- Layer 3 interprets Layer-2 notation, compiles execution details and generates actual calligraphy outputs; PDF score rendering is not Layer-3 calligraphy rendering.
+- Keep Li Bai v0.8.0 immutable. Treat v1.0.0 as a migration candidate until schema validation, rendering consistency checks and human review pass.
+- Preserve all unresolved evidence and uncertainty. Do not silently reinterpret old fields or infer missing calligraphy facts.
+- Keep all changes on `research/three-layer-agi`; `master` remains untouched.
+- The five pre-existing script-catalogue CI failures remain a separate audit task; do not weaken tests or change expected counts merely to obtain a green run.
+
+**Status:** This entry records the agreed next priority and an initial source inspection. No authoring or renderer code was changed in this discussion. The migration has not yet been implemented or validated.
