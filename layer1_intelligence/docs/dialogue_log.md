@@ -3384,3 +3384,22 @@ The user identified the next milestone as a claim-level knowledge extraction and
 
 ### Status and constraints
 This is an initial implementation slice, not a completed autonomous knowledge pipeline. The reasoning/extraction backend remains injected; factual claims are not fabricated when it is absent. Exact source references are enforced at the claim data-model boundary, but the current reader still needs richer structural locators. All changes target `research/three-layer-agi`; `master` remains untouched.
+
+
+### Follow-up implementation — orchestration wiring
+
+After the initial documentation/test slice, the claim pipeline was connected to the existing research entry points:
+
+- `NotationResearchAgent` now reuses the single synthesis response's `claims` array, validates every claim through `ClaimLevelKnowledgeAgent`, checks that every evidence source ID belongs to a source inspected in the current run, and optionally submits pending claims to `ClaimReviewQueue`.
+- `NotationSystemAgent` now configures the persistent queue at `layer1_intelligence/notation_system_develop/research_data/claim_review.jsonl` by default and returns the extracted claims in its research result.
+- The default synthesizer still emits an empty claims list and `NEEDS_REVIEW`; without an injected reasoning backend no claims are fabricated.
+- Added `tests/test_claim_research_integration.py` for the end-to-end research-agent claim submission path and the no-backend conservative behavior.
+- Updated the subsystem README and claim-agent design document to reflect the actual integration status.
+
+Follow-up commits:
+- `7f8761d9687814e98bd2f2f16fd43c951c37a38c` — integrate extraction and source-ID validation into `NotationResearchAgent`.
+- `490e24cde8c7d3334b788f0c8dafd25a3b2cb0e3` — expose claim review queue and claim results through `NotationSystemAgent`.
+- `acf041c678356131a6ee25256e93a03c278892bf` — add research integration tests.
+- `f7b4f84fbfcfbb77ebfcae8266ebb9efeed5bf5f` and `d10f2b96d17fb1cbf8f31c1655eea3117fdf765d` — update subsystem status and agent design documentation.
+
+The claim extraction/review queue path is now wired, but the contradiction comparator is not yet orchestrated, page/paragraph location quality still depends on the reader/backend, and accepted-corpus promotion still requires an explicit caller/reviewer workflow. No test execution or CI pass is claimed. All work remains on `research/three-layer-agi`; `master` is untouched.
