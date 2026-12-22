@@ -215,30 +215,6 @@ def build_rhythm_authored() -> dict[str, Any]:
         "Relative durations, grouping, accents, pauses, and cadence are explicitly authored without a compulsory clock.",
     )
     work = score["work"]
-    # Events at narrower semantic scopes are attached to those exact score nodes.
-    first_line = work["pages"][0]["lines"][0]
-    first_line["performance"] = {
-        "events": [
-            _event(
-                "performance-body-movement",
-                PERFORMANCE_IDS["line_gesture"],
-                2,
-                ["line-1"],
-                "Optional embodied repositioning and coordinated movement during writing; no trajectory or measured kinematics is asserted.",
-            )
-        ]
-    }
-    first_line["characters"][0]["performance"] = {
-        "events": [
-            _event(
-                "performance-brush-handling",
-                PERFORMANCE_IDS["character_gesture"],
-                3,
-                [_character_id(1, 1)],
-                "Brush handling is represented as a semantic performance intention; grip, force, orientation, and exact technique remain unspecified.",
-            )
-        ]
-    }
     work["rhythm"] = {
         "annotations": [
             _annotation(
@@ -290,17 +266,6 @@ def build_rhythm_authored() -> dict[str, Any]:
                 )
             ]
         }
-    work["performance"] = {
-        "events": [
-            _event(
-                "rhythm-score-authorship",
-                PERFORMANCE_IDS["work_expression"],
-                1,
-                ["work-jingyesi"],
-                "This scenario specifies temporal notation only; physical execution remains unspecified.",
-            )
-        ]
-    }
     return score
 
 
@@ -312,6 +277,30 @@ def build_full_performance() -> dict[str, Any]:
         "A complete illustrative performance event sequence with optional preparation, embodied movement, brush handling, writing, and presentation.",
     )
     work = score["work"]
+    # Events at narrower semantic scopes are attached to those exact score nodes.
+    first_line = work["pages"][0]["lines"][0]
+    first_line["performance"] = {
+        "events": [
+            _event(
+                "performance-body-movement",
+                PERFORMANCE_IDS["line_gesture"],
+                2,
+                ["line-1"],
+                "Optional embodied repositioning and coordinated movement during writing; no trajectory or measured kinematics is asserted.",
+            )
+        ]
+    }
+    first_line["characters"][0]["performance"] = {
+        "events": [
+            _event(
+                "performance-brush-handling",
+                PERFORMANCE_IDS["character_gesture"],
+                3,
+                [_character_id(1, 1)],
+                "Brush handling is represented as a semantic performance intention; grip, force, orientation, and exact technique remain unspecified.",
+            )
+        ]
+    }
     work["performance"] = {
         "events": [
             _event(
