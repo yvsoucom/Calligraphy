@@ -1783,3 +1783,15 @@ All 16 occurrences are on `gap_after` objects where rhythm, performance, spacing
 - Architecture specification: `daf690ab78549cedbed5ac9cec3cfcebe12c0b2a`
 
 No production score was rewritten. The Li Bai v0.8.0 source score, old registry, old score schema and runtime consumers remain unchanged. The new schema and taxonomy files remain forward-only drafts. No backward-compatibility layer was introduced; `master` remains untouched.
+
+
+## 2026-12-22 — Li Bai v1.0.0 forward-only migration candidate
+
+- Created a separate draft candidate at `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json`; the source v0.8.0 score remains unchanged.
+- Migrated all context-supported legacy notation IDs to domain-qualified CWSR concept IDs, including the four line-level `continuity` occurrences to RHYTHM; whole-work `continuity` remains explicitly unresolved.
+- Removed legacy structural markers (`stroke_event`, page/character/line delimiters) from symbol arrays because the corresponding typed hierarchy/event records carry that structure. Removed redundant `unspecified` markers while retaining the explicit typed status values.
+- Removed the duplicate character-level `stroke_events` arrays; the authoritative `stroke_plan.stroke_events` records remain. Converted the 42 canonical combined verification strings into `verification_status=primary_feature_transcribed`, `sequence_verification_status=cross_checked`, and `stroke_subtype_status=pending`.
+- Preserved 111 legacy `unverified` stroke annotations as an explicit migration-review ledger with stroke IDs. No assumption was made that these mean exemplar-specific realization; this remains unresolved.
+- Updated score schema version and taxonomy version pins. Updated the v1.0 score schema's hierarchy representation to reference the three domain taxonomies rather than a standalone symbol registry.
+- Candidate status is `MIGRATION_DRAFT_PENDING_REVIEW_AND_VALIDATION`. No production consumers or source score were changed. This is not yet a claim of schema-valid or renderer-valid migration.
+- Initial transformation counts: {"mapped":{"visual_flow":4,"continuity":4,"short_pause":8,"dynamic_mp":6,"cadence":3,"components":8,"accent":8,"semi_surrounding":1,"sustain":12,"left_right":5,"single_component":4,"top_bottom":7,"dynamic_p":12,"dynamic_mf":6,"section_boundary":1},"removed":{"unspecified":16,"stroke_event":153,"unverified":111,"sequence_cross_checked":42,"stroke_subtype_pending":42,"continuity":1},"typed":{"sequence":42,"subtype":42},"unresolved":85}. Taxonomy versions: {}.
