@@ -110,6 +110,29 @@ class TrustedSourceRegistryTests(unittest.TestCase):
             self.assertEqual(backend.seen_profile["registry_status"], "verified")
             self.assertEqual(result["source_assessments"][0]["registry_profile_version"], 1)
 
+    def test_registry_category_must_match_review_assessment(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            registry = TrustedSourceRegistry(str(Path(tmp) / "registry.jsonl"))
+            registry.record(profile())
+            class MisclassifiedBackend(Backend):
+                def review_claim(self, claim_data, sources):
+                    self.seen_profile = sources[0].get("trusted_source_registry")
+                    result = super().review_claim(claim_data, sources)
+                    result["source_assessments"][0]["category"] = "university"
+                    return result
+            result = AgentClaimReviewAgent(
+                MisclassifiedBackend(), source_registry=registry
+            ).review(claim(), [{
+                "source_id": "museum-record-1",
+                "uri": "https://museum.example/object/123",
+                "text": "Height: 32 cm",
+            }])
+            self.assertEqual(result["decision"], "deferred")
+            self.assertEqual(
+                result["source_assessments"][0]["registry_status"],
+                "category_mismatch",
+            )
+
     def test_unregistered_source_cannot_use_high_trust_gate(self):
         with tempfile.TemporaryDirectory() as tmp:
             registry = TrustedSourceRegistry(str(Path(tmp) / "registry.jsonl"))
