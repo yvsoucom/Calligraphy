@@ -77,6 +77,9 @@ class KnowledgeClaim:
     review_status: str = "pending"
     reviewer: str = ""
     review_note: str = ""
+    review_method: str = ""
+    review_rationale: str = ""
+    source_assessments: List[Dict[str, Any]] = field(default_factory=list)
     claim_id: str = field(default_factory=lambda: str(uuid4()))
     created_at: str = field(default_factory=_now)
     accepted_at: str = ""
@@ -259,7 +262,7 @@ class ClaimReviewQueue:
             count += 1
         return count
 
-    def review(self, claim: KnowledgeClaim, status: str, reviewer: str, note: str = "") -> None:
+    def review(self, claim: KnowledgeClaim, status: str, reviewer: str, note: str = "",\n               review_method: str = "human", source_assessments: Optional[List[dict]] = None) -> None:
         if status not in REVIEW_STATUSES - {"pending"}:
             raise ValueError("review status must be a reviewer decision")
         if not reviewer.strip():
@@ -267,6 +270,9 @@ class ClaimReviewQueue:
         claim.review_status = status
         claim.reviewer = reviewer
         claim.review_note = note
+        claim.review_method = review_method
+        claim.review_rationale = note
+        claim.source_assessments = source_assessments or []
         if status == "accepted":
             claim.accepted_at = _now()
         claim.validate()
