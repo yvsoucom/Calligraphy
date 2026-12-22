@@ -3,7 +3,7 @@
 **Date:** 2026-12-23  
 **Repository:** `yvsoucom/Calligraphy`  
 **Branch:** `research/three-layer-agi`  
-**Status:** Implementation committed; CI verification pending.
+**Status:** Implementation committed; GitHub Actions verified successfully.
 
 ## 1. Architecture decision
 
@@ -81,7 +81,7 @@ The composer validates the resulting score against the CWSR v1.2.1 JSON Schema a
 - invocation of the existing Layer-1 research-agent contract for unresolved gaps;
 - no agent invocation when no character gaps remain.
 
-CI must confirm the tests before implementation is described as validated.
+GitHub Actions run [51177558113](https://github.com/yvsoucom/Calligraphy/actions/runs/51177558113) completed successfully on commit `46fdc681612335171fa8c3fa7d4db7f4db4769da`: 189 tests passed, 2 skipped. The workflow also completed CWSR v1.2.1 schema/semantic conformance, the three scenario generation steps, PDF compilation, migration-candidate validation and the complete unittest suite.
 
 ## 7. Remaining boundaries
 
