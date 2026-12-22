@@ -10,7 +10,6 @@ from __future__ import annotations
 from dataclasses import asdict
 import hashlib
 import json
-import os
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -41,8 +40,6 @@ SCRIPT_ALIASES = {
 }
 SEQUENCE_FILE = Path("sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json")
 SOURCE_REGISTRY_FILE = Path("sources/calligraphy/source_registry/sources.json")
-KAISHU_STROKE_REGISTRY = Path("..") / ".." / "layer2_notation" / "notation_system" / "taxonomy" / "kaishu_stroke_type_registry_v1.1.json"
-KAISHU_COMPONENT_REGISTRY = Path("..") / ".." / "layer2_notation" / "notation_system" / "taxonomy" / "kaishu_component_registry_v1.1.json"
 
 
 def _walk_dicts(value: Any) -> Iterable[dict[str, Any]]:
@@ -186,7 +183,20 @@ def _validate_sequence(record: dict[str, Any], taxonomy: dict[str, Any]) -> list
         errors.append("stroke_count must equal the lengths of sequence_codes and primary_feature_sequence")
     if names is not None and (not isinstance(names, list) or len(names) != len(features)):
         errors.append("primary_feature_names_zh must align with the primary feature sequence")
+    code_to_feature = {1: "heng", 2: "shu", 3: "pie", 4: "dian", 5: "zhe"}
     for index, feature in enumerate(features):
+        if isinstance(codes, list) and index < len(codes):
+            if code_to_feature.get(codes[index]) != feature:
+                errors.append(
+                    f"sequence code/feature mismatch at index {index + 1}: "
+                    f"{codes[index]!r} != {feature!r}"
+                )
+        if isinstance(names, list) and index < len(names):
+            if names[index] != PRIMARY_FEATURES.get(feature):
+                errors.append(
+                    f"Chinese primary-feature name mismatch at index {index + 1}: "
+                    f"{names[index]!r} != {PRIMARY_FEATURES.get(feature)!r}"
+                )
         if feature not in PRIMARY_FEATURES:
             errors.append(f"unsupported primary feature at index {index + 1}: {feature!r}")
             continue
@@ -326,6 +336,10 @@ def resolve_character_knowledge(
                                         "sequence_status": record.get("sequence_status"),
                                         "full_stroke_subtype_status": record.get("full_stroke_subtype_status"),
                                         "source_locator": record.get("source_locator"),
+                                        "unicode_codepoint": record.get("unicode_codepoint"),
+                                        "jurisdiction": record.get("jurisdiction"),
+                                        "character_form": record.get("character_form"),
+                                        "confidence": record.get("confidence"),
                                     },
                                     "source_refs": [source_id],
                                     "provenance_refs": [provenance_id],
