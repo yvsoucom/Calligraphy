@@ -128,16 +128,23 @@ class TrustedSourceDiscoveryTests(unittest.TestCase):
     def test_verified_proposal_requires_two_distinct_hosts(self):
         with tempfile.TemporaryDirectory() as tmp:
             agent, registry, candidate = self.build_agent(tmp, Verifier())
-            class SameHostVerifier(Verifier):
-                def assess_profile(self, candidate, inspected):
-                    result = super().assess_profile(candidate, inspected)
-                    for item in result["evidence"]:
-                        item["uri"] = "https://museum.example/publication"
-                        item["source_id"] = inspected[0]["source_id"]
-                        item["title"] = inspected[0]["title"]
-                        item["excerpt"] = "The Example Museum is a public museum."
-                    return result
-            agent.backend = SameHostVerifier()
+            class SameHostProvider:
+                def search(self, query):
+                    suffix = "about" if "official" in query else "publications"
+                    return [SourceRecord(
+                        title="Institution page" if suffix == "about" else "Publication record",
+                        uri=f"https://museum.example/{suffix}",
+                    )]
+            class CombinedReader:
+                def read(self, source):
+                    return (
+                        "The Example Museum is a public museum. "
+                        "Its collection catalogue documents object metadata. "
+                        "Publication record: Example Museum collection study. "
+                        "Author: A. Scholar. Journal record."
+                    )
+            agent.providers = [SameHostProvider()]
+            agent.reader = CombinedReader()
             with self.assertRaises(ValueError):
                 agent.discover(candidate, ["official museum", "publication"])
             self.assertIsNone(registry.latest("example-museum"))
