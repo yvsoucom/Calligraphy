@@ -145,3 +145,6 @@ The claim extraction path is wired into `NotationResearchAgent` and exposed thro
 ## Reusable trusted-source registry
 
 `trusted_source_registry.py` provides an append-only, versioned registry for source identity, official URLs/domains, declared expertise and bounded authority scopes, verification evidence, independence groups and review dates. It is consulted by the autonomous claim reviewer when configured through `NotationSystemAgent`. Registry identity verification is distinct from the review backend's claim-specific assessment of relevance, entailment and authority. Stale, ambiguous, provisional, retired or unregistered sources cannot qualify for the high-trust identity gate. The default JSONL registry is intentionally empty; no institution is pre-approved. See [CLAIM_LEVEL_KNOWLEDGE_AGENT.md](CLAIM_LEVEL_KNOWLEDGE_AGENT.md). Tests are added but not yet executed.
+
+
+The reviewer also rejects the registry identity gate when its source-category assessment conflicts with the matched profile. Profile categories are validated against the supported vocabulary.
