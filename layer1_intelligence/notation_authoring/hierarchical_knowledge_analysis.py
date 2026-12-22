@@ -139,7 +139,7 @@ def _build_glyph_evidence_index(knowledge_root: Path) -> dict[str, list[dict[str
             continue
         serialized = json.dumps(data, ensure_ascii=False)
         ref = _relative(path, knowledge_root)
-        for glyph in set(ch for ch in serialized if "\\u4e00" <= ch <= "\\u9fff"):
+        for glyph in set(ch for ch in serialized if "一" <= ch <= "鿿"):
             index.setdefault(glyph, []).append({
                 "source_ref": ref,
                 "match_reason": "glyph_string_match_requires_scope_review",
