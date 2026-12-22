@@ -95,12 +95,35 @@ def retrieve_knowledge(
     roots = [Path(p) if Path(p).is_absolute() else REPO_ROOT / p
              for p in request.knowledge_roots] or [root]
     candidates: list[dict[str, Any]] = []
+    script_references: list[dict[str, Any]] = []
+    style_references: list[dict[str, Any]] = []
     errors: list[str] = []
     glyphs = {ch for ch in request.text if not ch.isspace() and not ch in "，。！？；：、,.!?;:"}
     for base in roots:
         if not base.exists():
             errors.append(f"Knowledge location unavailable: {base}")
             continue
+        # The reference catalog is style/script-level evidence, not character transcription.
+        catalog_path = base / "script_reference_catalog.json"
+        if catalog_path.exists():
+            try:
+                catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+                script_data = catalog.get("scripts", {}).get(request.script_profile, {})
+                for item in script_data.get("reference_works", []):
+                    reference = {
+                        "title": item.get("title"),
+                        "artist": item.get("artist"),
+                        "institution": item.get("institution"),
+                        "url": item.get("url"),
+                        "evidence_scope": item.get("evidence_scope"),
+                        "validation_status": item.get("validation_status"),
+                        "knowledge_level": "script_or_style_reference",
+                    }
+                    script_references.append(reference)
+                    if request.style and isinstance(item.get("artist"), str) and request.style.casefold() in item["artist"].casefold():
+                        style_references.append(reference)
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                errors.append(f"Could not read script reference catalog: {catalog_path}")
         for path in sorted(base.rglob("*.json")):
             try:
                 data = json.loads(path.read_text(encoding="utf-8"))
@@ -131,11 +154,17 @@ def retrieve_knowledge(
                 })
     return {
         "candidate_count": len(candidates),
+        "script_reference_count": len(script_references),
+        "script_references": script_references,
+        "style_reference_count": len(style_references),
+        "style_references": style_references,
         "matched_glyphs": sorted({item["glyph"] for item in candidates}),
         "unmatched_glyphs": sorted(glyphs - {item["glyph"] for item in candidates}),
         "candidates": candidates,
         "warnings": errors + (["Retrieved records are review candidates; no stroke plan is imported automatically."]
-                              if candidates else ["No matching Layer-1 character records found; character-level score only."]),
+                              if candidates else ["No matching Layer-1 character records found; character-level score only."])
+                    + (["Script/style references support context only; they do not validate character-specific stroke order."]
+                       if script_references else ["No script-level reference catalog entry found for this profile."]),
     }
 
 
