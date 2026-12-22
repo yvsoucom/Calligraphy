@@ -9,6 +9,7 @@ backend may propose claims; all proposals remain pending agent review.
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 import json
+import re
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
 from uuid import uuid4
@@ -158,7 +159,7 @@ class SourceTrustAssessment:
 
 class ClaimReviewBackend:
     """Backend contract: review_claim(claim_dict) returns decision and source assessments."""
-    def review_claim(self, claim: dict) -> dict:
+    def review_claim(self, claim: dict, inspected_sources: List[dict]) -> dict:
         raise NotImplementedError
 
 
@@ -168,11 +169,21 @@ class AgentClaimReviewAgent:
         self.backend = backend
         self.reviewer_id = reviewer_id
 
-    def review(self, claim: KnowledgeClaim) -> dict:
+    def review(self, claim: KnowledgeClaim, inspected_sources: List[dict]) -> dict:
         claim.validate()
         if self.backend is None:
             raise RuntimeError("A claim-review backend is required for agent review")
-        raw = self.backend.review_claim(asdict(claim))
+        source_map = {item["source_id"]: item for item in inspected_sources}
+        for evidence in claim.evidence:
+            source = source_map.get(evidence.source_id)
+            if source is None:
+                raise ValueError("Claim evidence source was not inspected for review")
+            if source.get("uri") != evidence.source_uri:
+                raise ValueError("Evidence URI does not match inspected source")
+            normalize = lambda value: re.sub(r"\\s+", " ", value).strip()
+            if normalize(evidence.quote) not in normalize(source.get("text", "")):
+                raise ValueError("Exact evidence quotation cannot be located in inspected source text")
+        raw = self.backend.review_claim(asdict(claim), inspected_sources)
         if not isinstance(raw, dict):
             raise TypeError("Claim review backend must return an object")
         assessments = [SourceTrustAssessment(**item) for item in raw.get("source_assessments", [])]
