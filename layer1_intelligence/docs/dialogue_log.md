@@ -2204,3 +2204,51 @@ For each iteration, record: artifact versions and hashes; schema/test results; J
 This entry records the recovered project intent and the required evaluation sequence. It does not claim that a fresh evaluation was run in this turn, that every stroke annotation has expert verification, or that a new PDF was generated. The known v0.8.0 artifact names and prior counts are carried forward from the earlier project record and should be checked against the current branch files when implementation resumes.
 
 All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Regenerate the Li Bai Score Against the Extended CWSR Schema and Taxonomies
+
+**Record type:** Score-versioning and regeneration decision  
+**Branch:** `research/three-layer-agi`
+
+### User question and decision
+
+The user asked whether the original Li Bai 《静夜思》 machine score and its human-readable score should be regenerated using the newer extended CWSR schema and taxonomy developed since the earlier v0.8.0 score.
+
+**Decision: Yes.** The Li Bai example remains the first end-to-end proof-of-concept, but its next canonical instance must be authored or migrated against the current extended score schema and the coordinated domain taxonomies. The old v0.8.0 score/PDF are historical baseline artifacts, not the target for further feature additions.
+
+### Current repository state reviewed
+
+On this branch, the following relevant artifacts are present:
+
+- Current score schema: `layer2_notation/notation_system/schemas/cwsr-score-v1.0.0.schema.json`.
+- Character-record schema: `layer2_notation/notation_system/schemas/cwsr-character-notation-record.schema.json`.
+- Domain taxonomy schema: `layer2_notation/notation_system/schemas/cwsr-domain-taxonomy.schema.json`.
+- Shared taxonomy registries include `taxonomy.json`, `symbols.json`, and the domain-specific `work_taxonomy.json`, `rhythm_taxonomy.json`, and `performance_taxonomy.json`, alongside the expanded WORK stroke/component and five-script catalogues.
+- Existing Li Bai baseline: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.8.0.json` and its paired PDF.
+- An existing `libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json` already records a forward migration attempt. It is explicitly marked as a draft pending review and validation; it is not yet a production-approved replacement.
+
+### Regeneration policy
+
+1. Treat v0.8.0 JSON and PDF as immutable historical baseline artifacts. Do not silently overwrite or reinterpret them.
+2. Review the v1.0.0 schema, all three domain taxonomies, symbol registry and relevant Kaishu stroke/component registries as one coordinated contract. Confirm the exact schema and taxonomy versions/hashes used by the new instance.
+3. Audit the existing migration draft before using it. Preserve valid information and stable occurrence/stroke identities where semantically compatible, but do not mechanically carry forward ambiguous legacy labels or unsupported annotations.
+4. Resolve or explicitly retain as unresolved the migration draft's review gates, especially the aspect represented by legacy `unverified` markers and the ambiguous whole-work `continuity` cue. Do not guess a WORK/RHYTHM/PERFORMANCE ownership or replace an epistemic status without evidence.
+5. Keep the three domains distinct: WORK records the authored work and its structure; RHYTHM records temporal organization; PERFORMANCE records the performance event/intention/observation stream. A value may be omitted or typed as unknown/unspecified when the evidence does not support it.
+6. Preserve source provenance and epistemic distinctions for the poem text, character/component analyses, stroke families and stroke sequences. In particular, do not treat standard stroke-order references as proof of exemplar-specific calligraphic realization. The 20 occurrences remain separate even where glyphs repeat.
+7. Validate the regenerated machine score against JSON Schema and the character-record cross-field validator, then run semantic audits for taxonomy-ID resolution, event coverage, component membership/order, occurrence counts and provenance completeness.
+8. Only after the canonical JSON passes those checks, regenerate the human-readable PDF from that exact JSON. The PDF is a synchronized view, not a separately edited score.
+9. Cross-check JSON and PDF for identical occurrence/stroke coverage, IDs, sequence, domain cues and uncertainty labels. Record layout/readability review separately from semantic correctness.
+10. Retain the earlier four-line / 20-occurrence Li Bai scope as the initial test corpus unless an explicitly documented text-edition decision requires a change. Reconfirm the previously recorded 153 stroke-event count against the regenerated instance rather than assuming it remains correct.
+
+### Versioning and deliverables
+
+The intended next deliverables are a new versioned canonical machine score, its regenerated human PDF, a migration/validation report and a JSON-to-PDF consistency report. Do not label the migration draft as validated or release-ready until all checks and human/domain review gates are addressed. Keep the v0.8.0 baseline available for comparison.
+
+### Architectural significance
+
+This is not merely a format conversion. It tests whether the expanded schema and taxonomy can represent a real, bounded work consistently across machine and human views. The Li Bai example should therefore become the first conformance case for the extended CWSR contract before the project expands the same workflow to additional exemplars.
+
+### Status and boundaries
+
+This entry records the decision and migration policy only. No score JSON, PDF, schema, taxonomy, renderer or test was changed in this step; no new validation or PDF regeneration is claimed. All work remains on `research/three-layer-agi`; `master` remains untouched.
