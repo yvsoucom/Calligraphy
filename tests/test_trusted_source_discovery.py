@@ -7,7 +7,7 @@ from pathlib import Path
 from layer1_intelligence.notation_system_develop.research_models import SourceRecord
 from layer1_intelligence.notation_system_develop.trusted_source_registry import TrustedSourceRegistry
 from layer1_intelligence.notation_system_develop.trusted_source_discovery import (
-    ProfileProposalQueue, TrustedSourceDiscoveryAgent,
+    ProfileProposalQueue, TrustedSourceDiscoveryAgent, build_discovery_queries,
 )
 
 
@@ -78,6 +78,17 @@ class TrustedSourceDiscoveryTests(unittest.TestCase):
             "authority_scopes": ["its own collection records"],
         }
         return agent, registry, candidate
+
+    def test_candidate_generates_identity_and_publication_queries(self):
+        queries = build_discovery_queries({
+            "display_name": "Example Museum",
+            "category": "museum_library",
+            "expertise": ["collection cataloguing"],
+            "authority_scopes": ["its own collection records"],
+        })
+        self.assertTrue(any("official website" in query for query in queries))
+        self.assertTrue(any("publications catalogue" in query for query in queries))
+        self.assertTrue(any("collection catalogue" in query for query in queries))
 
     def test_verified_evidence_profile_is_registered(self):
         with tempfile.TemporaryDirectory() as tmp:
