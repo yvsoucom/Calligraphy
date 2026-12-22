@@ -2450,3 +2450,106 @@ The taxonomy README still contains historical/legacy passages describing `symbol
 ### Status and boundaries
 
 This entry records the organization principle and target direction only. No directories or files were moved, created or deleted; no taxonomy, schema, manifest, score, renderer or test was changed. A full repository tree audit and coordinated migration plan are still required before physical reorganization. No test or validation run is claimed. All changes are on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Domain Subdirectories and Modular Taxonomy JSON Files
+
+**Record type:** Refinement of Layer-2 physical file organization; target architecture update  
+**Branch:** `research/three-layer-agi`
+
+### User question
+
+The user asked whether WORK, RHYTHM and PERFORMANCE should each have their own subdirectory, and whether further subdirectories and multiple JSON files should be used when needed to prevent individual JSON files from becoming too large. The user requested that this discussion be saved.
+
+### Decision
+
+**Yes. Use one physical subdirectory for each CWSR domain, and allow each domain taxonomy to be divided into multiple manageable JSON files when scale or maintenance needs justify it.** This refines the earlier flat three-file layout recorded in “Physical Directory Hierarchy Versus Logical Taxonomy Hierarchy.”
+
+The earlier principle remains valid: do not create directories merely to mirror every logical category. The refinement is that domain boundaries are stable architectural boundaries and should be represented physically. Further family-level or subfamily-level directories are optional organizational tools, not mandatory taxonomy levels.
+
+### Proposed directory layout
+
+Illustrative target:
+
+```text
+layer2_notation/notation_system/
+  taxonomy/
+    README.md
+    taxonomy_manifest.json
+    shared/
+      scopes.json
+      common_rules.json
+    work/
+      manifest.json
+      core_concepts.json
+      stroke_forms.json
+      components.json
+      character_structure.json
+      line_composition.json
+      page_composition.json
+      whole_work.json
+      visible_ink_features.json
+      script_profiles/
+        kaishu.json
+        xingshu.json
+        caoshu.json
+        lishu.json
+        zhuanshu.json
+      exemplars/
+        ...
+    rhythm/
+      manifest.json
+      temporal_events.json
+      duration_and_intervals.json
+      pace_and_tempo.json
+      accentuation.json
+      pauses_and_suspension.json
+      grouping_and_continuity.json
+      cadence_and_release.json
+    performance/
+      manifest.json
+      session_and_phases.json
+      body_and_gesture.json
+      brush_actions.json
+      brush_orientation_and_pressure.json
+      tools_and_materials.json
+      ink_handling.json
+      expression.json
+      presentation_and_context.json
+    cross_domain/
+      relations.json
+  schemas/
+  grammars/
+  legends/
+  ontology/
+  migration/
+```
+
+This is a candidate organization, not a command to create every listed file or directory immediately. Start with the three domain directories and split only the domains whose actual contents justify it. Empty or speculative directories should not be created.
+
+### Rules for splitting JSON files
+
+1. A domain remains one logical canonical taxonomy even when its records are distributed across multiple files.
+2. Each concept record is stored once, in the file responsible for its primary semantic family. Its canonical domain-qualified ID remains stable and does not depend on its file path.
+3. Each concept continues to own its optional embedded `symbol` object. Splitting files does not create a separate symbol registry, symbol directory or duplicated glyph inventory.
+4. Each domain `manifest.json` declares all component files, their roles, schema/version, and the complete canonical concept set or an unambiguous way to derive it. The top-level `taxonomy_manifest.json` identifies the three domain manifests and shared resources.
+5. References between concepts use canonical IDs, not relative file paths. Cross-domain relations live in a shared relation resource and reference the canonical concept IDs.
+6. Shared scope definitions, evidence policies and common classification rules should not be copied into each domain file. Reference shared definitions through schema/manifest rules.
+7. Family-level files are a good default split when families are sufficiently independent and sizable. A family may receive its own subdirectory when it contains multiple substantial files, such as separate concept records, script-specific catalogues, exemplar annotations or supporting datasets.
+8. Do not split one small family into many tiny files. Avoid one-file-per-concept organization.
+9. Keep script profiles under WORK because the five scripts are WORK profiles, not peer CWSR domains. Their supporting exemplar datasets may be further grouped by script, work or source when that materially improves navigation.
+10. A loader/validator must load the complete manifest-defined domain set and check unique IDs, valid references, correct domain ownership, schema conformance, and absence of duplicate concept definitions. A partial file must not be mistaken for a complete taxonomy.
+
+### When to split
+
+Do not impose an arbitrary universal file-size limit. Split when one or more observable maintenance problems arise: a file is difficult to review, edit conflicts become frequent, independent families change at different rates, validation/loading becomes unwieldy, or a family has grown into a substantial independent catalogue. Keep files small enough for focused review and reliable version control, while avoiding excessive fragmentation.
+
+### Relationship to prior decisions
+
+This refinement supersedes only the earlier recommendation that the three domain taxonomies must each remain a single JSON file at the root of `taxonomy/`. It does **not** supersede the normative concept-owned-symbol decision in the ontology specification Section 12: concepts retain optional embedded symbols; no standalone symbol registry, parallel domain symbol registries, aliases or runtime legacy-ID resolver are introduced. The three domains remain WORK, RHYTHM and PERFORMANCE, and the five scripts remain WORK profiles.
+
+The current `notation-v1.0.0.json` manifest still points to the three flat draft files. It must be updated to the new domain manifests/part files only as part of a coordinated migration after the file inventory, schema, loader, validator, renderer and test consumers have been audited. Do not move or split the existing draft files by an isolated filesystem operation.
+
+### Status and boundaries
+
+This entry records the agreed target direction and proposed organization. No directories or JSON files were created, split, moved, deleted or rewritten. No schema, notation manifest, score, renderer, loader, validator or test was changed or run. The current draft files and legacy production files remain as they were pending coordinated migration. All work is on `research/three-layer-agi`; `master` remains untouched.
