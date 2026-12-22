@@ -4245,3 +4245,36 @@ Branch discovery returned \`master\` and a backup branch, but no branch named \`
 Workflow run \`51181564851\` (run 1269), testing branch commit \`7ed740234c64aa025f8276132444a019d1ffaaa6\`, completed with conclusion \`success\`. Every workflow step passed, including CWSR v1.2.1 schema and semantic conformance, scenario generation, PDF compilation, v1.0.0 migration validation, legacy Shu Dao PDF compilation, artifact handling, and the complete unittest suite. This is the passing CI gate for the recursive-composer code; the later \`8a758a36788a8d179dfa668edfd4a07b4e1fc7f9\` commit only appends this discussion record and does not alter implementation code.
 
 **Merge remains pending target clarification:** repository branch discovery found no \`main\` branch; \`master\` exists. Since the user explicitly named \`main\` and prior project direction preserved \`master\`, no PR or merge was made. Ask whether the intended target is \`master\` or whether a \`main\` branch should be established. Do not modify \`master\` without explicit confirmation.
+
+
+## 2026-12-23 — Merge Recursive CWSR Composer into master
+
+**Record type:** User-authorized integration and merge record  
+**Repository:** `yvsoucom/Calligraphy`  
+**Source branch:** `research/three-layer-agi`  
+**Target branch:** `master`
+
+### User authorization
+
+The user explicitly instructed: merge `research/three-layer-agi` into `master`, and save this discussion. This supersedes the earlier instruction to leave `master` untouched for this specific integration.
+
+### Pre-merge verification
+
+- Repository default branch is `master`; the requested target exists.
+- The PR head was `ebb6674496eaf583ae5f28410158e1d26e06e342`.
+- The PR's current-head GitHub Actions check `unit-tests` completed successfully: https://github.com/yvsoucom/Calligraphy/actions/runs/51181754632
+- The previously verified full workflow run `51181564851` also passed the CWSR v1.2.1 schema/semantic tests, scenario generation, PDF compilation, migration validation and full unittest suite.
+- The comparison showed the research branch was 1,146 commits ahead and 0 behind the then-current master base. The PR represented the accumulated research branch work, not only the latest recursive-composer commit; the user explicitly authorized merging the entire named branch.
+
+### Merge performed
+
+- Pull request: https://github.com/yvsoucom/Calligraphy/pull/3
+- Title: Merge recursive CWSR composer into master
+- Merge method: GitHub merge commit
+- Result: GitHub confirmed `merged: true`.
+- Merge commit: `0c27f6e8e1251a635fe316680c375b8e22bde19a`
+- Merge commit parents: target base `d1e8c283ad1093292acd5e8233282d528b81b682` and source head `ebb6674496eaf583ae5f28410158e1d26e06e342`.
+
+### Scope and follow-up
+
+The entire `research/three-layer-agi` branch was merged into `master` through PR #3. The source branch was not deleted. This record is appended on the research branch to preserve the project discussion and audit trail. The merge itself is complete; any post-merge verification or future development should use the resulting `master` head and should not assume that this merge completes the still-pending WORK/RHYTHM/PERFORMANCE reviewed-evidence execution integration.
