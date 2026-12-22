@@ -3738,3 +3738,28 @@ The user approved implementing automatic discovery of official institutional rec
 ### Validation status
 - The cumulative learning-subsystem CI run 51162547914 was still in progress when this phase was prepared.
 - A new CI run is required for this move; no test success is claimed yet.
+
+
+## 2026-12-23 — Relocate legacy symbolic score rendering
+
+**User request:** Continue the Layer-1 directory audit implementation and save this discussion.
+
+### Audit decision
+- `score_symbolic/draw_symbol.py` contains symbol-to-glyph/drawing helpers, and `generate_symbolic_score.py` produces a human-readable legacy PDF.
+- These are presentation/rendering responsibilities, not the notation-system research core and not physical calligraphy realization.
+- The renderer is used by the root legacy `cwsr.py` pipeline. Its output remains a human-readable score sheet; the canonical machine-readable notation instance remains authoritative.
+
+### Phase 5 change
+- Moved the implementation to `notation_authoring/rendering/pdf/legacy_symbolic/`.
+- Updated its internal draw-helper import and the root `cwsr.py` legacy pipeline to use the new location.
+- Kept the former `notation_system_develop/score_symbolic/` modules as compatibility re-exports.
+- Documented the historical renderer boundary and added an import-identity regression test.
+
+### Safeguards
+- The renderer's symbol mapping and output behavior were not redesigned.
+- It is explicitly not promoted as the canonical CWSR v1.2.1 renderer.
+- It does not produce actual brush geometry or Layer-3 calligraphy.
+- Current CWSR score-sheet renderers remain in Layer 1.
+
+### Validation status
+- The cumulative learning/knowledge CI runs were cancelled by workflow concurrency when later commits superseded their branch heads. The current branch CI run after this and subsequent migrations is the authoritative validation.
