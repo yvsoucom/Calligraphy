@@ -58,14 +58,14 @@ class TestCWSRDomainTaxonomies(unittest.TestCase):
 
 class TestLiBaiV1MigrationDraft(unittest.TestCase):
     def test_candidate_uses_domain_qualified_concepts_only(self):
-        path=ROOT/"layer2_notation"/"notation_instance"/"instances"/"libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json"
+        path=ROOT/"layer2_notation"/"notation_instance"/"legacy"/"obsolete_score_drafts"/"libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json"
         score=json.loads(path.read_text(encoding="utf-8"))
         allowed=re.compile(r"^cwsr\.(work|rhythm|performance)\.[a-z0-9]+(?:[._][a-z0-9]+)*$")
         for symbols in iter_notation_symbol_arrays(score):
             for sid in symbols: self.assertRegex(sid,allowed.pattern)
 
     def test_candidate_preserves_unresolved_review(self):
-        path=ROOT/"layer2_notation"/"notation_instance"/"instances"/"libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json"
+        path=ROOT/"layer2_notation"/"notation_instance"/"legacy"/"obsolete_score_drafts"/"libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json"
         score=json.loads(path.read_text(encoding="utf-8"))
         review=score["migration_review"]["unresolved_legacy_annotations"]
         unverified=next(x for x in review if x["legacy_id"]=="unverified")
