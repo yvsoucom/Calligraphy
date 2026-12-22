@@ -165,9 +165,11 @@ class ClaimReviewBackend:
 
 class AgentClaimReviewAgent:
     """Autonomous first-line reviewer; human review remains an escalation path."""
-    def __init__(self, backend, reviewer_id="claim-evidence-review-agent"):
+    def __init__(self, backend, reviewer_id="claim-evidence-review-agent",
+                 source_registry=None):
         self.backend = backend
         self.reviewer_id = reviewer_id
+        self.source_registry = source_registry
 
     def review(self, claim: KnowledgeClaim, inspected_sources: List[dict]) -> dict:
         claim.validate()
@@ -183,11 +185,31 @@ class AgentClaimReviewAgent:
             normalize = lambda value: re.sub(r"\s+", " ", value).strip()
             if normalize(evidence.quote) not in normalize(source.get("text", "")):
                 raise ValueError("Exact evidence quotation cannot be located in inspected source text")
-        raw = self.backend.review_claim(asdict(claim), inspected_sources)
+        review_sources = []
+        registry_matches = {}
+        for source in inspected_sources:
+            enriched = dict(source)
+            if self.source_registry is not None:
+                match = self.source_registry.resolve(source.get("uri", ""))
+                enriched["trusted_source_registry"] = match
+                registry_matches[source.get("source_id")] = match
+            review_sources.append(enriched)
+        raw = self.backend.review_claim(asdict(claim), review_sources)
         if not isinstance(raw, dict):
             raise TypeError("Claim review backend must return an object")
         assessments = [SourceTrustAssessment(**item) for item in raw.get("source_assessments", [])]
         for item in assessments:
+            if self.source_registry is not None:
+                match = registry_matches.get(item.source_id) or {
+                    "registry_status": "unmatched", "profile": None
+                }
+                profile = match.get("profile") or {}
+                item.registry_status = match.get("registry_status", "unmatched")
+                item.registry_profile_version = profile.get("profile_version")
+                # Registry establishes identity/provenance only. The backend
+                # must still assess whether its authority scope supports this claim.
+                if item.registry_status != "verified":
+                    item.verified_identity = False
             item.validate()
         expected = {item.source_id for item in claim.evidence}
         assessed = {item.source_id for item in assessments}
@@ -198,7 +220,11 @@ class AgentClaimReviewAgent:
             raise ValueError("unsupported agent review decision")
         # Conservative deterministic acceptance gate. One verified high-trust
         # source or two independent medium-trust sources are required.
-        high = any(x.trust_level == "high" and x.verified_identity for x in assessments)
+        high = any(
+            x.trust_level == "high" and x.verified_identity
+            and (self.source_registry is None or x.registry_status == "verified")
+            for x in assessments
+        )
         medium_groups = {
             x.independence_group for x in assessments
             if x.trust_level == "medium" and x.independence_group
