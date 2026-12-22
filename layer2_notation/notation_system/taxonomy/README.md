@@ -146,3 +146,17 @@ python -m unittest discover -s tests -p 'test_zhuanshu_taxonomy.py'
 ```
 
 All character studies remain unresolved until aligned to an exact witness image. Structural validator success is not expert or image validation.
+
+
+## Target architecture: three domain taxonomies and separate symbol registries
+
+CWSR is one notation system with three coordinated semantic domain modules: **WORK**, **RHYTHM**, and **PERFORMANCE**. They are not the five calligraphy scripts and are not three unrelated notation systems. The five scripts (楷书、行书、草书、隶书、篆书) are WORK script profiles. The five composition levels (stroke, character, line, page, whole work) remain a separate shared scope axis that can apply across domains.
+
+The target model separates two resources:
+
+- **Taxonomy:** domain → family → category → concept; describes meaning, classification, scope, evidence and relations.
+- **Symbols:** optional reusable notation tokens linked to taxonomy concepts; each symbol has one domain owner and a globally unique canonical ID. Not every concept requires a glyph. Score occurrences remain in notation instances.
+
+Target directory architecture, candidate family groups, cross-domain brush-action/visible-result links, existing-file dispositions and migration safeguards are documented in [`ontology/CWSR_LAYER2_THREE_DOMAIN_TAXONOMY_AND_SYMBOL_ARCHITECTURE.md`](../ontology/CWSR_LAYER2_THREE_DOMAIN_TAXONOMY_AND_SYMBOL_ARCHITECTURE.md).
+
+**Migration status:** The existing `taxonomy.json` v0.3.0 and `symbols.json` v0.4.0 remain unchanged. No catalogue files or IDs have been moved or rewritten yet. The next gate is a complete consumer/path/score-reference audit and explicit migration map; only then should production files be reorganized.
