@@ -3325,3 +3325,62 @@ The archive move changed the package depth for three scripts that calculate the 
 - Corrected the active notation-authoring README to describe the composer as implemented, not merely planned.
 
 The corrected workflow file is committed at `dc807864f6690f18d9e9090491d310a8d832048e`; the final README correction is `cb5f4aadb890e1630f67527cf370ec9c6c6cb406`. A workflow run for the corrected commits was not visible at the time of this final check. The earlier run #1004 began before the workflow path correction and is not treated as validation of the final archive state.
+
+
+## 2026-12-23 — Claim-Level Knowledge Extraction and Review Agent
+
+**Record type:** Agent architecture decision and initial implementation; orchestration integration and runtime validation pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user identified the next milestone as a claim-level knowledge extraction and review agent: read retrieved source pages; extract individual claims for WORK, RHYTHM and PERFORMANCE; attach exact source references and evidence locations; distinguish direct observations, scholarly interpretations and pedagogical principles; identify contradictions; submit claims for review; and promote accepted knowledge into the reusable Layer-1 corpus. The user asked to review the latest project discussion, continue implementation and save this discussion.
+
+### Latest project context reviewed
+- The active research subsystem already has provider-independent source discovery, bounded public HTML/plain-text reading, source/evidence records, JSONL evidence storage, a `NotationResearchAgent`, an injected reasoning backend and a conservative default synthesizer that returns `NEEDS_REVIEW` rather than manufacturing claims.
+- The 2026-12-22 decisions establish WORK, RHYTHM and PERFORMANCE as three coordinated peer notation domains. WORK is structural/spatial; RHYTHM is a shared temporal vocabulary; PERFORMANCE is the complete event/session structure. Intended rhythm and observed/realized performance timing must remain distinct.
+- Existing performance ontology and vocabulary remain drafts pending domain/practitioner review. The human-readable CWSR score remains hierarchical across stroke, character, line, page and whole-work scopes.
+- Existing research evidence recording is not yet equivalent to claim-level extraction: it currently records a generic source-retrieval evidence entry, while the synthesis backend contract has no enforced claim schema or claim-review queue.
+
+### Architecture decisions
+1. A claim has one primary domain: WORK, RHYTHM or PERFORMANCE.
+2. Claim class is separate from epistemic/review status:
+   - `direct_observation`
+   - `scholarly_interpretation`
+   - `pedagogical_principle`
+3. Each claim must have one or more evidence locations containing source ID, exact URI/title, exact quotation and a stable source locator (page, section, paragraph, line range or a truthful locator note) where available. Do not invent locators, quotes, licenses or source metadata.
+4. Extracted claims are always pending. Search snippets alone cannot support accepted knowledge.
+5. Contradiction candidates are classified as direct conflict, scope difference, historical change, terminology difference, methodological difference or apparent conflict. Differences in script, tradition, period, scope, prescription/observation and source method must be checked before calling something a contradiction.
+6. Human review decisions are accepted, rejected, revision requested or deferred. Acceptance requires reviewer identity and timestamp.
+7. Only explicitly accepted claims can be promoted into the reusable Layer-1 corpus. Promotion does not itself change Layer-2 canonical notation; a separate notation proposal, validation and adoption process remains necessary.
+8. Preserve rejected and conflicting claims and their provenance. Do not collapse disagreement into unsupported consensus.
+9. Layer-3 geometry, trajectories, pressure and generated physical execution are not historical evidence.
+
+### Initial implementation committed
+- Added `layer1_intelligence/notation_system_develop/claim_knowledge.py`:
+  - `EvidenceLocation`, `KnowledgeClaim`, and `ClaimRelation` typed records and validation.
+  - WORK/RHYTHM/PERFORMANCE domain constraints and the three claim classes.
+  - Backend-injected `ClaimLevelKnowledgeAgent`; no backend means no generated claims.
+  - Append-only `ClaimReviewQueue` for submission and review events.
+  - `AcceptedKnowledgeCorpus` that rejects anything not explicitly accepted.
+  - Optional injected contradiction comparator; no naive keyword-overlap contradiction assertion.
+- Added `tests/test_claim_knowledge.py` for evidence validation, pending status, domain constraints and the review/promotion gate.
+- Added `layer1_intelligence/notation_system_develop/CLAIM_LEVEL_KNOWLEDGE_AGENT.md` with the workflow, evidence rules, contradiction taxonomy, safeguards and open work.
+- Updated `layer1_intelligence/notation_system_develop/README.md` to describe the new component and accurately state its current integration/validation status.
+
+### Git commits
+- `bbfbbd7cbc5bdba5a6ccf883980e1f83d6a77823` — initial claim extraction/review primitives.
+- `4e04124f6da8af40339ff9648c0a3a64fe104331` — initial tests.
+- `cd48ee0eaf65ecd9437abb1aee4c160c6836ee93` — workflow design documentation.
+- README and this dialogue-log update are being committed as subsequent changes on this same branch.
+
+### Remaining work (not claimed complete)
+1. Wire claim extraction into `NotationResearchAgent` and `NotationSystemAgent` so a single research run returns source-linked claim candidates.
+2. Improve source readers to preserve page/paragraph/section boundaries; add PDF, image/IIIF and OCR-aware location handling.
+3. Persist contradiction relations and provide reviewer resolution workflow.
+4. Add claim deduplication, revision and supersession without deleting history.
+5. Define the canonical accepted-corpus schema and retrieval/index API, including careful migration from current evidence JSONL.
+6. Run the new and existing test suites in a checkout/CI. Test files being committed does not mean tests have passed.
+7. Add a human review interface and explicit controlled promotion operation.
+
+### Status and constraints
+This is an initial implementation slice, not a completed autonomous knowledge pipeline. The reasoning/extraction backend remains injected; factual claims are not fabricated when it is absent. Exact source references are enforced at the claim data-model boundary, but the current reader still needs richer structural locators. All changes target `research/three-layer-agi`; `master` remains untouched.
