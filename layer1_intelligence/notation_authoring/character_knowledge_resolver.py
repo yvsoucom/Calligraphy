@@ -129,6 +129,9 @@ def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, An
     if script_profile == "kaishu":
         registry_path = repo_root / "layer2_notation" / "notation_system" / "taxonomy" / "kaishu_stroke_type_registry_v1.1.json"
         registry = _read_json(registry_path) or {}
+        from layer2_notation.notation_system.validation.kaishu_taxonomy import (
+            validate_stroke_registry,
+        )
         script_registry = {
             "path": str(registry_path.relative_to(repo_root)),
             "script": registry.get("script"),
@@ -138,6 +141,7 @@ def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, An
                 item.get("name_zh") for item in registry.get("stroke_types", [])
                 if isinstance(item, dict) and item.get("name_zh")
             }),
+            "validation_errors": validate_stroke_registry(registry),
         }
     return {
         "taxonomy_manifest_version": manifest.get("taxonomy_manifest_version"),
@@ -156,8 +160,12 @@ def _load_component_registry(script_profile: str, repo_root: Path) -> dict[str, 
         return {"status": "not_available_for_script", "components": []}
     path = repo_root / "layer2_notation" / "notation_system" / "taxonomy" / "kaishu_component_registry_v1.1.json"
     data = _read_json(path) or {}
+    from layer2_notation.notation_system.validation.kaishu_taxonomy import (
+        validate_component_registry,
+    )
     return {
         "status": data.get("status", "unavailable"),
+        "validation_errors": validate_component_registry(data),
         "component_count": len(data.get("components", [])),
         "component_names": sorted({
             str(item.get("name") or item.get("label") or item.get("glyph"))
