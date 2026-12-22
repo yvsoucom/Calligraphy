@@ -65,6 +65,40 @@
         "regular-script distinct strokes"
       ],
       "limitations": "Introductory textbook chapter; individual calligraphers and historical periods vary."
+    },
+    {
+      "id": "moe_tw_stroke_order_2025",
+      "title": "Basic Rules of Stroke Order",
+      "publisher": "Ministry of Education, Taiwan — Learning Program for Stroke of Chinese Characters",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1",
+      "supports": [
+        "17 published stroke-order principles",
+        "relative order of strokes and components",
+        "enclosure and multi-component sequencing"
+      ],
+      "limitations": "Stroke-order reference, not a complete calligraphy stroke taxonomy or a script-specific allograph dictionary."
+    },
+    {
+      "id": "motalova_matouskova_written_chinese_2014",
+      "title": "An Application of the Menzerath–Altmann Law to Contemporary Written Chinese",
+      "publisher": "Palacký University Olomouc, Edice Qfwfq, 2014",
+      "url": "https://kol.upol.cz/fileadmin/userdata/FF/katedry/kol/publikace/publ_qfwfq/WrittenChinese_final.pdf",
+      "supports": [
+        "discussion of basic and compound stroke classification",
+        "eight basic stroke families illustrated through 永",
+        "distinction between basic and compound stroke forms"
+      ],
+      "limitations": "A linguistic/quantitative study rather than an exhaustive brush-calligraphy manual; classification traditions and terminology vary."
+    },
+    {
+      "id": "cheng_tsui_character_structures",
+      "title": "Integrated Chinese 1 — Basic Character Structures",
+      "publisher": "Cheng & Tsui",
+      "url": "https://www.cheng-tsui.com/sites/default/files/ic_1_tb_simplified4th_edition.pdf",
+      "supports": [
+        "common single-component, left-right, top-bottom, enclosing and multi-part character layouts"
+      ],
+      "limitations": "Introductory teaching classification; explicitly non-exhaustive and not a calligraphy-specific script-variant catalogue."
     }
   ]
 }
