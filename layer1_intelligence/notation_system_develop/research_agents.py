@@ -96,7 +96,7 @@ class NotationResearchAgent:
             self.claim_review_queue.submit(report.claims)
             if self.claim_review_agent is not None:
                 for claim in report.claims:
-                    decision = self.claim_review_agent.review(claim)
+                    decision = self.claim_review_agent.review(claim, report.inspected)
                     self.claim_review_queue.review(
                         claim, decision["decision"], decision["reviewer"],
                         decision["rationale"], review_method=decision["review_method"],
