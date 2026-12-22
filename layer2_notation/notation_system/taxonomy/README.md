@@ -197,3 +197,6 @@ The common structural schema is `../schemas/cwsr-domain-taxonomy.schema.json`. I
 **Latest implementation state (2026-12-22):** The three draft domain files now exist with 77 WORK, 32 RHYTHM and 29 PERFORMANCE concepts. The common taxonomy schema is `../schemas/cwsr-domain-taxonomy.schema.json`; the forward-only score schema is `../schemas/cwsr-score-v1.0.0.schema.json`; the forward-only notation manifest is `../notation-v1.0.0.json`. A standard-library structural test is in `../../../tests/test_cwsr_domain_taxonomies.py`.
 
 All new concepts remain `PROPOSED`. The old files and runtime consumers are still the current production path pending coordinated migration. Do not interpret the existence of the target files as a completed score migration.
+
+ 
+**Contextual refinement (2026-12-22):** The RHYTHM taxonomy now has 34 concepts (12 with embedded symbols). Li Bai score review added `cwsr.rhythm.sustain` for the 12 character-level `RHYTHM.SUSTAIN` occurrences and `cwsr.rhythm.continuity` as a proposal for the four line-level occurrences paired with `RHYTHM.CONTINUE`. The fifth `continuity` occurrence at whole-work scope remains unresolved. All records remain `PROPOSED`.
