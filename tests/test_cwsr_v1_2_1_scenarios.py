@@ -79,7 +79,7 @@ class TestCWSRTextRequestScenarios(unittest.TestCase):
             with self.subTest(scenario=scenario):
                 score = self.scores[scenario]
                 self.assertEqual(score["work"]["text"], request.text)
-                expected_lines = request.text.split("\\n")
+                expected_lines = request.text.split("\n")
                 actual_lines = [
                     "".join(character["glyph"] for character in line["characters"])
                     for line in score["work"]["pages"][0]["lines"]
