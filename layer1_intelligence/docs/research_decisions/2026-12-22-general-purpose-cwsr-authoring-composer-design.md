@@ -103,3 +103,23 @@ The general authoring engine is not complete until:
 ## 9. Decision summary
 
 **The next authoring milestone is a general CWSR v1.2.0 composer driven by user text + script + style/exemplar + Layer-1 knowledge.** The Li Bai three-scenario generator remains test data. No production general composer is claimed to exist as of this audit.
+
+
+## 10. First implementation (2026-12-22)
+
+Implemented on `research/three-layer-agi`:
+
+- `layer1_intelligence/notation_authoring/general_cwsr_composer.py` — reusable request model, explicit line-preserving text parser, Layer-1 JSON knowledge candidate retrieval, CWSR score composition, taxonomy pinning, semantic validation, coverage report and CLI.
+- `layer1_intelligence/notation_authoring/tests/test_general_cwsr_composer.py` — tests for arbitrary text, different script/style inputs, punctuation/blank-line preservation, schema and semantic validation, conservative retrieval, and invalid script rejection.
+- `libai_jingyesi_v12_scenarios.py` now delegates shared score structure, text parsing, taxonomy pins and provenance to the general composer. The three scenario-specific RHYTHM/PERFORMANCE annotations remain fixtures.
+- The notation-authoring README documents the entry point, request format, command line, current coverage behavior and limitations.
+
+### Deliberate first-version boundary
+
+The first implementation composes a valid character-level score and reports matching Layer-1 JSON records as review candidates. It does **not** automatically promote retrieved records into ordered stroke plans. Existing knowledge files have heterogeneous formats and review states; importing stroke candidates without a verified resolver could turn uncertain data into authoritative notation. The coverage report marks candidates for review and lists unmatched glyphs. Stroke-plan composition remains a next milestone after explicit source/evidence/status adapters and human review are implemented.
+
+Style and exemplar are distinct from script and are retained as authored work-information attributes. Composition preferences are retained as page-level authored attributes; canonical WORK annotations can also be supplied. RHYTHM and PERFORMANCE are accepted only as explicit v1.2.0 objects and are not inferred from text.
+
+### Verification status
+
+The code and tests have been committed to the research branch. A GitHub Actions run is required before claiming the new test and full repository suite pass. The composer uses draft validation by default because current taxonomy concepts remain PROPOSED; `--approved-only` is available to enforce approved-only taxonomy governance. No changes target `master`.
