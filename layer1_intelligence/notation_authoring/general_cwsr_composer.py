@@ -277,6 +277,14 @@ def compose_score(
         "stroke_plans_composed": 0,
         "reason": "No reviewed, schema-compatible stroke transcription was promoted automatically. A human-reviewed knowledge resolver is required before stroke plans can be emitted.",
     })
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    schema_errors = sorted(
+        Draft202012Validator(schema).iter_errors(score),
+        key=lambda error: str(list(error.absolute_path)),
+    )
+    if schema_errors:
+        details = [f"{list(error.absolute_path)}: {error.message}" for error in schema_errors]
+        raise ValueError("Composed score failed CWSR JSON Schema validation:\n- " + "\n- ".join(details))
     errors = validate_score(score, allow_proposed=allow_proposed)
     if errors:
         raise ValueError("Composed score failed CWSR semantic validation:\n- " + "\n- ".join(errors))
