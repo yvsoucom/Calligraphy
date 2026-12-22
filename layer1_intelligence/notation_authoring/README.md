@@ -17,8 +17,10 @@ This package uses a notation system; it does not independently redefine that sys
 ## Score symbol generation
 
 - `cwsr_instance_authoring.py` is the forward-only CWSR v1.0.0 instance validation and authoring handoff. It validates the score schema, loads all three domain taxonomies from their manifests, checks domain-qualified concept references and version pins, and writes the supplied score without inventing or rewriting semantic content.
+- `build_score_instance()` and the `--draft` CLI create a v1.0.0 instance from explicitly authored work metadata and `systems[].characters[]`. The builder supplies only schema-required structure and typed unspecified states; it does not invent stroke sequences, geometry, rhythm, brush actions or concept references.
 - Run from the repository root:
 
+    python -m layer1_intelligence.notation_authoring.cwsr_instance_authoring --draft <authored-content.json> --output <score-v1.0.0.json>
     python -m layer1_intelligence.notation_authoring.cwsr_instance_authoring --score <score-v1.0.0.json>
     python -m layer1_intelligence.notation_authoring.cwsr_instance_authoring --score <score-v1.0.0.json> --output <validated-score.json>
 
