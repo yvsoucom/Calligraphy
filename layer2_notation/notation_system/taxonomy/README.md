@@ -171,3 +171,24 @@ The migration specification in [CWSR Layer-2 Three-Domain Taxonomy and Symbol Ar
 The temporary mapping worksheet is `../migration/legacy_id_mapping_v0.1.json`. It is an audit/build input only and must not be loaded at runtime. It will be deleted in a cleanup commit after all data and consumers have been migrated and verified.
 
 **Current state:** `taxonomy.json` v0.3.0 and `symbols.json` v0.4.0 are still unchanged legacy production files. The audit and mapping worksheet do not mean that any score IDs have already been rewritten.
+
+
+## Draft domain taxonomy files created
+
+The forward-only target taxonomy files now exist:
+
+| Domain | File | Concepts |
+|---|---|---:|
+| WORK | `work_taxonomy.json` | 77 |
+| RHYTHM | `rhythm_taxonomy.json` | 32 |
+| PERFORMANCE | `performance_taxonomy.json` | 29 |
+
+Each file uses one concept-record structure. The concept owns its optional embedded `symbol` object; concepts without a glyph omit that field. The files include:
+- 41 symbol-bearing concepts seeded from the proposed legacy-ID mappings;
+- additional concepts structured from the existing v0.3.0 work, rhythm and performance taxonomy material;
+- shared composition-scope axis and script-profile references;
+- explicit `PROPOSED` review status and evidence requirements.
+
+The common structural schema is `../schemas/cwsr-domain-taxonomy.schema.json`. It enforces domain-qualified IDs and the no-alias/no-runtime-resolver policy. A forward-only score schema draft is `../schemas/cwsr-score-v1.0.0.schema.json`; it accepts dotted concept IDs, removes the standalone symbol-registry version pin, requires per-domain taxonomy versions, separates sequence verification from subtype verification, and rejects the deprecated duplicate character-level `stroke_events` field.
+
+**Important:** These are draft target files, not yet the live production source. The old `taxonomy.json`, `symbols.json`, active score instances, original score schema, authoring code and renderer remain unchanged while the coordinated migration is prepared. No old IDs are accepted by the new score schema. The temporary mapping worksheet links each proposed mapping to its target file; it is not loaded at runtime.
