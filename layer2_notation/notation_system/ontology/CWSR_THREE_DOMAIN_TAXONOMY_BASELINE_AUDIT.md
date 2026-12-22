@@ -160,3 +160,15 @@ The other 18 distinct score references currently found in the registry are:
 The 580-occurrence count was obtained by traversing the Li Bai JSON and counting exact string values only in arrays named `notation_symbols`. Other consumer-file scans were used to identify candidate literal references, not to assert structured semantic use. The 59-symbol row-by-row review remains the authoritative first-pass semantic classification; the consumer scan supplements it with source locations and migration impact.
 
 No production files were changed during this consumer audit.
+
+ 
+## 12. Decision update — concept-owned optional symbols and no compatibility layer
+
+The earlier target proposal for parallel symbol registries and a compatibility period is superseded by the approved project decision recorded in Section 12 of `CWSR_LAYER2_THREE_DOMAIN_TAXONOMY_AND_SYMBOL_ARCHITECTURE.md`:
+
+- Each taxonomy concept owns its semantic definition and an optional embedded `symbol` object.
+- There is no separate canonical symbol registry.
+- Legacy IDs are replaced directly; no aliases, runtime resolver or backward-compatible score reader is retained.
+- A temporary non-runtime mapping worksheet records the migration and is deleted after successful verification.
+
+The consumer audit is `CWSR_LEGACY_ID_AND_CONSUMER_MIGRATION_AUDIT.md`. The worksheet is `../migration/legacy_id_mapping_v0.1.json`. Production files and score IDs remain unchanged pending the coordinated migration.
