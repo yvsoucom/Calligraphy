@@ -3609,3 +3609,27 @@ The user approved implementing automatic discovery of official institutional rec
 ### Branch and scope
 - All changes are confined to `research/three-layer-agi`; `master` remains the untouched baseline.
 - Next action: configure runtime secrets outside Git, run a narrowly scoped museum/library pilot using official institutional identity/catalogue records plus independent publication metadata, inspect every cited excerpt, and review the CI run triggered by these new commits before considering any profile verified.
+
+
+## 2026-12-23 — Repair verifier integration after CI failure
+
+**User request:** Continue the Calligraphy trusted-source verification work and save this discussion.
+
+### CI diagnosis
+- The workflow for commit `c5ba573a55842ed341ec55e9c3c52732dfc92989` failed in the complete unittest step; all preceding CWSR conformance, scenario generation, PDF compilation and artifact upload steps succeeded.
+- Job log identified a Python `SyntaxError` in `notation_system_agent.py`: the multiline assignment to `trusted_source_verification_backend` had been inserted with literal backslash-n sequences. Five test modules failed to import because the package initializer imports `NotationSystemAgent`.
+- This was an integration syntax defect, not a verifier API or evidence-validation failure.
+
+### Correction
+- Replaced the malformed literal escape sequences with real Python line breaks.
+- Added the missing import for `OpenAICompatibleTrustedSourceVerifier` in `notation_system_agent.py`.
+- The constructor preserves explicitly injected verifier backends and otherwise loads the environment-configured adapter with `required=False`, so normal package imports do not require credentials.
+- Correction commit: `7cfc042e2b9bbd368e7719c2514fc6e440e05b7b`.
+
+### Validation state
+- A fresh GitHub Actions run was queued for the correction commit: run `51157650341`.
+- Run URL: https://github.com/yvsoucom/Calligraphy/actions/runs/51157650341
+- At the time of this log entry the run was queued; do not treat the correction as CI-validated until it completes successfully.
+- The verifier adapter's tests use a mocked HTTP transport; no live model API call was made.
+- No institution has yet been verified or registered. A live pilot still requires runtime model credentials and live search configuration.
+- All work remains on `research/three-layer-agi`; `master` remains the untouched baseline.
