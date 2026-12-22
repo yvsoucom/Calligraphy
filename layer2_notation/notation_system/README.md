@@ -16,12 +16,12 @@ The modular draft taxonomy contains 119 WORK, 37 RHYTHM and 31 PERFORMANCE conce
 
 ## CWSR score schema versions
 
-- `schemas/cwsr-score-v1.2.0.schema.json` is the current forward-only hierarchical score contract. Its semantic checks are implemented in `validation/score_semantic_validator.py`.
+- `schemas/cwsr-score-v1.2.1.schema.json` is the active forward-only hierarchical score contract. Its semantic checks are implemented in `validation/score_semantic_validator.py`.
 - `schemas/cwsr-domain-taxonomy.schema.json` remains active for the modular taxonomy.
 - `schemas/cwsr-character-notation-record.schema.json` remains a separate active character-record contract; it is not the whole-work score schema.
 - Superseded CWSR score/performance/character-composition schemas are archived under `schemas/legacy/`. They are historical references only and are not active validation targets.
 
-The legacy directory contains the former `cwsr-score.schema.json`, score v1.0.0 and v1.1.0, performance-example schemas 0.2.0 and 0.3.0, and the standalone character-composition schema v1.0. These files were moved without changing their contents. New score instances must target v1.2.0; do not add compatibility aliases or runtime legacy-ID resolution.
+The legacy directory contains the former `cwsr-score.schema.json`, score v1.0.0 and v1.1.0, performance-example schemas 0.2.0 and 0.3.0, and the standalone character-composition schema v1.0. These files were moved without changing their contents. New score instances must target v1.2.1; v1.2.0 is retired from active authoring and validation. Do not add compatibility aliases or runtime legacy-ID resolution.
 
 ## Legacy taxonomy and production resources
 
@@ -32,3 +32,11 @@ The older `notation.json`, `taxonomy/taxonomy.json` and `taxonomy/symbols.json` 
 - schemas/cwsr-character-notation-record.schema.json defines the structure-first, sequence-second character record.
 - validation/character_record.py checks cross-field invariants that JSON Schema cannot express, including event coverage, component membership and component-local order relative to the authoritative whole-character sequence.
 - Layer 2 records symbolic stroke identity and evidence only; geometry and physical brush trajectories remain outside this character record.
+
+## Hierarchical knowledge-analysis authoring
+
+The v1.2.1 score structure already provides WORK, RHYTHM and PERFORMANCE containers at whole-work, page, line, character and optional stroke scopes. The general Layer-1 composer now emits a separate hierarchical analysis-plan sidecar with one pending analysis task for the whole artwork, every page, every line, every character occurrence, and any existing stroke occurrences when stroke analysis is selected.
+
+Each task requires all three domains and carries parent-context IDs, source-candidate pointers, domain guidance, and explicit instructions to record unknown/unsupported properties rather than inventing details. Retrieved source matches are candidates only; they are not treated as verified facts. The sidecar is a work plan, not a completed score and not a substitute for human/agent domain analysis. Completed, evidence-backed findings belong in the corresponding scope's CWSR domain containers and information/provenance fields.
+
+The current generic composer still constructs a single page from plain text line breaks. Multi-page scores supplied through other authoring paths are analyzed page by page by the planner; explicit page-layout/pagination authoring remains a follow-up capability.
