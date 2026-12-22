@@ -4347,3 +4347,58 @@ This is a CI cleanup only. It does **not** delete the v1.0.0 migration draft, le
 - **Implementation commit:** 416fa122a6b0e9b3dc55ef780dbbc37ece1359bb.
 - **Validation:** New renderer CI and generated-PDF visual inspection remain pending; prior CI success validates only the earlier baseline, not this correction.
 - **Branch:** `research/three-layer-agi`; `master` unchanged.
+
+
+## 2026-12-23 — Character-Aligned Multi-Row Table Correction
+
+**Record type:** User-directed human-score layout correction and renderer/specification update  
+**Repository:** yvsoucom/Calligraphy  
+**Branch:** research/three-layer-agi  
+**Active score schema:** CWSR v1.2.1
+
+### User clarification
+
+The user corrected the previous interpretation: characters must **not** be represented as one single horizontal row. Instead, each character occurrence owns exactly one column, while character-specific information is arranged in multiple rows aligned to those same columns:
+- A character identity row.
+- A rhythm row (and additional rhythm rows if the score contains multiple distinct items).
+- A performance row (and additional performance rows if there are multiple events).
+- One or more structure-information rows.
+
+This is still one integrated recursive score view, not separate views.
+
+### Confirmed recursive presentation
+
+The traversal remains:
+
+WORK → PAGE 1 → LINE 1 → that line's multi-row CHARACTER TABLE → LINE 2 → its CHARACTER TABLE → … → PAGE 2 → …
+
+Work and page scopes may contain multiple metadata/annotation rows. Each line has one principal line-summary row followed immediately by its character table. The next line follows only after the current table; the next page follows after the page's lines.
+
+### Character table rules
+
+1. Each character occurrence occupies exactly one column; columns preserve the exact source order and occurrence identity.
+2. CHARACTER, RHYTHM, PERFORMANCE and STRUCTURE are distinct row domains aligned under the same character columns.
+3. Multiple rhythm annotations, performance events or structure records create additional rows, not additional character columns.
+4. Missing data is shown as unspecified; no neighboring value is copied and no inheritance is assumed by the renderer.
+5. Inter-character rhythm relations remain explicit links between character IDs. They do not become extra character columns and must remain visible even when a long line is split into continuation bands.
+6. Optional stroke-plan information is displayed only when present in the score; the renderer does not invent stroke order, geometry, timing or brush execution.
+7. Physical page breaks and continuation bands preserve the same logical table and source order.
+
+### Repository changes
+
+- Updated layer1_intelligence/notation_authoring/rendering/pdf/cwsr_score_renderer_v1_2_1.py to render a character-aligned table with one character occurrence per column and separate RHYTHM, PERFORMANCE and STRUCTURE rows. Multiple values create additional rows. Character structure taxonomy concepts and inter-character relations are included.
+- Updated layer1_intelligence/notation_authoring/rendering/pdf/HUMAN_SCORE_LAYOUT_SPEC.md. Section 4 now defines the single recursive view and multi-row character table; Section 6.1 and Section 10 explicitly supersede earlier single-character-row / one-character-per-row wording.
+- This entry records the correction and implementation decision.
+
+### Commits
+
+- Initial character-table renderer update: f36a781edc1959a8e3958673390d6391e259d100.
+- Follow-up for structure taxonomy concepts and cross-band inter-character relations: ac51490419fbe4d214a34fa6e3137a2d18d65d45.
+- Human-score layout specification update: b956b50e8611f4ccb7f47b65a7471acbf5b59035.
+
+### Validation and boundaries
+
+- The earlier CI run for the previous one-row renderer correction (51185735057) was cancelled before tests started; it is not a passing validation result.
+- CI for the multi-row character-table implementation must be checked separately. No successful CI or visual PDF inspection is claimed in this record.
+- The CWSR v1.2.1 machine schema is unchanged.
+- All updates are on research/three-layer-agi; master is unchanged.
