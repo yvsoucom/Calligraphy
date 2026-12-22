@@ -3125,3 +3125,16 @@ Corrected the builder so:
 - the full-performance scenario retains whole-work preparation, writing, review and optional presentation events.
 
 The test now also asserts that the rhythm-authored scenario stays performance-sparse. A fresh CI run is required to verify the correction; the first run is recorded as **failed** and is not represented as a passing suite.
+
+
+### Full-suite findings and test-reference remediation
+The next CI stage ran the full repository suite: **105 tests**, with **4 failures and 6 errors**. The focused CWSR semantic and Li Bai v1.2.0 scenario tests had passed. The full-suite failures identified:
+- six stale schema-path references in tests/validators after the intentional relocation of v1.0.0 score, 0.3.0 performance-example, legacy score and character-composition schemas into `schemas/legacy/`;
+- four script-taxonomy tests that still expected earlier fixed inventory counts (12 strokes/12 components), while current source data contains 24 stroke realizations and larger component candidate inventories.
+
+Remediation committed:
+- historical-schema tests now read their respective files from `schemas/legacy/`;
+- the Kaishu taxonomy validator's schema path now points to the archived character-composition contract;
+- Caoshu, Lishu and Zhuanshu tests compare report totals with the actual JSON source collections; Xingshu tests do the same for strokes/components and retain the 12-character study check.
+
+No archived schema was restored to the active schema directory, and no taxonomy data was altered merely to satisfy stale test expectations. A fresh full-suite CI run is required to verify the remediation; the previous full-suite run remains recorded as failed.
