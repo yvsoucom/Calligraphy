@@ -12,7 +12,10 @@ import json
 from pathlib import Path
 from typing import Any
 
-from layer1_intelligence.notation_authoring.general_cwsr_composer import (\n    AuthoringRequest, compose_score,\n)\nfrom layer2_notation.notation_system.validation.taxonomy_loader import (
+from layer1_intelligence.notation_authoring.general_cwsr_composer import (
+    AuthoringRequest, compose_score,
+)
+from layer2_notation.notation_system.validation.taxonomy_loader import (
     load_all_domain_taxonomies,
     load_taxonomy_manifest,
 )
@@ -64,7 +67,7 @@ def _base_score(score_id: str, scenario_title: str, scenario_description: str) -
     # metadata and provenance. This fixture adds only scenario-specific details.
     score, _coverage = compose_score(
         AuthoringRequest(
-            text="\\n".join(POEM_LINES),
+            text="\n".join(POEM_LINES),
             script_profile="kaishu",
             title="静夜思",
             language="zh-Hans",
