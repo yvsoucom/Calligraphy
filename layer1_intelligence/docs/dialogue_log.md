@@ -3403,3 +3403,49 @@ Follow-up commits:
 - `f7b4f84fbfcfbb77ebfcae8266ebb9efeed5bf5f` and `d10f2b96d17fb1cbf8f31c1655eea3117fdf765d` — update subsystem status and agent design documentation.
 
 The claim extraction/review queue path is now wired, but the contradiction comparator is not yet orchestrated, page/paragraph location quality still depends on the reader/backend, and accepted-corpus promotion still requires an explicit caller/reviewer workflow. No test execution or CI pass is claimed. All work remains on `research/three-layer-agi`; `master` is untouched.
+
+
+## 2026-12-23 — Autonomous Agent Review and Source Trust Policy
+
+**Record type:** User architecture correction and implementation update  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user corrected the previous workflow statement “Review: Is the proposition reliable within its stated scope?” The review should also be performed by an autonomous agent, using trustworthy resources such as established institutions, governments, universities and other authoritative sources. The user asked to save this discussion.
+
+### Architecture decision
+1. **Agent review is the primary review path.** Human review is optional escalation/audit for ambiguous, disputed, high-impact or low-confidence claims; it is not a universal prerequisite for accepting knowledge.
+2. Source trust is **claim-specific and authority-scope-specific**, not a universal ranking of websites or organizations. A museum can be authoritative for its own object record and provenance; a university scholar for a supported scholarly interpretation; a government archive for its official records; a documented calligrapher/practitioner for their own method and teaching practice.
+3. Source categories include government archives/cultural-heritage institutions, universities, peer-reviewed publications, museums/libraries, recognized scholars/experts, established practitioners/teachers, publishers, general websites, social media and unknown sources.
+4. The agent must verify identity/attribution and the source's actual authority for the claim. A domain name, institutional label, fame or AI confidence alone is insufficient.
+5. Each cited source gets a claim-specific trust assessment: category, trust level, authority scope, rationale, verification basis, identity verification and (where possible) an independence group.
+6. Initial conservative acceptance gate: one verified high-trust source directly authoritative for the narrow claim scope, or at least two genuinely independent medium-trust source groups. Low-trust/unverified sources alone cannot auto-accept. This is a minimum gate, not a guarantee of truth; the reviewer must also check entailment, scope, primary/secondary status, contrary evidence and independence.
+7. Agent decisions are accepted, rejected, revision requested or deferred. Store reviewer identity, review method, rationale, source assessments and timestamp.
+8. Accepted claims can enter the reusable Layer-1 knowledge corpus after agent acceptance. Human review remains available as an optional escalation. Changes to canonical Layer-2 notation still require the separate notation proposal/validation/adoption workflow.
+9. Never confuse the reliability of a source with permission to redistribute its copyrighted content or images.
+
+### Implementation committed
+- Extended `claim_knowledge.py` with `SourceTrustAssessment`, source category/trust vocabularies, `ClaimReviewBackend` and `AgentClaimReviewAgent`.
+- Added deterministic acceptance safeguards: every evidence source must be assessed; high trust requires verified identity; acceptance requires one verified high-trust source or two independent medium-trust groups.
+- Added review provenance fields to `KnowledgeClaim`: method, rationale and source assessments. The append-only review queue stores agent or human review decisions.
+- Integrated optional `claim_review_backend` into `NotationSystemAgent`; `NotationResearchAgent` invokes the autonomous reviewer when configured. Without a review backend, claims remain pending; no review is fabricated.
+- Added `tests/test_agent_claim_review.py` for high-trust acceptance, low-trust deferral and mandatory assessment of every cited source.
+- Updated `CLAIM_LEVEL_KNOWLEDGE_AGENT.md` and subsystem README to describe autonomous review and optional human escalation.
+
+### Follow-up commits
+- `20498635751454cee7c7916fe794f83088fee529` — source trust assessments and autonomous reviewer.
+- `c2b8fc23910c45eed5208daa093b952663f9c7c8` — review provenance fields.
+- `9dc318f4e78528ec24d937c060e47898cb2fd3db` — integrate agent review into research runs.
+- `fa7040b08591b77d12d54ae5dde1ef1e790714fc` — expose reviewer backend through `NotationSystemAgent`.
+- `93e31f7fbc6eb72904b30f0f2c032adabd5c8f85` — correct review signature and clarify autonomous review.
+- `63337040668aff82ba6a710363a2f72ef456b0b4` — add agent-review tests.
+- `09005a0e1c899518949852c40fcef1534cd3aa40` — document source-trust and agent-review policy.
+- `a4f40f074ca6bf5548db6d59a13f1090aba3e3e7` — update subsystem README.
+
+### Remaining work / limitations
+- The reviewer backend is injectable; no production model-backed source-verification/review backend is configured by this code change alone.
+- Source trust assessments are claim-specific records; a persistent, reusable verified-source registry and review-history refresh policy remain future work.
+- Contradiction analysis is not yet wired into the autonomous review decision path.
+- The accepted-corpus promotion caller and retrieval/index workflow remain to be implemented.
+- Tests are added but have not been executed in a repository checkout or confirmed by CI. No passing test claim is made.
+- All work remains on `research/three-layer-agi`; `master` remains untouched.
