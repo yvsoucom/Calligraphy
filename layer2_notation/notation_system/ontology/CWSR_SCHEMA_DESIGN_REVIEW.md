@@ -1,9 +1,11 @@
+> Historical design record. The recommendations below concern an earlier draft schema family and must not override the active CWSR v1.2.1 schema or current WORK/RHYTHM/PERFORMANCE taxonomy manifests.
+
 # CWSR Schema Design Review: Identifiers, Time, and Phases
 
 **Review date:** 2026-12-22  
 **Current contract reviewed:** CWSR scenario schema 0.2.0-draft  
 **Target for proposed refinements:** 0.3.0-draft  
-**Status:** Design recommendations; no schema migration or renderer integration in this review
+**Status:** Historical design review of the 0.2.0/0.3.0-draft scenario family; not the active CWSR v1.2.1 contract.
 
 ## Scope
 
