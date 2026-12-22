@@ -3989,3 +3989,100 @@ Implementation added on `research/three-layer-agi`:
 
 Validation status: GitHub Actions run [51177558113](https://github.com/yvsoucom/Calligraphy/actions/runs/51177558113) passed on commit `46fdc681612335171fa8c3fa7d4db7f4db4769da`: 189 tests passed and 2 were skipped. The run also completed CWSR v1.2.1 schema/semantic conformance, scenario generation, PDF compilation and migration validation. The first run exposed a parent-evidence reference type issue in the hierarchical planner, one older relation test missing the now-required explicit scenario, and an incorrect unresolved-glyph test expectation; all were corrected before the successful run. `master` remains untouched.
 
+
+
+## 2026-12-23 — Review-to-Execution Integration for General CWSR v1.2.1 Composition
+
+**Record type:** Latest composer/research-agent implementation review and next-stage architecture decision; executor implementation pending  
+**Branch:** `research/three-layer-agi`  
+**Scope:** General-purpose input-text composition using CWSR v1.2.1; not a Li Bai-specific implementation.
+
+### User's direction
+
+The next meaningful development stage is to make the research agent's reviewed findings feed the hierarchical WORK/RHYTHM/PERFORMANCE analysis executor. The general composer should progress from a schema-valid structural score with pending analysis tasks to a genuinely completed Layer-2 notation instance.
+
+The composer must accept arbitrary user-supplied work text and its authored constraints (including script, style/exemplar and composition preferences), preserve the source text, and author the hierarchy:
+
+**whole artwork → pages → lines → characters → optional strokes**
+
+WORK, RHYTHM and PERFORMANCE are coordinated peer notation domains and must be analyzed at their appropriate scopes. PERFORMANCE may remain a parallel event structure linked to the work/session and relevant score nodes; it must not be forced underneath every character or stroke.
+
+### Latest submitted implementation reviewed
+
+The latest implementation status recorded in the dialogue and checked against GitHub is:
+
+- Research branch: `research/three-layer-agi`; `master` remains untouched.
+- Composer: `layer1_intelligence/notation_authoring/general_cwsr_composer.py`.
+- Hierarchical task planner: `layer1_intelligence/notation_authoring/hierarchical_knowledge_analysis.py`.
+- Local knowledge coverage and web discovery: `layer1_intelligence/knowledge/knowledge_discovery.py`.
+- Exact-glyph knowledge resolver and character-gap research-agent bridge: `layer1_intelligence/notation_authoring/character_knowledge_resolver.py`.
+- Research agent: `layer1_intelligence/notation_system_develop/notation_system_agent.py`.
+- Latest cited implementation/test-fix commit: `46fdc681612335171fa8c3fa7d4db7f4db4769da` (2026-12-22 21:43 UTC), correcting the unresolved-glyph test's expected status to `no_exact_character_sequence`.
+- GitHub Actions run `51177558113` completed successfully: 189 tests passed and 2 were skipped. The job included CWSR v1.2.1 schema/semantic conformance, scenario generation, PDF compilation, migration validation and the complete unittest suite.
+
+This successful CI run verifies the submitted test suite and the listed workflow steps. It does **not** by itself demonstrate that reviewed research findings are consumed by a hierarchical analysis executor or that arbitrary scores are fully analyzed.
+
+### What the current composer already does
+
+1. Pins the output to schema ID `cwsr.calligraphy_score`, version `1.2.1`, and pins the loaded WORK/RHYTHM/PERFORMANCE taxonomy versions.
+2. Parses user text while preserving explicit line breaks, punctuation and character order.
+3. Builds a nested WORK structure with a work, page, lines and character occurrences.
+4. Resolves exact-glyph Layer-1 character records and checks their primary-feature sequences against the WORK stroke-family taxonomy and applicable script registry.
+5. Adds a partial stroke plan only when an exact, internally consistent source-backed sequence is available. It does not invent detailed subtypes, component decomposition or physical execution.
+6. Builds hierarchical analysis tasks for whole artwork, page, line, character and optional existing stroke nodes. Each task identifies WORK, RHYTHM and PERFORMANCE as required analysis domains and includes inherited/local source candidates.
+7. Loads reviewed local knowledge and calculates domain/scope coverage; creates targeted web-discovery requests for remaining gaps.
+8. Validates the resulting score against the v1.2.1 JSON Schema and semantic validator.
+
+### Important implementation gaps
+
+The current pipeline is still primarily **structure construction + knowledge-gap reporting**, not completed hierarchical analysis:
+
+- The composer currently creates one page (`page-1`) and places all parsed lines under it. A general page-planning/partitioning stage is still needed; the current request parser exposes only limited composition fields such as orientation and density.
+- The analysis planner creates tasks with `analysis_status: pending`, but the current composer does not execute those tasks and does not update their completion states.
+- Reviewed local records are currently used to assess coverage. The composer does not yet map their reviewed claims into task-specific findings and then into validated score annotations/relations.
+- The research-agent bridge is currently focused on unresolved character-specific knowledge gaps. Its discoveries and claims are retained as review-required evidence; the bridge does not yet resolve all whole-work/page/line/character WORK, RHYTHM and PERFORMANCE task gaps.
+- The optional web-discovery path collects source candidates and inspected excerpts. Search results and retrieved text remain unreviewed; they must not be treated as facts or score content.
+- The current `compose_score()` returns a score and coverage report after schema/semantic validation. It does not yet produce a completed analysis report or demonstrate that every applicable hierarchical domain task has been resolved.
+- The generic scenario profiles are authoring presets, not substitutes for evidence-based analysis. They must remain clearly distinguished from findings established by reviewed knowledge.
+
+### Agreed next-stage architecture: reviewed evidence → task execution → score completion
+
+Implement a separate, reusable hierarchical analysis executor between knowledge/research review and final score validation. It must be generic and schema-driven, not poem-specific.
+
+1. **Build the canonical structural skeleton.** Preserve the input text and explicit line breaks. Create the whole-work and character hierarchy first. A page-planning step may partition lines into one or more pages only from explicit user layout constraints or documented, declared composition rules. Never silently rewrite source text or invent line breaks.
+2. **Plan domain tasks at every applicable scope.** Create WORK, RHYTHM and PERFORMANCE tasks for the whole work, each page, each line and each character; create stroke tasks only where optional stroke records exist. Keep performance events parallel where the ontology requires it. Mark a domain not applicable only with an explicit reason.
+3. **Resolve reviewed knowledge by task identity.** Match records by domain, scope, applicable node/style/script, review and verification status, source authority, provenance and coverage level. Parent findings may provide constraints/context to descendants, but must not be copied as if they were independently observed local facts.
+4. **Feed research-agent results through claim-level review.** Research output first remains candidate evidence. The review agent assesses whether each proposition is reliable within its stated scope, whether the source is trustworthy and applicable, whether the claim is supported by an exact locator, whether independent corroboration or conflict checks are needed, and whether rights permit the intended reuse. Agent-reviewed findings may be used when they satisfy the configured trust/review policy; human review is an escalation path for conflicts, weak sources, ambiguous interpretation or policy-defined exceptions, not an unconditional requirement for every ordinary claim.
+5. **Create structured task findings.** Each finding must identify task ID, domain, scope/node ID, claim or notation decision, source/evidence locators, provenance references, review/verification status, confidence or uncertainty, rights status, applicability and any limitations. Distinguish authored intent, sourced knowledge, observed fact, inference, and Layer-3 realization.
+6. **Apply findings conservatively.** A domain-specific mapper converts accepted findings into only the v1.2.1 fields and taxonomy concepts permitted at that scope. Enforce concept existence, domain, scope, governance status and taxonomy version. Do not infer unsupported stroke order, component decomposition, timing, pressure, brush angle, trajectory, geometry or gestures. Keep unresolved details explicitly unknown, not applicable, conflicting or pending as appropriate.
+7. **Validate and iterate.** After applying a task's findings, run local semantic checks, cross-level consistency checks and schema validation. A changed parent may invalidate dependent child analyses; re-open affected tasks rather than silently retaining stale conclusions.
+8. **Finalize with a completion report.** Report task counts by domain/scope/status, covered and uncovered requirements, evidence and provenance, unresolved gaps, optional stroke coverage, schema/semantic validation results and whether the instance is complete, complete-with-explicit-unknowns, or still partial.
+
+### Task-state and completion semantics
+
+Use explicit states such as `pending`, `in_progress`, `needs_review`, `blocked`, `completed`, `completed_with_gaps`, `not_applicable` and `unknown_after_search`, with defined transition rules.
+
+A task is not complete merely because a search ran or a candidate source was found. It is complete when each required domain has an accepted finding, an explicitly justified not-applicable result, or an evidence-based unresolved outcome recorded with provenance and limitations. Distinguish task closure from full score completeness.
+
+A notation instance may be structurally schema-valid while still being analysis-incomplete. The composer must report these as separate dimensions. Optional stroke detail is not a completeness failure when the schema permits omission and no reliable evidence supports it.
+
+### Required tests for the next implementation
+
+- Arbitrary non-Li-Bai text produces the correct whole-work/page/line/character structure and preserves exact text.
+- Multi-page composition follows explicit or declared layout rules without changing the source text.
+- Reviewed WORK, RHYTHM and PERFORMANCE claims are routed to matching tasks and correct scopes.
+- Unreviewed discoveries, weak sources, rights-blocked sources and out-of-scope claims never enter canonical score annotations.
+- Agent-reviewed claims with trustworthy sources and required corroboration can be consumed without a mandatory human approval step; conflicts and insufficient evidence remain unresolved/escalated.
+- Parent context is inherited without being misrepresented as local evidence.
+- Optional stroke tasks exist only when a stroke plan exists; missing stroke details remain optional/unknown.
+- Performance events remain a parallel event stream and can target appropriate score scopes.
+- Parent changes trigger re-analysis of affected descendants.
+- Task statuses, completion summaries, provenance and unresolved gaps are deterministic and reproducible.
+- Final scores pass the active v1.2.1 JSON Schema and semantic/taxonomy validation.
+- Existing regression fixtures continue to use the generic composer interface; Li Bai-specific material remains isolated test data only.
+
+### Status and boundaries
+
+This entry records the review and next-stage design decision. **No executor, claim-review integration, page planner, score mapper, schema, renderer or test code was changed by this documentation entry.** The successful 189-pass/2-skip CI result remains the verified status of the latest cited implementation, not evidence that this next integration stage is already implemented.
+
+All future implementation remains on `research/three-layer-agi`; do not modify `master`. Preserve provenance and existing reference outputs. Do not promote agent discoveries automatically without claim-level review.
