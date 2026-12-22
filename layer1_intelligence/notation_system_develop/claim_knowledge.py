@@ -214,6 +214,10 @@ class AgentClaimReviewAgent:
                 # must still assess whether its authority scope supports this claim.
                 if item.registry_status != "verified":
                     item.verified_identity = False
+                    # Preserve the backend's rationale but downgrade its trust
+                    # label until registry identity is current and consistent.
+                    if item.trust_level == "high":
+                        item.trust_level = "unverified"
             item.validate()
         expected = {item.source_id for item in claim.evidence}
         assessed = {item.source_id for item in assessments}
