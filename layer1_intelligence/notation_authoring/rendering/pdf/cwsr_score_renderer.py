@@ -717,7 +717,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
 
     score = json.loads(score_path.read_text(encoding="utf-8"))
     if score.get("schema_version") == "1.2.1":
-        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2 import (
+        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_1 import (
             render_score as render_v1_2_score,
         )
         return render_v1_2_score(score, output_path)
