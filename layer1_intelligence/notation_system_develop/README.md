@@ -148,3 +148,8 @@ The claim extraction path is wired into `NotationResearchAgent` and exposed thro
 
 
 The reviewer also rejects the registry identity gate when its source-category assessment conflicts with the matched profile. Profile categories are validated against the supported vocabulary.
+
+
+## Automated trusted-source discovery
+
+`trusted_source_discovery.py` discovers official identity and publication pages, reads them, and asks an injected verification backend to produce evidence-linked profile proposals. The `source-profile` task in `NotationSystemAgent` exposes this workflow. Search snippets are discovery leads only. Verified registration requires inspected excerpts for identity, official domain, publication and bounded authority scope, with corroboration across at least two hosts. Provisional/deferred/rejected profiles remain in a separate append-only proposal queue and are not promoted into the registry. Verification is evidence-qualified agent assessment, not cryptographic identity proof. See [CLAIM_LEVEL_KNOWLEDGE_AGENT.md](CLAIM_LEVEL_KNOWLEDGE_AGENT.md).
