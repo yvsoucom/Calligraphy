@@ -478,7 +478,7 @@ def _apply_scenario_profile(score: dict[str, Any], request: AuthoringRequest) ->
         work["rhythm"] = {"annotations": [
             _scenario_annotation(
                 "scenario-macro-tempo-arc", RHYTHM_CONCEPTS["macro_tempo_arc"],
-                {"relative_profile": ["measured", "slightly_suspended", "renewed", "settled"],
+                {"relative_profile": ["steady", "slightly_suspended", "renewed", "settled"],
                  "clock_required": False},
                 "An authored relative pacing arc; labels are interpretive notation, not measured timing.",
             ),
