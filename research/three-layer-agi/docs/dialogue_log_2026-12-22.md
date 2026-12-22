@@ -109,3 +109,23 @@ This is an authoring-depth requirement layered on the v1.2.1 direction, not a cl
 Detailed design record: `layer1_intelligence/docs/cwsr_hierarchical_knowledge_analysis_authoring_2026-12-22.md`.
 
 No code/schema/test implementation is claimed by this discussion. Active branch: `research/three-layer-agi`; `master` remains untouched.
+
+
+## CWSR v1.2.1 hierarchical knowledge-analysis audit and authoring support — 2026-12-22
+
+The user approved auditing and improving the authoring pipeline so each whole artwork, page, line, character, and optional stroke receives contextual knowledge analysis across WORK, RHYTHM, and PERFORMANCE.
+
+Audit conclusion: the v1.2.1 schema already provides the three domain containers and scope information/evidence fields at whole-work, page, line, character, and stroke levels. The main deficiency was the composer: it primarily generated a shallow text hierarchy and a limited glyph-candidate report, without orchestrating per-scope analysis. A schema version bump was therefore not made.
+
+Implemented:
+- Added `layer1_intelligence/notation_authoring/hierarchical_knowledge_analysis.py`, which creates pending analysis tasks for the whole artwork, every actual page, every line, every character occurrence, and optional existing stroke occurrences.
+- Each task requires WORK, RHYTHM and PERFORMANCE analysis; carries parent-context IDs; provides domain-specific guidance and score output targets; and includes Layer-1 knowledge-corpus source candidates.
+- Candidate matching is not treated as proof. Tasks instruct the analyst to distinguish inherited context, local findings, cross-level relations and derived observations, and to mark unknown/unsupported/not-applicable/conflicting details instead of fabricating brushwork, geometry, timing or gestures.
+- Integrated the planner into `general_cwsr_composer.py`; programmatic callers receive `coverage["analysis_plan"]`, and CLI authoring always writes an analysis sidecar (default `<score-name>.analysis.json`).
+- Added `tests/test_hierarchical_knowledge_analysis.py` covering hierarchy enumeration, three-domain requirements, parent context, optional strokes, multipage task coverage and pending status.
+- Corrected stale v1.2.0-active statements in `layer2_notation/notation_system/README.md`; v1.2.1 is the active target and v1.2.0 is retired.
+- Detailed audit: `layer1_intelligence/docs/cwsr_v1_2_1_hierarchical_authoring_audit_2026-12-22.md`.
+
+Important limits: this is an analysis-task planner, not a completed expert-analysis engine. Tasks remain pending until a human/AI analysis stage reviews evidence and writes supported findings into the canonical score's domain containers. The generic plain-text composer still creates one page; explicit pagination/page-layout authoring remains a follow-up. The semantic validator does not yet require completed analysis because forcing non-empty domain annotations could encourage fabricated values. CI verification is pending; do not claim tests pass until the Actions run completes.
+
+All changes are on `research/three-layer-agi`; `master` remains untouched.
