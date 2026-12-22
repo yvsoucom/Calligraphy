@@ -123,3 +123,10 @@ Style and exemplar are distinct from script and are retained as authored work-in
 ### Verification status
 
 The code and tests have been committed to the research branch. A GitHub Actions run is required before claiming the new test and full repository suite pass. The composer uses draft validation by default because current taxonomy concepts remain PROPOSED; `--approved-only` is available to enforce approved-only taxonomy governance. No changes target `master`.
+
+
+### Retrieval refinement
+
+The composer now reads `layer1_intelligence/knowledge/script_reference_catalog.json` for the selected script and reports its institutional reference works. When a supplied style name matches a catalogued artist, the corresponding style reference is separately reported. These are contextual references only: the catalog explicitly warns that style-level sources do not validate character-specific stroke order. Character-level JSON matches remain review candidates, not automatically imported stroke plans. The coverage report distinguishes script references, style references, matched glyph records, unmatched glyphs and the reason stroke plans were not composed.
+
+The composer now runs both the active CWSR v1.2.0 JSON Schema validator and the semantic validator before returning a score.
