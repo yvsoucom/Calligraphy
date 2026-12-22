@@ -3510,3 +3510,10 @@ The user approved the next step: implement a reusable Trusted Source Registry in
 - `caa29035f75b28549b2062f88f33ae5f983bf178` — integrate registry context and identity gate into autonomous claim review.
 - `fcf53b85609606b0f38933f4e75a2ecced76f2b4` — wire registry path into `NotationSystemAgent`.
 - `d3002dfc7b8519fdf7bdc39810f26575d0cbdfae` — add registry and review integration tests.
+
+
+### Follow-up consistency safeguard
+- Validated registry profile categories against the supported source-category vocabulary.
+- Added a reviewer/registry category-consistency check. If the autonomous backend classifies a registered museum as a university (or otherwise conflicts with the profile), the registry match is marked `category_mismatch`, identity verification is withheld and the high-trust path is blocked.
+- Added a regression test for this mismatch case.
+- Follow-up commits: `35a566a87f7d0bfb9fde16398d42bbb7a6171c23` (profile category validation), `bb2e5354945c426da69cd42160fc1843e20425d8` (review category consistency), and `ba39624b8c522e2f8153de1f3578b3a137bc9216` (test).
