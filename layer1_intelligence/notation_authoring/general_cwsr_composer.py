@@ -1,8 +1,8 @@
 """General-purpose CWSR v1.2.1 authoring pipeline.
 
-This composer turns user-supplied text and explicit authoring choices into a
-canonical score. It retrieves Layer-1 records for coverage/review, but never
-promotes an unverified record into stroke notation automatically.
+This composer turns user-supplied text into a schema-pinned hierarchical score.
+Exact source-backed primary-feature sequences may be represented as partial
+stroke plans; unresolved subtypes and component structures remain explicit.
 """
 from __future__ import annotations
 
@@ -736,8 +736,18 @@ def main(argv: list[str] | None = None) -> int:
         research_read_limit=max(1, min(args.web_read_limit, 20)),
     )
     if args.web_search:
+        # Character-specific gaps are handled by NotationSystemAgent above;
+        # the lower-level discovery bridge handles the remaining scope/domain gaps.
+        remaining_requests = [
+            item for item in coverage.get("web_discovery_requests", [])
+            if not (
+                not args.no_agent_research
+                and item.get("scope") == "character"
+                and item.get("domain") == "WORK"
+            )
+        ]
         coverage["web_discovery"] = execute_web_discovery(
-            coverage.get("web_discovery_requests", []),
+            remaining_requests,
             read_limit=max(0, min(args.web_read_limit, 20)),
         )
     args.output.parent.mkdir(parents=True, exist_ok=True)
