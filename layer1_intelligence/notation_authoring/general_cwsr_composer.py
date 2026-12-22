@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import textwrap
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
@@ -41,6 +42,20 @@ except ImportError:  # module execution from package root is preferred
 REPO_ROOT = Path(__file__).resolve().parents[2]
 KNOWLEDGE_ROOT = REPO_ROOT / "layer1_intelligence" / "knowledge"
 SCRIPT_PROFILES = {"kaishu", "xingshu", "caoshu", "lishu", "zhuanshu", "other"}
+SCENARIO_PROFILES = {"quiet_studio", "rhythm_authored", "full_performance"}
+RHYTHM_CONCEPTS = {
+    "macro_tempo_arc": "cwsr.rhythm.whole_work.rhythm.macro_tempo_arc",
+    "line_pause_grouping": "cwsr.rhythm.line.rhythm.pause_grouping",
+    "line_tempo_curve": "cwsr.rhythm.line.rhythm.tempo_curve",
+    "character_pulse": "cwsr.rhythm.character.rhythm.intra_character_pulse",
+    "cadence": "cwsr.rhythm.cadence",
+    "continuity": "cwsr.rhythm.continuity",
+}
+PERFORMANCE_CONCEPTS = {
+    "work_expression": "cwsr.performance.whole_work.performance.work_wide_expression",
+    "line_gesture": "cwsr.performance.line.performance.continuous_gesture",
+    "character_gesture": "cwsr.performance.character.performance.brush_gesture",
+}
 SCRIPT_NAMES = {"kaishu": {"kaishu", "楷书", "楷書"}, "xingshu": {"xingshu", "行书", "行書"}, "caoshu": {"caoshu", "草书", "草書"}, "lishu": {"lishu", "隶书", "隸書"}, "zhuanshu": {"zhuanshu", "篆书", "篆書"}, "other": {"other"}}
 SCHEMA_ID = "cwsr.calligraphy_score"
 SCHEMA_VERSION = "1.2.1"
@@ -51,11 +66,14 @@ SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "c
 class AuthoringRequest:
     text: str
     script_profile: str
+    scenario: str | None = None
     title: str | None = None
     language: str | None = None
     style: str | None = None
     exemplar: str | None = None
     creator: str | None = None
+    authoring_intent: str | None = None
+    evidence_constraints: str | None = None
     score_id: str | None = None
     score_version: str = "1.2.1-draft"
     composition: dict[str, Any] = field(default_factory=dict)
@@ -190,6 +208,11 @@ def retrieve_knowledge(
 def _validate_request(request: AuthoringRequest) -> None:
     if request.script_profile not in SCRIPT_PROFILES:
         raise ValueError(f"Unsupported script_profile {request.script_profile!r}; choose one of {sorted(SCRIPT_PROFILES)}")
+    if request.scenario not in SCENARIO_PROFILES:
+        raise ValueError(
+            f"Missing or unsupported scenario {request.scenario!r}; "
+            f"choose one of {sorted(SCENARIO_PROFILES)}"
+        )
     if not request.text:
         raise ValueError("text must not be empty")
     if request.rhythm is not None and not isinstance(request.rhythm, dict):
@@ -269,6 +292,11 @@ def compose_score(
         metadata["description"] += f" Requested style: {request.style}."
     if request.exemplar:
         metadata["description"] += f" Requested exemplar: {request.exemplar}."
+    metadata["description"] += f" Authoring scenario: {request.scenario}."
+    if request.authoring_intent:
+        metadata["description"] += f" Authoring intent: {request.authoring_intent}"
+    if request.evidence_constraints:
+        metadata["description"] += f" Evidence constraints: {request.evidence_constraints}"
     work: dict[str, Any] = {
         "work_id": work_id,
         "title": request.title or work_slug,
@@ -280,6 +308,9 @@ def compose_score(
                 key: value for key, value in (
                     ("requested_style", request.style),
                     ("requested_exemplar", request.exemplar),
+                    ("authoring_scenario", request.scenario),
+                    ("authoring_intent", request.authoring_intent),
+                    ("evidence_constraints", request.evidence_constraints),
                 ) if value is not None
             },
         },
@@ -313,6 +344,7 @@ def compose_score(
         score["rhythm"] = request.rhythm
     if request.performance is not None:
         score["performance"] = request.performance
+    _apply_scenario_profile(score, request)
     coverage = retrieve_knowledge(request, knowledge_root)
     coverage["analysis_plan"] = build_hierarchical_analysis_plan(
         score,
@@ -338,6 +370,7 @@ def compose_score(
     )
     coverage.update({
         "script_profile": request.script_profile,
+        "scenario": request.scenario,
         "style": request.style,
         "exemplar": request.exemplar,
         "score_level": "character",
@@ -358,6 +391,254 @@ def compose_score(
     return score, coverage
 
 
+def _scenario_annotation(annotation_id: str, concept_id: str, value: Any, notes: str) -> dict[str, Any]:
+    return {
+        "annotation_id": annotation_id,
+        "concept_id": concept_id,
+        "value": value,
+        "notes": notes,
+        "provenance_refs": ["prov-user-authored-text"],
+    }
+
+
+def _scenario_event(
+    event_id: str, concept_id: str, sequence_index: int,
+    target_ids: list[str], notes: str,
+) -> dict[str, Any]:
+    return {
+        "event_id": event_id,
+        "concept_id": concept_id,
+        "actor_id": "calligrapher",
+        "target_ids": target_ids,
+        "sequence_index": sequence_index,
+        "epistemic_status": "authored",
+        "normative_status": "optional",
+        "notes": notes,
+        "provenance_refs": ["prov-user-authored-text"],
+    }
+
+
+def _validate_scenario_concepts(score: dict[str, Any]) -> None:
+    taxonomy = load_all_domain_taxonomies()
+    index = {
+        concept["id"]: (domain, concept)
+        for domain, payload in taxonomy.items()
+        for concept in payload["concepts"]
+    }
+    scenario = score["work"]["information"]["attributes"]["authoring_scenario"]
+    expected: dict[str, tuple[str, str]] = {}
+    if scenario == "quiet_studio":
+        expected[RHYTHM_CONCEPTS["continuity"]] = ("RHYTHM", "whole_work")
+        expected[PERFORMANCE_CONCEPTS["work_expression"]] = ("PERFORMANCE", "whole_work")
+    elif scenario == "rhythm_authored":
+        expected.update({
+            RHYTHM_CONCEPTS["macro_tempo_arc"]: ("RHYTHM", "whole_work"),
+            RHYTHM_CONCEPTS["cadence"]: ("RHYTHM", "whole_work"),
+            RHYTHM_CONCEPTS["line_pause_grouping"]: ("RHYTHM", "line"),
+            RHYTHM_CONCEPTS["line_tempo_curve"]: ("RHYTHM", "line"),
+            RHYTHM_CONCEPTS["character_pulse"]: ("RHYTHM", "character"),
+        })
+    elif scenario == "full_performance":
+        expected.update({
+            RHYTHM_CONCEPTS["macro_tempo_arc"]: ("RHYTHM", "whole_work"),
+            PERFORMANCE_CONCEPTS["work_expression"]: ("PERFORMANCE", "whole_work"),
+            PERFORMANCE_CONCEPTS["line_gesture"]: ("PERFORMANCE", "line"),
+            PERFORMANCE_CONCEPTS["character_gesture"]: ("PERFORMANCE", "character"),
+        })
+    for concept_id, (domain, scope) in expected.items():
+        if concept_id not in index or index[concept_id][0] != domain:
+            raise ValueError(f"Required {domain} scenario concept is absent: {concept_id}")
+        if scope not in index[concept_id][1].get("scope", []):
+            raise ValueError(f"Scenario concept {concept_id} is not declared for {scope} scope")
+
+
+def _apply_scenario_profile(score: dict[str, Any], request: AuthoringRequest) -> None:
+    """Apply one reusable, explicitly selected CWSR scenario to one score."""
+    work = score["work"]
+    work_id = work["work_id"]
+    lines = work["pages"][0]["lines"]
+    work.setdefault("information", {}).setdefault("attributes", {})["authoring_scenario"] = request.scenario
+
+    if request.scenario == "quiet_studio":
+        work["rhythm"] = {"annotations": [
+            _scenario_annotation(
+                "scenario-rhythm-continuity", RHYTHM_CONCEPTS["continuity"],
+                {"mode": "qualitative", "scope": "whole_work"},
+                "A continuous authored work sequence; no measured or prescribed clock time.",
+            )
+        ]}
+        work["performance"] = {"events": [
+            _scenario_event(
+                "scenario-quiet-writing-session", PERFORMANCE_CONCEPTS["work_expression"],
+                1, [work_id],
+                "Quiet individual writing session; no audience, ceremony, posture, or brush technique is assumed.",
+            )
+        ]}
+    elif request.scenario == "rhythm_authored":
+        work["rhythm"] = {"annotations": [
+            _scenario_annotation(
+                "scenario-macro-tempo-arc", RHYTHM_CONCEPTS["macro_tempo_arc"],
+                {"relative_profile": ["measured", "slightly_suspended", "renewed", "settled"],
+                 "clock_required": False},
+                "An authored relative pacing arc; labels are interpretive notation, not measured timing.",
+            ),
+            _scenario_annotation(
+                "scenario-cadence", RHYTHM_CONCEPTS["cadence"],
+                {"closure": "settled", "relative_duration": 1.25, "unit": "relative_unit"},
+                "Relative closing weight; no seconds, BPM, or absolute start time is specified.",
+            ),
+        ]}
+        for line_index, line in enumerate(lines, start=1):
+            line["rhythm"] = {"annotations": [
+                _scenario_annotation(
+                    f"scenario-line-{line_index}-grouping",
+                    RHYTHM_CONCEPTS["line_pause_grouping"],
+                    {"grouping": "authored_line", "relative_profile": "even"},
+                    "Line grouping is an authored structural choice; no absolute duration is asserted.",
+                ),
+                _scenario_annotation(
+                    f"scenario-line-{line_index}-tempo",
+                    RHYTHM_CONCEPTS["line_tempo_curve"],
+                    {"profile": "authored_qualitative", "clock_required": False},
+                    "Qualitative pacing contour only; not a historical or measured performance claim.",
+                ),
+            ]}
+        nonempty = [line for line in lines if line.get("characters")]
+        if nonempty:
+            first_chars = nonempty[0]["characters"]
+            first_chars[0]["rhythm"] = {"annotations": [
+                _scenario_annotation(
+                    "scenario-opening-character-pulse", RHYTHM_CONCEPTS["character_pulse"],
+                    {"accent": "opening emphasis", "relative_duration": 1.0,
+                     "unit": "relative_unit"},
+                    "An explicitly authored relative accent, not a measured duration or stroke instruction.",
+                )
+            ]}
+            last_chars = nonempty[-1]["characters"]
+            if last_chars[-1] is not first_chars[0]:
+                last_chars[-1]["rhythm"] = {"annotations": [
+                    _scenario_annotation(
+                        "scenario-closing-character-pulse", RHYTHM_CONCEPTS["character_pulse"],
+                        {"accent": "final settling", "relative_duration": 1.0,
+                         "unit": "relative_unit"},
+                        "An explicitly authored relative accent, not a measured duration or stroke instruction.",
+                    )
+                ]}
+    elif request.scenario == "full_performance":
+        work["performance"] = {"events": [
+            _scenario_event(
+                "scenario-preparation", PERFORMANCE_CONCEPTS["work_expression"],
+                1, [work_id],
+                "Optional preparation and arrangement of the writing space and materials; exact procedure is not prescribed.",
+            ),
+            _scenario_event(
+                "scenario-writing", PERFORMANCE_CONCEPTS["work_expression"],
+                4, [work_id],
+                "Writing proceeds through the authored lines in order; no stroke geometry or trajectory is encoded.",
+            ),
+            _scenario_event(
+                "scenario-review", PERFORMANCE_CONCEPTS["work_expression"],
+                5, [work_id], "Optional completion and review of the written work.",
+            ),
+            _scenario_event(
+                "scenario-presentation", PERFORMANCE_CONCEPTS["work_expression"],
+                6, [work_id], "Optional audience-facing presentation; no audience or public setting is assumed.",
+            ),
+        ]}
+        for line_index, line in enumerate(lines, start=1):
+            line["performance"] = {"events": [
+                _scenario_event(
+                    f"scenario-line-{line_index}-movement",
+                    PERFORMANCE_CONCEPTS["line_gesture"],
+                    2, [line["line_id"]],
+                    "Optional embodied repositioning and coordinated movement; no trajectory or measured kinematics is asserted.",
+                )
+            ]}
+        first_nonempty = next((line for line in lines if line.get("characters")), None)
+        if first_nonempty is not None:
+            first_character = first_nonempty["characters"][0]
+            first_character["performance"] = {"events": [
+                _scenario_event(
+                    "scenario-brush-handling",
+                    PERFORMANCE_CONCEPTS["character_gesture"],
+                    3, [first_character["character_id"]],
+                    "Brush handling is a semantic performance intention; grip, force, orientation, and exact technique remain unspecified.",
+                )
+            ]}
+        work["rhythm"] = {"annotations": [
+            _scenario_annotation(
+                "scenario-performance-sequence-rhythm",
+                RHYTHM_CONCEPTS["macro_tempo_arc"],
+                {"sequence": "preparation_to_writing_to_optional_presentation",
+                 "clock_required": False},
+                "Ordinal event sequence only; event order does not imply elapsed time.",
+            )
+        ]}
+    else:
+        raise ValueError(f"Unsupported scenario profile: {request.scenario!r}")
+
+    _validate_scenario_concepts(score)
+
+
+def load_text_request(path: Path) -> AuthoringRequest:
+    """Parse a strict human-readable request file with an explicit scenario field.
+
+    Header fields use key/value pairs; text: | starts the final multiline work-text
+    block. No scenario is inferred from prose and no default is supplied.
+    """
+    raw = path.read_text(encoding="utf-8")
+    lines = raw.splitlines()
+    fields: dict[str, str] = {}
+    text_start = None
+    for index, line in enumerate(lines):
+        if line.strip() in {"text: |", "text:"}:
+            text_start = index + 1
+            break
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if ":" not in line:
+            raise ValueError(f"Invalid request header at line {index + 1}: expected key: value")
+        key, value = line.split(":", 1)
+        key, value = key.strip(), value.strip()
+        if key in fields:
+            raise ValueError(f"Duplicate request field {key!r}")
+        fields[key] = value
+    if text_start is None:
+        raise ValueError("Text request is missing the required text: | block")
+    work_text = textwrap.dedent("\n".join(lines[text_start:]))
+    if not work_text:
+        raise ValueError("Text request contains an empty work-text block")
+    allowed_fields = {
+        "title", "creator", "language", "script_profile", "scenario",
+        "style", "exemplar", "score_id", "score_version",
+        "authoring_intent", "evidence_constraints",
+        "composition.orientation", "composition.density",
+    }
+    unknown = set(fields) - allowed_fields
+    if unknown:
+        raise ValueError(f"Unknown text request fields: {sorted(unknown)}")
+    missing = {"script_profile", "scenario"} - set(fields)
+    if missing:
+        raise ValueError(f"Text request is missing required fields: {sorted(missing)}")
+    composition = {
+        key.split(".", 1)[1]: value
+        for key, value in fields.items() if key.startswith("composition.")
+    }
+    request_values: dict[str, Any] = {
+        key: value for key, value in fields.items()
+        if key in {
+            "title", "creator", "language", "script_profile", "scenario",
+            "style", "exemplar", "score_id", "score_version",
+            "authoring_intent", "evidence_constraints",
+        }
+    }
+    request_values["text"] = work_text
+    request_values["composition"] = composition
+    request = AuthoringRequest(**request_values)
+    _validate_request(request)
+    return request
+
+
 def load_request(path: Path) -> AuthoringRequest:
     data = json.loads(path.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
@@ -371,7 +652,7 @@ def load_request(path: Path) -> AuthoringRequest:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Compose a general CWSR v1.2.1 score from user text, script and optional style.")
-    parser.add_argument("--request", type=Path, required=True, help="JSON authoring request")
+    parser.add_argument("--request", type=Path, required=True, help="JSON or human-readable text authoring request")
     parser.add_argument("--output", type=Path, required=True, help="Output score JSON")
     parser.add_argument("--coverage-report", type=Path, help="Optional knowledge coverage JSON")
     parser.add_argument("--approved-only", action="store_true", help="Reject PROPOSED taxonomy concepts")
@@ -380,7 +661,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--web-read-limit", type=int, default=5,
                         help="Maximum number of discovered source pages to inspect (default: 5)")
     args = parser.parse_args(argv)
-    request = load_request(args.request)
+    request = load_text_request(args.request) if args.request.suffix.lower() == ".txt" else load_request(args.request)
     score, coverage = compose_score(request, allow_proposed=not args.approved_only)
     if args.web_search:
         coverage["web_discovery"] = execute_web_discovery(
