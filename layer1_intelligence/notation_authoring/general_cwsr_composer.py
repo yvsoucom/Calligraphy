@@ -196,6 +196,13 @@ def compose_score(
         "page_index": 1,
         "lines": [],
     }
+    page_attributes = {
+        key: request.composition[key]
+        for key in ("orientation", "density")
+        if key in request.composition
+    }
+    if page_attributes:
+        page["information"] = {"attributes": page_attributes}
     for line_index, line_text in enumerate(lines, start=1):
         line_id = f"line-{line_index}"
         chars = []
@@ -237,6 +244,12 @@ def compose_score(
         "information": {
             "epistemic_status": "authored",
             "notes": "Text structure preserves user-provided line breaks and punctuation.",
+            "attributes": {
+                key: value for key, value in (
+                    ("requested_style", request.style),
+                    ("requested_exemplar", request.exemplar),
+                ) if value is not None
+            },
         },
         "pages": [page],
     }
