@@ -1435,3 +1435,51 @@ An ID migration changes the identifier, not automatically the concept. If an old
 
 ### Status and scope
 This entry records approval of the co-location direction and the recommended ID-migration policy. **No IDs or score occurrences have yet been migrated.** No production JSON, schema, renderer, validator or directory was changed in this discussion. All changes remain on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Direct Legacy-ID Migration Without Backward Compatibility
+
+**User decision/request:** The user rejected backward compatibility for the legacy-ID migration, proposed keeping a temporary mapping file to record the migration, and asked to save this discussion.  
+**Branch:** `research/three-layer-agi`.
+
+### Decision
+
+Migrate legacy IDs directly to the new canonical, globally unique, domain-qualified IDs. **Do not implement backward compatibility**: no permanent aliases for old IDs, no runtime compatibility resolver, and no requirement to continue accepting old score formats after the migration.
+
+This decision supersedes the backward-compatibility recommendation in the preceding dialogue entry.
+
+### Temporary migration record
+
+Create a version-controlled, temporary mapping file as a migration work artifact, for example:
+
+`migration/legacy_id_mapping_v0.1.json`
+
+The exact repository path will be selected after the repository-wide migration audit. The file records the disposition of every legacy ID and is used to drive and audit the coordinated migration. Suggested fields:
+
+- `legacy_id`
+- `new_id` (null when no canonical mapping is yet justified)
+- `domain`
+- `family` or `concept`, where established
+- `mapping_status`: `confirmed`, `ambiguous`, `unresolved` or `deprecated`
+- `rationale`
+- optional source/version and affected-file/occurrence references needed to audit the migration
+
+The mapping file is **temporary**, not a runtime dependency or permanent compatibility registry. Retain it throughout implementation, review and verification. Once all affected score instances and consumers have been migrated, all checks pass, and the migration is accepted, remove it in a separate cleanup commit. The Git history preserves the migration record.
+
+### Migration safeguards
+
+1. Build the complete old-ID-to-new-ID map before changing production data. Do not perform blind global string replacement.
+2. Assign canonical IDs only when semantic ownership and meaning are confirmed. Resolve split/merged concepts before assigning IDs.
+3. Keep ambiguous and unresolved entries explicit in the temporary map; do not guess, silently drop or silently reinterpret them.
+4. Specifically investigate `sequence_cross_checked` and `stroke_subtype_pending`, each previously observed 84 times in the Li Bai score. Preserve all occurrences and their parameters, order and provenance while deciding their proper disposition.
+5. Migrate all score instances, schemas, validators, renderers, tests, examples, documentation and legacy consumers as one coordinated change. After migration, consumers should use canonical IDs only.
+6. Verify occurrence counts, score structure, semantic interpretation and rendered outputs. Keep a clear pre-migration commit as the rollback point; rollback is a repository operation, not backward compatibility in the delivered format.
+7. Co-locate each concept's optional symbol definition within its taxonomy concept record, as agreed in the preceding discussion. Actual score occurrences remain in notation instances.
+
+### Status and scope
+
+This records the updated migration policy only. **No production IDs, taxonomy files, symbol records, score instances, schemas, validators or renderers have been changed by this discussion.** The temporary mapping file has not yet been created; its creation belongs to the audited migration work. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+### Next step
+
+Revise the Layer-2 architecture specification to state the no-backward-compatibility policy, then audit all legacy IDs and consumers and create the temporary mapping file before implementing the migration.
