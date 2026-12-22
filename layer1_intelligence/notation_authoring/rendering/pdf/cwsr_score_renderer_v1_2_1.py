@@ -186,6 +186,12 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
         attrs = _obj(info.get("attributes"))
         draw(margin, y, f"Composition / Zhangfa annotations:", 9); y -= 14
         y = draw_annotations(page, margin + 8, y)
+        for relation in _obj(page.get("rhythm")).get("relations", []):
+            value = relation.get("value", "unspecified")
+            unit = relation.get("unit", "")
+            role = relation.get("temporal_role", "unknown")
+            draw(margin + 8, y, f"TEMPORAL LINE PAUSE / TRANSITION: {relation.get('from_id')} -> {relation.get('to_id')} | {value} {unit} | {role}", 6)
+            y -= 10
         for relation in page.get("work_relations", []):
             value = relation.get("value", {}) if isinstance(relation, dict) else {}
             detail = value.get("classification", "unspecified") if isinstance(value, dict) else "unspecified"
