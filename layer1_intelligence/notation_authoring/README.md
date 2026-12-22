@@ -14,17 +14,16 @@ This package is responsible for creating, editing, organizing, and validating co
 
 This package uses a notation system; it does not independently redefine that system. If authoring reveals a limitation, it may submit a documented proposal to `notation_system_develop/`. Any accepted system change must be versioned, and existing artifacts must retain the version against which they were authored.
 
-## Archived CWSR v1.0.0 migration-candidate authoring
+## Legacy authoring archive
 
-- `cwsr_instance_authoring.py` is retained for validation and handling of the archived CWSR v1.0.0 migration candidate. It loads all three domain taxonomies from their manifests, checks domain-qualified concept references and version pins, and writes supplied legacy candidate content without inventing or rewriting semantic content.
-- `build_score_instance()` and the `--draft` CLI create an archived v1.0.0 migration candidate from explicitly authored work metadata and `systems[].characters[]`. This is not the active v1.2.0 authoring path.
-- Run from the repository root:
+Superseded or example-specific authoring utilities have been moved to `legacy/` and are retained for reproducibility, not as active authoring interfaces. See [legacy/README.md](legacy/README.md) for the inventory and rationale.
 
-    python -m layer1_intelligence.notation_authoring.cwsr_instance_authoring --draft <authored-content.json> --output <score-v1.0.0.json>
-    python -m layer1_intelligence.notation_authoring.cwsr_instance_authoring --score <score-v1.0.0.json>
-    python -m layer1_intelligence.notation_authoring.cwsr_instance_authoring --score <score-v1.0.0.json> --output <validated-score.json>
+- `legacy/cwsr_instance_authoring.py` — archived CWSR v1.0.0 migration-candidate validator/builder; its schema is under `schemas/legacy/`.
+- `legacy/score_symbol.py` — old symbolic-score utility dependent on the retired standalone `symbols.json` registry.
+- `legacy/score_authoring.py` — Wang Xizhi 快雪時晴帖 authoring in the historical Shu Dao JSON format.
+- `legacy/rawscoregen.py` and `legacy/raw_score_gen/` — preliminary image-extraction/orchestration workflow. Extracted candidates are not validated notation or historically authoritative transcription.
 
-- The old `score_symbol.py` remains a legacy v0.x authoring utility. It consumes the historical standalone symbol registry and must not be used to create CWSR v1.0.0 instances. The v1.0.0 path has no standalone symbol legend or runtime legacy-ID resolver.
+Do not use these modules for new work. New CWSR v1.2.0 documents must use `general_cwsr_composer.py`.
 
 ## Historical and current human-readable notation rendering
 
@@ -50,21 +49,6 @@ python -m layer1_intelligence.notation_authoring.rendering.svg.symbol_score_rend
 ```
 
 The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. When `--output-dir` is omitted, the symbolic SVG renderer writes beside the source score JSON in its Layer-2 instance directory. Optional PDF/PNG/JPG conversion in the symbolic SVG renderer requires CairoSVG; JPG additionally requires Pillow.
-
-## General score authoring
-
-- `score_authoring.py` is retained only as a legacy-format authoring utility; it does not define the new CWSR instance structure.
-- Its reference is `layer2_notation/notation_instance/shu_dao_score/raw_shu_dao_score1/shu_dao_score.json`. This file is used only to follow the established Shu Dao score schema and authoring conventions (`descriptive`, `paragraph`, `Art/Whole`, `lines`, `Zhangfa`, `sequence`, `character`, `interval`, `Structure`, `composition`, `hint`, and `strokes`). Its sample text and example-specific paper, brush, ink, rhythm, and performance values are not copied as facts.
-- This script is retained as a legacy Shu Dao-format authoring utility. Its output is directed to `layer2_notation/notation_instance/shu_dao_score/legacy_authored_scores/`, not the new instance area. The raw Shu Dao reference is never overwritten. Generated legacy-format output remains inside the Shu Dao archive.
-- The 24-character 快雪時晴帖 draft is an archival example only. The recipient inscription 山陰張侯 is kept separate. Six editorial phrase groups are explicitly not treated as the historical lineation.
-- The source is reported as four lines, but exact character-to-line mapping remains untranscribed. The JSON uses one sequence container only to satisfy the baseline data shape; it is not a historical line assignment.
-- Stroke sequence, geometry, character structure, page layout, rhythm, brush, ink, and performance fields remain explicitly untranscribed until supported by source-witness evidence. Do not copy defaults from the Shu Dao sample as if they described 快雪時晴帖.
-
-Run from the repository root:
-
-    python -m layer1_intelligence.notation_authoring.score_authoring
-
-Optional arguments: `--reference-json`, `--output-dir`, and `--output-stem`. ReportLab is required for PDF generation.
 
 ## Supporting resources and extraction
 
@@ -114,4 +98,4 @@ The request JSON uses AuthoringRequest fields. For example:
 
 Knowledge retrieval is conservative: the selected script's institutional reference-catalog entries and matching style/exemplar references are reported as contextual evidence; matching character records are reported as review candidates, not automatically treated as verified facts. The first implementation deliberately emits character-level scores and does not synthesize stroke sequences or geometry from ambiguous records. A human-reviewed knowledge resolver is still required before stroke plans can be emitted. Script and style are separate inputs; style/exemplar intent is preserved in work information attributes. RHYTHM/PERFORMANCE can be supplied as explicit canonical v1.2.0 objects and are not inferred from text. The three Li Bai examples now call this common composer for their shared text structure and remain scenario-specific regression fixtures.
 
-Tests are in tests/test_general_cwsr_composer.py. The archived v1.0.0 authoring module and legacy Shu Dao utilities retain their separate historical roles. See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for design, boundaries and remaining work.
+Tests are in tests/test_general_cwsr_composer.py. Superseded authoring utilities are preserved under [legacy/](legacy/README.md), outside the active authoring path. See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for design, boundaries and remaining work.
