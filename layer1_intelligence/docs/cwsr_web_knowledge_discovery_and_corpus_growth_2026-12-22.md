@@ -169,3 +169,21 @@ The generated analysis sidecar contains the search candidates and retrieved exce
 ### CI follow-up
 
 The previous complete-suite run executed 134 tests; all eight hierarchical-knowledge and initial discovery tests passed, but three older tests errored because their expected v1.0.0 migration-draft path still pointed to `notation_instance/instances/`. The migration draft had already been archived under `notation_instance/legacy/obsolete_score_drafts/`. Both test files have now been updated to the actual archived path. A fresh workflow run is required to confirm the correction and the new web-execution tests.
+
+## First curated external research set — 2026-12-23
+
+Inspected and registered four institutional/university sources:
+
+- Smithsonian National Museum of Asian Art, Freer Gallery of Art, object F1976.26: identifies Yan Zhenqing's Duobao Pagoda Stele, inscription dated 752, and the museum object as a 20th-century ink-on-paper rubbing.
+- National Palace Museum, Taipei, collection record 33063: separately identifies a Ming-dynasty rubbing and supplies a transcription/colophon; its page distinguishes CC0 and CC BY 4.0 image renditions and provides attribution text.
+- The Metropolitan Museum of Art, Dawn Delbanco's *Chinese Calligraphy* essay (2008): provides a broad framework for the five scripts, articulated kaishu strokes, brush flexibility, speed/pressure, balance and flow/rhythm.
+- Columbia University's Asia for Educators calligraphy material: provides introductory pedagogy on brush handling, pressure/lift, speed, continuous movement and basic stroke order.
+
+Added the source entries to `source_registry/sources.json` and created:
+`external_research/yan_zhenqing_duobao_pagoda_foundation_2026-12-23.json`.
+
+The records deliberately separate exact work metadata from broad principles. Smithsonian/NPM object facts are scoped to the Duobao Pagoda whole-work node. Met/Columbia principles are marked `coverage_level=framework_only`: they provide context but do not close a specific character/stroke evidence gap. In particular, educational exercises do not establish Yan Zhenqing's historical execution, and broad rhythm theory does not provide measured durations or pauses.
+
+The knowledge coverage algorithm now retains framework-only records as `local_context_only_ids` while leaving the task/domain gap open. This prevents general technique references from being mistaken for exact evidence about a particular stroke or historical performance.
+
+The execution bridge stores only a 20-word preview, word count and SHA-256 of retrieved page text, rather than copying long source passages into the repository. No images were downloaded or rights status inferred beyond the exact source-page terms.
