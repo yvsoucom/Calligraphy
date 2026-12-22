@@ -51,12 +51,12 @@ class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
         plan = build_hierarchical_analysis_plan(
             self.score, Request(), knowledge_root=self.knowledge_root
         )
-        by_scope = {task["scope"]: task for task in plan["tasks"]}
+        by_scope = {task["scope"]: task for task in plan["tasks"] if task["scope"] in {"whole_artwork", "page"}}
         self.assertEqual([], by_scope["whole_artwork"]["parent_context_ids"])
         self.assertEqual(["work-jingyesi"], by_scope["page"]["parent_context_ids"])
-        line = next(task for task in plan["tasks"] if task["scope"] == "line")
+        line = next(task for task in plan["tasks"] if task["scope"] == "line" and task["node_id"] == "line-1")
         self.assertEqual(["work-jingyesi", "page-1"], line["parent_context_ids"])
-        character = next(task for task in plan["tasks"] if task["scope"] == "character")
+        character = next(task for task in plan["tasks"] if task["scope"] == "character" and task["node_id"] == "line-1-char-1")
         self.assertEqual(
             ["work-jingyesi", "page-1", "line-1"],
             character["parent_context_ids"],
