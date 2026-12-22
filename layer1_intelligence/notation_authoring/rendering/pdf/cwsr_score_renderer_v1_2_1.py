@@ -103,6 +103,10 @@ def _used_concepts(score: dict[str, Any], index: dict[str, tuple[str, dict[str, 
             cid = _obj(stroke).get("stroke_type_concept_id")
             if cid in index:
                 used[cid] = index[cid]
+        for annotation in scope.get("structure", []):
+            cid = _obj(annotation).get("concept_id")
+            if cid in index:
+                used[cid] = index[cid]
     return used
 
 
@@ -382,20 +386,17 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
                     x += column_width
                 y -= row_height
 
-            # Relations are explicit links between character columns, not
-            # additional character columns and never inferred from whitespace.
-            for relation in relations:
-                relation = _obj(relation)
-                from_id, to_id = relation.get("from_id"), relation.get("to_id")
-                local_from = next((i for i, char in enumerate(band) if char.get("character_id") == from_id), None)
-                local_to = next((i for i, char in enumerate(band) if char.get("character_id") == to_id), None)
-                if local_from is not None and local_to is not None:
-                    detail = (
-                        f"{from_id} → {to_id} | {_plain(relation.get('value'))} "
-                        f"{relation.get('unit', '')} | {relation.get('temporal_role', 'unspecified')}"
-                    )
-                    y = draw_wrapped_row("INTER-CHARACTER RHYTHM", detail, y,
-                                         indent=table_indent, font_size=5.2)
+        # Relations are explicit links between character occurrences, not
+        # additional character columns and never inferred from whitespace.
+        for relation in relations:
+            relation = _obj(relation)
+            detail = (
+                f"{relation.get('from_id', '?')} → {relation.get('to_id', '?')} | "
+                f"{_plain(relation.get('value'))} {relation.get('unit', '')} | "
+                f"{relation.get('temporal_role', 'unspecified')}"
+            )
+            y = draw_wrapped_row("INTER-CHARACTER RHYTHM", detail, y,
+                                 indent=table_indent, font_size=5.2)
         return y
 
     # Recursive depth-first presentation: PAGE header/metadata, then each
