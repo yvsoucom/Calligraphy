@@ -23,6 +23,13 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-freefont-ttf fonts-dejavu-core
           python -m pip install reportlab jsonschema
+      - name: Run CWSR v1.2.0 schema and semantic conformance tests
+        run: |
+          PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
+          PYTHONPATH=. python -m unittest discover -s tests -p "test_cwsr_v12_libai_scenarios.py" -v
+      - name: Generate three Li Bai CWSR v1.2.0 scenarios
+        run: |
+          PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v12_scenarios
       - name: Compile Li Bai human-readable score PDF
         run: |
           PYTHONPATH=. python tools/render_cwsr_score.py \
@@ -56,6 +63,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/01_quiet_studio.json
+          git add layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/02_rhythm_authored.json
+          git add layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/03_full_performance.json
           git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
           git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v1.0.0_migration_draft.pdf
           git add layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf
