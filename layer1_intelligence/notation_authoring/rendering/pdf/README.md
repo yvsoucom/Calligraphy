@@ -34,6 +34,7 @@ Install ReportLab and the configured CJK/symbol fonts before rendering.
 
 ```bash
 python -m unittest discover -s tests -p "test_cwsr_score_renderer.py" -v
+python -m unittest discover -s tests -p "test_cwsr_v1_2_pdf_renderer.py" -v
 ```
 
 The legacy `python -m tools.render_cwsr_score` entry point remains available as a compatibility wrapper.
