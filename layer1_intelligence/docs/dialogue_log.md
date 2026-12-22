@@ -1401,3 +1401,37 @@ This proposal does **not** mean putting score occurrences into the taxonomy. Reu
 
 ### Status
 This is an architecture recommendation recorded for review, not an executed migration. No taxonomy JSON, symbol registry, score, schema, renderer, validator, test or directory was changed in this discussion. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Approve Taxonomy/Symbol Co-location and Plan Legacy-ID Migration
+
+**User decision/request:** The user agreed with co-locating optional symbol definitions inside taxonomy concepts and asked whether legacy IDs should be migrated to new IDs. Save this discussion.  
+**Branch:** `research/three-layer-agi`.
+
+### Decision
+Adopt the co-location principle: each WORK, RHYTHM or PERFORMANCE taxonomy concept owns its semantic definition and, when applicable, its optional symbol metadata. The old standalone symbol registry is a migration source, not a second permanent source of truth.
+
+**Yes, migrate legacy IDs to canonical domain-qualified IDs where the semantic mapping is confirmed.** For example, a legacy `short_pause` could become `cwsr.rhythm.short_pause`. However, migration must be evidence-based and must not be a blind string replacement.
+
+### Required legacy-ID migration policy
+1. **Create an explicit migration/alias map first.** For every legacy ID record its old ID, proposed canonical ID, owning domain/family/concept, mapping status, rationale, source registry/version and affected consumers/occurrences.
+2. **Classify mappings:** one-to-one confirmed; one-to-many or many-to-one requiring semantic review; deprecated/no replacement; unresolved/ambiguous; and already canonical. Do not force an uncertain mapping.
+3. **Preserve backward compatibility.** Taxonomy concept records should retain legacy IDs in an `aliases` or equivalent field, and a machine-readable migration map should support old score files and external consumers during a defined transition period.
+4. **Migrate score instances only after validation.** Update legacy IDs in scores to canonical IDs only where the mapping is confirmed. Preserve every occurrence, associated parameters, ordering and provenance. Do not alter the meaning of a score occurrence merely to make its ID conform.
+5. **Handle the two currently unregistered Li Bai IDs explicitly.** `sequence_cross_checked` and `stroke_subtype_pending` each occur 84 times in the known 580 `notation_symbols[]` occurrences. They must be investigated and mapped, retained as explicit unresolved legacy extensions, or otherwise handled through a documented decision—not silently discarded or guessed.
+6. **Update all consumers coherently.** Schemas, validators, renderers, tests, examples, documentation and legacy Shu Dao/CWSR consumers must resolve canonical IDs and, during transition, supported aliases.
+7. **Verify equivalence before retirement.** Compare pre/post occurrence counts and score structure; test old and new score fixtures; confirm rendered outputs and semantic interpretations; retain a rollback point. Retire the old `symbols.json` only after all supported consumers have migrated and compatibility requirements are met.
+
+### Important distinction
+An ID migration changes the identifier, not automatically the concept. If an old record combines multiple meanings or its domain ownership is uncertain, split or review the semantic concepts first. A legacy alias must never conceal a semantic change. Glyph changes are also independent from ID migration.
+
+### Planned order of work
+1. Revise the architecture document to make taxonomy concept + optional symbol the normative organization.
+2. Audit the complete repository for taxonomy/symbol paths and every legacy ID consumer.
+3. Build and review the complete old-ID → canonical-ID map, including aliases and unresolved records.
+4. Implement the consolidated domain taxonomy files and compatibility resolver.
+5. Migrate score instances and all consumers in a coordinated, tested change.
+6. Remove the standalone registry only after successful verification and an agreed deprecation period.
+
+### Status and scope
+This entry records approval of the co-location direction and the recommended ID-migration policy. **No IDs or score occurrences have yet been migrated.** No production JSON, schema, renderer, validator or directory was changed in this discussion. All changes remain on `research/three-layer-agi`; `master` remains untouched.
