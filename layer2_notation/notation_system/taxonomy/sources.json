@@ -99,6 +99,97 @@
         "common single-component, left-right, top-bottom, enclosing and multi-part character layouts"
       ],
       "limitations": "Introductory teaching classification; explicitly non-exhaustive and not a calligraphy-specific script-variant catalogue."
+    },
+    {
+      "id": "smithsonian_running_script",
+      "title": "Running Script (行書)",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/running-script/",
+      "supports": [
+        "running-script stroke condensation",
+        "joining of separate characters by linking strokes"
+      ],
+      "limitations": "Museum overview; not a complete character-level allograph inventory."
+    },
+    {
+      "id": "smithsonian_cursive_script",
+      "title": "Cursive Script (草書)",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/cursive-script/",
+      "supports": [
+        "cursive script abbreviation",
+        "continuous brush movement and reduced stroke structure"
+      ],
+      "limitations": "Museum overview; direct exemplar annotation is still required."
+    },
+    {
+      "id": "smithsonian_clerical_script",
+      "title": "Clerical Script (隸書)",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/clerical-script/",
+      "supports": [
+        "modulated and tapered clerical strokes",
+        "distinct downward sweeping strokes",
+        "clerical development from seal script"
+      ],
+      "limitations": "Museum overview; individual stele and calligrapher forms vary."
+    },
+    {
+      "id": "smithsonian_seal_script",
+      "title": "Seal Script (篆書)",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia-archive.si.edu/learn/chinas-calligraphic-arts/seal-script/",
+      "supports": [
+        "large-seal and small-seal distinction",
+        "Qin small-seal standardization",
+        "symmetrical structure and thin even lines in small seal"
+      ],
+      "limitations": "Museum overview; large-seal is a broad family and requires witness-specific identification."
+    },
+    {
+      "id": "chinaculture_cursive_subtypes",
+      "title": "Evolution of Chinese Script: Caoshu and Xingshu",
+      "publisher": "China Culture",
+      "url": "https://en.chinaculture.org/sgfw/2004-06/28/content_256108_2.htm",
+      "supports": [
+        "Zhangcao, Jincao and Kuangcao subtypes",
+        "historical and stylistic distinctions among cursive forms"
+      ],
+      "limitations": "General cultural overview; subtype definitions should be cross-checked against scholarly and exemplar sources."
+    },
+    {
+      "id": "unicode_small_seal_data",
+      "title": "Unicode UAX #60: Data for East Asian Scripts — Small Seal",
+      "publisher": "Unicode Consortium",
+      "url": "https://www.unicode.org/reports/tr60/",
+      "supports": [
+        "structured source identifiers for Small Seal character datasets",
+        "distinction of Small Seal data sources"
+      ],
+      "limitations": "Encoding/data-source reference, not a calligraphy stroke taxonomy."
+    },
+    {
+      "id": "unicode_shuowen_character_variants",
+      "title": "Mapping Principles of Small Seal Glyphs in Different Shuowen Versions (WG2 N5307)",
+      "publisher": "ISO/IEC JTC 1/SC 2/WG 2",
+      "url": "https://www.unicode.org/wg2/docs/n5307_Mapping%20Principles%20of%20Small%20Seal%20Glyphs%20in%20Different%20Shuowen%20Versions.pdf",
+      "supports": [
+        "version-dependent Small Seal glyph forms",
+        "separate treatment of Zhengzhuan, Guwen and Zhouwen",
+        "historical character-form and component-structure variation"
+      ],
+      "limitations": "Character encoding harmonization proposal; not a full paleographic component dictionary."
+    },
+    {
+      "id": "shuowen_warring_states_components",
+      "title": "The Shuowen Jiezi in the Light of the Warring States Manuscripts",
+      "publisher": "De Gruyter",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/9783110459302-003/html",
+      "supports": [
+        "historical variation in component decomposition",
+        "differences between Small Seal and later character component analyses"
+      ],
+      "limitations": "Specialist historical-linguistic study; individual component claims must be checked against the cited character and edition."
     }
   ]
 }
