@@ -192,3 +192,8 @@ Each file uses one concept-record structure. The concept owns its optional embed
 The common structural schema is `../schemas/cwsr-domain-taxonomy.schema.json`. It enforces domain-qualified IDs and the no-alias/no-runtime-resolver policy. A forward-only score schema draft is `../schemas/cwsr-score-v1.0.0.schema.json`; it accepts dotted concept IDs, removes the standalone symbol-registry version pin, requires per-domain taxonomy versions, separates sequence verification from subtype verification, and rejects the deprecated duplicate character-level `stroke_events` field.
 
 **Important:** These are draft target files, not yet the live production source. The old `taxonomy.json`, `symbols.json`, active score instances, original score schema, authoring code and renderer remain unchanged while the coordinated migration is prepared. No old IDs are accepted by the new score schema. The temporary mapping worksheet links each proposed mapping to its target file; it is not loaded at runtime.
+
+ 
+**Latest implementation state (2026-12-22):** The three draft domain files now exist with 77 WORK, 32 RHYTHM and 29 PERFORMANCE concepts. The common taxonomy schema is `../schemas/cwsr-domain-taxonomy.schema.json`; the forward-only score schema is `../schemas/cwsr-score-v1.0.0.schema.json`; the forward-only notation manifest is `../notation-v1.0.0.json`. A standard-library structural test is in `../../../tests/test_cwsr_domain_taxonomies.py`.
+
+All new concepts remain `PROPOSED`. The old files and runtime consumers are still the current production path pending coordinated migration. Do not interpret the existence of the target files as a completed score migration.
