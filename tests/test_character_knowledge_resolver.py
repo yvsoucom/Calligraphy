@@ -56,7 +56,7 @@ class CharacterKnowledgeResolverTests(unittest.TestCase):
         family_checks = knowledge["taxonomy_validation"]["work_stroke_family_checks"]
         self.assertTrue(all(item["exists"] and item["stroke_scope"] for item in family_checks.values()))
         self.assertTrue(all(item["status"] == "PROPOSED" for item in family_checks.values()))
-        self.assertEqual("character", report["score_level"])
+        self.assertEqual("partial_stroke", report["score_level"])
         self.assertEqual(1, report["stroke_plans_composed"])
 
         character_tasks = [
