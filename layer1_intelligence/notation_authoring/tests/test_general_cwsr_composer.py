@@ -1,4 +1,4 @@
-"""Tests for the general-purpose CWSR v1.2.0 authoring composer."""
+"""Tests for the general-purpose CWSR v1.2.1 authoring composer."""
 from __future__ import annotations
 
 import json
@@ -18,7 +18,7 @@ from layer2_notation.notation_system.validation.taxonomy_loader import load_taxo
 
 
 ROOT = Path(__file__).resolve().parents[3]
-SCHEMA_PATH = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.0.schema.json"
+SCHEMA_PATH = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
 
 
 class GeneralComposerTests(unittest.TestCase):
