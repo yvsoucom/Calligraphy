@@ -6,7 +6,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from layer1_intelligence.notation_authoring.cwsr_instance_authoring import (
+from layer1_intelligence.notation_authoring.legacy.cwsr_instance_authoring import (
     author_instance,
     build_score_instance,
     load_json,
