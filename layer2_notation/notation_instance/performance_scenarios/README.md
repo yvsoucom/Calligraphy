@@ -56,7 +56,7 @@ At the time these fixtures were created, the 0.3.0-draft schema superseded 0.2.0
 
 ## Further schema design review
 
-The follow-up review of identifier scope, time/clock semantics, and optional performance phases is recorded in `layer2_notation/ontology/CWSR_SCHEMA_DESIGN_REVIEW.md` as historical design research.
+The follow-up review of identifier scope, time/clock semantics, and optional performance phases is recorded in `layer2_notation/notation_system/ontology/CWSR_SCHEMA_DESIGN_REVIEW.md` as historical design research.
 
 
 **Lifecycle rule:** retain these files for regression/provenance, but keep them outside active authoring, active instance selection, and current-schema validation workflows except for the explicitly named legacy regression test.
