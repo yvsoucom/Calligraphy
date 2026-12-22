@@ -252,3 +252,16 @@ The v1.2.0 PDF compiler is implemented in `cwsr_score_renderer_v1_2.py` and is s
 **Schema limitation:** CWSR v1.2.0 currently has no dedicated inter-character or inter-line gap-event object. The renderer can display a gap/rest when represented by valid scoped taxonomy annotations, but it cannot create a distinct relational gap event from mere adjacency. Adding a first-class gap relation requires a versioned notation-schema change and is not silently introduced by PDF code.
 
 Sections 9–10 describe the earlier v0.4.0 standalone symbol registry and its legacy renderer integration. That registry remains relevant only to pre-v1.2.0/legacy score exports. It is not the symbol authority for CWSR v1.2.0, whose concepts own optional symbols in the three domain taxonomies.
+
+
+## 13. First-class gap relations — version boundary clarification (2026-12-22)
+
+The human-score presentation requirement remains that inter-character and inter-line relations should be represented **between** the related occurrences. However, the canonical CWSR v1.2.0 schema does not yet provide typed relation records with explicit endpoint IDs. Earlier compatibility-renderer support for legacy gap events must not be interpreted as proof that canonical v1.2.0 supports this relation model.
+
+The design proposal is recorded in [CWSR Inter-Character and Inter-Line Gap Relations](../../docs/cwsr_gap_relation_schema_proposal_2026-12-22.md). The proposed next schema version separates:
+
+- WORK spatial relations (visible character spacing and line/column spacing);
+- RHYTHM temporal relations (pause, duration and continuity between occurrences);
+- PERFORMANCE events (actions associated with a transition, where authored or evidenced).
+
+Until that version is accepted and implemented, the v1.2.0 renderer must display only information explicitly represented by v1.2.0 annotations. It must not infer pairwise endpoints from adjacency or turn spatial spacing into temporal pause. This clarification supersedes any implication in earlier layout requirements that every canonical v1.2.0 score can already encode first-class gap events.
