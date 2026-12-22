@@ -328,7 +328,7 @@ def compose_score(
     score = {
         "schema_id": SCHEMA_ID,
         "schema_version": SCHEMA_VERSION,
-        "score_id": request.score_id or f"cwsr-{work_slug}-{request.script_profile}-v1-2-1",
+        "score_id": request.score_id or f"cwsr-{work_slug}-{request.script_profile}-{request.scenario}-v1-2-1",
         "score_version": request.score_version,
         "taxonomy_versions": _taxonomy_pins(),
         "metadata": metadata,
