@@ -79,11 +79,9 @@ def concept_glyphs(
 
 
 def _register_fonts(pdfmetrics: Any, UnicodeCIDFont: Any, TTFont: Any) -> tuple[str, str]:
-    cjk_name = "CWSR-STSong"
     symbol_name = "CWSR-FreeSerif"
-    if cjk_name not in pdfmetrics.getRegisteredFontNames():
+    if "STSong-Light" not in pdfmetrics.getRegisteredFontNames():
         pdfmetrics.registerFont(UnicodeCIDFont("STSong-Light"))
-        pdfmetrics.registerFontFamily(cjk_name, normal=cjk_name)
     # Register a Unicode symbol font only when the runtime actually provides it.
     if SYMBOL_FONT_PATH.is_file() and symbol_name not in pdfmetrics.getRegisteredFontNames():
         pdfmetrics.registerFont(TTFont(symbol_name, str(SYMBOL_FONT_PATH)))
