@@ -3244,3 +3244,17 @@ RHYTHM and PERFORMANCE are optional and accepted only as explicit canonical v1.2
 - Updated this dialogue log
 
 All commits target `research/three-layer-agi`; `master` remains untouched. CI status must be checked before claiming the new or full test suite passes.
+
+
+### Retrieval and validation refinement
+
+A follow-up inspection of the active Layer-1 knowledge confirmed that the current corpus contains institutional/script-level reference records (including the five-script reference catalog and Yan Zhenqing source-witness corpus), while character-level stroke transcription is still pending. The composer was refined accordingly:
+
+- It now reads the selected script's entries from `layer1_intelligence/knowledge/script_reference_catalog.json`.
+- It separately reports matching style references when the supplied style identifies a catalogued artist.
+- It distinguishes script/style context sources from character-specific records; style-level evidence is never treated as proof of character stroke order.
+- It reports matching character JSON records as review candidates and does not promote them into stroke plans.
+- It now executes both the active v1.2.0 JSON Schema validator and semantic validator before returning a score.
+- Added a regression test for script/style reference-catalog retrieval and made the new tests directory discoverable.
+
+The current corpus does not yet contain reviewed per-character stroke transcriptions for the composer to consume. Consequently, character-level output with an explicit coverage gap is the evidence-supported first implementation; automatic stroke-plan authoring is not claimed. This is a deliberate boundary, not a fabricated completion of the pending transcription work.
