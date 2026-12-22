@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 import json
+import unittest
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -17,7 +18,7 @@ FIXTURE = (
 )
 
 
-class TestCWSRRelationsV121:
+class TestCWSRRelationsV121(unittest.TestCase):
     def setUp(self):
         self.score = json.loads(FIXTURE.read_text(encoding="utf-8"))
         self.schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
