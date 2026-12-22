@@ -203,6 +203,8 @@ def build_rhythm_authored() -> dict[str, Any]:
         "Relative durations, grouping, accents, pauses, and cadence are explicitly authored without a compulsory clock.",
     )
     work = score["work"]
+    work["information"]["attributes"]["authoring_scenario"] = "rhythm_authored"
+    work.pop("performance", None)
     work["rhythm"] = {
         "annotations": [
             _annotation(
@@ -265,6 +267,7 @@ def build_full_performance() -> dict[str, Any]:
         "A complete illustrative performance event sequence with optional preparation, embodied movement, brush handling, writing, and presentation.",
     )
     work = score["work"]
+    work["information"]["attributes"]["authoring_scenario"] = "full_performance"
     # Events at narrower semantic scopes are attached to those exact score nodes.
     first_line = work["pages"][0]["lines"][0]
     first_line["performance"] = {
