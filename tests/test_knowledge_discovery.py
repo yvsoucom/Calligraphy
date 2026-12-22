@@ -116,12 +116,14 @@ class TestKnowledgeDiscovery(unittest.TestCase):
 
     def test_same_scope_domain_queries_are_grouped_without_losing_task_targets(self):
         gaps = [
-            {"task_id": "t1", "scope": "character", "node_id": "c1", "domain": "WORK"},
-            {"task_id": "t2", "scope": "character", "node_id": "c2", "domain": "WORK"},
+            {"task_id": "t1", "scope": "character", "node_id": "c1", "domain": "WORK", "scope_content": "永"},
+            {"task_id": "t2", "scope": "character", "node_id": "c2", "domain": "WORK", "scope_content": "年"},
         ]
         queries = build_web_search_queries(gaps, title="静夜思", script_profile="kaishu")
         self.assertEqual(1, len(queries))
         self.assertEqual(["t1", "t2"], queries[0]["target_task_ids"])
+        self.assertIn("永", queries[0]["query"])
+        self.assertIn("年", queries[0]["query"])
 
     def test_execute_web_discovery_reuses_provider_and_reader_contracts(self):
         from layer1_intelligence.notation_system_develop.research_models import SourceRecord
