@@ -231,3 +231,12 @@ After the user approves the classification:
 - No production symbol registry, schema, score instance, renderer, PDF, test or workflow was changed.
 - No tests were run or claimed.
 - All documentation changes target `research/three-layer-agi`; `master` remains untouched.
+
+ 
+## 12. Decision update — no backward compatibility and revised ink ownership
+
+**2026-12-22 authoritative update:** The earlier instructions in this review to preserve legacy aliases, use a compatibility adapter, or keep old IDs resolvable are superseded. Migrate old IDs directly to canonical IDs or typed non-symbol fields. Do not retain aliases or a runtime compatibility resolver. The temporary worksheet at `../migration/legacy_id_mapping_v0.1.json` is a non-runtime migration artifact and is deleted after successful verification.
+
+The three ink entries (`ink_wet`, `ink_dry`, `ink_flying_white`) require one further ownership refinement against the established distinction: visible ink appearance in a completed work is WORK; physical ink preparation, loading, replenishment and handling are PERFORMANCE. The migration worksheet therefore proposes WORK-side visible-appearance concepts for these labels only. If a score field actually describes material condition or handling, define a distinct PERFORMANCE concept rather than reusing the WORK concept. This update does not infer a physical cause from a visible trace.
+
+The 41 candidate IDs remain proposals, not approved production IDs. Six concepts remain unresolved as described above. No production registry, schema, score or renderer was changed by this documentation update.
