@@ -1,0 +1,406 @@
+{
+  "schema_id": "cwsr.calligraphy_score",
+  "schema_version": "1.2.0",
+  "score_id": "libai-jingyesi-rhythm-authored-v1.2.0",
+  "score_version": "1.2.0-draft",
+  "taxonomy_versions": {
+    "taxonomy_manifest_version": "1.0.0-draft",
+    "domains": {
+      "WORK": "0.1.0-draft",
+      "RHYTHM": "0.1.0-draft",
+      "PERFORMANCE": "0.1.0-draft"
+    }
+  },
+  "metadata": {
+    "title": "李白《静夜思》— Rhythm-authored",
+    "language": "zh-Hans",
+    "script_profile": "kaishu",
+    "description": "Synthetic authored scenario fixture. Relative durations, grouping, accents, pauses, and cadence are explicitly authored without a compulsory clock. It is a notation example, not a historical record of Li Bai's calligraphy or a reconstruction of a specific performance."
+  },
+  "work": {
+    "work_id": "work-jingyesi",
+    "title": "静夜思",
+    "text": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+    "information": {
+      "description": "Poem by 李白. The instance preserves the common simplified-character text variant and four-verse grouping."
+    },
+    "pages": [
+      {
+        "page_id": "page-1",
+        "page_index": 1,
+        "lines": [
+          {
+            "line_id": "line-1",
+            "line_index": 1,
+            "text": "床前明月光",
+            "characters": [
+              {
+                "character_id": "line-1-char-1",
+                "character_index": 1,
+                "glyph": "床"
+              },
+              {
+                "character_id": "line-1-char-2",
+                "character_index": 2,
+                "glyph": "前"
+              },
+              {
+                "character_id": "line-1-char-3",
+                "character_index": 3,
+                "glyph": "明"
+              },
+              {
+                "character_id": "line-1-char-4",
+                "character_index": 4,
+                "glyph": "月"
+              },
+              {
+                "character_id": "line-1-char-5",
+                "character_index": 5,
+                "glyph": "光"
+              }
+            ],
+            "rhythm": {
+              "annotations": [
+                {
+                  "annotation_id": "line-1-grouping",
+                  "concept_id": "cwsr.rhythm.line.rhythm.pause_grouping",
+                  "value": {
+                    "group": "verse",
+                    "relative_duration": [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "notes": "The five characters remain in their authored verse order; relative values are illustrative.",
+                  "provenance_refs": [
+                    "prov-synthetic-authoring"
+                  ]
+                },
+                {
+                  "annotation_id": "line-1-tempo",
+                  "concept_id": "cwsr.rhythm.line.rhythm.tempo_curve",
+                  "value": {
+                    "profile": "authored_qualitative",
+                    "clock_required": false
+                  },
+                  "notes": "Qualitative pacing contour only; not a claim about a historical recitation or performance.",
+                  "provenance_refs": [
+                    "prov-synthetic-authoring"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "line_id": "line-2",
+            "line_index": 2,
+            "text": "疑是地上霜",
+            "characters": [
+              {
+                "character_id": "line-2-char-1",
+                "character_index": 1,
+                "glyph": "疑",
+                "rhythm": {
+                  "annotations": [
+                    {
+                      "annotation_id": "accent-2-1",
+                      "concept_id": "cwsr.rhythm.character.rhythm.intra_character_pulse",
+                      "value": {
+                        "accent": "opening emphasis",
+                        "relative_duration": 1.0,
+                        "unit": "relative_unit"
+                      },
+                      "notes": "An authored relative accent; this is not a measured duration or stroke-level instruction.",
+                      "provenance_refs": [
+                        "prov-synthetic-authoring"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "character_id": "line-2-char-2",
+                "character_index": 2,
+                "glyph": "是"
+              },
+              {
+                "character_id": "line-2-char-3",
+                "character_index": 3,
+                "glyph": "地"
+              },
+              {
+                "character_id": "line-2-char-4",
+                "character_index": 4,
+                "glyph": "上"
+              },
+              {
+                "character_id": "line-2-char-5",
+                "character_index": 5,
+                "glyph": "霜",
+                "rhythm": {
+                  "annotations": [
+                    {
+                      "annotation_id": "accent-2-5",
+                      "concept_id": "cwsr.rhythm.character.rhythm.intra_character_pulse",
+                      "value": {
+                        "accent": "line-ending suspension",
+                        "relative_duration": 1.0,
+                        "unit": "relative_unit"
+                      },
+                      "notes": "An authored relative accent; this is not a measured duration or stroke-level instruction.",
+                      "provenance_refs": [
+                        "prov-synthetic-authoring"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "rhythm": {
+              "annotations": [
+                {
+                  "annotation_id": "line-2-grouping",
+                  "concept_id": "cwsr.rhythm.line.rhythm.pause_grouping",
+                  "value": {
+                    "group": "verse",
+                    "relative_duration": [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "notes": "The five characters remain in their authored verse order; relative values are illustrative.",
+                  "provenance_refs": [
+                    "prov-synthetic-authoring"
+                  ]
+                },
+                {
+                  "annotation_id": "line-2-tempo",
+                  "concept_id": "cwsr.rhythm.line.rhythm.tempo_curve",
+                  "value": {
+                    "profile": "authored_qualitative",
+                    "clock_required": false
+                  },
+                  "notes": "Qualitative pacing contour only; not a claim about a historical recitation or performance.",
+                  "provenance_refs": [
+                    "prov-synthetic-authoring"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "line_id": "line-3",
+            "line_index": 3,
+            "text": "举头望明月",
+            "characters": [
+              {
+                "character_id": "line-3-char-1",
+                "character_index": 1,
+                "glyph": "举"
+              },
+              {
+                "character_id": "line-3-char-2",
+                "character_index": 2,
+                "glyph": "头"
+              },
+              {
+                "character_id": "line-3-char-3",
+                "character_index": 3,
+                "glyph": "望",
+                "rhythm": {
+                  "annotations": [
+                    {
+                      "annotation_id": "accent-3-3",
+                      "concept_id": "cwsr.rhythm.character.rhythm.intra_character_pulse",
+                      "value": {
+                        "accent": "lifted phrase emphasis",
+                        "relative_duration": 1.0,
+                        "unit": "relative_unit"
+                      },
+                      "notes": "An authored relative accent; this is not a measured duration or stroke-level instruction.",
+                      "provenance_refs": [
+                        "prov-synthetic-authoring"
+                      ]
+                    }
+                  ]
+                }
+              },
+              {
+                "character_id": "line-3-char-4",
+                "character_index": 4,
+                "glyph": "明"
+              },
+              {
+                "character_id": "line-3-char-5",
+                "character_index": 5,
+                "glyph": "月"
+              }
+            ],
+            "rhythm": {
+              "annotations": [
+                {
+                  "annotation_id": "line-3-grouping",
+                  "concept_id": "cwsr.rhythm.line.rhythm.pause_grouping",
+                  "value": {
+                    "group": "verse",
+                    "relative_duration": [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "notes": "The five characters remain in their authored verse order; relative values are illustrative.",
+                  "provenance_refs": [
+                    "prov-synthetic-authoring"
+                  ]
+                },
+                {
+                  "annotation_id": "line-3-tempo",
+                  "concept_id": "cwsr.rhythm.line.rhythm.tempo_curve",
+                  "value": {
+                    "profile": "authored_qualitative",
+                    "clock_required": false
+                  },
+                  "notes": "Qualitative pacing contour only; not a claim about a historical recitation or performance.",
+                  "provenance_refs": [
+                    "prov-synthetic-authoring"
+                  ]
+                }
+              ]
+            }
+          },
+          {
+            "line_id": "line-4",
+            "line_index": 4,
+            "text": "低头思故乡",
+            "characters": [
+              {
+                "character_id": "line-4-char-1",
+                "character_index": 1,
+                "glyph": "低"
+              },
+              {
+                "character_id": "line-4-char-2",
+                "character_index": 2,
+                "glyph": "头"
+              },
+              {
+                "character_id": "line-4-char-3",
+                "character_index": 3,
+                "glyph": "思"
+              },
+              {
+                "character_id": "line-4-char-4",
+                "character_index": 4,
+                "glyph": "故"
+              },
+              {
+                "character_id": "line-4-char-5",
+                "character_index": 5,
+                "glyph": "乡",
+                "rhythm": {
+                  "annotations": [
+                    {
+                      "annotation_id": "accent-4-5",
+                      "concept_id": "cwsr.rhythm.character.rhythm.intra_character_pulse",
+                      "value": {
+                        "accent": "final settling",
+                        "relative_duration": 1.0,
+                        "unit": "relative_unit"
+                      },
+                      "notes": "An authored relative accent; this is not a measured duration or stroke-level instruction.",
+                      "provenance_refs": [
+                        "prov-synthetic-authoring"
+                      ]
+                    }
+                  ]
+                }
+              }
+            ],
+            "rhythm": {
+              "annotations": [
+                {
+                  "annotation_id": "line-4-grouping",
+                  "concept_id": "cwsr.rhythm.line.rhythm.pause_grouping",
+                  "value": {
+                    "group": "verse",
+                    "relative_duration": [
+                      1,
+                      1,
+                      1,
+                      1
+                    ]
+                  },
+                  "notes": "The five characters remain in their authored verse order; relative values are illustrative.",
+                  "provenance_refs": [
+                    "prov-synthetic-authoring"
+                  ]
+                },
+                {
+                  "annotation_id": "line-4-tempo",
+                  "concept_id": "cwsr.rhythm.line.rhythm.tempo_curve",
+                  "value": {
+                    "profile": "authored_qualitative",
+                    "clock_required": false
+                  },
+                  "notes": "Qualitative pacing contour only; not a claim about a historical recitation or performance.",
+                  "provenance_refs": [
+                    "prov-synthetic-authoring"
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "rhythm": {
+      "annotations": [
+        {
+          "annotation_id": "poem-tempo-arc",
+          "concept_id": "cwsr.rhythm.whole_work.rhythm.macro_tempo_arc",
+          "value": {
+            "relative_profile": [
+              "measured",
+              "slightly_suspended",
+              "renewed",
+              "settled"
+            ],
+            "clock_required": false
+          },
+          "notes": "An authored relative pacing arc across the four lines; labels are interpretive notation, not measured timing.",
+          "provenance_refs": [
+            "prov-synthetic-authoring"
+          ]
+        },
+        {
+          "annotation_id": "poem-cadence",
+          "concept_id": "cwsr.rhythm.cadence",
+          "value": {
+            "closure": "settled",
+            "relative_duration": 1.25,
+            "unit": "relative_unit"
+          },
+          "notes": "Relative closing weight; no seconds, BPM, or absolute start time is specified.",
+          "provenance_refs": [
+            "prov-synthetic-authoring"
+          ]
+        }
+      ]
+    }
+  },
+  "provenance": [
+    {
+      "provenance_id": "prov-synthetic-authoring",
+      "epistemic_status": "authored",
+      "source": "CWSR v1.2.0 Li Bai scenario authoring fixture",
+      "description": "Scenario-specific authored notation; not an observation or historical performance source."
+    }
+  ]
+}
