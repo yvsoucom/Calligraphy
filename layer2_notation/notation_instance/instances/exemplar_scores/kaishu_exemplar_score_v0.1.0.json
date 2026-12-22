@@ -1,0 +1,1165 @@
+{
+  "schema_id": "cwsr.calligraphy_score",
+  "schema_version": "1.0.0",
+  "score_id": "cwsr-kaishu-exemplar-batch-01",
+  "score_version": "0.1.0-draft",
+  "work": {
+    "title": "顏真卿《多寶塔碑》— 楷書 exemplar excerpt",
+    "text": "大唐西京千福寺多寶佛塔感應碑文",
+    "script": "kaishu",
+    "script_name_zh": "楷書",
+    "calligrapher": "顏真卿",
+    "exemplar_id": "KAI.EXEMPLAR.MET.DUOBAOTA_1977_375_13"
+  },
+  "notation": {
+    "system": "CWSR",
+    "dimensions": [
+      "structure",
+      "rhythm",
+      "performance"
+    ],
+    "levels": [
+      "stroke",
+      "character",
+      "line",
+      "page",
+      "whole_work"
+    ],
+    "human_score_style": "symbol_first_music_score",
+    "taxonomy_versions": {
+      "work": "0.1.0-draft",
+      "rhythm": "0.1.0-draft",
+      "performance": "0.1.0-draft"
+    },
+    "notation_system_version": "1.0.0"
+  },
+  "performance_hierarchy": {
+    "canonical_levels": [
+      "whole_work",
+      "page",
+      "line",
+      "character",
+      "stroke"
+    ],
+    "symbolic_representation": {
+      "domain_taxonomies": {
+        "work": "0.1.0-draft",
+        "rhythm": "0.1.0-draft",
+        "performance": "0.1.0-draft"
+      },
+      "style": "semantic concept IDs; no glyph symbols asserted in this draft",
+      "unknown_states": {
+        "unspecified": "Not yet annotated; no claim is made.",
+        "unknown": "Evidence exists but cannot resolve the value.",
+        "not_applicable": "The dimension does not apply."
+      },
+      "rule": "Only explicit or source-supported annotations may be encoded; absent values remain unspecified."
+    },
+    "inheritance_rule": "No parent-to-child inheritance is asserted in this exemplar draft; unspecified child values remain unspecified."
+  },
+  "pages": [
+    {
+      "page_id": "cwsr-kaishu-exemplar-batch-01-page-01",
+      "page_index": 1,
+      "lines": [
+        {
+          "system_id": "cwsr-kaishu-exemplar-batch-01-sequence-container",
+          "text": "大唐西京千福寺多寶佛塔感應碑文",
+          "characters": [
+            {
+              "glyph": "大",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.001",
+                "occurrence_index_in_excerpt": 1,
+                "component_segmentation_status": "unresolved",
+                "candidate_component_glyphs": [],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "唐",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.002",
+                "occurrence_index_in_excerpt": 2,
+                "component_segmentation_status": "unresolved",
+                "candidate_component_glyphs": [],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "西",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.003",
+                "occurrence_index_in_excerpt": 3,
+                "component_segmentation_status": "unresolved",
+                "candidate_component_glyphs": [],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "京",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.004",
+                "occurrence_index_in_excerpt": 4,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "亠",
+                  "口",
+                  "小"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "千",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.005",
+                "occurrence_index_in_excerpt": 5,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "丿",
+                  "十"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "福",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.006",
+                "occurrence_index_in_excerpt": 6,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "礻",
+                  "畐"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "寺",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.007",
+                "occurrence_index_in_excerpt": 7,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "土",
+                  "寸"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "多",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.008",
+                "occurrence_index_in_excerpt": 8,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "夕",
+                  "夕"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "寶",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.009",
+                "occurrence_index_in_excerpt": 9,
+                "component_segmentation_status": "unresolved",
+                "candidate_component_glyphs": [],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "佛",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.010",
+                "occurrence_index_in_excerpt": 10,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "亻",
+                  "弗"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "塔",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.011",
+                "occurrence_index_in_excerpt": 11,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "土",
+                  "荅"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "感",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.012",
+                "occurrence_index_in_excerpt": 12,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "咸",
+                  "心"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "應",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.013",
+                "occurrence_index_in_excerpt": 13,
+                "component_segmentation_status": "unresolved",
+                "candidate_component_glyphs": [],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "碑",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.014",
+                "occurrence_index_in_excerpt": 14,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "石",
+                  "卑"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "文",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "KAISHU.B01.CHAR.015",
+                "occurrence_index_in_excerpt": 15,
+                "component_segmentation_status": "unresolved",
+                "candidate_component_glyphs": [],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            }
+          ],
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No line-level temporal annotation has been authored."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No line-level performance annotation has been authored."
+          },
+          "notation_symbols": [],
+          "lineation_status": "not_transcribed_from_source_witness",
+          "container_note": "This is an excerpt-order container only; it does not assert that all excerpt characters occupy one historical calligraphic line."
+        }
+      ],
+      "rhythm": {
+        "status": "unspecified",
+        "evidence": "No page-level rhythm annotation has been authored."
+      },
+      "performance": {
+        "status": "unspecified",
+        "evidence": "No page-level performance annotation has been authored."
+      },
+      "notation_symbols": [],
+      "page_layout_status": "not_transcribed_from_source_witness"
+    }
+  ],
+  "systems": [
+    {
+      "system_id": "cwsr-kaishu-exemplar-batch-01-sequence-container",
+      "text": "大唐西京千福寺多寶佛塔感應碑文",
+      "characters": [
+        {
+          "glyph": "大",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.001",
+            "occurrence_index_in_excerpt": 1,
+            "component_segmentation_status": "unresolved",
+            "candidate_component_glyphs": [],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "唐",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.002",
+            "occurrence_index_in_excerpt": 2,
+            "component_segmentation_status": "unresolved",
+            "candidate_component_glyphs": [],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "西",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.003",
+            "occurrence_index_in_excerpt": 3,
+            "component_segmentation_status": "unresolved",
+            "candidate_component_glyphs": [],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "京",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.004",
+            "occurrence_index_in_excerpt": 4,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "亠",
+              "口",
+              "小"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "千",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.005",
+            "occurrence_index_in_excerpt": 5,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "丿",
+              "十"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "福",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.006",
+            "occurrence_index_in_excerpt": 6,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "礻",
+              "畐"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "寺",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.007",
+            "occurrence_index_in_excerpt": 7,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "土",
+              "寸"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "多",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.008",
+            "occurrence_index_in_excerpt": 8,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "夕",
+              "夕"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "寶",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.009",
+            "occurrence_index_in_excerpt": 9,
+            "component_segmentation_status": "unresolved",
+            "candidate_component_glyphs": [],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "佛",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.010",
+            "occurrence_index_in_excerpt": 10,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "亻",
+              "弗"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "塔",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.011",
+            "occurrence_index_in_excerpt": 11,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "土",
+              "荅"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "感",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.012",
+            "occurrence_index_in_excerpt": 12,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "咸",
+              "心"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "應",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.013",
+            "occurrence_index_in_excerpt": 13,
+            "component_segmentation_status": "unresolved",
+            "candidate_component_glyphs": [],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "碑",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.014",
+            "occurrence_index_in_excerpt": 14,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "石",
+              "卑"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "文",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "KAISHU.B01.CHAR.015",
+            "occurrence_index_in_excerpt": 15,
+            "component_segmentation_status": "unresolved",
+            "candidate_component_glyphs": [],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        }
+      ],
+      "rhythm": {
+        "status": "unspecified",
+        "evidence": "No line-level temporal annotation has been authored."
+      },
+      "performance": {
+        "status": "unspecified",
+        "evidence": "No line-level performance annotation has been authored."
+      },
+      "notation_symbols": [],
+      "lineation_status": "not_transcribed_from_source_witness",
+      "container_note": "This is an excerpt-order container only; it does not assert that all excerpt characters occupy one historical calligraphic line."
+    }
+  ],
+  "art_whole": {
+    "notation_symbols": [],
+    "page": {
+      "page_id": "cwsr-kaishu-exemplar-batch-01-page-01",
+      "page_index": 1,
+      "rhythm": {
+        "status": "unspecified",
+        "evidence": "No page-level rhythm annotation has been authored."
+      },
+      "performance": {
+        "status": "unspecified",
+        "evidence": "No page-level performance annotation has been authored."
+      },
+      "notation_symbols": []
+    }
+  },
+  "exemplar_context": {
+    "batch_id": "five_script_exemplar_annotation_batch_01",
+    "exemplar_id": "KAI.EXEMPLAR.MET.DUOBAOTA_1977_375_13",
+    "witness_description": "The Metropolitan Museum of Art object 1977.375.13: a 20th-century rubbing, not an autograph manuscript.",
+    "transcription": "大唐西京千福寺多寶佛塔感應碑文",
+    "transcription_scope": "Only the 10–15 character excerpt represented in the occurrence records; not the full work transcription.",
+    "source_ids": [
+      "met_64028_duobao",
+      "npm_33063_duobao_transcription"
+    ],
+    "source_labels": [
+      "The Metropolitan Museum of Art, object 1977.375.13 (20th-century rubbing)",
+      "National Palace Museum, Taipei, object 33063 (separate Ming-dynasty rubbing; parallel transcription witness)"
+    ],
+    "image_source": {
+      "url": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/64028/1686093/main-image",
+      "rights": "Public Domain (The Met Open Access)",
+      "local_asset_status": "not_downloaded"
+    },
+    "text_source": {
+      "source_id": "npm_33063_duobao_transcription",
+      "relationship": "Transcription from a separate Ming-dynasty rubbing of the same stele; align against the Met image before making occurrence-specific claims."
+    },
+    "witness_observations": [
+      "Met identifies the object as a 20th-century rubbing and marks the image Public Domain.",
+      "Palace Museum describes the monument's structure as dense and compact with plump, angular strokes; this is contextual, not a per-character annotation."
+    ],
+    "transcription_status": "parallel_witness_transcription_pending_image_alignment",
+    "provenance_warning": "The excerpt order is taken from the annotation batch. It is not a verified transcription of the entire work's layout or lineation."
+  },
+  "authoring_status": {
+    "status": "DRAFT_EXEMPLAR_SCORE_PENDING_IMAGE_ALIGNMENT",
+    "human_machine_pair_id": "cwsr-kaishu-exemplar-batch-01",
+    "machine_json_is_canonical": true,
+    "human_view_is_derived": true,
+    "visual_character_alignment": "pending",
+    "component_segmentation": "candidate_or_unresolved_only",
+    "script_specific_allographs": "pending",
+    "stroke_order": "not_assessed",
+    "rhythm": "unspecified",
+    "performance": "unspecified",
+    "page_and_line_layout": "not_transcribed",
+    "schema_validation": "not_run_in_this_authoring_step",
+    "practitioner_review": "pending"
+  },
+  "compatibility": {
+    "systems_role": "Schema-required compatibility projection of pages[0].lines; do not independently edit.",
+    "canonical_hierarchy": "pages[].lines[].characters[]"
+  }
+}
