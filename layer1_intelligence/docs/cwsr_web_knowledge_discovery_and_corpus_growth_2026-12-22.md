@@ -142,3 +142,30 @@ Implemented the first local-first discovery and provenance workflow:
 - Added `tests/test_knowledge_discovery.py` for local coverage, domain-specific queries, candidate status, URL filtering, provider errors, corroboration, rights and unresolved-gap handling.
 
 Important boundary: the composer currently generates research requests; a runtime search provider must execute them and return candidate metadata. Candidate collection is not equivalent to source reading, claim extraction, human review, or corpus promotion. No automatic promotion of search results is enabled. The current tests have been added but must be confirmed by GitHub Actions before claiming they pass.
+
+## Web execution bridge — 2026-12-23
+
+The composer can now optionally execute the targeted requests through the repository's existing Layer-1 web infrastructure:
+
+- Reuses `layer1_intelligence/notation_system_develop/source_adapters.py` (`BraveWebSearch` and `HttpDocumentReader`) rather than introducing a second provider stack.
+- `execute_web_discovery()` connects grouped domain/scope queries to the configured provider, normalizes the results, and retrieves a bounded number of public HTML/plain-text pages.
+- Search requests for identical scope/domain/query contexts are grouped while retaining all target task IDs. Character and line summaries are included in query context when available.
+- Search and page retrieval remain separate from evidence interpretation. Retrieved excerpts are explicitly marked `retrieved_unreviewed`; no claims are synthesized, no source is promoted, and no source files are downloaded.
+- The composer exposes opt-in CLI flags: `--web-search` and `--web-read-limit`. Live Brave search requires `BRAVE_SEARCH_API_KEY`; without it, the sidecar records provider errors rather than pretending discovery succeeded.
+- The existing HTTP reader's public-URL validation, redirect validation, timeout and byte limits are reused.
+
+Example (from repository root):
+
+```bash
+export BRAVE_SEARCH_API_KEY="..."
+python -m layer1_intelligence.notation_authoring.general_cwsr_composer \
+  --request path/to/request.json \
+  --output path/to/score.json \
+  --web-search --web-read-limit 5
+```
+
+The generated analysis sidecar contains the search candidates and retrieved excerpts. These are leads for claim-level review, not accepted knowledge. A reasoning/review stage and a curated knowledge-promotion command are still required before they can cover analysis tasks.
+
+### CI follow-up
+
+The previous complete-suite run executed 134 tests; all eight hierarchical-knowledge and initial discovery tests passed, but three older tests errored because their expected v1.0.0 migration-draft path still pointed to `notation_instance/instances/`. The migration draft had already been archived under `notation_instance/legacy/obsolete_score_drafts/`. Both test files have now been updated to the actual archived path. A fresh workflow run is required to confirm the correction and the new web-execution tests.
