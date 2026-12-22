@@ -1,7 +1,7 @@
 {
   "$comment": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.",
 "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/yvsoucom/Calligraphy/blob/research/three-layer-agi/layer1_intelligence/notation_authoring/knowledge_records/schemas/calligraphy-exercise.schema.json",
+  "$id": "https://github.com/yvsoucom/Calligraphy/blob/research/three-layer-agi/layer1_intelligence/learning/curricula/schemas/calligraphy-exercise.schema.json",
   "title": "Calligraphy Learning Exercise",
   "description": "Curriculum unit for progressive stroke, component, character, line, page, and transfer exercises.",
   "type": "object",

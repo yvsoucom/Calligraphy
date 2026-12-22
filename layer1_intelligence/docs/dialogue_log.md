@@ -3688,3 +3688,27 @@ The user approved implementing automatic discovery of official institutional rec
 ### Validation status
 - GitHub Actions run 51161224639 passed before this phase.
 - This phase requires a new CI run; no test success is claimed until that run completes.
+
+
+## 2026-12-23 — Layer-1 learning subsystem consolidation, phase 3
+
+**User request:** Continue the Layer-1 directory audit implementation and save this discussion.
+
+### Phase 3 ownership decisions and moves
+- Moved the curriculum package from `notation_authoring/curricula/` to `learning/curricula/`, including exercise definitions, progress example, selector, accepted-feedback adapter, README and curriculum-progress schema.
+- Moved the RSL feedback schema and run exporter from `notation_authoring/feedback_schema/` to `learning/feedback/`.
+- Moved the calligraphy-exercise schema from the authoring knowledge-record schema directory to `learning/curricula/schemas/`, where its domain ownership belongs.
+- Updated curriculum command examples and the exercise schema's repository-path `$id`.
+- Added subsystem-level documentation explaining the boundary between learning, knowledge, notation authoring and Layer-3 RSL output.
+- Added smoke tests that import the moved modules and validate the moved curriculum/feedback JSON files.
+- The accepted-feedback gate remains unchanged: only explicitly accepted findings with explicit known curriculum weakness signals can affect progress. Unresolved findings, unreviewed mappings and unknown signals remain excluded.
+
+### Safeguards
+- The notation authoring package no longer owns curriculum or feedback orchestration; it remains responsible for authoring notation instances.
+- No Layer-2 notation instance is modified by curriculum integration.
+- No feedback was promoted or learner progress updated by this directory move.
+- Historical dialogue entries are retained unchanged.
+
+### Validation status
+- Phase 2 knowledge consolidation commit: `efc71bd70a258e049e824343d21b91dfab495034`; its CI run 51162240404 was still in progress when this phase was prepared.
+- This phase requires its own CI run; no test success is claimed until completion.

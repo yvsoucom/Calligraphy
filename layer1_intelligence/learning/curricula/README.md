@@ -11,9 +11,9 @@ asset/rights state, human-review records, and observed weakness signals.
 From the repository root:
 
 ```bash
-python layer1_intelligence/notation_authoring/curricula/select_next_exercise.py \
-  --curriculum layer1_intelligence/notation_authoring/curricula/kaishu_jingyesi_foundation_v0.1.json \
-  --progress layer1_intelligence/notation_authoring/curricula/kaishu_jingyesi_progress.example.json
+python layer1_intelligence/learning/curricula/select_next_exercise.py \
+  --curriculum layer1_intelligence/learning/curricula/kaishu_jingyesi_foundation_v0.1.json \
+  --progress layer1_intelligence/learning/curricula/kaishu_jingyesi_progress.example.json
 ```
 
 The example progress file is intentionally empty. With no evidence or review
@@ -35,9 +35,9 @@ free-text descriptions or metric names.
 Example:
 
 ```bash
-python layer1_intelligence/notation_authoring/curricula/rsl_feedback_to_curriculum.py \
-  --curriculum layer1_intelligence/notation_authoring/curricula/kaishu_jingyesi_foundation_v0.1.json \
-  --progress layer1_intelligence/notation_authoring/curricula/kaishu_jingyesi_progress.example.json \
+python layer1_intelligence/learning/curricula/rsl_feedback_to_curriculum.py \
+  --curriculum layer1_intelligence/learning/curricula/kaishu_jingyesi_foundation_v0.1.json \
+  --progress layer1_intelligence/learning/curricula/kaishu_jingyesi_progress.example.json \
   --feedback path/to/accepted-rsl-feedback.json \
   --output path/to/updated-progress.json
 ```
@@ -52,8 +52,8 @@ Run the selector against the resulting progress file to rank eligible exercises.
 A weakness signal affects priority only; all prerequisites, evidence, exemplar
 rights/assets, and exercise-review gates still apply.
 
-The example progress file remains an empty starter state. No tests or CI are run
-at this research stage.
+The example progress file remains an empty starter state. Dedicated path/import
+smoke tests are included in the repository test suite.
 
 ## Export RSL controller output into Layer-1 feedback
 
@@ -61,7 +61,7 @@ Before using the curriculum adapter, convert the controller's run result into
 formal feedback records:
 
 ```bash
-python layer1_intelligence/notation_authoring/feedback_schema/export_rsl_run.py \
+python layer1_intelligence/learning/feedback/export_rsl_run.py \
   --run path/to/rsl-run.json \
   --output-dir path/to/layer1-feedback \
   --reference-asset-id your-immutable-reference-id \
