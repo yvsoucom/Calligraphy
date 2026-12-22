@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import textwrap
 from dataclasses import dataclass, field
@@ -38,6 +39,15 @@ try:
 except ImportError:  # module execution from package root is preferred
     from taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest
     from score_semantic_validator import validate_score
+
+try:
+    from layer1_intelligence.notation_authoring.character_knowledge_resolver import (
+        resolve_character_knowledge, run_notation_agent_for_character_gaps,
+    )
+except ImportError:
+    from character_knowledge_resolver import (
+        resolve_character_knowledge, run_notation_agent_for_character_gaps,
+    )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 KNOWLEDGE_ROOT = REPO_ROOT / "layer1_intelligence" / "knowledge"
@@ -226,6 +236,9 @@ def compose_score(
     *,
     allow_proposed: bool = True,
     knowledge_root: Path | None = None,
+    research_agent: Any = None,
+    use_web_research: bool = False,
+    research_read_limit: int = 5,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
     _validate_request(request)
@@ -345,14 +358,31 @@ def compose_score(
     if request.performance is not None:
         score["performance"] = request.performance
     _apply_scenario_profile(score, request)
+    effective_knowledge_root = knowledge_root or KNOWLEDGE_ROOT
+    character_knowledge = resolve_character_knowledge(
+        score,
+        request,
+        knowledge_root=effective_knowledge_root,
+        repo_root=REPO_ROOT,
+    )
     coverage = retrieve_knowledge(request, knowledge_root)
+    coverage["character_knowledge"] = character_knowledge
     coverage["analysis_plan"] = build_hierarchical_analysis_plan(
         score,
         request,
         knowledge_root=knowledge_root or KNOWLEDGE_ROOT,
         include_optional_strokes=True,
     )
-    reviewed_records = load_reviewed_knowledge(knowledge_root or KNOWLEDGE_ROOT)
+    character_knowledge_by_glyph = {
+        item["glyph"]: item
+        for item in character_knowledge.get("occurrences", [])
+    }
+    for task in coverage["analysis_plan"].get("tasks", []):
+        if task.get("scope") == "character":
+            task["character_knowledge"] = character_knowledge_by_glyph.get(
+                task.get("scope_content"), {}
+            )
+    reviewed_records = load_reviewed_knowledge(effective_knowledge_root)
     coverage["local_knowledge_coverage"] = assess_local_knowledge_coverage(
         coverage["analysis_plan"], reviewed_records
     )
@@ -368,14 +398,36 @@ def compose_score(
         "Layer-1 knowledge. An external search provider must collect candidates; "
         "candidates require claim-level review before use or corpus promotion."
     )
+    if research_agent is not None:
+        coverage["character_agent_research"] = run_notation_agent_for_character_gaps(
+            character_knowledge,
+            repository_root=REPO_ROOT,
+            use_web=use_web_research,
+            read_limit=research_read_limit,
+            agent=research_agent,
+        )
+    stroke_plan_count = sum(
+        1
+        for page in score.get("work", {}).get("pages", [])
+        for line in page.get("lines", [])
+        for character in line.get("characters", [])
+        if character.get("stroke_plan")
+    )
     coverage.update({
         "script_profile": request.script_profile,
         "scenario": request.scenario,
         "style": request.style,
         "exemplar": request.exemplar,
-        "score_level": "character",
-        "stroke_plans_composed": 0,
-        "reason": "No reviewed, schema-compatible stroke transcription was promoted automatically. A human-reviewed knowledge resolver is required before stroke plans can be emitted.",
+        "score_level": "partial_stroke" if stroke_plan_count else "character",
+        "stroke_plans_composed": stroke_plan_count,
+        "reason": (
+            "Only exact, internally consistent source-backed primary-feature sequences were "
+            "authored as partial stroke plans. Detailed stroke subtypes and character component "
+            "decomposition remain unresolved unless separately supported and reviewed."
+            if stroke_plan_count else
+            "No exact, taxonomy-compatible character stroke sequence was available. "
+            "The character hierarchy is retained and unresolved details remain explicit."
+        ),
     })
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     schema_errors = sorted(
@@ -660,9 +712,29 @@ def main(argv: list[str] | None = None) -> int:
                         help="Execute targeted public-web discovery for local knowledge gaps (requires BRAVE_SEARCH_API_KEY)")
     parser.add_argument("--web-read-limit", type=int, default=5,
                         help="Maximum number of discovered source pages to inspect (default: 5)")
+    parser.add_argument(
+        "--no-agent-research", action="store_true",
+        help="Disable the automatic Layer-1 NotationSystemAgent fallback for unresolved character knowledge",
+    )
     args = parser.parse_args(argv)
     request = load_text_request(args.request) if args.request.suffix.lower() == ".txt" else load_request(args.request)
-    score, coverage = compose_score(request, allow_proposed=not args.approved_only)
+    research_agent = None
+    use_agent_web = args.web_search or bool(os.environ.get("BRAVE_SEARCH_API_KEY"))
+    if not args.no_agent_research:
+        # The implemented Layer-1 research agent is invoked only for exact-glyph
+        # knowledge gaps. Web search is used when explicitly requested or when
+        # a provider credential is already configured in the runtime.
+        from layer1_intelligence.notation_system_develop.notation_system_agent import (
+            NotationSystemAgent,
+        )
+        research_agent = NotationSystemAgent()
+    score, coverage = compose_score(
+        request,
+        allow_proposed=not args.approved_only,
+        research_agent=research_agent,
+        use_web_research=use_agent_web,
+        research_read_limit=max(1, min(args.web_read_limit, 20)),
+    )
     if args.web_search:
         coverage["web_discovery"] = execute_web_discovery(
             coverage.get("web_discovery_requests", []),
