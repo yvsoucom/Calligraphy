@@ -1,4 +1,4 @@
-"""Unit tests for CWSR v1.2.0 semantic validation."""
+"""Unit tests for CWSR v1.2.1 semantic validation."""
 import unittest
 
 from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
@@ -10,7 +10,7 @@ def candidate_score():
     taxonomy = load_all_domain_taxonomies()
     return {
         "schema_id": "cwsr.calligraphy_score",
-        "schema_version": "1.2.0",
+        "schema_version": "1.2.1",
         "score_id": "score-test",
         "score_version": "0.1",
         "taxonomy_versions": {
