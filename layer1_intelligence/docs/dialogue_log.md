@@ -3581,3 +3581,31 @@ The user approved implementing automatic discovery of official institutional rec
 - Tightened consistency between official URLs and explicitly declared official domains.
 - Expanded discovery tests to exercise automatic query generation end-to-end and ensure the multi-host requirement is tested using two actual pages on the same host.
 - Follow-up commits: `237645560287786b597745c8889feca9aede46a5` (multi-host test), `f7a438fab893681eb99c7838a3f9bc9c8caf872c` (optional generated queries), `145c6f8e2e62c8792c39ef32d2f08b442a442943` (end-to-end generated-query test), `bd1a94cb11deee9d2ffc0aecbd24d44d3b7afb48` (automatic task routing), and `f657007b56dfc244db453c7a4f96615ed0b297f6` (accurate unregistered proposal status).
+
+
+## 2026-12-23 — CI confirmation and configurable source-verification backend
+
+**User request:** Continue after the trusted-source discovery implementation, verify the pending CI result, implement the next backend step where possible, and save this discussion.
+
+### CI result
+- GitHub Actions run `51155127977` for commit `2de3e8bf2a433eef45f624231db66836d0471348` on `research/three-layer-agi` completed with conclusion `success`.
+- The `unit-tests` job passed all listed steps: CWSR schema/semantic conformance, three Li Bai scenario generation, human-readable PDF compilation (current and migration draft), legacy Shu Dao PDF compilation, artifact upload and the complete unittest suite.
+- Run: https://github.com/yvsoucom/Calligraphy/actions/runs/51155127977
+
+### Backend implementation
+- Added `openai_compatible_source_verifier.py`, a configurable OpenAI-compatible Chat Completions adapter for trusted-source profile assessment.
+- Runtime configuration: `CALLIGRAPHY_VERIFIER_API_KEY` (fallback `OPENAI_API_KEY`), `CALLIGRAPHY_VERIFIER_MODEL` (fallback `OPENAI_MODEL`), optional `CALLIGRAPHY_VERIFIER_BASE_URL` and `CALLIGRAPHY_VERIFIER_TIMEOUT`.
+- `NotationSystemAgent` now auto-loads this backend only when credentials and a model are present; explicitly injected backends still take precedence.
+- The model returns a proposal only. Existing deterministic checks still validate inspected source IDs, exact URIs/titles, verbatim excerpt presence, official-host consistency, required identity/official-domain/publication/authority-scope roles and cross-host evidence before registration.
+- Added `tests/test_openai_compatible_source_verifier.py` with mocked HTTP transport tests. No test makes a live API call.
+- Updated the notation-system README and claim-level agent documentation with configuration, privacy/data-handling and operational limits.
+
+### Pilot status and limitations
+- The adapter code is implemented, but no API credentials or model endpoint were available in this session; no live backend call was made.
+- No live institution has been verified or registered. The institutional pilot remains pending until runtime credentials and live web-search configuration (`BRAVE_SEARCH_API_KEY`, `use_web=True`) are supplied in the execution environment.
+- The verifier transmits inspected source text to the configured endpoint; operators must check provider retention/processing terms and only submit material they are permitted to process.
+- A model assessment is not cryptographic proof. Deterministic validation verifies evidence traceability and consistency, not the truth of institutional claims. Claim-level authority still needs separate assessment.
+
+### Branch and scope
+- All changes are confined to `research/three-layer-agi`; `master` remains the untouched baseline.
+- Next action: configure runtime secrets outside Git, run a narrowly scoped museum/library pilot using official institutional identity/catalogue records plus independent publication metadata, inspect every cited excerpt, and review the CI run triggered by these new commits before considering any profile verified.
