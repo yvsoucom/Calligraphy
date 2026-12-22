@@ -116,3 +116,12 @@ Some of these may prove to be structural delimiters, epistemic/status markers or
 ## 8. Scope and status
 
 This audit is an inventory and preliminary classification only. No symbol ID, registry entry, schema, score instance, renderer, PDF, test or workflow was modified. No test pass is claimed. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+ 
+## 9. Decision update — direct replacement, no aliases or compatibility resolver
+
+**2026-12-22 authoritative update:** The earlier recommendations in this inventory to create aliases, resolve old IDs during a compatibility period, or preserve old score formats at runtime are superseded. The project decision is direct migration to canonical domain-qualified IDs with **no backward compatibility**. Do not add legacy IDs to taxonomy `aliases`, do not implement an old-ID resolver, and do not require post-migration consumers to accept old IDs.
+
+The temporary worksheet is `../migration/legacy_id_mapping_v0.1.json`; it is not a runtime registry and will be removed after verified migration. The new normative architecture is Section 12 of `CWSR_LAYER2_THREE_DOMAIN_TAXONOMY_AND_SYMBOL_ARCHITECTURE.md`.
+
+The current count and score snapshot remain unchanged. No production IDs or score occurrences have been rewritten in this update.
