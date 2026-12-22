@@ -439,9 +439,23 @@
         }
       }
     },
-    "scopeBase": {
+    "work": {
       "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_id",
+        "pages"
+      ],
       "properties": {
+        "work_id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
         "information": {
           "$ref": "#/$defs/scopeInformation"
         },
@@ -453,52 +467,14 @@
         },
         "performance": {
           "$ref": "#/$defs/performance"
-        }
-      }
-    },
-    "work": {
-      "allOf": [
-        {
-          "$ref": "#/$defs/scopeBase"
         },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "work_id",
-            "pages"
-          ],
-          "properties": {
-            "work_id": {
-              "$ref": "#/$defs/id"
-            },
-            "title": {
-              "type": "string"
-            },
-            "text": {
-              "type": "string"
-            },
-            "information": {
-              "$ref": "#/$defs/scopeInformation"
-            },
-            "work_concept_annotations": {
-              "$ref": "#/$defs/workAnnotations"
-            },
-            "rhythm": {
-              "$ref": "#/$defs/rhythm"
-            },
-            "performance": {
-              "$ref": "#/$defs/performance"
-            },
-            "pages": {
-              "type": "array",
-              "items": {
-                "$ref": "#/$defs/page"
-              }
-            }
+        "pages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/page"
           }
         }
-      ]
+      }
     },
     "page": {
       "type": "object",
