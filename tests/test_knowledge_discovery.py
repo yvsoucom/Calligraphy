@@ -50,6 +50,17 @@ class TestKnowledgeDiscovery(unittest.TestCase):
         self.assertEqual(["brush-principles"], performance_gap["local_context_only_ids"])
 
 
+    def test_partial_task_evidence_does_not_close_domain_gap(self):
+        result = assess_local_knowledge_coverage(self.plan, [{
+            "domain": "WORK", "scope": "character",
+            "coverage_level": "task_evidence", "coverage_complete": False,
+            "review_status": "reviewed", "knowledge_id": "partial-work-fact",
+        }])
+        self.assertEqual(0, result["covered_count"])
+        work_gap = next(g for g in result["gaps"] if g["domain"] == "WORK")
+        self.assertEqual(["partial-work-fact"], work_gap["local_partial_evidence_ids"])
+
+
     def test_queries_are_domain_specific(self):
         gaps = [{"task_id": "t1", "scope": "character", "node_id": "c1", "domain": "PERFORMANCE"}]
         queries = build_web_search_queries(gaps, title="静夜思", script_profile="kaishu")
