@@ -3449,3 +3449,16 @@ The user corrected the previous workflow statement “Review: Is the proposition
 - The accepted-corpus promotion caller and retrieval/index workflow remain to be implemented.
 - Tests are added but have not been executed in a repository checkout or confirmed by CI. No passing test claim is made.
 - All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+### Additional safeguard — verify evidence against inspected source pages
+
+The autonomous reviewer now receives the actual inspected source-page records, not only the extracted claim and quoted excerpt. Before asking the review backend to decide, it checks that each cited source ID was inspected, the evidence URI matches that inspected source, and the exact quotation can be located in the retrieved text (whitespace-normalized). This prevents a reviewer from accepting a claim based only on a plausible-looking quotation detached from the retrieved page.
+
+Follow-up commits:
+- `524af6f9373112e66ad05adfccf1e15a37a4d9dc` — pass inspected source pages to the autonomous reviewer and validate evidence locations/quotes.
+- `b11f55d727010998a8a3d24a9ee4d922566614a6` — supply inspected source pages from the research orchestration.
+- `82be9f4ace4e0a0635e90bdf646cc20eeb3b12f0` — update tests for page-backed evidence review.
+- `27ab1c5d8d8f4103b0b376ad6565ebbb54841e94` — document this safeguard.
+
+This verifies the quote against the text retrieved by the reader; it does not independently authenticate the publisher, verify OCR against an image, or prove the source's claims true. Those remain responsibilities of the trust-review backend and, where appropriate, additional independent evidence.
