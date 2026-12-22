@@ -29,14 +29,14 @@ Do not use these modules for new work. New CWSR v1.2.0 documents must use `gener
 
 Notation-document renderers belong to Layer 1 because they produce human-readable representations of authored notation, not physical calligraphy. The rendering implementations are organized under `rendering/`:
 
-The existing generic PDF/SVG renderer paths described below support legacy and v1.0.0-era score formats. The new CWSR v1.2.0 Li Bai scenario author currently generates and validates canonical JSON instances; a v1.2.0-specific human-readable renderer integration has not yet been implemented.
+The PDF renderer now supports three distinct input generations: archived pre-v1.0.0 scores, forward-only v1.0.0 instances, and canonical CWSR v1.2.0 instances. The v1.2.0 path compiles the `work.pages[].lines[].characters[]` hierarchy and resolves concept glyphs from the manifest-loaded domain taxonomies.
 
-- `rendering/pdf/cwsr_score_renderer.py` dispatches forward-only v1.0.0 instances to `rendering/pdf/cwsr_score_renderer_v1.py`. The v1 renderer validates the instance and resolves optional glyphs from the embedded `symbol` object of each referenced taxonomy concept. It does not load `symbols.json` or translate legacy IDs.
+- `rendering/pdf/cwsr_score_renderer.py` dispatches v1.2.0 instances to `rendering/pdf/cwsr_score_renderer_v1_2.py` and v1.0.0 instances to `rendering/pdf/cwsr_score_renderer_v1.py`. Both current paths resolve optional glyphs from taxonomy concepts and do not load the retired standalone symbol registry.
 - The original renderer path remains available for archived pre-v1.0.0 scores; that legacy path is not the v1 notation contract.
 - `rendering/svg/symbol_score_renderer.py` renders the legacy symbolic-score layout to SVG and can optionally export PDF, PNG, or JPG.
 - `score_symbol.py` also contains a score-specific PDF authoring layout for its own CWSR draft format.
 
-The canonical JSON notation instance remains authoritative. Store a generated PDF/SVG counterpart with its Layer-2 notation instance, preserving the source score ID/version and renderer provenance. Example commands from the repository root:
+The canonical JSON notation instance remains authoritative. Store a generated PDF/SVG counterpart with its Layer-2 notation instance, preserving the source score ID/version and renderer provenance. The v1.2.0 PDF has page overview, multi-character line score, one-character-per-row detail, and a taxonomy-concept key. Example commands from the repository root:
 
 ```bash
 python -m layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer \
