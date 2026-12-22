@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 RENDERER_VERSION = "1.2.1"
+# Layout contract: one recursive view; one character per column; multiple aligned rows.
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
 
