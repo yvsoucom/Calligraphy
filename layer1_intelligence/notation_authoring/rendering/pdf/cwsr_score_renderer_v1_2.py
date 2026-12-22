@@ -109,7 +109,7 @@ def _used_concepts(score: dict[str, Any], index: dict[str, tuple[str, dict[str, 
 def _render_value(annotation: dict[str, Any], index: dict[str, tuple[str, dict[str, Any]]]) -> str:
     cid = annotation.get("concept_id")
     concept = index.get(cid, (None, {}))[1]
-    glyph = _obj(_obj(concept.get("symbol")).get("glyph"))
+    glyph = _obj(concept.get("symbol")).get("glyph", "")
     glyph = glyph if isinstance(glyph, str) else ""
     return (glyph + " " if glyph else "") + _annotation_text(annotation, index)
 
@@ -304,9 +304,17 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
     pdf.showPage()
 
     # Integrated legend: taxonomy concepts own their optional display glyphs.
-    y = header("CWSR TAXONOMY KEY")
+    y = header("CWSR TAXONOMY KEY / PROVENANCE")
     draw(margin, y, "Semantic concept IDs and definitions are authoritative; glyphs are optional visual forms.", 7)
-    y -= 18
+    y -= 16
+    draw(margin, y, f"Schema: {score.get('schema_version')} | Score version: {score.get('score_version')} | Renderer: {RENDERER_VERSION}", 6, "Helvetica")
+    y -= 12
+    for record in score.get("provenance", []):
+        record = _obj(record)
+        draw(margin, y, f"Provenance {record.get('provenance_id', 'unspecified')} | {record.get('epistemic_status', 'unknown')} | {record.get('source', 'source unspecified')} | {record.get('description', '')}", 5.5)
+        y -= 10
+        if y < bottom + 25:
+            y = new_page("CWSR TAXONOMY KEY / PROVENANCE")
     for cid, (domain, concept) in used.items():
         if y < bottom + 30:
             y = new_page("CWSR TAXONOMY KEY")
