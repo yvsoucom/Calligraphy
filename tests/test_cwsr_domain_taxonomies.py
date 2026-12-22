@@ -76,5 +76,14 @@ class TestCWSRDomainTaxonomies(unittest.TestCase):
         self.assertIn("stroke_subtype_status", stroke)
 
 
+    def test_stroke_verification_is_aspect_specific(self) -> None:
+        schema = json.loads(
+            (SCHEMA_DIR / "cwsr-score-v1.0.0.schema.json").read_text(encoding="utf-8")
+        )
+        stroke = schema["$defs"]["stroke"]["properties"]
+        self.assertIn("primary_feature_transcribed", stroke["verification_status"]["enum"])
+        self.assertIn("exemplar_realization_status", stroke)
+
+
 if __name__ == "__main__":
     unittest.main()
