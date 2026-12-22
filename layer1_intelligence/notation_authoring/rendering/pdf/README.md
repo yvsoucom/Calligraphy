@@ -3,7 +3,7 @@
 **Copyright (c) 2025-2026 Lican Huang**  
 **License:** MIT
 
-The generic hierarchical CWSR PDF compiler is a Layer-1 notation-authoring renderer. It converts an existing CWSR notation score into a human-readable score sheet; it does not infer calligraphic execution or generate actual brushwork.
+The hierarchical CWSR PDF compiler is a Layer-1 notation-authoring renderer. For CWSR v1.0.0 it validates the score against the forward-only schema and all manifest-loaded taxonomies, then converts the same machine-readable instance into a human-readable score sheet. It does not infer calligraphic execution or generate actual brushwork.
 
 ## Responsibilities
 
@@ -13,11 +13,14 @@ The generic hierarchical CWSR PDF compiler is a Layer-1 notation-authoring rende
 
 ## Supported hierarchy
 
-Whole work → page → line → character → stroke, including explicit begin/end and gap events. The compiler accepts CWSR `systems[]`, `lines[]`, and `pages[].lines[]` structures. Missing details remain visibly unspecified; untranscribed strokes remain placeholders.
+Whole work → page → line → character → stroke, including explicit begin/end and gap events. The v1.0.0 renderer accepts the schema-governed `systems[]` hierarchy and reads canonical stroke records only from `character.stroke_plan.stroke_events[]`. Concept glyphs are resolved from each referenced concept's optional embedded `symbol` field. No standalone symbol registry, legacy aliases or legacy-ID resolution are used for v1.0.0. Missing details remain visibly unspecified; untranscribed strokes remain placeholders. The old renderer path is retained only for archived pre-v1.0.0 material.
 
 ## Usage
 
 ```bash
+python -m layer1_intelligence.notation_authoring.cwsr_instance_authoring \
+  --score <layer2-instance>/score.json
+
 python -m layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer \
   --score <layer2-instance>/score.json \
   --output <layer2-instance>/score.pdf
