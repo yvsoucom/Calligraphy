@@ -402,3 +402,20 @@ The RHYTHM draft now has 34 concepts (12 symbol-bearing); the three domain files
 The 111 Li Bai `unverified` markers occur on distinct stroke records whose `verification_status` is already `primary_feature_transcribed` and whose source is `moe_gf0023_2020`. Do not replace this record-level status with a generic `unverified` value. The legacy marker may refer to an additional aspect, such as exemplar-specific realization; the exact aspect requires review. The forward-only score schema therefore allows `primary_feature_transcribed` and an optional `exemplar_realization_status` field, without asserting that this interpretation has been approved.
 
 All 16 Li Bai `unspecified` markers duplicate typed `unspecified` states already present on the gap's rhythm, performance, spacing and overall status fields. During migration, remove the redundant symbol occurrence but preserve those typed values.
+
+
+## 16. WORK-side visible features needed to simulate brush-method results
+
+The eight brush terms 藏锋、露锋、中锋、侧锋、回锋、出锋、提按、转锋 retain PERFORMANCE ownership when they denote physical brush methods, orientation or pressure actions. However, WORK must separately encode the visible result because a renderer needs target geometry and appearance, not only a description of the action.
+
+The WORK taxonomy now proposes six distinct stroke-level observable features: `stroke.start_appearance`, `stroke.terminal_appearance`, `stroke.contour_profile`, `stroke.width_profile`, `stroke.turning_geometry`, and `stroke.axis_trace`. These describe visible morphology and geometry, not the physical cause. Their relationships to PERFORMANCE concepts are cross-domain correspondences, not shared IDs or semantic duplication:
+
+| PERFORMANCE method | Separate WORK-side observation | Important limitation |
+|---|---|---|
+| 藏锋 / 露锋 | 起笔外观 | A visible start shape does not uniquely prove the entry method. |
+| 中锋 / 侧锋 | 笔画轮廓、笔画轴迹 | Contour and apparent axis do not reveal the actual brush-tip orientation with certainty. |
+| 回锋 / 出锋 | 收笔外观 | Terminal morphology does not uniquely identify the finishing action. |
+| 提按 | 笔画宽度变化 | Width is an observable result, not a calibrated pressure measurement. |
+| 转锋 | 笔画转折形态 | Turn geometry does not uniquely establish the physical turning technique. |
+
+For simulation, Layer 3 may use WORK as the desired visual target/constraint and PERFORMANCE as a process description or candidate generation strategy. Either domain may be incomplete: image reconstruction can describe WORK without knowing PERFORMANCE, while procedural calligraphy simulation benefits from both. No physical action should be inferred solely from a static image, rubbing or visible contour. The six new WORK concepts are PROPOSED and remain subject to expert/source review.
