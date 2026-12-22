@@ -18,8 +18,16 @@ try:
     from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
         build_hierarchical_analysis_plan,
     )
+    from layer1_intelligence.knowledge.knowledge_discovery import (
+        assess_local_knowledge_coverage, build_web_search_queries,
+        load_reviewed_knowledge,
+    )
 except ImportError:
     from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan
+    from knowledge_discovery import (
+        assess_local_knowledge_coverage, build_web_search_queries,
+        load_reviewed_knowledge,
+    )
 
 try:
     from layer2_notation.notation_system.validation.taxonomy_loader import (
@@ -311,6 +319,22 @@ def compose_score(
         request,
         knowledge_root=knowledge_root or KNOWLEDGE_ROOT,
         include_optional_strokes=True,
+    )
+    reviewed_records = load_reviewed_knowledge(knowledge_root or KNOWLEDGE_ROOT)
+    coverage["local_knowledge_coverage"] = assess_local_knowledge_coverage(
+        coverage["analysis_plan"], reviewed_records
+    )
+    coverage["web_discovery_requests"] = build_web_search_queries(
+        coverage["local_knowledge_coverage"]["gaps"],
+        title=request.title or work_slug,
+        script_profile=request.script_profile,
+        style=request.style,
+        exemplar=request.exemplar,
+    )
+    coverage["web_discovery_policy"] = (
+        "Requests are generated only for task/domain gaps not covered by reviewed "
+        "Layer-1 knowledge. An external search provider must collect candidates; "
+        "candidates require claim-level review before use or corpus promotion."
     )
     coverage.update({
         "script_profile": request.script_profile,
