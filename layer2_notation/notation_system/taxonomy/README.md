@@ -253,3 +253,44 @@ Each script keeps its own realization catalogue and exemplar evidence. Current c
 - WORK records visible form and orthographic structure. PERFORMANCE records embodied brush actions. RHYTHM records temporal organization.
 - Exact coordinates, contours as vector paths, control points and renderer parameters remain Layer-3 implementation data; Layer-2 WORK may specify qualitative form and source-backed constraints.
 - All newly added central concepts remain PROPOSED pending practitioner, source and exemplar review.
+
+
+## Systematic five-script stroke and component catalogue expansion
+
+This expansion addresses the uneven per-script candidate catalogues. It is a **progressive evidence-backed inventory**, not a claim that every historical or calligraphic component form has already been enumerated.
+
+### Current candidate catalogue sizes
+
+| Script | Stroke catalogue | Component identity candidates |
+|---|---:|---:|
+| 楷书 | 32 stroke types | 100 |
+| 行书 | 24 realization topics | 73 |
+| 草书 | 24 realization topics | 73 |
+| 隶书 | 24 realization topics | 72 |
+| 篆书 | 24 realization topics | 76 |
+
+The four expanded stroke files are realization catalogues, not a universal list of all possible strokes. Their additions cover script-specific tendencies such as running-script connection and compression, cursive conventional abbreviation and ligature, clerical stroke modulation and 波磔, and seal-script line/structure and historical-witness variation.
+
+### Component inventory model
+
+- Each script retains its own component registry and exemplar context.
+- The added cross-script entries use `canonical_identity` and the modern `glyph` only as a **lookup identity**. They do not claim that the modern glyph is the actual historical or calligraphic shape in 行书、草书、隶书 or 篆书.
+- `script_allograph` is deliberately null until a named witness is directly inspected. Its status remains `pending_direct_exemplar_annotation`.
+- Existing and added component records include standalone/compound use, enclosure, positional or other component roles, and character examples. These examples are retrieval aids, not proof that a given exemplar contains the exact decomposition.
+- Component identity, visual segmentation, semantic role, phonetic role, dictionary radical, historical form and script allograph must remain separate. A modern character's decomposition must not be projected backwards onto a seal or other historical form without evidence.
+- Recursive decomposition is allowed. A component can itself contain subcomponents; a character may admit competing analyses or model-specific forms.
+- The component inventory is intentionally open-ended. “All components” is an ongoing coverage goal to be approached by selected corpus/witness coverage and gap audits, not a finite universal list or a claim that these current counts are complete.
+
+### Script-specific research boundaries
+
+- **行书:** Smithsonian museum material supports stroke condensation and linking; the catalogue adds visible inked/implied connections, stroke reductions/mergers, contextual component compression and model variation. The Lanting Xu transmitted-copy tradition remains the current exemplar frame; the lost Wang Xizhi autograph is not treated as directly observable.
+- **草书:** Smithsonian and China Culture sources distinguish cursive abbreviation and continuous movement and describe 章草、今草、狂草. The catalogue keeps these substyles distinct and requires a recognized convention plus a named witness for each cursive component form.
+- **隶书:** Smithsonian and Met sources support modulated/tapered strokes and sweeping endings. 蚕头、雁尾、波磔 and flattened structure are treated as tendencies of selected models, not universal rules. Rubbing/carving mediation is explicitly recorded.
+- **篆书:** Smithsonian distinguishes 大篆 and 秦小篆. Unicode/ISO materials show that Small Seal datasets and Shuowen versions preserve distinct source and variant forms. Large Seal is not treated as one uniform script; component structures are witness- and edition-specific.
+- **楷书:** the existing 67 component candidates are supplemented to 100; the 32-entry stroke registry is retained. This does not validate the existing entries or imply that all Kaishu positional forms are represented.
+
+### Evidence policy and next validation
+
+New entries remain candidates. The next stage is not another blind list expansion: select named exemplar images and transcriptions per script, annotate actual character occurrences, record source edition/object/image locator, distinguish certain from uncertain decomposition, and add observed script allographs as separate records. For 篆书, choose a defined corpus (for example, a specified 《說文解字》 edition or a named 石鼓文 witness); for 隶书, identify individual steles; for 草书, identify 章草、今草 and 狂草 exemplars separately; for 行书, retain the transmitted-copy identity.
+
+All five script component registries and the four smaller stroke-realization registries are candidate catalogues. No score instance, notation schema, renderer, or runtime consumer was changed by this catalogue expansion. Direct image annotation, practitioner review, formal schema validation and automated tests remain pending.
