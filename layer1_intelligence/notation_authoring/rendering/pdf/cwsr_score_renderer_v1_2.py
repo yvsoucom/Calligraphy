@@ -1,8 +1,8 @@
 # Copyright (c) 2025-2026 Lican Huang
 # Licensed under the MIT License.
-"""CWSR v1.2.0 human-readable PDF compiler.
+"""CWSR v1.2.1 human-readable PDF compiler.
 
-The canonical v1.2.0 JSON instance is authoritative. This renderer compiles
+The canonical v1.2.1 JSON instance is authoritative. This renderer compiles
 three synchronized views and resolves semantic IDs only through the
 manifest-pinned WORK/RHYTHM/PERFORMANCE taxonomies.
 """
@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-RENDERER_VERSION = "1.2.0"
+RENDERER_VERSION = "1.2.1"
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
 
@@ -115,12 +115,12 @@ def _render_value(annotation: dict[str, Any], index: dict[str, tuple[str, dict[s
 
 
 def render_score(score: dict[str, Any], output_path: Path) -> Path:
-    if score.get("schema_id") != "cwsr.calligraphy_score" or score.get("schema_version") != "1.2.0":
-        raise ValueError("This renderer accepts only CWSR schema_version 1.2.0.")
+    if score.get("schema_id") != "cwsr.calligraphy_score" or score.get("schema_version") != "1.2.1":
+        raise ValueError("This renderer accepts only CWSR schema_version 1.2.1.")
     from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
     errors = validate_score(score, allow_proposed=True)
     if errors:
-        raise ValueError("CWSR v1.2.0 semantic validation failed:\n- " + "\n- ".join(errors))
+        raise ValueError("CWSR v1.2.1 semantic validation failed:\n- " + "\n- ".join(errors))
 
     try:
         from reportlab.lib import colors
@@ -146,7 +146,7 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
     pdf = canvas.Canvas(str(output_path), pagesize=page_size)
     pdf.setTitle(f"{title} — CWSR {score.get('score_version')}")
     pdf.setAuthor(str(metadata.get("creator") or "Lican Huang"))
-    pdf.setSubject(f"CWSR v1.2.0 human score; renderer {RENDERER_VERSION}; score {score.get('score_id')}")
+    pdf.setSubject(f"CWSR v1.2.1 human score; renderer {RENDERER_VERSION}; score {score.get('score_id')}")
     margin, bottom = 34, 38
 
     def draw(x: float, y: float, value: Any, size: float = 7, font: str = "STSong-Light"):
@@ -156,7 +156,7 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
     def header(view: str, page_label: str = "") -> float:
         draw(margin, height - 27, title, 14)
         draw(margin, height - 42,
-             f"CWSR v1.2.0 | {script} | Score {score.get('score_id')} | {view} {page_label}", 7, "Helvetica")
+             f"CWSR v1.2.1 | {script} | Score {score.get('score_id')} | {view} {page_label}", 7, "Helvetica")
         pdf.setStrokeColor(colors.grey)
         pdf.line(margin, height - 51, width - margin, height - 51)
         return height - 70
