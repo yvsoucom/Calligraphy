@@ -2156,3 +2156,51 @@ Created under `layer2_notation/notation_instance/instances/exemplar_scores/`:
 3. Add stroke sequence only when supported by the relevant witness and domain knowledge.
 4. Extend the PDF renderer to compile the three agreed human-score views from these canonical JSON instances: page overview, multi-character line score, and character detail with one occurrence per row.
 5. Add formal JSON Schema validation and regression tests before treating these drafts as validated score instances.
+
+
+## 2026-12-22 — Reaffirm the Li Bai First-Example Score-to-PDF Evaluation Workflow
+
+**Record type:** Project sequence clarification and evaluation plan  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+
+The user asked to review the earlier project discussions and reaffirm the original first-example workflow: begin with Li Bai's poem 《静夜思》, generate a machine-readable notation score, render that same score as a human-readable PDF, evaluate both representations and their consistency, and preserve this discussion.
+
+### Recovered decisions from the earlier discussions
+
+《静夜思》 is the first end-to-end proof-of-concept for the CWSR / three-layer architecture. It precedes the later five-script exemplar expansion; the later exemplars do not replace this initial Li Bai workflow.
+
+The paired artifacts previously specified for the Kaishu example are:
+
+- Machine-readable score: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.8.0.json`
+- Human-readable score: `libai_jingyesi_kaishu_human_score_v0.8.0.pdf` (the established project output/artifact name; confirm its current repository location when resuming implementation).
+
+The prior design record describes 4 poem lines, 20 character occurrences and 153 stroke events. The machine score carries stable occurrence/stroke identities and the work structure, with component/order information and the relevant rhythm/performance fields and evidence/provenance states. The PDF is a human-facing score compiled from the machine score, not a separately authored interpretation.
+
+### Agreed end-to-end sequence
+
+1. **Author the canonical machine score.** Use 《静夜思》 in Kaishu as the first bounded example. Keep source evidence, verified facts, proposed annotations and unresolved items explicitly distinguished.
+2. **Render the human PDF from that machine score.** The JSON is the canonical data source. The Layer-1 score-authoring/rendering facility produces the human-readable PDF; the PDF must not introduce independent or contradictory score content.
+3. **Evaluate the machine score.** Check parseability and schema/structural validity; poem transcription and occurrence counts; character/component hierarchy; stroke inventory and stroke sequence evidence; stable IDs; provenance and uncertainty; and correct separation of WORK, RHYTHM and PERFORMANCE.
+4. **Evaluate the PDF.** Check legibility and page layout; complete coverage of all poem lines, character occurrences and represented stroke events; correct ordering and grouping; visibility of notation symbols, boundaries, intervals and any rhythm/performance annotations; and suitability for human inspection.
+5. **Cross-evaluate JSON against PDF.** Verify that both views encode the same score: every displayed element maps to canonical data, IDs/order/counts agree, and no PDF-only or silently omitted information appears. Record discrepancies as defects, not as informal visual adjustments.
+6. **Conduct domain evaluation and iterate.** Review calligraphic correctness (character structure, components and stroke order) against reliable references or qualified human review. Review rhythm/performance only where supported. Feed corrections back into the canonical score and regenerate the PDF; retain versioned evaluation results and provenance.
+
+### Layer responsibilities retained
+
+- **Layer 1 — Agent / notation-authoring layer:** develops and maintains notation systems, authoring rules and human-score rendering facilities. It may author notation instances, but does not invent unsupported calligraphic geometry.
+- **Layer 2 — Notation layer:** stores the notation instance and canonical machine-readable score, together with its synchronized human-readable score artifact and evidence/status information.
+- **Layer 3 — Implementation layer:** interprets the Layer-2 score and combines it with suitable domain knowledge/gesture resources to realize detailed execution data and rendered calligraphy (for example SVG/PNG/JPEG). It does not redefine the canonical score while rendering it.
+
+The evaluation of the machine score and human PDF is a distinct stage before treating Layer-3 visual realization as evidence of correctness. A structurally valid JSON file or successfully generated PDF does not by itself establish calligraphic correctness.
+
+### Evaluation record to maintain
+
+For each iteration, record: artifact versions and hashes; schema/test results; JSON-to-PDF consistency results; human-review findings; evidence and confidence for disputed annotations; defects and corrective actions; and whether the iteration is structurally valid, representation-consistent, domain-reviewed or still provisional.
+
+### Scope and status clarification
+
+This entry records the recovered project intent and the required evaluation sequence. It does not claim that a fresh evaluation was run in this turn, that every stroke annotation has expert verification, or that a new PDF was generated. The known v0.8.0 artifact names and prior counts are carried forward from the earlier project record and should be checked against the current branch files when implementation resumes.
+
+All work remains on `research/three-layer-agi`; `master` remains untouched.
