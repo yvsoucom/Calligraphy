@@ -1483,3 +1483,83 @@ This records the updated migration policy only. **No production IDs, taxonomy fi
 ### Next step
 
 Revise the Layer-2 architecture specification to state the no-backward-compatibility policy, then audit all legacy IDs and consumers and create the temporary mapping file before implementing the migration.
+
+
+## 2026-12-22 — Revise CWSR Taxonomy Architecture and Audit Legacy-ID Consumers
+
+**User instruction:** Continue the CWSR taxonomy/symbol consolidation and direct legacy-ID migration without backward compatibility, create the temporary mapping file, and save this discussion.  
+**Branch:** `research/three-layer-agi`.
+
+### Architecture decision made normative
+
+Updated Section 12 of `layer2_notation/notation_system/ontology/CWSR_LAYER2_THREE_DOMAIN_TAXONOMY_AND_SYMBOL_ARCHITECTURE.md`. This section explicitly supersedes the earlier contradictory recommendations in that document.
+
+- CWSR remains one notation system with WORK, RHYTHM and PERFORMANCE domain taxonomies.
+- Each concept record owns its semantic definition and optional embedded `symbol` object. No separate canonical symbol registry or parallel domain symbol registries.
+- Target taxonomy files: `work_taxonomy.json`, `rhythm_taxonomy.json`, and `performance_taxonomy.json`.
+- Old IDs are replaced directly with canonical dotted, domain-qualified IDs or typed non-symbol fields.
+- No legacy aliases, runtime old-ID resolver or post-migration backward-compatible score reader.
+- A temporary mapping worksheet records migration decisions only. It is not loaded by runtime code and will be deleted after verified migration; Git history preserves the record.
+
+### Repository consumer/path audit
+
+Created `layer2_notation/notation_system/ontology/CWSR_LEGACY_ID_AND_CONSUMER_MIGRATION_AUDIT.md`.
+
+Reviewed the recursive branch tree and 136 relevant source/data/documentation candidates across Layer-1 authoring, Layer-2 notation systems and score instances, Layer-3 implementation, tests and tools. Direct dependencies identified include:
+
+1. `layer1_intelligence/notation_authoring/score_symbol.py` — loads `taxonomy/symbols.json` and copies the registry into generated score metadata.
+2. `layer1_intelligence/notation_authoring/rendering/pdf/cwsr_score_renderer.py` — loads the standalone registry, has a `LEGACY_SYMBOL_IDS` token-conversion table, synthesizes delimiter IDs for hierarchy events, and derives epistemic markers from text.
+3. `layer2_notation/notation_system/schemas/cwsr-score.schema.json` — current symbol-ID regex `^[a-z][a-z0-9_]*$` rejects dotted domain-qualified IDs.
+4. `layer2_notation/notation_system/notation.json` — contains a duplicated `visual_symbols` list, old registry paths and rules referring to `taxonomy/symbols.json`.
+5. Legend/grammar files, validators, score fixtures, renderer tests, ontology documents and Layer-3 semantic consumers also require coordinated review.
+6. Legacy Shu Dao JSON scores use a different structure and do not contain `notation_symbols[]`; their older fields and renderer pathway must be handled separately, not rewritten by global string replacement.
+
+### Score-reference audit and mapping worksheet
+
+The active Li Bai v0.8.0 score contains 580 `notation_symbols[]` occurrences across 20 distinct IDs. The two IDs absent from the 59-entry registry—`sequence_cross_checked` and `stroke_subtype_pending`—each occur 84 times. The score declares symbol registry version 0.3.3 while the inspected standalone registry is 0.4.0; this pin must be resolved through provenance and a coordinated score-version update, not silently rewritten.
+
+Created temporary file:
+
+`layer2_notation/notation_system/migration/legacy_id_mapping_v0.1.json`
+
+It contains **61 entries**: 59 registry IDs plus the two score-only IDs. Its status tally is:
+- 41 proposed canonical-ID mappings;
+- 12 move-out candidates (hierarchy/container, event-kind or typed status);
+- 6 concepts needing semantic refinement;
+- 2 unresolved score-only IDs.
+
+The worksheet's occurrence-count column sums to exactly 580 for the Li Bai v0.8.0 score. Proposed IDs are not approved production IDs. The six unresolved semantic concepts remain `continuity`, `sustain`, `transition`, `echo`, `variation` and `release`.
+
+The audit also applies the established semantic distinction to ink: visible ink appearance belongs to WORK, while physical ink preparation/handling belongs to PERFORMANCE. The proposed WORK candidates for `ink_wet`, `ink_dry` and `ink_flying_white` describe visible appearance only; any score field that actually means material state/handling requires a separate PERFORMANCE concept with evidence.
+
+### Documentation updates committed
+
+- Revised the Layer-2 three-domain architecture specification (Section 12).
+- Updated `layer2_notation/notation_system/taxonomy/README.md`.
+- Created the legacy-ID/consumer audit report.
+- Added superseding no-compatibility and ink-ownership notes to:
+  - `CWSR_SYMBOL_ID_DOMAIN_INVENTORY.md`
+  - `CWSR_SYMBOL_SEMANTIC_CLASSIFICATION_REVIEW.md`
+  - `CWSR_THREE_DOMAIN_TAXONOMY_BASELINE_AUDIT.md`
+  - `CWSR_SCHEMA_DESIGN_REVIEW.md`
+  - `CWSR_UNIFIED_SCORE_SCHEMA_MIGRATION_MAP.md`
+
+Key commits:
+- Architecture: `0dc92224425c4dd850e5b8782ae24b70567056e0`
+- Taxonomy README: `2dbe1f74d5ce6af98e898f7a8d7412450bce042d`
+- Temporary mapping worksheet: `d0f9cacdc29be2632e19633c8f59de79013a4532`
+- Mapping occurrence-count correction: `3a45047a45133e85603a72d0d697bba915e0cc78`
+- Consumer audit: `c7a553f98c70fe7cd5ee7da9ef87ea049af2a34a`
+- Inventory policy update: `cb1c7598a29214ff4e50236aaab3893f862ac6e6`
+- Classification review update: `996b4e2052b8b4965a73bf65364fd542a283aa41`
+- Baseline audit update: `06fc31b9440bbec01e2a174fd579740f1ec9796a`
+- Schema review update: `441dcade9068c8644dcee89eefeeb8b2013f79f7`
+- Schema migration map update: `a5e526b7fd30a878344d39ff5d515b1dc3f2aa5d`
+
+### Status and boundaries
+
+This phase revised the architecture, completed a consumer/path audit and created a temporary migration worksheet. **No production ID, score occurrence, taxonomy JSON, schema, authoring code, renderer, validator or test has yet been migrated.** Existing `taxonomy.json` v0.3.0 and `symbols.json` v0.4.0 remain unchanged pending a coordinated migration. No backward-compatibility layer was introduced. All changes target `research/three-layer-agi`; `master` remains untouched.
+
+### Next step
+
+Review and approve the candidate mappings—especially the six split/refinement cases, the ink-appearance ownership and the two score-only IDs—then define the three concept-centered taxonomy JSON structures and the typed score-schema changes before rewriting production score data and consumers together.
