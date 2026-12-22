@@ -164,3 +164,23 @@ Therefore the 84 raw occurrences of each score-only ID consist of 42 canonical o
 The current schema already describes `stroke_events` as a deprecated compatibility field and identifies `stroke_plan.stroke_events` as canonical. Under the user's no-backward-compatibility decision, remove the deprecated `stroke_events[]` field during migration; retain the canonical 153 stroke records. The 580 raw `notation_symbols[]` occurrences include 126 duplicated symbol occurrences in those 42 legacy records. Removing the duplicate records leaves **454** canonical/other notation-symbol occurrences before replacing event-kind and status symbols with typed fields.
 
 The combined string `verification_status: "sequence_cross_checked_stroke_subtype_pending"` appears on these records. The temporary map now proposes separate typed fields—candidate `sequence_verification_status: "cross_checked"` and `stroke_subtype_status: "pending"`—but both remain unresolved until their intended semantics are confirmed. This is not approval to apply those field names mechanically.
+
+ 
+## 10. Draft target taxonomy/schema implementation (2026-12-22)
+
+Created the initial forward-only target artifacts:
+
+| Artifact | Purpose | Current contents |
+|---|---|---|
+| `taxonomy/work_taxonomy.json` | WORK domain concepts | 77 concepts |
+| `taxonomy/rhythm_taxonomy.json` | RHYTHM domain concepts | 32 concepts |
+| `taxonomy/performance_taxonomy.json` | PERFORMANCE domain concepts | 29 concepts |
+| `schemas/cwsr-domain-taxonomy.schema.json` | Shared concept-record schema | Domain-qualified IDs, optional embedded symbols, no aliases/resolver |
+| `schemas/cwsr-score-v1.0.0.schema.json` | Forward-only score schema | Dotted concept IDs, taxonomy version pins, typed stroke verification, rejects duplicate legacy stroke field |
+| `notation-v1.0.0.json` | Forward-only notation manifest | Domain taxonomy paths and embedded-symbol model; no duplicated symbol list or standalone registry |
+
+The 41 candidate mappings marked `proposed` in the temporary worksheet now have corresponding concept records with embedded optional symbols. Another 97 concepts were seeded from existing v0.3.0 taxonomy feature/relationship vocabularies. All remain `PROPOSED`; the records are not treated as expert-approved semantics.
+
+Added `tests/test_cwsr_domain_taxonomies.py` with standard-library structural checks for unique domain-qualified IDs, optional embedded symbols, no aliases/runtime resolution, dotted score IDs, and rejection of the duplicate stroke field.
+
+The target files are intentionally versioned separately from the current production manifest/schema. The legacy score, old taxonomy/registry, original schema, `notation.json`, authoring code, PDF renderer, validators and fixtures have not yet been migrated. This phase does not claim that old IDs have been replaced in any production score.
