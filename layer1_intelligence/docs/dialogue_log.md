@@ -2828,3 +2828,63 @@ The current branch has an active modular taxonomy direction documented in `layer
 
 ### Scope and status
 This commit records the policy and proposed target organization only. **No files have been moved, renamed, deleted, or changed in their schema/content.** No runtime dependency or CI behavior has been changed, and no migration validation is claimed. The next step is a complete path-and-consumer inventory followed by a controlled migration. 
+
+
+## 2026-12-22 — Review of the Unified Hierarchical CWSR Score Schema
+
+**Record type:** Review of prior architecture decisions and current schema; implementation not changed  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user asked to revisit the previously discussed unified schema with a whole-work → page → line → character hierarchy, with stroke details optional; review the current new schema and save the discussion.
+
+### Prior decisions reaffirmed
+- The canonical structural hierarchy is **whole work → page → line → character**.
+- A character occurrence identified by its glyph is the minimum valid Layer-2 structural record. Character-internal structure and stroke details are optional.
+- Stroke is an optional refinement below character. When present, record only supported stroke identity/order and evidence status; detailed geometry and physical brush trajectory remain Layer 3.
+- Page composition (章法) is distinct from line composition/flow (行气).
+- WORK, RHYTHM and PERFORMANCE are three peer notation domains in one unified score. RHYTHM annotations may target multiple structural scopes; PERFORMANCE is a parallel event structure that can link to work/page/line/character/optional stroke occurrences.
+- Layer 2 records what is actually specified, sourced, observed or left unknown. Layer 3 may supply realization details but must not silently rewrite Layer-2 notation or present generated data as historical evidence.
+- The architecture remains forward-only: no legacy aliases or runtime legacy-ID resolver. Work only on `research/three-layer-agi`; leave `master` untouched.
+
+### Current-schema review
+Inspected:
+- `cwsr-score.schema.json`
+- `cwsr-score-v1.0.0.schema.json`
+- `cwsr-character-notation-record.schema.json`
+- The unified-schema review/migration documents, Layer-2 READMEs, and representative current score examples.
+
+The current score schemas are not yet aligned with the agreed hierarchy:
+
+1. They expose overlapping structural collections such as `systems[]`, `pages[]` and `lines[]`, rather than enforcing one canonical nested `work.pages[].lines[].characters[]` path.
+2. The page definition does not own `lines[]`; the page/line relationship is therefore not structurally enforced. The additional `art_whole.page` path adds another potential representation.
+3. Character records still require `rhythm`, `performance`, `notation_symbols` and `stroke_plan.stroke_events[]`. This contradicts the agreed glyph-only minimum and makes stroke transcription mandatory.
+4. Requiring rhythm/performance placeholders on every line and character over-embeds peer annotation domains into WORK structure.
+5. The broad use of `additionalProperties: true` allows competing or misspelled structures to pass schema validation.
+6. Earlier migration guidance that preserves multiple renderer-compatible root layouts or a legacy compatibility window is superseded by the forward-only archive policy.
+
+### Recommended target
+Use one structural tree:
+`work → pages[] → lines[] → characters[] → optional stroke_plan.stroke_events[]`.
+
+- Whole-work metadata/composition belongs to `work`.
+- Page layout and page-wide composition belong to `page`.
+- Character order, line flow and inter-character relations belong to `line`.
+- The glyph is required on each character occurrence; character structure and stroke plan are optional.
+- If a stroke plan exists, `stroke_plan.stroke_events[]` is the only canonical stroke collection.
+- RHYTHM annotations are a distinct domain with typed references to applicable structural scopes.
+- PERFORMANCE sessions/events remain parallel to the work hierarchy and may have no character/stroke association.
+- The schema should reject duplicate alternative structural paths; semantic validation should check document-wide ID uniqueness, typed references, scope correctness, sequence/text consistency and domain ownership.
+
+### Saved review document
+Created:
+`layer1_intelligence/docs/research_decisions/2026-12-22-cwsr-unified-hierarchical-score-schema-review.md`
+
+The document includes detailed findings, a proposed target JSON shape, scope semantics, migration gates and tests required before schema promotion.
+
+### Status / not performed
+- This was a review and documentation update only.
+- No JSON Schema, score instance, authoring builder, renderer, PDF, taxonomy, validator, test or CI workflow was changed.
+- No schema migration or validation is claimed.
+- The current v1.0.0 schema is a forward-only improvement in taxonomy/identifier handling, but it is not yet the agreed unified hierarchical score schema.
+- All changes target `research/three-layer-agi`; `master` remains untouched.
