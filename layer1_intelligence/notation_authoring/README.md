@@ -29,15 +29,15 @@ Do not use these modules for new work. New CWSR v1.2.1 documents must use `gener
 
 Notation-document renderers belong to Layer 1 because they produce human-readable representations of authored notation, not physical calligraphy. The rendering implementations are organized under `rendering/`:
 
-The PDF renderer now supports three distinct input generations: archived pre-v1.0.0 scores, forward-only v1.0.0 instances, and canonical CWSR v1.2.1 instances. The v1.2.1 path compiles the `work.pages[].lines[].characters[]` hierarchy and resolves concept glyphs from the manifest-loaded domain taxonomies.
+The PDF entry point supports three input generations: archived pre-v1.0.0 scores, forward-only v1.0.0 instances, and canonical CWSR v1.2.1 instances. The v1.2.1 path compiles the `work.pages[].lines[].characters[]` hierarchy and resolves concept glyphs from the manifest-loaded domain taxonomies.
 
-- `rendering/pdf/cwsr_score_renderer.py` dispatches v1.2.1 instances to `rendering/pdf/cwsr_score_renderer_v1_2.py` and v1.0.0 instances to `rendering/pdf/cwsr_score_renderer_v1.py`. Both current paths resolve optional glyphs from taxonomy concepts and do not load the retired standalone symbol registry.
+- `rendering/pdf/cwsr_score_renderer.py` dispatches v1.2.1 instances to `rendering/pdf/cwsr_score_renderer_v1_2_1.py` and v1.0.0 instances to `rendering/pdf/cwsr_score_renderer_v1.py`. Both current paths resolve optional glyphs from taxonomy concepts and do not load the retired standalone symbol registry.
 - The original renderer path remains available for archived pre-v1.0.0 scores; that legacy path is not the v1 notation contract.
 - `rendering/svg/symbol_score_renderer.py` renders the legacy symbolic-score layout to SVG and can optionally export PDF, PNG, or JPG.
 - `legacy/score_symbol.py` contains a score-specific PDF authoring layout for its own historical CWSR draft format.
 - `legacy/score_json/` contains the archived Shu Dao JSON score generator and character-template loader. Compatibility re-exports remain under `score_json/`.
 
-The canonical JSON notation instance remains authoritative. Store a generated PDF/SVG counterpart with its Layer-2 notation instance, preserving the source score ID/version and renderer provenance. The v1.2.1 PDF has page overview, multi-character line score, one-character-per-row detail, and a taxonomy-concept key. Example commands from the repository root:
+The canonical JSON notation instance remains authoritative. Store a generated PDF/SVG counterpart with its Layer-2 notation instance, preserving the source score ID/version and renderer provenance. The v1.2.1 PDF is one integrated recursive view: WORK → PAGE → LINE → character-aligned multi-row table. Each character occurrence occupies exactly one column; CHARACTER, RHYTHM, PERFORMANCE and one or more STRUCTURE rows align beneath those same columns. Additional items create additional rows, not additional character columns. The taxonomy/provenance key is supporting legend material, not a separate score view. Example commands from the repository root:
 
 ```bash
 python -m layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer \
@@ -68,7 +68,7 @@ The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Whe
   3. `03_full_performance.json` — optional preparation, embodied movement, brush handling, writing, review and audience-facing presentation.
 - Run from the repository root:
 
-    PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v12_scenarios
+    PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v1_2_1_scenarios
 
 - These fixtures remain useful regression examples. Do not extend this file into a collection of poem-specific production generators. New user works should be authored through the implemented `general_cwsr_composer.py` entry point.
 
