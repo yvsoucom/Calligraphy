@@ -20,7 +20,7 @@ from layer2_notation.notation_system.validation.taxonomy_loader import (
     load_all_domain_taxonomies,
 )
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 # Historical v1.0.0 migration-candidate validator only. The active score
 # contract is CWSR v1.2.0; v1.0.0 is archived under schemas/legacy/.
 SCHEMA_PATH = (
