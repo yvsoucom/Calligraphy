@@ -3258,3 +3258,10 @@ A follow-up inspection of the active Layer-1 knowledge confirmed that the curren
 - Added a regression test for script/style reference-catalog retrieval and made the new tests directory discoverable.
 
 The current corpus does not yet contain reviewed per-character stroke transcriptions for the composer to consume. Consequently, character-level output with an explicit coverage gap is the evidence-supported first implementation; automatic stroke-plan authoring is not claimed. This is a deliberate boundary, not a fabricated completion of the pending transcription work.
+
+
+### Final implementation audit
+
+A final source audit corrected escaped newline sequences in the new composer/fixture modules and confirmed that the composer invokes the active JSON Schema validator before semantic validation. The Li Bai fixture now passes the four explicit poem lines into the common parser rather than embedding a second structural parser.
+
+The current branch contains the implementation, tests, fixture refactor, README and decision/log updates. GitHub Actions lookup for the latest branch commit returned no associated workflow run. Therefore the new tests have been added but are **not yet reported as executed or passing**; run the repository's normal test workflow in a checkout before merging or relying on the implementation. No changes were made to `master`.
