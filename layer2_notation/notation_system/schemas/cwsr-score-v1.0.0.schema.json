@@ -133,12 +133,44 @@
         "symbolic_representation": {
           "type": "object",
           "required": [
-            "registry",
-            "registry_version",
+            "domain_taxonomies",
             "style",
             "unknown_states",
             "rule"
-          ]
+          ],
+          "properties": {
+            "domain_taxonomies": {
+              "type": "object",
+              "required": [
+                "work",
+                "rhythm",
+                "performance"
+              ],
+              "properties": {
+                "work": {
+                  "type": "string"
+                },
+                "rhythm": {
+                  "type": "string"
+                },
+                "performance": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            },
+            "style": {
+              "type": "string"
+            },
+            "unknown_states": {
+              "type": "object"
+            },
+            "rule": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
         },
         "inheritance_rule": {
           "type": "string",
