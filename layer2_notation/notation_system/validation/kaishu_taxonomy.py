@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[3]
 STROKE_PATH = ROOT / "layer2_notation/notation_system/taxonomy/kaishu_stroke_type_registry_v1.1.json"
 COMPONENT_PATH = ROOT / "layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.1.json"
 LEGACY_COMPONENT_PATH = ROOT / "layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.0.json"
-SCHEMA_PATH = ROOT / "layer2_notation/notation_system/schemas/cwsr_character_composition_schema_v1.0.json"
+SCHEMA_PATH = ROOT / "layer2_notation/notation_system/schemas/legacy/cwsr_character_composition_schema_v1.0.json"
 INSTANCE_PATH = ROOT / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_component_decomposition_v1.0.json"
 
 
