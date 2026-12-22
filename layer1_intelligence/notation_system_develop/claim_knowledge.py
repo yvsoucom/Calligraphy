@@ -4,7 +4,7 @@
 """Claim-level evidence, review, contradiction, and corpus-promotion primitives.
 
 This module deliberately does not implement an LLM. A configured extraction
-backend may propose claims; all proposals remain pending human review.
+backend may propose claims; all proposals remain pending agent review.
 """
 from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
@@ -262,7 +262,8 @@ class ClaimReviewQueue:
             count += 1
         return count
 
-    def review(self, claim: KnowledgeClaim, status: str, reviewer: str, note: str = "",\n               review_method: str = "human", source_assessments: Optional[List[dict]] = None) -> None:
+    def review(self, claim: KnowledgeClaim, status: str, reviewer: str, note: str = "",
+               review_method: str = "human", source_assessments: Optional[List[dict]] = None) -> None:
         if status not in REVIEW_STATUSES - {"pending"}:
             raise ValueError("review status must be a reviewer decision")
         if not reviewer.strip():
