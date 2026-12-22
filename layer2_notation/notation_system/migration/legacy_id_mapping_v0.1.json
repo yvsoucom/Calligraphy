@@ -476,7 +476,7 @@
       "candidate_new_id": null,
       "candidate_domain": null,
       "mapping_status": "needs_semantic_review",
-      "score_occurrences_in_libai_v0_8": 0,
+      "score_occurrences_in_libai_v0_8": 5,
       "rationale": "Could mean WORK continuity or PERFORMANCE continuity; split/narrow."
     },
     {
@@ -484,7 +484,7 @@
       "candidate_new_id": null,
       "candidate_domain": null,
       "mapping_status": "needs_semantic_review",
-      "score_occurrences_in_libai_v0_8": 0,
+      "score_occurrences_in_libai_v0_8": 12,
       "rationale": "Specify whether temporal duration, brush/gesture maintenance or visual state is intended."
     },
     {
