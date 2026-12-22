@@ -14,6 +14,10 @@ from pathlib import Path
 from typing import Any, Iterable
 from jsonschema import Draft202012Validator
 
+from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
+    build_hierarchical_analysis_plan,
+)
+
 try:
     from layer2_notation.notation_system.validation.taxonomy_loader import (
         load_all_domain_taxonomies, load_taxonomy_manifest,
@@ -299,6 +303,12 @@ def compose_score(
     if request.performance is not None:
         score["performance"] = request.performance
     coverage = retrieve_knowledge(request, knowledge_root)
+    coverage["analysis_plan"] = build_hierarchical_analysis_plan(
+        score,
+        request,
+        knowledge_root=knowledge_root or KNOWLEDGE_ROOT,
+        include_optional_strokes=True,
+    )
     coverage.update({
         "script_profile": request.script_profile,
         "style": request.style,
