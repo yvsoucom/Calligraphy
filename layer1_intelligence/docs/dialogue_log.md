@@ -4086,3 +4086,72 @@ A notation instance may be structurally schema-valid while still being analysis-
 This entry records the review and next-stage design decision. **No executor, claim-review integration, page planner, score mapper, schema, renderer or test code was changed by this documentation entry.** The successful 189-pass/2-skip CI result remains the verified status of the latest cited implementation, not evidence that this next integration stage is already implemented.
 
 All future implementation remains on `research/three-layer-agi`; do not modify `master`. Preserve provenance and existing reference outputs. Do not promote agent discoveries automatically without claim-level review.
+
+
+## 2026-12-23 — General Composer as Recursive Hierarchical Composition
+
+**Record type:** Architecture clarification and implementation requirement  
+**Branch:** `research/three-layer-agi`  
+**Schema:** CWSR v1.2.1
+
+### User clarification
+
+The general CWSR composer should not be understood as a one-pass linear builder that creates a fixed work/page/line/character list. It should compose recursively through the hierarchy, in the pattern:
+
+`whole_work → page → line → character → optional stroke`
+
+After finishing a child branch, composition returns to the parent and continues with the next sibling, for example:
+
+`work → page 1 → line 1 → characters → line 2 → characters → ... → page 2 → line 1 → characters → ... → return to work`.
+
+This is depth-first recursive composition and traversal of a tree, not a reversal of the hierarchy and not a cycle from character back to line or page. The canonical parent-child relationships remain stable.
+
+### Architecture decision
+
+Implement a generic recursive composer over typed CWSR nodes. Each node is composed through the same staged lifecycle, parameterized by node type, scope, applicable taxonomy domains, parent context and child factory:
+
+1. **Enter node:** establish stable ID, node type, parent reference, inherited constraints and local input.
+2. **Analyze node:** plan and resolve applicable WORK/RHYTHM/PERFORMANCE requirements at this node's scope; collect local reviewed findings and evidence references.
+3. **Create children:** determine child nodes using explicit source structure and declared composition/layout rules. For example, a work creates pages, a page creates lines, a line creates character occurrences, and a character may create optional strokes only when warranted and supported.
+4. **Recurse:** invoke the same composer for each child in deterministic source order. Preserve exact text, line breaks, punctuation and occurrence order.
+5. **Return/aggregate:** after all children are composed, aggregate child summaries and consistency constraints into the parent. Parent summaries must not falsely claim that child-level evidence was independently established at parent scope.
+6. **Validate/finalize node:** validate local schema/semantic rules and cross-level invariants; mark the node complete, complete-with-gaps, pending or blocked according to explicit task outcomes.
+7. **Continue sibling traversal:** return to the parent and process its next child until all branches are visited.
+
+### Important distinctions
+
+- **Recursive composition is a traversal and orchestration strategy**, not permission to recursively invent content. Each node's content must come from user-authored input, declared composition rules, accepted reviewed knowledge or explicitly labeled authored interpretation.
+- **Hierarchy is not necessarily uniform depth.** A character may omit stroke children; a page may contain any supported number of lines; a work may contain multiple pages. Do not create empty placeholder nodes just to satisfy a fixed-depth template.
+- **The page planner is responsible for partitioning lines into pages** according to explicit user layout constraints or documented deterministic rules. Recursive composition then processes each page and its lines. Never silently alter the original text to fit a page.
+- **Domain analysis is scope-aware.** WORK, RHYTHM and PERFORMANCE are applicable at their declared scopes. PERFORMANCE may be represented as a parallel event structure with references to work/page/line/character targets rather than being forced into the WORK child tree.
+- **Parent-to-child context flows downward; child summaries flow upward.** Downward context can constrain child analysis. Upward aggregation can summarize coverage and consistency, but must preserve provenance and distinguish local evidence from inherited context.
+- **Re-analysis is dependency-aware.** If a parent decision or page partition changes, invalidate and recompute affected descendants. If only one character's accepted knowledge changes, do not rebuild unrelated branches unnecessarily.
+- **Stable deterministic IDs and ordering** are required so that reruns can compare node identity, findings, task status and score changes reproducibly.
+
+### Suggested implementation shape
+
+Use a generic recursive function (names illustrative, not an existing API commitment), such as `compose_node(node_spec, parent_context, knowledge_context)`, with node-type-specific child factories and domain handlers. Avoid separate poem-specific recursive functions. A work-level entry point builds the root specification and invokes the generic function.
+
+The recursive result should return both:
+- the composed node/subtree; and
+- a structured execution summary containing task outcomes, evidence/provenance references, unresolved gaps, validation results and child summaries.
+
+Keep the CWSR v1.2.1 serialized score compliant. Internal traversal metadata may be maintained in an execution report or other non-schema sidecar unless the active schema explicitly provides fields for it.
+
+### Required tests
+
+- Multi-page work recursively visits pages, lines, characters and optional strokes in stable depth-first order.
+- After returning from one line, the composer continues with the next line; after the last line, it returns to the page and continues with the next page.
+- Empty/optional stroke branches are omitted without error.
+- Exact input text, punctuation, line order and character occurrence order are preserved.
+- Parent context is inherited downward; child task summaries aggregate upward without provenance inflation.
+- A change to one parent invalidates only dependent descendants; unrelated branches remain stable.
+- Deep and large inputs are handled with documented recursion-depth/resource limits or an iterative traversal fallback if needed.
+- The resulting serialized score passes CWSR v1.2.1 schema and semantic validation.
+- Tests use arbitrary text and do not rely on Li Bai-specific code or fixtures.
+
+### Status
+
+This is an architecture clarification saved to the dialogue log. It does not claim that recursive composition has already been implemented or tested. The next implementation review must inspect the existing composer and task planner before deciding whether to refactor the current construction into a recursive node composer or introduce a recursive orchestration layer around existing node builders.
+
+All work remains on `research/three-layer-agi`; leave `master` untouched.
