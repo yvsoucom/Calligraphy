@@ -25,7 +25,7 @@ class ReviewBackend:
         self.trust = trust
         self.verified = verified
 
-    def review_claim(self, claim):
+    def review_claim(self, claim, inspected_sources):
         return {
             "decision": "accepted",
             "rationale": "The claim is directly supported within the source's collection-record authority.",
@@ -44,23 +44,23 @@ class ReviewBackend:
 
 class AgentClaimReviewTests(unittest.TestCase):
     def test_verified_high_authority_source_can_be_agent_accepted(self):
-        decision = AgentClaimReviewAgent(ReviewBackend()).review(make_claim())
+        decision = AgentClaimReviewAgent(ReviewBackend()).review(make_claim(), [{"source_id": "museum-1", "uri": "https://museum.example/object", "text": "Height: 32 cm"}])
         self.assertEqual(decision["decision"], "accepted")
         self.assertEqual(decision["review_method"], "agent")
 
     def test_low_trust_source_cannot_be_auto_accepted(self):
         decision = AgentClaimReviewAgent(
             ReviewBackend(trust="low", verified=False)
-        ).review(make_claim())
+        ).review(make_claim(), [{"source_id": "museum-1", "uri": "https://museum.example/object", "text": "Height: 32 cm"}])
         self.assertEqual(decision["decision"], "deferred")
 
     def test_every_evidence_source_must_be_assessed(self):
         class IncompleteBackend:
-            def review_claim(self, claim):
+            def review_claim(self, claim, inspected_sources):
                 return {"decision": "accepted", "rationale": "Looks plausible.",
                         "source_assessments": []}
         with self.assertRaises(ValueError):
-            AgentClaimReviewAgent(IncompleteBackend()).review(make_claim())
+            AgentClaimReviewAgent(IncompleteBackend()).review(make_claim(), [{"source_id": "museum-1", "uri": "https://museum.example/object", "text": "Height: 32 cm"}])
 
 
 if __name__ == "__main__":
