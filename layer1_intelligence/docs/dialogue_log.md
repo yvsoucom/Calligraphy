@@ -3465,3 +3465,48 @@ This verifies the quote against the text retrieved by the reader; it does not in
 
 
 A follow-up implementation correction fixed the whitespace-normalization regular expression used when matching evidence quotations against inspected page text: `5342c91d9418ca4ac6349e94b230e455cfd8cc62`. Runtime tests remain unexecuted.
+
+
+## 2026-12-23 — Reusable Trusted Source Registry
+
+**Record type:** Architecture decision and implementation slice  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user approved the next step: implement a reusable Trusted Source Registry integrated with autonomous claim review, and save this discussion.
+
+### Architecture decisions
+1. Keep a persistent source identity profile separate from each claim's `SourceTrustAssessment`. The profile describes who the source is and what areas it may be qualified to speak about; the review assessment decides whether that authority and the cited evidence actually support the current claim.
+2. Registry profiles contain a stable source key, display name, source category, explicitly registered official URLs/domains, expertise, bounded authority scopes, verification evidence, independence group, identity verification state, verification date, review-due date and monotonically increasing profile version.
+3. Registry history is append-only JSONL. Reverification or corrections create a new higher profile version; old versions are retained.
+4. Source resolution uses only explicitly registered official hosts or exact registered URLs. No trust is inferred from domain suffixes, search rank, institutional-sounding names or fame. Ambiguous, unregistered, provisional, retired and stale profiles do not count as currently verified.
+5. A verified identity does not automatically make a source authoritative for every claim. The autonomous reviewer still assesses the exact claim's scope, source authority, evidence entailment, independence and contrary evidence.
+6. When the registry is configured, the high-trust acceptance gate requires both the reviewer’s high-trust/authority assessment and a current verified registry identity. The alternative of two independent medium-trust groups remains, but the reviewer must establish genuine independence and claim-specific relevance.
+7. Copyright/reuse permission remains separate from factual reliability. Registry profiles are not pre-populated with blanket institutional endorsements.
+
+### Implementation committed
+- Added `layer1_intelligence/notation_system_develop/trusted_source_registry.py`:
+  - `TrustedSourceProfile` validation;
+  - append-only JSONL profile recording and version history;
+  - explicit official URL/domain matching;
+  - stale-profile detection against `review_due_at`;
+  - ambiguous/unmatched/provisional/retired status handling.
+- Integrated registry context into `AgentClaimReviewAgent`. The reviewer backend receives the registry match alongside the inspected source text. Registry status/version is attached to each claim-specific source assessment. If a registry is configured, an unregistered or stale source cannot pass the high-trust identity gate.
+- Added a default registry path to `AgentRequest` and wired `NotationSystemAgent` to use it whenever an autonomous claim-review backend is configured.
+- Added `tests/test_trusted_source_registry.py` covering official-domain resolution, stale profiles, append-only versioning, verified-registry high-trust review and unregistered-source deferral.
+- Updated the claim-agent design document and subsystem README.
+
+### Current limitations
+- The registry starts empty; no institution, author or practitioner has been pre-verified.
+- Profile verification is an explicit data-entry/workflow responsibility; the registry data model does not itself authenticate organizations or independently crawl official websites.
+- The review backend must inspect the registry profile and still judge claim-specific authority, scope, entailment, source type and contrary evidence.
+- Domain-level matching is intentionally conservative but still requires careful registration of canonical official domains; shared hosting and subdomains should not be casually registered as institutional domains.
+- No production reasoning/review backend is configured by this code change alone.
+- Tests are added but have not been executed; no passing test or CI result is claimed.
+- All changes target `research/three-layer-agi`; `master` remains untouched.
+
+### Commits
+- `9cccb3e1c080ca89aee9262d600b7fdf2d81c178` — add versioned trusted source registry.
+- `caa29035f75b28549b2062f88f33ae5f983bf178` — integrate registry context and identity gate into autonomous claim review.
+- `fcf53b85609606b0f38933f4e75a2ecced76f2b4` — wire registry path into `NotationSystemAgent`.
+- `d3002dfc7b8519fdf7bdc39810f26575d0cbdfae` — add registry and review integration tests.
