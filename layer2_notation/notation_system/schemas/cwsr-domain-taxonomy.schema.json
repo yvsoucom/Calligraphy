@@ -139,7 +139,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^cwsr\\.(work|rhythm|performance)\\.[a-z0-9_.]+$"
+          "pattern": "^cwsr\\.(work|rhythm|performance)\\.[a-z0-9]+(?:[._][a-z0-9]+)*$"
         },
         "domain": {
           "enum": [
