@@ -2,7 +2,7 @@
 
 **Copyright (c) 2025-2026 Lican Huang**  
 **License:** MIT  
-**Status:** Three-view layout implemented; v1.2.0 compiler added 2026-12-22 (runtime verification pending)  
+**Status:** Three-view layout implemented; v1.2.1 compiler added 2026-12-22 (runtime verification pending)  
 **Branch:** `research/three-layer-agi`
 
 ## 1. Purpose
@@ -238,25 +238,25 @@ Key design constraints:
 - The ontology and symbol vocabulary remain drafts pending domain review. No machine schema or existing score migration is implied by this specification section.
 
 
-## 12. CWSR v1.2.0 compiler contract (2026-12-22)
+## 12. CWSR v1.2.1 compiler contract (2026-12-22)
 
-The v1.2.0 PDF compiler is implemented in `cwsr_score_renderer_v1_2.py` and is selected by the public `cwsr_score_renderer.py` dispatcher when `schema_version == "1.2.0"`.
+The v1.2.1 PDF compiler is implemented in `cwsr_score_renderer_v1_2.py` and is selected by the public `cwsr_score_renderer.py` dispatcher when `schema_version == "1.2.1"`.
 
 - The source hierarchy is read directly from `work.pages[].lines[].characters[]`; optional stroke records are read from `character.stroke_plan.strokes[]`.
 - WORK annotations (`work_concept_annotations`, page `composition`, line `flow`, character `structure`), RHYTHM annotations and PERFORMANCE events are rendered at the scope where they occur.
-- Concept IDs are resolved only through the manifest-loaded WORK/RHYTHM/PERFORMANCE taxonomy. A concept's optional embedded `symbol.glyph` is a display form; its stable concept ID and definition remain authoritative. There is no v1.2.0 lookup in the retired `symbols.json` registry and no legacy-ID aliasing.
+- Concept IDs are resolved only through the manifest-loaded WORK/RHYTHM/PERFORMANCE taxonomy. A concept's optional embedded `symbol.glyph` is a display form; its stable concept ID and definition remain authoritative. There is no v1.2.1 lookup in the retired `symbols.json` registry and no legacy-ID aliasing.
 - The PDF contains page overview, multi-character line score, one-character-occurrence-per-row detail, and a compact taxonomy key/provenance section. The key is part of the same document, not a fourth score view.
 - Directional layout attributes are displayed or applied only when explicitly declared in page `information.attributes`; missing directions are not guessed.
 - Stroke details are optional and remain semantic Layer-2 annotations. Geometry and trajectories remain Layer-3 realization outputs.
 
-**Schema limitation:** CWSR v1.2.0 currently has no dedicated inter-character or inter-line gap-event object. The renderer can display a gap/rest when represented by valid scoped taxonomy annotations, but it cannot create a distinct relational gap event from mere adjacency. Adding a first-class gap relation requires a versioned notation-schema change and is not silently introduced by PDF code.
+**Schema limitation:** CWSR v1.2.1 currently has no dedicated inter-character or inter-line gap-event object. The renderer can display a gap/rest when represented by valid scoped taxonomy annotations, but it cannot create a distinct relational gap event from mere adjacency. Adding a first-class gap relation requires a versioned notation-schema change and is not silently introduced by PDF code.
 
-Sections 9–10 describe the earlier v0.4.0 standalone symbol registry and its legacy renderer integration. That registry remains relevant only to pre-v1.2.0/legacy score exports. It is not the symbol authority for CWSR v1.2.0, whose concepts own optional symbols in the three domain taxonomies.
+Sections 9–10 describe the earlier v0.4.0 standalone symbol registry and its legacy renderer integration. That registry remains relevant only to pre-v1.2.1/legacy score exports. It is not the symbol authority for CWSR v1.2.1, whose concepts own optional symbols in the three domain taxonomies.
 
 
 ## 13. First-class gap relations — version boundary clarification (2026-12-22)
 
-The human-score presentation requirement remains that inter-character and inter-line relations should be represented **between** the related occurrences. However, the canonical CWSR v1.2.0 schema does not yet provide typed relation records with explicit endpoint IDs. Earlier compatibility-renderer support for legacy gap events must not be interpreted as proof that canonical v1.2.0 supports this relation model.
+The human-score presentation requirement remains that inter-character and inter-line relations should be represented **between** the related occurrences. However, the canonical CWSR v1.2.1 schema does not yet provide typed relation records with explicit endpoint IDs. Earlier compatibility-renderer support for legacy gap events must not be interpreted as proof that canonical v1.2.1 supports this relation model.
 
 The design proposal is recorded in [CWSR Inter-Character and Inter-Line Gap Relations](../../docs/cwsr_gap_relation_schema_proposal_2026-12-22.md). The proposed next schema version separates:
 
@@ -264,4 +264,4 @@ The design proposal is recorded in [CWSR Inter-Character and Inter-Line Gap Rela
 - RHYTHM temporal relations (pause, duration and continuity between occurrences);
 - PERFORMANCE events (actions associated with a transition, where authored or evidenced).
 
-Until that version is accepted and implemented, the v1.2.0 renderer must display only information explicitly represented by v1.2.0 annotations. It must not infer pairwise endpoints from adjacency or turn spatial spacing into temporal pause. This clarification supersedes any implication in earlier layout requirements that every canonical v1.2.0 score can already encode first-class gap events.
+Until that version is accepted and implemented, the v1.2.1 renderer must display only information explicitly represented by v1.2.1 annotations. It must not infer pairwise endpoints from adjacency or turn spatial spacing into temporal pause. This clarification supersedes any implication in earlier layout requirements that every canonical v1.2.1 score can already encode first-class gap events.
