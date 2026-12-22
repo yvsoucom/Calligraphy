@@ -1,9 +1,11 @@
+> Historical research note. Do not use this migration map as current schema guidance. The active contract is `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json`; current taxonomy and validation entry points are documented in `layer2_notation/notation_system/README.md` and `taxonomy/README.md`.
+
 # CWSR Unified Score Schema Migration Map
 
-**Status:** Pre-implementation migration specification; field-level review required  
+**Status:** Historical migration proposal; superseded by the implemented CWSR v1.2.1 schema and forward-only policy.  
 **Target branch:** `research/three-layer-agi`  
-**Canonical source:** `layer2_notation/notation_system/schemas/cwsr-score.schema.json` (current 0.7.0 contract)  
-**Semantic reference:** `layer2_notation/notation_system/schemas/cwsr-performance-example-0.3.0.schema.json` (separate 0.3.0-draft contract)
+**Historical canonical source at time of proposal:** `schemas/cwsr-score.schema.json` (0.7.0 contract; now superseded)  
+**Historical semantic reference:** `cwsr-performance-example-0.3.0.schema.json` (separate draft; not the current score contract)
 
 ## 1. Migration objective and constraints
 
