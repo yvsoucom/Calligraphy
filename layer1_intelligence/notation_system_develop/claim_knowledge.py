@@ -180,7 +180,7 @@ class AgentClaimReviewAgent:
                 raise ValueError("Claim evidence source was not inspected for review")
             if source.get("uri") != evidence.source_uri:
                 raise ValueError("Evidence URI does not match inspected source")
-            normalize = lambda value: re.sub(r"\\s+", " ", value).strip()
+            normalize = lambda value: re.sub(r"\s+", " ", value).strip()
             if normalize(evidence.quote) not in normalize(source.get("text", "")):
                 raise ValueError("Exact evidence quotation cannot be located in inspected source text")
         raw = self.backend.review_claim(asdict(claim), inspected_sources)
