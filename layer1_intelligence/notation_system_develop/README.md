@@ -153,3 +153,21 @@ The reviewer also rejects the registry identity gate when its source-category as
 ## Automated trusted-source discovery
 
 `trusted_source_discovery.py` discovers official identity and publication pages, reads them, and asks an injected verification backend to produce evidence-linked profile proposals. The `source-profile` task in `NotationSystemAgent` exposes this workflow. Search snippets are discovery leads only. Verified registration requires inspected excerpts for identity, official domain, publication and bounded authority scope, with corroboration across at least two hosts. Provisional/deferred/rejected profiles remain in a separate append-only proposal queue and are not promoted into the registry. Verification is evidence-qualified agent assessment, not cryptographic identity proof. See [CLAIM_LEVEL_KNOWLEDGE_AGENT.md](CLAIM_LEVEL_KNOWLEDGE_AGENT.md).
+
+
+## Trusted-source identity verification backend
+
+`trusted_source_discovery.py` implements evidence-led source-profile discovery and deterministic validation. A concrete OpenAI-compatible Chat Completions adapter is available in `openai_compatible_source_verifier.py` and is automatically selected by `NotationSystemAgent` when credentials and a model are configured.
+
+Configure the runtime environment (never commit credentials):
+
+```bash
+export CALLIGRAPHY_VERIFIER_API_KEY='…'   # or OPENAI_API_KEY
+export CALLIGRAPHY_VERIFIER_MODEL='…'     # or OPENAI_MODEL
+export CALLIGRAPHY_VERIFIER_BASE_URL='https://api.openai.com/v1'  # optional
+export BRAVE_SEARCH_API_KEY='…'           # required for live web discovery
+```
+
+Then submit a `source-profile` `AgentRequest` with a candidate, `use_web=True`, and a bounded `authority_scopes` list. The adapter sends inspected page text to the configured endpoint; check the provider's data-handling terms and only process material you are permitted to submit. The model proposes a decision; the discovery workflow independently checks source IDs, exact URIs/titles, excerpt presence, official-host consistency, required evidence roles and multi-host corroboration. A model response alone cannot bypass these checks. No API key or source text is logged by the adapter.
+
+The adapter is OpenAI Chat Completions-compatible, not proof that the remote model is reliable. The repository does not contain credentials, and a live institutional pilot remains pending until a user-configured endpoint and search provider are available. Unit tests use a mocked HTTP response and make no network calls.
