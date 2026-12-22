@@ -4407,3 +4407,129 @@ Work and page scopes may contain multiple metadata/annotation rows. Each line ha
 ### Pagination refinement — 2026-12-23
 
 A follow-up renderer commit, 5354ff9fe974f05155f1bec7a13632ac544777d0, repeats the actual character identity cells when a multi-row character table continues onto another physical PDF page. This keeps every continuation page independently readable while preserving the same logical table and character-column order. CI and visual PDF verification remain pending.
+
+
+## 2026-12-23 — Layer 1 and Layer 2 Outdated-File Audit
+
+**Record type:** Repository inventory, lifecycle classification, documentation correction and follow-up cleanup plan  
+**Repository:** yvsoucom/Calligraphy  
+**Branch:** research/three-layer-agi  
+**CI baseline:** GitHub Actions run #1285, run ID 51188309478, commit f0a1fe1bae42dca0a625ddcb732d973b7f43ad33 — SUCCESS
+
+### User request
+
+The user asked to check whether CI passed, and if so, review outdated files throughout Layer 1 and Layer 2, and save this discussion.
+
+### CI verification
+
+Run #1285 completed with conclusion SUCCESS for commit f0a1fe1bae42dca0a625ddcb732d973b7f43ad33. All job steps passed:
+- CWSR v1.2.1 schema and semantic conformance.
+- Li Bai v1.2.1 scenario generation.
+- Legacy and current human-readable PDF compilation steps.
+- PDF artifact upload.
+- Complete unittest suite.
+
+This validates the code state at that commit. Documentation-only audit updates were made afterwards; their own push-triggered workflow status must be checked separately. No CI result is claimed for later commits until checked.
+
+### Inventory scope and method
+
+A recursive Git tree inventory covered 316 files under layer1_intelligence/ and layer2_notation/. Targeted source, schema, README, test, legacy archive, taxonomy, ontology and knowledge files were read to classify current implementation versus historical and compatibility material.
+
+The audit deliberately separates:
+1. Current normative/active implementation.
+2. Historical research and regression evidence.
+3. Compatibility shims and legacy production paths with remaining consumers.
+4. Misplaced/stale documentation and assets needing follow-up.
+
+### Layer 1 findings
+
+**Keep active:**
+- general_cwsr_composer.py — generic CWSR v1.2.1 composer.
+- character_knowledge_resolver.py and hierarchical_knowledge_analysis.py.
+- Current authoring tests and v1.2.1 PDF compiler.
+- Layer-1 knowledge sources, provenance, rights metadata and reusable research records.
+- notation_system_develop/ research and claim-review agents.
+- learning/ RSL feedback and curriculum integration.
+- dialogue persistence and documentation history.
+
+**Keep as legacy or historical:**
+- notation_authoring/legacy/ and rendering/pdf/legacy_symbolic/.
+- Historical symbolic SVG renderer.
+- AI-led self-study records, which are explicitly not expert-certified knowledge.
+- Dated research decisions and old implementation audits.
+
+**Compatibility shims, not active implementations:**
+- notation_authoring/score_json/ re-exports legacy/score_json/.
+- notation_system_develop/score_symbolic/ re-exports the legacy symbolic renderer.
+- layer1_intelligence/agents/gen_score_agent.py re-exports a Layer-3 legacy realization adapter.
+These should be removed only after a full import/path scan confirms no supported caller depends on them.
+
+**Example-specific code:**
+- libai_jingyesi_v1_2_1_scenarios.py and its text requests are poem-specific regression fixtures, not the generic authoring interface. Retain as bounded test material.
+
+**Asset needing provenance follow-up:**
+- knowledge/reference_data/934675221.jpg has an opaque numeric filename. The tree inventory does not establish subject, source, rights or active consumer. Preserve it until source metadata and references are identified.
+
+### Layer 2 findings
+
+**Current normative/active:**
+- schemas/cwsr-score-v1.2.1.schema.json.
+- Domain-taxonomy and character-notation-record schemas.
+- Manifest-declared modular WORK/RHYTHM/PERFORMANCE taxonomy.
+- Active taxonomy loader, semantic validator and character-record validation.
+- Current three Li Bai v1.2.1 scenario instances.
+- registered_notation/README.md is an intentional placeholder; no formal notation release is registered.
+
+**Correctly archived; retain:**
+- v1.2.0 scenario JSON/PDFs.
+- Five-script v0.1.0 exemplar drafts.
+- Li Bai v0.8.0 and v1.0.0 migration-draft scores.
+- Historical Shu Dao score data and generated outputs.
+- Legacy schema versions under schemas/legacy/.
+
+**Historical performance scenario family:**
+- notation_instance/performance_scenarios/ contains three synthetic 0.3.0-draft examples with a separate notation_domains root; the corresponding schema is already under schemas/legacy/.
+- tests/test_cwsr_performance_scenarios.py still tests them as historical regression fixtures.
+- The README now explicitly labels these files historical and not active v1.2.1 instances.
+- Recommended future action: move them to notation_instance/legacy/performance_scenarios_v0.3.0_draft/ and update the regression test in the same change. This move was not performed in this audit.
+
+**Old production resources still in active-looking paths:**
+- notation.json and notation-v1.0.0.json.
+- taxonomy/taxonomy.json and taxonomy/symbols.json.
+- v0.5 grammar and symbol legend.
+- migration/legacy_id_mapping_v0.1.json.
+- Script-specific component, realization and exemplar catalogues.
+
+Do not move these yet. The pre-v1.2.1 renderer fallback still reads taxonomy/symbols.json for historical inputs, and legacy renderer tests cover older score fixtures. The v1.2.1 dedicated compiler does not use the old registry. First isolate the historical renderer and tests, then scan every import, manifest, tool, test, CI workflow and documentation reference. Script-specific catalogues require individual classification; some may belong in Layer-1 knowledge rather than the canonical Layer-2 notation taxonomy.
+
+### Documentation corrections made
+
+- Updated layer1_intelligence/notation_authoring/README.md: corrected the renderer module filename, the single recursive view with character-aligned multi-row tables, and the poem-specific fixture-generator command.
+- Updated layer1_intelligence/notation_authoring/rendering/pdf/README.md: corrected layout description, composer invocation and test filename.
+- Updated cwsr_score_renderer.py module/function docstrings: identify schema dispatch and the v1.2.1 single-view layout.
+- Marked human_score_presentation_audit_2026-12-22.md as a historical three-view proposal superseded by the accepted layout.
+- Marked cwsr_v12_pdf_renderer_implementation_2026-12-22.md as a historical three-view/one-character-per-row implementation record.
+- Updated cwsr_v1_2_1_hierarchical_authoring_audit_2026-12-22.md to record that its authoring/conformance test workflow passed in run #1285.
+- Updated layer2_notation/notation_instance/performance_scenarios/README.md to identify the 0.3.0-draft examples as historical, point to the archived schema, and clarify that they are regression fixtures only.
+- Added layer2_notation/notation_system/ontology/README.md to distinguish active normative contracts from historical ontology research and pending legacy production resources.
+- Marked CWSR_UNIFIED_SCORE_SCHEMA_MIGRATION_MAP.md, CWSR_UNIFIED_SCORE_SCHEMA_REVIEW.md and CWSR_SCHEMA_DESIGN_REVIEW.md as historical/superseded design records.
+- Added the audit document layer1_intelligence/docs/layer1_layer2_outdated_file_audit_2026-12-23.md and linked it from layer1_intelligence/docs/README.md.
+
+### Destructive changes deliberately not performed
+
+No files were deleted, renamed or moved. This preserves source evidence, score history and regression fixtures while the legacy dependency boundary is still present. In particular, compatibility shims remain, old flat taxonomy resources remain until renderer isolation, and the ambiguous numeric image remains pending provenance identification.
+
+### Follow-up plan
+
+1. Relocate the historical 0.3.0 performance scenario examples and update their regression test together.
+2. Isolate pre-v1.2.1 renderer code and its tests from the current v1.2.1 rendering path.
+3. Run a complete repository-wide import/path scan for old registries, manifests, grammars, legends and schema references.
+4. Move old notation manifests and flat taxonomy resources into a documented notation_system/legacy/ archive only after the scan passes.
+5. Classify script-specific component/realization/exemplar catalogues individually as Layer-1 evidence or Layer-2 notation-system vocabulary.
+6. Resolve the source/provenance of knowledge/reference_data/934675221.jpg.
+7. Remove compatibility shims only after confirming no supported consumer depends on them.
+8. Re-run schema, semantic, authoring, renderer, complete unit and PDF artifact validation after each migration batch.
+
+### Branch and validation boundary
+
+All audit and documentation updates were committed to research/three-layer-agi. master was not changed. CI #1285 passed on the pre-audit code commit f0a1fe1bae42dca0a625ddcb732d973b7f43ad33; no successful CI is claimed for later documentation commits until their workflow run is checked.
