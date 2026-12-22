@@ -2888,3 +2888,63 @@ The document includes detailed findings, a proposed target JSON shape, scope sem
 - No schema migration or validation is claimed.
 - The current v1.0.0 schema is a forward-only improvement in taxonomy/identifier handling, but it is not yet the agreed unified hierarchical score schema.
 - All changes target `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — CWSR v1.1.0: Scope-Local Rhythm and Performance at Every Hierarchical Level
+
+**Record type:** New unified hierarchical JSON Schema draft and design decision; validation and renderer migration pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user approved creating a new schema and clarified that every hierarchical element—whole work, page, line, character and even stroke—must have its own information, rhythm and performance, and asked that the discussion be saved.
+
+### Design decision
+Create one canonical nested WORK tree:
+
+`work → pages[] → lines[] → characters[] → optional character.stroke_plan.strokes[]`
+
+Each of the five structural levels supports its own optional:
+- `information`: scope-specific descriptive, structural, authored/observed/sourced/inferred notes and source references;
+- `rhythm`: local rhythm annotations, including typed temporal role and optional time values;
+- `performance`: local performance events, including event concept, actor/targets, sequence/time, expression, epistemic status, normative status and provenance references.
+
+These fields are optional. Missing information means unspecified or not applicable; it must not be fabricated. A glyph-only character remains valid and stroke transcription is optional.
+
+### Domain separation
+WORK, RHYTHM and PERFORMANCE remain three peer notation domains:
+- WORK owns the structural hierarchy and element identity/order/content.
+- RHYTHM remains a distinct domain; local rhythm slots attach rhythm-domain annotations to the scope where they apply.
+- PERFORMANCE remains a distinct domain; local performance slots attach events to their relevant scope.
+- Top-level rhythm and performance sections remain available for score-wide, session-wide and cross-scope material.
+- Cross-scope events can refer to target IDs. Do not duplicate the same event at multiple hierarchy levels merely for display.
+
+Thus scope-local annotations do not merge the domains or make rhythm/performance mandatory WORK properties. They are optional scoped views/attachments using their own concept namespaces and semantics.
+
+### Scope ownership
+- Whole work: identity, title/text, global composition/intent, overall temporal plan and session-level performance.
+- Page: page layout and page composition (章法), page pacing, page setup/repositioning.
+- Line: line text/order and flow (行气), cadence/grouping/pauses, line execution and transitions.
+- Character: glyph and internal structure, character timing/emphasis and character-level writing events.
+- Stroke: stroke identity/order/type and sourced facts, stroke timing when known, gesture/action and execution notes.
+
+Page composition and line flow remain distinct. Stroke geometry and physical trajectory remain Layer-3 realization data unless explicitly authored as symbolic notation.
+
+### Safeguards
+- Distinguish intended/prescribed/observed/measured/realized/unknown rhythm.
+- Distinguish authored/prescribed/observed/sourced/inferred/realized/unknown performance status and optional normative status.
+- Preserve provenance and uncertainty. Layer-3 generated output is not historical evidence.
+- A performance pause is not automatically a compositional rest; intended timing does not prove observed timing.
+- No mandatory ceremony, audience, music, fixed phase sequence or timing.
+- JSON Schema handles local shape; semantic validation must additionally enforce document-wide ID uniqueness, target/reference resolution, ordering, scope correctness and text/character sequence consistency.
+
+### Repository changes
+1. Created `layer2_notation/notation_system/schemas/cwsr-score-v1.1.0.schema.json`.
+2. Created `layer1_intelligence/docs/research_decisions/2026-12-22-cwsr-v1.1.0-scope-local-rhythm-performance-schema.md`.
+3. Appended this record to `layer1_intelligence/docs/dialogue_log.md`.
+
+### Status / not performed
+- The v1.1.0 schema is an initial draft; JSON Schema conformance validation and domain review are pending.
+- Existing `cwsr-score.schema.json`, v1.0.0 schema, score instances, authoring builder, renderer, PDFs, taxonomies, validators, tests and CI were not changed.
+- No score migration, renderer compatibility or conformance-test success is claimed.
+- Follow-up gates: validate the schema; add positive/negative fixtures; implement semantic validation; migrate authoring and PDF rendering together; review the three performance scenarios; audit active dependencies.
+- All changes target `research/three-layer-agi`; `master` remains untouched.
