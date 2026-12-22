@@ -1603,3 +1603,93 @@ Commits:
 - Audit detail: `c456b97add2682a86034466cace593296502e3ee`
 
 No production score, ID, schema or runtime code was modified. The master branch remains untouched.
+
+
+## 2026-12-22 — Create Forward-only Domain Taxonomy, Score Schema and Manifest Drafts
+
+**User instruction:** Continue the CWSR taxonomy and direct legacy-ID migration, without backward compatibility, and save this discussion.  
+**Branch:** `research/three-layer-agi`.
+
+### 1. Three domain taxonomy files created
+
+Created and populated the target taxonomy files:
+
+| File | Concepts | Symbol-bearing concepts |
+|---|---:|---:|
+| `layer2_notation/notation_system/taxonomy/work_taxonomy.json` | 77 | 21 |
+| `layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json` | 32 | 10 |
+| `layer2_notation/notation_system/taxonomy/performance_taxonomy.json` | 29 | 10 |
+| **Total** | **138** | **41** |
+
+The 41 symbol-bearing records correspond to the 41 proposed legacy-ID mappings in the temporary worksheet. Each concept record owns its optional `symbol` object; there is no separate symbol registry and no `aliases` field. Another 97 concepts were seeded from the existing taxonomy v0.3.0's character, line, page, whole-work, rhythm and performance feature material.
+
+All concepts remain `PROPOSED`; these are draft target structures and are not expert-approved semantic definitions. The unresolved six concepts and the two score-only IDs remain unmapped in the temporary worksheet.
+
+### 2. Taxonomy schema created
+
+Created `layer2_notation/notation_system/schemas/cwsr-domain-taxonomy.schema.json`.
+
+It defines the shared concept record shape, optional embedded symbol metadata, domain-specific ID prefixes, common scope axis, evidence/review fields and explicit governance constraints:
+- concept owns optional symbol;
+- no standalone canonical symbol registry;
+- no legacy aliases;
+- no runtime legacy-ID resolution.
+
+The canonical ID syntax was tightened to:
+`^cwsr\.(work|rhythm|performance)\.[a-z0-9]+(?:[._][a-z0-9]+)*$`.
+
+### 3. Forward-only score schema created
+
+Created `layer2_notation/notation_system/schemas/cwsr-score-v1.0.0.schema.json`, separate from the old production schema.
+
+Changes:
+- accepts canonical dotted, domain-qualified concept IDs only;
+- removes the `symbol_registry_version` requirement and instead requires `taxonomy_versions` for WORK, RHYTHM and PERFORMANCE;
+- separates `sequence_verification_status` and `stroke_subtype_status` as typed stroke fields;
+- rejects the deprecated duplicate character-level `stroke_events` field;
+- removes the old `symbolIds` definition and replaces it with `conceptIds`.
+
+This schema is forward-only. It does not accept old unqualified IDs or the deprecated duplicate field.
+
+### 4. Forward-only notation manifest created
+
+Created `layer2_notation/notation_system/notation-v1.0.0.json`.
+
+It points to the three domain taxonomy files and new score schema. It removes the duplicated `visual_symbols` inventory and standalone `symbol_registry`/old taxonomy registry paths. Its rules state that glyphs resolve through the concept record's optional embedded `symbol` object, and that old IDs and duplicate stroke-event fields are invalid after migration.
+
+The performance-vocabulary note distinguishes physical ink material condition/handling (PERFORMANCE, only when evidenced) from visible ink appearance in a completed work (WORK).
+
+### 5. Mapping worksheet and documentation updated
+
+Updated `layer2_notation/notation_system/migration/legacy_id_mapping_v0.1.json` so each of the 41 proposed entries names its target domain taxonomy file and records its draft status. The worksheet remains a temporary non-runtime artifact.
+
+Updated:
+- `taxonomy/README.md` with current target-file counts and migration state;
+- Section 12.7 of `CWSR_LAYER2_THREE_DOMAIN_TAXONOMY_AND_SYMBOL_ARCHITECTURE.md`;
+- Section 10 of `CWSR_LEGACY_ID_AND_CONSUMER_MIGRATION_AUDIT.md`.
+
+Added `tests/test_cwsr_domain_taxonomies.py`, using only the Python standard library, to check unique domain-qualified IDs, domain ownership, optional embedded symbols, no aliases/resolver, the new score ID grammar, typed verification fields and rejection of the duplicate legacy stroke field.
+
+### 6. Static consistency checks
+
+Fetched and parsed all three taxonomy JSON files, both schemas and the new manifest. Static checks confirmed:
+- 138 total concepts, with 77/32/29 per domain;
+- 138 unique IDs, all matching their domain prefix and tightened ID grammar;
+- 41 embedded symbols and no aliases;
+- new score schema has no old `symbolIds` definition or standalone registry version pin;
+- new schema requires per-domain taxonomy versions;
+- duplicate `character.stroke_events` is rejected;
+- sequence verification and subtype status are separate typed fields;
+- new manifest has no `symbols.json` or `visual_symbols` dependency.
+
+The Python unit-test file was added but has **not yet been executed** in a local repository environment. Static JSON/structure checks are not a substitute for running the test suite.
+
+### 7. Production migration remains pending
+
+The old `taxonomy.json`, `symbols.json`, `notation.json`, original score schema, active score instances, score-authoring module, PDF renderer, validators, fixtures and Layer-3 consumers remain unchanged. The new files are versioned draft targets. No score IDs or score occurrences have yet been rewritten. No runtime compatibility layer has been added. The temporary mapping file has not been deleted.
+
+### 8. Next work
+
+Review the 138 draft concept definitions, resolve the six ambiguous legacy concepts and two score-only status IDs, then migrate the active Li Bai score and all other affected score instances to the v1.0.0 structure. After that, update score authoring, PDF rendering, notation manifest consumers, validators, fixtures, tests and Layer-3 consumers as one coordinated forward-only migration. Verify occurrence preservation, score semantics and rendering before retiring old production files and deleting the temporary worksheet.
+
+All work remains on `research/three-layer-agi`; `master` remains untouched.
