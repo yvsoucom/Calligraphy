@@ -1,0 +1,86 @@
+{
+  "taxonomy_system": "CWSR",
+  "domain": "WORK",
+  "taxonomy_version": "0.1.0-draft",
+  "status": "PROPOSED",
+  "notation_version": "0.2.0",
+  "domain_definition": "Concepts describing the observable organization, form, spatial relations and visible properties of a written work. A visible trace does not establish its unique physical cause.",
+  "scope_axis_ref": "../shared/scopes.json",
+  "script_profiles": {
+    "status": "PROVISIONAL_SOURCE_SUPPORTED",
+    "directory": "scripts/",
+    "source_register": "sources.json",
+    "profile_files": {
+      "kaishu": "script_profiles/kaishu.json",
+      "xingshu": "script_profiles/xingshu.json",
+      "caoshu": "script_profiles/caoshu.json",
+      "lishu": "script_profiles/lishu.json",
+      "zhuanshu": "script_profiles/zhuanshu.json"
+    },
+    "description": "Source-supported qualitative profiles and script-specific WORK catalogues of visible stroke and component realization, orthographic variation, connection and abbreviation. Physical brush execution belongs to PERFORMANCE; temporal organization belongs to RHYTHM. These catalogues are not exhaustive or universal."
+  },
+  "concept_files": [
+    {
+      "path": "core_concepts.json",
+      "role": "core_concepts",
+      "concept_count": 16
+    },
+    {
+      "path": "stroke_forms.json",
+      "role": "stroke_forms",
+      "concept_count": 27
+    },
+    {
+      "path": "components.json",
+      "role": "components",
+      "concept_count": 10
+    },
+    {
+      "path": "character_structure.json",
+      "role": "character_structure",
+      "concept_count": 26
+    },
+    {
+      "path": "line_composition.json",
+      "role": "line_composition",
+      "concept_count": 17
+    },
+    {
+      "path": "page_composition.json",
+      "role": "page_composition",
+      "concept_count": 18
+    },
+    {
+      "path": "whole_work.json",
+      "role": "whole_work",
+      "concept_count": 5
+    }
+  ],
+  "concept_count": 119,
+  "governance": {
+    "concept_owns_optional_symbol": true,
+    "standalone_symbol_registry": false,
+    "legacy_aliases": false,
+    "runtime_legacy_id_resolution": false,
+    "migration_policy": "Forward-only direct replacement; old IDs are not accepted after migration.",
+    "evidence_policy": {
+      "statuses": [
+        "PROPOSED",
+        "SOURCE_SUPPORTED",
+        "EXPERT_REVIEWED",
+        "VALIDATED",
+        "REJECTED"
+      ],
+      "required_for_script_variant": [
+        "variant_id",
+        "script",
+        "definition",
+        "source_or_expert",
+        "provenance",
+        "review_status"
+      ],
+      "rule": "Do not promote an editorial or inferred category to a historical or authoritative fact without supporting evidence and review."
+    },
+    "note": "This domain taxonomy is a draft target structure. PROPOSED concepts and embedded glyphs are not approved production semantics until reviewed."
+  }
+}

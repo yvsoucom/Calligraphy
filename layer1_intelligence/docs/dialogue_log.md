@@ -2553,3 +2553,38 @@ The current `notation-v1.0.0.json` manifest still points to the three flat draft
 ### Status and boundaries
 
 This entry records the agreed target direction and proposed organization. No directories or JSON files were created, split, moved, deleted or rewritten. No schema, notation manifest, score, renderer, loader, validator or test was changed or run. The current draft files and legacy production files remain as they were pending coordinated migration. All work is on `research/three-layer-agi`; `master` remains untouched.
+
+## 2026-12-22 — Implement Modular CWSR Domain Taxonomy Directories
+
+**Record type:** Draft taxonomy packaging implementation; legacy runtime migration remains pending  
+**Branch:** research/three-layer-agi
+
+### User approval and implementation scope
+The user approved implementing the previously agreed physical organization: one directory per CWSR domain, family-based partitioning where justified, shared scope data stored once, WORK-owned script profiles, manifest-driven complete loading, and saving this discussion.
+
+### Repository changes
+- Added taxonomy/taxonomy_manifest.json as the top-level entry point.
+- Added taxonomy/shared/scopes.json so the five-level scope axis is stored once.
+- Added taxonomy/work/manifest.json and seven concept partitions: core concepts, stroke forms/visible ink, components, character structure, line composition, page composition and whole-work composition.
+- Added taxonomy/rhythm/manifest.json and one compact concept file.
+- Added taxonomy/performance/manifest.json and one compact concept file.
+- Moved the five script-profile JSON files into taxonomy/work/script_profiles/; updated the profile validator path.
+- Added validation/taxonomy_loader.py, which loads all manifest-declared partitions and checks domain identity, path containment, unique IDs and declared counts.
+- Updated notation-v1.0.0.json to point to the top-level/domain manifests.
+- Updated taxonomy README, notation-system README, architecture specification Section 12.7–12.8 and structural taxonomy tests.
+
+### Data integrity and boundaries
+- The modular partitions preserve all 187 concept records: WORK 119, RHYTHM 37, PERFORMANCE 31.
+- Concept IDs, definitions, evidence, relations, status and optional embedded symbol objects are copied without semantic edits.
+- Every concept is assigned to exactly one partition; no per-domain or standalone symbol registry was introduced.
+- All five script profiles are under WORK and remain profiles rather than peer notation domains.
+- The former flat draft domain files were removed after partitioning; their previous versions remain in Git history.
+- Legacy taxonomy.json, symbols.json, active scores, legacy score schema, authoring code and renderer were not changed. The separate coordinated production migration remains pending.
+- No claim of practitioner approval is made; all domain concepts remain PROPOSED.
+
+### Validation status
+The manifest loader and test suite were added/updated, but this GitHub-only operation did not execute Python tests, JSON Schema validation, renderer integration or CI. Structural checks are specified in tests/test_cwsr_domain_taxonomies.py and should be run locally/CI before treating the change as verified.
+
+### Architecture precedence
+This modular layout refines the flat three-file draft layout in Section 12.7. It does not supersede the normative concept-owned-symbol decision in Section 12.1–12.6. master remains untouched.
+

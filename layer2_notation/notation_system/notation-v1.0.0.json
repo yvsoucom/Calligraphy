@@ -374,16 +374,19 @@
   },
   "taxonomy_files": {
     "WORK": {
-      "path": "taxonomy/work_taxonomy.json",
-      "version": "0.1.0-draft"
+      "path": "taxonomy/work/manifest.json",
+      "version": "0.1.0-draft",
+      "format": "domain_manifest"
     },
     "RHYTHM": {
-      "path": "taxonomy/rhythm_taxonomy.json",
-      "version": "0.1.0-draft"
+      "path": "taxonomy/rhythm/manifest.json",
+      "version": "0.1.0-draft",
+      "format": "domain_manifest"
     },
     "PERFORMANCE": {
-      "path": "taxonomy/performance_taxonomy.json",
-      "version": "0.1.0-draft"
+      "path": "taxonomy/performance/manifest.json",
+      "version": "0.1.0-draft",
+      "format": "domain_manifest"
     }
   },
   "score_schema": {
@@ -396,5 +399,9 @@
     "standalone_registry": false,
     "legacy_aliases": false,
     "runtime_legacy_id_resolution": false
+  },
+  "taxonomy_manifest": {
+    "path": "taxonomy/taxonomy_manifest.json",
+    "version": "1.0.0-draft"
   }
 }

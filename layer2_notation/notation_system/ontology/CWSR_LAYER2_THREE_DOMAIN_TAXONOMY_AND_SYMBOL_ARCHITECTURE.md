@@ -372,9 +372,11 @@ The repository audit and temporary mapping worksheet are preparatory artifacts. 
 
 The first forward-only target artifacts have now been created on `research/three-layer-agi`:
 
-- `taxonomy/work_taxonomy.json` — 77 draft concepts;
-- `taxonomy/rhythm_taxonomy.json` — 32 draft concepts;
-- `taxonomy/performance_taxonomy.json` — 29 draft concepts;
+- `taxonomy/work/manifest.json` — 119 draft concepts in seven family-oriented partitions;
+- `taxonomy/rhythm/manifest.json` — 37 draft concepts in one compact partition;
+- `taxonomy/performance/manifest.json` — 31 draft concepts in one compact partition;
+- `taxonomy/taxonomy_manifest.json` — top-level domain and shared-resource index;
+- `taxonomy/shared/scopes.json` — shared five-level scope axis.
 - `schemas/cwsr-domain-taxonomy.schema.json` — shared domain taxonomy record schema;
 - `schemas/cwsr-score-v1.0.0.schema.json` — forward-only score schema draft;
 - `notation-v1.0.0.json` — forward-only notation manifest.
@@ -419,3 +421,19 @@ The WORK taxonomy now proposes six distinct stroke-level observable features: `s
 | 转锋 | 笔画转折形态 | Turn geometry does not uniquely establish the physical turning technique. |
 
 For simulation, Layer 3 may use WORK as the desired visual target/constraint and PERFORMANCE as a process description or candidate generation strategy. Either domain may be incomplete: image reconstruction can describe WORK without knowing PERFORMANCE, while procedural calligraphy simulation benefits from both. No physical action should be inferred solely from a static image, rubbing or visible contour. The six new WORK concepts are PROPOSED and remain subject to expert/source review.
+
+
+### 12.8 Modular domain manifests and physical organization (2026-12-22)
+
+The physical organization is refined from three flat domain files to three domain directories. This refinement does not change concept identity, ownership, definitions or optional embedded symbols.
+
+- taxonomy/taxonomy_manifest.json is the entry point and declares exactly WORK, RHYTHM and PERFORMANCE plus shared resources.
+- Each domain directory has a manifest.json listing every concept partition and its role/count.
+- Shared scope definitions are stored once in taxonomy/shared/scopes.json.
+- WORK concepts are partitioned by substantial semantic families; RHYTHM and PERFORMANCE remain single concept files while their current sizes remain manageable.
+- The five script profiles are stored under taxonomy/work/script_profiles/; they remain WORK profiles, not peer domains.
+- Concept references use stable domain-qualified IDs only. File paths are packaging metadata.
+- A manifest-driven loader assembles the complete domain object and rejects duplicate IDs, wrong-domain records, path escapes and count mismatches.
+- No concept is copied into multiple canonical partitions. Optional symbol objects remain embedded in their owning concept records.
+
+The current domain manifests report 119 WORK, 37 RHYTHM and 31 PERFORMANCE concepts, all still PROPOSED. This packaging change is not completion of the separate legacy score/runtime migration. Legacy taxonomy.json, symbols.json, active score instances and production consumers remain unchanged pending that coordinated migration.

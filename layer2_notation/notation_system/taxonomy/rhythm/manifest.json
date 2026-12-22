@@ -1,0 +1,43 @@
+{
+  "taxonomy_system": "CWSR",
+  "domain": "RHYTHM",
+  "taxonomy_version": "0.1.0-draft",
+  "status": "PROPOSED",
+  "notation_version": "0.2.0",
+  "domain_definition": "Concepts describing temporal organization, pace, duration, pause, emphasis and cadence. Numeric time values belong to score instances and require units.",
+  "scope_axis_ref": "../shared/scopes.json",
+  "concept_files": [
+    {
+      "path": "concepts.json",
+      "role": "all_rhythm_concepts",
+      "concept_count": 37
+    }
+  ],
+  "concept_count": 37,
+  "governance": {
+    "concept_owns_optional_symbol": true,
+    "standalone_symbol_registry": false,
+    "legacy_aliases": false,
+    "runtime_legacy_id_resolution": false,
+    "migration_policy": "Forward-only direct replacement; old IDs are not accepted after migration.",
+    "evidence_policy": {
+      "statuses": [
+        "PROPOSED",
+        "SOURCE_SUPPORTED",
+        "EXPERT_REVIEWED",
+        "VALIDATED",
+        "REJECTED"
+      ],
+      "required_for_script_variant": [
+        "variant_id",
+        "script",
+        "definition",
+        "source_or_expert",
+        "provenance",
+        "review_status"
+      ],
+      "rule": "Do not promote an editorial or inferred category to a historical or authoritative fact without supporting evidence and review."
+    },
+    "note": "This domain taxonomy is a draft target structure. PROPOSED concepts and embedded glyphs are not approved production semantics until reviewed."
+  }
+}

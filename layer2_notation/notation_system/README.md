@@ -1,22 +1,25 @@
 # Notation System
 
-This directory contains the abstract, reusable notation-system definition: symbols, vocabulary, grammar, structural levels, rhythm/performance semantics, constraints, and version information.
+This directory contains the abstract, reusable CWSR notation-system definition, schemas, grammar, legends, ontology specifications, taxonomy and validation tools. Concrete notation instances belong in ../notation_instance/; reviewed releases belong in ../registered_notation/.
 
-- `notation.json` is the current canonical working specification moved from the former Layer-2 root.
-- Research and proposed changes are developed in Layer 1.
-- This working definition is not automatically a formally registered release.
-- Concrete scores and works belong in `../notation_instance/`.
-- Reviewed, validated, frozen releases belong in `../registered_notation/`.
+## CWSR taxonomy
 
-A notation instance should identify the notation-system name and version it conforms to. Do not silently change the interpretation of previously authored instances when this working specification evolves.
+The forward-only taxonomy draft is manifest-driven:
+- taxonomy/taxonomy_manifest.json is the top-level entry point.
+- taxonomy/work/manifest.json, taxonomy/rhythm/manifest.json and taxonomy/performance/manifest.json define the three peer domains.
+- Shared scope definitions are stored once under taxonomy/shared/.
+- WORK owns the five script profiles under taxonomy/work/script_profiles/.
 
-## Taxonomy and symbol registry
+A concept owns its canonical domain-qualified ID and optional embedded symbol object. Score instances reference concept IDs; renderers resolve glyph metadata from the concept. There is no standalone canonical symbol registry, duplicate symbol inventory, legacy alias table or runtime legacy-ID resolver in the target model.
 
-The controlled CWSR classification and symbol vocabulary are maintained in [`taxonomy/`](taxonomy/): `taxonomy.json` defines the calligraphy taxonomy and `symbols.json` defines stable semantic symbol IDs and their display glyphs. These registries are provisional and versioned independently. The legacy `visual_symbols` field in `notation.json` remains temporarily for compatibility.
+The modular draft taxonomy contains 119 WORK, 37 RHYTHM and 31 PERFORMANCE concepts. All remain PROPOSED; this packaging update does not imply expert approval or completion of score migration.
+
+## Legacy production path
+
+The older notation.json, taxonomy/taxonomy.json and taxonomy/symbols.json resources remain in the legacy production path pending coordinated migration of scores, schemas, authoring, renderers, validators and consumers. They are intentionally not deleted by the taxonomy packaging update.
 
 ## Character notation records
 
-- [schemas/cwsr-character-notation-record.schema.json](schemas/cwsr-character-notation-record.schema.json) defines the structure-first, sequence-second character record.
-- [validation/character_record.py](validation/character_record.py) checks cross-field invariants that JSON Schema cannot express, including event coverage, component membership, and component-local order relative to the authoritative whole-character sequence.
-- The global sequence may interleave events from different components. Component order is a consistency view, not a recipe for concatenating components.
+- schemas/cwsr-character-notation-record.schema.json defines the structure-first, sequence-second character record.
+- validation/character_record.py checks cross-field invariants that JSON Schema cannot express, including event coverage, component membership and component-local order relative to the authoritative whole-character sequence.
 - Layer 2 records symbolic stroke identity and evidence only; geometry and physical brush trajectories remain outside this character record.

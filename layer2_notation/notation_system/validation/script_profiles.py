@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[3]
-PROFILE_DIR = ROOT / "layer2_notation/notation_system/taxonomy/scripts"
+PROFILE_DIR = ROOT / "layer2_notation/notation_system/taxonomy/work/script_profiles"
 EXPECTED_SCRIPTS = {
     "kaishu": "楷书",
     "xingshu": "行书",

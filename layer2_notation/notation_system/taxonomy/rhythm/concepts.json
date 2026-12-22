@@ -1,96 +1,8 @@
 {
-  "taxonomy_system": "CWSR",
-  "taxonomy_version": "0.1.0-draft",
-  "status": "PROPOSED",
-  "notation_version": "0.2.0",
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
   "domain": "RHYTHM",
-  "domain_definition": "Concepts describing temporal organization, pace, duration, pause, emphasis and cadence. Numeric time values belong to score instances and require units.",
-  "scope_axis": [
-    {
-      "id": "stroke",
-      "level": 1,
-      "name_zh": "笔画",
-      "scope": [
-        "stroke family",
-        "script-specific form",
-        "brush entry",
-        "path intention",
-        "turning",
-        "ending",
-        "connection"
-      ]
-    },
-    {
-      "id": "character",
-      "level": 2,
-      "name_zh": "字法",
-      "scope": [
-        "stroke or component order",
-        "component topology",
-        "proportion",
-        "balance",
-        "spacing",
-        "enclosure",
-        "character rhythm"
-      ]
-    },
-    {
-      "id": "line",
-      "level": 3,
-      "name_zh": "行气",
-      "scope": [
-        "character sequence",
-        "inter-character relation",
-        "continuity",
-        "spacing",
-        "size and orientation variation",
-        "line rhythm"
-      ]
-    },
-    {
-      "id": "page",
-      "level": 4,
-      "name_zh": "章法",
-      "scope": [
-        "line arrangement",
-        "columns",
-        "margins",
-        "density",
-        "blank space",
-        "visual movement",
-        "page balance"
-      ]
-    },
-    {
-      "id": "whole_work",
-      "level": 5,
-      "name_zh": "全篇章法",
-      "scope": [
-        "overall organization",
-        "opening",
-        "development",
-        "climax",
-        "resolution",
-        "inscription",
-        "signature",
-        "seals",
-        "work-wide coherence"
-      ]
-    }
-  ],
-  "script_profiles": {
-    "status": "PROVISIONAL_SOURCE_SUPPORTED",
-    "directory": "scripts/",
-    "source_register": "sources.json",
-    "profile_files": {
-      "kaishu": "scripts/kaishu.json",
-      "xingshu": "scripts/xingshu.json",
-      "caoshu": "scripts/caoshu.json",
-      "lishu": "scripts/lishu.json",
-      "zhuanshu": "scripts/zhuanshu.json"
-    },
-    "description": "Initial source-backed qualitative profiles of script-specific stroke realization and execution tendencies. These are not exhaustive stroke dictionaries or universal rules."
-  },
+  "role": "all_rhythm_concepts",
   "concepts": [
     {
       "id": "cwsr.rhythm.accelerate",
@@ -1046,31 +958,5 @@
       },
       "relations": []
     }
-  ],
-  "governance": {
-    "concept_owns_optional_symbol": true,
-    "standalone_symbol_registry": false,
-    "legacy_aliases": false,
-    "runtime_legacy_id_resolution": false,
-    "migration_policy": "Forward-only direct replacement; old IDs are not accepted after migration.",
-    "evidence_policy": {
-      "statuses": [
-        "PROPOSED",
-        "SOURCE_SUPPORTED",
-        "EXPERT_REVIEWED",
-        "VALIDATED",
-        "REJECTED"
-      ],
-      "required_for_script_variant": [
-        "variant_id",
-        "script",
-        "definition",
-        "source_or_expert",
-        "provenance",
-        "review_status"
-      ],
-      "rule": "Do not promote an editorial or inferred category to a historical or authoritative fact without supporting evidence and review."
-    },
-    "note": "This domain taxonomy is a draft target structure. PROPOSED concepts and embedded glyphs are not approved production semantics until reviewed."
-  }
+  ]
 }

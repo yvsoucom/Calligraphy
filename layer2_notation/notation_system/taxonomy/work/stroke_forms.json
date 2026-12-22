@@ -1,0 +1,634 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "stroke_forms",
+  "concepts": [
+    {
+      "id": "cwsr.work.ink_appearance.dry",
+      "domain": "WORK",
+      "family": "ink_appearance",
+      "name": {
+        "zh": "枯墨外观",
+        "en": "Dry-ink appearance"
+      },
+      "definition": {
+        "en": "Provisional WORK-side visible appearance only; do not infer material handling from appearance.",
+        "zh": "枯墨外观；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "░",
+        "rendering": "inline",
+        "meaning_zh": "枯",
+        "meaning_en": "dry or depleted ink condition"
+      }
+    },
+    {
+      "id": "cwsr.work.ink_appearance.flying_white",
+      "domain": "WORK",
+      "family": "ink_appearance",
+      "name": {
+        "zh": "飞白外观",
+        "en": "Flying-white appearance"
+      },
+      "definition": {
+        "en": "Provisional visible trace feature; any physical cause belongs to a separately evidenced PERFORMANCE concept.",
+        "zh": "飞白外观；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "╱",
+        "rendering": "inline",
+        "meaning_zh": "飞白",
+        "meaning_en": "flying-white effect when supported by the exemplar"
+      }
+    },
+    {
+      "id": "cwsr.work.ink_appearance.wet",
+      "domain": "WORK",
+      "family": "ink_appearance",
+      "name": {
+        "zh": "润墨外观",
+        "en": "Wet-ink appearance"
+      },
+      "definition": {
+        "en": "Provisional WORK-side visible appearance only; physical wetness/material handling is a distinct PERFORMANCE concept.",
+        "zh": "润墨外观；具体含义须结合定义、适用层级与证据解释。"
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "legacy CWSR taxonomy and symbol inventory review",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "◉",
+        "rendering": "inline",
+        "meaning_zh": "润",
+        "meaning_en": "wet or rich ink condition"
+      }
+    },
+    {
+      "id": "cwsr.work.stroke.axis_trace",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "笔画轴迹",
+        "en": "stroke_axis_trace"
+      },
+      "definition": {
+        "zh": "从可见墨迹形态中描述的笔画主轴或视觉中心轨迹；它是作品的几何描述，不代表毛笔锋实际行进轨迹。",
+        "en": "Geometric description of the apparent principal axis or visual center trace of the inked stroke. It is a work-level geometric descriptor, not a claim about the actual brush-tip trajectory."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR domain-separation design; visual geometry useful for reconstruction and rendering",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.contour_profile",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "笔画轮廓",
+        "en": "stroke_contour_profile"
+      },
+      "definition": {
+        "zh": "笔画墨迹边界的可观察形状、边缘分布及沿程变化；不能单独证明中锋或侧锋等笔锋运用方式。",
+        "en": "Observable shape of the inked stroke boundary, including edge distribution and changes along its length. It does not by itself establish center-tip or side-tip brush technique."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR domain-separation design; visible trace feature for brush orientation methods",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.start_appearance",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "起笔外观",
+        "en": "stroke_start_appearance"
+      },
+      "definition": {
+        "zh": "笔画起始处可观察的形态特征，如起始轮廓、尖圆、藏露感及其空间过渡；只描述可见结果，不断言产生它的具体笔法。",
+        "en": "Observable morphology at the beginning of a stroke, such as its initial contour, pointed or rounded appearance, and transition into the stroke. Describes the visible result, not the physical technique that caused it."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR domain-separation design; proposed observable counterpart for brush entry methods",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.terminal_appearance",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "收笔外观",
+        "en": "stroke_terminal_appearance"
+      },
+      "definition": {
+        "zh": "笔画末端可观察的形态特征，如末端轮廓、尖圆、收束及出锋或回锋可能形成的可见效果；不等同于具体收笔动作。",
+        "en": "Observable morphology at a stroke's terminal end, including contour, pointed or rounded form, and tapering or closure. It is not the same as the physical finishing action."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR domain-separation design; proposed observable counterpart for brush return and exit methods",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.turning_geometry",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "笔画转折形态",
+        "en": "stroke_turning_geometry"
+      },
+      "definition": {
+        "zh": "笔画转向或转折处可观察的几何形态，包括角度、圆方、曲率和轮廓连续性；不等同于转锋这一动作。",
+        "en": "Observable geometry at a stroke's change of direction, including angle, roundness or squareness, curvature, and contour continuity. It is not the same as the brush-turning action."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR domain-separation design; visible trace feature related to brush redirection",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.width_profile",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "笔画宽度变化",
+        "en": "stroke_width_profile"
+      },
+      "definition": {
+        "zh": "沿笔画路径可观察的宽度分布及其变化，包括渐宽、渐窄、局部粗细变化；不将宽度直接等同于实际压力。",
+        "en": "Observable width distribution along a stroke, including widening, narrowing, and local variation. Width is not treated as a direct measurement of applied pressure."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR domain-separation design; visible trace feature related to but not identical with pressure action",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.path_geometry",
+      "domain": "WORK",
+      "family": "stroke_geometry",
+      "name": {
+        "zh": "笔画路径几何",
+        "en": "Stroke path geometry"
+      },
+      "definition": {
+        "zh": "描述可见笔画中心路径或轮廓所需的几何形状、控制点、曲率及空间约束；不等同于毛笔锋的实际运动轨迹。",
+        "en": "Geometric shape, control points, curvature and spatial constraints sufficient to describe the visible stroke path or contour; not the actual physical trajectory of the brush tip."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.edge_character",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "笔画边缘特征",
+        "en": "Stroke edge character"
+      },
+      "definition": {
+        "zh": "描述墨迹边缘可观察的锐钝、平滑、毛涩、破碎及局部边缘变化；不据此单独推断用笔动作或材料原因。",
+        "en": "Observable edge qualities of the ink trace, such as sharpness, smoothness, roughness, fragmentation and local edge variation; does not by itself infer brush action or material cause."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.dot",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "点类笔画",
+        "en": "Dot-family stroke"
+      },
+      "definition": {
+        "zh": "以点状或短促墨迹为主要可见形态的笔画家族；具体点形须按书体、字例及书写模型区分。",
+        "en": "A stroke family whose visible form is dot-like or compact; individual dot forms must be distinguished by script, character occurrence and model."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.horizontal",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "横类笔画",
+        "en": "Horizontal-family stroke"
+      },
+      "definition": {
+        "zh": "以横向延展为主要方向的笔画家族；不规定起收笔方法或实际运笔动作。",
+        "en": "A stroke family whose principal visible direction is horizontal; it does not prescribe entry/finishing methods or physical execution."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.vertical",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "竖类笔画",
+        "en": "Vertical-family stroke"
+      },
+      "definition": {
+        "zh": "以纵向延展为主要方向的笔画家族；具体直曲、长短及形态依书体和字例记录。",
+        "en": "A stroke family whose principal visible direction is vertical; straightness, curvature, length and form are recorded per script and occurrence."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.left_falling",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "撇类笔画",
+        "en": "Left-falling stroke family"
+      },
+      "definition": {
+        "zh": "以向左下或左向斜势延展为主要可见方向的笔画家族；书体变体须独立描述。",
+        "en": "A stroke family whose visible path generally falls or sweeps toward the left; script-specific variants require separate description."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.right_falling",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "捺类笔画",
+        "en": "Right-falling stroke family"
+      },
+      "definition": {
+        "zh": "以向右下或右向斜势延展为主要可见方向的笔画家族；隶书波磔等特殊形态应作为具体变体记录。",
+        "en": "A stroke family whose visible path generally falls or sweeps toward the right; specialized forms such as clerical wave-like terminals are recorded as variants."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.rising",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "提类笔画",
+        "en": "Rising stroke family"
+      },
+      "definition": {
+        "zh": "以向右上或其他上行方向延展为主要可见特征的笔画家族；此处“提”指笔画形态，不是PERFORMANCE中的提笔动作。",
+        "en": "A stroke family defined by a rising visible path; “rising” here names a stroke form, not the PERFORMANCE action of lifting the brush."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.turning",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "折转类笔画",
+        "en": "Turning stroke family"
+      },
+      "definition": {
+        "zh": "包含方向改变或折转段的笔画形态家族；转角的几何外观属于WORK，实际转锋动作属于PERFORMANCE。",
+        "en": "A family of stroke forms containing a directional change or turn; visible corner geometry belongs to WORK, while the physical brush-turning action belongs to PERFORMANCE."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.hook",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "钩类笔画",
+        "en": "Hook-family stroke"
+      },
+      "definition": {
+        "zh": "以末端钩形或回钩轮廓为主要可见特征的笔画家族；钩形轮廓不等同于收笔动作。",
+        "en": "A stroke family whose visible terminal contour forms a hook or return-hook; the contour is not the same as the finishing action."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.compound",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "复合笔画",
+        "en": "Compound stroke"
+      },
+      "definition": {
+        "zh": "由两个或多个有序笔形段组成、但在特定字形规范中作为一个笔画单位处理的笔画类型；组成段及其顺序须可追溯。",
+        "en": "A stroke type composed of two or more ordered stroke-form segments but treated as one stroke unit in a given orthographic convention; its segments and order must be traceable."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.segment_sequence",
+      "domain": "WORK",
+      "family": "stroke_structure",
+      "name": {
+        "zh": "复合笔画段序",
+        "en": "Compound-stroke segment sequence"
+      },
+      "definition": {
+        "zh": "描述单个复合笔画内部各可见笔形段的组成及顺序；不得与一个字中多个独立笔画的笔顺混淆。",
+        "en": "Describes the ordered visible segments within one compound stroke; it must not be confused with the order of separate strokes in a character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.connection.inked",
+      "domain": "WORK",
+      "family": "stroke_connection",
+      "name": {
+        "zh": "实连",
+        "en": "Visible inked connection"
+      },
+      "definition": {
+        "zh": "记录相邻笔画单元之间存在连续可见墨迹连接的情况；须依据具体字例图像确认。",
+        "en": "Records a continuous visible ink trace joining adjacent stroke units; must be confirmed from the specific character witness."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.connection.implied",
+      "domain": "WORK",
+      "family": "stroke_connection",
+      "name": {
+        "zh": "意连",
+        "en": "Implied connection"
+      },
+      "definition": {
+        "zh": "记录笔画之间在方向、位置或构形上呈现呼应或承接、但没有连续墨迹相连的情况。",
+        "en": "Records directional, spatial or compositional continuity between strokes without a continuous ink trace joining them."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.connection.separated",
+      "domain": "WORK",
+      "family": "stroke_connection",
+      "name": {
+        "zh": "断开",
+        "en": "Separated stroke units"
+      },
+      "definition": {
+        "zh": "记录相邻笔画在可见墨迹上保持分离的情况；不得仅因距离较近而推断为实连。",
+        "en": "Records adjacent stroke units that remain visibly separate; proximity alone must not be interpreted as an inked connection."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.abbreviation",
+      "domain": "WORK",
+      "family": "stroke_realization",
+      "name": {
+        "zh": "省笔形态",
+        "en": "Stroke abbreviation"
+      },
+      "definition": {
+        "zh": "记录书体规范中可识别的笔画省略、简化或约定性缩写形态；尤其草书必须依据具体草法和字例，不可任意删笔。",
+        "en": "Records recognizable omission, simplification or conventional abbreviation of stroke forms within a script; cursive forms must follow established character-specific conventions, not arbitrary deletion."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.merged_unit",
+      "domain": "WORK",
+      "family": "stroke_realization",
+      "name": {
+        "zh": "笔画合并形态",
+        "en": "Merged stroke form"
+      },
+      "definition": {
+        "zh": "记录多个通常可分析的笔画功能在特定书体字形中合并为一个可见书写形态的情况；逻辑笔画身份与可见连续墨迹应分别保留。",
+        "en": "Records cases where multiple normally distinguishable stroke functions are represented by one visible form in a script-specific glyph; preserve logical stroke identities separately from visible continuity."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.script_variant",
+      "domain": "WORK",
+      "family": "stroke_realization",
+      "name": {
+        "zh": "书体笔形变体",
+        "en": "Script-specific stroke variant"
+      },
+      "definition": {
+        "zh": "记录同一基础笔画家族在不同书体、时代、流派或范本中的可见形态差异；不假定五体共享相同的具体笔形。",
+        "en": "Records visible variation of a shared stroke family across scripts, periods, schools or exemplars; does not assume that all five scripts share identical concrete forms."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    }
+  ]
+}
