@@ -130,8 +130,71 @@
         "character-specific and historical/script-dependent exceptions"
       ],
       "limitations": "Not a complete historical calligraphy sequence archive."
+    },
+    {
+      "id": "smithsonian_duobao_pagoda_f1976_26",
+      "title": "The Duobao Pagoda Stele in standard script",
+      "publisher": "Smithsonian National Museum of Asian Art, Freer Gallery of Art",
+      "url": "https://asia-archive.si.edu/object/F1976.26/",
+      "source_type": "museum_collection_record",
+      "supports": [
+        "Object identification for Yan Zhenqing's Duobao Pagoda Stele",
+        "Maker attribution as Yan Zhenqing (709–785)",
+        "Inscription dated 752; extant museum object is a 20th-century rubbing in ink on paper",
+        "Accession number F1976.26 and collection provenance"
+      ],
+      "limitations": "The museum object is a 20th-century rubbing of a Tang inscription, not the original stele or an autograph manuscript. Object metadata does not establish the exact brush gestures used in 752.",
+      "accessed_date": "2026-12-23",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "met_chinese_calligraphy_delbanco_2008",
+      "title": "Chinese Calligraphy",
+      "publisher": "The Metropolitan Museum of Art; essay by Dawn Delbanco, Department of Art History and Archaeology, Columbia University",
+      "url": "https://www.metmuseum.org/essays/chinese-calligraphy",
+      "source_type": "museum_art_history_essay",
+      "publication_date": "2008-04-01",
+      "supports": [
+        "Five major script styles and their historical development",
+        "Kaishu articulated brushstrokes integrated into a dynamically balanced whole",
+        "Brush flexibility, tip/side use, speed and pressure as variables in brush effects",
+        "Stroke order, balance, proportion, uninterrupted flow and rhythm"
+      ],
+      "limitations": "A broad art-history overview. It does not provide measured timing or reconstruct the exact performance of a particular historical work.",
+      "accessed_date": "2026-12-23",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "columbia_asia_for_educators_calligraphy_technique",
+      "title": "Chinese Calligraphy: Introduction and Technique",
+      "publisher": "Columbia University, Asia for Educators",
+      "url": "https://afe.easia.columbia.edu/special/china_1000bce_calligraphy.htm",
+      "source_type": "university_educational_resource",
+      "supports": [
+        "Introductory brush handling and vertical brush position",
+        "Pedagogical examples of pressure, lifting, speed and continuous movement",
+        "Basic stroke-order examples and component sequencing"
+      ],
+      "limitations": "Introductory teaching material. Its exercise instructions are general pedagogy and must not be represented as historical evidence about Yan Zhenqing's execution.",
+      "accessed_date": "2026-12-23",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "npm_ming_duobao_pagoda_rubbing_33063",
+      "title": "明拓唐顏真卿多寶塔墨拓本 冊 / Ming Dynasty Ink Rubbing of Tang Dynasty Yan Zhenqing's Duobao Pagoda Stele",
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/33063?dep=P",
+      "source_type": "museum_collection_record_and_digitized_text",
+      "supports": [
+        "A separately identified Ming-dynasty rubbing of the Duobao Pagoda inscription",
+        "Full transcribed inscription including its dated colophon",
+        "Page-level usage terms distinguishing 1-megapixel CC0 image from 6-megapixel CC BY 4.0 image and CC BY 4.0 text attribution"
+      ],
+      "limitations": "This is a Ming-dynasty rubbing, distinct from the Smithsonian's 20th-century rubbing. The displayed rights conditions are asset-specific; verify the exact selected image rendition before reuse.",
+      "accessed_date": "2026-12-23",
+      "review_status": "reviewed"
     }
   ],
-  "accessed_date": "2026-12-16",
+  "accessed_date": "2026-12-23",
   "license_notice": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License."
 }
