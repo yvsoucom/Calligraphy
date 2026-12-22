@@ -36,20 +36,20 @@ The checks verify poem character count/order, four-verse segmentation, source id
 
 ## Independent source-grounded study example
 
-`self_study_li_bai_jingyesi_kaishu_v1.md` records an AI-led study using institutional
+`../../records/studies/self_study_li_bai_jingyesi_kaishu_v1.md` records an AI-led study using institutional
 and university sources, applies the extracted principles to Li Bai's 《静夜思》,
 and defines the next RSL experiment. Treat it as an initial research synthesis,
 not expert certification or a replacement for source-level evidence and review.
 
  
 The concrete first-character output for 床 is stored in
-`self_study_li_bai_jingyesi_kaishu_char01_chuang_output.json`. It records the
+`../../records/studies/self_study_li_bai_jingyesi_kaishu_char01_chuang_output.json`. It records the
 GF 0023-2020 seven-stroke sequence, the Ministry of Education dictionary's
 standard component description, and the remaining unknowns. It is a research
 record, not a brush rendering.
 
  
 The source-grounded Layer-2 candidate is
-`layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json`.
-It updates the evidence for 床 only and remains pending domain review; the
-existing score is preserved unchanged.
+`layer2_notation/notation_instance/legacy/obsolete_score_drafts/libai_jingyesi_kaishu_machine_score_v0.8.0.json`.
+This is a historical v0.8.0 score, not an active v1.2.1 candidate. The active
+CWSR v1.2.1 instances are under `layer2_notation/notation_instance/instances/`.
