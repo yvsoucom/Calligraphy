@@ -148,3 +148,19 @@ Tests are present in `tests/test_trusted_source_registry.py` for official-domain
 
 
 Registry safeguard: the reviewer’s source category must agree with the category in the matched registry profile. A mismatch invalidates the registry identity match for the high-trust gate. The profile category is validated against the supported source-category vocabulary.
+
+
+## Automated trusted-source discovery and profile verification
+
+`trusted_source_discovery.py` adds an evidence-led discovery workflow, exposed through the `source-profile` task in `NotationSystemAgent`.
+
+- Given a candidate name, category, expertise and proposed bounded authority scopes, the agent generates focused queries for official identity pages, publication records and category-specific evidence. Explicit queries may override these defaults.
+- Configured search providers return discovery leads only. The agent reads candidate pages through the bounded public document reader; snippets are never accepted as verification evidence.
+- An injected `TrustedSourceVerificationBackend` assesses the inspected pages and proposes a profile with role-labelled evidence: identity, official domain, publication, expertise and authority scope.
+- Every evidence excerpt must match the text actually retrieved for that source ID and URI. Identity/domain evidence must come from the declared official host. A profile marked verified requires all four core evidence roles (identity, official domain, publication and authority scope) and corroboration across at least two distinct hosts.
+- Only a proposal that passes those deterministic checks can be written as a verified registry profile. Provisional/deferred/rejected proposals are recorded in a separate append-only proposal queue and do not enter the trusted registry.
+- Re-verification creates a higher profile version and a new review-due date. A verified result is an evidence-qualified agent assessment, not cryptographic proof or a guarantee that every future claim is true.
+
+Use `AgentRequest(task="source-profile", trusted_source_candidate={...}, use_web=True)` with an injected `trusted_source_verification_backend`. `trusted_source_candidate` requires `display_name`, `category`, `expertise` and `authority_scopes`; discovery queries are generated automatically unless explicitly supplied. The default proposal queue is `research_data/trusted_source_proposals.jsonl`.
+
+Tests are added in `tests/test_trusted_source_discovery.py` for automatic query generation, verified registration, provisional non-promotion, exact excerpt matching, required evidence roles and cross-host corroboration. They have not yet been executed.
