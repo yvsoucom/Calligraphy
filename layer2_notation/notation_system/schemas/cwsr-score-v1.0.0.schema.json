@@ -265,6 +265,7 @@
           "enum": [
             "verified",
             "partially_verified",
+            "primary_feature_transcribed",
             "unverified",
             "unknown"
           ]
@@ -294,6 +295,18 @@
             "not_applicable",
             "unknown"
           ]
+        },
+        "exemplar_realization_status": {
+          "type": "string",
+          "enum": [
+            "verified",
+            "pending",
+            "unverified",
+            "not_assessed",
+            "not_applicable",
+            "unknown"
+          ],
+          "description": "Aspect-specific status for whether the score's exemplar-specific calligraphic realization has been verified. Use only when that assessment is actually available."
         }
       },
       "additionalProperties": true,
