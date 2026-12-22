@@ -301,6 +301,74 @@
         "general reference background for character construction and component analysis"
       ],
       "limitations": "Teaching reference; not a historical paleographic authority or a complete calligraphic allograph inventory."
+    },
+    {
+      "id": "met_64028_duobao",
+      "title": "Stele for the Duobao Pagoda of the Qianfusi, in Shensi (object 1977.375.13)",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/64028",
+      "supports": [
+        "Public Domain image of a 20th-century rubbing of the Duobao Pagoda Stele",
+        "identified object and source-witness metadata"
+      ],
+      "limitations": "The Met image is a 20th-century rubbing, not the original Tang stele or Yan Zhenqing's autograph."
+    },
+    {
+      "id": "npm_33063_duobao_transcription",
+      "title": "Ming Dynasty Ink Rubbing of Tang Dynasty Yan Zhenqing's Duobao Pagoda",
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/33063?dep=P",
+      "supports": [
+        "inscription transcription of the Duobao Pagoda Stele",
+        "attribution to Cen Xun, Yan Zhenqing and Xu Hao"
+      ],
+      "limitations": "A separate rubbing witness from the Met object; use its transcription as a text reference, then align against the Met image before claiming exact visual correspondence."
+    },
+    {
+      "id": "npm_19_kuai_xue",
+      "title": "晉王羲之快雪時晴帖　冊 (故書000141)",
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P",
+      "supports": [
+        "official 行書 classification",
+        "main-text transcription and 28-character text",
+        "1MP CC0 and 6MP CC BY 4.0 image options"
+      ],
+      "limitations": "The surviving object is a transmitted witness traditionally attributed to Wang Xizhi; record the collection's witness identity and do not call it an autograph without qualification."
+    },
+    {
+      "id": "npm_14901_huaisu",
+      "title": "唐懷素自敘帖　卷 (故書000062)",
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/14901?dep=P",
+      "supports": [
+        "official 草書 classification and work identity",
+        "institutional collection record and transcription"
+      ],
+      "limitations": "A specific handscroll witness; character crops and transcription alignment must be recorded against the selected leaf/image."
+    },
+    {
+      "id": "npm_31713_he_shaoji",
+      "title": "清何紹基隸書　橫幅 (贈書000260)",
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/31713?dep=P&mode=full",
+      "supports": [
+        "official 隸書 classification and transcription",
+        "1871 date and author metadata",
+        "1MP CC0 and 6MP CC BY 4.0 image options"
+      ],
+      "limitations": "The inscription includes one uncertain/illegible character in the institutional transcription; the colophon is identified separately as 行書."
+    },
+    {
+      "id": "dpm_228213_deng_shiru",
+      "title": "邓琰篆书荀子宥坐篇轴 (新00187665)",
+      "publisher": "The Palace Museum, Beijing",
+      "url": "https://www.dpm.org.cn/collection/handwriting/228213.html",
+      "supports": [
+        "official 篆書 identification and full transcription",
+        "curatorial description of early 玉箸篆 features"
+      ],
+      "limitations": "The museum page does not state a reuse license for its image. The associated Wikimedia Commons reproduction has a Public Domain Mark assertion; verify the exact image file and jurisdictional status before redistribution."
     }
   ]
 }
