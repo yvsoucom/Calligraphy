@@ -160,3 +160,14 @@ The target model separates two resources:
 Target directory architecture, candidate family groups, cross-domain brush-action/visible-result links, existing-file dispositions and migration safeguards are documented in [`ontology/CWSR_LAYER2_THREE_DOMAIN_TAXONOMY_AND_SYMBOL_ARCHITECTURE.md`](../ontology/CWSR_LAYER2_THREE_DOMAIN_TAXONOMY_AND_SYMBOL_ARCHITECTURE.md).
 
 **Migration status:** The existing `taxonomy.json` v0.3.0 and `symbols.json` v0.4.0 remain unchanged. No catalogue files or IDs have been moved or rewritten yet. The next gate is a complete consumer/path/score-reference audit and explicit migration map; only then should production files be reorganized.
+
+
+## Updated target: taxonomy concepts own optional symbols
+
+The earlier parallel `taxonomy.json` / `symbols.json` organization is the legacy arrangement, not the target architecture. The approved target is three domain taxonomy files—`work_taxonomy.json`, `rhythm_taxonomy.json`, and `performance_taxonomy.json`—with an optional `symbol` object embedded in each applicable concept record. There will be no separate canonical symbol registry, no old-ID aliases and no runtime backward-compatibility resolver.
+
+The migration specification in [CWSR Layer-2 Three-Domain Taxonomy and Symbol Architecture](../ontology/CWSR_LAYER2_THREE_DOMAIN_TAXONOMY_AND_SYMBOL_ARCHITECTURE.md) Section 12 is authoritative and supersedes earlier sections that describe separate registries or a compatibility period.
+
+The temporary mapping worksheet is `../migration/legacy_id_mapping_v0.1.json`. It is an audit/build input only and must not be loaded at runtime. It will be deleted in a cleanup commit after all data and consumers have been migrated and verified.
+
+**Current state:** `taxonomy.json` v0.3.0 and `symbols.json` v0.4.0 are still unchanged legacy production files. The audit and mapping worksheet do not mean that any score IDs have already been rewritten.
