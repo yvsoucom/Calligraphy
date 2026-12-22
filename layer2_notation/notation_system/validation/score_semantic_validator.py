@@ -140,6 +140,9 @@ def validate_score(
         id_key = {"work": "work_id", "page": "page_id", "line": "line_id",
                   "character": "character_id", "stroke": "stroke_id"}[kind]
         register(node.get(id_key), f"{path}.{id_key}", structural=True)
+        information = node.get("information")
+        if isinstance(information, dict):
+            check_provenance_refs(information, f"{path}.information")
         for i, annotation in enumerate(node.get("work_concept_annotations", [])):
             if isinstance(annotation, dict):
                 add_annotation(annotation, "WORK", scope, f"{path}.work_concept_annotations[{i}]", "annotation_id")
@@ -173,6 +176,7 @@ def validate_score(
                     if stroke_type:
                         concept_uses.append((stroke_type, "stroke", f"{path}.stroke_plan.strokes[{i}].stroke_type_concept_id"))
 
+    register(score.get("score_id"), "$.score_id")
     root = score.get("work")
     if isinstance(root, dict):
         process_scope(root, "work", "$.work")
