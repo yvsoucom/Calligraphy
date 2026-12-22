@@ -3925,3 +3925,10 @@ This entry records the agreed design only. No composer code, request files, test
 ### Validation status
 - Code and test updates have been written to the research branch.
 - Runtime tests have not yet been executed in this environment. The branch's GitHub Actions result must be checked before claiming the implementation passes. Any failing CI result must be corrected before this phase is considered complete.
+
+
+### Final implementation refinement
+- Generated score identifiers now include the selected scenario, so the three requests for the same title/script do not collide.
+- The scenario composer preserves explicitly authored line-rhythm relations when it adds line-level rhythm annotations.
+- Positional compatibility for the existing AuthoringRequest constructor is retained by placing the new optional scenario field after the existing title field; scenario validation still rejects a missing value at composition time.
+- The latest branch status query returned no associated push workflow run or status checks for the current implementation commit. Runtime test success is therefore **not yet verified**; run the focused test modules in the repository environment before treating this phase as complete.
