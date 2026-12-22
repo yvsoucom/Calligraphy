@@ -2041,3 +2041,48 @@ The repository files were parsed as JSON during the edit workflow. A subsequent 
 ### Post-update provenance audit
 
 A follow-up read-back found that several pre-existing per-script registry evidence IDs were not yet indexed in `taxonomy/sources.json`. The source index was therefore reconciled with those legacy references as well as the new research. The source index now contains 27 records. A second structural audit found no unresolved `evidence` source IDs in the nine expanded stroke/component registries; all per-file concept IDs are unique, and every record's script field (where present) matches its registry. Existing Xingshu stroke topics include some earlier teaching-supported labels; all newly added realization topics and component candidates remain pending direct review. This source-reference reconciliation does not constitute formal schema validation or expert validation.
+
+
+## 2026-12-22 — First five-script exemplar character-occurrence annotation batch
+
+**Record type:** Corpus selection, transcription alignment and candidate component annotation; direct visual crop annotation pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+
+The user approved proceeding with character-by-character exemplar annotation across all five scripts and asked that the discussion be saved.
+
+### Five selected witnesses
+
+1. **楷书 — 顏真卿《多寶塔碑》**: The Metropolitan Museum of Art, object 1977.375.13, Public Domain, a 20th-century rubbing. The opening text excerpt is cross-referenced to the National Palace Museum's separate Ming-dynasty rubbing transcription (object 33063). These are different rubbing witnesses of the same stele; the text has not been claimed to be directly transcribed from the Met image.
+2. **行书 — 王羲之傳《快雪時晴帖》**: National Palace Museum, Taipei, object 故書000141. The museum classifies it as 行書 and supplies the main-text transcription. It offers a 1MP CC0 and 6MP CC BY 4.0 image rendition. The surviving object is recorded as a transmitted witness, not asserted to be Wang Xizhi's autograph.
+3. **草书 — 懷素《自敘帖》**: National Palace Museum, Taipei, object 故書000062. The study uses an opening text excerpt and requires exact leaf/image alignment before visual claims.
+4. **隶书 — 何紹基《清何紹基隸書橫幅》**: National Palace Museum, Taipei, object 贈書000260, dated 1871. The excerpt is from the museum transcription; the unclear opening character is omitted, and the separate 行書 colophon is excluded.
+5. **篆书 — 鄧石如《荀子》宥坐篇軸**: The Palace Museum, Beijing, object 新00187665. The museum provides a full transcription and describes this as an early traditional 玉箸篆 example. The Commons image page reports a Public Domain Mark, but exact image rendition and jurisdictional reuse still need review.
+
+### Annotation design and output
+
+Created `layer2_notation/notation_system/taxonomy/five_script_exemplar_annotation_batch_01.json`. It contains 58 occurrence-indexed characters across the five witnesses. Each record stores a stable occurrence ID, excerpt-local occurrence index, character glyph, conservative modern component-identity candidates where available, component-analysis status, pending image crop/alignment, null script-specific allograph pending direct annotation, and unassessed stroke order.
+
+### Evidence boundaries
+
+- Modern component decomposition is an indexing aid only; it is not verified historical decomposition or script-specific visible segmentation.
+- Every script allograph remains null and every character crop remains pending. The batch is not represented as completed visual annotation.
+- Character occurrences remain separate, including repeated glyphs.
+- The Kaishu transcription source is a parallel rubbing of the same monument, not the Met rubbing itself.
+- The Lishu text contains an institutionally uncertain opening glyph; it is not guessed.
+- The seal-script source is described by the Palace Museum as early traditional 玉箸篆; this is not generalized to all 篆書.
+- Brush action remains PERFORMANCE, timing remains RHYTHM, and this dataset records WORK-side character/component candidates only.
+
+### Sources recorded in taxonomy source index
+
+- Met, Duobao Pagoda Stele, object 1977.375.13: https://www.metmuseum.org/art/collection/search/64028
+- NPM, Ming rubbing of Duobao Pagoda Stele, object 33063: https://digitalarchive.npm.gov.tw/Collection/Detail/33063?dep=P
+- NPM, 快雪時晴帖, object 故書000141: https://digitalarchive.npm.gov.tw/Collection/Detail/19?dep=P
+- NPM, 自敘帖, object 故書000062: https://digitalarchive.npm.gov.tw/Collection/Detail/14901?dep=P
+- NPM, He Shaoji clerical work, object 贈書000260: https://digitalarchive.npm.gov.tw/opendata/Pub/Detail/31713?dep=P&mode=full
+- Palace Museum, Deng Shiru's Xunzi seal-script scroll, object 新00187665: https://www.dpm.org.cn/collection/handwriting/228213.html
+
+### Validation and remaining work
+
+The dataset JSON was parsed in the authoring workflow and contains 58 unique record IDs across five scripts. This is a structural JSON parse/count check only—not formal JSON Schema validation, practitioner approval or completed direct image verification. No image binaries were downloaded or committed; no crop coordinates, script-specific component allographs or stroke sequences are claimed. The next pass must acquire exact permitted image renditions, preserve source checksums and dimensions, add character crop coordinates, and review component boundaries against the selected witness. All changes are on `research/three-layer-agi`; `master` remains untouched.
