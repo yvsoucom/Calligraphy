@@ -3987,5 +3987,5 @@ Implementation added on `research/three-layer-agi`:
 - Added `tests/test_character_knowledge_resolver.py` for exact glyph lookup, partial plans, taxonomy checks, script isolation, unresolved glyphs and agent fallback.
 - Detailed design and limits are recorded in `cwsr_exact_character_knowledge_resolution_2026-12-23.md`.
 
-Validation status: implementation commits are on this research branch; the final GitHub Actions result is still pending. Do not describe the new tests as passing until the run completes. `master` remains untouched.
+Validation status: GitHub Actions run [51177558113](https://github.com/yvsoucom/Calligraphy/actions/runs/51177558113) passed on commit `46fdc681612335171fa8c3fa7d4db7f4db4769da`: 189 tests passed and 2 were skipped. The run also completed CWSR v1.2.1 schema/semantic conformance, scenario generation, PDF compilation and migration validation. The first run exposed a parent-evidence reference type issue in the hierarchical planner, one older relation test missing the now-required explicit scenario, and an incorrect unresolved-glyph test expectation; all were corrected before the successful run. `master` remains untouched.
 
