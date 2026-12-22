@@ -21,7 +21,7 @@ from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1
 
 ROOT = Path(__file__).resolve().parents[1]
 CANDIDATE = (
-    ROOT / "layer2_notation/notation_instance/instances/"
+    ROOT / "layer2_notation/notation_instance/legacy/obsolete_score_drafts/"
     "libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json"
 )
 SCHEMA = ROOT / "layer2_notation/notation_system/schemas/legacy/cwsr-score-v1.0.0.schema.json"
