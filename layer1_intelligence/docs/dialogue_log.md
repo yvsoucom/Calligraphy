@@ -3712,3 +3712,29 @@ The user approved implementing automatic discovery of official institutional rec
 ### Validation status
 - Phase 2 knowledge consolidation commit: `efc71bd70a258e049e824343d21b91dfab495034`; its CI run 51162240404 was still in progress when this phase was prepared.
 - This phase requires its own CI run; no test success is claimed until completion.
+
+
+## 2026-12-23 — Move legacy AI_Artist realization into Layer 3
+
+**User request:** Continue the Layer-1 directory audit implementation and save this discussion.
+
+### Audit evidence
+- The former `layer1_intelligence/agents/gen_score_agent.py` fills detailed pressure curves, width profiles, ink/brush parameters and other realization details, with heuristic defaults and random variation.
+- Its known callers were the root legacy `cwsr.py` pipeline and `notation_authoring/legacy/rawscoregen.py`.
+- These are legacy workflows, not the current general CWSR v1.2.1 composer.
+
+### Phase 4 change
+- Moved the implementation to `layer3_implementation/real_calligraphy/legacy_ai_artist.py`, where brush/performance realization belongs.
+- Updated the two known legacy callers to import the Layer-3 implementation directly.
+- Retained `layer1_intelligence/agents/gen_score_agent.py` as a compatibility re-export so external or historical imports do not break.
+- Added a README explaining the compatibility boundary and that heuristic/random outputs are not historically verified calligraphy.
+- Added tests proving the compatibility import resolves to the Layer-3 class and its legacy constructor/default contract remains available.
+
+### Safeguards
+- The implementation's algorithm and output behavior were not rewritten; only its ownership/location and imports changed.
+- No legacy caller or archived score generator was deleted.
+- Generated pressure/width/ink values remain heuristic Layer-3 candidates, not authoritative knowledge or Layer-2 notation.
+
+### Validation status
+- The cumulative learning-subsystem CI run 51162547914 was still in progress when this phase was prepared.
+- A new CI run is required for this move; no test success is claimed yet.
