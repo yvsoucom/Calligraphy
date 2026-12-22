@@ -8,8 +8,8 @@
   "scope_axis_ref": "../shared/scopes.json",
   "script_profiles": {
     "status": "PROVISIONAL_SOURCE_SUPPORTED",
-    "directory": "scripts/",
-    "source_register": "sources.json",
+    "directory": "script_profiles/",
+    "source_register": "../sources.json",
     "profile_files": {
       "kaishu": "script_profiles/kaishu.json",
       "xingshu": "script_profiles/xingshu.json",
