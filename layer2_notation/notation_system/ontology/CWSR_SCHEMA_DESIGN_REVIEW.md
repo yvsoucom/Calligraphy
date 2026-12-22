@@ -136,3 +136,10 @@ The recommendations above have been carried into a coordinated 0.3.0-draft examp
 All examples remain synthetic fixtures. The elapsed pause is illustrative, not an observed measurement. The absolute and media-synchronized models are schema-supported and covered by synthetic conformance tests, but are not asserted by the three scenario records. Phase membership is a grouping relation; it does not establish precise phase boundaries or temporal overlap intervals. The test suite enforces semantic compatibility that JSON Schema alone cannot conveniently express across sibling objects.
 
 Renderer integration, glyph registry changes, score/PDF changes and practitioner review remain deferred. The 0.2.0 schema and earlier CI result do not validate this 0.3.0-draft revision.
+
+ 
+## Decision update — forward-only canonical IDs
+
+The earlier schema-migration suggestions that assume legacy aliases or a backward-compatibility period are superseded. The target schema accepts canonical dotted, domain-qualified IDs only. Old identifiers are migrated directly to canonical IDs or replaced with typed hierarchy/event/epistemic fields; post-migration validation must reject old IDs. The temporary worksheet `../migration/legacy_id_mapping_v0.1.json` is not loaded by validators or runtime code and is removed after migration verification.
+
+See Section 12 of `CWSR_LAYER2_THREE_DOMAIN_TAXONOMY_AND_SYMBOL_ARCHITECTURE.md` and `CWSR_LEGACY_ID_AND_CONSUMER_MIGRATION_AUDIT.md`. No schema implementation was changed by this note.
