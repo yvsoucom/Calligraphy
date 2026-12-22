@@ -2086,3 +2086,73 @@ Created `layer2_notation/notation_system/taxonomy/five_script_exemplar_annotatio
 ### Validation and remaining work
 
 The dataset JSON was parsed in the authoring workflow and contains 58 unique record IDs across five scripts. This is a structural JSON parse/count check only—not formal JSON Schema validation, practitioner approval or completed direct image verification. No image binaries were downloaded or committed; no crop coordinates, script-specific component allographs or stroke sequences are claimed. The next pass must acquire exact permitted image renditions, preserve source checksums and dimensions, add character crop coordinates, and review component boundaries against the selected witness. All changes are on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — First Paired Human and Machine CWSR Exemplar Score Instances
+
+**Record type:** Five-script paired score-instance authoring; formal schema validation, visual annotation and PDF compilation pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+
+The user approved moving from the first five-script character-occurrence annotation batch to example notation-score instances for both human and machine use, and asked that this discussion be saved.
+
+### Design decision
+
+Create one paired score instance per exemplar, with a single stable score ID shared by its machine-readable and human-readable files.
+
+- **Machine-readable JSON is canonical.** It records CWSR identity/version, source-witness provenance, page/line/character hierarchy, occurrence identity, candidate component identities, annotation states and the separation of WORK, RHYTHM and PERFORMANCE.
+- **Human-readable Markdown review sheet is a synchronized companion.** It exposes the same excerpt and occurrence records in a table suitable for inspection and review. It is not an independently authored score.
+- A PDF is the intended compiled human-score output under the existing human-score layout specification, but no PDF was generated in this authoring step. The Markdown sheets are interim human-readable review artifacts.
+- The canonical hierarchy is `pages[].lines[].characters[]`. The schema-required `systems[]` is explicitly marked as a compatibility projection from the same line data and must not be edited independently.
+- The single line container is an excerpt-order container only; it does not assert historical lineation.
+- The score keeps all 58 occurrence records separate and does not invent stroke events, component boundaries, script-specific allographs, rhythm, performance or page layout.
+
+### Five paired score instances created
+
+| Script | Exemplar | Character occurrences |
+|---|---|---:|
+| 楷書 | 顏真卿《多寶塔碑》 | 15 |
+| 行書 | 王羲之傳《快雪時晴帖》 | 10 |
+| 草書 | 懷素《自敘帖》 | 11 |
+| 隸書 | 何紹基《清何紹基隸書橫幅》 | 10 |
+| 篆書 | 鄧石如《荀子》宥坐篇軸 | 12 |
+| **Total** | **Five paired instances** | **58** |
+
+Created under `layer2_notation/notation_instance/instances/exemplar_scores/`:
+
+- `kaishu_exemplar_score_v0.1.0.json` and `kaishu_exemplar_human_score_v0.1.0.md`
+- `xingshu_exemplar_score_v0.1.0.json` and `xingshu_exemplar_human_score_v0.1.0.md`
+- `caoshu_exemplar_score_v0.1.0.json` and `caoshu_exemplar_human_score_v0.1.0.md`
+- `lishu_exemplar_score_v0.1.0.json` and `lishu_exemplar_human_score_v0.1.0.md`
+- `zhuanshu_exemplar_score_v0.1.0.json` and `zhuanshu_exemplar_human_score_v0.1.0.md`
+- Added directory `README.md` documenting the paired representation contract, current limits and next stage.
+
+### Evidence and uncertainty safeguards
+
+- Candidate component glyphs remain modern orthographic identity aids, not verified historical decomposition or visible script-specific segmentation.
+- All image crop locators remain null/pending; the exact image files have not been downloaded or hashed.
+- Script-specific allographs remain null/pending.
+- Stroke inventories are empty and stroke order remains unassessed.
+- RHYTHM and PERFORMANCE are explicitly unspecified rather than populated with invented values.
+- The Kaishu transcription remains a parallel-witness transcription and must be aligned against the Met rubbing before character-specific visual claims.
+- The Xingshu score excerpt contains only the ten character occurrences in this batch, not the entire transmitted text or recipient inscription.
+- The Caoshu leaf/image alignment remains pending.
+- The Lishu excerpt excludes the uncertain opening glyph and separately identified 行書 colophon.
+- The Zhuanshu rights status remains subject to exact-rendition and jurisdictional review.
+
+### Checks performed
+
+- Parsed the source occurrence batch and created five JSON / five Markdown files plus a directory README.
+- Read back each machine score and checked required top-level CWSR fields, nested character fields, page/line structure, and character counts: 楷書 15, 行書 10, 草書 11, 隸書 10, 篆書 12. No structural errors were found in this targeted check.
+- This was **not** a formal JSON Schema validator run. No Python test suite, CI run, PDF rendering, JSON-to-PDF consistency test, image verification or practitioner review was performed.
+- No existing source score, exemplar annotation dataset, taxonomy, schema or renderer was modified.
+- All changes target `research/three-layer-agi`; `master` remains untouched.
+
+### Next stage
+
+1. Acquire exact permitted image renditions; record file dimensions, SHA-256, retrieval date and rights/attribution.
+2. Align each of the 58 occurrence records to a direct image crop and annotate visible component boundaries and script-specific allographs with confidence/uncertainty.
+3. Add stroke sequence only when supported by the relevant witness and domain knowledge.
+4. Extend the PDF renderer to compile the three agreed human-score views from these canonical JSON instances: page overview, multi-character line score, and character detail with one occurrence per row.
+5. Add formal JSON Schema validation and regression tests before treating these drafts as validated score instances.
