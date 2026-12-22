@@ -139,7 +139,7 @@ class NotationSystemAgent:
         self.reasoning_backend = reasoning_backend
         self.routing_backend = routing_backend
         self.claim_review_backend = claim_review_backend
-        self.trusted_source_verification_backend = trusted_source_verification_backend
+        self.trusted_source_verification_backend = (\n            trusted_source_verification_backend\n            if trusted_source_verification_backend is not None\n            else OpenAICompatibleTrustedSourceVerifier.from_env(required=False)\n        )
         self.reader = reader or HttpDocumentReader()
         self.providers = list(providers) if providers is not None else None
 
