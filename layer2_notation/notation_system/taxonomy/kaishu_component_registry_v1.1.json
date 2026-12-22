@@ -4,7 +4,7 @@
   "script": "kaishu",
   "status": "expanded_candidate_inventory_pending_review",
   "scope": "Reusable candidate components and positional variants for general Kaishu character analysis. Not an exhaustive list of all components or characters.",
-  "component_model": "A component is a reusable structural unit. Keep positional/allographic forms distinct when their writing differs. Character-level ordered stroke instances remain independently represented.",
+  "component_model": "A component is a reusable structural unit. Keep positional/allographic forms distinct when their writing differs. Character-level ordered stroke instances remain independently represented. Cross-script identity is separated from script-specific allograph: entries added in this expansion use a modern reference glyph only, leave script_allograph null, and require direct exemplar annotation. Recursive subcomponents and decomposition may vary historically.",
   "components": [
     {
       "id": "KAI.COMP.REN",
@@ -851,6 +851,600 @@
       "evidence": "common_component_reference",
       "status": "catalogued_pending_character_context_review",
       "notes": "Reusable structural candidate; verify its exact form and function in each character context."
+    },
+    {
+      "id": "KAI.COMP.SHU",
+      "glyph": "丨",
+      "label": "丨 component identity",
+      "role": "vertical/basic",
+      "script": "kaishu",
+      "canonical_identity": "丨",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "中、申、串",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.DIAN",
+      "glyph": "丶",
+      "label": "丶 component identity",
+      "role": "dot/basic",
+      "script": "kaishu",
+      "canonical_identity": "丶",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "主、玉、永",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.PIE",
+      "glyph": "丿",
+      "label": "丿 component identity",
+      "role": "left-falling/basic",
+      "script": "kaishu",
+      "canonical_identity": "丿",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "人、入、禾",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.NA",
+      "glyph": "乀",
+      "label": "乀 component identity",
+      "role": "right-falling/basic",
+      "script": "kaishu",
+      "canonical_identity": "乀",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "大、天、木",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.GOU",
+      "glyph": "亅",
+      "label": "亅 component identity",
+      "role": "hook/basic",
+      "script": "kaishu",
+      "canonical_identity": "亅",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "事、了、予",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.SAN",
+      "glyph": "三",
+      "label": "三 component identity",
+      "role": "numeral/component",
+      "script": "kaishu",
+      "canonical_identity": "三",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "森、叁",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.LI",
+      "glyph": "力",
+      "label": "力 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "力",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "加、助、男",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.CHUAN",
+      "glyph": "川",
+      "label": "川 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "川",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "州、順",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.SHI_STONE",
+      "glyph": "石",
+      "label": "石 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "石",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "碑、破、碧",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.YU_RAIN",
+      "glyph": "雨",
+      "label": "雨 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "雨",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "雪、雷、雲",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.YANG",
+      "glyph": "羊",
+      "label": "羊 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "羊",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "美、群、義",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.QUAN",
+      "glyph": "犬",
+      "label": "犬 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "犬",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "犬、狀、獨",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.YU_FISH",
+      "glyph": "魚",
+      "label": "魚 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "魚",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "鮮、鯉、鯨",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.BEI",
+      "glyph": "貝",
+      "label": "貝 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "貝",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "財、貨、貴",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.MEN",
+      "glyph": "門",
+      "label": "門 component identity",
+      "role": "enclosure_or_component",
+      "script": "kaishu",
+      "canonical_identity": "門",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "問、間、閑",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.CHUO",
+      "glyph": "辶",
+      "label": "辶 component identity",
+      "role": "component_identity_candidate",
+      "script": "kaishu",
+      "canonical_identity": "辶",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "近、道、運",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.YI_CLOTHES",
+      "glyph": "衣",
+      "label": "衣 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "衣",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "表、袋、裳",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.SHI_RITUAL",
+      "glyph": "示",
+      "label": "示 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "示",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "神、社、祈",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.ZUO",
+      "glyph": "走",
+      "label": "走 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "走",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "起、超、趣",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.ZHI",
+      "glyph": "止",
+      "label": "止 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "止",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "正、步、此",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.CHI",
+      "glyph": "彳",
+      "label": "彳 component identity",
+      "role": "component_identity_candidate",
+      "script": "kaishu",
+      "canonical_identity": "彳",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "行、往、徑",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.WEN",
+      "glyph": "文",
+      "label": "文 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "文",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "斑、紋、斈",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.GONG_TOOL",
+      "glyph": "工",
+      "label": "工 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "工",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "功、左、巧",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.SHI_SILK",
+      "glyph": "糸",
+      "label": "糸 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "糸",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "紙、紅、經",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.GE",
+      "glyph": "革",
+      "label": "革 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "革",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "鞋、鞭、鞍",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.YOU_HAND",
+      "glyph": "攴",
+      "label": "攴 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "攴",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "收、改、教",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.QIAN",
+      "glyph": "欠",
+      "label": "欠 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "欠",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "次、歡、歌",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.YE",
+      "glyph": "頁",
+      "label": "頁 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "頁",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "頭、題、顏",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.SHI_FOOD",
+      "glyph": "食",
+      "label": "食 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "食",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "飯、飲、餅",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.YOU_WINE",
+      "glyph": "酉",
+      "label": "酉 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "酉",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "酒、醒、醇",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.ROU",
+      "glyph": "肉",
+      "label": "肉 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "肉",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "肝、肺、腸",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.FENG",
+      "glyph": "風",
+      "label": "風 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "風",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "風、颱、飄",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
+    },
+    {
+      "id": "KAI.COMP.LONG",
+      "glyph": "龍",
+      "label": "龍 component identity",
+      "role": "standalone_or_component",
+      "script": "kaishu",
+      "canonical_identity": "龍",
+      "identity_note": "Modern reference glyph used to identify the component family only; it is not asserted to be this script's historical or calligraphic allograph.",
+      "script_allograph": null,
+      "script_allograph_status": "pending_direct_exemplar_annotation",
+      "context_examples": "籠、龐、龖",
+      "exemplar_observation_status": "pending_image_annotation",
+      "decomposition_status": "candidate",
+      "evidence": [
+        "aam_five_scripts_pdf",
+        "smithsonian_understanding_characters"
+      ]
     }
   ],
   "registration_policy": {
@@ -881,5 +1475,11 @@
       "url": "https://manage.eblcu.cn/specls/cls/401013/course/002_01.html",
       "use": "General background on character construction and basic/derived stroke types; component entries remain candidates for review."
     }
+  ],
+  "rules": [
+    "The modern reference glyph in canonical_identity/glyph identifies a component family; it is not evidence for its shape in this script.",
+    "Populate script_allograph only from a named, directly inspected exemplar; preserve multiple historical or model-specific allographs as separate records.",
+    "Do not equate a dictionary radical, semantic component, phonetic component and visual graphic unit.",
+    "Candidate inventory coverage is progressive and open-ended; no entry count constitutes a claim of completeness."
   ]
 }
