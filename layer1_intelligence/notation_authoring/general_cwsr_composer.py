@@ -161,6 +161,51 @@ def _compose_node_recursively(
     return node
 
 
+def _trace_score_hierarchy(
+    work: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Return a depth-first enter/return trace, including supported stroke-plan nodes."""
+    events: list[dict[str, Any]] = []
+
+    def visit(
+        node_type: str,
+        node: dict[str, Any],
+        parent_id: str | None,
+        depth: int,
+    ) -> None:
+        id_field = {
+            "whole_work": "work_id", "page": "page_id", "line": "line_id",
+            "character": "character_id", "stroke": "stroke_id",
+        }[node_type]
+        node_id = node.get(id_field, node_type)
+        events.append({
+            "event": "enter", "node_type": node_type, "node_id": node_id,
+            "parent_id": parent_id, "depth": depth,
+        })
+        if node_type == "whole_work":
+            children = [("page", item) for item in node.get("pages", [])]
+        elif node_type == "page":
+            children = [("line", item) for item in node.get("lines", [])]
+        elif node_type == "line":
+            children = [("character", item) for item in node.get("characters", [])]
+        elif node_type == "character":
+            children = [
+                ("stroke", item)
+                for item in node.get("stroke_plan", {}).get("strokes", [])
+            ]
+        else:
+            children = []
+        for child_type, child in children:
+            visit(child_type, child, node_id, depth + 1)
+        events.append({
+            "event": "return", "node_type": node_type, "node_id": node_id,
+            "parent_id": parent_id, "depth": depth,
+        })
+
+    visit("whole_work", work, None, 0)
+    return events
+
+
 def _build_recursive_work_tree(
     request: AuthoringRequest,
     lines: list[str],
@@ -470,6 +515,7 @@ def compose_score(
     )
     coverage = retrieve_knowledge(request, knowledge_root)
     coverage["character_knowledge"] = character_knowledge
+    recursive_traversal = _trace_score_hierarchy(score["work"])
     coverage["recursive_composition"] = {
         "strategy": "depth_first_recursive",
         "canonical_hierarchy": ["whole_work", "page", "line", "character", "optional_stroke"],
@@ -477,6 +523,10 @@ def compose_score(
         "node_events": recursive_traversal,
         "node_count": sum(event["event"] == "enter" for event in recursive_traversal),
         "traversal_order": "source_order_depth_first_with_parent_return",
+        "optional_strokes_included": any(
+            event["node_type"] == "stroke" and event["event"] == "enter"
+            for event in recursive_traversal
+        ),
     }
     coverage["analysis_plan"] = build_hierarchical_analysis_plan(
         score,
@@ -782,6 +832,7 @@ def load_text_request(path: Path) -> AuthoringRequest:
         "style", "exemplar", "score_id", "score_version",
         "authoring_intent", "evidence_constraints",
         "composition.orientation", "composition.density",
+        "composition.page_line_counts",
     }
     unknown = set(fields) - allowed_fields
     if unknown:
@@ -793,6 +844,16 @@ def load_text_request(path: Path) -> AuthoringRequest:
         key.split(".", 1)[1]: value
         for key, value in fields.items() if key.startswith("composition.")
     }
+    if "page_line_counts" in composition:
+        raw_counts = composition["page_line_counts"]
+        try:
+            composition["page_line_counts"] = [
+                int(value.strip()) for value in raw_counts.split(",")
+            ]
+        except (AttributeError, ValueError) as exc:
+            raise ValueError(
+                "composition.page_line_counts must be comma-separated positive integers"
+            ) from exc
     request_values: dict[str, Any] = {
         key: value for key, value in fields.items()
         if key in {
