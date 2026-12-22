@@ -3462,3 +3462,6 @@ Follow-up commits:
 - `27ab1c5d8d8f4103b0b376ad6565ebbb54841e94` — document this safeguard.
 
 This verifies the quote against the text retrieved by the reader; it does not independently authenticate the publisher, verify OCR against an image, or prove the source's claims true. Those remain responsibilities of the trust-review backend and, where appropriate, additional independent evidence.
+
+
+A follow-up implementation correction fixed the whitespace-normalization regular expression used when matching evidence quotations against inspected page text: `5342c91d9418ca4ac6349e94b230e455cfd8cc62`. Runtime tests remain unexecuted.
