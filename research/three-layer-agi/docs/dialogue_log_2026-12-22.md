@@ -62,3 +62,21 @@ The workflow remains: Select/Develop notation system → Author instance(s) → 
 ## Status
 
 Architectural decision and proposed workflow recorded. This log does not claim that the Shu Dao adapter or three-instance generation has already been implemented or tested.
+
+
+
+## CWSR v1.2.1 implementation and Layer-2 legacy consolidation — 2026-12-22
+
+The user approved implementing CWSR v1.2.1 as the incremental version, retiring v1.2.0 as an active target, updating current authoring/rendering/tests/docs, and moving unused Layer-2 notation-instance files to a legacy directory.
+
+Implementation added the v1.2.1 schema with explicit WORK spatial relations between sibling characters/lines and RHYTHM temporal relations between sibling characters/lines. The semantic validator checks IDs, endpoint scope/type/order, concept domain/scope/status, units/reference frames and provenance. The composer accepts explicit relation inputs only; the PDF renderer displays relation records. Three Li Bai 《静夜思》 scenarios were copied to a v1.2.1 active directory without inventing relations. Scenario/PDF tests and CI references were updated.
+
+Layer-2 archive paths:
+- `notation_instance/legacy/shu_dao_score/`
+- `notation_instance/legacy/cwsr_v1_2_0_scenarios/`
+- `notation_instance/legacy/obsolete_score_drafts/`
+- `notation_instance/legacy/exemplar_scores_draft_v0.1.0/`
+
+The v1.2.0 score schema was moved to `notation_system/schemas/legacy/`. The active Layer-2 instance examples are the v1.2.1 Li Bai scenarios; reusable `performance_scenarios/` remains active. The legacy README records why each archive was moved. Taxonomy relation concepts remain PROPOSED and require normal evidence/review; no expert approval is implied. `master` remains untouched.
+
+Detailed record: `layer1_intelligence/docs/cwsr_v12_1_implementation_and_layer2_legacy_consolidation_2026-12-22.md`. GitHub Actions verification is pending; do not report success until completed.
