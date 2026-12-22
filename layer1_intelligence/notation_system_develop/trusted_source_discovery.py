@@ -159,7 +159,7 @@ class TrustedSourceDiscoveryAgent:
         self.queue = proposal_queue
         self.registry = registry
 
-    def discover(self, candidate: dict, queries: List[str], read_limit=12,
+    def discover(self, candidate: dict, queries: Optional[List[str]] = None, read_limit=12,
                  review_days=180) -> dict:
         required = ("display_name", "category", "expertise", "authority_scopes")
         missing = [key for key in required if not candidate.get(key)]
