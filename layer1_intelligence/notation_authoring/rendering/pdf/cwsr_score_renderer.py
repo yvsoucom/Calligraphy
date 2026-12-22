@@ -1,12 +1,13 @@
 # Copyright (c) 2025-2026 Lican Huang
 # Licensed under the MIT License.
 # See the LICENSE file in the project root for details.
-"""Compile any CWSR JSON score into a hierarchical, stroke-row PDF score (Layer 1 notation authoring).
+"""Schema-version dispatcher for CWSR human-readable PDF rendering.
 
-The compiler preserves the hierarchy:
-whole work -> page -> line -> character -> stroke,
-with explicit character/line gaps and begin/end events. Missing score data is
-shown as unspecified; it is never silently invented.
+CWSR v1.2.1 is rendered by the dedicated single-view recursive compiler:
+WORK -> PAGE -> LINE -> character-aligned multi-row table. Each character
+occurrence occupies one column; CHARACTER, RHYTHM, PERFORMANCE and STRUCTURE
+rows align beneath it. Older schema paths are retained for historical inputs.
+Missing score data is shown as unspecified, never silently invented.
 """
 
 from __future__ import annotations
@@ -704,7 +705,11 @@ def _display(value: Any) -> str:
 
 
 def render_pdf(score_path: Path, output_path: Path) -> Path:
-    """Compile page overview, multi-character line score and one-character-per-row detail views."""
+    """Dispatch a CWSR score to its schema-specific PDF renderer.
+
+    v1.2.1 uses one recursive view with one character per column and multiple
+    aligned semantic rows. Pre-v1.2.1 inputs retain their historical layout.
+    """
     try:
         from reportlab.lib import colors
         from reportlab.lib.pagesizes import A4, landscape, portrait
