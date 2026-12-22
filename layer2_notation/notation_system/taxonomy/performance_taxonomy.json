@@ -223,8 +223,8 @@
         "en": "Brush turn"
       },
       "definition": {
-        "en": "Brush redirection action.",
-        "zh": "转锋；具体含义须结合定义、适用层级与证据解释。"
+        "zh": "描述运笔中转锋、换向或调整笔锋方向的实际/意向动作；其可见结果由WORK中的笔画转折形态等概念描述。",
+        "en": "Describes the actual or intended action of turning or redirecting the brush tip during execution; its visible result is described separately by WORK concepts such as stroke turning geometry."
       },
       "scope": [
         "stroke",
@@ -274,10 +274,11 @@
         "en": "brush_orientation"
       },
       "definition": {
-        "zh": "锋向",
-        "en": "Intended brush-tip orientation and relation to movement."
+        "zh": "描述单笔或字内运笔过程中笔锋相对于运动方向的朝向及其变化，例如中锋、侧锋；这是操作/状态描述，不是笔画轮廓或轴迹。",
+        "en": "Describes brush-tip orientation relative to the direction of movement, at stroke or character scope, including center-tip and side-tip use. This is an operational/state description, not stroke contour or axis trace."
       },
       "scope": [
+        "stroke",
         "character"
       ],
       "status": "PROPOSED",
@@ -340,10 +341,11 @@
         "en": "pressure_intention"
       },
       "definition": {
-        "zh": "提按",
-        "en": "Qualitative pressure intention, not calibrated force."
+        "zh": "描述运笔过程中提按等施压/减压动作或意图；不将其等同于WORK中的笔画宽度变化，也不假定已测得物理力值。",
+        "en": "Describes lifting/pressing and other pressure-increasing or pressure-releasing actions or intentions during execution. It is not the same as WORK-side width variation and does not imply calibrated force measurement."
       },
       "scope": [
+        "stroke",
         "character"
       ],
       "status": "PROPOSED",
@@ -817,6 +819,50 @@
       "status": "PROPOSED",
       "evidence": {
         "basis": "derived from existing CWSR taxonomy v0.3.0",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.brush.entry_method",
+      "domain": "PERFORMANCE",
+      "family": "brush_method",
+      "name": {
+        "zh": "起笔方法",
+        "en": "Brush entry method"
+      },
+      "definition": {
+        "zh": "描述毛笔进入笔画时的身体与笔锋操作方式，例如藏锋、露锋等；应记录为有证据支持的动作或意图，不由起笔外观反向唯一推断。",
+        "en": "Describes embodied brush and tip operations at stroke entry, such as concealed or exposed entry. Record as evidenced action or intention; do not infer it uniquely from the visible start shape."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.performance.brush.finishing_method",
+      "domain": "PERFORMANCE",
+      "family": "brush_method",
+      "name": {
+        "zh": "收笔方法",
+        "en": "Brush finishing method"
+      },
+      "definition": {
+        "zh": "描述毛笔结束笔画时的操作方式，例如回锋、出锋等；应与WORK中的收笔外观分开记录。",
+        "en": "Describes the brush operation used to finish a stroke, such as returning or releasing the tip; keep distinct from the WORK-side terminal appearance."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
         "review_required": true
       },
       "relations": []
