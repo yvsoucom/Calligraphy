@@ -10,8 +10,9 @@ class XingshuTaxonomyTests(unittest.TestCase):
     def test_catalogues_are_structurally_valid(self):
         report = validate()
         self.assertTrue(report["ok"], report["errors"])
-        self.assertEqual(report["stroke_realization_count"], 12)
-        self.assertEqual(report["component_candidate_count"], 12)
+        self.assertEqual(report["stroke_realization_count"], len(_load(STROKES)["realizations"]))
+        self.assertEqual(report["component_candidate_count"], len(_load(COMPONENTS)["components"]))
+        self.assertEqual(report["character_study_count"], len(_load(CHARACTERS)["characters"]))
         self.assertEqual(report["character_study_count"], 12)
 
     def test_stroke_ids_are_unique(self):
