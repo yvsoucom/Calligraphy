@@ -4238,3 +4238,10 @@ The first workflow attempt (\`51180941074\`) reached successful completion of ev
 A new workflow run for the latest branch commit \`7ed740234c64aa025f8276132444a019d1ffaaa6\` is \`51181564851\` (run 1269). At the latest check, dependency installation was in progress and the schema/semantic tests and full unittest suite had not yet run. No merge is authorized until this latest run reaches a terminal successful conclusion.
 
 Branch discovery returned \`master\` and a backup branch, but no branch named \`main\`. This matters because the user's request explicitly names \`main\`, while prior project direction has kept \`master\` untouched. Do not silently substitute \`master\` for \`main\`. Once CI passes, ask for confirmation of the intended target branch (or create/use a \`main\` branch only if that is explicitly requested and appropriate). No pull request or merge has been created.
+
+
+### Final CI result — 2026-12-23
+
+Workflow run \`51181564851\` (run 1269), testing branch commit \`7ed740234c64aa025f8276132444a019d1ffaaa6\`, completed with conclusion \`success\`. Every workflow step passed, including CWSR v1.2.1 schema and semantic conformance, scenario generation, PDF compilation, v1.0.0 migration validation, legacy Shu Dao PDF compilation, artifact handling, and the complete unittest suite. This is the passing CI gate for the recursive-composer code; the later \`8a758a36788a8d179dfa668edfd4a07b4e1fc7f9\` commit only appends this discussion record and does not alter implementation code.
+
+**Merge remains pending target clarification:** repository branch discovery found no \`main\` branch; \`master\` exists. Since the user explicitly named \`main\` and prior project direction preserved \`master\`, no PR or merge was made. Ask whether the intended target is \`master\` or whether a \`main\` branch should be established. Do not modify \`master\` without explicit confirmation.
