@@ -60,8 +60,8 @@ def _read_json(path: Path) -> Any | None:
 
 
 def _script_matches(value: Any, requested: str) -> bool:
-    if not isinstance(value, str):
-        return True
+    if not isinstance(value, str) or not value.strip():
+        return False
     aliases = SCRIPT_ALIASES.get(requested, {requested})
     return value.casefold() in {item.casefold() for item in aliases}
 
@@ -228,12 +228,15 @@ def resolve_character_knowledge(
     taxonomy = _load_taxonomy_context(request.script_profile, repo_root)
     component_registry = _load_component_registry(request.script_profile, repo_root)
     occurrences: list[dict[str, Any]] = []
+    punctuation = set("，。！？；：、,.!?;:")
     unique_glyphs = list(dict.fromkeys(
         character.get("glyph", "")
         for page in score.get("work", {}).get("pages", [])
         for line in page.get("lines", [])
         for character in line.get("characters", [])
         if character.get("glyph")
+        and not str(character.get("glyph")).isspace()
+        and character.get("glyph") not in punctuation
     ))
     added_provenance: set[str] = set()
 
