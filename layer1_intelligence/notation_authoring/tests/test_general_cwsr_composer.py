@@ -1,0 +1,94 @@
+"""Tests for the general-purpose CWSR v1.2.0 authoring composer."""
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+from layer1_intelligence.notation_authoring.general_cwsr_composer import (
+    AuthoringRequest,
+    compose_score,
+    parse_text,
+    retrieve_knowledge,
+)
+from layer2_notation.notation_system.validation.taxonomy_loader import load_taxonomy_manifest
+
+
+ROOT = Path(__file__).resolve().parents[3]
+SCHEMA_PATH = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.0.schema.json"
+
+
+class GeneralComposerTests(unittest.TestCase):
+    def test_preserves_line_breaks_punctuation_and_blank_lines(self):
+        self.assertEqual(parse_text("甲，乙。\n\n丙！"), ["甲，乙。", "", "丙！"])
+
+    def test_same_engine_accepts_different_text_script_and_style(self):
+        requests = [
+            AuthoringRequest(text="春眠不觉晓，\n处处闻啼鸟。", script_profile="kaishu", style="颜体"),
+            AuthoringRequest(text="山重水复疑无路。", script_profile="xingshu", style="米芾", exemplar="蜀素帖"),
+        ]
+        results = []
+        for request in requests:
+            score, report = compose_score(
+                request, allow_proposed=True,
+                knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+            )
+            results.append((score, report))
+        first, second = results[0][0], results[1][0]
+        self.assertEqual(first["work"]["text"], requests[0].text)
+        self.assertEqual([line["text"] for line in first["work"]["pages"][0]["lines"]],
+                         ["春眠不觉晓，", "处处闻啼鸟。"])
+        self.assertEqual(first["metadata"]["script_profile"], "kaishu")
+        self.assertEqual(second["metadata"]["script_profile"], "xingshu")
+        self.assertEqual(second["work"]["information"]["attributes"]["requested_style"], "米芾")
+        self.assertEqual(second["work"]["information"]["attributes"]["requested_exemplar"], "蜀素帖")
+        self.assertEqual(results[0][1]["score_level"], "character")
+        self.assertEqual(results[0][1]["stroke_plans_composed"], 0)
+
+    def test_composed_score_matches_json_schema_and_semantic_contract(self):
+        request = AuthoringRequest(
+            text="静夜思，\n疑是地上霜。",
+            script_profile="kaishu",
+            composition={"orientation": "vertical", "density": "open", "spacing": {"character": "1.2"}},
+        )
+        score, _ = compose_score(
+            request, allow_proposed=True,
+            knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+        )
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        errors = list(Draft202012Validator(schema).iter_errors(score))
+        self.assertEqual(errors, [])
+        self.assertEqual(score["taxonomy_versions"]["taxonomy_manifest_version"],
+                         load_taxonomy_manifest()["taxonomy_manifest_version"])
+        self.assertEqual(score["work"]["pages"][0]["information"]["attributes"]["orientation"], "vertical")
+
+    def test_retrieval_reports_review_candidates_without_importing_strokes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "character.json").write_text(json.dumps({
+                "records": [{"glyph": "永", "script_profile": "kaishu",
+                             "stroke_sequence": ["candidate-1"], "status": "PROPOSED"}]
+            }, ensure_ascii=False), encoding="utf-8")
+            report = retrieve_knowledge(
+                AuthoringRequest(text="永，山", script_profile="kaishu"),
+                root,
+            )
+        self.assertEqual(report["candidate_count"], 1)
+        self.assertEqual(report["matched_glyphs"], ["永"])
+        self.assertEqual(report["unmatched_glyphs"], ["山"])
+        self.assertTrue(report["candidates"][0]["review_required"])
+        self.assertFalse(report["candidates"][0]["stroke_plan_imported"])
+
+    def test_invalid_script_is_rejected(self):
+        with self.assertRaises(ValueError):
+            compose_score(
+                AuthoringRequest(text="字", script_profile="invented"),
+                knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()
