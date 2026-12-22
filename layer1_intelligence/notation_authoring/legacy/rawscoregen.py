@@ -75,7 +75,7 @@ if __name__ == "__main__":
       # Save JSON for reference
     import os, json
 
-    PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+    PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
     CALLI_FIGURE_DIR = os.path.join(PROJECT_ROOT, "layer1_intelligence", "knowledge", "reference_data")
     os.makedirs(CALLI_FIGURE_DIR, exist_ok=True)  
 

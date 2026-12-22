@@ -3816,3 +3816,7 @@ The user approved implementing automatic discovery of official institutional rec
 - Later per-commit workflow runs were cancelled by repository workflow concurrency as newer commits arrived; the final cumulative branch run must validate all consolidation commits and new migration tests.
 - No user-facing claim of test success is made until that final run completes.
 - No content was deleted solely because a directory was small. Compatibility shims and historical archives remain where they protect callers or reproducibility.
+
+## 2026-12-23 — Correct legacy raw-score extraction project root
+
+The final path audit found that `legacy/rawscoregen.py` still ascended only two directory levels from `layer1_intelligence/notation_authoring/legacy/`, resolving the project root to `layer1_intelligence/` rather than the repository root. Corrected it to ascend three levels. This affects only the archived script's main-program path resolution; extraction behavior and data were not changed. The full cumulative CI run will validate the final branch state.
