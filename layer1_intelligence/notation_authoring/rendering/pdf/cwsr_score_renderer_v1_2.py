@@ -186,6 +186,11 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
         attrs = _obj(info.get("attributes"))
         draw(margin, y, f"Composition / Zhangfa annotations:", 9); y -= 14
         y = draw_annotations(page, margin + 8, y)
+        for relation in page.get("work_relations", []):
+            value = relation.get("value", {}) if isinstance(relation, dict) else {}
+            detail = value.get("classification", "unspecified") if isinstance(value, dict) else "unspecified"
+            draw(margin + 8, y, f"SPATIAL LINE RELATION: {relation.get('from_id')} -> {relation.get('to_id')} | {detail}", 6)
+            y -= 10
         draw(margin + 8, y, f"Character direction: {attrs.get('character_direction', attrs.get('writing_direction', 'unspecified'))}; "
                             f"line order: {attrs.get('line_order', 'unspecified')}", 7, "Helvetica")
         y -= 18
@@ -220,6 +225,18 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
             draw(margin, y, f"Page {page.get('page_index', page_no)} / Line {line.get('line_index', line_no)}", 9)
             y -= 13
             y = draw_annotations(line, margin + 8, y, "Line: ")
+            for relation in line.get("work_relations", []):
+                value = relation.get("value", {}) if isinstance(relation, dict) else {}
+                detail = value.get("classification", "unspecified") if isinstance(value, dict) else "unspecified"
+                draw(margin + 8, y, f"SPATIAL CHARACTER RELATION: {relation.get('from_id')} -> {relation.get('to_id')} | {detail}", 6)
+                y -= 9
+            rhythm_relations = _obj(line.get("rhythm")).get("relations", [])
+            for relation in rhythm_relations:
+                value = relation.get("value", "unspecified")
+                unit = relation.get("unit", "")
+                role = relation.get("temporal_role", "unknown")
+                draw(margin + 8, y, f"TEMPORAL PAUSE / TRANSITION: {relation.get('from_id')} -> {relation.get('to_id')} | {value} {unit} | {role}", 6)
+                y -= 9
             chars = line.get("characters", [])
             x = margin + 8
             for pos, char in enumerate(chars, 1):
