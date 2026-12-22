@@ -5,6 +5,7 @@ This directory stores the research dialogue history used by the Calligraphy Laye
 ## Files
 
 - `dialogue_log.md` — one chronological, consolidated record of substantive human–AI research discussions. Append dated sections here instead of creating a new file for every conversation.
+- `layer1_layer2_outdated_file_audit_2026-12-23.md` — recursive Layer 1/Layer 2 file inventory, active/legacy/compatibility classification, documentation corrections, and safe cleanup plan.
 - Structured knowledge extracted from dialogue belongs in `layer1_intelligence/knowledge/`, not in this historical log.
 - Executable dialogue persistence and CLI code belongs in `layer1_intelligence/dialogue/`.
 
