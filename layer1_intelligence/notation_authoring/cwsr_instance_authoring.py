@@ -284,7 +284,7 @@ def main() -> None:
         score = build_score_instance(load_json(args.draft))
         report = validate_score_instance(score)
         args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        args.output.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"Authored CWSR v1.0.0 instance written to: {args.output}")
     elif args.output:
         report = author_instance(args.score, args.output)
