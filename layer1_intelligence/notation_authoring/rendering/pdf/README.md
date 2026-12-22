@@ -3,7 +3,7 @@
 **Copyright (c) 2025-2026 Lican Huang**  
 **License:** MIT
 
-The hierarchical CWSR PDF compiler is a Layer-1 notation-authoring renderer. It supports legacy formats, CWSR v1.0.0 and canonical CWSR v1.2.1. The v1.2.1 compiler validates the score against the semantic contract and manifest-loaded WORK/RHYTHM/PERFORMANCE taxonomies, then compiles three views from the same machine-readable instance. It does not infer calligraphic execution or generate actual brushwork.
+The hierarchical CWSR PDF compiler is a Layer-1 notation-authoring renderer. It supports legacy formats, CWSR v1.0.0 and canonical CWSR v1.2.1. The v1.2.1 compiler validates the score against the semantic contract and manifest-loaded WORK/RHYTHM/PERFORMANCE taxonomies, then compiles one integrated recursive view from the same machine-readable instance. Within each line, every character occurrence has exactly one column; CHARACTER, RHYTHM, PERFORMANCE and one or more STRUCTURE rows align beneath those columns. It does not infer calligraphic execution or generate actual brushwork.
 
 ## Responsibilities
 
@@ -34,7 +34,7 @@ Install ReportLab and the configured CJK/symbol fonts before rendering.
 
 ```bash
 python -m unittest discover -s tests -p "test_cwsr_score_renderer.py" -v
-python -m unittest discover -s tests -p "test_cwsr_v1_2_pdf_renderer.py" -v
+python -m unittest discover -s tests -p "test_cwsr_v1_2_1_pdf_renderer.py" -v
 ```
 
-The legacy `python -m tools.render_cwsr_score` entry point remains available as a compatibility wrapper.
+The `tools.render_cwsr_score` module remains a compatibility wrapper. New authoring uses `layer1_intelligence.notation_authoring.general_cwsr_composer`; the retired v1.0.0 builder is under `notation_authoring/legacy/` and must not be used for new scores.
