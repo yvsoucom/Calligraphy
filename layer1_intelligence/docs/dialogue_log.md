@@ -3936,3 +3936,39 @@ This entry records the agreed design only. No composer code, request files, test
 - The three generated score IDs include their scenario names to avoid collisions when the same work and script are authored under multiple scenarios.
 - The qualitative rhythm arc uses "steady" rather than "measured" to avoid implying measured timing.
 - The retained poem-specific fixture clears the quiet-studio performance event when building its rhythm-authored example and records the correct scenario label for each legacy fixture.
+
+
+## 2026-12-23 — Correct the general composer to use schema-driven hierarchical CWSR v1.2.1 authoring
+
+**Record type:** Architecture correction and implementation requirement
+
+### User correction
+The user explicitly rejected using Li Bai-specific scenario code as part of the general composer. The composer must use CWSR schema v1.2.1 and hierarchically generate a notation-instance score from the text supplied in the human-authored request.
+
+### Binding composer architecture
+- The active general composer is schema-driven and uses **CWSR v1.2.1** as its target notation-instance schema.
+- Its input is the work/request text and the associated authored instructions (for example, script profile, style/intent, layout preferences, and any explicitly declared generic scenario/profile).
+- It analyzes and authors the instance through the hierarchy: **whole artwork → page → line → character → optional stroke**.
+- It considers the three coordinated notation domains—**WORK, RHYTHM, and PERFORMANCE**—at their appropriate scopes. Performance events may form a parallel event structure linked to the work/session and relevant score scopes; they must not be forced beneath a character or stroke.
+- The composer must construct a general instance from the actual input text. It must not contain Li Bai poem text, Li Bai-specific IDs, character mappings, scenario builders, fixture imports, or poem-specific branching.
+- Any scenario/profile selection must be generic and explicitly supplied in the request; it must not depend on Li Bai-specific scenario code or silently infer unsupported content from prose.
+- The resulting Layer-2 score is a semantic notation instance validated against the active v1.2.1 schema and semantic/taxonomy constraints. Layer-3 physical realization details are not fabricated.
+
+### Evidence and uncertainty safeguards
+- Preserve source text, ordering, and explicitly authored composition instructions.
+- Populate only information supported by the request or reviewed, provenance-bearing knowledge.
+- Do not invent stroke order, stroke segmentation, pressure, speed, brush angle, trajectory, geometry, or measured timing. Where evidence is insufficient, preserve an explicit unknown/unresolved state or omit the optional detail as the schema permits.
+- Distinguish authored intent, retrieved knowledge, observation, inference, and later Layer-3 realization.
+- A Li Bai example may remain as an isolated regression fixture/input-output example, but it must exercise the same generic composer interface and must not define or implement the general composer architecture.
+
+### Required implementation audit
+The previous scenario-oriented implementation entry is superseded wherever it suggests that the general composer should rely on Li Bai scenario-generation code or poem-specific fixtures. Before further implementation:
+1. Inspect the current general composer, request parser, scenario/profile logic, tests, and all active-branch callers.
+2. Remove Li Bai-specific dependencies from the general composer and its primary tests; retain any Li Bai material only as isolated regression data.
+3. Verify that the composer builds the v1.2.1 hierarchy from arbitrary input text rather than merely attaching a scenario template to a poem-specific structure.
+4. Validate the resulting instance against the authoritative v1.2.1 schema and semantic constraints at all supported hierarchy levels.
+5. Add tests using at least one non-Li-Bai input to prove the composer is genuinely general, alongside any isolated Li Bai regression test.
+6. Preserve existing reference outputs and compatibility surfaces unless a consumer audit justifies a separately reviewed change.
+
+### Repository status
+This entry records the corrected architecture and required next implementation phase. It does not claim that the existing implementation already satisfies these requirements, and it does not authorize unreviewed code changes. The active branch is `research/three-layer-agi`; `master` remains untouched.
