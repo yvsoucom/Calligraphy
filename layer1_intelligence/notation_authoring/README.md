@@ -16,19 +16,20 @@ This package uses a notation system; it does not independently redefine that sys
 
 ## Score symbol generation
 
-- `score_symbol.py` compiles a supplied CWSR source score into a machine-readable score and human-readable PDF.
-- Its input and output paths must be supplied explicitly; it is not the current default instance generator.
-- Run from the repository root with an explicit source score:
+- `cwsr_instance_authoring.py` is the forward-only CWSR v1.0.0 instance validation and authoring handoff. It validates the score schema, loads all three domain taxonomies from their manifests, checks domain-qualified concept references and version pins, and writes the supplied score without inventing or rewriting semantic content.
+- Run from the repository root:
 
-    python -m layer1_intelligence.notation_authoring.score_symbol --input <source-score.json>
+    python -m layer1_intelligence.notation_authoring.cwsr_instance_authoring --score <score-v1.0.0.json>
+    python -m layer1_intelligence.notation_authoring.cwsr_instance_authoring --score <score-v1.0.0.json> --output <validated-score.json>
 
-- Optional arguments: `--input`, `--symbols`, `--output-dir`, and `--output-stem`. The PDF renderer requires ReportLab.
+- The old `score_symbol.py` remains a legacy v0.x authoring utility. It consumes the historical standalone symbol registry and must not be used to create CWSR v1.0.0 instances. The v1.0.0 path has no standalone symbol legend or runtime legacy-ID resolver.
 
 ## Human-readable notation rendering
 
 Notation-document renderers belong to Layer 1 because they produce human-readable representations of authored notation, not physical calligraphy. The rendering implementations are organized under `rendering/`:
 
-- `rendering/pdf/cwsr_score_renderer.py` compiles generic hierarchical CWSR JSON into a human-readable PDF score sheet.
+- `rendering/pdf/cwsr_score_renderer.py` dispatches forward-only v1.0.0 instances to `rendering/pdf/cwsr_score_renderer_v1.py`. The v1 renderer validates the instance and resolves optional glyphs from the embedded `symbol` object of each referenced taxonomy concept. It does not load `symbols.json` or translate legacy IDs.
+- The original renderer path remains available for archived pre-v1.0.0 scores; that legacy path is not the v1 notation contract.
 - `rendering/svg/symbol_score_renderer.py` renders the legacy symbolic-score layout to SVG and can optionally export PDF, PNG, or JPG.
 - `score_symbol.py` also contains a score-specific PDF authoring layout for its own CWSR draft format.
 
