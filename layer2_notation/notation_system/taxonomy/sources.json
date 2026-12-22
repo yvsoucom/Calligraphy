@@ -190,6 +190,117 @@
         "differences between Small Seal and later character component analyses"
       ],
       "limitations": "Specialist historical-linguistic study; individual component claims must be checked against the cited character and edition."
+    },
+    {
+      "id": "textbook_xingshu_features",
+      "title": "Chinese Senior High School Art Textbook — 行书 features",
+      "publisher": "China Education resource repository",
+      "url": "https://v3.ykt.cbern.com.cn/65/document/f7a761c407d34224a489ce4b0df0e105/pdf.pdf",
+      "supports": [
+        "running-script reduction and connection",
+        "component echo, balance, avoidance and density"
+      ],
+      "limitations": "Textbook source; claims require checking against the named transmitted witness."
+    },
+    {
+      "id": "palace_museum_lanting_record",
+      "title": "Lanting Xu (蘭亭集序) resource",
+      "publisher": "The Palace Museum",
+      "url": "https://young.dpm.org.cn/en/info/1082",
+      "supports": [
+        "transmission history and attribution context for Lanting Xu"
+      ],
+      "limitations": "The Wang Xizhi autograph is lost; surviving copies are witnesses, not the original."
+    },
+    {
+      "id": "national_palace_museum_dingwu",
+      "title": "Lanting Xu and Dingwu transmission",
+      "publisher": "National Palace Museum",
+      "url": "https://south.npm.gov.tw/english/ExhibitionsDetailE003110.aspx?Cond=44394d27-cc5d-42cf-bffa-a967969d4275&State=2&appname=Exhibition3113EN",
+      "supports": [
+        "transmitted copy and rubbing tradition of Lanting Xu"
+      ],
+      "limitations": "Collection/history reference; does not provide exhaustive character-level allograph annotation."
+    },
+    {
+      "id": "hku_lanting_collection",
+      "title": "Lanting Xu collection record",
+      "publisher": "The University of Hong Kong",
+      "url": "https://www.learning.hku.hk/ccch9051/group-24/exhibits/show/chinesecalligraphydevelopment/item/34",
+      "supports": [
+        "work structure and surviving copy/rubbing context"
+      ],
+      "limitations": "Collection overview; not a direct annotation dataset."
+    },
+    {
+      "id": "smarthistory_cursive",
+      "title": "Chinese Calligraphy: An Introduction",
+      "publisher": "Smarthistory",
+      "url": "https://smarthistory.org/chinese-calligraphy-intro",
+      "supports": [
+        "cursive script abbreviation, expressive freedom and character ligatures"
+      ],
+      "limitations": "General art-history overview; not a formal cursive glyph dictionary."
+    },
+    {
+      "id": "asian_art_scripts",
+      "title": "Five Basic Scripts",
+      "publisher": "Asian Art Museum Education Department",
+      "url": "https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf",
+      "supports": [
+        "visual comparison of the five basic scripts"
+      ],
+      "limitations": "Introductory teaching resource; tendencies are not universal rules."
+    },
+    {
+      "id": "smarthistory_lishu",
+      "title": "Chinese Calligraphy: An Introduction",
+      "publisher": "Smarthistory",
+      "url": "https://smarthistory.org/chinese-calligraphy-intro",
+      "supports": [
+        "historical and visual context for clerical script"
+      ],
+      "limitations": "General art-history overview; individual stele forms require direct inspection."
+    },
+    {
+      "id": "cao_quan_stele_museum",
+      "title": "Cao Quan Stele (曹全碑) resource",
+      "publisher": "Chinese Textual and Written Materials",
+      "url": "https://www.ctwm.org.tw/en/%E6%9D%B1%E6%BC%A2/stele-of-cao-quan",
+      "supports": [
+        "named Han clerical stele exemplar"
+      ],
+      "limitations": "Stele-specific evidence; do not generalize one model to all clerical script."
+    },
+    {
+      "id": "met_shigu_wen",
+      "title": "Stone Drum Inscriptions (石鼓文)",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/39890",
+      "supports": [
+        "named large-seal/stone-drum witness context"
+      ],
+      "limitations": "Object-specific source; image annotation must identify the exact object and inscription."
+    },
+    {
+      "id": "kyoto_shigu_wen",
+      "title": "Stone Drum Inscriptions (石鼓文)",
+      "publisher": "Kyoto National Museum",
+      "url": "https://knmdb.kyohaku.go.jp/eng/3580.html",
+      "supports": [
+        "named stone-drum witness and collection context"
+      ],
+      "limitations": "Collection record; not a comprehensive large-seal character catalogue."
+    },
+    {
+      "id": "common_component_reference",
+      "title": "Chinese Character Component Teaching/Reference Inventory",
+      "publisher": "Beijing Language and Culture University resource",
+      "url": "https://manage.eblcu.cn/specls/cls/401013/course/002_01.html",
+      "supports": [
+        "general reference background for character construction and component analysis"
+      ],
+      "limitations": "Teaching reference; not a historical paleographic authority or a complete calligraphic allograph inventory."
     }
   ]
 }
