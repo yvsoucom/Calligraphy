@@ -177,155 +177,197 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
             y -= 11
         return y
 
-    # A — spatial/page overview. Direction is read only from declared information.
+    # Four coordinated hierarchy views: work, page, line, character columns.
     pages = work.get("pages", [])
-    for page_no, page in enumerate(pages, 1):
-        page = _obj(page)
-        y = header("A — PAGE OVERVIEW", f"Page {page.get('page_index', page_no)}")
-        info = _obj(page.get("information"))
-        attrs = _obj(info.get("attributes"))
-        draw(margin, y, f"Composition / Zhangfa annotations:", 9); y -= 14
-        y = draw_annotations(page, margin + 8, y)
-        for relation in _obj(page.get("rhythm")).get("relations", []):
-            value = relation.get("value", "unspecified")
-            unit = relation.get("unit", "")
-            role = relation.get("temporal_role", "unknown")
-            draw(margin + 8, y, f"TEMPORAL LINE PAUSE / TRANSITION: {relation.get('from_id')} -> {relation.get('to_id')} | {value} {unit} | {role}", 6)
-            y -= 10
-        for relation in page.get("work_relations", []):
-            value = relation.get("value", {}) if isinstance(relation, dict) else {}
-            detail = value.get("classification", "unspecified") if isinstance(value, dict) else "unspecified"
-            draw(margin + 8, y, f"SPATIAL LINE RELATION: {relation.get('from_id')} -> {relation.get('to_id')} | {detail}", 6)
-            y -= 10
-        draw(margin + 8, y, f"Character direction: {attrs.get('character_direction', attrs.get('writing_direction', 'unspecified'))}; "
-                            f"line order: {attrs.get('line_order', 'unspecified')}", 7, "Helvetica")
-        y -= 18
-        lines = page.get("lines", [])
-        vertical = str(attrs.get("character_direction", attrs.get("writing_direction", ""))).lower()
-        rtl = "right-to-left" in str(attrs.get("line_order", "")).lower()
-        is_vertical = "vertical" in vertical or "top-to-bottom" in vertical
-        col_gap = min(58, (width - 2 * margin - 40) / max(1, len(lines)))
-        for line_pos, line in enumerate(lines):
-            line = _obj(line)
-            x = width - margin - 35 - line_pos * col_gap if rtl else margin + 20 + line_pos * col_gap
-            draw(x, y, f"L{line.get('line_index', line_pos + 1)}", 7, "Helvetica")
-            chars = line.get("characters", [])
-            if is_vertical:
-                step = min(30, max(14, (y - bottom - 28) / max(1, len(chars))))
-                for pos, char in enumerate(chars):
-                    draw(x, y - 18 - pos * step, _obj(char).get("glyph", "?"), 13)
-            else:
-                draw(x, y - 20, "".join(str(_obj(c).get("glyph", "")) for c in chars), 12)
-            draw(x, y - (min(18 + len(chars) * 30, y - bottom) if is_vertical else 38),
-                 f"line {line.get('line_index', line_pos + 1)}", 5, "Helvetica")
-        pdf.showPage()
 
-    # B — sequential line score. Each character occurrence stays in source order.
-    y = header("B — MULTI-CHARACTER LINE SCORE")
-    for page_no, page in enumerate(pages, 1):
-        page = _obj(page)
-        for line_no, line in enumerate(page.get("lines", []), 1):
-            line = _obj(line)
-            if y < bottom + 90:
-                y = new_page("B — MULTI-CHARACTER LINE SCORE")
-            draw(margin, y, f"Page {page.get('page_index', page_no)} / Line {line.get('line_index', line_no)}", 9)
-            y -= 13
-            y = draw_annotations(line, margin + 8, y, "Line: ")
-            for relation in line.get("work_relations", []):
-                value = relation.get("value", {}) if isinstance(relation, dict) else {}
-                detail = value.get("classification", "unspecified") if isinstance(value, dict) else "unspecified"
-                draw(margin + 8, y, f"SPATIAL CHARACTER RELATION: {relation.get('from_id')} -> {relation.get('to_id')} | {detail}", 6)
-                y -= 9
-            rhythm_relations = _obj(line.get("rhythm")).get("relations", [])
-            for relation in rhythm_relations:
-                value = relation.get("value", "unspecified")
-                unit = relation.get("unit", "")
-                role = relation.get("temporal_role", "unknown")
-                draw(margin + 8, y, f"TEMPORAL PAUSE / TRANSITION: {relation.get('from_id')} -> {relation.get('to_id')} | {value} {unit} | {role}", 6)
-                y -= 9
-            chars = line.get("characters", [])
-            x = margin + 8
-            for pos, char in enumerate(chars, 1):
-                char = _obj(char)
-                if x > width - margin - 75:
-                    y -= 58; x = margin + 8
-                if y < bottom + 58:
-                    y = new_page("B — MULTI-CHARACTER LINE SCORE")
-                    x = margin + 8
-                pdf.setStrokeColor(colors.lightgrey)
-                pdf.roundRect(x, y - 42, 62, 48, 3, stroke=1, fill=0)
-                draw(x + 5, y - 10, char.get("glyph", "?"), 14)
-                draw(x + 5, y - 22, f"#{char.get('character_index', pos)}", 5, "Helvetica")
-                ann = _annotations(char)
-                if ann:
-                    domain, first = ann[0]
-                    draw(x + 5, y - 33, _render_value(first, index)[:16], 4.5)
-                x += 70
-            y -= 54
-            if line.get("flow"):
-                y = draw_annotations({"flow": line["flow"]}, margin + 8, y, "Flow: ")
-            y -= 8
-    pdf.showPage()
-
-    # C — one occurrence per primary row, with optional stroke inventory.
-    y = header("C — CHARACTER DETAIL (ONE OCCURRENCE PER ROW)")
-    columns = [("Page/Line/Pos", 78), ("Glyph", 38), ("Structure", 150),
-               ("Rhythm", 145), ("Performance", 155), ("Evidence / notes", width - 2 * margin - 566)]
-    xs = [margin]
-    for _, col_width in columns:
-        xs.append(xs[-1] + col_width)
-
-    def table_header():
-        nonlocal y
+    def draw_wrapped_row(label: str, detail: str, y: float, indent: float = 0,
+                         font_size: float = 6) -> float:
+        """Draw one semantic row; long text wraps without inventing content."""
+        x = margin + indent
+        max_width = width - 2 * margin - indent
+        text = f"{label}: {detail}"
+        max_chars = max(24, int(max_width / (font_size * 0.58)))
+        chunks = [text[i:i + max_chars] for i in range(0, len(text), max_chars)] or [""]
+        row_h = max(15, len(chunks) * (font_size + 3) + 5)
+        if y - row_h < bottom:
+            y = new_page("HIERARCHICAL SCORE — CONTINUED")
         pdf.setFillColor(colors.whitesmoke)
-        pdf.rect(margin, y - 16, width - 2 * margin, 16, fill=1, stroke=0)
+        pdf.rect(x, y - row_h + 2, max_width, row_h, fill=1, stroke=0)
         pdf.setFillColor(colors.black)
-        for i, (label, _) in enumerate(columns):
-            draw(xs[i] + 2, y - 11, label, 5.5, "Helvetica")
-        y -= 20
+        for j, chunk in enumerate(chunks):
+            draw(x + 4, y - 9 - j * (font_size + 3), chunk, font_size)
+        return y - row_h - 2
 
-    table_header()
-    row_no = 0
+    def scope_rows(scope: dict[str, Any], prefix: str) -> list[tuple[str, str]]:
+        rows: list[tuple[str, str]] = []
+        for domain, annotation in _annotations(scope):
+            rows.append((domain, _render_value(annotation, index)))
+        rhythm = _obj(scope.get("rhythm"))
+        for relation in rhythm.get("relations", []):
+            relation = _obj(relation)
+            value = _plain(relation.get("value"))
+            unit = str(relation.get("unit") or "")
+            role = str(relation.get("temporal_role") or "unspecified")
+            rows.append(("RHYTHM RELATION",
+                         f"{relation.get('from_id', '?')} → {relation.get('to_id', '?')} | "
+                         f"elapsed/rest {value} {unit} | {role}"))
+        for relation in scope.get("work_relations", []):
+            relation = _obj(relation)
+            rows.append(("WORK RELATION",
+                         f"{relation.get('from_id', '?')} → {relation.get('to_id', '?')} | "
+                         f"{_plain(relation.get('value'))}"))
+        return rows
+
+    # 1 — WHOLE WORK: several rows, one for each authored work-level concept,
+    # rhythm relation, performance event, and explicit metadata item.
+    y = header("1 — WHOLE WORK")
+    y = draw_wrapped_row("WORK", title, y, font_size=8)
+    y = draw_wrapped_row("SCRIPT / STYLE", script, y)
+    y = draw_wrapped_row("WORK ID", str(work.get("work_id") or "unspecified"), y)
+    work_info = _obj(work.get("information"))
+    y = draw_wrapped_row("EVIDENCE STATUS",
+                         _plain(work_info.get("epistemic_status", "unspecified")), y)
+    work_rows = scope_rows(work, "WORK")
+    if not work_rows:
+        y = draw_wrapped_row("WORK ANNOTATIONS", "No work-level annotations authored.", y)
+    else:
+        for label, detail in work_rows:
+            y = draw_wrapped_row(label, detail, y)
+    y = draw_wrapped_row("PAGE COUNT", str(len(pages)), y)
+    y = draw_wrapped_row("SOURCE TEXT", str(work.get("text") or "unspecified"), y)
+    pdf.showPage()
+
+    # 2 — PAGE: multiple rows, exactly one page header row per page, followed
+    # by its authored composition, direction, rhythm, and performance rows.
+    y = header("2 — PAGE LEVEL (ONE OR MORE ROWS PER PAGE)")
+    for page_no, page in enumerate(pages, 1):
+        page = _obj(page)
+        page_index = page.get("page_index", page_no)
+        if y < bottom + 65:
+            y = new_page("2 — PAGE LEVEL")
+        y = draw_wrapped_row("PAGE", f"{page_index} | {page.get('page_id', 'id unspecified')}", y, font_size=8)
+        attrs = _obj(_obj(page.get("information")).get("attributes"))
+        y = draw_wrapped_row("LAYOUT",
+            f"character direction={attrs.get('character_direction', attrs.get('writing_direction', 'unspecified'))}; "
+            f"line order={attrs.get('line_order', 'unspecified')}", y, indent=8)
+        rows = scope_rows(page, "PAGE")
+        if not rows:
+            y = draw_wrapped_row("PAGE ANNOTATIONS", "No page-level annotations authored.", y, indent=8)
+        for label, detail in rows:
+            y = draw_wrapped_row(label, detail, y, indent=8)
+        y = draw_wrapped_row("LINES", str(len(page.get("lines", []))), y, indent=8)
+    pdf.showPage()
+
+    # 3 — LINE: one principal row per line. Temporal relations between
+    # adjacent lines are printed as explicit gap rows between line rows.
+    y = header("3 — LINE LEVEL (ONE PRINCIPAL ROW PER LINE)")
+    for page_no, page in enumerate(pages, 1):
+        page = _obj(page)
+        lines = page.get("lines", [])
+        page_relations = _obj(page.get("rhythm")).get("relations", [])
+        for line_no, line in enumerate(lines, 1):
+            line = _obj(line)
+            if y < bottom + 58:
+                y = new_page("3 — LINE LEVEL")
+            glyphs = "".join(str(_obj(c).get("glyph", "")) for c in line.get("characters", []))
+            line_detail = (f"Page {page.get('page_index', page_no)} / "
+                           f"Line {line.get('line_index', line_no)} | {glyphs}")
+            line_annotations = scope_rows(line, "LINE")
+            if line_annotations:
+                line_detail += " | " + " ; ".join(f"{k}: {v}" for k, v in line_annotations)
+            y = draw_wrapped_row("LINE", line_detail, y, font_size=7)
+            # Between-line elapsed time/gap is attached to the relation, not
+            # fabricated from adjacency. Match by explicit from/to IDs.
+            if line_no < len(lines):
+                next_line = _obj(lines[line_no])
+                for relation in page_relations:
+                    relation = _obj(relation)
+                    if (relation.get("from_id") == line.get("line_id")
+                            and relation.get("to_id") == next_line.get("line_id")):
+                        val = _plain(relation.get("value"))
+                        unit = str(relation.get("unit") or "")
+                        role = str(relation.get("temporal_role") or "unspecified")
+                        y = draw_wrapped_row("↔ INTER-LINE RHYTHM / ELAPSE",
+                            f"{val} {unit} | {role}", y, indent=18, font_size=6)
+    pdf.showPage()
+
+    # 4 — CHARACTER MATRIX: each line is one horizontal row; each character
+    # occurrence gets its own column. Inter-character rhythm relations occupy
+    # narrow connector columns and show only explicit elapsed/rest values.
+    y = header("4 — CHARACTERS (ONE CHARACTER PER COLUMN)")
+    usable = width - 2 * margin
+    char_w, gap_w = 48.0, 30.0
+    max_chars_per_band = max(1, int((usable + gap_w) // (char_w + gap_w)))
     for page_no, page in enumerate(pages, 1):
         page = _obj(page)
         for line_no, line in enumerate(page.get("lines", []), 1):
             line = _obj(line)
-            for pos, char in enumerate(line.get("characters", []), 1):
-                char = _obj(char); row_no += 1
-                if y < bottom + 28:
-                    y = new_page("C — CHARACTER DETAIL"); table_header()
-                groups = {"WORK": [], "RHYTHM": [], "PERFORMANCE": []}
-                for domain, annotation in _annotations(char):
-                    groups.setdefault(domain, []).append(_render_value(annotation, index))
-                info = _obj(char.get("information"))
-                evidence = _plain(info.get("epistemic_status", "unspecified"))
-                if info.get("notes"):
-                    evidence += "; " + str(info["notes"])
-                stroke_plan = _obj(char.get("stroke_plan"))
-                stroke_note = ""
-                if stroke_plan:
-                    strokes = stroke_plan.get("strokes", [])
-                    stroke_note = f"Stroke annotations: {len(strokes)}; plan={stroke_plan.get('plan_status', 'unspecified')}"
-                values = [f"{page.get('page_index', page_no)}/{line.get('line_index', line_no)}/{char.get('character_index', pos)}",
-                          char.get("glyph", "?"), " | ".join(groups["WORK"]) or "unspecified",
-                          " | ".join(groups["RHYTHM"]) or "unspecified",
-                          " | ".join(groups["PERFORMANCE"]) or "unspecified",
-                          evidence + (("; " + stroke_note) if stroke_note else "")]
-                wrapped = []
-                for i, value in enumerate(values):
-                    max_chars = max(8, int((columns[i][1] - 5) / 3.2))
-                    text_value = _plain(value)
-                    wrapped.append([text_value[j:j + max_chars] for j in range(0, len(text_value), max_chars)] or [""])
-                row_height = max(24, max(len(cell) for cell in wrapped) * 8 + 8)
-                pdf.setFillColor(colors.white if row_no % 2 else colors.whitesmoke)
-                pdf.rect(margin, y - row_height + 2, width - 2 * margin, row_height, fill=1, stroke=0)
+            chars = line.get("characters", [])
+            relations = _obj(line.get("rhythm")).get("relations", [])
+            if y < bottom + 78:
+                y = new_page("4 — CHARACTERS (ONE CHARACTER PER COLUMN)")
+            y = draw_wrapped_row("PAGE / LINE",
+                f"{page.get('page_index', page_no)} / {line.get('line_index', line_no)} "
+                f"| {len(chars)} character occurrences", y, font_size=7)
+            # Split only when the physical page width cannot hold every
+            # occurrence. Each continuation band preserves source order.
+            for offset in range(0, len(chars), max_chars_per_band):
+                band = chars[offset:offset + max_chars_per_band]
+                if y < bottom + 76:
+                    y = new_page("4 — CHARACTERS (CONTINUED)")
+                x = margin
+                pdf.setFillColor(colors.whitesmoke)
+                pdf.rect(x, y - 14, usable, 14, fill=1, stroke=0)
                 pdf.setFillColor(colors.black)
-                for i, cell in enumerate(wrapped):
-                    for j, segment in enumerate(cell):
-                        draw(xs[i] + 2, y - 9 - j * 8, segment, 5.2)
-                y -= row_height
+                draw(x + 3, y - 10, "CHARACTER SEQUENCE — one occurrence per column", 6, "Helvetica")
+                y -= 18
+                for local_pos, char in enumerate(band):
+                    char = _obj(char)
+                    global_pos = offset + local_pos
+                    pdf.setStrokeColor(colors.grey)
+                    pdf.rect(x, y - 48, char_w, 48, fill=0, stroke=1)
+                    draw(x + 3, y - 13, char.get("glyph", "?"), 16)
+                    draw(x + 3, y - 25,
+                         f"#{char.get('character_index', global_pos + 1)}", 5, "Helvetica")
+                    ann = _annotations(char)
+                    if ann:
+                        domain, item = ann[0]
+                        draw(x + 3, y - 37, _render_value(item, index)[:13], 4.3)
+                    x += char_w
+                    # Draw the explicitly authored inter-character gap after
+                    # this character when its relation targets the next one.
+                    if global_pos < len(chars) - 1:
+                        current = _obj(chars[global_pos])
+                        following = _obj(chars[global_pos + 1])
+                        match = next(( _obj(r) for r in relations
+                            if _obj(r).get("from_id") == current.get("character_id")
+                            and _obj(r).get("to_id") == following.get("character_id")), None)
+                        if match is not None:
+                            val = _plain(match.get("value"))
+                            unit = str(match.get("unit") or "")
+                            role = str(match.get("temporal_role") or "unspecified")
+                            draw(x + 1, y - 12, "↔", 7)
+                            draw(x + 1, y - 23, f"{val}{unit}"[:9], 4.2, "Helvetica")
+                            draw(x + 1, y - 33, role[:9], 3.8, "Helvetica")
+                        else:
+                            draw(x + 2, y - 20, "·", 7)
+                        x += gap_w
+                y -= 56
+                # Rhythm and performance detail rows remain explicitly scoped
+                # to each character, below the one-row character sequence.
+                for local_pos, char in enumerate(band):
+                    char = _obj(char)
+                    details = [(domain, _render_value(item, index))
+                               for domain, item in _annotations(char)]
+                    if details:
+                        text = f"{char.get('glyph', '?')} #{char.get('character_index', offset + local_pos + 1)}"
+                        text += " | " + " ; ".join(f"{d}: {v}" for d, v in details)
+                        y = draw_wrapped_row("CHARACTER DETAIL", text, y, indent=8, font_size=5.5)
+                y -= 5
     pdf.showPage()
 
+    # Registry-backed taxonomy/provenance key; symbols are always paired
+    # with readable meanings. A symbol is shown only for an authored concept.
     # Integrated legend: taxonomy concepts own their optional display glyphs.
     y = header("CWSR TAXONOMY KEY / PROVENANCE")
     draw(margin, y, "Semantic concept IDs and definitions are authoritative; glyphs are optional visual forms.", 7)
