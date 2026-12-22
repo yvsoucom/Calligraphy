@@ -274,3 +274,95 @@ A failed migration must leave the existing baseline and score data intact.
 This document defines the target architecture. It does not itself move files, create a new production registry, change IDs, alter score pins, update runtime imports or change renderer behavior. Existing v0.3.0 taxonomy and v0.4.0 symbol registry remain the current working baseline.
 
 All implementation is restricted to `research/three-layer-agi`; `master` remains untouched.
+
+
+---
+
+## 12. Normative decision update — concept and optional symbol are co-located
+
+**Decision date:** 2026-12-22  
+**Status:** Approved project direction; production migration pending  
+**Precedence:** This section supersedes conflicting statements in Sections 3, 4, 8, 9 and 10 above.
+
+### 12.1 One taxonomy record owns the concept and its optional symbol
+
+The canonical organization is **one concept record with an optional embedded `symbol` field**. Do not maintain a parallel symbol registry or separate domain symbol registries as a second source of truth.
+
+The target Layer-2 layout is:
+
+```text
+layer2_notation/notation_system/
+├── taxonomy/
+│   ├── README.md
+│   ├── work_taxonomy.json
+│   ├── rhythm_taxonomy.json
+│   └── performance_taxonomy.json
+├── schemas/
+├── grammars/
+├── legends/                 # presentation/reading guidance, not a competing registry
+├── ontology/                # design, audit and research documents
+└── migration/               # temporary migration work artifacts only
+```
+
+Each concept record contains its semantic identity and, only when useful, an optional symbol definition:
+
+- canonical `id`, domain, family/category, names and definition;
+- scope, constraints, evidence, provenance and review status;
+- relations to other concepts;
+- optional `symbol` object with glyph/display form, rendering hints and notation-specific parameters.
+
+A concept without a glyph omits `symbol`. Multiple valid forms may use a structured `symbols[]` or variants field within the same concept record. A glyph is not the concept's meaning. Score occurrences remain in notation instances and refer to canonical concept IDs; they do not copy reusable symbol definitions.
+
+### 12.2 No backward compatibility for legacy IDs
+
+Legacy IDs are to be **replaced directly** with canonical IDs or with their proper typed non-symbol representation. The delivered post-migration format will not accept old IDs.
+
+Do not add:
+- `aliases` containing old IDs to taxonomy records;
+- a runtime old-ID resolver;
+- a permanent compatibility registry;
+- a requirement to read or render pre-migration score formats.
+
+The old registry and affected scores remain unchanged while the migration is being prepared. Once the coordinated migration is verified, remove the old standalone `symbols.json` and obsolete duplicated registry data. Git history is the historical record; it is not a runtime compatibility mechanism.
+
+### 12.3 Temporary mapping file
+
+Before production changes, create a temporary, version-controlled mapping artifact under:
+
+`layer2_notation/notation_system/migration/legacy_id_mapping_v0.1.json`
+
+It records every legacy registry ID and every score-only unregistered ID, its proposed canonical ID or typed destination, disposition, evidence, rationale and affected score occurrences. It is a migration worksheet only: no production code may load it to resolve IDs.
+
+Keep it through review, implementation and verification. Remove it in a separate cleanup commit only after every affected score, schema, authoring tool, renderer, validator, test, example, manifest and document has been migrated and the checks pass. Its prior contents remain available in Git history.
+
+### 12.4 Mapping statuses and semantic safeguards
+
+The temporary map distinguishes:
+- `proposed`: candidate canonical ID requiring review/approval;
+- `needs_semantic_review`: meaning or domain ownership is not sufficiently narrow;
+- `move_out_candidate`: represent as hierarchy, event type or typed status rather than a symbol;
+- `unresolved`: evidence is insufficient to decide.
+
+A proposed ID is not a production ID until the concept definition and ownership are approved. Do not force ambiguous concepts into one domain. Split genuinely different meanings into separately defined concepts before assigning IDs.
+
+The visible-appearance/process distinction applies to ink:
+- observable ink appearance in a completed work belongs to WORK;
+- physical ink preparation, loading, replenishment and handling belong to PERFORMANCE.
+A legacy label such as wet/dry/flying-white must be interpreted from its score field and evidence; do not infer a physical process from a visible trace.
+
+### 12.5 Coordinated migration gates
+
+1. Freeze the temporary mapping worksheet for all 59 registry IDs plus unregistered score IDs.
+2. Review proposed mappings, especially the six previously ambiguous concepts and the ink-appearance entries.
+3. Define the three domain taxonomy JSON structures with optional embedded `symbol` objects.
+4. Update score schema ID patterns and typed metadata fields; dotted canonical IDs must validate.
+5. Update score-authoring code, PDF/SVG renderers, notation manifest, grammar/legend references, validators, tests, fixtures, scenario examples, Layer-3 consumers and documentation.
+6. Rewrite every score occurrence directly to its canonical ID or typed non-symbol field. Preserve occurrence count, ordering, parameters, provenance and meaning.
+7. Remove runtime legacy token translation, alias handling, duplicated symbol arrays and old registry path references.
+8. Verify all score fixtures, schema validation, render output and semantic equivalence; only then delete the temporary mapping file and obsolete registry in cleanup commits.
+
+The migration is not complete while any production score or consumer still requires an old ID. No backward-compatibility layer is to be introduced.
+
+### 12.6 Current status
+
+The repository audit and temporary mapping worksheet are preparatory artifacts. No production ID, score occurrence, taxonomy record, schema, renderer or runtime consumer has yet been migrated. The existing `taxonomy.json` v0.3.0 and `symbols.json` v0.4.0 remain untouched until the coordinated migration is ready. All changes target `research/three-layer-agi`; `master` remains untouched.
