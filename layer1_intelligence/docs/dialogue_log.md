@@ -3314,3 +3314,14 @@ The archival commit triggered workflow run #1004 before this workflow-path corre
 ### Post-move path correction
 
 The archive move changed the package depth for three scripts that calculate the repository root from `__file__`. Updated `legacy/cwsr_instance_authoring.py`, `legacy/score_authoring.py`, and `legacy/score_symbol.py` from `parents[2]` to `parents[3]` so their schema, source and output paths still resolve from the repository root. This is a path-only adjustment required by the move.
+
+
+### Final archive/CI verification
+
+- Verified that the five moved source files (the three standalone modules plus the raw extractor and its package marker) retain their original Git blob SHA-256-style Git blob identities exactly; only the archived runner's import path and three moved scripts' repository-root calculations were adjusted for the new package depth.
+- Verified that the old active paths now return not found and their archived counterparts exist.
+- Verified that root `cwsr.py` still imports the retained `score_json/` generator and `AI_Artist`; those dependencies were intentionally not moved.
+- Corrected `.github/workflows/layer1-tests.yml` to invoke the v1.0.0 validator from `legacy/` and explicitly run the new authoring test directory.
+- Corrected the active notation-authoring README to describe the composer as implemented, not merely planned.
+
+The corrected workflow file is committed at `dc807864f6690f18d9e9090491d310a8d832048e`; the final README correction is `cb5f4aadb890e1630f67527cf370ec9c6c6cb406`. A workflow run for the corrected commits was not visible at the time of this final check. The earlier run #1004 began before the workflow path correction and is not treated as validation of the final archive state.
