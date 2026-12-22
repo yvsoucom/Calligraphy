@@ -148,3 +148,19 @@ The worksheet:
 - No compatibility resolver has been added.
 - The temporary worksheet is a proposal/audit input, not a completed mapping approval.
 - All changes are on `research/three-layer-agi`; `master` remains untouched.
+
+
+### 3.4 Duplicate legacy stroke-event field discovered
+
+A deeper occurrence-context inspection found that the two score-only IDs are repeated across a deprecated duplicate field:
+
+- `systems[].characters[].stroke_events[]`: **42** stroke records.
+- `systems[].characters[].stroke_plan.stroke_events[]`: **153** canonical stroke records.
+- All 42 `stroke_id` values in the deprecated field also occur in the canonical `stroke_plan.stroke_events[]` field, with identical `notation_symbols[]` arrays; no mismatched duplicate records were found.
+- Each duplicate record contains `stroke_event`, `sequence_cross_checked` and `stroke_subtype_pending`.
+
+Therefore the 84 raw occurrences of each score-only ID consist of 42 canonical occurrences plus 42 duplicate legacy-field occurrences. Likewise, the 195 raw `stroke_event` occurrences consist of 153 canonical events plus 42 duplicates.
+
+The current schema already describes `stroke_events` as a deprecated compatibility field and identifies `stroke_plan.stroke_events` as canonical. Under the user's no-backward-compatibility decision, remove the deprecated `stroke_events[]` field during migration; retain the canonical 153 stroke records. The 580 raw `notation_symbols[]` occurrences include 126 duplicated symbol occurrences in those 42 legacy records. Removing the duplicate records leaves **454** canonical/other notation-symbol occurrences before replacing event-kind and status symbols with typed fields.
+
+The combined string `verification_status: "sequence_cross_checked_stroke_subtype_pending"` appears on these records. The temporary map now proposes separate typed fields—candidate `sequence_verification_status: "cross_checked"` and `stroke_subtype_status: "pending"`—but both remain unresolved until their intended semantics are confirmed. This is not approval to apply those field names mechanically.
