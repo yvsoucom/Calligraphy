@@ -341,6 +341,38 @@
       "relations": []
     },
     {
+      "id": "cwsr.rhythm.continuity",
+      "domain": "RHYTHM",
+      "family": "temporal_continuity",
+      "name": {
+        "zh": "节奏连续",
+        "en": "Rhythmic continuity"
+      },
+      "definition": {
+        "zh": "指定层级中时间或节奏过程的延续与承接；不等同于视觉流向或笔毫物理连续运动。",
+        "en": "Continuation of a temporal or rhythmic process at the specified score level; distinct from visual flow and from continuous physical brush motion."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Four Li Bai v0.8.0 line-level records pair the legacy token with symbolic_line.rhythm=RHYTHM.CONTINUE",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "→",
+        "rendering": "inline",
+        "meaning_zh": "节奏连续",
+        "meaning_en": "temporal continuation"
+      }
+    },
+    {
       "id": "cwsr.rhythm.decelerate",
       "domain": "RHYTHM",
       "family": "decelerate",
