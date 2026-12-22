@@ -1693,3 +1693,58 @@ The old `taxonomy.json`, `symbols.json`, `notation.json`, original score schema,
 Review the 138 draft concept definitions, resolve the six ambiguous legacy concepts and two score-only status IDs, then migrate the active Li Bai score and all other affected score instances to the v1.0.0 structure. After that, update score authoring, PDF rendering, notation manifest consumers, validators, fixtures, tests and Layer-3 consumers as one coordinated forward-only migration. Verify occurrence preservation, score semantics and rendering before retiring old production files and deleting the temporary worksheet.
 
 All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Contextual Resolution of Li Bai “sustain” and “continuity”
+
+**Follow-up to the forward-only taxonomy implementation.** The active Li Bai v0.8.0 score was inspected at every occurrence of the six legacy IDs previously marked for semantic refinement.
+
+### Exact score evidence
+
+Only `continuity` and `sustain` occur in the Li Bai score:
+
+- `sustain`: 12 occurrences, all at `systems[].characters[].symbolic_character.rhythm_token`, each with value `RHYTHM.SUSTAIN`. This supports a score-context-specific RHYTHM mapping, not a physical brush-hold or visual-persistence interpretation.
+- `continuity`: five occurrences. Four are line/system-level and paired with `symbolic_line.rhythm = RHYTHM.CONTINUE`, supporting a RHYTHM mapping for those four occurrences. The fifth is at `art_whole.notation_symbols`; the associated whole-work PERFORMANCE model describes controlled/fluid gesture, but does not disambiguate gesture continuity from visual/work continuity.
+
+The other four ambiguous IDs—`transition`, `echo`, `variation`, `release`—have zero occurrences in the active Li Bai v0.8.0 score. They remain unresolved pending evidence from other instances and review of their definitions.
+
+### Mapping and taxonomy updates
+
+- Changed `sustain` to a proposed `cwsr.rhythm.sustain` mapping, with a note that this interpretation is specific to the Li Bai score context.
+- Added `cwsr.rhythm.sustain` to `rhythm_taxonomy.json`.
+- Kept `continuity` at `needs_semantic_review`, but recorded two context-specific dispositions in the temporary worksheet:
+  - four line-level occurrences: proposed `cwsr.rhythm.continuity`;
+  - one whole-work occurrence: unresolved.
+- Added `cwsr.rhythm.continuity` to `rhythm_taxonomy.json`, marked `PROPOSED`.
+- Updated the audit report, architecture specification and taxonomy README with these findings.
+
+### Updated target counts
+
+| Domain | Concepts | Embedded symbols |
+|---|---:|---:|
+| WORK | 77 | 21 |
+| RHYTHM | 34 | 12 |
+| PERFORMANCE | 29 | 10 |
+| **Total** | **140** | **43** |
+
+The mapping worksheet status tally is now:
+- 42 proposed;
+- 12 move-out candidates;
+- 5 needing semantic review (including the unresolved whole-work continuity use);
+- 2 unresolved score-only IDs.
+
+### Validation performed
+
+Fetched and parsed all three taxonomy files, both schemas, the new notation manifest and the temporary mapping worksheet. Static checks confirmed all 140 concept IDs are unique, domain-qualified and syntactically valid; all concept domain fields match their containing taxonomy; no aliases are present; the forward-only score schema rejects the old ID form and duplicate stroke field; and the new manifest does not reference `symbols.json` or `visual_symbols`.
+
+The Python unit test `tests/test_cwsr_domain_taxonomies.py` is present but has not yet been executed in a local repository environment.
+
+### Key commits for this follow-up
+
+- Contextual `sustain` mapping: `6406c906851f1aed73391fd38ee6e4280ef2b321`
+- RHYTHM sustain concept: `3812b1ecdc2d60d3bc274e166939585f59deaa25`
+- Contextual `continuity` mapping: `f8d45ccd4273214ff1027ead4d1d05e33e8e8d51`
+- RHYTHM continuity concept: `69a85f02b75229d084271fd8758da7fadf165341`
+- Mapping snapshot and documentation updates: `6673b900f2717baeeab49e3edb865a4f68d834e5`, `a8f2396bdab5e9333cf687205fe339ba4c276fa7`, `f52a7270617d6491e496abb696fa3b9896c66697`, `9a75fc8055fecca6f7179e77f14ce2921c91c2e7`.
+
+No production score occurrence has been rewritten. All target concepts remain `PROPOSED`; old production taxonomy, symbol registry, score schema, score instances and runtime consumers remain unchanged. No backward-compatibility mechanism has been introduced. `master` remains untouched.
