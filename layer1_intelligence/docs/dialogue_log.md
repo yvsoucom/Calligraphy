@@ -3164,3 +3164,51 @@ Committed instances:
 - `layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/03_full_performance.json`
 
 The tests validate the v1.2.0 schema and semantic rules with explicit `allow_proposed=True`; they do not approve the still-PROPOSED taxonomy or claim that the synthetic performance descriptions are historical facts. All changes remain on `research/three-layer-agi`; `master` is untouched.
+
+
+## 2026-12-22 — General-purpose CWSR authoring composer (not poem-specific)
+
+**User's architectural correction:** Authoring code must be general. The user should provide text (for example, a poem), script and style; the authoring system should consult reusable Layer-1 knowledge and compose a notation instance, analogous to a musician composing a score from an idea and musical knowledge. The Li Bai examples are not the authoring system.
+
+### Code audit
+Inspected the active branch's authoring entry points, Li Bai v1.2.0 generator, legacy v1.0.0 authoring module, legacy Shu Dao authoring module, raw image extraction utilities, taxonomy loader, taxonomy manifests and v1.2.0 semantic validator.
+
+Findings:
+- `libai_jingyesi_v12_scenarios.py` hard-codes the poem, four-line structure, Kaishu profile, scenario titles, IDs, concept selections and annotation content. It has only an output-directory CLI argument. It is a useful v1.2.0 fixture generator, not a general authoring composer.
+- `cwsr_instance_authoring.py` is an archived v1.0.0 migration-candidate builder using the old `systems[].characters[]` input and v1.0.0 schema contract. It is not the active v1.2.0 authoring interface.
+- `score_authoring.py` is tied to the legacy Shu Dao reference format and output structure.
+- `raw_score_gen/raw_score_generate.py` and `rawscoregen.py` are preliminary image extraction/orchestration utilities, not a text/script/style/knowledge-driven composer.
+- `taxonomy_loader.py` is a reusable foundation for manifest-driven WORK/RHYTHM/PERFORMANCE taxonomy loading.
+- `score_semantic_validator.py` is a reusable v1.2.0 validation component; it validates a score but does not compose one.
+- Layer-1 knowledge records and script profiles exist, but no general retrieval/resolution pipeline currently connects user input to this knowledge and composes a v1.2.0 instance.
+
+### Agreed direction
+The general-purpose composer should accept:
+- arbitrary user text/work content, preserving line breaks and punctuation;
+- script selection (楷书、行书、草书、隶书、篆书 or supported alternatives);
+- optional style/calligrapher/school/exemplar as a distinct choice from script;
+- composition preferences (page/line layout, spacing, density, size, orientation);
+- optional rhythm and performance intentions;
+- source, evidence and uncertainty constraints.
+
+Pipeline:
+1. Parse text into stable work/page/line/character structure.
+2. Resolve script profile and optional style/exemplar independently.
+3. Retrieve applicable Layer-1 knowledge filtered by script, style, scope, evidence and review status.
+4. Compose the most detailed supported WORK notation, including ordered semantic stroke plans only where knowledge supports them.
+5. Add RHYTHM and PERFORMANCE only when requested or explicitly authored; they remain independent peer domains.
+6. Resolve canonical concept IDs through the manifest-loaded taxonomy and enforce domain/scope/status/version rules.
+7. Preserve epistemic status, source provenance, rights and unresolved gaps.
+8. Validate with CWSR v1.2.0 JSON Schema and semantic validator, report knowledge coverage/gaps, and serialize the canonical Layer-2 JSON.
+9. Render PDF/SVG as derived human-readable views; physical geometry/trajectory realization remains Layer 3.
+
+Missing knowledge must be exposed as unresolved or a review task, not silently guessed. Script selection must alter knowledge retrieval and applicable conventions, not merely metadata. Style and script must not be conflated.
+
+### Documentation updates
+- Added `layer1_intelligence/docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md` with the code audit, architecture, package separation proposal, acceptance criteria and migration policy.
+- Updated `layer1_intelligence/notation_authoring/README.md`: explicitly labels the Li Bai module as a regression fixture generator and states that the general-purpose composer is not implemented yet.
+
+### Implementation status
+This discussion records the architectural decision and audit only. It does **not** claim that the general-purpose composer has been implemented. The next milestone is to build a reusable CWSR v1.2.0 authoring pipeline and convert the three Li Bai scenarios into regression fixtures that run through that common engine.
+
+All documentation changes target `research/three-layer-agi`; `master` remains untouched.
