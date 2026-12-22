@@ -225,3 +225,33 @@ def classify_unresolved_gap(
     result["gap_status"] = states[reason]
     result["resolution_note"] = reason
     return result
+
+
+def load_reviewed_knowledge(knowledge_root: Any) -> list[dict[str, Any]]:
+    """Load explicitly reviewed knowledge records from the Layer-1 JSON corpus."""
+    from pathlib import Path
+    import json
+
+    root = Path(knowledge_root)
+    records: list[dict[str, Any]] = []
+    if not root.exists():
+        return records
+    for path in sorted(root.rglob("*.json")):
+        if path.name.endswith(".schema.json"):
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError):
+            continue
+        stack = [data]
+        while stack:
+            value = stack.pop()
+            if isinstance(value, dict):
+                if value.get("domain") and value.get("scope") and value.get("review_status") in {"reviewed", "verified"}:
+                    record = dict(value)
+                    record.setdefault("knowledge_id", str(path))
+                    records.append(record)
+                stack.extend(value.values())
+            elif isinstance(value, list):
+                stack.extend(value)
+    return records
