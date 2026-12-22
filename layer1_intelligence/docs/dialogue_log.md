@@ -2348,3 +2348,50 @@ The new directory organization should be treated as a taxonomy packaging and gov
 ### Status and boundaries
 
 This entry records the recommended architecture only. No taxonomy directories or registry files were moved, created, deleted or rewritten in this step. A repository audit is required before implementation to map existing taxonomy files, identify overlap/duplication, and produce a migration plan that preserves IDs and references. No schema, score instance, renderer, PDF or tests were changed. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Correction: Taxonomy-Owned Symbols and Review of Prior Decisions
+
+**Record type:** Architecture correction and precedence clarification  
+**Branch:** `research/three-layer-agi`
+
+### User correction
+
+The user pointed out that the prior Layer-2 design already established that a notation symbol appears only as an optional field embedded in its taxonomy concept record, not as a separate canonical file/resource. The user also asked that earlier dialogue decisions be reviewed before making architectural recommendations and that this correction be saved.
+
+### Prior-decision review and precedence
+
+The dialogue log was reviewed, including the 2026-12-22 entry **“Revise CWSR Taxonomy Architecture and Audit Legacy-ID Consumers”** and its follow-up implementation records.
+
+The project history contains an older design from 2026-12-10 that placed `taxonomy.json` and `symbols.json` side by side. That older arrangement was explicitly superseded by the later 2026-12-22 decision. The later decision is normative and must govern new recommendations and migration work.
+
+The established rule is:
+
+- CWSR is one notation system with three peer domain taxonomies: WORK, RHYTHM and PERFORMANCE.
+- Each taxonomy concept record owns its semantic definition and may contain an optional embedded `symbol` object.
+- There is **no separate canonical symbol registry**, no parallel domain symbol registries, and no separate `symbols/` directory or `symbols.json` dependency in the target architecture.
+- A score references the concept by its domain-qualified concept ID. Symbol/glyph rendering metadata is resolved from that concept's optional embedded `symbol` field.
+- The newer forward-only manifest removes standalone symbol-registry and duplicated `visual_symbols` dependencies.
+- Existing legacy files and consumers may still contain the old arrangement until the coordinated migration is completed; their current presence does not reverse the target architecture.
+
+### Correction to the immediately preceding taxonomy-directory proposal
+
+The previous response incorrectly listed `symbols/` as a separate Layer-2 resource and treated symbol definitions as independent from taxonomy concepts. That recommendation is withdrawn.
+
+The taxonomy hierarchy should be concept-centered and organized around the three domain files already established as targets:
+
+- `layer2_notation/notation_system/taxonomy/work_taxonomy.json`
+- `layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json`
+- `layer2_notation/notation_system/taxonomy/performance_taxonomy.json`
+
+Categories, subcategories, parent-child relationships, script-profile membership and concept definitions should be represented through the taxonomy's structured records and typed references. Do not create a directory for every category or subcategory merely to imitate a visual hierarchy. Additional subdirectories or split files should be considered only if a demonstrated scale/maintenance need justifies them and the taxonomy manifest/schema continues to define one unambiguous canonical concept set.
+
+The five scripts—楷書、行書、草書、隸書、篆書—remain WORK script profiles/categories, not peer notation domains. Shared WORK concepts remain reusable, with script-specific specialization expressed through explicit taxonomy relationships or profile fields. RHYTHM and PERFORMANCE remain peer domains.
+
+### Process rule for future architecture decisions
+
+Before recommending or implementing a change to Layer-2 taxonomy, inspect the relevant prior entries in `dialogue_log.md` and the current architecture specification. When historical decisions conflict, follow the latest explicit user-approved normative decision and record any supersession. Do not revive a superseded design merely because legacy files still exist.
+
+### Status and boundaries
+
+This entry corrects the immediately preceding recommendation and records the governing prior decision. No taxonomy JSON, directory, schema, manifest, score, renderer or test was changed in this correction. The existing legacy `symbols.json` and consumers remain subject to the already-planned coordinated forward-only migration; this entry does not claim that migration is complete. All work remains on `research/three-layer-agi`; `master` remains untouched.
