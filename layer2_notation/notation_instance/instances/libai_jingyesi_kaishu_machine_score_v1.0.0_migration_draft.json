@@ -35,12 +35,10 @@
       "page",
       "whole_work"
     ],
-    "legend_id": "cwsr_human_calligraphy_score",
-    "legend_version": "0.5.0",
     "principle": "Layer 2 uses traditional calligraphy concepts and qualitative symbols; geometry, grids, coordinates and machine paths are excluded.",
     "human_score_style": "symbol_first_music_score",
-    "symbolic_semantics": "All authored structure, rhythm and performance semantics should use stable symbol IDs; natural language remains evidence, metadata or explanatory annotation.",
-    "stroke_method_note": "GF 0023-2020 primary stroke-feature families and sequence codes are transcribed where source rows were located. Detailed subordinate/compound stroke variants, brush entry/exit, 提按, brush-tip method and ink effects remain unverified until separately checked.",
+    "symbolic_semantics": "Authored semantics use domain-qualified concept IDs from WORK, RHYTHM or PERFORMANCE taxonomies. Glyphs are optional concept-owned presentation metadata; natural language remains evidence, metadata or explanatory annotation.",
+    "stroke_method_note": "GF 0023-2020 primary stroke-feature families and sequence codes are transcribed where source rows were located. Detailed subordinate/compound stroke variants, brush entry/exit, 提按, brush-tip method and ink effects remain aspect-specific review items.",
     "taxonomy_versions": {
       "work": "0.1.0-draft",
       "rhythm": "0.1.0-draft",
@@ -72,8 +70,7 @@
     ],
     "editorial_timing_notice": "Tempo, accents, dynamics and emotional arc are editorial teaching choices, not historical performance facts.",
     "symbolic_score": true,
-    "symbol_legend": "layer2_notation/notation_system/legends/cwsr_calligraphy_symbol_legend_v0.5.json",
-    "stroke_method_note": "Stroke family, brush entry/exit, 提按, brush-tip method and ink effects use the attached legend. Per-stroke assignments remain unknown until reviewed against standard teaching knowledge and a selected Kaishu reference.",
+    "stroke_method_note": "Stroke family and sequence evidence are recorded in the stroke plan with source provenance. Detailed brush method and exemplar-specific realization are not inferred from stroke-family transcription.",
     "geometry_policy": "No geometry, coordinate, grid, or measured force fields are part of this Layer-2 score."
   },
   "layout": {
@@ -10346,7 +10343,6 @@
       "whole-page 章法 review",
       "human readability and performer review"
     ],
-    "symbol_legend_version": "0.5.0",
     "geometry_in_layer2": false,
     "grid_in_layer2": false,
     "stroke_event_assignments": "pending_reference_review",
@@ -10992,8 +10988,6 @@
     ]
   },
   "symbolic_score": {
-    "legend_id": "cwsr_human_calligraphy_score",
-    "legend_version": "0.5.0",
     "levels": [
       {
         "level": "stroke",
@@ -11025,8 +11019,7 @@
         "meaning": "materials, ink quality, artistic progression and final release",
         "status": "literary interpretation/editorial plan"
       }
-    ],
-    "legend_note": "Consult the complete legend JSON for every glyph's explanation and evidence class."
+    ]
   },
   "performance_hierarchy": {
     "canonical_levels": [
