@@ -395,3 +395,10 @@ A field-level inspection of the Li Bai v0.8.0 score found:
 - `transition`, `echo`, `variation` and `release` do not occur in this Li Bai score and remain unresolved pending review of other score instances and their semantic definitions.
 
 The RHYTHM draft now has 34 concepts (12 symbol-bearing); the three domain files total 140 concepts (43 symbol-bearing). All remain `PROPOSED`.
+
+ 
+### 12.9 Aspect-specific treatment of verification and unspecified states (2026-12-22)
+
+The 111 Li Bai `unverified` markers occur on distinct stroke records whose `verification_status` is already `primary_feature_transcribed` and whose source is `moe_gf0023_2020`. Do not replace this record-level status with a generic `unverified` value. The legacy marker may refer to an additional aspect, such as exemplar-specific realization; the exact aspect requires review. The forward-only score schema therefore allows `primary_feature_transcribed` and an optional `exemplar_realization_status` field, without asserting that this interpretation has been approved.
+
+All 16 Li Bai `unspecified` markers duplicate typed `unspecified` states already present on the gap's rhythm, performance, spacing and overall status fields. During migration, remove the redundant symbol occurrence but preserve those typed values.
