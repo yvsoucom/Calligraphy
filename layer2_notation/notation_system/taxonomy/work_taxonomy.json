@@ -1780,6 +1780,138 @@
       }
     },
     {
+      "id": "cwsr.work.stroke.axis_trace",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "笔画轴迹",
+        "en": "stroke_axis_trace"
+      },
+      "definition": {
+        "zh": "从可见墨迹形态中描述的笔画主轴或视觉中心轨迹；它是作品的几何描述，不代表毛笔锋实际行进轨迹。",
+        "en": "Geometric description of the apparent principal axis or visual center trace of the inked stroke. It is a work-level geometric descriptor, not a claim about the actual brush-tip trajectory."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR domain-separation design; visual geometry useful for reconstruction and rendering",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.contour_profile",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "笔画轮廓",
+        "en": "stroke_contour_profile"
+      },
+      "definition": {
+        "zh": "笔画墨迹边界的可观察形状、边缘分布及沿程变化；不能单独证明中锋或侧锋等笔锋运用方式。",
+        "en": "Observable shape of the inked stroke boundary, including edge distribution and changes along its length. It does not by itself establish center-tip or side-tip brush technique."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR domain-separation design; visible trace feature for brush orientation methods",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.start_appearance",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "起笔外观",
+        "en": "stroke_start_appearance"
+      },
+      "definition": {
+        "zh": "笔画起始处可观察的形态特征，如起始轮廓、尖圆、藏露感及其空间过渡；只描述可见结果，不断言产生它的具体笔法。",
+        "en": "Observable morphology at the beginning of a stroke, such as its initial contour, pointed or rounded appearance, and transition into the stroke. Describes the visible result, not the physical technique that caused it."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR domain-separation design; proposed observable counterpart for brush entry methods",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.terminal_appearance",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "收笔外观",
+        "en": "stroke_terminal_appearance"
+      },
+      "definition": {
+        "zh": "笔画末端可观察的形态特征，如末端轮廓、尖圆、收束及出锋或回锋可能形成的可见效果；不等同于具体收笔动作。",
+        "en": "Observable morphology at a stroke's terminal end, including contour, pointed or rounded form, and tapering or closure. It is not the same as the physical finishing action."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR domain-separation design; proposed observable counterpart for brush return and exit methods",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.turning_geometry",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "笔画转折形态",
+        "en": "stroke_turning_geometry"
+      },
+      "definition": {
+        "zh": "笔画转向或转折处可观察的几何形态，包括角度、圆方、曲率和轮廓连续性；不等同于转锋这一动作。",
+        "en": "Observable geometry at a stroke's change of direction, including angle, roundness or squareness, curvature, and contour continuity. It is not the same as the brush-turning action."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR domain-separation design; visible trace feature related to brush redirection",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.width_profile",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "笔画宽度变化",
+        "en": "stroke_width_profile"
+      },
+      "definition": {
+        "zh": "沿笔画路径可观察的宽度分布及其变化，包括渐宽、渐窄、局部粗细变化；不将宽度直接等同于实际压力。",
+        "en": "Observable width distribution along a stroke, including widening, narrowing, and local variation. Width is not treated as a direct measurement of applied pressure."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR domain-separation design; visible trace feature related to but not identical with pressure action",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
       "id": "cwsr.work.visual_flow",
       "domain": "WORK",
       "family": "visual_flow",
