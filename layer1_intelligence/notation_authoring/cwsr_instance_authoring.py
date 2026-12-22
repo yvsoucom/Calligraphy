@@ -30,7 +30,7 @@ DOMAIN_MANIFESTS = {
     "rhythm": "layer2_notation/notation_system/taxonomy/rhythm/manifest.json",
     "performance": "layer2_notation/notation_system/taxonomy/performance/manifest.json",
 }
-PUNCTUATION = re.compile(r"[\\s，。！？；：、,.!?;:·…—-]+")
+PUNCTUATION = re.compile(r"[\s，。！？；：、,.!?;:·…—-]+")
 
 
 def load_json(path: Path) -> dict[str, Any]:
