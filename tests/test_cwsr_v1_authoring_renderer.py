@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 
 from layer1_intelligence.notation_authoring.cwsr_instance_authoring import (
+    author_instance,
     load_json,
     validate_score_instance,
 )
@@ -62,6 +63,20 @@ class CWSRV1AuthoringRendererTests(unittest.TestCase):
         damaged["systems"][0]["characters"][0]["notation_symbols"] = ["accent"]
         with self.assertRaisesRegex(ValueError, "schema validation failed|Unknown CWSR concept ID"):
             validate_score_instance(damaged)
+
+
+    def test_authoring_handoff_preserves_authored_and_unresolved_content(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "validated-score.json"
+            report = author_instance(CANDIDATE, output)
+            self.assertTrue(output.is_file())
+            self.assertEqual(report["status"], "VALIDATED_STRUCTURALLY_NOT_HUMAN_APPROVED")
+            written = load_json(output)
+            self.assertEqual(written, self.score)
+            self.assertEqual(
+                written["migration_review"]["review_gate"],
+                self.score["migration_review"]["review_gate"],
+            )
 
     def test_v1_pdf_is_generated_from_the_validated_machine_instance(self):
         try:
