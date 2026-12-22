@@ -1,0 +1,548 @@
+{
+  "migration_map_id": "cwsr.legacy_id_migration",
+  "version": "0.1.0-draft",
+  "status": "TEMPORARY_REVIEW_WORKSHEET_NOT_FOR_RUNTIME",
+  "created_on": "2026-12-22",
+  "branch": "research/three-layer-agi",
+  "source_registry": {
+    "path": "layer2_notation/notation_system/taxonomy/symbols.json",
+    "version": "0.4.0",
+    "entry_count": 59
+  },
+  "score_snapshot": {
+    "path": "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.8.0.json",
+    "score_version": "0.8.0",
+    "declared_symbol_registry_version": "0.3.3",
+    "notation_symbols_occurrences": 580,
+    "distinct_ids": 20,
+    "unregistered_ids": [
+      "sequence_cross_checked",
+      "stroke_subtype_pending"
+    ]
+  },
+  "policy": {
+    "backward_compatibility": false,
+    "legacy_aliases": false,
+    "runtime_resolver": false,
+    "old_ids_must_be_replaced": true,
+    "temporary_file_only": true,
+    "delete_after_verified_migration": true
+  },
+  "field_definitions": {
+    "legacy_id": "Original identifier found in the v0.4.0 registry or a score instance.",
+    "candidate_new_id": "Proposed canonical ID only; not approved for production until reviewed.",
+    "mapping_status": "proposed, move_out_candidate, needs_semantic_review or unresolved.",
+    "score_occurrences_in_libai_v0_8": "Occurrence count in the inspected Li Bai v0.8.0 score; zero means not used in that score, not unused repository-wide."
+  },
+  "entries": [
+    {
+      "legacy_id": "accent",
+      "candidate_new_id": "cwsr.rhythm.accent",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 8,
+      "rationale": "Temporal emphasis; retain separate from visual focus."
+    },
+    {
+      "legacy_id": "beat",
+      "candidate_new_id": "cwsr.rhythm.beat",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Temporal beat/boundary."
+    },
+    {
+      "legacy_id": "short_pause",
+      "candidate_new_id": "cwsr.rhythm.short_pause",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 8,
+      "rationale": "Brief temporal pause."
+    },
+    {
+      "legacy_id": "long_pause",
+      "candidate_new_id": "cwsr.rhythm.long_pause",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Candidate only after narrowing to a temporal hold, not structural separation."
+    },
+    {
+      "legacy_id": "lift",
+      "candidate_new_id": "cwsr.performance.lift",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Brush/tool action or intended gesture."
+    },
+    {
+      "legacy_id": "press",
+      "candidate_new_id": "cwsr.performance.press",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Pressure intention; not calibrated force."
+    },
+    {
+      "legacy_id": "accelerate",
+      "candidate_new_id": "cwsr.rhythm.accelerate",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Temporal rate change, not geometric acceleration."
+    },
+    {
+      "legacy_id": "decelerate",
+      "candidate_new_id": "cwsr.rhythm.decelerate",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Temporal rate change."
+    },
+    {
+      "legacy_id": "focus",
+      "candidate_new_id": "cwsr.performance.focus",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Candidate for expressive performance emphasis; narrow definition."
+    },
+    {
+      "legacy_id": "line_boundary",
+      "candidate_new_id": "cwsr.work.line_boundary",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Editorial/authored segmentation; not proof of historical lineation."
+    },
+    {
+      "legacy_id": "section_boundary",
+      "candidate_new_id": "cwsr.work.section_boundary",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 1,
+      "rationale": "Authored work segmentation."
+    },
+    {
+      "legacy_id": "center_axis",
+      "candidate_new_id": "cwsr.work.center_axis",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Spatial/compositional relation."
+    },
+    {
+      "legacy_id": "balance",
+      "candidate_new_id": "cwsr.work.balance",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Perceived compositional balance."
+    },
+    {
+      "legacy_id": "proportion",
+      "candidate_new_id": "cwsr.work.proportion",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Relative proportion among work units."
+    },
+    {
+      "legacy_id": "white_space",
+      "candidate_new_id": "cwsr.work.white_space",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Observable negative-space organization."
+    },
+    {
+      "legacy_id": "density",
+      "candidate_new_id": "cwsr.work.density",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Visual density/openness, not temporal event density."
+    },
+    {
+      "legacy_id": "alignment",
+      "candidate_new_id": "cwsr.work.alignment",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Spatial/layout relation."
+    },
+    {
+      "legacy_id": "contrast",
+      "candidate_new_id": "cwsr.work.contrast",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Compositional comparison."
+    },
+    {
+      "legacy_id": "cluster",
+      "candidate_new_id": "cwsr.work.cluster",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Compositional grouping, not syntax container."
+    },
+    {
+      "legacy_id": "spread",
+      "candidate_new_id": "cwsr.work.spread",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Spatial expansion."
+    },
+    {
+      "legacy_id": "compress",
+      "candidate_new_id": "cwsr.work.compress",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Spatial compression."
+    },
+    {
+      "legacy_id": "visual_flow",
+      "candidate_new_id": "cwsr.work.visual_flow",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 4,
+      "rationale": "Visual reading path, not physical brush trajectory."
+    },
+    {
+      "legacy_id": "cadence",
+      "candidate_new_id": "cwsr.rhythm.cadence",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 3,
+      "rationale": "Temporal/phrase-like closure."
+    },
+    {
+      "legacy_id": "suspension",
+      "candidate_new_id": "cwsr.rhythm.suspension",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Temporal suspension/held expectation."
+    },
+    {
+      "legacy_id": "brush_turn",
+      "candidate_new_id": "cwsr.performance.brush_turn",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Brush redirection action."
+    },
+    {
+      "legacy_id": "brush_gesture",
+      "candidate_new_id": "cwsr.performance.brush_gesture",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Gesture/movement intention, not geometry."
+    },
+    {
+      "legacy_id": "ink_wet",
+      "candidate_new_id": "cwsr.work.ink_appearance.wet",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Provisional WORK-side visible appearance only; physical wetness/material handling is a distinct PERFORMANCE concept."
+    },
+    {
+      "legacy_id": "ink_dry",
+      "candidate_new_id": "cwsr.work.ink_appearance.dry",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Provisional WORK-side visible appearance only; do not infer material handling from appearance."
+    },
+    {
+      "legacy_id": "ink_flying_white",
+      "candidate_new_id": "cwsr.work.ink_appearance.flying_white",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Provisional visible trace feature; any physical cause belongs to a separately evidenced PERFORMANCE concept."
+    },
+    {
+      "legacy_id": "expression_peak",
+      "candidate_new_id": "cwsr.performance.expression_peak",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Expressive performance emphasis; distinguish a purely compositional focal point."
+    },
+    {
+      "legacy_id": "components",
+      "candidate_new_id": "cwsr.work.character.components",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 8,
+      "rationale": "Character component structure."
+    },
+    {
+      "legacy_id": "left_right",
+      "candidate_new_id": "cwsr.work.character.structure.left_right",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 5,
+      "rationale": "Left-right character structure."
+    },
+    {
+      "legacy_id": "top_bottom",
+      "candidate_new_id": "cwsr.work.character.structure.top_bottom",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 7,
+      "rationale": "Top-bottom character structure."
+    },
+    {
+      "legacy_id": "single_component",
+      "candidate_new_id": "cwsr.work.character.structure.single_component",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 4,
+      "rationale": "Single-component character structure."
+    },
+    {
+      "legacy_id": "semi_surrounding",
+      "candidate_new_id": "cwsr.work.character.structure.semi_surrounding",
+      "candidate_domain": "WORK",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 1,
+      "rationale": "Semi-surrounding character structure."
+    },
+    {
+      "legacy_id": "tempo_mark",
+      "candidate_new_id": "cwsr.rhythm.tempo_mark",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Retain BPM semantics only when explicitly declared; CWSR time is not universally musical BPM."
+    },
+    {
+      "legacy_id": "dynamic_p",
+      "candidate_new_id": "cwsr.performance.dynamic_p",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 12,
+      "rationale": "Qualitative authored/observed dynamic level; not measured sound volume or brush force."
+    },
+    {
+      "legacy_id": "dynamic_mp",
+      "candidate_new_id": "cwsr.performance.dynamic_mp",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 6,
+      "rationale": "Qualitative dynamic level."
+    },
+    {
+      "legacy_id": "dynamic_mf",
+      "candidate_new_id": "cwsr.performance.dynamic_mf",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 6,
+      "rationale": "Qualitative dynamic level."
+    },
+    {
+      "legacy_id": "dynamic_f",
+      "candidate_new_id": "cwsr.performance.dynamic_f",
+      "candidate_domain": "PERFORMANCE",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Qualitative dynamic level."
+    },
+    {
+      "legacy_id": "beat_count",
+      "candidate_new_id": "cwsr.rhythm.beat_count",
+      "candidate_domain": "RHYTHM",
+      "mapping_status": "proposed",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Define count/ratio semantics and units before release."
+    },
+    {
+      "legacy_id": "group_open",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "score_hierarchy.group/container structure",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Syntax/container delimiter, not a domain concept."
+    },
+    {
+      "legacy_id": "group_close",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "score_hierarchy.group/container structure",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Syntax/container delimiter, not a domain concept."
+    },
+    {
+      "legacy_id": "page_open",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "work.pages[] hierarchy",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Page is a typed work node."
+    },
+    {
+      "legacy_id": "page_close",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "work.pages[] hierarchy",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Page is a typed work node."
+    },
+    {
+      "legacy_id": "character_open",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "work.characters[] hierarchy",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Character occurrence is a typed work node."
+    },
+    {
+      "legacy_id": "character_close",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "work.characters[] hierarchy",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Character occurrence is a typed work node."
+    },
+    {
+      "legacy_id": "stroke_event",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "event_type: stroke plus event_id",
+      "score_occurrences_in_libai_v0_8": 195,
+      "rationale": "Event kind/occurrence identity, not a reusable symbol."
+    },
+    {
+      "legacy_id": "unspecified",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "typed epistemic/status field: unspecified",
+      "score_occurrences_in_libai_v0_8": 16,
+      "rationale": "Must remain distinct from unknown and absent."
+    },
+    {
+      "legacy_id": "unknown",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "typed epistemic/status field: unknown",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Must remain distinct from unspecified and unverified."
+    },
+    {
+      "legacy_id": "unverified",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "typed verification/provenance status",
+      "score_occurrences_in_libai_v0_8": 111,
+      "rationale": "Present claim with incomplete verification."
+    },
+    {
+      "legacy_id": "line_open",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "work.lines[] hierarchy",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Line is a typed work node."
+    },
+    {
+      "legacy_id": "line_close",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "move_out_candidate",
+      "target_representation": "work.lines[] hierarchy",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Line is a typed work node."
+    },
+    {
+      "legacy_id": "continuity",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "needs_semantic_review",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Could mean WORK continuity or PERFORMANCE continuity; split/narrow."
+    },
+    {
+      "legacy_id": "sustain",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "needs_semantic_review",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Specify whether temporal duration, brush/gesture maintenance or visual state is intended."
+    },
+    {
+      "legacy_id": "transition",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "needs_semantic_review",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Distinguish WORK structural transition, RHYTHM temporal transition and PERFORMANCE brush turn."
+    },
+    {
+      "legacy_id": "echo",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "needs_semantic_review",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Separate visual/compositional echo from repeated or imitative gesture."
+    },
+    {
+      "legacy_id": "variation",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "needs_semantic_review",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Separate work-form variation from rhythm/tempo variation."
+    },
+    {
+      "legacy_id": "release",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "needs_semantic_review",
+      "score_occurrences_in_libai_v0_8": 0,
+      "rationale": "Separate RHYTHM resolution/release from PERFORMANCE physical release; do not conflate with lift."
+    },
+    {
+      "legacy_id": "sequence_cross_checked",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "unresolved",
+      "score_occurrences_in_libai_v0_8": 84,
+      "target_representation_candidate": "typed sequence-order validation result with method, status and provenance",
+      "rationale": "Not present in the 59-entry registry. Inspect all 84 exact occurrences and surrounding fields before replacing; do not assume it is a symbol."
+    },
+    {
+      "legacy_id": "stroke_subtype_pending",
+      "candidate_new_id": null,
+      "candidate_domain": null,
+      "mapping_status": "unresolved",
+      "score_occurrences_in_libai_v0_8": 84,
+      "target_representation_candidate": "typed stroke-subtype classification state with known subtype kept separate",
+      "rationale": "Not present in the 59-entry registry. Inspect all 84 exact occurrences and surrounding fields before replacing; do not assume it is a symbol."
+    }
+  ],
+  "cleanup_gate": [
+    "All affected score instances migrated with no occurrence loss.",
+    "All schemas, authoring code, renderers, validators, tests, examples, manifests and documentation use canonical IDs or typed non-symbol fields.",
+    "No production consumer loads this worksheet or accepts old IDs.",
+    "All validation and rendering checks pass.",
+    "Delete this worksheet in a separate cleanup commit; Git history retains the audit record."
+  ]
+}
