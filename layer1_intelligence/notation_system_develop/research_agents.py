@@ -6,7 +6,9 @@ from dataclasses import dataclass, field
 from typing import List, Protocol
 from .research_models import NotationChangeProposal, SourceRecord
 from .research_workflow import JsonlResearchStore, discover_sources, record_evidence
-from .claim_knowledge import ClaimLevelKnowledgeAgent, ClaimReviewQueue
+from .claim_knowledge import (
+    AgentClaimReviewAgent, ClaimLevelKnowledgeAgent, ClaimReviewQueue,
+)
 
 
 class ReasoningBackend(Protocol):
@@ -49,10 +51,11 @@ class EvidenceSynthesizer:
 
 class NotationResearchAgent:
     def __init__(self, providers, reader, store=None, synthesizer=None,
-                 claim_review_queue=None):
+                 claim_review_queue=None, claim_review_agent=None):
         self.providers=list(providers); self.reader=reader; self.store=store
         self.synthesizer=synthesizer or EvidenceSynthesizer()
         self.claim_review_queue=claim_review_queue
+        self.claim_review_agent=claim_review_agent
     def run(self, question, read_limit=8):
         plan=ResearchPlanner().plan(question)
         report=ResearchReport(question=question)
@@ -91,6 +94,14 @@ class NotationResearchAgent:
                 )
         if self.claim_review_queue is not None and report.claims:
             self.claim_review_queue.submit(report.claims)
+            if self.claim_review_agent is not None:
+                for claim in report.claims:
+                    decision = self.claim_review_agent.review(claim)
+                    self.claim_review_queue.review(
+                        claim, decision["decision"], decision["reviewer"],
+                        decision["rationale"], review_method=decision["review_method"],
+                        source_assessments=decision["source_assessments"],
+                    )
         return report
 
 
