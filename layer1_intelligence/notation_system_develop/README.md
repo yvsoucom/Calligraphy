@@ -37,7 +37,7 @@ from layer1_intelligence.notation_system_develop import discover_sources
 from layer1_intelligence.notation_system_develop.source_adapters import LocalCatalogSearch
 
 provider = LocalCatalogSearch(
-    "layer1_intelligence/knowledge/script_reference_catalog.json"
+    "layer1_intelligence/knowledge/catalogs/script_reference_catalog.json"
 )
 sources = discover_sources("Wang Xizhi running script", [provider])
 for source in sources:

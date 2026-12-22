@@ -97,7 +97,7 @@ Earlier draft files for this work have been removed from the active Layer-2 tree
 
 ## Script-specific reference catalog
 
-Initial institutional reference sources for 楷書、行書、草書、隸書、篆書 are catalogued in `layer1_intelligence/knowledge/script_reference_catalog.json`. The catalog identifies exemplar works and the scope each source can support. It is a research index, not yet a validated character/stroke library: each character form and stroke sequence must still be transcribed and checked against the selected exemplar.
+Initial institutional reference sources for 楷書、行書、草書、隸書、篆書 are catalogued in `layer1_intelligence/knowledge/catalogs/script_reference_catalog.json`. The catalog identifies exemplar works and the scope each source can support. It is a research index, not yet a validated character/stroke library: each character form and stroke sequence must still be transcribed and checked against the selected exemplar.
 
 ## Quick start: generate performance variants
 

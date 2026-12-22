@@ -41,7 +41,7 @@ class AgentRequest:
     target_path: str = ""
     replacement_text: str = ""
     use_web: bool = False
-    catalog_path: str = "layer1_intelligence/knowledge/script_reference_catalog.json"
+    catalog_path: str = "layer1_intelligence/knowledge/catalogs/script_reference_catalog.json"
     repository_root: str = "."
     read_limit: int = 5
     evidence_store: str = "layer1_intelligence/notation_system_develop/research_data/evidence.jsonl"

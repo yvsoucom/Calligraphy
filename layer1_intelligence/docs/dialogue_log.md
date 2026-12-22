@@ -3633,3 +3633,31 @@ The user approved implementing automatic discovery of official institutional rec
 - The verifier adapter's tests use a mocked HTTP transport; no live model API call was made.
 - No institution has yet been verified or registered. A live pilot still requires runtime model credentials and live search configuration.
 - All work remains on `research/three-layer-agi`; `master` remains the untouched baseline.
+
+
+## 2026-12-23 — Layer-1 directory consolidation, phase 1
+
+**User request:** Execute the Layer-1 directory audit recommendations and save this discussion.
+
+### Scope and safeguards
+- Work is confined to `research/three-layer-agi`; `master` remains the untouched baseline.
+- This is a staged migration. Move only the shared script-reference catalogue in this phase; preserve legacy code and avoid deleting or relocating runtime modules until all consumers and tests have been checked.
+- The Layer-1 human-readable score renderers remain in `notation_authoring/rendering/`. They compile human-readable notation from canonical Layer-2 instances; actual brushwork realization remains a Layer-3 responsibility.
+
+### Phase 1 change
+- Moved `layer1_intelligence/knowledge/script_reference_catalog.json` to `layer1_intelligence/knowledge/catalogs/script_reference_catalog.json`.
+- Updated the notation-system CLI default, `AgentRequest.catalog_path`, the notation-system README example, and the root README to use the canonical catalogue path.
+- The catalogue content and its evidence/rights qualifications are unchanged.
+
+### Remaining consolidation work
+1. Audit and consolidate generic knowledge records and schemas from `notation_system_develop/knowledge/` and `notation_authoring/knowledge_records/` into canonical Layer-1 knowledge locations, preserving domain-specific source corpus material under `knowledge/sources/calligraphy/`.
+2. Move curricula and feedback-schema ownership to `learning/curricula/` and `learning/feedback/` only after every import, CLI command, test, workflow and documentation path is updated.
+3. Review `agents/gen_score_agent.py` for Layer-3 performance/realization ownership; migrate only with compatibility handling for active `cwsr.py` consumers.
+4. Keep `notation_authoring/score_json/` and legacy raw-score extraction tools until caller migration and regression coverage are complete.
+5. Split symbolic notation design from score presentation/rendering responsibilities; do not move `score_symbolic/` wholesale.
+6. Retain reference assets pending explicit provenance and reuse-rights verification.
+
+### Validation status
+- The current phase updates the catalogue path and documentation as a single Git tree/commit.
+- Runtime tests and CI have not yet been run for this phase; no validation result is claimed here.
+- No directory or substantive source file has been deleted.
