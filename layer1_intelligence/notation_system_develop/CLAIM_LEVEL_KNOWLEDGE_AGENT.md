@@ -128,3 +128,20 @@ The claim agent is wired into `NotationResearchAgent` and exposed through `Notat
 - Preserve conflicting interpretations and uncertainty.
 - Unknown remains unknown; no unsupported claim is generated when no reasoning backend is configured.
 - Record rights and license separately from factual reliability. Access does not imply permission to redistribute source images or full text.
+
+
+## Reusable Trusted Source Registry
+
+The reusable source identity registry is implemented in `trusted_source_registry.py`. It is separate from claim-specific `SourceTrustAssessment` records:
+
+- A registry profile records a stable source key, display identity, source category, explicitly verified official URLs/domains, expertise, bounded authority scopes, verification evidence, an independence group, identity-verification state, verification date, next review date and profile version.
+- Profiles are stored as append-only JSONL events. A changed profile must use a higher version; prior versions remain available through the history API.
+- Resolution matches only an explicitly registered official host or exact official URL. It does not infer trust from a domain suffix, search ranking, fame or institutional-sounding name. Ambiguous matches are not treated as verified.
+- Profiles can be provisional, verified or retired. A verified profile becomes stale after its review-due date and must be reverified before it can support the high-trust identity gate.
+- The registry establishes identity and documented institutional/expert context. The autonomous reviewer must still determine whether the source's actual authority scope, evidence and content support the specific claim. An institution's general reputation never grants blanket authority.
+- When a registry is configured, a high-trust assessment can pass the deterministic identity gate only when the cited source resolves to a current verified registry profile. Two independent medium-trust source groups remain an alternative, subject to the reviewer checking genuine independence and claim-specific relevance.
+- Registry trust does not imply copyright permission. Reuse rights and licensing remain separate metadata and decisions.
+
+The default registry path used by `NotationSystemAgent` is `layer1_intelligence/notation_system_develop/research_data/trusted_sources.jsonl`. The registry is empty until profiles are explicitly verified and recorded; no institutions or experts are pre-certified by name.
+
+Tests are present in `tests/test_trusted_source_registry.py` for official-domain resolution, stale profiles, append-only version history, high-trust review integration and the unregistered-source gate. They have not yet been executed in this environment.
