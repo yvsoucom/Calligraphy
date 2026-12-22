@@ -133,3 +133,10 @@ python -m layer1_intelligence.notation_system_develop.cli agent \
 ```
 
 For code review, provide `--target-path`; for a patch draft, also provide `--replacement-file`. Patch output is a diff for human review only. The agent does not write source files, accept notation proposals, or claim tests passed. All workflows return an execution plan and review-required status.
+
+
+## Claim-level knowledge extraction and review
+
+See [CLAIM_LEVEL_KNOWLEDGE_AGENT.md](CLAIM_LEVEL_KNOWLEDGE_AGENT.md) for the claim model and lifecycle. The initial implementation is in `claim_knowledge.py`: extracted claims are pending by default, must carry exact source quotations and locators, and can enter the accepted Layer-1 corpus only after an explicit human acceptance decision. WORK, RHYTHM and PERFORMANCE are peer domains. Claim classes distinguish direct observations, scholarly interpretations and pedagogical principles.
+
+The current claim/review primitives are implemented, but the full orchestration path is not yet wired into `NotationResearchAgent`/`NotationSystemAgent`; document readers also need richer page/paragraph locators. Tests have been added but are not reported as executed or passing.
