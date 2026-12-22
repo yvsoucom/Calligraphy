@@ -977,6 +977,74 @@
         "review_required": true
       },
       "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.stroke.phase_timing",
+      "domain": "RHYTHM",
+      "family": "stroke_timing",
+      "name": {
+        "zh": "笔画阶段时序",
+        "en": "Stroke phase timing"
+      },
+      "definition": {
+        "zh": "描述一笔内部起始、行进与收束等阶段的时间分配、边界及相互关系；阶段仅用于时间描述，不规定具体笔法。",
+        "en": "Temporal allocation, boundaries and relations among entry, travel and finishing phases within a stroke; phases describe timing and do not prescribe brush technique."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.stroke.action_transition_timing",
+      "domain": "RHYTHM",
+      "family": "stroke_timing",
+      "name": {
+        "zh": "动作转换时序",
+        "en": "Action transition timing"
+      },
+      "definition": {
+        "zh": "描述同一笔画或相邻动作之间转换的时间位置、间隔、衔接或停顿；不定义转换所执行的身体或毛笔动作。",
+        "en": "Timing, interval, continuity or pause at transitions within a stroke or between adjacent actions; does not define the embodied or brush action being performed."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.rhythm.stroke.temporal_rate_profile",
+      "domain": "RHYTHM",
+      "family": "stroke_timing",
+      "name": {
+        "zh": "笔画时间速率曲线",
+        "en": "Stroke temporal rate profile"
+      },
+      "definition": {
+        "zh": "描述笔画执行过程中的时间速率变化及其分布；不等同于几何曲率、笔画宽度或施加压力。",
+        "en": "Temporal rate variation and its distribution during stroke execution; distinct from geometric curvature, stroke width and applied pressure."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
     }
   ],
   "governance": {
