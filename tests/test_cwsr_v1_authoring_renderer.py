@@ -24,7 +24,7 @@ CANDIDATE = (
     ROOT / "layer2_notation/notation_instance/instances/"
     "libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json"
 )
-SCHEMA = ROOT / "layer2_notation/notation_system/schemas/cwsr-score-v1.0.0.schema.json"
+SCHEMA = ROOT / "layer2_notation/notation_system/schemas/legacy/cwsr-score-v1.0.0.schema.json"
 
 
 class CWSRV1AuthoringRendererTests(unittest.TestCase):
