@@ -13,16 +13,18 @@
   },
   "metadata": {
     "title": "李白《静夜思》— Quiet studio",
-    "language": "zh-Hans",
     "script_profile": "kaishu",
-    "description": "Synthetic authored scenario fixture. Sequence-first writing in a private studio, with minimal rhythm and performance notation. It is a notation example, not a historical record of Li Bai's calligraphy or a reconstruction of a specific performance."
+    "description": "Synthetic authored scenario fixture. Sequence-first writing in a private studio, with minimal rhythm and performance notation. It is a notation example, not a historical record of Li Bai's calligraphy or a reconstruction of a specific performance.",
+    "language": "zh-Hans"
   },
   "work": {
     "work_id": "work-jingyesi",
     "title": "静夜思",
     "text": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
     "information": {
-      "description": "Poem by 李白. The instance preserves the common simplified-character text variant and four-verse grouping."
+      "epistemic_status": "authored",
+      "notes": "Poem by 李白. The fixture preserves the common simplified-character text variant and four-verse grouping.",
+      "attributes": {}
     },
     "pages": [
       {
@@ -37,27 +39,47 @@
               {
                 "character_id": "line-1-char-1",
                 "character_index": 1,
-                "glyph": "床"
+                "glyph": "床",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-1-char-2",
                 "character_index": 2,
-                "glyph": "前"
+                "glyph": "前",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-1-char-3",
                 "character_index": 3,
-                "glyph": "明"
+                "glyph": "明",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-1-char-4",
                 "character_index": 4,
-                "glyph": "月"
+                "glyph": "月",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-1-char-5",
                 "character_index": 5,
-                "glyph": "光"
+                "glyph": "光",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               }
             ]
           },
@@ -69,27 +91,47 @@
               {
                 "character_id": "line-2-char-1",
                 "character_index": 1,
-                "glyph": "疑"
+                "glyph": "疑",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-2-char-2",
                 "character_index": 2,
-                "glyph": "是"
+                "glyph": "是",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-2-char-3",
                 "character_index": 3,
-                "glyph": "地"
+                "glyph": "地",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-2-char-4",
                 "character_index": 4,
-                "glyph": "上"
+                "glyph": "上",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-2-char-5",
                 "character_index": 5,
-                "glyph": "霜"
+                "glyph": "霜",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               }
             ]
           },
@@ -101,27 +143,47 @@
               {
                 "character_id": "line-3-char-1",
                 "character_index": 1,
-                "glyph": "举"
+                "glyph": "举",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-3-char-2",
                 "character_index": 2,
-                "glyph": "头"
+                "glyph": "头",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-3-char-3",
                 "character_index": 3,
-                "glyph": "望"
+                "glyph": "望",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-3-char-4",
                 "character_index": 4,
-                "glyph": "明"
+                "glyph": "明",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-3-char-5",
                 "character_index": 5,
-                "glyph": "月"
+                "glyph": "月",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               }
             ]
           },
@@ -133,27 +195,47 @@
               {
                 "character_id": "line-4-char-1",
                 "character_index": 1,
-                "glyph": "低"
+                "glyph": "低",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-4-char-2",
                 "character_index": 2,
-                "glyph": "头"
+                "glyph": "头",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-4-char-3",
                 "character_index": 3,
-                "glyph": "思"
+                "glyph": "思",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-4-char-4",
                 "character_index": 4,
-                "glyph": "故"
+                "glyph": "故",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               },
               {
                 "character_id": "line-4-char-5",
                 "character_index": 5,
-                "glyph": "乡"
+                "glyph": "乡",
+                "information": {
+                  "epistemic_status": "authored",
+                  "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                }
               }
             ]
           }
@@ -198,10 +280,16 @@
   },
   "provenance": [
     {
+      "provenance_id": "prov-user-authored-text",
+      "epistemic_status": "authored",
+      "source": "user-supplied authoring request",
+      "description": "Text and selected authoring constraints supplied explicitly for this score."
+    },
+    {
       "provenance_id": "prov-synthetic-authoring",
       "epistemic_status": "authored",
-      "source": "CWSR v1.2.0 Li Bai scenario authoring fixture",
-      "description": "Scenario-specific authored notation; not an observation or historical performance source."
+      "source": "CWSR Li Bai scenario fixture authoring",
+      "description": "Scenario-specific rhythm and performance annotations are authored for this illustrative fixture; they are not historical observations."
     }
   ]
 }
