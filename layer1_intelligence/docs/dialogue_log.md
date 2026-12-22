@@ -1821,3 +1821,46 @@ The user clarified that 藏锋、露锋、中锋、侧锋、回锋、出锋、�
 - Layer 3 uses WORK as a visual target/constraint and PERFORMANCE as a process description or candidate generation strategy. Both are useful for procedural simulation; WORK alone can still describe or reconstruct an image when process evidence is absent.
 
 Added six PROPOSED stroke-level concepts to `work_taxonomy.json`, and documented the domain distinction and limitations in the taxonomy README and three-domain architecture document. The six additions require expert/source review; no existing PERFORMANCE concept was moved or duplicated. This clarification does not modify the Li Bai migration candidate or any production score.
+
+
+## 2026-12-22 — WORK Sufficiency for Static Calligraphy Rendering
+
+**Record type:** Task-scoped architecture clarification; implementation review pending  
+**Branch:** `research/three-layer-agi`
+
+### User question
+If a notation score is used to simulate calligraphy into a static image, are RHYTHM and PERFORMANCE unnecessary, with all taxonomy concepts needed for that task contained in WORK?
+
+### Agreed architectural clarification
+**For static calligraphy image reconstruction/rendering, WORK is the sufficient and authoritative notation domain.** RHYTHM and PERFORMANCE are not prerequisites for this task.
+
+The distinction is task-scoped:
+- **WORK** describes the authored visual work and all observable/static properties needed to reconstruct its appearance.
+- **RHYTHM** describes temporal organization and is needed only when timing, duration, pauses, cadence or temporal behavior are part of the requested output or analysis.
+- **PERFORMANCE** describes embodied actions and the artistic event/process. It is useful for performance documentation, process reconstruction, movement analysis, animation or procedural generation strategies, but is not required when the score already specifies the desired static visual result.
+
+### WORK completeness requirement for static rendering
+The WORK taxonomy and score representation must cover all information the static renderer actually needs, including as applicable:
+- work/page/line/character/stroke hierarchy, content, identity and ordering;
+- component structure and stroke sequence;
+- spatial placement, proportions, orientation, spacing, alignment and composition;
+- visible stroke start and terminal appearance;
+- stroke contour, width variation, turning geometry and apparent axis/center trace;
+- ink/mark appearance and other observable visual properties that materially affect the target image;
+- explicit geometry or sufficient constraints/resolution for Layer 3 to generate the final raster/vector realization.
+
+The list is a completeness checklist, not a claim that every property must be a separate taxonomy concept. Some may be score fields, structured geometry, constraints or linked reference data. The governing test is whether WORK contains enough information to produce the intended static image without requiring undocumented temporal or physical-action assumptions.
+
+### Brush-method distinction
+Terms such as 藏锋、露锋、中锋、侧锋、回锋、出锋、提按 and 转锋 describe physical brush methods/actions when used procedurally. Their visible consequences—such as start/terminal shape, contour, width profile and turning geometry—belong to WORK as observable result properties. A method label alone does not uniquely determine pixels; static rendering should use the WORK-side visual specification rather than infer an unrecorded PERFORMANCE action.
+
+### Implications for the three-domain architecture
+The three domains remain valid as a general CWSR architecture, but they are not all required for every task. A static-rendering profile may use WORK alone. A time-based or performance-aware task can additionally reference RHYTHM and/or PERFORMANCE. This is modular composition, not a requirement that every score populate all three domains.
+
+### Boundaries and next validation
+- This is a task-specific architecture clarification, not a decision to delete RHYTHM or PERFORMANCE from CWSR.
+- It does not yet certify that the current WORK taxonomy or Li Bai score contains every field/constraint needed for faithful static rendering.
+- Next, audit the WORK taxonomy, score schema and Layer-3 renderer against an explicit static-rendering requirements checklist; identify missing visual properties and distinguish taxonomy concepts from score data/geometry.
+- Do not add temporal or physical-action fields to a static score merely to make it appear complete.
+- No taxonomy, score instance, schema, renderer, tests or runtime files were changed by this discussion-only record.
+- All updates target `research/three-layer-agi`; `master` remains untouched.
