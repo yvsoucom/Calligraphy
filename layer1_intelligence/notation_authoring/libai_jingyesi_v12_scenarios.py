@@ -1,0 +1,365 @@
+"""Author three Li Bai 静夜思 scenarios as CWSR v1.2.0 score instances.
+
+The three scores share one exact 20-character poem structure. Scenario-specific
+rhythm and performance annotations are authored at their proper score scopes.
+No stroke geometry, trajectories, or undocumented brush actions are inferred.
+"""
+from __future__ import annotations
+
+import argparse
+import copy
+import json
+from pathlib import Path
+from typing import Any
+
+from layer2_notation.notation_system.validation.taxonomy_loader import (
+    load_all_domain_taxonomies,
+    load_taxonomy_manifest,
+)
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_OUTPUT_DIR = (
+    REPO_ROOT / "layer2_notation" / "notation_instance" / "instances"
+    / "libai_jingyesi_v1.2.0_scenarios"
+)
+POEM_LINES = ("床前明月光", "疑是地上霜", "举头望明月", "低头思故乡")
+POEM_TEXT = "床前明月光，疑是地上霜。举头望明月，低头思故乡。"
+
+# Canonical taxonomy IDs are resolved against the loaded manifests at build time.
+RHYTHM_IDS = {
+    "macro_tempo_arc": "cwsr.rhythm.whole_work.rhythm.macro_tempo_arc",
+    "tension_arc": "cwsr.rhythm.whole_work.rhythm.tension_arc",
+    "line_pause_grouping": "cwsr.rhythm.line.rhythm.pause_grouping",
+    "line_tempo_curve": "cwsr.rhythm.line.rhythm.tempo_curve",
+    "character_pulse": "cwsr.rhythm.character.rhythm.intra_character_pulse",
+    "character_pause_release": "cwsr.rhythm.character.rhythm.pause_and_release",
+    "cadence": "cwsr.rhythm.cadence",
+}
+PERFORMANCE_IDS = {
+    "work_expression": "cwsr.performance.whole_work.performance.work_wide_expression",
+    "line_gesture": "cwsr.performance.line.performance.continuous_gesture",
+    "character_gesture": "cwsr.performance.character.performance.brush_gesture",
+}
+
+
+def _taxonomy_pins() -> dict[str, Any]:
+    manifest = load_taxonomy_manifest()
+    domains = load_all_domain_taxonomies()
+    return {
+        "taxonomy_manifest_version": manifest["taxonomy_manifest_version"],
+        "domains": {
+            name: domains[name]["taxonomy_version"]
+            for name in ("WORK", "RHYTHM", "PERFORMANCE")
+        },
+    }
+
+
+def _character_id(line_index: int, char_index: int) -> str:
+    return f"line-{line_index}-char-{char_index}"
+
+
+def _base_score(score_id: str, scenario_title: str, scenario_description: str) -> dict[str, Any]:
+    pages = [{
+        "page_id": "page-1",
+        "page_index": 1,
+        "lines": [
+            {
+                "line_id": f"line-{line_index}",
+                "line_index": line_index,
+                "text": line_text,
+                "characters": [
+                    {
+                        "character_id": _character_id(line_index, char_index),
+                        "character_index": char_index,
+                        "glyph": glyph,
+                    }
+                    for char_index, glyph in enumerate(line_text, start=1)
+                ],
+            }
+            for line_index, line_text in enumerate(POEM_LINES, start=1)
+        ],
+    }]
+    return {
+        "schema_id": "cwsr.calligraphy_score",
+        "schema_version": "1.2.0",
+        "score_id": score_id,
+        "score_version": "1.2.0-draft",
+        "taxonomy_versions": _taxonomy_pins(),
+        "metadata": {
+            "title": f"李白《静夜思》— {scenario_title}",
+            "language": "zh-Hans",
+            "script_profile": "kaishu",
+            "description": (
+                f"Synthetic authored scenario fixture. {scenario_description} "
+                "It is a notation example, not a historical record of Li Bai's "
+                "calligraphy or a reconstruction of a specific performance."
+            ),
+        },
+        "work": {
+            "work_id": "work-jingyesi",
+            "title": "静夜思",
+            "text": POEM_TEXT,
+            "information": {
+                "description": "Poem by 李白. The instance preserves the common simplified-character text variant and four-verse grouping."
+            },
+            "pages": pages,
+        },
+        "provenance": [{
+            "provenance_id": "prov-synthetic-authoring",
+            "epistemic_status": "authored",
+            "source": "CWSR v1.2.0 Li Bai scenario authoring fixture",
+            "description": "Scenario-specific authored notation; not an observation or historical performance source.",
+        }],
+    }
+
+
+def _annotation(annotation_id: str, concept_id: str, value: Any, notes: str) -> dict[str, Any]:
+    return {
+        "annotation_id": annotation_id,
+        "concept_id": concept_id,
+        "value": value,
+        "notes": notes,
+        "provenance_refs": ["prov-synthetic-authoring"],
+    }
+
+
+def _event(
+    event_id: str,
+    concept_id: str,
+    sequence_index: int,
+    target_ids: list[str],
+    notes: str,
+    *,
+    normative_status: str = "optional",
+) -> dict[str, Any]:
+    return {
+        "event_id": event_id,
+        "concept_id": concept_id,
+        "actor_id": "calligrapher",
+        "target_ids": target_ids,
+        "sequence_index": sequence_index,
+        "epistemic_status": "authored",
+        "normative_status": normative_status,
+        "notes": notes,
+        "provenance_refs": ["prov-synthetic-authoring"],
+    }
+
+
+def _require_concepts(score: dict[str, Any]) -> None:
+    taxonomy = load_all_domain_taxonomies()
+    index = {
+        concept["id"]: (domain, concept)
+        for domain, payload in taxonomy.items()
+        for concept in payload["concepts"]
+    }
+    for concept_id in RHYTHM_IDS.values():
+        if concept_id not in index or index[concept_id][0] != "RHYTHM":
+            raise ValueError(f"Required RHYTHM concept is absent: {concept_id}")
+    for concept_id in PERFORMANCE_IDS.values():
+        if concept_id not in index or index[concept_id][0] != "PERFORMANCE":
+            raise ValueError(f"Required PERFORMANCE concept is absent: {concept_id}")
+
+
+def build_quiet_studio() -> dict[str, Any]:
+    """Sequence-first studio score with deliberately sparse annotations."""
+    score = _base_score(
+        "libai-jingyesi-quiet-studio-v1.2.0",
+        "Quiet studio",
+        "Sequence-first writing in a private studio, with minimal rhythm and performance notation.",
+    )
+    score["work"]["rhythm"] = {
+        "annotations": [
+            _annotation(
+                "quiet-rhythm-continuity",
+                "cwsr.rhythm.continuity",
+                {"mode": "qualitative", "scope": "whole_work"},
+                "A single continuous poem sequence; no measured or prescribed clock time.",
+            )
+        ]
+    }
+    score["work"]["performance"] = {
+        "events": [
+            _event(
+                "quiet-writing-session",
+                PERFORMANCE_IDS["work_expression"],
+                1,
+                ["work-jingyesi"],
+                "Quiet individual writing session; no audience, ceremony, posture, or brush technique is assumed.",
+            )
+        ]
+    }
+    return score
+
+
+def build_rhythm_authored() -> dict[str, Any]:
+    """Relative rhythm score; no absolute clock or compulsory BPM is imposed."""
+    score = _base_score(
+        "libai-jingyesi-rhythm-authored-v1.2.0",
+        "Rhythm-authored",
+        "Relative durations, grouping, accents, pauses, and cadence are explicitly authored without a compulsory clock.",
+    )
+    work = score["work"]
+    work["rhythm"] = {
+        "annotations": [
+            _annotation(
+                "poem-tempo-arc",
+                RHYTHM_IDS["macro_tempo_arc"],
+                {"relative_profile": ["measured", "slightly_suspended", "renewed", "settled"], "clock_required": False},
+                "An authored relative pacing arc across the four lines; labels are interpretive notation, not measured timing.",
+            ),
+            _annotation(
+                "poem-cadence",
+                RHYTHM_IDS["cadence"],
+                {"closure": "settled", "relative_duration": 1.25, "unit": "relative_unit"},
+                "Relative closing weight; no seconds, BPM, or absolute start time is specified.",
+            ),
+        ]
+    }
+    for line_index, line in enumerate(work["pages"][0]["lines"], start=1):
+        line["rhythm"] = {
+            "annotations": [
+                _annotation(
+                    f"line-{line_index}-grouping",
+                    RHYTHM_IDS["line_pause_grouping"],
+                    {"group": "verse", "relative_duration": [1, 1, 1, 1]},
+                    "The five characters remain in their authored verse order; relative values are illustrative.",
+                ),
+                _annotation(
+                    f"line-{line_index}-tempo",
+                    RHYTHM_IDS["line_tempo_curve"],
+                    {"profile": "authored_qualitative", "clock_required": False},
+                    "Qualitative pacing contour only; not a claim about a historical recitation or performance.",
+                ),
+            ]
+        }
+    # Mark only selected occurrences as authored accents/pauses, not as fixed universal rules.
+    for line_index, char_index, label in (
+        (2, 1, "opening emphasis"),
+        (2, 5, "line-ending suspension"),
+        (3, 3, "lifted phrase emphasis"),
+        (4, 5, "final settling"),
+    ):
+        character = work["pages"][0]["lines"][line_index - 1]["characters"][char_index - 1]
+        character["rhythm"] = {
+            "annotations": [
+                _annotation(
+                    f"accent-{line_index}-{char_index}",
+                    RHYTHM_IDS["character_pulse"],
+                    {"accent": label, "relative_duration": 1.0, "unit": "relative_unit"},
+                    "An authored relative accent; this is not a measured duration or stroke-level instruction.",
+                )
+            ]
+        }
+    work["performance"] = {
+        "events": [
+            _event(
+                "rhythm-score-authorship",
+                PERFORMANCE_IDS["work_expression"],
+                1,
+                ["work-jingyesi"],
+                "This scenario specifies temporal notation only; physical execution remains unspecified.",
+            )
+        ]
+    }
+    return score
+
+
+def build_full_performance() -> dict[str, Any]:
+    """Full event score: preparation, movement, brush handling, writing, optional presentation."""
+    score = _base_score(
+        "libai-jingyesi-full-performance-v1.2.0",
+        "Full performance",
+        "A complete illustrative performance event sequence with optional preparation, embodied movement, brush handling, writing, and presentation.",
+    )
+    work = score["work"]
+    work["performance"] = {
+        "events": [
+            _event(
+                "performance-preparation",
+                PERFORMANCE_IDS["work_expression"],
+                1,
+                ["work-jingyesi"],
+                "Optional preparation and arrangement of the writing space and materials; exact ritual or procedure is not prescribed.",
+            ),
+            _event(
+                "performance-body-movement",
+                PERFORMANCE_IDS["line_gesture"],
+                2,
+                ["line-1", "line-2", "line-3", "line-4"],
+                "Optional embodied repositioning and coordinated movement during the writing session; no trajectory or measured kinematics is asserted.",
+            ),
+            _event(
+                "performance-brush-handling",
+                PERFORMANCE_IDS["character_gesture"],
+                3,
+                [_character_id(1, 1), _character_id(1, 2)],
+                "Brush handling is represented as a semantic performance intention; grip, force, orientation, and exact technique remain unspecified.",
+            ),
+            _event(
+                "performance-writing",
+                PERFORMANCE_IDS["line_gesture"],
+                4,
+                ["line-1", "line-2", "line-3", "line-4"],
+                "Writing proceeds through the four authored lines in order. This event does not encode stroke geometry or trajectories.",
+            ),
+            _event(
+                "performance-review",
+                PERFORMANCE_IDS["work_expression"],
+                5,
+                ["work-jingyesi"],
+                "Optional completion and review of the written work.",
+            ),
+            _event(
+                "performance-presentation",
+                PERFORMANCE_IDS["work_expression"],
+                6,
+                ["work-jingyesi"],
+                "Optional audience-facing presentation; no audience, music, ceremony, or public setting is assumed.",
+            ),
+        ]
+    }
+    work["rhythm"] = {
+        "annotations": [
+            _annotation(
+                "performance-sequence-rhythm",
+                RHYTHM_IDS["macro_tempo_arc"],
+                {"sequence": "preparation_to_writing_to_optional_presentation", "clock_required": False},
+                "Ordinal event sequence only; event order does not imply elapsed time.",
+            )
+        ]
+    }
+    return score
+
+
+def build_three_scenarios() -> dict[str, dict[str, Any]]:
+    """Return all three v1.2.0 instances after checking taxonomy IDs."""
+    scenarios = {
+        "01_quiet_studio.json": build_quiet_studio(),
+        "02_rhythm_authored.json": build_rhythm_authored(),
+        "03_full_performance.json": build_full_performance(),
+    }
+    for score in scenarios.values():
+        _require_concepts(score)
+    return scenarios
+
+
+def write_three_scenarios(output_dir: Path = DEFAULT_OUTPUT_DIR) -> list[Path]:
+    output_dir.mkdir(parents=True, exist_ok=True)
+    written = []
+    for filename, score in build_three_scenarios().items():
+        path = output_dir / filename
+        path.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        written.append(path)
+    return written
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate three Li Bai 静夜思 CWSR v1.2.0 scenarios.")
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
+    args = parser.parse_args()
+    for path in write_three_scenarios(args.output_dir):
+        print(path)
+
+
+if __name__ == "__main__":
+    main()
