@@ -3309,3 +3309,8 @@ All changes target `research/three-layer-agi`. `master` remains untouched. No ar
 The workflow audit found that `.github/workflows/layer1-tests.yml` still invoked the archived v1.0.0 validator at its former package path. Updated it to call `layer1_intelligence.notation_authoring.legacy.cwsr_instance_authoring`. Also added explicit discovery of `layer1_intelligence/notation_authoring/tests` so the new general-composer tests are included in CI rather than being missed by the root `tests/` discovery command.
 
 The archival commit triggered workflow run #1004 before this workflow-path correction; that run's result should not be used as the final verification for the corrected workflow. The workflow update commit is `43b6c978bfcc2eaefb326eb99c51e5678a5d5217`; a new run was not yet visible when checked.
+
+
+### Post-move path correction
+
+The archive move changed the package depth for three scripts that calculate the repository root from `__file__`. Updated `legacy/cwsr_instance_authoring.py`, `legacy/score_authoring.py`, and `legacy/score_symbol.py` from `parents[2]` to `parents[3]` so their schema, source and output paths still resolve from the repository root. This is a path-only adjustment required by the move.
