@@ -1897,3 +1897,33 @@ For example, a stroke may have a WORK description of its visible shape, a RHYTHM
 - No taxonomy, schema, score instance, renderer, tests or runtime files were changed by this discussion-only record.
 - A future schema audit should confirm that shared scope references can be expressed without duplicating the canonical work hierarchy.
 - All updates target `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Expand WORK, RHYTHM and PERFORMANCE Taxonomies for Brush-Method Correspondence
+
+**Record type:** Taxonomy expansion based on an agreed cross-domain mapping  
+**Branch:** `research/three-layer-agi`
+
+### Accepted mapping
+
+| Brush method | PERFORMANCE meaning | WORK-visible counterpart |
+|---|---|---|
+| 藏锋、露锋 | Entry method | 起笔外观 |
+| 中锋、侧锋 | Brush orientation | 笔画轮廓、笔画轴迹 |
+| 回锋、出锋 | Finishing method | 收笔外观 |
+| 提按 | Pressure action | 笔画宽度变化 |
+| 转锋 | Brush turning action | 笔画转折形态 |
+
+The mapping is accepted as a semantic correspondence, not an identity or deterministic causal rule. WORK describes the visible artifact; PERFORMANCE describes the embodied method/action; RHYTHM describes the temporal organization of the action or stroke. A static trace does not, by itself, prove which physical method produced it.
+
+### Taxonomy changes
+
+- **WORK:** retained the existing six proposed visual-result concepts (start appearance, terminal appearance, contour profile, width profile, turning geometry and axis trace); added `cwsr.work.stroke.path_geometry` and `cwsr.work.stroke.edge_character` to describe visible path geometry and observable edge qualities.
+- **PERFORMANCE:** added `cwsr.performance.brush.entry_method` and `cwsr.performance.brush.finishing_method`; refined the existing brush-orientation and pressure-intention concepts to cover stroke-level as well as character-level scope; clarified `cwsr.performance.brush_turn` as an embodied/action concept whose visible result belongs to WORK.
+- **RHYTHM:** added `cwsr.rhythm.stroke.phase_timing`, `cwsr.rhythm.stroke.action_transition_timing` and `cwsr.rhythm.stroke.temporal_rate_profile`. These describe timing, transitions and temporal rate only; they do not encode brush technique, geometry or pressure magnitude.
+
+All additions remain `PROPOSED` and require expert/source review. Shared scope levels remain canonical and shared across domains; no duplicated work hierarchy was introduced. RHYTHM and PERFORMANCE annotations remain optional. The expansion does not make either domain a prerequisite for static WORK-only rendering.
+
+### Scope and validation boundary
+
+Only the three draft taxonomy JSON files and this dialogue record are changed. No score instance, schema, notation manifest, renderer, runtime consumer or test was changed. No schema/unit tests or renderer integration tests were run as part of this update. The updated taxonomy JSON documents were serialized successfully by the GitHub-side edit workflow, but formal JSON Schema validation remains pending. `master` remains untouched.
