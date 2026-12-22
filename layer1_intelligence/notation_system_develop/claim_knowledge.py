@@ -144,6 +144,8 @@ class SourceTrustAssessment:
     verification_basis: str
     independence_group: str = ""
     verified_identity: bool = False
+    registry_profile_version: Optional[int] = None
+    registry_status: str = "not_configured"
 
     def validate(self) -> None:
         if self.category not in SOURCE_CATEGORIES:
