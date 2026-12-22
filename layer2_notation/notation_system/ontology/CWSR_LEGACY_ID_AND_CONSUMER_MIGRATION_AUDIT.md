@@ -195,3 +195,17 @@ Inspected every Li Bai v0.8.0 occurrence of the six IDs previously marked for se
 - `transition`, `echo`, `variation` and `release` have zero occurrences in the active Li Bai v0.8.0 score. Their legacy definitions remain semantically overloaded across domains; no new canonical concepts were forced.
 
 Updated RHYTHM taxonomy count: 34 concepts, 12 symbol-bearing. Updated three-domain total: 140 concepts, 43 symbol-bearing. All are still `PROPOSED`; no production score was rewritten.
+
+ 
+## 12. Context review of `unverified` and `unspecified`
+
+A further field-level inspection of the 111 Li Bai `unverified` markers found that all 111 are on distinct canonical stroke records with:
+- `verification_status = "primary_feature_transcribed"`;
+- `source_reference.source_id = "moe_gf0023_2020"`;
+- `stroke_variant = null`.
+
+Thus the old `unverified` marker must not overwrite the record-level `verification_status`. It appears to describe an additional unverified aspect (potentially exemplar-specific calligraphic realization), but that aspect still requires domain confirmation. The temporary worksheet now marks `unverified` as `needs_semantic_review` and records the exact context. The v1.0.0 schema now permits `primary_feature_transcribed` as a record-level status and provides an optional typed `exemplar_realization_status` field; this is a schema capability, not an assertion that every one of the 111 records has that exact unresolved aspect.
+
+All 16 Li Bai `unspecified` markers occur on `gap_after` records where rhythm, performance, spacing and gap status are already explicitly typed as `unspecified`. The old symbol is redundant in those contexts and should be removed during migration while retaining all typed status values.
+
+Updated temporary mapping status tally: 42 proposed, 11 move-out candidates, 6 needing semantic review, 2 unresolved.
