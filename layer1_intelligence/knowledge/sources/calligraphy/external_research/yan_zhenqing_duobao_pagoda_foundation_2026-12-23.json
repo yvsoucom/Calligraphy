@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0.0",
+  "research_id": "yan_zhenqing_duobao_pagoda_foundation_2026-12-23",
+  "title": "External source review for Yan Zhenqing's Duobao Pagoda Stele and general CWSR principles",
+  "research_date": "2026-12-23",
+  "reviewer": "Layer-1 assisted source review; independent scholarly review pending",
+  "review_policy": "Claims are paraphrased from inspected institutional or university pages. Reviewed means source inspected and claim scoped; it does not mean independently verified. Search snippets are not used as evidence.",
+  "sources": [
+    {
+      "source_id": "smithsonian_duobao_pagoda_f1976_26",
+      "url": "https://asia-archive.si.edu/object/F1976.26/",
+      "title": "The Duobao Pagoda Stele in standard script",
+      "publisher": "Smithsonian National Museum of Asian Art, Freer Gallery of Art",
+      "locator": "Collection record: Maker, Historical period, Medium, Accession Number, Type, Provenance",
+      "source_type": "museum_collection_record",
+      "accessed_date": "2026-12-23"
+    },
+    {
+      "source_id": "met_chinese_calligraphy_delbanco_2008",
+      "url": "https://www.metmuseum.org/essays/chinese-calligraphy",
+      "title": "Chinese Calligraphy",
+      "publisher": "The Metropolitan Museum of Art; Dawn Delbanco",
+      "locator": "Brushes and the Five Scripts; essay dated April 1, 2008",
+      "source_type": "museum_art_history_essay",
+      "publication_date": "2008-04-01",
+      "accessed_date": "2026-12-23"
+    },
+    {
+      "source_id": "columbia_asia_for_educators_calligraphy_technique",
+      "url": "https://afe.easia.columbia.edu/special/china_1000bce_calligraphy.htm",
+      "title": "Chinese Calligraphy: Introduction and Technique",
+      "publisher": "Columbia University, Asia for Educators",
+      "locator": "Introduction; B. Technique; C. Practice Makes Perfect",
+      "source_type": "university_educational_resource",
+      "accessed_date": "2026-12-23"
+    },
+    {
+      "source_id": "npm_ming_duobao_pagoda_rubbing_33063",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/33063?dep=P",
+      "title": "明拓唐顏真卿多寶塔墨拓本 冊",
+      "publisher": "National Palace Museum, Taipei",
+      "locator": "Collection record, inscription transcription and usage terms",
+      "source_type": "museum_collection_record_and_digitized_text",
+      "accessed_date": "2026-12-23"
+    }
+  ],
+  "evidence_records": [
+    {
+      "knowledge_id": "ext-work-duobao-smithsonian-f1976-26",
+      "domain": "WORK",
+      "scope": "whole_artwork",
+      "coverage_level": "task_evidence",
+      "coverage_complete": false,
+      "applies_to": [
+        "work-duobao-pagoda-stele"
+      ],
+      "review_status": "reviewed",
+      "verification_status": "source_supported_not_independently_verified",
+      "claim": "The Smithsonian identifies the work as Yan Zhenqing's Duobao Pagoda Stele in standard script; its inscription is dated 752, while the museum object is a 20th-century ink-on-paper rubbing, accession F1976.26.",
+      "source_ids": [
+        "smithsonian_duobao_pagoda_f1976_26"
+      ],
+      "evidence_kind": "institutional_object_metadata",
+      "limitations": "The museum record describes a later rubbing of the inscription, not the Tang original or an autograph sheet. It does not document the historical brush execution."
+    },
+    {
+      "knowledge_id": "ext-work-duobao-npm-ming-witness-33063",
+      "domain": "WORK",
+      "scope": "whole_artwork",
+      "coverage_level": "task_evidence",
+      "coverage_complete": false,
+      "applies_to": [
+        "work-duobao-pagoda-stele"
+      ],
+      "review_status": "reviewed",
+      "verification_status": "source_supported_not_independently_verified",
+      "claim": "The National Palace Museum separately catalogues a Ming-dynasty ink rubbing of Yan Zhenqing's Duobao Pagoda inscription and provides a transcription of the inscription with its dated colophon.",
+      "source_ids": [
+        "npm_ming_duobao_pagoda_rubbing_33063"
+      ],
+      "evidence_kind": "institutional_object_metadata_and_transcription",
+      "limitations": "This is a distinct source witness from the Smithsonian's 20th-century rubbing. Do not conflate the two objects or assume identical image content."
+    },
+    {
+      "knowledge_id": "ext-work-kaishu-articulated-balanced-form-met",
+      "domain": "WORK",
+      "scope": "cross_scope",
+      "coverage_level": "framework_only",
+      "review_status": "reviewed",
+      "verification_status": "single_authoritative_overview_reviewed",
+      "claim": "The Met's art-history overview characterizes kaishu as a script with clearly articulated strokes formed through complex brush movements and integrated into a dynamically balanced whole.",
+      "source_ids": [
+        "met_chinese_calligraphy_delbanco_2008"
+      ],
+      "evidence_kind": "art_history_framework",
+      "limitations": "A general script description. It is not a measured layout analysis or a character-by-character transcription of the Duobao Pagoda rubbing."
+    },
+    {
+      "knowledge_id": "ext-rhythm-calligraphy-flow-and-tempo-met",
+      "domain": "RHYTHM",
+      "scope": "cross_scope",
+      "coverage_level": "framework_only",
+      "review_status": "reviewed",
+      "verification_status": "single_authoritative_overview_reviewed",
+      "claim": "The Met overview connects stroke order with balance, proportion, uninterrupted flow and rhythm, and describes speed and pressure as variables that alter brush effects.",
+      "source_ids": [
+        "met_chinese_calligraphy_delbanco_2008"
+      ],
+      "evidence_kind": "art_history_framework",
+      "limitations": "The source provides qualitative interpretation, not measured durations, tempo values, pause locations or timing for a particular historical work."
+    },
+    {
+      "knowledge_id": "ext-performance-brush-gesture-pressure-met",
+      "domain": "PERFORMANCE",
+      "scope": "cross_scope",
+      "coverage_level": "framework_only",
+      "review_status": "reviewed",
+      "verification_status": "single_authoritative_overview_reviewed",
+      "claim": "The Met overview describes the flexible brush, tip-versus-side use, speed, pressure and bodily gesture as important variables in calligraphic expression.",
+      "source_ids": [
+        "met_chinese_calligraphy_delbanco_2008"
+      ],
+      "evidence_kind": "art_history_framework",
+      "limitations": "This supports general performance vocabulary only. It does not establish Yan Zhenqing's actual pressure, angle, speed or gesture for any individual stroke."
+    },
+    {
+      "knowledge_id": "ext-performance-brush-technique-columbia-pedagogy",
+      "domain": "PERFORMANCE",
+      "scope": "cross_scope",
+      "coverage_level": "framework_only",
+      "review_status": "reviewed",
+      "verification_status": "pedagogical_reference_reviewed",
+      "claim": "Columbia's introductory teaching material demonstrates how pressure, lifting, speed, continuous movement, arm movement and brush orientation affect basic brush marks.",
+      "source_ids": [
+        "columbia_asia_for_educators_calligraphy_technique"
+      ],
+      "evidence_kind": "pedagogical_technique_reference",
+      "limitations": "Instructional exercises are not historical evidence about Tang-dynasty performance and must not be used to infer an individual calligrapher's undocumented gestures."
+    }
+  ],
+  "promotion_policy": "These records provide scoped research context. Framework-only records must not satisfy exact task coverage. Work-specific object records apply only to the identified whole-work node. Character-level stroke order, geometry, timing and historical gesture still require specific evidence or must remain unknown. Partial task evidence does not close an analysis gap; a domain/scope task is complete only after an explicit coverage_complete=true review decision.",
+  "rights_policy": "No image or long source text is copied into this record. Asset reuse remains subject to the exact source's media-specific rights and attribution terms."
+}
