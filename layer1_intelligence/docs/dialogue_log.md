@@ -3138,3 +3138,11 @@ Remediation committed:
 - Caoshu, Lishu and Zhuanshu tests compare report totals with the actual JSON source collections; Xingshu tests do the same for strokes/components and retain the 12-character study check.
 
 No archived schema was restored to the active schema directory, and no taxonomy data was altered merely to satisfy stale test expectations. A fresh full-suite CI run is required to verify the remediation; the previous full-suite run remains recorded as failed.
+
+
+### Second full-suite finding and remediation
+The second full run executed 119 tests and reduced the failures to one failure and one error:
+- Kaishu's v1.1 component registry contains both the older `name/evidence-string/status` record format and an expanded `glyph/label/evidence-list/exemplar_observation_status` format. The validator had only accepted the older shape. It now validates both explicit shapes, requiring a display identity, role, script, decomposition status, evidence, and review status while leaving source records unchanged. The Kaishu test derives the component count from the loaded registry instead of the obsolete value 67.
+- The Xingshu test now imports its `CHARACTERS` catalogue constant before comparing reported counts with source data.
+
+No taxonomy entries were rewritten or discarded. A fresh CI run is required to verify the remaining fixes.
