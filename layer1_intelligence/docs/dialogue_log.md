@@ -1927,3 +1927,55 @@ All additions remain `PROPOSED` and require expert/source review. Shared scope l
 ### Scope and validation boundary
 
 Only the three draft taxonomy JSON files and this dialogue record are changed. No score instance, schema, notation manifest, renderer, runtime consumer or test was changed. No schema/unit tests or renderer integration tests were run as part of this update. The updated taxonomy JSON documents were serialized successfully by the GitHub-side edit workflow, but formal JSON Schema validation remains pending. `master` remains untouched.
+
+
+## 2026-12-22 — Research-led expansion of the WORK taxonomy
+
+**Record type:** Web-supported taxonomy design and WORK-domain expansion  
+**Branch:** `research/three-layer-agi`
+
+### Why WORK needs broader coverage
+
+The existing WORK taxonomy had 85 concepts, but it did not expose a sufficiently explicit classification layer for stroke families, compound-stroke composition, component identity and roles, script allographs, or script-dependent changes in stroke/component realization. Existing script-specific registries already contain valuable candidate data; the central WORK taxonomy should define shared semantic categories without duplicating every concrete script-specific glyph.
+
+### Web research reviewed
+
+1. Taiwan Ministry of Education, **Basic Rules of Stroke Order** (2025): documents 17 rules, including ordering among strokes and components, enclosure sequencing, and center/side component order. This supports explicit modeling of component order and structural relations, but is not itself a complete calligraphy taxonomy. URL: https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1
+2. Motalová and Matoušková, **An Application of the Menzerath–Altmann Law to Contemporary Written Chinese** (Palacký University Olomouc, 2014): discusses basic and compound stroke classification and the traditional eight-stroke presentation through 永. It also notes that stroke-classification approaches and terminology vary. URL: https://kol.upol.cz/fileadmin/userdata/FF/katedry/kol/publikace/publ_qfwfq/WrittenChinese_final.pdf
+3. Asian Art Museum, **An Introduction to Chinese Calligraphy**: distinguishes the five basic scripts and notes that character forms can vary in stroke count and script realization. URL: https://education.asianart.org/resources/an-introduction-to-chinese-calligraphy/
+4. Metropolitan Museum of Art, **Chinese Calligraphy**: describes the historical development of seal, clerical, running, cursive and standard scripts, including abbreviation and linking in running/cursive forms and articulated strokes in standard script. URL: https://www.metmuseum.org/de/essays/chinese-calligraphy
+5. Smithsonian National Museum of Asian Art, **Understanding Chinese Characters**: discusses historical script differences, running-script condensation/linking, cursive abbreviation, and the distinctive forms of the major scripts. URL: https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/lesson-plans/understanding-chinese-characters/
+6. Cheng & Tsui, **Integrated Chinese 1 — Basic Character Structures**: supplies common structural patterns while explicitly warning that the list is not exhaustive. URL: https://www.cheng-tsui.com/sites/default/files/ic_1_tb_simplified4th_edition.pdf
+
+### Design decisions
+
+- Add shared stroke-family concepts for 点、横、竖、撇、捺、提、折、钩 and 复合笔画. These are broad cross-script families, not exhaustive per-script stroke dictionaries.
+- Model compound stroke segment order separately from the order of independent strokes in a character.
+- Add distinct WORK concepts for visible inked connection, implied connection, separated strokes, abbreviation, merged forms and script-specific stroke variants.
+- Add component concepts for graphic unit, subcomponent, positional allograph, historical allograph, semantic role, phonetic role, dictionary radical role, position, order and script-conventional reduction.
+- Add character-structure concepts for nested composition, repeated components, multi-component layouts, directional enclosures and inter-component spacing.
+- Add script-form concepts for script allographs, historical forms and model/school-specific variants.
+- Keep semantic/phonetic roles and dictionary-radical indexing distinct: they are orthographic knowledge annotations, not facts that can always be inferred from a picture alone.
+- Keep component identity separate from concrete glyph form. The same component may have positional, historical or script-specific allographs.
+- Do not copy Kaishu stroke or component inventories to the other scripts. Each script's candidate forms require independent evidence and exemplar annotation.
+
+### Existing per-script catalogue audit
+
+- Kaishu: 32 candidate stroke types and 67 candidate components.
+- Xingshu: 12 stroke-realization topics and 12 component candidates.
+- Caoshu: 12 stroke-realization topics and 12 component candidates.
+- Lishu: 12 stroke-realization topics and 12 component candidates.
+- Zhuanshu: 12 stroke-realization topics and 12 component candidates.
+
+The four 12-topic stroke registries are realization-topic catalogues, not complete stroke-type dictionaries. All candidate component inventories and script realizations remain subject to direct exemplar annotation and practitioner review; counts do not imply completeness or validation.
+
+### Files changed
+
+- `layer2_notation/notation_system/taxonomy/work_taxonomy.json`: expanded central WORK vocabulary and refined WORK scope descriptions to remove PERFORMANCE-owned brush entry and RHYTHM-owned character rhythm from the WORK scope summary.
+- `layer2_notation/notation_system/taxonomy/sources.json`: added the Taiwan Ministry of Education, Palacký University Olomouc study, and Cheng & Tsui structural reference.
+- `layer2_notation/notation_system/taxonomy/README.md`: documented the expanded stroke/component/script architecture and per-script inventory boundaries.
+- `layer1_intelligence/docs/dialogue_log.md`: this research and decision record.
+
+### Validation boundary
+
+New concepts remain PROPOSED and require expert/practitioner review and source/exemplar checks. No per-script registry, score instance, schema, notation manifest, renderer or runtime consumer was changed. This update does not claim that the WORK taxonomy is complete or that the existing per-script candidate inventories are validated. JSON parsing and formal schema validation are to be checked after the repository updates. No Python tests or renderer integration tests were run. `master` remains untouched.
