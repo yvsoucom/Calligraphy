@@ -24,6 +24,7 @@ from .trusted_source_registry import TrustedSourceRegistry
 from .trusted_source_discovery import (
     ProfileProposalQueue, TrustedSourceDiscoveryAgent,
 )
+from .openai_compatible_source_verifier import OpenAICompatibleTrustedSourceVerifier
 from .source_adapters import BraveWebSearch, HttpDocumentReader, LocalCatalogSearch
 
 
@@ -139,7 +140,11 @@ class NotationSystemAgent:
         self.reasoning_backend = reasoning_backend
         self.routing_backend = routing_backend
         self.claim_review_backend = claim_review_backend
-        self.trusted_source_verification_backend = (\n            trusted_source_verification_backend\n            if trusted_source_verification_backend is not None\n            else OpenAICompatibleTrustedSourceVerifier.from_env(required=False)\n        )
+        self.trusted_source_verification_backend = (
+            trusted_source_verification_backend
+            if trusted_source_verification_backend is not None
+            else OpenAICompatibleTrustedSourceVerifier.from_env(required=False)
+        )
         self.reader = reader or HttpDocumentReader()
         self.providers = list(providers) if providers is not None else None
 
