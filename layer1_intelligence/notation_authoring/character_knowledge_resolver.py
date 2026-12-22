@@ -142,7 +142,7 @@ def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, An
             }),
         }
     return {
-        "taxonomy_manifest_version": domains["WORK"].get("taxonomy_version"),
+        "taxonomy_manifest_version": manifest.get("taxonomy_manifest_version"),
         "work_stroke_family_checks": family_checks,
         "script_stroke_registry": script_registry,
         "policy": (
@@ -277,7 +277,7 @@ def resolve_character_knowledge(
             path, record = selected
             source_id = str(record["source_id"])
             source_meta = _source_metadata(knowledge_root, source_id)
-            provenance_id = f"prov-knowledge-{source_id}"
+            provenance_id = f"prov-knowledge-{source_id.replace(chr(95), chr(45))}"
             if provenance_id not in added_provenance:
                 score.setdefault("provenance", []).append({
                     "provenance_id": provenance_id,
