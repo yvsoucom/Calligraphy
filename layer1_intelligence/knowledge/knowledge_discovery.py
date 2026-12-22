@@ -35,6 +35,7 @@ def assess_local_knowledge_coverage(
     for task in analysis_plan.get("tasks", []):
         for domain in task.get("required_domains", DOMAINS):
             matches = []
+            context_only = []
             for record in records:
                 if _norm(record.get("domain")) != _norm(domain):
                     continue
@@ -47,12 +48,17 @@ def assess_local_knowledge_coverage(
                 node_id = task.get("node_id")
                 if applies_to and node_id not in applies_to and "*" not in applies_to:
                     continue
-                matches.append(record.get("knowledge_id") or record.get("record_id") or "unnamed")
+                knowledge_id = record.get("knowledge_id") or record.get("record_id") or "unnamed"
+                if _norm(record.get("coverage_level")) == "framework_only":
+                    context_only.append(knowledge_id)
+                else:
+                    matches.append(knowledge_id)
             row = {
                 "task_id": task.get("task_id"), "scope": task.get("scope"),
                 "node_id": task.get("node_id"), "domain": domain,
                 "scope_content": task.get("scope_content"),
                 "local_knowledge_ids": matches,
+                "local_context_only_ids": context_only,
             }
             if matches:
                 covered.append(row)
