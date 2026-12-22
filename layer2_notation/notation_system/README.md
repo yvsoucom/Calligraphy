@@ -40,3 +40,12 @@ The v1.2.1 score structure already provides WORK, RHYTHM and PERFORMANCE contain
 Each task requires all three domains and carries parent-context IDs, source-candidate pointers, domain guidance, and explicit instructions to record unknown/unsupported properties rather than inventing details. Retrieved source matches are candidates only; they are not treated as verified facts. The sidecar is a work plan, not a completed score and not a substitute for human/agent domain analysis. Completed, evidence-backed findings belong in the corresponding scope's CWSR domain containers and information/provenance fields.
 
 The current generic composer still constructs a single page from plain text line breaks. Multi-page scores supplied through other authoring paths are analyzed page by page by the planner; explicit page-layout/pagination authoring remains a follow-up capability.
+
+
+## Local-first knowledge gap and web discovery
+
+Layer-1 authoring now includes a local knowledge coverage assessment and emits targeted web research requests for each uncovered task/domain. Only explicitly reviewed/verified knowledge records matching the domain and scope count as coverage; source candidates alone do not.
+
+The discovery utility normalizes injected search-provider results into provenance-aware, unreviewed candidates. It records source identity, URL, dates, locator, language, rights/license status, and task/domain association. Claims require explicit evidence text and locators; verification requires corroboration and cannot bypass rights restrictions. Search snippets are discovery leads, not verified evidence. The utility exposes unresolved outcomes such as unknown after search, conflicting sources, rights blocked, and search unavailable.
+
+The composer currently creates research requests in its analysis sidecar. A configured runtime search provider and subsequent source inspection/review workflow are needed to execute searches and curate reusable knowledge. Search results are not automatically promoted into the trusted corpus.
