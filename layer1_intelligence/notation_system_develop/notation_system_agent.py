@@ -96,7 +96,12 @@ class AgentRouter:
             rationale = str(decision.get("rationale", "Selected by reasoning backend."))
         else:
             text = request.instruction.casefold()
-            if request.replacement_text or any(x in text for x in
+            if request.trusted_source_candidate or any(x in text for x in
+                    ("trusted source profile", "verify source identity", "register trusted source",
+                     "验证来源身份", "可信来源登记")):
+                task = "source-profile"
+                rationale = "Detected a trusted-source identity and publication verification request."
+            elif request.replacement_text or any(x in text for x in
                     ("draft patch", "generate patch", "unified diff", "修改补丁", "生成补丁")):
                 task = "patch-draft"
                 rationale = "Detected an explicit patch-drafting request."
