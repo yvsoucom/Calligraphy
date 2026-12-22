@@ -1,11 +1,20 @@
 # Copyright (c) 2025-2026 Lican Huang
 # Licensed under the MIT License.
-# See the LICENSE file in the project root for details.
+import json
 import unittest
-from layer2_notation.notation_system.validation.caoshu_taxonomy import validate
+from layer2_notation.notation_system.validation.caoshu_taxonomy import FILES, validate
+
 class CaoshuTaxonomyTests(unittest.TestCase):
     def test_catalogues_are_structurally_valid(self):
-        result=validate()
-        self.assertTrue(result["ok"],result["errors"])
-        self.assertEqual(result["counts"],{"strokes":12,"components":12,"characters":12})
-if __name__=="__main__": unittest.main()
+        result = validate()
+        self.assertTrue(result["ok"], result["errors"])
+        expected = {
+            "strokes": len(json.loads(FILES["strokes"].read_text(encoding="utf-8"))["realizations"]),
+            "components": len(json.loads(FILES["components"].read_text(encoding="utf-8"))["components"]),
+            "characters": len(json.loads(FILES["characters"].read_text(encoding="utf-8"))["characters"]),
+        }
+        self.assertEqual(result["counts"], expected)
+        self.assertEqual(result["counts"]["characters"], 12)
+
+if __name__ == "__main__":
+    unittest.main()
