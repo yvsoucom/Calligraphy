@@ -11,7 +11,7 @@ Use `layer1_intelligence.notation_authoring.general_cwsr_composer` for new CWSR 
 - `score_symbol.py` — pre-v1.2 symbolic score compiler dependent on the retired standalone `symbols.json` registry.
 - `rawscoregen.py` and `raw_score_gen/` — preliminary image-extraction/orchestration workflow. Its output is an unreviewed extraction candidate, not validated notation.
 
-The archive preserves source behavior except for the import path in `rawscoregen.py`, updated to the archived package location. Historical commands and output formats are not active interfaces.
+The archive preserves source behavior except for the archived `rawscoregen.py` import path and repository-root path constants in moved scripts, which were adjusted for the additional `legacy/` directory level. Historical commands and output formats are not active interfaces.
 
 ## Deliberately retained outside this archive
 
