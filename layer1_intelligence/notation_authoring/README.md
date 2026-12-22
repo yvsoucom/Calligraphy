@@ -34,7 +34,8 @@ The PDF renderer now supports three distinct input generations: archived pre-v1.
 - `rendering/pdf/cwsr_score_renderer.py` dispatches v1.2.1 instances to `rendering/pdf/cwsr_score_renderer_v1_2.py` and v1.0.0 instances to `rendering/pdf/cwsr_score_renderer_v1.py`. Both current paths resolve optional glyphs from taxonomy concepts and do not load the retired standalone symbol registry.
 - The original renderer path remains available for archived pre-v1.0.0 scores; that legacy path is not the v1 notation contract.
 - `rendering/svg/symbol_score_renderer.py` renders the legacy symbolic-score layout to SVG and can optionally export PDF, PNG, or JPG.
-- `score_symbol.py` also contains a score-specific PDF authoring layout for its own CWSR draft format.
+- `legacy/score_symbol.py` contains a score-specific PDF authoring layout for its own historical CWSR draft format.
+- `legacy/score_json/` contains the archived Shu Dao JSON score generator and character-template loader. Compatibility re-exports remain under `score_json/`.
 
 The canonical JSON notation instance remains authoritative. Store a generated PDF/SVG counterpart with its Layer-2 notation instance, preserving the source score ID/version and renderer provenance. The v1.2.1 PDF has page overview, multi-character line score, one-character-per-row detail, and a taxonomy-concept key. Example commands from the repository root:
 
@@ -52,8 +53,8 @@ The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Whe
 
 ## Supporting resources and extraction
 
-- `raw_score_gen/` — image-based raw stroke extraction utilities used as an input to score authoring.
-- `rawscoregen.py` — the Layer-1 orchestration entry point for reference-image extraction and score-authoring workflows. Their output is preliminary extracted data, not validated notation or historically authoritative stroke transcription.
+- `legacy/raw_score_gen/` — image-based raw stroke extraction utilities retained for historical reproduction.
+- `legacy/rawscoregen.py` — the archived orchestration entry point for reference-image extraction and old score-authoring workflows. Their output is preliminary extracted data, not validated notation or historically authoritative stroke transcription.
 - Shared calligraphy source witnesses, rights/provenance metadata, and source-specific research assets are maintained in `layer1_intelligence/knowledge/sources/calligraphy/`, `layer1_intelligence/knowledge/reference_data/`, and other designated Layer-1 reference-data locations. Notation authoring consumes these shared Layer-1 sources rather than copying them into each Layer-2 score instance.
 - Every authored Layer-2 instance should preserve source traceability in its provenance metadata: stable source ID, source role, Layer-1 relative path or public URL, rights/license, retrieval date, and checksum when available. Do not use machine-specific absolute paths.
 

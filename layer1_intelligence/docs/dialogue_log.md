@@ -3791,3 +3791,28 @@ The user approved implementing automatic discovery of official institutional rec
 
 ### Validation status
 - The current cumulative branch CI is pending/running; this commit needs a fresh full CI result.
+
+
+## 2026-12-23 — Finalize Layer-1 directory ownership documentation
+
+**User request:** Continue the Layer-1 directory consolidation and save this discussion.
+
+### Documentation alignment
+- Updated the root architecture overview to include the Layer-1 `learning/` subsystem.
+- Corrected notation-authoring README paths for archived raw extraction and legacy score utilities.
+- Documented that the historical symbolic PDF renderer is presentation code under `notation_authoring/rendering/pdf/legacy_symbolic/`, while `notation_system_develop/score_symbolic/` is compatibility-only.
+- Clarified that `score_json/` is a compatibility surface and the actual legacy Shu Dao generator lives under `notation_authoring/legacy/score_json/`.
+
+### Remaining intentionally retained locations
+- `layer1_intelligence/agents/` remains as a compatibility import surface; the generator implementation is in Layer 3.
+- `notation_system_develop/score_symbolic/` remains as compatibility re-exports; implementation is under Layer-1 notation rendering.
+- `notation_authoring/score_json/` remains as compatibility re-exports; implementation is in the legacy archive.
+- `notation_authoring/legacy/raw_score_gen/` and `rawscoregen.py` remain archived because they form a historical extraction workflow. They should not be presented as validated transcription or production authoring.
+- `notation_authoring/rendering/` remains in Layer 1 for human-readable notation documents. Actual calligraphy realization remains in Layer 3.
+- The reference image `knowledge/reference_data/934675221.jpg` remains pending provenance and rights verification; this audit does not infer its identity or reuse permission.
+
+### Validation and audit conclusion
+- The catalogue-only phase passed CI at `ee546ad`.
+- Later per-commit workflow runs were cancelled by repository workflow concurrency as newer commits arrived; the final cumulative branch run must validate all consolidation commits and new migration tests.
+- No user-facing claim of test success is made until that final run completes.
+- No content was deleted solely because a directory was small. Compatibility shims and historical archives remain where they protect callers or reproducibility.

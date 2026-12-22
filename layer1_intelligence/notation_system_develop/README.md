@@ -171,3 +171,7 @@ export BRAVE_SEARCH_API_KEY='…'           # required for live web discovery
 Then submit a `source-profile` `AgentRequest` with a candidate, `use_web=True`, and a bounded `authority_scopes` list. The adapter sends inspected page text to the configured endpoint; check the provider's data-handling terms and only process material you are permitted to submit. The model proposes a decision; the discovery workflow independently checks source IDs, exact URIs/titles, excerpt presence, official-host consistency, required evidence roles and multi-host corroboration. A model response alone cannot bypass these checks. No API key or source text is logged by the adapter.
 
 The adapter is OpenAI Chat Completions-compatible, not proof that the remote model is reliable. The repository does not contain credentials, and a live institutional pilot remains pending until a user-configured endpoint and search provider are available. Unit tests use a mocked HTTP response and make no network calls.
+
+## Legacy symbolic PDF renderer
+
+The former `score_symbolic/` directory contained symbol-drawing helpers and a human-readable legacy PDF renderer, not notation-system research logic. Its implementation now lives under `notation_authoring/rendering/pdf/legacy_symbolic/`. The old package path is retained only as a compatibility re-export. The current CWSR notation grammar and canonical PDF renderer are maintained separately.
