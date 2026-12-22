@@ -51,7 +51,7 @@ class TestCWSRDomainTaxonomies(unittest.TestCase):
         self.assertIs(g["standalone_symbol_registry"]["const"],False)
         self.assertIs(g["legacy_aliases"]["const"],False)
         self.assertIs(g["runtime_legacy_id_resolution"]["const"],False)
-        score=json.loads((SCHEMA_DIR/"cwsr-score-v1.0.0.schema.json").read_text(encoding="utf-8"))
+        score=json.loads((SCHEMA_DIR/"legacy"/"cwsr-score-v1.0.0.schema.json").read_text(encoding="utf-8"))
         self.assertIn("conceptIds",score["$defs"]);self.assertNotIn("symbolIds",score["$defs"])
         self.assertNotIn("stroke_events",score["$defs"]["character"].get("properties",{}))
         self.assertEqual(score["$defs"]["character"]["not"],{"required":["stroke_events"]})
