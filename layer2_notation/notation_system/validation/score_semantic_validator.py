@@ -49,6 +49,10 @@ def validate_score(
     REJECTED concepts are errors in every mode.
     """
     errors: list[str] = []
+    if score.get("schema_id") != "cwsr.calligraphy_score":
+        errors.append("$.schema_id: must be cwsr.calligraphy_score")
+    if score.get("schema_version") != "1.2.0":
+        errors.append("$.schema_version: must be 1.2.0")
     taxonomy = taxonomy if taxonomy is not None else load_all_domain_taxonomies()
     manifest = manifest if manifest is not None else load_taxonomy_manifest()
 
@@ -59,6 +63,9 @@ def validate_score(
         if pins.get("taxonomy_manifest_version") != manifest.get("taxonomy_manifest_version"):
             errors.append("$.taxonomy_versions.taxonomy_manifest_version: does not match loaded manifest")
         domain_pins = pins.get("domains", {})
+        if not isinstance(domain_pins, dict):
+            errors.append("$.taxonomy_versions.domains: must be an object")
+            domain_pins = {}
         for domain in ("WORK", "RHYTHM", "PERFORMANCE"):
             expected = taxonomy.get(domain, {}).get("taxonomy_version")
             if domain_pins.get(domain) != expected:
@@ -202,7 +209,6 @@ def validate_score(
             errors.append(f"{path}: unknown concept ID {cid!r}")
             continue
         actual_domain, concept = concepts[cid]
-        expected_domain = "WORK" if cid.startswith("cwsr.work.") else "RHYTHM" if cid.startswith("cwsr.rhythm.") else "PERFORMANCE" if cid.startswith("cwsr.performance.") else None
         if actual_domain != expected_domain:
             errors.append(f"{path}: expected {expected_domain} concept, got {actual_domain} for {cid!r}")
         allowed_scopes = concept.get("scope", [])
