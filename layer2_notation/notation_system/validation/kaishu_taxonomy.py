@@ -72,9 +72,33 @@ def validate_component_registry(registry: dict[str, Any]) -> list[str]:
         return ["components must be a non-empty array"]
     _unique_ids(entries, "components", errors)
     for index, item in enumerate(entries):
-        for field in ("name", "role", "script", "decomposition_status", "evidence", "status"):
+        # v1.1 currently contains both the earlier name/evidence/status record
+        # shape and the expanded glyph/label/evidence-list shape. Validate both
+        # explicitly without rewriting either record or discarding provenance.
+        display_name = item.get("name") or item.get("label") or item.get("glyph")
+        if not isinstance(display_name, str) or not display_name.strip():
+            errors.append(f"components[{index}] missing name/label/glyph")
+        for field in ("role", "script", "decomposition_status"):
             if not isinstance(item.get(field), str) or not item[field].strip():
                 errors.append(f"components[{index}] missing {field}")
+        evidence = item.get("evidence")
+        if isinstance(evidence, str):
+            evidence_ok = bool(evidence.strip())
+        elif isinstance(evidence, list):
+            evidence_ok = bool(evidence) and all(
+                isinstance(value, str) and value.strip() for value in evidence
+            )
+        else:
+            evidence_ok = False
+        if not evidence_ok:
+            errors.append(f"components[{index}] missing/invalid evidence")
+        review_status = (
+            item.get("status")
+            or item.get("exemplar_observation_status")
+            or item.get("script_allograph_status")
+        )
+        if not isinstance(review_status, str) or not review_status.strip():
+            errors.append(f"components[{index}] missing review status")
         if item.get("script") != registry.get("script"):
             errors.append(f"components[{index}] script does not match registry")
         aliases = item.get("aliases", [])
