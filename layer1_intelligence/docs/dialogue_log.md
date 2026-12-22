@@ -1303,3 +1303,55 @@ This is documentation-only. The proposed directories have not been created, no e
 3. Define the cross-domain relation schema and semantic ownership rules.
 4. Map each existing candidate record to one owner, related facets, evidence status and legacy alias.
 5. Complete all three domain inventories before any production registry migration.
+
+
+## 2026-12-22 — Layer-2 Taxonomy Reorganization into WORK, RHYTHM and PERFORMANCE
+
+**User instruction:** Proceed with the Layer-1/Layer-2 audit, reorganize the Layer-2 taxonomy around the three CWSR notation domains and their families, and clarify how taxonomy and symbols should be organized. Save this discussion.  
+**Branch:** `research/three-layer-agi`.
+
+### Repository audit findings
+
+Inspected the existing Layer-2 taxonomy root, README, taxonomy JSON, symbol registry, five script profiles, selected detailed Kaishu catalogues, ontology audits and performance ontology/event-vocabulary documents.
+
+Current state:
+- `taxonomy/taxonomy.json` is provisional v0.3.0. It combines five scripts, five composition levels, three dimensions, and stroke/character/line/page/whole-work, rhythm and performance vocabularies in one document.
+- `taxonomy/symbols.json` is provisional v0.4.0 with 59 symbol records. IDs are unqualified and category values mix semantic ownership.
+- The five script profiles (楷书、行书、草书、隶书、篆书) are qualitative WORK-side profiles, not three domain modules.
+- Script-specific stroke-realization, component and exemplar-character catalogues are separate candidate inventories. They must remain script-specific and provisional until witness/practitioner validation.
+- The existing README and notation manifest have stale version references; preserve the existing audit's warnings and do not repair pins by assumption.
+- The existing 59-symbol classification (18 WORK candidates, 10 RHYTHM candidates, 13 PERFORMANCE candidates, 12 move-out candidates and six ambiguous records) remains a provisional review map, not final ownership.
+- The Li Bai score has 580 `notation_symbols[]` occurrences across 20 distinct IDs; two IDs absent from the registry (`sequence_cross_checked` and `stroke_subtype_pending`) each occur 84 times. Preserve every occurrence pending typed migration.
+- Renderer, schema, SVG renderer, tests, examples, documentation and legacy Shu Dao consumers need coordinated path/ID compatibility work before files are moved.
+
+### Architecture decision
+
+CWSR remains **one notation system with three coordinated domain modules**:
+1. WORK — written-work structure and observable graphic composition.
+2. RHYTHM — temporal organization, duration, pace, pause, grouping and cadence.
+3. PERFORMANCE — embodied artistic event, brush/body actions, tools/materials, phases and expression.
+
+The five composition levels (stroke, character, line, page, whole work) remain a shared scope axis, not families under each domain. The five scripts remain WORK script profiles, not the three domains.
+
+Taxonomy and symbols are separate but linked:
+- Taxonomy organizes `domain → family → category → concept`, including definitions, hierarchy, scope, evidence and relationships.
+- Symbol registries contain optional reusable notation tokens linked to concepts. Each symbol has one owning domain and a globally unique canonical ID. Not every taxonomy concept requires a glyph.
+- Score occurrences remain in Layer-2 notation instances, not in reusable symbol registries.
+- Cross-domain relations link distinct concepts; they do not duplicate definitions.
+
+### Proposed target architecture document
+
+Created:
+`layer2_notation/notation_system/ontology/CWSR_LAYER2_THREE_DOMAIN_TAXONOMY_AND_SYMBOL_ARCHITECTURE.md`
+
+It proposes parallel taxonomy and symbol areas, shared concepts/evidence, domain-specific families, WORK script profiles and exemplars, and explicit cross-domain relations. Candidate WORK families include stroke forms, components, character structure, line composition, page composition, whole work and visible ink features. Candidate RHYTHM families include temporal events, duration/interval, pace/tempo, accentuation, pause/suspension, grouping/continuity and cadence/release. Candidate PERFORMANCE families include session/phase, body/gesture, brush actions, brush orientation/pressure, tools/materials, ink handling, expression and presentation/context.
+
+The proposal includes globally unique domain-qualified ID examples, a one-owner-per-symbol rule, and the WORK-visible-result/PERFORMANCE-action split for 藏锋、露锋、中锋、侧锋、回锋、出锋、提按、转锋. It also retains evidence limits: a visible trace does not prove a unique physical action.
+
+Architecture document commit: `6cfee492d863d1f70e14bd9e7e05195fcd253ba3`.
+
+Updated `layer2_notation/notation_system/taxonomy/README.md` with the three-domain architecture overview and link to the design document. README commit: `9fb7e5b48c2c410c59ad396027c6627dda0054fc`.
+
+### Safety and implementation status
+
+This pass is documentation-only. Existing taxonomy v0.3.0, symbol registry v0.4.0, script catalogues, IDs, scores, schemas, renderers and validators remain unchanged. No directories or production files have been moved yet. The next required step is a complete repository consumer/path audit and explicit old-path/old-ID migration map; then create compatibility adapters and migrate in a tested coordinated change. The master branch remains untouched.
