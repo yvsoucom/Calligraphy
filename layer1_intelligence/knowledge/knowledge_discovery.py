@@ -70,7 +70,7 @@ def assess_local_knowledge_coverage(
                 row["gap_status"] = "gap_detected"
                 gaps.append(row)
     return {
-        "coverage_policy": "Only reviewed/verified records with matching domain and scope count as local coverage.",
+        "coverage_policy": "Only reviewed/verified records with matching domain and scope and coverage_complete=true count as task coverage. Framework-only and partial records remain context.",
         "task_domain_count": len(covered) + len(gaps),
         "covered_count": len(covered), "gap_count": len(gaps),
         "covered": covered, "gaps": gaps,
