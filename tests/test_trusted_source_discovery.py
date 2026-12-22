@@ -13,7 +13,7 @@ from layer1_intelligence.notation_system_develop.trusted_source_discovery import
 
 class Provider:
     def search(self, query):
-        if "official" in query:
+        if "official" in query and "publication" not in query:
             return [SourceRecord(title="Institution about", uri="https://museum.example/about")]
         return [SourceRecord(title="Publisher record", uri="https://journal.example/article/1")]
 
@@ -97,6 +97,13 @@ class TrustedSourceDiscoveryTests(unittest.TestCase):
             self.assertEqual(result["status"], "VERIFIED_AND_REGISTERED")
             self.assertEqual(registry.latest("example-museum")["status"], "verified")
             self.assertEqual(registry.latest("example-museum")["profile_version"], 1)
+
+    def test_discover_generates_queries_when_none_are_supplied(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            agent, registry, candidate = self.build_agent(tmp, Verifier())
+            result = agent.discover(candidate)
+            self.assertEqual(result["status"], "VERIFIED_AND_REGISTERED")
+            self.assertGreaterEqual(len(result["queries"]), 2)
 
     def test_provisional_proposal_is_not_registered(self):
         with tempfile.TemporaryDirectory() as tmp:
