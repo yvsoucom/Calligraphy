@@ -70,3 +70,20 @@ Optional arguments: `--reference-json`, `--output-dir`, and `--output-stem`. Rep
 - `rawscoregen.py` — the Layer-1 orchestration entry point for reference-image extraction and score-authoring workflows. Their output is preliminary extracted data, not validated notation or historically authoritative stroke transcription.
 - Shared calligraphy source witnesses, rights/provenance metadata, and source-specific research assets are maintained in `layer1_intelligence/knowledge/sources/calligraphy/`, `layer1_intelligence/knowledge/reference_data/`, and other designated Layer-1 reference-data locations. Notation authoring consumes these shared Layer-1 sources rather than copying them into each Layer-2 score instance.
 - Every authored Layer-2 instance should preserve source traceability in its provenance metadata: stable source ID, source role, Layer-1 relative path or public URL, rights/license, retrieval date, and checksum when available. Do not use machine-specific absolute paths.
+
+
+## CWSR v1.2.0 Li Bai scenario authoring
+
+- `libai_jingyesi_v12_scenarios.py` is the active v1.2.0 example author. It generates three independent score instances from one shared four-line, 20-character text structure:
+  1. `01_quiet_studio.json` — sequence-first, with sparse rhythm/performance annotations.
+  2. `02_rhythm_authored.json` — relative duration, grouping, accents, pauses and cadence; no compulsory clock or BPM.
+  3. `03_full_performance.json` — optional preparation, embodied movement, brush handling, writing, review and audience-facing presentation.
+- Run from the repository root:
+
+    PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v12_scenarios
+
+  Use `--output-dir` to choose another output directory.
+- Output defaults to `layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/`. Each JSON file is a separate canonical CWSR v1.2.0 score instance.
+- The builder reads current taxonomy version pins and verifies required concept IDs and their declared scopes. Generated examples are explicitly authored synthetic fixtures and require `allow_proposed=True` during semantic validation while the taxonomy remains PROPOSED.
+- No stroke plan, stroke geometry, physical brush trajectory, measured force, or undocumented historical performance is fabricated. The Layer-2 score records symbolic structure and authored semantic intentions; physical realization remains Layer 3.
+- `cwsr_instance_authoring.py` is retained only for validating the archived v1.0.0 migration candidate against `schemas/legacy/cwsr-score-v1.0.0.schema.json`. It is not the active v1.2.0 authoring path.
