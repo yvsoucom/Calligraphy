@@ -23,12 +23,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-freefont-ttf fonts-dejavu-core
           python -m pip install reportlab jsonschema
-      - name: Run CWSR v1.2.0 schema and semantic conformance tests
+      - name: Run CWSR v1.2.1 schema and semantic conformance tests
         run: |
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
           PYTHONPATH=. python -m unittest discover -s tests -p "test_cwsr_v12_libai_scenarios.py" -v
-      - name: Generate three Li Bai CWSR v1.2.0 scenarios
+      - name: Generate three Li Bai CWSR v1.2.1 scenarios
         run: |
           PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v12_scenarios
       - name: Compile Li Bai human-readable score PDF
@@ -36,11 +36,11 @@ jobs:
           PYTHONPATH=. python tools/render_cwsr_score.py \
             --score layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v0.8.0.json \
             --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
-      - name: Compile Li Bai CWSR v1.2.0 human-readable score PDF
+      - name: Compile Li Bai CWSR v1.2.1 human-readable score PDF
         run: |
           PYTHONPATH=. python tools/render_cwsr_score.py \
-            --score layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/01_quiet_studio.json \
-            --output layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/01_quiet_studio.pdf
+            --score layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/01_quiet_studio.json \
+            --output layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/01_quiet_studio.pdf
       - name: Validate Li Bai CWSR v1.0.0 migration candidate
         run: |
           PYTHONPATH=. python -m layer1_intelligence.notation_authoring.legacy.cwsr_instance_authoring \
@@ -62,7 +62,7 @@ jobs:
           path: |
             layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
             layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v1.0.0_migration_draft.pdf
-            layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/01_quiet_studio.pdf
+            layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/01_quiet_studio.pdf
             layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf
           if-no-files-found: error
       - name: Keep generated PDFs as workflow artifacts
