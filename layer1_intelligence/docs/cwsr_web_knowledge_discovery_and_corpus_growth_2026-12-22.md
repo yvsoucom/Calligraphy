@@ -128,3 +128,17 @@ The exact enum and schema placement should be designed against the existing v1.2
 This document records the approved design direction. It does **not** claim that web discovery, automatic corpus ingestion, review promotion, or completed hierarchical analysis has already been implemented.
 
 Continue on `research/three-layer-agi`; keep `master` untouched. The canonical score JSON remains authoritative; research plans and discovery/evidence workflow records are supporting artifacts until findings are reviewed and written into the score with provenance.
+
+## Implementation update — 2026-12-23
+
+Implemented the first local-first discovery and provenance workflow:
+
+- Added `layer1_intelligence/knowledge/knowledge_discovery.py`.
+- Added domain/scope-level local coverage assessment. Only records explicitly marked `reviewed` or `verified` with matching WORK/RHYTHM/PERFORMANCE domain and scope count as coverage. Existing planner source candidates remain leads and do not suppress web research.
+- Added targeted search-query generation for every uncovered task/domain, carrying task, scope, node and domain identity.
+- Added an injected search-provider interface. Search results are normalized into candidate records with URL, title, creator/institution, persistent identifier, publication/access dates, locator, language, query/snippet, rights/license fields and explicit unreviewed/unverified status. The module intentionally does not hard-code a web API or credentials.
+- Added claim-level review attachment, corroboration checks for verified claims, rights-block safeguards, and unresolved states for unknown-after-search, conflicting evidence, rights restrictions and unavailable search.
+- Added a Layer-1 reviewed-record loader and integrated coverage plus web-discovery requests into the general CWSR composer analysis report.
+- Added `tests/test_knowledge_discovery.py` for local coverage, domain-specific queries, candidate status, URL filtering, provider errors, corroboration, rights and unresolved-gap handling.
+
+Important boundary: the composer currently generates research requests; a runtime search provider must execute them and return candidate metadata. Candidate collection is not equivalent to source reading, claim extraction, human review, or corpus promotion. No automatic promotion of search results is enabled. The current tests have been added but must be confirmed by GitHub Actions before claiming they pass.
