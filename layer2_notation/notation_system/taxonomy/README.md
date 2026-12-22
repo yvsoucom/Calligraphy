@@ -294,3 +294,14 @@ The four expanded stroke files are realization catalogues, not a universal list 
 New entries remain candidates. The next stage is not another blind list expansion: select named exemplar images and transcriptions per script, annotate actual character occurrences, record source edition/object/image locator, distinguish certain from uncertain decomposition, and add observed script allographs as separate records. For 篆书, choose a defined corpus (for example, a specified 《說文解字》 edition or a named 石鼓文 witness); for 隶书, identify individual steles; for 草书, identify 章草、今草 and 狂草 exemplars separately; for 行书, retain the transmitted-copy identity.
 
 All five script component registries and the four smaller stroke-realization registries are candidate catalogues. No score instance, notation schema, renderer, or runtime consumer was changed by this catalogue expansion. Direct image annotation, practitioner review, formal schema validation and automated tests remain pending.
+
+
+## First five-script exemplar annotation batch
+
+Dataset: `five_script_exemplar_annotation_batch_01.json`.
+
+This first batch establishes five named witnesses—顏真卿《多寶塔碑》 (Met object 1977.375.13), 王羲之傳《快雪時晴帖》 (NPM 故書000141), 懷素《自敘帖》 (NPM 故書000062), 何紹基《隸書橫幅》 (NPM 贈書000260), and 鄧石如《荀子宥坐篇軸》 (Palace Museum 新00187665)—and indexes 58 characters from short opening excerpts.
+
+The dataset stores conservative modern component-identity candidates where useful, while leaving every script allograph and image crop pending. No script-specific component form is asserted until a crop from the exact witness is aligned and reviewed. For Kaishu, the transcription comes from a separate NPM rubbing of the same stele and is explicitly marked as a parallel witness, not as a transcription extracted from the Met image. The Lishu excerpt omits the institution's unclear opening character and excludes the separate running-script colophon.
+
+Rights are recorded per source rendition: The Met object image is Public Domain; NPM offers a 1MP CC0 and 6MP CC BY 4.0 option for the cited records; the Deng Shiru image's Public Domain Mark is a Commons-reported status and remains subject to exact-file/jurisdiction review. No image binary is added by this batch.
