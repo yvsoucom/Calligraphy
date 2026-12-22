@@ -1748,3 +1748,38 @@ The Python unit test `tests/test_cwsr_domain_taxonomies.py` is present but has n
 - Mapping snapshot and documentation updates: `6673b900f2717baeeab49e3edb865a4f68d834e5`, `a8f2396bdab5e9333cf687205fe339ba4c276fa7`, `f52a7270617d6491e496abb696fa3b9896c66697`, `9a75fc8055fecca6f7179e77f14ce2921c91c2e7`.
 
 No production score occurrence has been rewritten. All target concepts remain `PROPOSED`; old production taxonomy, symbol registry, score schema, score instances and runtime consumers remain unchanged. No backward-compatibility mechanism has been introduced. `master` remains untouched.
+
+
+## 2026-12-22 — Refine Li Bai Verification and Unspecified-State Migration
+
+A further exact-context audit was completed for the remaining legacy IDs in Li Bai v0.8.0.
+
+### `unverified` is not a generic stroke verification status
+
+All 111 occurrences are on 111 distinct canonical `stroke_plan.stroke_events[]` records. Every such record already has:
+- `verification_status = "primary_feature_transcribed"`;
+- `source_reference.source_id = "moe_gf0023_2020"`;
+- `stroke_variant = null`.
+
+Therefore the old `unverified` token must not overwrite the record-level `verification_status`. It may describe an additional unverified aspect, possibly exemplar-specific calligraphic realization, but the exact aspect requires review. The temporary map now marks `unverified` as `needs_semantic_review` and records the evidence. The v1.0.0 score schema permits `primary_feature_transcribed` and includes optional `exemplar_realization_status` for aspect-specific assessment; this does not assert that the proposed aspect has been approved.
+
+### `unspecified` is redundant in the 16 Li Bai gap records
+
+All 16 occurrences are on `gap_after` objects where rhythm, performance, spacing and overall gap status are already typed as `unspecified`. The old symbol can be removed during migration while preserving the typed states.
+
+### Updated temporary map status
+
+- 42 proposed;
+- 11 move-out candidates;
+- 6 needing semantic review;
+- 2 unresolved.
+
+### Files/commits
+
+- Mapping refinement: `847e8eca641342e2566f3f93cd793bbecf303f74`
+- Forward-only score schema refinement: `baa10cdd6f2b87fb581bbc7fad894b5faaa72746`
+- Structural test refinement: `f5585d286f343a1a4c481617323bb0a92871c746`
+- Audit report: `40ea4560da71b0d633e9fe076625f0df61186dc3`
+- Architecture specification: `daf690ab78549cedbed5ac9cec3cfcebe12c0b2a`
+
+No production score was rewritten. The Li Bai v0.8.0 source score, old registry, old score schema and runtime consumers remain unchanged. The new schema and taxonomy files remain forward-only drafts. No backward-compatibility layer was introduced; `master` remains untouched.
