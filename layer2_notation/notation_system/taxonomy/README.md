@@ -213,3 +213,43 @@ Brush-method concepts remain owned by PERFORMANCE, but calligraphy reconstructio
 - `cwsr.work.stroke.turning_geometry`: visible shape at a turn (related to, but not identical with, 转锋).
 
 Layer 3 can use WORK features as visual targets/constraints and PERFORMANCE concepts as process instructions or hypotheses for producing them. A finished image may support WORK annotation without supporting a unique PERFORMANCE inference. All six concepts are PROPOSED and require expert/source review before production use.
+
+
+## Expanded WORK taxonomy — stroke, component and script-form coverage
+
+The WORK taxonomy describes the written artifact and its orthographic/visual organization. It is being expanded in coordinated layers rather than by flattening all concrete glyphs into one universal list.
+
+### Stroke classification
+
+- Shared cross-script families: 点、横、竖、撇、捺、提、折、钩 and 复合笔画.
+- Compound strokes are modeled as one orthographic stroke unit with an ordered internal segment sequence; this is distinct from the sequence of separate strokes in a character.
+- Visible connection is classified separately as 实连、意连 or 断开.
+- Script-specific abbreviation, merging and stroke variants are recorded only when supported by a particular character form and exemplar.
+- The Kaishu v1.1 stroke registry currently contains 32 candidate stroke types. It remains pending practitioner and glyph review; its inventory must not be copied wholesale to other scripts.
+
+### Components and character structure
+
+- Distinguish character, graphic component, subcomponent, positional allograph, historical allograph, and script-specific character form.
+- Record semantic component (形旁/意符), phonetic component (声旁/声符), and dictionary radical (部首) as different linguistic/indexing roles. These roles are not interchangeable and may require external orthographic evidence.
+- Preserve recursive component hierarchy, component position/order, repeated components, multi-component layouts, and directional enclosure patterns.
+- Common structural patterns such as 独体、左右、左中右、上下、上中下、半包围 and 全包围 remain useful, but are not an exhaustive grammar.
+- Component identity must be separated from its concrete glyph form. For example, a component may have a positional form such as 水/氵, and historical or script-specific forms must be retained as separate allographs.
+
+### Five-script treatment
+
+Each script keeps its own realization catalogue and exemplar evidence. Current candidate inventories in this branch are uneven: Kaishu has a 32-entry stroke-type registry and a 67-entry component registry; Xingshu, Caoshu, Lishu and Zhuanshu each have a 12-topic stroke-realization registry and a 12-entry component candidate registry. These counts describe catalogue contents, not verified coverage. The four 12-entry stroke files are realization-topic catalogues, not exhaustive stroke-type dictionaries.
+
+- **楷书:** retain its current candidate basic/compound stroke catalogue and component inventory; review glyphs and component identities against selected exemplars.
+- **行书:** distinguish inked connection, implied connection and separation; preserve abbreviation, merged stroke groups, lift/restart and context-specific component forms.
+- **草书:** distinguish 章草、今草、狂草 and named models where relevant; record conventional abbreviation and component reduction only with recognized forms and exemplar provenance.
+- **隶书:** preserve model-specific 蚕头、雁尾、波磔 and structural tendencies; do not universalize one stele.
+- **篆书:** distinguish 大篆/石鼓文 from 秦小篆; preserve historical component forms and do not infer brush action from carved, cast or rubbing traces.
+
+### Evidence and boundary rules
+
+- Stroke-family classification is a cross-script index, not a claim that all scripts share the same concrete stroke shapes.
+- The same character content may have multiple script allographs; character identity, component decomposition, script form and exemplar realization remain separate.
+- A component decomposition may be uncertain or model-dependent. Candidate status must not be silently promoted to verified.
+- WORK records visible form and orthographic structure. PERFORMANCE records embodied brush actions. RHYTHM records temporal organization.
+- Exact coordinates, contours as vector paths, control points and renderer parameters remain Layer-3 implementation data; Layer-2 WORK may specify qualitative form and source-backed constraints.
+- All newly added central concepts remain PROPOSED pending practitioner, source and exemplar review.
