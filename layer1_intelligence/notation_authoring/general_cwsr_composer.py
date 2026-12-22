@@ -20,7 +20,7 @@ try:
     )
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
-        load_reviewed_knowledge,
+        execute_web_discovery, load_reviewed_knowledge,
     )
 except ImportError:
     from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan
@@ -375,9 +375,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True, help="Output score JSON")
     parser.add_argument("--coverage-report", type=Path, help="Optional knowledge coverage JSON")
     parser.add_argument("--approved-only", action="store_true", help="Reject PROPOSED taxonomy concepts")
+    parser.add_argument("--web-search", action="store_true",
+                        help="Execute targeted public-web discovery for local knowledge gaps (requires BRAVE_SEARCH_API_KEY)")
+    parser.add_argument("--web-read-limit", type=int, default=5,
+                        help="Maximum number of discovered source pages to inspect (default: 5)")
     args = parser.parse_args(argv)
     request = load_request(args.request)
     score, coverage = compose_score(request, allow_proposed=not args.approved_only)
+    if args.web_search:
+        coverage["web_discovery"] = execute_web_discovery(
+            coverage.get("web_discovery_requests", []),
+            read_limit=max(0, min(args.web_read_limit, 20)),
+        )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     analysis_path = args.coverage_report or args.output.with_name(args.output.stem + ".analysis.json")
