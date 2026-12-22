@@ -151,7 +151,7 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
             concept = concepts[concept_id]
             name = concept.get("name", {})
             label = name.get("zh") or name.get("en") or concept_id
-            symbol = glyph if glyph else f"[{concept_id}]"
+            symbol = glyph if glyph and symbol_font != "Helvetica" else f"[{concept_id}]"
             width_symbol = pdfmetrics.stringWidth(symbol, symbol_font, 10) if symbol_font != "Helvetica" else 0
             if cursor_x + width_symbol + 100 > x + max_width:
                 cursor_x = x
@@ -170,7 +170,23 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
 
     hierarchy = score["performance_hierarchy"]["canonical_levels"]
     draw_text(margin, y, "Hierarchy: " + " → ".join(hierarchy), 7, "Helvetica")
-    y -= 22
+    y -= 14
+
+    whole_performance = score.get("whole_work_performance", {})
+    if whole_performance:
+        draw_text(margin, y, f"WHOLE-WORK PERFORMANCE: {_clean(whole_performance)}", 6, "Helvetica")
+        y -= 10
+    art_whole = score.get("art_whole", {})
+    page_meta = art_whole.get("page", {}) if isinstance(art_whole, dict) else {}
+    if page_meta:
+        draw_text(margin, y, f"PAGE RHYTHM: {_clean(page_meta.get('rhythm'))}", 6, "Helvetica")
+        y -= 10
+        draw_text(margin, y, f"PAGE PERFORMANCE: {_clean(page_meta.get('performance'))}", 6, "Helvetica")
+        y -= 10
+        y = show_concepts(margin, y, page_meta.get("notation_symbols", []), width - 2 * margin)
+    if isinstance(art_whole, dict):
+        y = show_concepts(margin, y, art_whole.get("notation_symbols", []), width - 2 * margin)
+    y -= 10
 
     for line_index, line in enumerate(score["systems"], start=1):
         if y < y_bottom + 105:
@@ -225,7 +241,8 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
             concept = concepts[concept_id]
             name = concept.get("name", {})
             definition = concept.get("definition", {})
-            glyph = concept.get("symbol", {}).get("glyph", "—")
+            raw_glyph = concept.get("symbol", {}).get("glyph", "")
+            glyph = raw_glyph if raw_glyph and symbol_font != "Helvetica" else f"[{concept_id}]"
             label = name.get("zh") or name.get("en") or concept_id
             meaning = definition.get("zh") or definition.get("en") or "Definition not supplied"
             if y < y_bottom + 20:
