@@ -69,7 +69,7 @@ The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Whe
 
     PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v12_scenarios
 
-- These fixtures remain useful regression examples. Do not extend this file into a collection of poem-specific production generators. New user works should be authored through the planned general-purpose CWSR composer.
+- These fixtures remain useful regression examples. Do not extend this file into a collection of poem-specific production generators. New user works should be authored through the implemented `general_cwsr_composer.py` entry point.
 
 ## General-purpose CWSR v1.2.0 composer — implemented
 
