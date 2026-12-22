@@ -72,6 +72,7 @@ class TestLiBaiCWSRv12Scenarios(unittest.TestCase):
                 for line in rhythm["work"]["pages"][0]["lines"]),
             0,
         )
+        self.assertNotIn("performance", rhythm["work"]["pages"][0]["lines"][0])
         self.assertGreater(len(full["work"]["performance"]["events"]), 0)
         self.assertIn("performance", full["work"]["pages"][0]["lines"][0])
         self.assertIn(
