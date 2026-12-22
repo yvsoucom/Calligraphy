@@ -164,3 +164,12 @@ Registry safeguard: the reviewer’s source category must agree with the categor
 Use `AgentRequest(task="source-profile", trusted_source_candidate={...}, use_web=True)` with an injected `trusted_source_verification_backend`. `trusted_source_candidate` requires `display_name`, `category`, `expertise` and `authority_scopes`; discovery queries are generated automatically unless explicitly supplied. The default proposal queue is `research_data/trusted_source_proposals.jsonl`.
 
 Tests are added in `tests/test_trusted_source_discovery.py` for automatic query generation, verified registration, provisional non-promotion, exact excerpt matching, required evidence roles and cross-host corroboration. They have not yet been executed.
+
+
+## Configurable reasoning backend for trusted-source profiles
+
+`openai_compatible_source_verifier.py` provides a concrete adapter for an OpenAI-compatible Chat Completions endpoint. It is automatically loaded by `NotationSystemAgent` when `CALLIGRAPHY_VERIFIER_API_KEY` (or `OPENAI_API_KEY`) and `CALLIGRAPHY_VERIFIER_MODEL` (or `OPENAI_MODEL`) are present. `CALLIGRAPHY_VERIFIER_BASE_URL` and `CALLIGRAPHY_VERIFIER_TIMEOUT` are optional. Live web discovery additionally requires the existing `BRAVE_SEARCH_API_KEY` configuration and `use_web=True`.
+
+The adapter returns only a proposed JSON profile. The discovery workflow remains responsible for deterministic validation of inspected source IDs, exact metadata, verbatim excerpts, declared official hosts, required evidence roles and cross-host evidence. A model cannot promote a profile by itself. The adapter sends inspected page text to the configured API endpoint; operators must review provider data-handling terms and ensure they are permitted to submit the source material. Credentials must be supplied through runtime environment/secrets and never committed.
+
+Automated tests cover environment loading, payload construction and JSON response parsing using a mocked transport. This does not constitute a live API test or an institutional verification. No production credentials are stored in the repository.
