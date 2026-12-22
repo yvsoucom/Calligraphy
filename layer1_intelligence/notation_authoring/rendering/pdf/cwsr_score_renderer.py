@@ -716,6 +716,12 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
         raise RuntimeError("PDF generation requires ReportLab: pip install reportlab") from exc
 
     score = json.loads(score_path.read_text(encoding="utf-8"))
+    if score.get("schema_version") == "1.2.0":
+        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2 import (
+            render_score as render_v1_2_score,
+        )
+        return render_v1_2_score(score, output_path)
+
     if score.get("schema_version") == "1.0.0":
         # Forward-only v1 instances use concept-owned symbols and never load
         # the legacy standalone registry below.
