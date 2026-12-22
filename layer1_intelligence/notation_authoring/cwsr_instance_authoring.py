@@ -21,8 +21,10 @@ from layer2_notation.notation_system.validation.taxonomy_loader import (
 )
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+# Historical v1.0.0 migration-candidate validator only. The active score
+# contract is CWSR v1.2.0; v1.0.0 is archived under schemas/legacy/.
 SCHEMA_PATH = (
-    REPO_ROOT / "layer2_notation" / "notation_system" / "schemas"
+    REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "legacy"
     / "cwsr-score-v1.0.0.schema.json"
 )
 TAXONOMY_ROOT = REPO_ROOT / "layer2_notation" / "notation_system" / "taxonomy"
