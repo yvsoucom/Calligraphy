@@ -8,6 +8,7 @@ from layer1_intelligence.knowledge.knowledge_discovery import (
     classify_unresolved_gap,
     collect_web_candidates,
     execute_web_discovery,
+    load_reviewed_knowledge,
 )
 
 
@@ -142,6 +143,20 @@ class TestKnowledgeDiscovery(unittest.TestCase):
         self.assertEqual("retrieved_unreviewed", result["inspected_sources"][0]["retrieval_status"])
         self.assertEqual("discovered_unreviewed", result["candidates"][0]["review_status"])
         self.assertIn("not an accepted factual claim", result["inspected_sources"][0]["warning"])
+
+
+    def test_curated_duobao_evidence_loads_with_scope_and_epistemic_limits(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1] / (
+            "layer1_intelligence/knowledge/sources/calligraphy/external_research"
+        )
+        records = load_reviewed_knowledge(root)
+        work_record = next(r for r in records if r["knowledge_id"] == "ext-work-duobao-smithsonian-f1976-26")
+        self.assertEqual("whole_artwork", work_record["scope"])
+        self.assertEqual(["work-duobao-pagoda-stele"], work_record["applies_to"])
+        framework = next(r for r in records if r["knowledge_id"] == "ext-rhythm-calligraphy-flow-and-tempo-met")
+        self.assertEqual("framework_only", framework["coverage_level"])
+        self.assertIn("not measured durations", framework["limitations"])
 
 
 if __name__ == "__main__":
