@@ -82,6 +82,26 @@ class GeneralComposerTests(unittest.TestCase):
         self.assertTrue(report["candidates"][0]["review_required"])
         self.assertFalse(report["candidates"][0]["stroke_plan_imported"])
 
+    def test_script_and_style_reference_catalog_is_used_as_context(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "script_reference_catalog.json").write_text(json.dumps({
+                "scripts": {"kaishu": {"reference_works": [
+                    {"title": "Duobao Pagoda Stele", "artist": "Yan Zhenqing",
+                     "institution": "Museum", "url": "https://example.org/source",
+                     "evidence_scope": "script exemplar",
+                     "validation_status": "rights_checked"}
+                ]}}
+            }, ensure_ascii=False), encoding="utf-8")
+            report = retrieve_knowledge(
+                AuthoringRequest(text="永", script_profile="kaishu", style="Yan Zhenqing"),
+                root,
+            )
+        self.assertEqual(report["script_reference_count"], 1)
+        self.assertEqual(report["style_reference_count"], 1)
+        self.assertEqual(report["style_references"][0]["knowledge_level"], "script_or_style_reference")
+        self.assertEqual(report["candidate_count"], 0)
+
     def test_invalid_script_is_rejected(self):
         with self.assertRaises(ValueError):
             compose_score(
