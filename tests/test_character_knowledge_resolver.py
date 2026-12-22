@@ -56,6 +56,8 @@ class CharacterKnowledgeResolverTests(unittest.TestCase):
         family_checks = knowledge["taxonomy_validation"]["work_stroke_family_checks"]
         self.assertTrue(all(item["exists"] and item["stroke_scope"] for item in family_checks.values()))
         self.assertTrue(all(item["status"] == "PROPOSED" for item in family_checks.values()))
+        self.assertEqual([], knowledge["taxonomy_validation"]["script_stroke_registry"]["validation_errors"])
+        self.assertEqual([], knowledge["component_registry"]["validation_errors"])
         self.assertEqual("partial_stroke", report["score_level"])
         self.assertEqual(1, report["stroke_plans_composed"])
 
@@ -153,6 +155,24 @@ class NotationAgentFallbackTests(unittest.TestCase):
         self.assertTrue(agent.request.use_web)
         self.assertIn("明", agent.request.instruction)
         self.assertIn("No agent output is automatically promoted", result["promotion_policy"])
+
+    def test_composer_invokes_injected_agent_for_unresolved_character_knowledge(self):
+        request = AuthoringRequest(
+            text="龘",
+            script_profile="kaishu",
+            scenario="quiet_studio",
+        )
+        agent = _FakeAgent()
+        _, report = compose_score(
+            request,
+            knowledge_root=Path("/__character_knowledge_test_empty__"),
+            research_agent=agent,
+            use_web_research=True,
+        )
+        self.assertIn("character_agent_research", report)
+        self.assertEqual("龘", report["character_knowledge"]["occurrences"][0]["glyph"])
+        self.assertIn("龘", agent.request.instruction)
+        self.assertTrue(agent.request.use_web)
 
     def test_agent_is_not_called_when_character_knowledge_has_no_gaps(self):
         class NeverCall:
