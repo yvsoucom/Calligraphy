@@ -368,8 +368,23 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
                 row_height = max(18.0, max(len(lines) for lines in wrapped) * (font_size + 2.2) + 7)
                 if y - row_height < bottom:
                     y = new_page("HIERARCHICAL SCORE — CHARACTER TABLE CONTINUED")
-                    draw(table_x, y, "CHARACTER TABLE CONTINUED — same character columns", 5.2, "Helvetica")
+                    draw(table_x, y, "CHARACTER TABLE CONTINUED — character columns repeated", 5.2, "Helvetica")
                     y -= 9
+                    header_h = 24.0
+                    pdf.setStrokeColor(colors.grey)
+                    pdf.setFillColor(colors.whitesmoke)
+                    pdf.rect(table_x, y - header_h, label_width, header_h, fill=1, stroke=1)
+                    pdf.setFillColor(colors.black)
+                    draw(table_x + 3, y - 10, "CHARACTER", 5.2, "Helvetica")
+                    for header_i, header_char in enumerate(band):
+                        cell_x = table_x + label_width + header_i * column_width
+                        pdf.setStrokeColor(colors.grey)
+                        pdf.rect(cell_x, y - header_h, column_width, header_h, fill=0, stroke=1)
+                        draw(cell_x + 3, y - 9, header_char.get("glyph", "?"), 8)
+                        draw(cell_x + 3, y - 19,
+                             f"#{header_char.get('character_index', offset + header_i + 1)}",
+                             4.5, "Helvetica")
+                    y -= header_h
                 x = table_x
                 pdf.setStrokeColor(colors.grey)
                 pdf.setFillColor(colors.whitesmoke)
