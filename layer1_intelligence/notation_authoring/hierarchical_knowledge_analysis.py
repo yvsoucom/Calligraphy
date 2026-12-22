@@ -126,6 +126,27 @@ def _glyph_evidence(glyph: str, knowledge_root: Path) -> list[dict[str, str]]:
     return refs
 
 
+def _build_glyph_evidence_index(knowledge_root: Path) -> dict[str, list[dict[str, str]]]:
+    source_root = knowledge_root / "sources" / "calligraphy"
+    index: dict[str, list[dict[str, str]]] = {}
+    if not source_root.exists():
+        return index
+    for path in sorted(source_root.rglob("*.json")):
+        if path.name.endswith(".schema.json"):
+            continue
+        data = _read_json(path)
+        if data is None:
+            continue
+        serialized = json.dumps(data, ensure_ascii=False)
+        ref = _relative(path, knowledge_root)
+        for glyph in set(ch for ch in serialized if "\\u4e00" <= ch <= "\\u9fff"):
+            index.setdefault(glyph, []).append({
+                "source_ref": ref,
+                "match_reason": "glyph_string_match_requires_scope_review",
+            })
+    return index
+
+
 def build_hierarchical_analysis_plan(
     score: dict[str, Any],
     request: Any,
@@ -136,6 +157,7 @@ def build_hierarchical_analysis_plan(
     """Create one analysis task per actual work/page/line/character and optional stroke."""
     work = score.get("work", {})
     global_refs = _work_evidence(request, knowledge_root)
+    glyph_evidence_index = _build_glyph_evidence_index(knowledge_root)
     tasks: list[dict[str, Any]] = []
     node_refs: dict[str, list[str]] = {}
 
@@ -190,7 +212,7 @@ def build_hierarchical_analysis_plan(
             for character in line.get("characters", []):
                 character_id = character.get("character_id", "character")
                 glyph = character.get("glyph", "")
-                local = _glyph_evidence(glyph, knowledge_root) if glyph else []
+                local = glyph_evidence_index.get(glyph, []) if glyph else []
                 add_task(character, "character", character_id,
                          [work_id, page_id, line_id], local, glyph)
                 plan = character.get("stroke_plan", {})
