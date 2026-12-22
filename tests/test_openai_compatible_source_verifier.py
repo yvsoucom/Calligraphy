@@ -1,5 +1,7 @@
 # Copyright (c) 2025-2026 Lican Huang
 # Licensed under the MIT License.
+"""Offline tests for the configurable trusted-source model adapter."""
+
 import json
 import os
 import unittest
