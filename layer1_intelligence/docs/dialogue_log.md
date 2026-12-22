@@ -3517,3 +3517,6 @@ The user approved the next step: implement a reusable Trusted Source Registry in
 - Added a reviewer/registry category-consistency check. If the autonomous backend classifies a registered museum as a university (or otherwise conflicts with the profile), the registry match is marked `category_mismatch`, identity verification is withheld and the high-trust path is blocked.
 - Added a regression test for this mismatch case.
 - Follow-up commits: `35a566a87f7d0bfb9fde16398d42bbb7a6171c23` (profile category validation), `bb2e5354945c426da69cd42160fc1843e20425d8` (review category consistency), and `ba39624b8c522e2f8153de1f3578b3a137bc9216` (test).
+
+
+A final validation-path correction ensures that a backend's proposed `high` label is downgraded to `unverified` before assessment validation whenever the registry identity is unmatched, stale, provisional, retired, ambiguous or category-mismatched. This preserves the review record and produces a conservative deferral rather than raising a validation error. Commit: `a718e9b7f197694430c58c39c190741e59a049f2`.
