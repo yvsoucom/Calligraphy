@@ -19,7 +19,7 @@ from .research_agents import (
 )
 from .research_models import to_dict
 from .research_workflow import JsonlResearchStore
-from .claim_knowledge import ClaimReviewQueue
+from .claim_knowledge import AgentClaimReviewAgent, ClaimReviewQueue
 from .source_adapters import BraveWebSearch, HttpDocumentReader, LocalCatalogSearch
 
 
@@ -117,9 +117,10 @@ class NotationSystemAgent:
     """One agent route that coordinates every current research-system capability."""
 
     def __init__(self, *, reasoning_backend=None, routing_backend=None,
-                 reader=None, providers=None):
+                 claim_review_backend=None, reader=None, providers=None):
         self.reasoning_backend = reasoning_backend
         self.routing_backend = routing_backend
+        self.claim_review_backend = claim_review_backend
         self.reader = reader or HttpDocumentReader()
         self.providers = list(providers) if providers is not None else None
 
@@ -149,9 +150,11 @@ class NotationSystemAgent:
             store = JsonlResearchStore(request.evidence_store)
             synthesizer = EvidenceSynthesizer(self.reasoning_backend)
             review_queue = ClaimReviewQueue(request.claim_review_queue)
+            claim_reviewer = (AgentClaimReviewAgent(self.claim_review_backend)
+                              if self.claim_review_backend is not None else None)
             report = NotationResearchAgent(
                 providers, self.reader, store=store, synthesizer=synthesizer,
-                claim_review_queue=review_queue,
+                claim_review_queue=review_queue, claim_review_agent=claim_reviewer,
             ).run(request.instruction, read_limit=max(1, min(request.read_limit, 20)))
             result.research = {
                 "question": report.question,
