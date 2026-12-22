@@ -74,9 +74,10 @@ Optional arguments: `--reference-json`, `--output-dir`, and `--output-stem`. Rep
 - Every authored Layer-2 instance should preserve source traceability in its provenance metadata: stable source ID, source role, Layer-1 relative path or public URL, rights/license, retrieval date, and checksum when available. Do not use machine-specific absolute paths.
 
 
-## CWSR v1.2.0 Li Bai scenario authoring
+## CWSR v1.2.0 Li Bai scenario fixtures
 
-- `libai_jingyesi_v12_scenarios.py` is the active v1.2.0 example author. It generates three independent score instances from one shared four-line, 20-character text structure:
+- `libai_jingyesi_v12_scenarios.py` is a **poem-specific regression fixture generator**, not the general-purpose authoring engine. Its poem text, lineation, Kaishu selection, three scenarios, concept IDs and annotations are deliberately hard-coded to exercise the v1.2.0 schema and semantic validator.
+- It generates three examples:
   1. `01_quiet_studio.json` — sequence-first, with sparse rhythm/performance annotations.
   2. `02_rhythm_authored.json` — relative duration, grouping, accents, pauses and cadence; no compulsory clock or BPM.
   3. `03_full_performance.json` — optional preparation, embodied movement, brush handling, writing, review and audience-facing presentation.
@@ -84,8 +85,14 @@ Optional arguments: `--reference-json`, `--output-dir`, and `--output-stem`. Rep
 
     PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v12_scenarios
 
-  Use `--output-dir` to choose another output directory.
-- Output defaults to `layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/`. Each JSON file is a separate canonical CWSR v1.2.0 score instance.
-- The builder reads current taxonomy version pins and verifies required concept IDs and their declared scopes. Generated examples are explicitly authored synthetic fixtures and require `allow_proposed=True` during semantic validation while the taxonomy remains PROPOSED.
-- No stroke plan, stroke geometry, physical brush trajectory, measured force, or undocumented historical performance is fabricated. The Layer-2 score records symbolic structure and authored semantic intentions; physical realization remains Layer 3.
-- `cwsr_instance_authoring.py` is retained only for validating the archived v1.0.0 migration candidate against `schemas/legacy/cwsr-score-v1.0.0.schema.json`. It is not the active v1.2.0 authoring path.
+- These fixtures remain useful regression examples. Do not extend this file into a collection of poem-specific production generators. New user works should be authored through the planned general-purpose CWSR composer.
+
+## General-purpose CWSR authoring — implementation pending
+
+The required authoring system is a reusable notation composer, analogous to a musician composing a score from an idea and musical knowledge. Its inputs include user text/work content, script, optional style/calligrapher/exemplar, composition preferences, optional rhythm/performance intentions, and source/evidence constraints.
+
+The general pipeline must parse the user's text, resolve script and style independently, retrieve applicable Layer-1 knowledge, compose the most detailed knowledge-supported WORK/RHYTHM/PERFORMANCE notation, preserve provenance and uncertainty, validate against the manifest-pinned CWSR v1.2.0 contract, and serialize the canonical Layer-2 instance.
+
+The same engine must handle different texts, scripts and styles without editing its source code. If character or stroke knowledge is missing, it must report the gap or leave that level unresolved rather than inventing a sequence or physical execution. Layer 3 remains responsible for implementation-specific geometry and realization.
+
+**Current status:** no general-purpose CWSR v1.2.0 composer exists yet. `cwsr_instance_authoring.py` handles the archived v1.0.0 migration-candidate format; `score_authoring.py` handles a legacy Shu Dao format; `raw_score_gen/` provides preliminary image extraction. None is the general composer. See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for the code audit, pipeline and acceptance criteria.
