@@ -167,7 +167,13 @@ def build_hierarchical_analysis_plan(
         task_id = f"analyze-{scope}-{node_id}"
         inherited = []
         for parent_id in parent_ids:
-            inherited.extend(node_refs.get(parent_id, []))
+            inherited.extend(
+                {
+                    "source_ref": source_ref,
+                    "match_reason": f"inherited_parent_context:{parent_id}",
+                }
+                for source_ref in node_refs.get(parent_id, [])
+            )
         refs = global_refs + inherited + local_refs
         deduped = {item["source_ref"]: item for item in refs}
         source_refs = sorted(deduped)
