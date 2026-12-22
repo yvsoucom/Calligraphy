@@ -3039,3 +3039,33 @@ Focused tests cover glyph-only records, unknown concepts, wrong-scope concepts, 
 - No compatibility aliases, legacy-ID resolver, second concept registry or automatic fact inference is introduced.
 - The taxonomy remains PROPOSED; draft-mode validation is for research review only, not normative release.
 - All changes target `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — CWSR v1.2.0 Audit and Legacy Schema Archive
+
+**User request:** Check v1.2.0, move old schemas into a legacy directory, and save this discussion.
+
+### Audit findings and corrections
+- Found a JSON Schema composition defect: the WORK object combined `allOf` with `additionalProperties: false`, potentially rejecting shared fields declared in another subschema. Replaced it with one explicit closed WORK object that declares all supported properties directly.
+- Found a semantic-validation defect: the validator derived the expected concept domain from the supplied concept ID, which could let a cross-domain concept through. It now checks the expected domain of each annotation slot (WORK, RHYTHM, PERFORMANCE), rather than trusting the ID prefix.
+- Added semantic checks for `schema_id` and `schema_version`, and defensive handling for malformed taxonomy domain pins.
+- Added a cross-domain-reference unit test.
+- Re-parsed the corrected v1.2.0 schema JSON and confirmed the WORK definition no longer uses `allOf`.
+
+### Legacy schema relocation
+Moved the following superseded CWSR schemas byte-for-byte to `layer2_notation/notation_system/schemas/legacy/`:
+- `cwsr-score.schema.json`
+- `cwsr-score-v1.0.0.schema.json`
+- `cwsr-score-v1.1.0.schema.json`
+- `cwsr-performance-example-0.2.0.schema.json`
+- `cwsr-performance-example-0.3.0.schema.json`
+- `cwsr_character_composition_schema_v1.0.json`
+
+Kept `cwsr-domain-taxonomy.schema.json` active because it validates the modular taxonomy, and kept `cwsr-character-notation-record.schema.json` active because it is a separate Layer-2 character-record contract, not an obsolete whole-work score schema.
+
+Updated `layer2_notation/notation_system/README.md` to declare v1.2.0 as the current score schema and explain the legacy archive.
+
+### Verification limits
+The v1.2.0 schema JSON was parsed successfully after correction. The semantic tests were extended but have not been executed in the repository runtime; full JSON Schema conformance, fixture validation and end-to-end authoring/renderer checks remain outstanding. No existing score instances or production authoring/rendering workflows were migrated.
+
+All edits target `research/three-layer-agi`; `master` remains untouched.
