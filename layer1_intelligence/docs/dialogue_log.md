@@ -2036,3 +2036,8 @@ Expanded on `research/three-layer-agi`:
 ### Validation and limitations
 
 The repository files were parsed as JSON during the edit workflow. A subsequent read-back confirmed the four stroke catalogues contain 24 entries each and the five component registries contain the counts listed above; sampled IDs were unique within the checked files. This is a structural/read-back check, not formal JSON Schema validation. No Python tests, direct image annotation, practitioner review, score validation, renderer integration or runtime tests were performed. Newly added records remain candidates and must not be treated as verified forms. No score instance, notation schema, notation manifest, renderer or runtime consumer was changed. `master` remains untouched.
+
+
+### Post-update provenance audit
+
+A follow-up read-back found that several pre-existing per-script registry evidence IDs were not yet indexed in `taxonomy/sources.json`. The source index was therefore reconciled with those legacy references as well as the new research. The source index now contains 27 records. A second structural audit found no unresolved `evidence` source IDs in the nine expanded stroke/component registries; all per-file concept IDs are unique, and every record's script field (where present) matches its registry. Existing Xingshu stroke topics include some earlier teaching-supported labels; all newly added realization topics and component candidates remain pending direct review. This source-reference reconciliation does not constitute formal schema validation or expert validation.
