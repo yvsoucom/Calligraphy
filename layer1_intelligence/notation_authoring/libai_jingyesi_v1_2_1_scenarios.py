@@ -69,6 +69,7 @@ def _base_score(score_id: str, scenario_title: str, scenario_description: str) -
         AuthoringRequest(
             text="\n".join(POEM_LINES),
             script_profile="kaishu",
+            scenario="quiet_studio",
             title="静夜思",
             language="zh-Hans",
             score_id=score_id,
