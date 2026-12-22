@@ -120,6 +120,90 @@ class ClaimRelation:
             raise ValueError("unsupported contradiction review status")
 
 
+
+SOURCE_TRUST_LEVELS = {"high", "medium", "low", "unverified"}
+SOURCE_CATEGORIES = {
+    "government_archive", "university", "peer_reviewed",
+    "museum_library", "recognized_expert", "practitioner",
+    "publisher", "general_website", "social_media", "unknown",
+}
+
+
+@dataclass
+class SourceTrustAssessment:
+    """Claim-specific assessment of a source's authority and reliability."""
+    source_id: str
+    category: str
+    trust_level: str
+    authority_scope: str
+    rationale: str
+    verification_basis: str
+    independence_group: str = ""
+    verified_identity: bool = False
+
+    def validate(self) -> None:
+        if self.category not in SOURCE_CATEGORIES:
+            raise ValueError("unsupported source category")
+        if self.trust_level not in SOURCE_TRUST_LEVELS:
+            raise ValueError("unsupported source trust level")
+        if not all((self.source_id, self.authority_scope, self.rationale,
+                    self.verification_basis)):
+            raise ValueError("source trust assessment requires scope, rationale and verification basis")
+        if self.trust_level == "high" and not self.verified_identity:
+            raise ValueError("high-trust sources require verified institutional/author identity")
+
+
+class ClaimReviewBackend:
+    """Backend contract: review_claim(claim_dict) returns decision and source assessments."""
+    def review_claim(self, claim: dict) -> dict:
+        raise NotImplementedError
+
+
+class AgentClaimReviewAgent:
+    """Autonomous first-line reviewer; human review remains an escalation path."""
+    def __init__(self, backend, reviewer_id="claim-evidence-review-agent"):
+        self.backend = backend
+        self.reviewer_id = reviewer_id
+
+    def review(self, claim: KnowledgeClaim) -> dict:
+        claim.validate()
+        if self.backend is None:
+            raise RuntimeError("A claim-review backend is required for agent review")
+        raw = self.backend.review_claim(asdict(claim))
+        if not isinstance(raw, dict):
+            raise TypeError("Claim review backend must return an object")
+        assessments = [SourceTrustAssessment(**item) for item in raw.get("source_assessments", [])]
+        for item in assessments:
+            item.validate()
+        expected = {item.source_id for item in claim.evidence}
+        assessed = {item.source_id for item in assessments}
+        if assessed != expected:
+            raise ValueError("Agent must assess every cited source and no unrelated source")
+        decision = str(raw.get("decision", "deferred"))
+        if decision not in {"accepted", "rejected", "revision_requested", "deferred"}:
+            raise ValueError("unsupported agent review decision")
+        # Conservative deterministic acceptance gate. One verified high-trust
+        # source or two independent medium-trust sources are required.
+        high = any(x.trust_level == "high" and x.verified_identity for x in assessments)
+        medium_groups = {
+            x.independence_group for x in assessments
+            if x.trust_level == "medium" and x.independence_group
+        }
+        corroborated = len(medium_groups) >= 2
+        if decision == "accepted" and not (high or corroborated):
+            decision = "deferred"
+        rationale = str(raw.get("rationale", "")).strip()
+        if not rationale:
+            raise ValueError("agent review must explain its decision")
+        return {
+            "decision": decision,
+            "reviewer": self.reviewer_id,
+            "review_method": "agent",
+            "rationale": rationale,
+            "source_assessments": [asdict(x) for x in assessments],
+            "reviewed_at": _now(),
+        }
+
 class ClaimExtractionBackend:
     """Protocol-like base class: implement extract(question, inspected_sources)."""
     def extract(self, question: str, inspected_sources: List[dict]) -> List[dict]:
