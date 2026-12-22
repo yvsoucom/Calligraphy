@@ -3146,3 +3146,21 @@ The second full run executed 119 tests and reduced the failures to one failure a
 - The Xingshu test now imports its `CHARACTERS` catalogue constant before comparing reported counts with source data.
 
 No taxonomy entries were rewritten or discarded. A fresh CI run is required to verify the remaining fixes.
+
+
+### Final CI verification — passed
+GitHub Actions run **#965** completed successfully on `research/three-layer-agi`: https://github.com/yvsoucom/Calligraphy/actions/runs/51035192175
+
+Results:
+- CWSR v1.2.0 semantic validator tests: **9/9 passed**.
+- Li Bai v1.2.0 JSON Schema and scenario tests: **8/8 passed**.
+- Full repository unittest suite: **119/119 passed**.
+- Three generated Li Bai scenario JSON files were committed.
+- Existing PDF rendering, archived v1.0.0 migration-candidate validation, and legacy Shu Dao PDF steps passed; generated PDF artifacts uploaded.
+
+Committed instances:
+- `layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/01_quiet_studio.json`
+- `layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/02_rhythm_authored.json`
+- `layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/03_full_performance.json`
+
+The tests validate the v1.2.0 schema and semantic rules with explicit `allow_proposed=True`; they do not approve the still-PROPOSED taxonomy or claim that the synthetic performance descriptions are historical facts. All changes remain on `research/three-layer-agi`; `master` is untouched.
