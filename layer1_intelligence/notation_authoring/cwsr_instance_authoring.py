@@ -10,6 +10,7 @@ the canonical artifact; PDF generation is a separate Layer-1 presentation step.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 from pathlib import Path
@@ -142,6 +143,122 @@ def validate_score_instance(
     }
 
 
+
+def _unspecified_dimension() -> dict[str, Any]:
+    return {"status": "unspecified", "value": None, "evidence": "unknown"}
+
+
+def build_score_instance(draft: dict[str, Any]) -> dict[str, Any]:
+    """Build a schema-governed v1 instance from explicitly authored line/character data.
+
+    Only structural metadata and typed unspecified states are supplied here.
+    No stroke sequence, calligraphic structure, timing, brush action or glyph
+    is inferred. Existing authored fields and review annotations are preserved.
+    """
+    if not isinstance(draft, dict):
+        raise ValueError("Authoring draft must be a JSON object.")
+    if draft.get("symbol_legend") is not None or draft.get("symbol_registry_version") is not None:
+        raise ValueError("CWSR v1 authoring does not accept a standalone symbol registry.")
+    if not isinstance(draft.get("score_id"), str) or not draft["score_id"].strip():
+        raise ValueError("Authoring draft requires a non-empty score_id.")
+    if not isinstance(draft.get("work"), dict) or not draft["work"].get("title"):
+        raise ValueError("Authoring draft requires work.title.")
+    source_lines = draft.get("systems")
+    if not isinstance(source_lines, list) or not source_lines:
+        raise ValueError("Authoring draft requires a non-empty systems[] list.")
+
+    score = copy.deepcopy(draft)
+    lines = []
+    for line_index, source_line in enumerate(source_lines, start=1):
+        if not isinstance(source_line, dict):
+            raise ValueError(f"systems[{line_index - 1}] must be an object.")
+        line = copy.deepcopy(source_line)
+        characters = line.get("characters")
+        if not isinstance(characters, list):
+            raise ValueError(f"systems[{line_index - 1}].characters must be an array.")
+        line.setdefault("system_id", f"line_{line_index}")
+        line.setdefault("text", "".join(item.get("glyph", "") for item in characters if isinstance(item, dict)))
+        line.setdefault("rhythm", _unspecified_dimension())
+        line.setdefault("performance", _unspecified_dimension())
+        line.setdefault("notation_symbols", [])
+
+        authored_characters = []
+        for char_index, source_character in enumerate(characters, start=1):
+            if not isinstance(source_character, dict):
+                raise ValueError(f"systems[{line_index - 1}].characters[{char_index - 1}] must be an object.")
+            character = copy.deepcopy(source_character)
+            glyph = character.get("glyph")
+            if not isinstance(glyph, str) or len(glyph) != 1:
+                raise ValueError(
+                    f"systems[{line_index - 1}].characters[{char_index - 1}].glyph must be one character."
+                )
+            character.setdefault("rhythm", _unspecified_dimension())
+            character.setdefault("performance", _unspecified_dimension())
+            character.setdefault("notation_symbols", [])
+            if "stroke_plan" not in character:
+                character["stroke_plan"] = {
+                    "transcription_status": "not_transcribed",
+                    "stroke_count_status": "unknown",
+                    "stroke_events": [],
+                }
+            plan = character["stroke_plan"]
+            if not isinstance(plan, dict) or not isinstance(plan.get("stroke_events"), list):
+                raise ValueError(
+                    f"systems[{line_index - 1}].characters[{char_index - 1}].stroke_plan.stroke_events must be an array."
+                )
+            for stroke_index, stroke in enumerate(plan["stroke_events"], start=1):
+                if not isinstance(stroke, dict):
+                    raise ValueError("Each stroke event must be an object.")
+                stroke.setdefault("sequence_index", stroke_index)
+                stroke.setdefault("verification_status", "unknown")
+                stroke.setdefault("rhythm", _unspecified_dimension())
+                stroke.setdefault("performance", _unspecified_dimension())
+                stroke.setdefault("notation_symbols", [])
+            authored_characters.append(character)
+        line["characters"] = authored_characters
+        lines.append(line)
+
+    score["schema_id"] = "cwsr.calligraphy_score"
+    score["schema_version"] = "1.0.0"
+    score["score_version"] = str(draft.get("score_version", "1.0.0-draft"))
+    score["status"] = draft.get("status", "DRAFT_PENDING_REVIEW")
+    taxonomies = load_all_domain_taxonomies()
+    versions = {
+        domain.lower(): payload["taxonomy_version"]
+        for domain, payload in taxonomies.items()
+    }
+    score["notation"] = {
+        "system": "CWSR",
+        "dimensions": ["structure", "rhythm", "performance"],
+        "levels": ["stroke", "character", "line", "page", "whole_work"],
+        "human_score_style": "symbol_first_music_score",
+        "taxonomy_versions": versions,
+    }
+    score["performance_hierarchy"] = {
+        "canonical_levels": ["whole_work", "page", "line", "character", "stroke"],
+        "symbolic_representation": {
+            "domain_taxonomies": DOMAIN_MANIFESTS,
+            "style": "concept_first_with_optional_embedded_symbols",
+            "unknown_states": {
+                "unspecified": "typed_status_unspecified",
+                "unknown": "typed_status_unknown",
+                "unverified": "aspect_specific_verification_only",
+            },
+            "rule": (
+                "Every authored semantic cue uses a domain-qualified concept ID "
+                "from its owning domain taxonomy. Structural hierarchy and typed "
+                "epistemic states are not symbols."
+            ),
+        },
+        "inheritance_rule": (
+            "Parent-level intentions contextualize child-level notation. "
+            "Child-level detail may refine parent intent but must not silently contradict it."
+        ),
+    }
+    score["systems"] = lines
+    return score
+
+
 def author_instance(source_path: Path, output_path: Path) -> dict[str, Any]:
     """Validate and serialize the supplied authored content without rewriting semantics."""
     score = load_json(source_path)
@@ -156,10 +273,20 @@ def author_instance(source_path: Path, output_path: Path) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--score", type=Path, required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--score", type=Path, help="Validate an existing CWSR v1.0.0 instance.")
+    source.add_argument("--draft", type=Path, help="Build a v1.0.0 instance from explicitly authored systems/characters.")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if args.output:
+    if args.draft:
+        if args.output is None:
+            parser.error("--output is required with --draft")
+        score = build_score_instance(load_json(args.draft))
+        report = validate_score_instance(score)
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        print(f"Authored CWSR v1.0.0 instance written to: {args.output}")
+    elif args.output:
         report = author_instance(args.score, args.output)
         print(f"Validated CWSR instance written to: {args.output}")
     else:
