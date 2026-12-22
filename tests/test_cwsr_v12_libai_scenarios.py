@@ -1,4 +1,4 @@
-"""Schema and semantic conformance tests for Li Bai CWSR v1.2.0 scenarios."""
+"""Schema and semantic conformance tests for Li Bai CWSR v1.2.1 scenarios."""
 import json
 import unittest
 from pathlib import Path
@@ -15,7 +15,7 @@ from layer2_notation.notation_system.validation.score_semantic_validator import 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = (
     ROOT / "layer2_notation" / "notation_system" / "schemas"
-    / "cwsr-score-v1.2.0.schema.json"
+    / "cwsr-score-v1.2.1.schema.json"
 )
 
 
