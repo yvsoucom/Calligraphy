@@ -1,4 +1,4 @@
-"""Author three Li Bai 静夜思 scenarios as CWSR v1.2.0 score instances.
+"""Author three Li Bai 静夜思 scenarios as CWSR v1.2.1 score instances.
 
 The three scores share one exact 20-character poem structure. Scenario-specific
 rhythm and performance annotations are authored at their proper score scopes.
@@ -23,7 +23,7 @@ from layer2_notation.notation_system.validation.taxonomy_loader import (
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT_DIR = (
     REPO_ROOT / "layer2_notation" / "notation_instance" / "instances"
-    / "libai_jingyesi_v1.2.0_scenarios"
+    / "libai_jingyesi_v1.2.1_scenarios"
 )
 POEM_LINES = ("床前明月光", "疑是地上霜", "举头望明月", "低头思故乡")
 POEM_TEXT = "床前明月光，疑是地上霜。举头望明月，低头思故乡。"
@@ -166,7 +166,7 @@ def _require_concepts(score: dict[str, Any]) -> None:
 def build_quiet_studio() -> dict[str, Any]:
     """Sequence-first studio score with deliberately sparse annotations."""
     score = _base_score(
-        "libai-jingyesi-quiet-studio-v1.2.0",
+        "libai-jingyesi-quiet-studio-v1.2.1",
         "Quiet studio",
         "Sequence-first writing in a private studio, with minimal rhythm and performance notation.",
     )
@@ -197,7 +197,7 @@ def build_quiet_studio() -> dict[str, Any]:
 def build_rhythm_authored() -> dict[str, Any]:
     """Relative rhythm score; no absolute clock or compulsory BPM is imposed."""
     score = _base_score(
-        "libai-jingyesi-rhythm-authored-v1.2.0",
+        "libai-jingyesi-rhythm-authored-v1.2.1",
         "Rhythm-authored",
         "Relative durations, grouping, accents, pauses, and cadence are explicitly authored without a compulsory clock.",
     )
@@ -259,7 +259,7 @@ def build_rhythm_authored() -> dict[str, Any]:
 def build_full_performance() -> dict[str, Any]:
     """Full event score: preparation, movement, brush handling, writing, optional presentation."""
     score = _base_score(
-        "libai-jingyesi-full-performance-v1.2.0",
+        "libai-jingyesi-full-performance-v1.2.1",
         "Full performance",
         "A complete illustrative performance event sequence with optional preparation, embodied movement, brush handling, writing, and presentation.",
     )
@@ -334,7 +334,7 @@ def build_full_performance() -> dict[str, Any]:
 
 
 def build_three_scenarios() -> dict[str, dict[str, Any]]:
-    """Return all three v1.2.0 instances after checking taxonomy IDs."""
+    """Return all three v1.2.1 instances after checking taxonomy IDs."""
     scenarios = {
         "01_quiet_studio.json": build_quiet_studio(),
         "02_rhythm_authored.json": build_rhythm_authored(),
@@ -356,7 +356,7 @@ def write_three_scenarios(output_dir: Path = DEFAULT_OUTPUT_DIR) -> list[Path]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate three Li Bai 静夜思 CWSR v1.2.0 scenarios.")
+    parser = argparse.ArgumentParser(description="Generate three Li Bai 静夜思 CWSR v1.2.1 scenarios.")
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     args = parser.parse_args()
     for path in write_three_scenarios(args.output_dir):
