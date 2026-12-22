@@ -10,7 +10,7 @@
 
 Yes. CWSR should support first-class relations between adjacent character occurrences and between adjacent lines. These relations are necessary for faithful notation of calligraphic spacing, visual continuity, rhythm, pauses and transitions.
 
-Do not modify the existing CWSR v1.2.0 schema in place. Existing v1.2.0 scores must remain reproducible against the exact schema and taxonomy versions with which they were authored. Introduce the capability in a new forward-only schema version after the relation model, taxonomy concepts, semantic validation, composer and renderers are coordinated. The proposed target is **CWSR v1.3.0**, subject to the normal schema-versioning review.
+Do not modify the existing CWSR v1.2.0 schema in place. Existing v1.2.0 scores must remain reproducible against the exact schema and taxonomy versions with which they were authored. Introduce the capability in a new forward-only schema version after the relation model, taxonomy concepts, semantic validation, composer and renderers are coordinated. The proposed target is **CWSR v1.2.1**, subject to the normal schema-versioning review.
 
 ## 2. Important finding: concepts exist; relation carriers do not
 
@@ -102,7 +102,7 @@ The final schema may choose a shared structural relation definition with domain-
 
 ## 5. Required semantic validation
 
-The v1.3.0 validator should check at least:
+The v1.2.1 validator should check at least:
 
 1. Relation IDs are globally unique under the score's ID policy.
 2. Both endpoint IDs resolve to structural nodes in the same parent scope.
