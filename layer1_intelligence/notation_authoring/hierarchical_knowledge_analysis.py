@@ -1,0 +1,202 @@
+"""Build explicit, evidence-aware analysis tasks for hierarchical CWSR authoring.
+
+This module does not pretend to perform expert interpretation. It prepares
+scope-specific evidence packets and required analysis stages for a human/AI
+authoring agent. The agent must complete the analyses before treating the
+result as a fully authored score.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+from typing import Any
+
+DOMAINS = ("WORK", "RHYTHM", "PERFORMANCE")
+DOMAIN_GUIDANCE = {
+    "WORK": (
+        "Analyze the written artifact at this scope: identity, structure, script, "
+        "composition/layout, and relationships appropriate to this level."
+    ),
+    "RHYTHM": (
+        "Analyze grouping, continuity, pacing, relative or measured duration, "
+        "pauses, transitions, emphasis, and temporal relationships appropriate "
+        "to this level. Distinguish authored intention from observation/measurement."
+    ),
+    "PERFORMANCE": (
+        "Analyze applicable execution and expressive actions, gesture, movement "
+        "quality, pressure/energy, transitions, and performance instructions. "
+        "Do not invent hidden physical actions from a static image."
+    ),
+}
+GLOBAL_KNOWLEDGE_FILES = (
+    "foundations/standard_stroke_knowledge.json",
+    "foundations/character_stroke_sequences_gf0023_2020.json",
+    "catalogues/kaishu_exemplar_catalogue.json",
+    "catalogues/comparative_exemplars.json",
+    "catalogues/calligrapher_catalogue.json",
+)
+
+
+def _read_json(path: Path) -> Any | None:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        return None
+
+
+def _relative(path: Path, root: Path) -> str:
+    try:
+        return path.resolve().relative_to(root.resolve()).as_posix()
+    except ValueError:
+        return str(path)
+
+
+def _work_evidence(request: Any, knowledge_root: Path) -> list[dict[str, str]]:
+    """Return source pointers, never unreviewed source claims."""
+    source_root = knowledge_root / "sources" / "calligraphy"
+    refs: list[dict[str, str]] = []
+    if not source_root.exists():
+        return refs
+
+    for rel in GLOBAL_KNOWLEDGE_FILES:
+        path = source_root / rel
+        if path.is_file():
+            refs.append({"source_ref": _relative(path, knowledge_root),
+                         "match_reason": "general_domain_knowledge"})
+
+    query_terms = [
+        str(value).casefold()
+        for value in (getattr(request, "title", None),
+                      getattr(request, "style", None),
+                      getattr(request, "exemplar", None))
+        if isinstance(value, str) and value.strip()
+    ]
+    profile = str(getattr(request, "script_profile", "")).casefold()
+    for path in sorted(source_root.rglob("*.json")):
+        if path.name.endswith(".schema.json") or path in [source_root / p for p in GLOBAL_KNOWLEDGE_FILES]:
+            continue
+        data = _read_json(path)
+        if data is None:
+            continue
+        serialized = json.dumps(data, ensure_ascii=False).casefold()
+        reasons = []
+        if profile and profile in serialized:
+            reasons.append("script_profile_reference")
+        if any(term in serialized for term in query_terms):
+            reasons.append("work_style_or_exemplar_candidate")
+        if reasons:
+            refs.append({"source_ref": _relative(path, knowledge_root),
+                         "match_reason": ";".join(reasons)})
+    # Stable deduplication. Matching only creates review candidates.
+    unique = {}
+    for item in refs:
+        unique[item["source_ref"]] = item
+    return list(unique.values())
+
+
+def _glyph_evidence(glyph: str, knowledge_root: Path) -> list[dict[str, str]]:
+    source_root = knowledge_root / "sources" / "calligraphy"
+    refs = []
+    if not source_root.exists():
+        return refs
+    for path in sorted(source_root.rglob("*.json")):
+        if path.name.endswith(".schema.json"):
+            continue
+        data = _read_json(path)
+        if data is None:
+            continue
+        serialized = json.dumps(data, ensure_ascii=False)
+        if glyph in serialized:
+            refs.append({"source_ref": _relative(path, knowledge_root),
+                         "match_reason": "glyph_string_match_requires_scope_review"})
+    return refs
+
+
+def build_hierarchical_analysis_plan(
+    score: dict[str, Any],
+    request: Any,
+    *,
+    knowledge_root: Path,
+    include_optional_strokes: bool = False,
+) -> dict[str, Any]:
+    """Create one analysis task per actual work/page/line/character and optional stroke."""
+    work = score.get("work", {})
+    global_refs = _work_evidence(request, knowledge_root)
+    tasks: list[dict[str, Any]] = []
+    node_refs: dict[str, list[str]] = {}
+
+    def add_task(node: dict[str, Any], scope: str, node_id: str,
+                 parent_ids: list[str], local_refs: list[dict[str, str]],
+                 summary: str | None = None) -> None:
+        task_id = f"analyze-{scope}-{node_id}"
+        inherited = []
+        for parent_id in parent_ids:
+            inherited.extend(node_refs.get(parent_id, []))
+        refs = global_refs + inherited + local_refs
+        deduped = {item["source_ref"]: item for item in refs}
+        source_refs = sorted(deduped)
+        node_refs[node_id] = source_refs
+        tasks.append({
+            "task_id": task_id,
+            "scope": scope,
+            "node_id": node_id,
+            "parent_context_ids": list(parent_ids),
+            "required_domains": list(DOMAINS),
+            "domain_guidance": dict(DOMAIN_GUIDANCE),
+            "source_candidates": [deduped[key] for key in source_refs],
+            "analysis_status": "pending",
+            "output_targets": {
+                "WORK": "work_concept_annotations / scope-specific WORK fields",
+                "RHYTHM": "rhythm.annotations and rhythm.relations",
+                "PERFORMANCE": "performance.events",
+                "cross_level": "explicit relations and parent/child consistency",
+                "epistemic": "information.epistemic_status, source_refs, provenance_refs",
+            },
+            "scope_content": summary,
+            "instruction": (
+                "Analyze this node in its parent context. Separate inherited constraints, "
+                "local findings, cross-level relations, and derived observations. "
+                "For each domain, record supported findings and explicitly mark unknown, "
+                "not-applicable, or unevidenced properties. Source candidates are leads, "
+                "not verified facts. Do not fabricate brushwork, timing, geometry, or gestures."
+            ),
+        })
+
+    work_id = work.get("work_id", "work")
+    add_task(work, "whole_artwork", work_id, [], global_refs,
+             work.get("text") or work.get("title"))
+
+    for page in work.get("pages", []):
+        page_id = page.get("page_id", "page")
+        add_task(page, "page", page_id, [work_id], [], None)
+        for line in page.get("lines", []):
+            line_id = line.get("line_id", "line")
+            add_task(line, "line", line_id, [work_id, page_id], [],
+                     line.get("text"))
+            for character in line.get("characters", []):
+                character_id = character.get("character_id", "character")
+                glyph = character.get("glyph", "")
+                local = _glyph_evidence(glyph, knowledge_root) if glyph else []
+                add_task(character, "character", character_id,
+                         [work_id, page_id, line_id], local, glyph)
+                plan = character.get("stroke_plan", {})
+                if include_optional_strokes and isinstance(plan, dict):
+                    for stroke in plan.get("strokes", []):
+                        stroke_id = stroke.get("stroke_id", "stroke")
+                        add_task(stroke, "stroke", stroke_id,
+                                 [work_id, page_id, line_id, character_id],
+                                 local, f"{glyph} / {stroke_id}")
+
+    return {
+        "workflow": "whole_artwork_to_page_to_line_to_character_optional_stroke",
+        "required_domains": list(DOMAINS),
+        "task_count": len(tasks),
+        "completed_task_count": 0,
+        "analysis_complete": False,
+        "knowledge_root": str(knowledge_root),
+        "evidence_policy": (
+            "Retrieved source candidates are not verified evidence until their "
+            "scope, authority, applicability, and provenance are reviewed."
+        ),
+        "tasks": tasks,
+    }
