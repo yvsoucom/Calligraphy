@@ -65,22 +65,8 @@ jobs:
             layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/01_quiet_studio.pdf
             layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf
           if-no-files-found: error
-      - name: Commit generated PDF beside machine score
-        if: github.event_name == 'push'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/01_quiet_studio.json
-          git add layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/02_rhythm_authored.json
-          git add layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/03_full_performance.json
-          git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
-          git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v1.0.0_migration_draft.pdf
-          git add layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/01_quiet_studio.pdf
-          git add layer2_notation/notation_instance/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf
-          if ! git diff --cached --quiet; then
-            git commit -m "Add generated CWSR human score PDFs [skip ci]"
-            git pull --rebase origin "${GITHUB_REF_NAME}"
-            git push
-          fi
+      - name: Keep generated PDFs as workflow artifacts
+        run: echo "Human-readable score PDFs are retained in the cwsr-human-score-pdfs workflow artifact."
+
       - name: Run complete unittest suite
         run: python -m unittest discover -s tests -v
