@@ -3265,3 +3265,40 @@ The current corpus does not yet contain reviewed per-character stroke transcript
 A final source audit corrected escaped newline sequences in the new composer/fixture modules and confirmed that the composer invokes the active JSON Schema validator before semantic validation. The Li Bai fixture now passes the four explicit poem lines into the common parser rather than embedding a second structural parser.
 
 The current branch contains the implementation, tests, fixture refactor, README and decision/log updates. GitHub Actions lookup for the latest branch commit returned no associated workflow run. Therefore the new tests have been added but are **not yet reported as executed or passing**; run the repository's normal test workflow in a checkout before merging or relying on the implementation. No changes were made to `master`.
+
+
+## 2026-12-22 — Archive superseded authoring utilities
+
+**User instruction:** Move old authoring code into a legacy directory and save this discussion.
+
+### Decision
+
+The active production entry point for new work is `layer1_intelligence/notation_authoring/general_cwsr_composer.py` (CWSR v1.2.0). Superseded, example-specific and old-format authoring workflows should not sit beside it as if they were equivalent production paths. Preserve them under `layer1_intelligence/notation_authoring/legacy/`; do not delete their source history or generated archival artifacts.
+
+### Moved into `legacy/`
+
+- `cwsr_instance_authoring.py` → `legacy/cwsr_instance_authoring.py`: historical CWSR v1.0.0 migration-candidate validator/builder, tied to the archived v1.0.0 schema.
+- `score_authoring.py` → `legacy/score_authoring.py`: Wang Xizhi 快雪時晴帖 authoring in the old Shu Dao JSON format.
+- `score_symbol.py` → `legacy/score_symbol.py`: pre-v1.2 symbolic-score utility that depends on the retired standalone `symbols.json` registry.
+- `rawscoregen.py` → `legacy/rawscoregen.py`.
+- `raw_score_gen/` → `legacy/raw_score_gen/`: preliminary image-based stroke extraction. Its import in the archived runner was updated to the new archived package path.
+
+All moved source files were copied byte-for-byte except the one required archived import-path adjustment in `rawscoregen.py`; the original paths were then removed from the active package. Git history remains intact.
+
+### Deliberately not moved
+
+- `score_json/` remains active in its current location because the existing root `cwsr.py` entry point imports `generate_notes_from_templates_with_lines` from it.
+- `layer1_intelligence/agents/gen_score_agent.py` remains active because `cwsr.py` imports `AI_Artist`.
+- `libai_jingyesi_v12_scenarios.py` remains as a current regression fixture and uses the general composer.
+- `general_cwsr_composer.py` and its tests remain active.
+- The existing Layer-1 rendering implementations remain outside this authoring archive; notation rendering is a separate current responsibility and is not the retired score-authoring utility.
+
+### Documentation updated
+
+- `layer1_intelligence/notation_authoring/legacy/README.md` — archive inventory, purpose, boundaries and retained active dependencies.
+- `layer1_intelligence/notation_authoring/README.md` — active composer versus legacy archive distinction; removed obsolete active commands.
+- Root `Readme.md` — clarifies the active authoring path and the legacy subdirectory.
+
+### Safety and repository constraints
+
+All changes target `research/three-layer-agi`. `master` remains untouched. No archived module is deleted from Git history. The legacy archive is not an invitation to resume these as production authoring paths; any later deletion requires a separate consumer, test and artifact audit.
