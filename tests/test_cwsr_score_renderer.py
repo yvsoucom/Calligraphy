@@ -223,7 +223,7 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
         except ImportError:
             self.skipTest("jsonschema is not installed.")
         schema_path = (
-            ROOT / "layer2_notation/notation_system/schemas/cwsr-score.schema.json"
+            ROOT / "layer2_notation/notation_system/schemas/legacy/cwsr-score.schema.json"
         )
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         jsonschema.Draft202012Validator.check_schema(schema)
@@ -246,7 +246,7 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
             import jsonschema
         except ImportError:
             self.skipTest("jsonschema is not installed.")
-        schema_path = ROOT / "layer2_notation/notation_system/schemas/cwsr-score.schema.json"
+        schema_path = ROOT / "layer2_notation/notation_system/schemas/legacy/cwsr-score.schema.json"
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         jsonschema.validate(practice, schema)
 
