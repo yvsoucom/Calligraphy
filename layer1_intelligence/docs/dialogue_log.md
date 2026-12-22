@@ -4206,3 +4206,26 @@ GitHub Actions run \`51180941074\` was started for the implementation commit and
 - Page splitting is explicit and deterministic; automatic layout optimization is not introduced.
 - Recursive composition constructs the structural hierarchy. The analysis planner still creates pending WORK/RHYTHM/PERFORMANCE tasks; it does not yet execute all reviewed knowledge/research findings into a fully completed notation instance.
 - PERFORMANCE remains a parallel score/event domain rather than being forced into the WORK child tree.
+
+
+## 2026-12-23 — CI Gate and Main-Branch Merge Request
+
+**Request:** Check whether the recursive CWSR composer change passes CI; merge it to the main branch only if CI passes; save this decision and discussion.
+
+### CI check
+
+- Tested implementation commit: \`b473e48987149f05acd068d05fe8cb738e459f08\`.
+- Workflow run: \`51180941074\` (run 1267, “Calligraphy test suite”).
+- At the time of this check, the run was still \`in_progress\`.
+- Job \`unit-tests\` had completed checkout and Python setup. Dependency installation was still running; CWSR v1.2.1 schema/semantic tests, scenario generation, PDF checks, migration checks and the full unittest suite were still pending.
+- Therefore, this run had **not passed** and there was no evidence yet to authorize a merge.
+
+### Merge decision
+
+Do not merge \`research/three-layer-agi\` into \`main\` until the relevant CI run completes successfully. If it fails, inspect and fix the failure, then rerun CI before reconsidering the merge. If it passes, merge only the reviewed change through a pull request and verify the resulting merge commit. Keep \`master\`/the main branch unchanged while the gate is pending.
+
+No pull request was created and no merge was performed during this check because the required passing CI result was not available.
+
+### Follow-up
+
+Recheck run \`51180941074\` for a terminal success/failure result. If successful, compare the exact PR head SHA with the tested commit before merging; do not merge a branch head that has moved beyond the tested commit without a new passing run.
