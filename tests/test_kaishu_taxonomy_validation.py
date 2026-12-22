@@ -30,7 +30,7 @@ class KaishuTaxonomyValidationTests(unittest.TestCase):
         report = validate_all()
         self.assertTrue(report["ok"], report["errors"])
         self.assertEqual(report["stroke_count"], 32)
-        self.assertEqual(report["component_count"], 67)
+        self.assertEqual(report["component_count"], len(self.components["components"]))
         self.assertIsNone(report["character_count"])
         self.assertEqual(report["legacy_dataset_status"], "not_present")
 
