@@ -95,4 +95,23 @@ The general pipeline must parse the user's text, resolve script and style indepe
 
 The same engine must handle different texts, scripts and styles without editing its source code. If character or stroke knowledge is missing, it must report the gap or leave that level unresolved rather than inventing a sequence or physical execution. Layer 3 remains responsible for implementation-specific geometry and realization.
 
-**Current status:** no general-purpose CWSR v1.2.0 composer exists yet. `cwsr_instance_authoring.py` handles the archived v1.0.0 migration-candidate format; `score_authoring.py` handles a legacy Shu Dao format; `raw_score_gen/` provides preliminary image extraction. None is the general composer. See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for the code audit, pipeline and acceptance criteria.
+**Implemented entry point:** general_cwsr_composer.py is the reusable CWSR v1.2.0 authoring pipeline. It accepts arbitrary user text, a script profile, optional style/exemplar, composition preferences, and optional explicitly authored RHYTHM/PERFORMANCE objects. It preserves supplied line breaks and punctuation, creates work/page/line/character nodes, pins loaded taxonomy versions, validates the result semantically, and writes canonical JSON plus an optional knowledge-coverage report.
+
+Run from the repository root:
+
+    PYTHONPATH=. python -m layer1_intelligence.notation_authoring.general_cwsr_composer --request request.json --output score.json --coverage-report coverage.json
+
+The request JSON uses AuthoringRequest fields. For example:
+
+    {
+      "text": "春眠不觉晓，\n处处闻啼鸟。",
+      "script_profile": "kaishu",
+      "style": "颜体",
+      "exemplar": "颜真卿《多宝塔碑》",
+      "language": "zh-Hans",
+      "composition": {"orientation": "vertical", "density": "open"}
+    }
+
+Knowledge retrieval is conservative: matching Layer-1 JSON records are reported as review candidates, not automatically treated as verified facts. The first implementation deliberately emits character-level scores and does not synthesize stroke sequences or geometry from ambiguous records. A human-reviewed knowledge resolver is still required before stroke plans can be emitted. Script and style are separate inputs; style/exemplar intent is preserved in work information attributes. RHYTHM/PERFORMANCE can be supplied as explicit canonical v1.2.0 objects and are not inferred from text. The three Li Bai examples now call this common composer for their shared text structure and remain scenario-specific regression fixtures.
+
+Tests are in tests/test_general_cwsr_composer.py. The archived v1.0.0 authoring module and legacy Shu Dao utilities retain their separate historical roles. See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for design, boundaries and remaining work.
