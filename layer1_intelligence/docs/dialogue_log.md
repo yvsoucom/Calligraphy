@@ -3069,3 +3069,47 @@ Updated `layer2_notation/notation_system/README.md` to declare v1.2.0 as the cur
 The v1.2.0 schema JSON was parsed successfully after correction. The semantic tests were extended but have not been executed in the repository runtime; full JSON Schema conformance, fixture validation and end-to-end authoring/renderer checks remain outstanding. No existing score instances or production authoring/rendering workflows were migrated.
 
 All edits target `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Run CWSR v1.2.0 tests and author three Li Bai scenarios
+
+**Record type:** Schema/semantic validation run and three-scenario authoring implementation  \
+**Branch:** `research/three-layer-agi`
+
+### User request
+Run the full schema and semantic test suite, update the authoring code to generate the three previously discussed scenarios for Li Bai's 《静夜思》, and save this discussion.
+
+### Recovered scenario definitions
+The three previously agreed scenarios are:
+1. **Quiet studio:** sequence-first writing, with minimal rhythm and performance annotations.
+2. **Rhythm-authored:** relative durations, grouping, accents, pauses and cadence, without a compulsory clock.
+3. **Full performance:** preparation, body movement, brush handling, writing, review, and optional audience/presentation.
+
+The same 20 character occurrences are used in all three instances, grouped into the four lines:
+- 床前明月光
+- 疑是地上霜
+- 举头望明月
+- 低头思故乡
+
+### Implementation
+1. Added `layer1_intelligence/notation_authoring/libai_jingyesi_v12_scenarios.py` as a CWSR v1.2.0 scenario builder.
+2. It loads taxonomy versions from the active manifest, checks required concept IDs and their declared scopes, and builds three independent score documents sharing one poem structure.
+3. Generated output directory: `layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.0_scenarios/`.
+4. Added `tests/test_cwsr_v12_libai_scenarios.py`, covering JSON Schema Draft 2020-12 conformance, semantic validation with explicit draft-mode permission, the exact 20-character structure, scenario differences, relative/no-clock rhythm, optional presentation, and absence of fabricated stroke geometry or trajectories.
+5. Updated `.github/workflows/layer1-tests.yml` to run the CWSR semantic tests and the new v1.2.0 schema/scenario tests, generate the three JSON instances, and include them with CI-generated artifacts.
+6. Updated the authoring and notation-instance READMEs.
+7. Corrected `cwsr_instance_authoring.py` so its historical v1.0.0 migration-candidate validator reads the archived v1.0.0 schema from `schemas/legacy/`; it is not the current v1.2.0 authoring interface.
+8. Added the implementation decision to `layer1_intelligence/docs/research_decisions/2026-12-22-cwsr-v1.2.0-taxonomy-pinned-schema-and-semantic-validation.md`.
+
+### Modeling boundaries
+- The three scores are synthetic authored fixtures, not historical records of Li Bai's handwriting or performance.
+- The poem's four-line, 20-character structure is preserved exactly; punctuation is not represented as character glyphs.
+- Rhythm is authored in RHYTHM annotations and does not require absolute clock time or BPM.
+- Performance events are attached at the appropriate whole-work, line or character scope and reference existing structural IDs.
+- No stroke plan, geometry, physical brush trajectory, measured force or undocumented historical action is invented.
+- Layer 2 remains a symbolic notation instance; physical realization belongs to Layer 3.
+
+### Test status
+A GitHub Actions run was triggered by the branch update. Its result is to be appended after completion. Until then, the test suite is not claimed to have passed.
+
+All changes target `research/three-layer-agi`; `master` remains untouched.
