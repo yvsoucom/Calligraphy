@@ -2731,3 +2731,100 @@ Examples include `STRUCTURE.TOP_BOTTOM`, `RHYTHM.ACCENT`, `COMPOSITION.FLOW`, `S
 - The five unrelated script-catalogue test failures remain unmodified. Do not weaken their tests or adjust expected counts without a separate data audit.
 
 **Current status:** The first v1 authoring/validation/PDF pipeline slice is implemented and passes its focused tests and CI generation steps. The complete CI suite remains red due to five known unrelated failures. The Li Bai v1 migration candidate still requires the legacy nested-token audit and human review; the PDF is explicitly a migration-draft counterpart, not approval of its notation semantics.
+
+
+## 2026-12-22 — Forward-Only Legacy Archive Policy for Layer 2
+
+**Record type:** Repository architecture decision proposal and migration policy; file migration pending  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user recommended moving all legacy schemas, notation instances and scores into clearly named legacy directories, retaining them only as historical references and not using them in future development. The user also asked that filenames and directory purposes be made meaningful and unambiguous, and that this discussion be saved.
+
+### Decision direction
+Adopt a **forward-only active architecture**. Legacy artifacts remain readable and preserved as historical research/reference material, but are not normative specifications and must not be used by new implementations.
+
+This continues the user's earlier constraints:
+- Work only on `research/three-layer-agi`; leave `master` untouched.
+- Preserve the v0.8.0/master baseline and historical research.
+- New CWSR must not depend on legacy IDs or the old symbol registry.
+- Do not add backward compatibility, legacy aliases or runtime legacy-ID resolution.
+- Migrate active authoring instances and PDF generation together to the modular WORK/RHYTHM/PERFORMANCE architecture, concept-owned optional symbols and the new schema.
+- Preserve unresolved information and provenance; do not invent evidence.
+- Save design discussions in this dialogue log.
+
+### Proposed directory policy
+
+Keep active and historical materials physically separate:
+
+```text
+layer2_notation/
+├── notation_system/                 # active, normative notation-system definitions
+│   ├── schemas/                     # only current approved schemas
+│   ├── taxonomy/                    # current modular domain taxonomy
+│   ├── grammar/                     # current grammar, if required
+│   ├── ontology/                    # current normative ontology documents
+│   └── validation/                  # active validators and conformance rules
+├── notation_instance/
+│   ├── instances/                   # active instances conforming to current schema
+│   └── legacy/                      # historical instances, reference only
+│       ├── scores/
+│       │   ├── machine_readable/
+│       │   ├── human_readable/
+│       │   └── generated_outputs/
+│       ├── shu_dao/
+│       ├── performance_scenarios/
+│       └── migration_drafts/
+└── legacy/
+    └── notation_system/             # superseded schemas, grammars, registries,
+                                     # taxonomies and design snapshots
+        ├── schemas/
+        ├── grammars/
+        ├── taxonomies/
+        ├── symbol_registries/
+        └── design_snapshots/
+```
+
+The tree is a target organization, not an instruction to create every empty directory. Use directories only when there are files to place there. Existing active modular taxonomy and any newly approved canonical schema stay in the active paths. Superseded score schemas, old flat taxonomies/registries, obsolete score instances and historical PDFs/JSONs are candidates for the corresponding legacy paths.
+
+### Classification rules
+
+1. **Active normative:** current approved schema, current modular taxonomy, current grammar/ontology contracts, active validators and current canonical notation instances. These are allowed as implementation dependencies.
+2. **Active draft:** explicitly marked draft and under current review. Keep separate from normative releases and label its status/version clearly; do not silently treat it as production.
+3. **Legacy reference:** superseded schema versions, obsolete/experimental score formats, historical machine scores, human score PDFs/Markdown, old scenarios, legacy Shu Dao artifacts, and generated outputs tied to retired contracts. Retain for reading and comparison only.
+4. **Migration evidence:** mapping tables, audits and conversion reports may remain in a clearly named migration/research area while migration is underway. They must not become runtime registries or permanent compatibility layers.
+5. **Unrelated Layer-1 knowledge/source schemas and Layer-3 implementation schemas:** do not move them merely because their filenames contain “schema”. Classify by ownership and actual contract role.
+
+### Naming rules
+
+- Use descriptive, domain-qualified names; avoid ambiguous names such as `score.json`, `schema.json`, `symbols.json`, `old/` or `backup/`.
+- Include artifact type, subject/instance ID, script/profile where relevant, and version/status in filenames.
+- Keep machine-readable source distinct from derived human-readable output.
+- Every legacy directory must contain a README stating scope, why contents are legacy, historical versions covered, provenance expectations, and the explicit rule: reference-only; no new runtime/build/test dependency.
+- Each archived artifact retains its original filename and internal content unless a separate provenance-preserving migration record explains a change. Git history is also retained.
+
+### Dependency and validation policy
+
+- No new code, schema, renderer, validator, CI workflow or active score may import, load, validate against or resolve IDs from legacy paths.
+- Do not include legacy files in active schema discovery or default test/renderer input globs.
+- Legacy examples may be used for one-off migration/conversion analysis, but only through explicit migration tooling that writes a new active-format artifact; legacy source remains unchanged.
+- CI should validate active contracts and active instances only. Add a repository check that rejects active-code references to legacy paths and old registry IDs after the consumer migration is complete.
+- Do not delete historical material. Archive it in the working tree and retain Git history.
+
+### Migration sequence
+
+1. Inventory every Layer-2 schema, taxonomy, grammar, symbol registry, notation instance, score, PDF/SVG, scenario, fixture and consumer.
+2. Classify each as active normative, active draft, legacy reference, or migration evidence. Resolve ambiguous items before moving them.
+3. Finalize the forward-only active schema and modular domain taxonomy.
+4. Migrate approved active instances and the human-score renderer/validator together; retain unresolved values and evidence status.
+5. Move superseded schemas and historical scores/instances into the legacy paths, preserving content and provenance.
+6. Update READMEs, imports, manifests, renderer inputs, test fixtures and CI paths. Remove all runtime references to legacy IDs/registries; do not add compatibility aliases.
+7. Run active-only validation, renderer regression tests and a repository-wide dependency scan.
+8. Review the final tree and commit the migration on `research/three-layer-agi` only.
+
+### Current repository observations
+
+The current branch has an active modular taxonomy direction documented in `layer2_notation/notation_system/README.md`, while older `notation.json`, flat taxonomy and `symbols.json` are still described as a legacy production path. The notation-instance README already identifies `shu_dao_score/` as legacy and `instances/` as the active home. The branch also contains historical Li Bai v0.8.0 score/PDF artifacts, v1.0.0 migration drafts, five-script exemplar score drafts, performance scenario JSONs, multiple score schemas and historical fixtures. These must be individually classified; do not assume every draft or exemplar is automatically obsolete.
+
+### Scope and status
+This commit records the policy and proposed target organization only. **No files have been moved, renamed, deleted, or changed in their schema/content.** No runtime dependency or CI behavior has been changed, and no migration validation is claimed. The next step is a complete path-and-consumer inventory followed by a controlled migration. 
