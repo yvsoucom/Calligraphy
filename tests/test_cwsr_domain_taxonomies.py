@@ -66,7 +66,7 @@ class TestCWSRDomainTaxonomies(unittest.TestCase):
         self.assertNotIn("symbolIds", schema["$defs"])
         self.assertEqual(
             schema["$defs"]["conceptIds"]["items"]["pattern"],
-            r"^cwsr\.(work|rhythm|performance)\.[a-z0-9_.]+$",
+            r"^cwsr\\.(work|rhythm|performance)\\.[a-z0-9]+(?:[._][a-z0-9]+)*$",
         )
         character = schema["$defs"]["character"]
         self.assertNotIn("stroke_events", character.get("properties", {}))
