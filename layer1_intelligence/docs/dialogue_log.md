@@ -3212,3 +3212,35 @@ Missing knowledge must be exposed as unresolved or a review task, not silently g
 This discussion records the architectural decision and audit only. It does **not** claim that the general-purpose composer has been implemented. The next milestone is to build a reusable CWSR v1.2.0 authoring pipeline and convert the three Li Bai scenarios into regression fixtures that run through that common engine.
 
 All documentation changes target `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Implement general-purpose CWSR v1.2.0 composer
+
+**User instruction:** Proceed with the general-purpose composer implementation and save this discussion. The agreed architecture remains: user text + script + optional distinct style/exemplar + Layer-1 knowledge + optional authored composition/rhythm/performance intentions. Li Bai scenarios are regression fixtures, not production-specific generators.
+
+### Implemented
+- Added `layer1_intelligence/notation_authoring/general_cwsr_composer.py`.
+- The request model accepts arbitrary text, script profile, optional title/language/style/exemplar/creator/score ID, composition preferences, optional canonical RHYTHM/PERFORMANCE objects, source references and knowledge roots.
+- Text parsing preserves user line breaks, punctuation and blank lines; the composer creates stable work/page/line/character IDs and retains the original text.
+- Script and style/exemplar remain separate. Style and exemplar are stored as authored attributes rather than being misrepresented as historical facts.
+- The composer loads taxonomy version pins from the existing manifest loader and calls the CWSR v1.2.0 semantic validator before returning a score.
+- Added conservative Layer-1 JSON retrieval. Matching records are surfaced as review candidates with file/pointer, script/style match and epistemic-status hints; unmatched glyphs are reported.
+- Added CLI output for canonical score JSON and optional coverage report.
+- Added `tests/test_general_cwsr_composer.py` covering arbitrary texts, multiple scripts/styles, line/punctuation preservation, schema/semantic validity, retrieval uncertainty and invalid script rejection.
+- Refactored `libai_jingyesi_v12_scenarios.py` so its shared score hierarchy, text parsing, taxonomy pins and provenance come from the general composer. Its three scenario-specific annotations remain regression fixture content.
+- Updated the notation-authoring README and the architecture decision document.
+
+### Important safety/epistemic boundary
+The first implementation intentionally emits character-level scores only. It does not automatically convert heterogeneous or insufficiently reviewed knowledge records into stroke plans, and it does not infer geometry or brush execution. Retrieval candidates require review; unsupported glyph detail remains unresolved. This avoids silently promoting candidate data into validated notation. A reviewed knowledge resolver and explicit adapters for source/evidence/review status are still required before automatic stroke-plan composition.
+
+RHYTHM and PERFORMANCE are optional and accepted only as explicit canonical v1.2.0 objects. They are not inferred from poem text. Taxonomy concepts remain PROPOSED, so the composer defaults to explicit draft-mode semantic validation; approved-only validation is available via CLI.
+
+### Files changed
+- Added `layer1_intelligence/notation_authoring/general_cwsr_composer.py`
+- Added `layer1_intelligence/notation_authoring/tests/test_general_cwsr_composer.py`
+- Updated `layer1_intelligence/notation_authoring/libai_jingyesi_v12_scenarios.py`
+- Updated `layer1_intelligence/notation_authoring/README.md`
+- Updated `layer1_intelligence/docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md`
+- Updated this dialogue log
+
+All commits target `research/three-layer-agi`; `master` remains untouched. CI status must be checked before claiming the new or full test suite passes.
