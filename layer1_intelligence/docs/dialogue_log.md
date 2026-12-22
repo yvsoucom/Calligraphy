@@ -3113,3 +3113,15 @@ The same 20 character occurrences are used in all three instances, grouped into 
 A GitHub Actions run was triggered by the branch update. Its result is to be appended after completion. Until then, the test suite is not claimed to have passed.
 
 All changes target `research/three-layer-agi`; `master` remains untouched.
+
+
+### CI first-run finding and correction
+The first complete CWSR v1.2.0 focused CI run executed all 9 semantic-validator tests successfully and all 8 new scenario tests; 7 scenario tests passed, while the scenario-distinction test exposed that the line/character performance events had been attached to the rhythm-authored builder instead of the full-performance builder. This was an authoring-placement defect, not a schema or semantic-validator failure.
+
+Corrected the builder so:
+- the rhythm-authored scenario contains RHYTHM annotations and no nested line/character performance events;
+- body-movement performance is attached to a line node, where its PERFORMANCE concept is declared;
+- brush-handling performance is attached to a character node, where its PERFORMANCE concept is declared;
+- the full-performance scenario retains whole-work preparation, writing, review and optional presentation events.
+
+The test now also asserts that the rhythm-authored scenario stays performance-sparse. A fresh CI run is required to verify the correction; the first run is recorded as **failed** and is not represented as a passing suite.
