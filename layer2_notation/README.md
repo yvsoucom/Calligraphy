@@ -14,7 +14,6 @@ Layer 2 contains notation-system definitions, authored notation instances, and f
 notation_instance/
 ├── instances/
 │   ├── libai_jingyesi_v1.2.1_scenarios/
-│   └── exemplar_scores/
 ├── performance_scenarios/
 └── legacy/
     ├── cwsr_v1_2_0_scenarios/
