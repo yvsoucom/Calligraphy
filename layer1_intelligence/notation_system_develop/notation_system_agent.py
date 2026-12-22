@@ -19,6 +19,7 @@ from .research_agents import (
 )
 from .research_models import to_dict
 from .research_workflow import JsonlResearchStore
+from .claim_knowledge import ClaimReviewQueue
 from .source_adapters import BraveWebSearch, HttpDocumentReader, LocalCatalogSearch
 
 
@@ -39,6 +40,7 @@ class AgentRequest:
     repository_root: str = "."
     read_limit: int = 5
     evidence_store: str = "layer1_intelligence/notation_system_develop/research_data/evidence.jsonl"
+    claim_review_queue: str = "layer1_intelligence/notation_system_develop/research_data/claim_review.jsonl"
 
 
 @dataclass
@@ -146,8 +148,10 @@ class NotationSystemAgent:
                 )
             store = JsonlResearchStore(request.evidence_store)
             synthesizer = EvidenceSynthesizer(self.reasoning_backend)
+            review_queue = ClaimReviewQueue(request.claim_review_queue)
             report = NotationResearchAgent(
-                providers, self.reader, store=store, synthesizer=synthesizer
+                providers, self.reader, store=store, synthesizer=synthesizer,
+                claim_review_queue=review_queue,
             ).run(request.instruction, read_limit=max(1, min(request.read_limit, 20)))
             result.research = {
                 "question": report.question,
@@ -155,6 +159,7 @@ class NotationSystemAgent:
                 "inspected": report.inspected,
                 "evidence": [to_dict(x) for x in report.evidence],
                 "synthesis": report.synthesis,
+                "claims": [to_dict(x) for x in report.claims],
             }
             result.limitations.extend(report.limitations)
             if plan.task == "notation":
