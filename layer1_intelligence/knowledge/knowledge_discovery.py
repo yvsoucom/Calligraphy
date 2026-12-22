@@ -87,17 +87,24 @@ def build_web_search_queries(
             terms += ["calligraphy brush gesture performance historical evidence"]
         queries.append({
             "task_id": str(gap.get("task_id", "")),
+            "target_task_ids": [str(gap.get("task_id", ""))],
             "scope": str(gap.get("scope") or ""),
             "node_id": str(gap.get("node_id") or ""),
             "domain": str(domain or ""),
             "query": " ".join(terms),
         })
-    seen, result = set(), []
+    # One web query can serve many same-scope tasks in the same domain.
+    # Keep all task IDs so evidence candidates remain traceable to each gap.
+    grouped = {}
     for item in queries:
-        key = (item["task_id"], item["domain"], item["query"])
-        if key not in seen:
-            seen.add(key)
-            result.append(item)
+        key = (item["scope"], item["domain"], item["query"])
+        if key not in grouped:
+            grouped[key] = item
+        else:
+            grouped[key]["target_task_ids"].extend(item["target_task_ids"])
+    result = list(grouped.values())
+    for item in result:
+        item["target_task_ids"] = list(dict.fromkeys(item["target_task_ids"]))
     return result
 
 
@@ -255,3 +262,88 @@ def load_reviewed_knowledge(knowledge_root: Any) -> list[dict[str, Any]]:
             elif isinstance(value, list):
                 stack.extend(value)
     return records
+
+
+
+def execute_web_discovery(
+    search_requests: Iterable[dict[str, Any]],
+    *,
+    provider: Any = None,
+    reader: Any = None,
+    read_limit: int = 5,
+) -> dict[str, Any]:
+    """Execute configured public-web discovery and bounded source inspection.
+
+    Defaults reuse Layer-1's existing Brave Search and safe HTTP reader. The
+    BRAVE_SEARCH_API_KEY environment variable is required unless a provider is
+    injected. Retrieved page text remains unreviewed; this function never
+    extracts or verifies factual claims and never downloads source files.
+    """
+    from layer1_intelligence.notation_system_develop.source_adapters import (
+        BraveWebSearch, HttpDocumentReader,
+    )
+
+    provider = provider or BraveWebSearch()
+    reader = reader or HttpDocumentReader()
+    requests = list(search_requests)
+    raw_hits = []
+
+    def search_adapter(query: str):
+        matches = [item for item in requests if item["query"] == query]
+        sources = provider.search(query)
+        rows = []
+        for source in sources:
+            rows.append({
+                "title": source.title,
+                "url": source.uri,
+                "creator": source.metadata.get("creator", ""),
+                "institution": source.publisher,
+                "persistent_id": source.metadata.get("persistent_id", ""),
+                "publication_date": source.metadata.get("publication_date", ""),
+                "locator": source.evidence_scope,
+                "language": source.metadata.get("language", ""),
+                "provider": source.metadata.get("provider", "configured Layer-1 provider"),
+                "snippet": source.evidence_scope,
+                "license": source.license,
+                "rights_status": source.metadata.get("rights_status", "unknown"),
+                "terms_url": source.metadata.get("terms_url", ""),
+                "_source_record": source,
+                "_target_task_ids": [task_id for match in matches
+                                     for task_id in match.get("target_task_ids", [match.get("task_id", "")])],
+            })
+        raw_hits.extend(rows)
+        return rows
+
+    normalized = collect_web_candidates(requests, search_adapter)
+    inspected, inspection_errors = [], []
+    for row in raw_hits[:max(0, int(read_limit))]:
+        source = row["_source_record"]
+        try:
+            body = reader.read(source)
+            inspected.append({
+                "candidate_id": next((item["candidate_id"] for item in normalized["candidates"]
+                                      if item["source"]["url"] == source.uri), None),
+                "target_task_ids": row["_target_task_ids"],
+                "source_url": source.uri,
+                "source_title": source.title,
+                "retrieval_status": "retrieved_unreviewed",
+                "content_type": "public_html_or_text",
+                "text_excerpt": body[:12000],
+                "text_truncated": len(body) > 12000,
+                "review_status": "needs_claim_level_review",
+                "warning": "Retrieved text is unreviewed source material, not an accepted factual claim.",
+            })
+        except Exception as exc:
+            inspection_errors.append({"url": source.uri, "error": str(exc)})
+    for candidate in normalized["candidates"]:
+        candidate.pop("_source_record", None)
+    normalized["inspected_sources"] = inspected
+    normalized["inspection_errors"] = inspection_errors
+    normalized["search_request_count"] = len(requests)
+    normalized["inspected_source_count"] = len(inspected)
+    normalized["policy"] = (
+        "Search results and retrieved page text are discovery material only. "
+        "No claims are extracted, verified, or promoted automatically. "
+        "Source downloads are disabled; rights and reuse permissions require separate review."
+    )
+    return normalized
