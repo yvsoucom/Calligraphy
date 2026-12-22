@@ -2395,3 +2395,58 @@ Before recommending or implementing a change to Layer-2 taxonomy, inspect the re
 ### Status and boundaries
 
 This entry corrects the immediately preceding recommendation and records the governing prior decision. No taxonomy JSON, directory, schema, manifest, score, renderer or test was changed in this correction. The existing legacy `symbols.json` and consumers remain subject to the already-planned coordinated forward-only migration; this entry does not claim that migration is complete. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Physical Directory Hierarchy Versus Logical Taxonomy Hierarchy
+
+**Record type:** Repository file-organization principle; implementation audit pending  
+**Branch:** `research/three-layer-agi`
+
+### User question
+
+The user asked whether project files should be organized in hierarchical directories and requested that the discussion be saved.
+
+### Decision
+
+Use **hierarchical directories at the architectural/module level**, but do not mirror every level of a logical taxonomy as a physical directory tree.
+
+The project must distinguish:
+
+1. **Logical semantic hierarchy:** domains, categories, subcategories, parent-child relations, script profiles, concepts and scopes. These belong in machine-readable taxonomy records and schemas.
+2. **Physical repository hierarchy:** stable boundaries between layers, subsystems, artifact types, datasets and independently maintained resources. These belong in directories.
+
+### Layer-2 taxonomy rule
+
+The canonical target remains the three domain taxonomy files:
+
+- `layer2_notation/notation_system/taxonomy/work_taxonomy.json`
+- `layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json`
+- `layer2_notation/notation_system/taxonomy/performance_taxonomy.json`
+
+Do not create a directory for every category, subcategory or concept merely to display a tree. WORK script profiles (楷书、行书、草书、隶书、篆书) remain part of WORK taxonomy, not five separate top-level taxonomy directories. Each concept owns its semantic definition and optional embedded `symbol` field; no separate symbol directory or canonical symbol registry is part of the target architecture.
+
+If a domain taxonomy eventually becomes too large for one file, it may be split into files or subdirectories only when there is demonstrated scale, ownership or maintenance benefit. The manifest/schema must still define one complete, unambiguous canonical concept set, with stable IDs and explicit references. File paths must not become semantic identities.
+
+### Repository-wide organization principles
+
+- Keep the three project layers as the primary architectural boundary: Layer 1 authoring/agents, Layer 2 notation, Layer 3 implementations.
+- Within a layer, use directories for distinct responsibilities and artifact classes (for example schemas, taxonomy, ontology/specifications, notation instances, migration inputs, reference resources, renderers and tests), where those boundaries are real and useful.
+- Group growing collections of independent exemplars or datasets by stable retrieval dimensions such as work, script, calligrapher or source collection only when that grouping improves discovery and maintenance. Do not create empty or speculative directory trees in advance.
+- Keep source/reference assets, canonical notation data, generated outputs, schemas and executable code separate; do not mix files merely because they concern the same subject.
+- Prefer a small number of meaningful directory levels. Use filenames, metadata, IDs and manifests for finer classification.
+- Avoid duplicate copies of the same canonical data in multiple directories. Use references/metadata where one resource is shared.
+- Directory moves must be coordinated with manifests, imports, tests, renderer paths and score references. A directory reorganization is not complete until consumers are audited and validated.
+
+### Practical target for current Layer-2 taxonomy
+
+Keep the three canonical domain taxonomy files together under `notation_system/taxonomy/`. Keep taxonomy schemas under `notation_system/schemas/`, ontology/specification documents under their established documentation area, migration-only mapping worksheets under `notation_system/migration/`, and score instances under `notation_instance/`. Do not create per-category directories or a separate `symbols/` directory.
+
+### Prior-decision review and conflict resolution
+
+Reviewed the current branch's `dialogue_log.md`, taxonomy README and `notation-v1.0.0.json`. The log's immediately preceding correction, **“Correction: Taxonomy-Owned Symbols and Review of Prior Decisions,”** supersedes the earlier same-day proposal that suggested physical category/subcategory directories and a separate symbol resource. The notation manifest confirms the three domain taxonomy paths and explicitly sets `standalone_registry`, `legacy_aliases` and `runtime_legacy_id_resolution` to false.
+
+The taxonomy README still contains historical/legacy passages describing `symbols.json` and a separate `scripts/` directory. Its later “Updated target” sections describe the intended concept-owned-symbol model. Those legacy passages should be reconciled during documentation cleanup; their presence does not supersede the newer decision or authorize a return to the old architecture.
+
+### Status and boundaries
+
+This entry records the organization principle and target direction only. No directories or files were moved, created or deleted; no taxonomy, schema, manifest, score, renderer or test was changed. A full repository tree audit and coordinated migration plan are still required before physical reorganization. No test or validation run is claimed. All changes are on `research/three-layer-agi`; `master` remains untouched.
