@@ -129,3 +129,29 @@ Implemented:
 Important limits: this is an analysis-task planner, not a completed expert-analysis engine. Tasks remain pending until a human/AI analysis stage reviews evidence and writes supported findings into the canonical score's domain containers. The generic plain-text composer still creates one page; explicit pagination/page-layout authoring remains a follow-up. The semantic validator does not yet require completed analysis because forcing non-empty domain annotations could encourage fabricated values. CI verification is pending; do not claim tests pass until the Actions run completes.
 
 All changes are on `research/three-layer-agi`; `master` remains untouched.
+
+
+## External web knowledge discovery and continuous Layer-1 corpus growth — 2026-12-22
+
+The user approved extending the hierarchical CWSR analysis-execution stage with a web-research fallback: when the Layer-1 project knowledge corpus has insufficient evidence for a particular task/domain/scope, the system should search the public web for relevant knowledge, qualify the evidence, and propose reusable records for the Layer-1 knowledge base so that the corpus grows over time.
+
+The hierarchy and three-domain requirement remain unchanged: whole artwork → every page → every line → every character → optional stroke; at every scope, analyze WORK, RHYTHM and PERFORMANCE in enclosing context.
+
+Agreed principles:
+- Search local Layer-1 knowledge first; detect and describe the exact knowledge gap before web discovery.
+- Search credible, domain-relevant sources, preferring institutional collections, museums, libraries, archives, universities, primary/digitized sources, peer-reviewed scholarship and reputable specialist references.
+- Preserve claim-level provenance: source title/creator/institution, canonical URL and persistent IDs, publication/access dates, exact page/folio/record locator, extracted evidence, task/domain/scope relevance, language/translation, rights/license/access terms, local-file SHA-256 where applicable, review status and corroborating/conflicting sources.
+- Keep discovered, extracted-unreviewed, reviewed, verified, conflicting, rejected and superseded knowledge distinct. A search result, snippet, candidate match or AI summary is not verified knowledge.
+- Do not automatically promote web findings into verified Layer-1 knowledge. Add them as reviewable candidate records; apply explicit review/verification policy.
+- Publicly viewable does not mean reusable. Verify item-level rights before downloading or committing images/scans/text. If reuse is not permitted, retain metadata, links and permitted concise evidence notes rather than protected files.
+- Separate general script/stroke knowledge from claims about a particular historical work; distinguish direct visual observation, scholarly interpretation and inference.
+- Never invent historical brushwork, pressure, speed, timing, trajectory, geometry or gestures. If evidence remains inadequate after search, preserve unknown/unsupported/conflicting status.
+- Layer 1 handles retrieval, gap detection, web research, extraction, review, corpus curation and score authoring; Layer 2 holds traceable canonical notation instances; Layer 3 performs interpretation/realization and must label reconstructions as such rather than historical fact.
+
+Proposed task flow: pending → local retrieval → gap detected → web discovery → evidence extracted → review required → analysis → validation → completed, with holding states such as unknown after search, conflicting evidence, blocked by rights and needs human review. Exact status/schema placement must be checked against v1.2.1 before any version bump.
+
+Implementation sequence: audit/reuse current knowledge retrieval and verified-only mechanisms; define knowledge-gap/evidence-bundle contracts; implement local-first gap detection; add targeted web discovery and corroboration; extract provenance/rights-aware claims; add review/curation transitions; integrate qualified evidence into the hierarchical analysis executor; test no-evidence, weak/conflicting sources, rights restrictions, unknown-after-search and unsupported-performance safeguards; then expose evidence completeness in reports/PDF.
+
+Detailed design record: `layer1_intelligence/docs/cwsr_web_knowledge_discovery_and_corpus_growth_2026-12-22.md`.
+
+This is an approved design direction, not a claim that web discovery, automatic ingestion, review promotion or completed hierarchical analysis has already been implemented. Continue on `research/three-layer-agi`; `master` remains untouched.
