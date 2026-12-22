@@ -187,3 +187,7 @@ The records deliberately separate exact work metadata from broad principles. Smi
 The knowledge coverage algorithm now retains framework-only records as `local_context_only_ids` while leaving the task/domain gap open. This prevents general technique references from being mistaken for exact evidence about a particular stroke or historical performance.
 
 The execution bridge stores only a 20-word preview, word count and SHA-256 of retrieved page text, rather than copying long source passages into the repository. No images were downloaded or rights status inferred beyond the exact source-page terms.
+
+### Search batching refinement
+
+Search requests are grouped by hierarchy scope and CWSR domain. Distinct line/character summaries are aggregated into the same targeted query, while all target task IDs are preserved. This avoids a separate network request for every character without losing traceability. The query batching tests include distinct glyph contexts.
