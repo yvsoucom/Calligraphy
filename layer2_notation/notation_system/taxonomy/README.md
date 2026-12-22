@@ -200,3 +200,16 @@ All new concepts remain `PROPOSED`. The old files and runtime consumers are stil
 
  
 **Contextual refinement (2026-12-22):** The RHYTHM taxonomy now has 34 concepts (12 with embedded symbols). Li Bai score review added `cwsr.rhythm.sustain` for the 12 character-level `RHYTHM.SUSTAIN` occurrences and `cwsr.rhythm.continuity` as a proposal for the four line-level occurrences paired with `RHYTHM.CONTINUE`. The fifth `continuity` occurrence at whole-work scope remains unresolved. All records remain `PROPOSED`.
+
+
+## Observable WORK counterparts of brush methods
+
+Brush-method concepts remain owned by PERFORMANCE, but calligraphy reconstruction and simulation also require a separate WORK description of the visible trace. These are not duplicate meanings or one-to-one proof of physical actions. The WORK taxonomy therefore includes proposed, independently defined observable features:
+
+- `cwsr.work.stroke.start_appearance`: visible stroke-start morphology (related to, but not identical with, 藏锋 / 露锋).
+- `cwsr.work.stroke.terminal_appearance`: visible terminal morphology (related to, but not identical with, 回锋 / 出锋).
+- `cwsr.work.stroke.contour_profile` and `cwsr.work.stroke.axis_trace`: observable contour and apparent visual axis (useful for describing the result associated with 中锋 / 侧锋, but not proof of actual tip orientation or trajectory).
+- `cwsr.work.stroke.width_profile`: visible width variation (related to, but not identical with, 提按 or measured pressure).
+- `cwsr.work.stroke.turning_geometry`: visible shape at a turn (related to, but not identical with, 转锋).
+
+Layer 3 can use WORK features as visual targets/constraints and PERFORMANCE concepts as process instructions or hypotheses for producing them. A finished image may support WORK annotation without supporting a unique PERFORMANCE inference. All six concepts are PROPOSED and require expert/source review before production use.
