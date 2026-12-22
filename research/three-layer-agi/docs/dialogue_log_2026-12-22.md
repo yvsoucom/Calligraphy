@@ -155,3 +155,18 @@ Implementation sequence: audit/reuse current knowledge retrieval and verified-on
 Detailed design record: `layer1_intelligence/docs/cwsr_web_knowledge_discovery_and_corpus_growth_2026-12-22.md`.
 
 This is an approved design direction, not a claim that web discovery, automatic ingestion, review promotion or completed hierarchical analysis has already been implemented. Continue on `research/three-layer-agi`; `master` remains untouched.
+
+
+## Local-first web knowledge discovery implementation — 2026-12-23
+
+The user approved implementing the previously recorded web-research fallback and continuous Layer-1 knowledge-growth workflow.
+
+Implemented on `research/three-layer-agi`:
+- Added `layer1_intelligence/knowledge/knowledge_discovery.py` with reviewed-knowledge coverage assessment, task/domain-specific query generation, an injected web-search provider contract, candidate normalization, claim-level review records, corroboration requirements for verified claims, rights safeguards, and explicit unresolved-gap states.
+- Local coverage counts only records marked reviewed/verified and matching the task domain and scope. Unreviewed planner candidates do not count as sufficient knowledge.
+- Integrated coverage and web-discovery request generation into `general_cwsr_composer.py`. The composer analysis report now identifies uncovered WORK/RHYTHM/PERFORMANCE tasks and emits focused search requests for them.
+- Added `tests/test_knowledge_discovery.py` covering gap detection, reviewed-vs-unreviewed evidence, query targeting, candidate provenance, URL filtering, provider errors, verification/corroboration, rights restrictions and unknown/conflicting outcomes.
+
+The search provider is intentionally injected rather than tied to one vendor or API. Search results remain unreviewed candidates; snippets are not evidence claims. The module does not automatically download copyrighted material or promote records to trusted knowledge. Actual web retrieval, source-page inspection, evidence extraction, human review, and corpus curation remain distinct next steps. GitHub Actions verification is pending; do not claim tests pass until the workflow finishes.
+
+All changes remain on `research/three-layer-agi`; `master` remains untouched.
