@@ -46,6 +46,13 @@ class TestScoreSemanticValidator(unittest.TestCase):
         errors = validate_score(score, allow_proposed=True)
         self.assertTrue(any("unknown concept ID" in e for e in errors))
 
+    def test_cross_domain_concept_fails(self):
+        score = candidate_score()
+        rhythm_concept = concept_id("RHYTHM", "whole_work")
+        score["work"]["work_concept_annotations"] = [{"concept_id": rhythm_concept}]
+        errors = validate_score(score, allow_proposed=True)
+        self.assertTrue(any("expected WORK concept" in e for e in errors))
+
     def test_wrong_scope_fails(self):
         score = candidate_score()
         # Choose a WORK concept restricted to stroke, then attach it to the work.
