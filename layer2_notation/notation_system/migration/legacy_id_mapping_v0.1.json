@@ -613,7 +613,27 @@
       "candidate_domain": null,
       "mapping_status": "needs_semantic_review",
       "score_occurrences_in_libai_v0_8": 5,
-      "rationale": "Could mean WORK continuity or PERFORMANCE continuity; split/narrow."
+      "rationale": "The legacy ID is overloaded in the Li Bai score. Four line-level occurrences have explicit RHYTHM.CONTINUE corroboration and can be proposed as cwsr.rhythm.continuity; one whole-work occurrence remains ambiguous between PERFORMANCE gesture continuity and WORK visual continuity. Split by occurrence context; do not force one replacement.",
+      "contextual_mappings": [
+        {
+          "occurrences": 4,
+          "location": "systems[].notation_symbols",
+          "corroborating_field": "symbolic_line.rhythm",
+          "corroborating_value": "RHYTHM.CONTINUE",
+          "candidate_new_id": "cwsr.rhythm.continuity",
+          "candidate_domain": "RHYTHM",
+          "status": "context_supported_proposal",
+          "rationale": "Four line-level occurrences explicitly pair continuity with RHYTHM.CONTINUE; map these occurrences to temporal continuation."
+        },
+        {
+          "occurrences": 1,
+          "location": "art_whole.notation_symbols",
+          "candidate_new_id": null,
+          "candidate_domain": null,
+          "status": "unresolved",
+          "rationale": "The whole-work record has a PERFORMANCE object describing controlled/fluid gesture and body/brush action, but no field disambiguates whether continuity means gesture continuity or work-level visual continuity. Do not assign a single-domain ID until reviewed."
+        }
+      ]
     },
     {
       "legacy_id": "sustain",
