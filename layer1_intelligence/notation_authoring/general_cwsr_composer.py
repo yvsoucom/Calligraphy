@@ -191,7 +191,7 @@ def _trace_score_hierarchy(
         elif node_type == "character":
             children = [
                 ("stroke", item)
-                for item in node.get("stroke_plan", {}).get("strokes", [])
+                for item in (node.get("stroke_plan") or {}).get("strokes", [])
             ]
         else:
             children = []
@@ -476,7 +476,6 @@ def compose_score(
         metadata["description"] += f" Authoring intent: {request.authoring_intent}"
     if request.evidence_constraints:
         metadata["description"] += f" Evidence constraints: {request.evidence_constraints}"
-    work: dict[str, Any] = work
     if request.composition:
         # Composition is authored intent. It is stored only if the caller supplies
         # canonical WORK annotations in the v1.2.1 annotation shape.
