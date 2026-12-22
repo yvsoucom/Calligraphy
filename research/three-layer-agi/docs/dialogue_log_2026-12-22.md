@@ -218,3 +218,7 @@ Added tests for grouped queries, injected web provider/reader execution, compact
 GitHub Actions run #1126 is associated with commit `ea3bba56bfbe971cb5b5741538dd72b10fc53ccb`; later documentation commit(s) may start a newer run. Do not claim the full suite passes until the latest run for the final branch head completes. Previous run #1111 failed because of the stale fixture paths; all eight earlier knowledge-discovery tests and six hierarchical planner tests passed in that run.
 
 The composer still needs a claim-extraction/reasoning review stage and a controlled knowledge-promotion workflow. Web search and page retrieval are now wired, but API credentials must be configured by the repository owner to run live Brave searches.
+
+### Query batching refinement — 2026-12-23
+
+Search generation now batches related gaps by hierarchy scope and CWSR domain. It aggregates distinct line/character summaries into a single query and retains all target task IDs. This avoids issuing a separate external request for each character while preserving evidence-to-task traceability. Tests cover multiple glyphs in one grouped query.
