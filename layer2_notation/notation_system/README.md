@@ -49,3 +49,8 @@ Layer-1 authoring now includes a local knowledge coverage assessment and emits t
 The discovery utility normalizes injected search-provider results into provenance-aware, unreviewed candidates. It records source identity, URL, dates, locator, language, rights/license status, and task/domain association. Claims require explicit evidence text and locators; verification requires corroboration and cannot bypass rights restrictions. Search snippets are discovery leads, not verified evidence. The utility exposes unresolved outcomes such as unknown after search, conflicting sources, rights blocked, and search unavailable.
 
 The composer currently creates research requests in its analysis sidecar. A configured runtime search provider and subsequent source inspection/review workflow are needed to execute searches and curate reusable knowledge. Search results are not automatically promoted into the trusted corpus.
+
+
+### Optional web-assisted knowledge discovery
+
+The generic CWSR composer can execute its local knowledge-gap requests using the existing Layer-1 Brave Search provider and safe public-document reader. Run with `--web-search` and set `BRAVE_SEARCH_API_KEY`; use `--web-read-limit` to bound source-page retrieval. The analysis sidecar records source candidates and retrieved excerpts with unreviewed status. Retrieval does not itself create verified claims or promote knowledge into the trusted corpus. Grouped queries preserve their target task IDs and use the relevant line/character context.
