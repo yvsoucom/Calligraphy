@@ -1,4 +1,4 @@
-"""Semantic validation for CWSR v1.2.0 scores.
+"""Semantic validation for CWSR v1.2.1 scores.
 
 The manifest-loaded modular taxonomy is authoritative. This module does not
 create aliases, repair IDs, or infer missing concepts.
@@ -51,8 +51,8 @@ def validate_score(
     errors: list[str] = []
     if score.get("schema_id") != "cwsr.calligraphy_score":
         errors.append("$.schema_id: must be cwsr.calligraphy_score")
-    if score.get("schema_version") != "1.2.0":
-        errors.append("$.schema_version: must be 1.2.0")
+    if score.get("schema_version") != "1.2.1":
+        errors.append("$.schema_version: must be 1.2.1")
     taxonomy = taxonomy if taxonomy is not None else load_all_domain_taxonomies()
     manifest = manifest if manifest is not None else load_taxonomy_manifest()
 
@@ -161,6 +161,41 @@ def validate_score(
                     add_annotation(annotation, "WORK", scope, f"{path}.{special_key}[{i}]", "annotation_id")
         add_rhythm(node.get("rhythm"), scope, f"{path}.rhythm")
         add_performance(node.get("performance"), scope, f"{path}.performance")
+        # v1.2.1: explicit pairwise relations; never infer from adjacency.
+        child_key = {"page": "lines", "line": "characters"}.get(kind)
+        child_kind = {"page": "line", "line": "character"}.get(kind)
+        child_nodes = node.get(child_key, []) if child_key else []
+        child_id_key = {"line": "line_id", "character": "character_id"}.get(child_kind)
+        sibling_ids = [item.get(child_id_key) for item in child_nodes if isinstance(item, dict) and isinstance(item.get(child_id_key), str)]
+        sibling_positions = {identifier: index for index, identifier in enumerate(sibling_ids)}
+        work_relations = node.get("work_relations", [])
+        if work_relations and kind not in ("page", "line"): errors.append(f"{path}.work_relations: allowed only on page and line scopes")
+        for i, relation in enumerate(work_relations if isinstance(work_relations, list) else []):
+            if not isinstance(relation, dict): errors.append(f"{path}.work_relations[{i}]: must be an object"); continue
+            rpath = f"{path}.work_relations[{i}]"
+            register(relation.get("relation_id"), f"{rpath}.relation_id")
+            concept_uses.append((relation.get("concept_id"), scope, f"{rpath}.concept_id", "WORK"))
+            start, finish = relation.get("from_id"), relation.get("to_id")
+            if start == finish: errors.append(f"{rpath}: endpoints must be distinct")
+            if start not in sibling_positions or finish not in sibling_positions: errors.append(f"{rpath}: endpoints must identify sibling {child_kind} occurrences in this {kind}")
+            elif sibling_positions[start] >= sibling_positions[finish]: errors.append(f"{rpath}: from_id must precede to_id in declared sibling order")
+            value = relation.get("value", {})
+            if isinstance(value, dict) and value.get("measurement") is not None and (not value.get("unit") or not value.get("reference_frame")): errors.append(f"{rpath}.value: numeric measurement requires unit and reference_frame")
+            check_provenance_refs(relation, rpath)
+        rhythm_relations = node.get("rhythm", {}).get("relations", []) if isinstance(node.get("rhythm"), dict) else []
+        if rhythm_relations and kind not in ("page", "line"): errors.append(f"{path}.rhythm.relations: allowed only on page and line scopes")
+        for i, relation in enumerate(rhythm_relations if isinstance(rhythm_relations, list) else []):
+            if not isinstance(relation, dict): errors.append(f"{path}.rhythm.relations[{i}]: must be an object"); continue
+            rpath = f"{path}.rhythm.relations[{i}]"
+            register(relation.get("relation_id"), f"{rpath}.relation_id")
+            concept_uses.append((relation.get("concept_id"), scope, f"{rpath}.concept_id", "RHYTHM"))
+            start, finish = relation.get("from_id"), relation.get("to_id")
+            if start == finish: errors.append(f"{rpath}: endpoints must be distinct")
+            if start not in sibling_positions or finish not in sibling_positions: errors.append(f"{rpath}: endpoints must identify sibling {child_kind} occurrences in this {kind}")
+            elif sibling_positions[start] >= sibling_positions[finish]: errors.append(f"{rpath}: from_id must precede to_id in declared sibling order")
+            if isinstance(relation.get("value"), (int, float)) and not relation.get("unit"): errors.append(f"{rpath}: numeric temporal value requires a unit")
+            if isinstance(relation.get("time"), dict) and any(k in relation["time"] for k in ("start", "duration", "end")) and not relation["time"].get("unit"): errors.append(f"{rpath}.time: time values require an explicit unit")
+            check_provenance_refs(relation, rpath)
 
         if kind == "work":
             for i, page in enumerate(node.get("pages", [])):
