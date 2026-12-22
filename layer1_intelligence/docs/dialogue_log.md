@@ -3572,3 +3572,12 @@ The user approved implementing automatic discovery of official institutional rec
 - `9f18509064f155fb177450e2a6f4cdaddb085073` — validate candidate identity and official URL evidence.
 - `ce63b6a88efe41b6305066a8372b090bc710e78b` — test automatic query generation.
 - `5d9c03fe41282a7d7a718092e0fc24cb180a4139` — tighten discovery signature and URL-domain checks.
+
+
+### Follow-up hardening and routing
+- Added automatic discovery query generation as the default API behavior; callers may still provide focused queries.
+- Exposed the workflow as an explicit `source-profile` task in `NotationSystemAgent`; requests with a candidate profile or trusted-source verification wording can route there automatically.
+- Added a guard so a verified proposal is not reported as registered when no registry was supplied.
+- Tightened consistency between official URLs and explicitly declared official domains.
+- Expanded discovery tests to exercise automatic query generation end-to-end and ensure the multi-host requirement is tested using two actual pages on the same host.
+- Follow-up commits: `237645560287786b597745c8889feca9aede46a5` (multi-host test), `f7a438fab893681eb99c7838a3f9bc9c8caf872c` (optional generated queries), `145c6f8e2e62c8792c39ef32d2f08b442a442943` (end-to-end generated-query test), `bd1a94cb11deee9d2ffc0aecbd24d44d3b7afb48` (automatic task routing), and `f657007b56dfc244db453c7a4f96615ed0b297f6` (accurate unregistered proposal status).
