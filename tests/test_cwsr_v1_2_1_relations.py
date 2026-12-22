@@ -103,7 +103,7 @@ class TestCWSRRelationsV121(unittest.TestCase):
             "epistemic_status": "authored"
         }
         score, _coverage = compose_score(
-            AuthoringRequest(text="甲乙", script_profile="kaishu", line_work_relations={1: [relation]}),
+            AuthoringRequest(text="甲乙", script_profile="kaishu", scenario="quiet_studio", line_work_relations={1: [relation]}),
             allow_proposed=True,
             knowledge_root=Path("/__cwsr_test_no_knowledge_scan__"),
         )
