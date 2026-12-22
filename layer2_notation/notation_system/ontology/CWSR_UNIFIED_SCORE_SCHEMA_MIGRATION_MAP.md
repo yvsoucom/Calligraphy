@@ -160,3 +160,10 @@ The unified contract should distinguish:
 - the event's hierarchical parent/location, which is a locator rather than its immutable identity.
 
 The detailed specification also defines revision stability, legacy `stroke_id` compatibility, migration from `notation_symbols[]`, Layer-3 registry resolution, derived lookup indexes and required semantic tests. These are proposed design rules; no production schema or score has yet been migrated.
+
+ 
+## Decision update — replace legacy IDs directly
+
+This document's earlier alias/compatibility assumptions are superseded. The approved migration is forward-only: rewrite every legacy score ID to a canonical domain-qualified ID or a typed non-symbol field. Do not add aliases or a runtime compatibility resolver. Keep `../migration/legacy_id_mapping_v0.1.json` only as a temporary, non-runtime worksheet and delete it after all score and consumer migrations are verified.
+
+The current score occurrence counts and version pins remain audit baselines; do not change them until the coordinated migration. See the authoritative Section 12 in `CWSR_LAYER2_THREE_DOMAIN_TAXONOMY_AND_SYMBOL_ARCHITECTURE.md` and the consumer audit `CWSR_LEGACY_ID_AND_CONSUMER_MIGRATION_AUDIT.md`.
