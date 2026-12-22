@@ -1563,3 +1563,43 @@ This phase revised the architecture, completed a consumer/path audit and created
 ### Next step
 
 Review and approve the candidate mappings—especially the six split/refinement cases, the ink-appearance ownership and the two score-only IDs—then define the three concept-centered taxonomy JSON structures and the typed score-schema changes before rewriting production score data and consumers together.
+
+
+## 2026-12-22 — Inspect the Two Unregistered Li Bai IDs in Their Exact Score Context
+
+**Follow-up audit result:** After creating the initial mapping worksheet, the exact 84 occurrences of each unregistered ID were inspected in the active Li Bai v0.8.0 score.
+
+### Finding: duplicate legacy stroke-event records
+
+The score has two stroke-event paths:
+- `systems[].characters[].stroke_events[]`: 42 records (deprecated field).
+- `systems[].characters[].stroke_plan.stroke_events[]`: 153 records (canonical field).
+
+All 42 `stroke_id` values in the deprecated field also occur in the canonical `stroke_plan.stroke_events[]` collection, with identical `notation_symbols[]` arrays. No mismatch was found in the duplicate records.
+
+Each of the 42 duplicate records carries `stroke_event`, `sequence_cross_checked` and `stroke_subtype_pending`. Therefore:
+- The raw score has 84 occurrences of `sequence_cross_checked`: 42 in the canonical collection and 42 duplicated in the deprecated collection.
+- The raw score has 84 occurrences of `stroke_subtype_pending`: 42 canonical and 42 duplicated.
+- The raw `stroke_event` count of 195 comprises 153 canonical records plus 42 duplicate legacy records.
+- The 580 raw `notation_symbols[]` occurrences include 126 symbol occurrences in the 42 duplicate records. Removing the deprecated duplicate field leaves 454 canonical/other notation-symbol occurrences before converting event-kind and status markers to typed fields.
+
+### Migration implications
+
+The score schema already describes `stroke_events` as a deprecated compatibility field and identifies `stroke_plan.stroke_events` as canonical. Under the user's no-backward-compatibility decision, remove the deprecated `stroke_events[]` field during migration rather than carrying both representations forward.
+
+The records also contain the combined value `verification_status: "sequence_cross_checked_stroke_subtype_pending"`. The temporary map now records candidate typed destinations:
+- `sequence_verification_status: "cross_checked"`
+- `stroke_subtype_status: "pending"`
+
+These field names and meanings remain proposals pending review; do not mechanically split the composite string without confirming the intended semantics. Keep the 153 canonical stroke records and all other score information intact.
+
+### Files updated
+
+- Updated `layer2_notation/notation_system/migration/legacy_id_mapping_v0.1.json` with canonical-vs-duplicate occurrence counts and proposed typed-field destinations.
+- Added Section 3.4 to `CWSR_LEGACY_ID_AND_CONSUMER_MIGRATION_AUDIT.md`.
+
+Commits:
+- Mapping detail: `b8436c278391d0962b4c33cafff88cb5b53ffb54`
+- Audit detail: `c456b97add2682a86034466cace593296502e3ee`
+
+No production score, ID, schema or runtime code was modified. The master branch remains untouched.
