@@ -38,6 +38,17 @@ class TestKnowledgeDiscovery(unittest.TestCase):
         self.assertEqual(1, result["covered_count"])
         self.assertEqual({"RHYTHM", "PERFORMANCE"}, {g["domain"] for g in result["gaps"]})
 
+    def test_framework_only_knowledge_is_context_not_task_coverage(self):
+        result = assess_local_knowledge_coverage(self.plan, [{
+            "domain": "PERFORMANCE", "scope": "cross_scope",
+            "coverage_level": "framework_only",
+            "review_status": "reviewed", "knowledge_id": "brush-principles",
+        }])
+        self.assertEqual(0, result["covered_count"])
+        performance_gap = next(g for g in result["gaps"] if g["domain"] == "PERFORMANCE")
+        self.assertEqual(["brush-principles"], performance_gap["local_context_only_ids"])
+
+
     def test_queries_are_domain_specific(self):
         gaps = [{"task_id": "t1", "scope": "character", "node_id": "c1", "domain": "PERFORMANCE"}]
         queries = build_web_search_queries(gaps, title="静夜思", script_profile="kaishu")
