@@ -9,17 +9,19 @@
     "witness_note": "The autograph is lost. The catalogue is scoped to the transmitted copy tradition, especially the Palace Museum-described 神龍本, and must not be represented as direct access to Wang Xizhi's original brushwork.",
     "image_review_status": "pending_direct_image_annotation"
   },
-  "status": "provisional_source_supported_catalogue_pending_character_level_image_review",
+  "status": "expanded_candidate_catalogue_pending_direct_exemplar_annotation_and_practitioner_review",
   "scope": {
     "purpose": "Reusable descriptive vocabulary for running-script stroke realization, first studied through the Lanting Xu exemplar tradition.",
     "not_a_claim": "Not an exhaustive inventory, not a stroke-order authority, and not a reconstruction of the lost autograph.",
-    "separation": "Stroke realization, character-specific sequence, component decomposition, and brush performance are separate data dimensions.",
+    "separation": "Visible WORK stroke form and component structure are distinct from stroke sequence, RHYTHM timing and PERFORMANCE brush actions.",
     "connection_values": [
       "inked",
       "implied",
       "absent",
       "uncertain"
-    ]
+    ],
+    "coverage_claim": "Expanded candidate vocabulary; not exhaustive and not a verified character-by-character stroke inventory.",
+    "review_rule": "Use the named exemplar and character occurrence to verify each realization. Do not infer physical brush technique from a static trace."
   },
   "realizations": [
     {
@@ -177,6 +179,186 @@
         "palace_museum_lanting_record"
       ],
       "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.BASIC_DOT_VARIANTS",
+      "name_zh": "点画形态变体",
+      "description": "Dot-like marks may be shortened, elongated, tilted or integrated into a local running-script movement; annotate the actual witness.",
+      "family": "dot_variant",
+      "script": "xingshu",
+      "review_status": "candidate_pending_direct_exemplar_annotation_and_practitioner_review",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.COMPACT_HORIZONTAL",
+      "name_zh": "短横与牵引横",
+      "description": "Horizontal strokes may be compacted or extended as a transition; distinguish visible ink from implied movement.",
+      "family": "horizontal_variant",
+      "script": "xingshu",
+      "review_status": "candidate_pending_direct_exemplar_annotation_and_practitioner_review",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.VERTICAL_HOOK_VARIANTS",
+      "name_zh": "竖画与钩挑变体",
+      "description": "Vertical and hooked forms may be shortened or redirected in context; preserve the character-specific allograph.",
+      "family": "vertical_hook",
+      "script": "xingshu",
+      "review_status": "candidate_pending_direct_exemplar_annotation_and_practitioner_review",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.SLANTING_STROKE_VARIANTS",
+      "name_zh": "撇捺欹侧变体",
+      "description": "Diagonal stroke families may be inclined, compressed or extended to balance the running-script character.",
+      "family": "diagonal_variant",
+      "script": "xingshu",
+      "review_status": "candidate_pending_direct_exemplar_annotation_and_practitioner_review",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.FOLD_ANGULAR_ROUND",
+      "name_zh": "折画方圆转换",
+      "description": "A fold may appear angular or rounded; record visible geometry, not presumed wrist/brush action.",
+      "family": "turning",
+      "script": "xingshu",
+      "review_status": "candidate_pending_direct_exemplar_annotation_and_practitioner_review",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.INKED_JOIN",
+      "name_zh": "笔画实接",
+      "description": "Adjacent stroke traces visibly join in ink; record exact joined endpoints from the exemplar.",
+      "family": "connection",
+      "script": "xingshu",
+      "review_status": "candidate_pending_direct_exemplar_annotation_and_practitioner_review",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.IMPLIED_JOIN",
+      "name_zh": "笔意相连",
+      "description": "A compositional/gestural relation links strokes without a continuous ink trace.",
+      "family": "connection",
+      "script": "xingshu",
+      "review_status": "candidate_pending_direct_exemplar_annotation_and_practitioner_review",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.STROKE_REDUCTION",
+      "name_zh": "笔画省减",
+      "description": "One or more expected stroke elements are reduced in a recognized character allograph; source mapping required.",
+      "family": "abbreviation",
+      "script": "xingshu",
+      "review_status": "candidate_pending_direct_exemplar_annotation_and_practitioner_review",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.STROKE_GROUP_MERGE",
+      "name_zh": "多画并写",
+      "description": "Several stroke functions are realized as one continuous or compound visible unit; retain the conventional character mapping.",
+      "family": "merging",
+      "script": "xingshu",
+      "review_status": "candidate_pending_direct_exemplar_annotation_and_practitioner_review",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.COMPONENT_COMPRESSION",
+      "name_zh": "部件压缩",
+      "description": "A component is spatially compressed or written in a context-specific allograph; do not infer semantic role from shape alone.",
+      "family": "component_variant",
+      "script": "xingshu",
+      "review_status": "candidate_pending_direct_exemplar_annotation_and_practitioner_review",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.LIFT_RESTART_TRACE",
+      "name_zh": "提笔后续写痕迹",
+      "description": "A visible discontinuity follows a linked movement; distinguish lift/restart inference from the observed trace.",
+      "family": "transition",
+      "script": "xingshu",
+      "review_status": "candidate_pending_direct_exemplar_annotation_and_practitioner_review",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
+    },
+    {
+      "id": "XING.REALIZATION.WHOLE_GLYPH_VARIATION",
+      "name_zh": "同字异形与范本变体",
+      "description": "A recurring character varies by exemplar, model or calligrapher; register occurrence-specific form separately.",
+      "family": "model_variant",
+      "script": "xingshu",
+      "review_status": "candidate_pending_direct_exemplar_annotation_and_practitioner_review",
+      "evidence": [
+        "smithsonian_running_script",
+        "smithsonian_understanding_characters",
+        "aam_five_scripts_pdf",
+        "met_chinese_calligraphy"
+      ],
+      "geometry_status": "not_applicable_to_layer2"
     }
   ],
   "evidence_policy": {
@@ -209,6 +391,10 @@
       "id": "hku_lanting_collection",
       "url": "https://www.learning.hku.hk/ccch9051/group-24/exhibits/show/chinesecalligraphydevelopment/item/34",
       "note": "HKU collection record: running-script work, 324 characters in 28 columns, surviving copies and rubbings."
-    }
+    },
+    "smithsonian_running_script",
+    "smithsonian_understanding_characters",
+    "aam_five_scripts_pdf",
+    "met_chinese_calligraphy"
   ]
 }
