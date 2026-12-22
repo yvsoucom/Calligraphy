@@ -458,9 +458,9 @@ def run_notation_agent_for_character_gaps(
             repository_root=str(repository_root),
             catalog_path=str(repository_root / "layer1_intelligence" / "knowledge" / "catalogs" / "script_reference_catalog.json"),
             read_limit=max(1, min(int(read_limit), 20)),
-            evidence_store="layer1_intelligence/notation_system_develop/research_data/evidence.jsonl",
-            claim_review_queue="layer1_intelligence/notation_system_develop/research_data/claim_review.jsonl",
-            trusted_source_registry="layer1_intelligence/notation_system_develop/research_data/trusted_sources.jsonl",
+            evidence_store=str(repository_root / "layer1_intelligence" / "notation_system_develop" / "research_data" / "evidence.jsonl"),
+            claim_review_queue=str(repository_root / "layer1_intelligence" / "notation_system_develop" / "research_data" / "claim_review.jsonl"),
+            trusted_source_registry=str(repository_root / "layer1_intelligence" / "notation_system_develop" / "research_data" / "trusted_sources.jsonl"),
         )
         result = agent.run(request)
         payload = asdict(result)
