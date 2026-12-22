@@ -27,10 +27,10 @@ jobs:
         run: |
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
-          PYTHONPATH=. python -m unittest discover -s tests -p "test_cwsr_v12_libai_scenarios.py" -v
+          PYTHONPATH=. python -m unittest discover -s tests -p "test_cwsr_v1_2_1_scenarios.py" -v
       - name: Generate three Li Bai CWSR v1.2.1 scenarios
         run: |
-          PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v12_scenarios
+          PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v1_2_1_scenarios
       - name: Compile Li Bai human-readable score PDF
         run: |
           PYTHONPATH=. python tools/render_cwsr_score.py \
