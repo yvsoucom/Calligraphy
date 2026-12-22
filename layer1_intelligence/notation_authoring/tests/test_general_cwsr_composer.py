@@ -11,6 +11,7 @@ from jsonschema import Draft202012Validator
 from layer1_intelligence.notation_authoring.general_cwsr_composer import (
     AuthoringRequest,
     compose_score,
+    load_text_request,
     parse_text,
     retrieve_knowledge,
 )
@@ -27,8 +28,8 @@ class GeneralComposerTests(unittest.TestCase):
 
     def test_same_engine_accepts_different_text_script_and_style(self):
         requests = [
-            AuthoringRequest(text="春眠不觉晓，\n处处闻啼鸟。", script_profile="kaishu", style="颜体"),
-            AuthoringRequest(text="山重水复疑无路。", script_profile="xingshu", style="米芾", exemplar="蜀素帖"),
+            AuthoringRequest(text="春眠不觉晓，\n处处闻啼鸟。", script_profile="kaishu", scenario="quiet_studio", style="颜体"),
+            AuthoringRequest(text="山重水复疑无路。", script_profile="xingshu", scenario="quiet_studio", style="米芾", exemplar="蜀素帖"),
         ]
         results = []
         for request in requests:
@@ -52,6 +53,7 @@ class GeneralComposerTests(unittest.TestCase):
         request = AuthoringRequest(
             text="静夜思，\n疑是地上霜。",
             script_profile="kaishu",
+            scenario="quiet_studio",
             composition={"orientation": "vertical", "density": "open", "spacing": {"character": "1.2"}},
         )
         score, _ = compose_score(
@@ -101,6 +103,69 @@ class GeneralComposerTests(unittest.TestCase):
         self.assertEqual(report["style_reference_count"], 1)
         self.assertEqual(report["style_references"][0]["knowledge_level"], "script_or_style_reference")
         self.assertEqual(report["candidate_count"], 0)
+
+
+    def test_text_request_extracts_scenario_and_multiline_text(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "request.txt"
+            path.write_text(
+                "title: Test Work\\n"
+                "script_profile: kaishu\\n"
+                "scenario: rhythm_authored\\n"
+                "composition.orientation: vertical\\n"
+                "authoring_intent: Relative pacing only\\n"
+                "evidence_constraints: No inferred brush geometry\\n"
+                "text: |\\n"
+                "  春眠不觉晓，\\n"
+                "  处处闻啼鸟。\\n",
+                encoding="utf-8",
+            )
+            request = load_text_request(path)
+        self.assertEqual(request.scenario, "rhythm_authored")
+        self.assertEqual(request.text, "春眠不觉晓，\\n处处闻啼鸟。")
+        self.assertEqual(request.composition["orientation"], "vertical")
+        self.assertEqual(request.authoring_intent, "Relative pacing only")
+
+    def test_text_request_requires_explicit_scenario(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "missing-scenario.txt"
+            path.write_text(
+                "script_profile: kaishu\\ntext: |\\n  永\\n",
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "scenario"):
+                load_text_request(path)
+
+    def test_compose_rejects_missing_or_unsupported_scenario(self):
+        for scenario in (None, "invented_scenario"):
+            with self.subTest(scenario=scenario):
+                request = AuthoringRequest(
+                    text="字", script_profile="kaishu", scenario=scenario
+                )
+                with self.assertRaisesRegex(ValueError, "scenario"):
+                    compose_score(
+                        request,
+                        knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+                    )
+
+    def test_scenario_profile_is_applied_to_the_work_hierarchy(self):
+        request = AuthoringRequest(
+            text="甲乙\\n丙丁", script_profile="kaishu", scenario="rhythm_authored"
+        )
+        score, report = compose_score(
+            request, knowledge_root=Path("/__general_composer_test_empty_knowledge__")
+        )
+        self.assertEqual(
+            score["work"]["information"]["attributes"]["authoring_scenario"],
+            "rhythm_authored",
+        )
+        self.assertIn("rhythm", score["work"])
+        self.assertIn("rhythm", score["work"]["pages"][0]["lines"][0])
+        self.assertIn("rhythm", score["work"]["pages"][0]["lines"][0]["characters"][0])
+        self.assertEqual(report["scenario"], "rhythm_authored")
+        serialized = json.dumps(score, ensure_ascii=False).lower()
+        self.assertNotIn("stroke_geometry", serialized)
+        self.assertNotIn("trajectory_points", serialized)
 
     def test_invalid_script_is_rejected(self):
         with self.assertRaises(ValueError):
