@@ -3893,3 +3893,35 @@ The existing three JSON scenario outputs are retained as reference examples; the
 
 ### Implementation status
 This entry records the agreed design only. No composer code, request files, tests, generated score examples or module locations were changed in this step. Implementation requires a separate reviewed change on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-23 — Implement explicit scenario extraction from human-readable CWSR requests
+
+**User confirmation:** The user approved implementation and clarified that a declaration such as `scenario: quiet_studio` must be extracted by the composer from the request text itself.
+
+### Accepted parser/composer contract
+- `load_text_request(path)` reads the human-authored text request and extracts its explicit `scenario:` header into `AuthoringRequest.scenario`.
+- The scenario is not inferred from descriptive prose, passed as a separate function/CLI argument, or silently defaulted.
+- Missing and unsupported scenario values are validation errors.
+- One request file is processed per `compose_score(request)` call, producing one score and one report. Batch orchestration remains in the test/caller.
+- JSON request loading remains supported, but JSON requests must also include a valid scenario.
+
+### Implementation on `research/three-layer-agi`
+- Added reusable `quiet_studio`, `rhythm_authored`, and `full_performance` profile application to the general CWSR composer.
+- Scenario annotations are placed at work, line, and character scopes as appropriate and are validated against the loaded RHYTHM/PERFORMANCE taxonomy concepts.
+- Added three separate human-readable Li Bai request files under `layer1_intelligence/notation_authoring/examples/requests/`, each containing the same work text and its own scenario declaration, style/exemplar context, composition preferences, authoring intent, and evidence constraints.
+- Updated the general composer tests for text parsing, explicit scenario validation, scope placement, and no fabricated physical execution data.
+- Replaced the Li Bai scenario test's dependency on the poem-specific fixture builder with three independent text-request/composer invocations.
+- Updated authoring documentation and retained the existing JSON scenario examples unchanged.
+- Kept the poem-specific fixture module in its existing location because the available code-search surface does not establish a complete caller inventory for this non-default branch. Its known base-composer request now explicitly selects a scenario. No legacy module or historical score output was deleted.
+
+### Evidence and validation safeguards
+- Requested style and scenario are authored intent, not historical evidence.
+- Rhythm values are qualitative/relative and do not claim measured clock time or BPM.
+- Performance events remain semantic/optional; no stroke geometry, pressure curve, brush angle, trajectory, or measured kinematics is fabricated.
+- Existing explicit line-rhythm relations are preserved when scenario annotations are added.
+- The active branch remains `research/three-layer-agi`; `master` is untouched.
+
+### Validation status
+- Code and test updates have been written to the research branch.
+- Runtime tests have not yet been executed in this environment. The branch's GitHub Actions result must be checked before claiming the implementation passes. Any failing CI result must be corrected before this phase is considered complete.
