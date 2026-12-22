@@ -4320,3 +4320,18 @@ This is a CI cleanup only. It does **not** delete the v1.0.0 migration draft, le
 - The workflow change is committed to `research/three-layer-agi`.
 - The push-triggered CI run must complete before claiming the revised workflow passes. No new CI result is claimed in this record.
 - `master` is not modified by this change.
+
+## 2026-12-23 — Hierarchical CWSR v1.2.1 PDF Score Layout
+
+- **CI baseline:** The latest GitHub Actions workflow for commit e2da2163a7fc2d87d48f7531482cbb3b5c206654 (run #1274) completed successfully. The current v1.2.1 schema/semantic checks and full unit-test suite passed after removal of the obsolete v1.0.0 migration and legacy Shu Dao PDF CI steps.
+- **Presentation decision:** Redesign the v1.2.1 human-readable PDF as four coordinated hierarchical views derived from the same authoritative CWSR JSON:
+  1. Whole-work section with multiple rows for work identity, script/style, evidence status, work annotations, work-level rhythm/performance, source text and page count.
+  2. Page section with multiple rows per page for page identity, composition/Zhangfa, declared writing direction and line order, page annotations, temporal relations and line count.
+  3. Line section with exactly one principal summary row per line, including its ordered text and line-level annotations. Explicit inter-line rhythm/elapsed relations appear as separate gap rows between the relevant lines.
+  4. Character matrix with one horizontal character sequence row per line and one column per character occurrence. Explicit inter-character rhythm relations appear in narrow connector columns between the relevant characters; character annotations/details follow as scoped detail rows.
+- **Symbol and rhythm policy:** Use taxonomy-resolved symbols only when a corresponding concept is explicitly present. Display readable labels alongside symbols. Show elapsed/rest value, unit and temporal role only when explicitly authored in the score's relation data. Never infer a duration from spacing or adjacency. Keep unknown/unspecified distinct from a measured zero.
+- **Pagination:** Preserve source order. If a line has more character occurrences than fit in the landscape page width, split it into continuation bands without changing occurrence order or meaning; each occurrence remains a separate column.
+- **Implementation:** Updated layer1_intelligence/notation_authoring/rendering/pdf/cwsr_score_renderer_v1_2_1.py on research/three-layer-agi.
+- **Implementation commit:** 35c91d9e068d81e35ab0d34db4d568396b7611bd.
+- **Validation status:** Renderer implementation is committed, but CI for this new PDF layout has not yet completed. Do not treat the earlier passing CI as validation of this new renderer change. The next step is to run/inspect the full workflow, then review the generated PDF artifact visually.
+- **Branch discipline:** Changes remain on research/three-layer-agi; master is unchanged by this PDF layout work.
