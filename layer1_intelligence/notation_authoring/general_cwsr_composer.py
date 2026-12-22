@@ -379,9 +379,15 @@ def compose_score(
     }
     for task in coverage["analysis_plan"].get("tasks", []):
         if task.get("scope") == "character":
-            task["character_knowledge"] = character_knowledge_by_glyph.get(
+            glyph_knowledge = character_knowledge_by_glyph.get(
                 task.get("scope_content"), {}
             )
+            task["character_knowledge"] = {
+                "knowledge_status": glyph_knowledge.get("knowledge_status"),
+                "stroke_plan_added": glyph_knowledge.get("stroke_plan_added", False),
+                "source_records": glyph_knowledge.get("source_records", []),
+                "gaps": glyph_knowledge.get("gaps", []),
+            }
     reviewed_records = load_reviewed_knowledge(effective_knowledge_root)
     coverage["local_knowledge_coverage"] = assess_local_knowledge_coverage(
         coverage["analysis_plan"], reviewed_records
