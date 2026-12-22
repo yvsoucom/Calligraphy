@@ -9,6 +9,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
+from layer1_intelligence.notation_authoring.general_cwsr_composer import AuthoringRequest, compose_score
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
@@ -91,3 +92,21 @@ class TestCWSRRelationsV121(unittest.TestCase):
         }]
         errors = validate_score(score, allow_proposed=True)
         self.assertTrue(any("requires unit and reference_frame" in error for error in errors))
+
+    def test_composer_accepts_only_explicit_relation_input(self):
+        relation = {
+            "relation_id": "authored-spacing",
+            "from_id": "line-1-char-1",
+            "to_id": "line-1-char-2",
+            "concept_id": "cwsr.work.line.relation.spacing",
+            "value": {"classification": "expanded"},
+            "epistemic_status": "authored"
+        }
+        score, _coverage = compose_score(
+            AuthoringRequest(text="甲乙", script_profile="kaishu", line_work_relations={1: [relation]}),
+            allow_proposed=True,
+            knowledge_root=Path("/__cwsr_test_no_knowledge_scan__"),
+        )
+        self.assertEqual([relation], score["work"]["pages"][0]["lines"][0]["work_relations"])
+        self.assertEqual(validate_score(score, allow_proposed=True), [])
+
