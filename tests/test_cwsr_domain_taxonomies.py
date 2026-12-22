@@ -97,15 +97,11 @@ class TestCWSRDomainTaxonomies(unittest.TestCase):
         self.assertIn("exemplar_realization_status", stroke)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class TestLiBaiV1MigrationDraft(unittest.TestCase):
     def test_candidate_uses_domain_qualified_concepts_only(self) -> None:
         path = ROOT / "layer2_notation" / "notation_instance" / "instances" / "libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json"
         score = json.loads(path.read_text(encoding="utf-8"))
-        allowed = re.compile(r"^cwsr\\.(work|rhythm|performance)\\.[a-z0-9]+(?:[._][a-z0-9]+)*$")
+        allowed = re.compile(r"^cwsr\.(work|rhythm|performance)\.[a-z0-9]+(?:[._][a-z0-9]+)*$")
         for symbols in iter_notation_symbol_arrays(score):
             for symbol_id in symbols:
                 self.assertRegex(symbol_id, allowed.pattern)
@@ -131,3 +127,7 @@ class TestLiBaiV1MigrationDraft(unittest.TestCase):
         representation = schema["properties"]["performance_hierarchy"]["properties"]["symbolic_representation"]
         self.assertIn("domain_taxonomies", representation["required"])
         self.assertNotIn("registry", representation["required"])
+
+
+if __name__ == "__main__":
+    unittest.main()
