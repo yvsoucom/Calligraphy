@@ -1979,3 +1979,60 @@ The four 12-topic stroke registries are realization-topic catalogues, not comple
 ### Validation boundary
 
 New concepts remain PROPOSED and require expert/practitioner review and source/exemplar checks. No per-script registry, score instance, schema, notation manifest, renderer or runtime consumer was changed. This update does not claim that the WORK taxonomy is complete or that the existing per-script candidate inventories are validated. JSON parsing and formal schema validation are to be checked after the repository updates. No Python tests or renderer integration tests were run. `master` remains untouched.
+
+
+## 2026-12-22 — Systematic expansion of the five script-specific WORK catalogues
+
+**Record type:** Research-led expansion of script-specific stroke realizations and component inventories  
+**Branch:** `research/three-layer-agi`
+
+### User request
+
+The user approved a systematic expansion of the four smaller script catalogues (行书、草书、隶书、篆书) and asked that component parts of characters be included for all five scripts, including 楷书. The discussion and repository changes are to be saved.
+
+### Research reviewed
+
+1. Smithsonian National Museum of Asian Art, **Running Script (行書)**: running-script strokes may be eliminated or condensed, and separate characters may be joined by linking strokes. https://asia-archive.si.edu/learn/chinas-calligraphic-arts/running-script/
+2. Smithsonian National Museum of Asian Art, **Cursive Script (草書)**: cursive writing abbreviates stroke structures and may use continuous brush movement. https://asia-archive.si.edu/learn/chinas-calligraphic-arts/cursive-script/
+3. Smithsonian National Museum of Asian Art, **Clerical Script (隸書)**: clerical script uses modulated/tapered strokes and prominent downward sweeping strokes. https://asia-archive.si.edu/learn/chinas-calligraphic-arts/clerical-script/
+4. Smithsonian National Museum of Asian Art, **Seal Script (篆書)**: distinguishes 大篆 and 小篆; Qin 小篆 is a standardized form with balanced, relatively even lines and symmetrical structure. https://asia-archive.si.edu/learn/chinas-calligraphic-arts/seal-script/
+5. Smithsonian National Museum of Asian Art, **Understanding Chinese Characters**: explains historical development and the distinct structural behavior of running, cursive, clerical, seal and standard scripts. https://asia-archive.si.edu/learn/for-educators/teaching-china-with-the-smithsonian/lesson-plans/understanding-chinese-characters/
+6. Asian Art Museum Education Department, **Five Basic Scripts**: compares the visible tendencies of the five scripts and notes that characters can contain widely varying stroke counts. https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf
+7. China Culture, **Evolution of Chinese Script: Caoshu and Xingshu**: describes 章草、今草 and 狂草 as distinct cursive categories. https://en.chinaculture.org/sgfw/2004-06/28/content_256108_2.htm
+8. The Metropolitan Museum of Art, **Chinese Calligraphy**: historical overview of the five scripts, clerical wave-like endings and abbreviation/linking in running and cursive forms. https://www.metmuseum.org/zh/essays/chinese-calligraphy
+9. Unicode Consortium, **UAX #60: Data for East Asian Scripts** and ISO/IEC JTC 1/SC 2/WG 2, **Mapping Principles of Small Seal Glyphs in Different Shuowen Versions (N5307)**: source-specific Small Seal datasets and version-dependent character forms. https://www.unicode.org/reports/tr60/ and https://www.unicode.org/wg2/docs/n5307_Mapping%20Principles%20of%20Small%20Seal%20Glyphs%20in%20Different%20Shuowen%20Versions.pdf
+10. De Gruyter, **The Shuowen Jiezi in the Light of the Warring States Manuscripts**: historical component analysis may differ from modern character decomposition. https://www.degruyterbrill.com/document/doi/10.1515/9783110459302-003/html
+
+These are broad historical, museum, encoding and specialist references. They support the catalogue architecture and script tendencies, but they do not replace direct inspection of each character in a named exemplar.
+
+### Architecture decisions
+
+- Keep one shared WORK concept taxonomy and separate per-script realization/component registries.
+- Do not copy the 32-entry 楷书 stroke-type list as if it were the stroke inventory of the other four scripts. Their files are script-specific realization-topic catalogues.
+- Distinguish a component's cross-script identity from its actual script allograph. Newly added records use a modern reference glyph for identity only, leave `script_allograph` null, and require direct exemplar annotation before a historical or calligraphic form is asserted.
+- Keep character decomposition, visible segmentation, semantic component, phonetic component, dictionary radical and script allograph as distinct data dimensions. Do not project modern regular-script decomposition backward onto historical forms without evidence.
+- Allow recursive subcomponents, multiple analyses and witness-specific variants.
+- “All components” is a long-term coverage objective: build and audit against named script corpora and exemplars. Do not claim that the current finite candidate inventories are exhaustive.
+- Treat 章草、今草、狂草 separately; distinguish 大篆/石鼓文 and 小篆; identify individual 隶书 steles and 行书 copy traditions.
+- Keep physical brush actions in PERFORMANCE and temporal behavior in RHYTHM. These registries describe WORK-visible forms and orthographic structure.
+
+### Repository changes
+
+Expanded on `research/three-layer-agi`:
+
+- `xingshu_stroke_realization_registry_v1.0.json`: 12 → 24 realization topics.
+- `caoshu_stroke_realization_registry_v1.0.json`: 12 → 24 realization topics.
+- `lishu_stroke_realization_registry_v1.0.json`: 12 → 24 realization topics.
+- `zhuanshu_stroke_realization_registry_v1.0.json`: 12 → 24 realization topics.
+- `xingshu_component_registry_v1.0.json`: 12 → 73 component candidates.
+- `caoshu_component_registry_v1.0.json`: 12 → 73 component candidates.
+- `lishu_component_registry_v1.0.json`: 12 → 72 component candidates.
+- `zhuanshu_component_registry_v1.0.json`: 12 → 76 component candidates.
+- `kaishu_component_registry_v1.1.json`: 67 → 100 component candidates.
+- `sources.json`: added eight script-specific museum, Unicode/ISO and specialist references.
+- `taxonomy/README.md`: documents the five-script inventory model, source limitations and direct-exemplar validation path.
+- This dialogue record.
+
+### Validation and limitations
+
+The repository files were parsed as JSON during the edit workflow. A subsequent read-back confirmed the four stroke catalogues contain 24 entries each and the five component registries contain the counts listed above; sampled IDs were unique within the checked files. This is a structural/read-back check, not formal JSON Schema validation. No Python tests, direct image annotation, practitioner review, score validation, renderer integration or runtime tests were performed. Newly added records remain candidates and must not be treated as verified forms. No score instance, notation schema, notation manifest, renderer or runtime consumer was changed. `master` remains untouched.
