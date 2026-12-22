@@ -50,7 +50,7 @@ Source trust is assessed **for each claim and within the source's demonstrated a
 
 A famous institution is not automatically authoritative on every question. A museum collection record may be authoritative for object identity and provenance; a university study may be relevant to historical interpretation; a practitioner may be authoritative about their own documented method or teaching. The reviewer must explain why the source is qualified for the specific claim.
 
-Every cited source receives a claim-specific `SourceTrustAssessment`: category, trust level, authority scope, rationale, verification basis, identity verification and (where possible) an independence group. A domain name or institutional label alone is not proof of identity, expertise, peer review or factual correctness. Preserve the source URL and exact passage so assessments can be audited.
+Every cited source receives a claim-specific `SourceTrustAssessment`: category, trust level, authority scope, rationale, verification basis, identity verification and (where possible) an independence group. A domain name or institutional label alone is not proof of identity, expertise, peer review or factual correctness. Preserve the source URL and exact passage so assessments can be audited. The autonomous reviewer also receives the inspected source pages, verifies that every evidence URI matches the inspected source and checks that the quoted passage can be located in the retrieved text (allowing whitespace normalization) before making a decision.
 
 The initial deterministic acceptance gate is deliberately conservative:
 - one verified high-trust source may support agent acceptance when it is directly authoritative for the claim's narrow scope;
