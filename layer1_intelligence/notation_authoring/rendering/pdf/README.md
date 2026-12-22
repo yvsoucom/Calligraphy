@@ -3,7 +3,7 @@
 **Copyright (c) 2025-2026 Lican Huang**  
 **License:** MIT
 
-The hierarchical CWSR PDF compiler is a Layer-1 notation-authoring renderer. For CWSR v1.0.0 it validates the score against the forward-only schema and all manifest-loaded taxonomies, then converts the same machine-readable instance into a human-readable score sheet. It does not infer calligraphic execution or generate actual brushwork.
+The hierarchical CWSR PDF compiler is a Layer-1 notation-authoring renderer. It supports legacy formats, CWSR v1.0.0 and canonical CWSR v1.2.0. The v1.2.0 compiler validates the score against the semantic contract and manifest-loaded WORK/RHYTHM/PERFORMANCE taxonomies, then compiles three views from the same machine-readable instance. It does not infer calligraphic execution or generate actual brushwork.
 
 ## Responsibilities
 
