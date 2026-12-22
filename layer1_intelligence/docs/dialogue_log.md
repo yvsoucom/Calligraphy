@@ -3851,3 +3851,45 @@ The final path audit found that `legacy/rawscoregen.py` still ascended only two 
 - The last confirmed green CI run is `51163510256` on `b1cc7fb`.
 - The new regression test has been committed after that run. A fresh CI run for the new branch head is required; do not describe the new test as passing until that run completes.
 - Next: inspect the new CI run, then continue the audit with behavioral tests for evidence/readiness gates in the curriculum selector and provenance/unknown-field handling in the RSL exporter. Keep the existing three-layer boundaries and all rights/evidence safeguards.
+
+
+## 2026-12-23 — Make scenario part of each human-authored CWSR request
+
+**Record type:** Authoring workflow clarification and test-design decision
+
+### User clarification
+The user clarified that the scenario belongs inside the human-readable text request itself. It is not supplied as a separate argument to the composer, and the composer must not contain a batch loop over scenarios.
+
+### Accepted workflow
+Use **three separate text request files**, each describing the same work but selecting one scenario:
+
+- `libai_jingyesi_quiet_studio.txt` — `scenario: quiet_studio`
+- `libai_jingyesi_rhythm_authored.txt` — `scenario: rhythm_authored`
+- `libai_jingyesi_full_performance.txt` — `scenario: full_performance`
+
+Each request file contains the work description (title/author, text, script profile, artistic intent, style/exemplar context, composition/layout and evidence constraints) plus its own scenario field.
+
+### Composer contract
+One invocation reads one request file and produces exactly one score and report:
+
+```python
+request = load_text_request(description_path)
+score, report = compose_score(request)
+save_score(score, report)
+```
+
+There is no separate `scenario=` argument. The parsed request carries the scenario into composition. The composer does not generate the other scenarios automatically.
+
+### Test contract
+The test owns the iteration: it loads the three request files independently and calls the composer once per file. Each result is validated for schema and semantic correctness, preservation of the source text, scenario-specific differences, and the absence of fabricated stroke order, pressure, speed, brush angle or trajectory.
+
+The existing three JSON scenario outputs are retained as reference examples; they are not deleted or silently regenerated as part of this documentation decision.
+
+### Architectural safeguards
+- Scenario profiles are reusable CWSR authoring concepts, not Li Bai-specific composer logic.
+- The human request may state artistic intent, but unsupported physical execution details remain unresolved unless justified by reviewed knowledge or explicit evidence.
+- The general composer handles one request and one scenario per call; batch orchestration belongs to the test or a separate caller.
+- The Li Bai-specific scenario module remains subject to consumer audit before relocation to `legacy/`; tests must no longer depend on it before it can be safely archived.
+
+### Implementation status
+This entry records the agreed design only. No composer code, request files, tests, generated score examples or module locations were changed in this step. Implementation requires a separate reviewed change on `research/three-layer-agi`; `master` remains untouched.
