@@ -145,3 +145,6 @@ The reusable source identity registry is implemented in `trusted_source_registry
 The default registry path used by `NotationSystemAgent` is `layer1_intelligence/notation_system_develop/research_data/trusted_sources.jsonl`. The registry is empty until profiles are explicitly verified and recorded; no institutions or experts are pre-certified by name.
 
 Tests are present in `tests/test_trusted_source_registry.py` for official-domain resolution, stale profiles, append-only version history, high-trust review integration and the unregistered-source gate. They have not yet been executed in this environment.
+
+
+Registry safeguard: the reviewer’s source category must agree with the category in the matched registry profile. A mismatch invalidates the registry identity match for the high-trust gate. The profile category is validated against the supported source-category vocabulary.
