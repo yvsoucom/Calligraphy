@@ -206,6 +206,10 @@ class AgentClaimReviewAgent:
                 profile = match.get("profile") or {}
                 item.registry_status = match.get("registry_status", "unmatched")
                 item.registry_profile_version = profile.get("profile_version")
+                # A category mismatch means the backend's source classification
+                # conflicts with the independently recorded registry identity.
+                if profile and profile.get("category") != item.category:
+                    item.registry_status = "category_mismatch"
                 # Registry establishes identity/provenance only. The backend
                 # must still assess whether its authority scope supports this claim.
                 if item.registry_status != "verified":
