@@ -86,7 +86,7 @@ class CWSRV12PDFRendererTests(unittest.TestCase):
             self.assertGreater(output_path.stat().st_size, 500)
 
     def test_renderer_rejects_non_v12_schema(self):
-        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2 import render_score
+        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_1 import render_score
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaisesRegex(ValueError, "only CWSR schema_version 1.2.1"):
                 render_score({"schema_version": "1.0.0"}, Path(directory) / "bad.pdf")
