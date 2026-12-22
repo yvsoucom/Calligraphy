@@ -119,6 +119,153 @@ def parse_text(text: str) -> list[str]:
     return text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
 
 
+def _compose_node_recursively(
+    spec: dict[str, Any],
+    *,
+    parent_id: str | None = None,
+    depth: int = 0,
+    traversal: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Compose one typed node and recursively compose its children depth-first.
+
+    The helper is schema-neutral: node builders provide payloads and child keys;
+    this function owns deterministic traversal, parent context and trace output.
+    """
+    if traversal is None:
+        traversal = []
+    node_type = spec["node_type"]
+    node = dict(spec.get("payload", {}))
+    id_field = spec["id_field"]
+    node_id = node[id_field]
+    traversal.append({
+        "event": "enter", "node_type": node_type, "node_id": node_id,
+        "parent_id": parent_id, "depth": depth,
+    })
+    child_specs = spec.get("children", [])
+    child_key = spec.get("children_key")
+    if child_specs:
+        if not child_key:
+            raise ValueError(f"Recursive node {node_id!r} has children but no children_key")
+        node[child_key] = [
+            _compose_node_recursively(
+                child, parent_id=node_id, depth=depth + 1, traversal=traversal
+            )
+            for child in child_specs
+        ]
+    elif child_key:
+        node[child_key] = []
+    traversal.append({
+        "event": "return", "node_type": node_type, "node_id": node_id,
+        "parent_id": parent_id, "depth": depth,
+    })
+    return node
+
+
+def _build_recursive_work_tree(
+    request: AuthoringRequest,
+    lines: list[str],
+    work_id: str,
+    work_slug: str,
+) -> tuple[dict[str, Any], list[dict[str, Any]], list[dict[str, Any]]]:
+    """Build work/page/line/character nodes through one generic recursive composer.
+
+    composition.page_line_counts is an optional explicit partition, e.g. [2, 3].
+    It must account for every source line exactly once and never changes text.
+    """
+    requested_counts = request.composition.get("page_line_counts")
+    if requested_counts is None:
+        page_line_counts = [len(lines)]
+    else:
+        if (not isinstance(requested_counts, list) or not requested_counts
+                or any(type(value) is not int or value < 1 for value in requested_counts)):
+            raise ValueError("composition.page_line_counts must be a non-empty list of positive integers")
+        if sum(requested_counts) != len(lines):
+            raise ValueError(
+                "composition.page_line_counts must sum to the number of source lines "
+                f"({len(lines)}); received {sum(requested_counts)}"
+            )
+        page_line_counts = list(requested_counts)
+
+    page_attributes = {
+        key: request.composition[key]
+        for key in ("orientation", "density") if key in request.composition
+    }
+    page_specs: list[dict[str, Any]] = []
+    line_specs_flat: list[dict[str, Any]] = []
+    line_cursor = 0
+    global_line_index = 0
+    for page_index, line_count in enumerate(page_line_counts, start=1):
+        page_id = f"page-{page_index}"
+        line_specs: list[dict[str, Any]] = []
+        for _ in range(line_count):
+            line_text = lines[line_cursor]
+            line_cursor += 1
+            global_line_index += 1
+            line_id = f"line-{global_line_index}"
+            character_specs = [
+                {
+                    "node_type": "character",
+                    "id_field": "character_id",
+                    "payload": {
+                        "character_id": f"{line_id}-char-{char_index}",
+                        "character_index": char_index,
+                        "glyph": glyph,
+                        "information": {
+                            "epistemic_status": "authored",
+                            "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
+                        },
+                    },
+                }
+                for char_index, glyph in enumerate(line_text, start=1)
+            ]
+            line_spec = {
+                "node_type": "line", "id_field": "line_id",
+                "payload": {
+                    "line_id": line_id, "line_index": global_line_index,
+                    "text": line_text,
+                },
+                "children_key": "characters", "children": character_specs,
+            }
+            line_specs.append(line_spec)
+            line_specs_flat.append(line_spec)
+        page_payload: dict[str, Any] = {
+            "page_id": page_id, "page_index": page_index,
+        }
+        if page_attributes:
+            page_payload["information"] = {"attributes": dict(page_attributes)}
+        page_specs.append({
+            "node_type": "page", "id_field": "page_id",
+            "payload": page_payload, "children_key": "lines",
+            "children": line_specs,
+        })
+
+    work_payload = {
+        "work_id": work_id,
+        "title": request.title or work_slug,
+        "text": request.text,
+        "information": {
+            "epistemic_status": "authored",
+            "notes": "Text structure preserves user-provided line breaks and punctuation.",
+            "attributes": {
+                key: value for key, value in (
+                    ("requested_style", request.style),
+                    ("requested_exemplar", request.exemplar),
+                    ("authoring_scenario", request.scenario),
+                    ("authoring_intent", request.authoring_intent),
+                    ("evidence_constraints", request.evidence_constraints),
+                ) if value is not None
+            },
+        },
+    }
+    traversal: list[dict[str, Any]] = []
+    work = _compose_node_recursively({
+        "node_type": "whole_work", "id_field": "work_id",
+        "payload": work_payload, "children_key": "pages",
+        "children": page_specs,
+    }, traversal=traversal)
+    return work, traversal, line_specs_flat
+
+
 def _walk_records(value: Any, path: str = "$") -> Iterable[tuple[str, dict[str, Any]]]:
     if isinstance(value, dict):
         yield path, value
@@ -245,51 +392,25 @@ def compose_score(
     lines = parse_text(request.text)
     work_slug = _slug(request.title or request.text[:32])
     work_id = f"work-{work_slug}"
-    page = {
-        "page_id": "page-1",
-        "page_index": 1,
-        "lines": [],
-    }
-    page_attributes = {
-        key: request.composition[key]
-        for key in ("orientation", "density")
-        if key in request.composition
-    }
-    if page_attributes:
-        page["information"] = {"attributes": page_attributes}
-    for line_index, line_text in enumerate(lines, start=1):
-        line_id = f"line-{line_index}"
-        chars = []
-        for char_index, glyph in enumerate(line_text, start=1):
-            chars.append({
-                "character_id": f"{line_id}-char-{char_index}",
-                "character_index": char_index,
-                "glyph": glyph,
-                "information": {
-                    "epistemic_status": "authored",
-                    "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
-                },
-            })
-        page["lines"].append({
-            "line_id": line_id,
-            "line_index": line_index,
-            "text": line_text,
-            "characters": chars,
-        })
-    # Pairwise relations are accepted only as explicit author input; the composer
-    # never derives them from adjacency or font metrics.
+    work, recursive_traversal, _line_specs = _build_recursive_work_tree(
+        request, lines, work_id, work_slug
+    )
+    pages = work["pages"]
+    all_lines = [line for page in pages for line in page["lines"]]
+    # Pairwise relations are accepted only as explicit author input. Legacy
+    # page-level relations target page 1; line indexes remain global across pages.
     if request.page_work_relations:
-        page["work_relations"] = request.page_work_relations
+        pages[0]["work_relations"] = request.page_work_relations
     for line_index, relations in request.line_work_relations.items():
         index = int(line_index)
-        if index < 1 or index > len(page["lines"]):
+        if index < 1 or index > len(all_lines):
             raise ValueError(f"line_work_relations references unknown line index {index}")
-        page["lines"][index - 1]["work_relations"] = relations
+        all_lines[index - 1]["work_relations"] = relations
     for line_index, relations in request.line_rhythm_relations.items():
         index = int(line_index)
-        if index < 1 or index > len(page["lines"]):
+        if index < 1 or index > len(all_lines):
             raise ValueError(f"line_rhythm_relations references unknown line index {index}")
-        page["lines"][index - 1].setdefault("rhythm", {})["relations"] = relations
+        all_lines[index - 1].setdefault("rhythm", {})["relations"] = relations
     metadata: dict[str, Any] = {
         "title": request.title or work_slug,
         "script_profile": request.script_profile,
@@ -310,34 +431,16 @@ def compose_score(
         metadata["description"] += f" Authoring intent: {request.authoring_intent}"
     if request.evidence_constraints:
         metadata["description"] += f" Evidence constraints: {request.evidence_constraints}"
-    work: dict[str, Any] = {
-        "work_id": work_id,
-        "title": request.title or work_slug,
-        "text": request.text,
-        "information": {
-            "epistemic_status": "authored",
-            "notes": "Text structure preserves user-provided line breaks and punctuation.",
-            "attributes": {
-                key: value for key, value in (
-                    ("requested_style", request.style),
-                    ("requested_exemplar", request.exemplar),
-                    ("authoring_scenario", request.scenario),
-                    ("authoring_intent", request.authoring_intent),
-                    ("evidence_constraints", request.evidence_constraints),
-                ) if value is not None
-            },
-        },
-        "pages": [page],
-    }
+    work: dict[str, Any] = work
     if request.composition:
         # Composition is authored intent. It is stored only if the caller supplies
         # canonical WORK annotations in the v1.2.1 annotation shape.
         annotations = request.composition.get("annotations", [])
         if annotations:
-            page["composition"] = annotations
+            pages[0]["composition"] = annotations
         for key in ("notes",):
             if key in request.composition:
-                page.setdefault("information", {})[key] = request.composition[key]
+                pages[0].setdefault("information", {})[key] = request.composition[key]
     score = {
         "schema_id": SCHEMA_ID,
         "schema_version": SCHEMA_VERSION,
@@ -367,6 +470,14 @@ def compose_score(
     )
     coverage = retrieve_knowledge(request, knowledge_root)
     coverage["character_knowledge"] = character_knowledge
+    coverage["recursive_composition"] = {
+        "strategy": "depth_first_recursive",
+        "canonical_hierarchy": ["whole_work", "page", "line", "character", "optional_stroke"],
+        "page_line_counts": [len(page.get("lines", [])) for page in pages],
+        "node_events": recursive_traversal,
+        "node_count": sum(event["event"] == "enter" for event in recursive_traversal),
+        "traversal_order": "source_order_depth_first_with_parent_return",
+    }
     coverage["analysis_plan"] = build_hierarchical_analysis_plan(
         score,
         request,
@@ -514,7 +625,7 @@ def _apply_scenario_profile(score: dict[str, Any], request: AuthoringRequest) ->
     """Apply one reusable, explicitly selected CWSR scenario to one score."""
     work = score["work"]
     work_id = work["work_id"]
-    lines = work["pages"][0]["lines"]
+    lines = [line for page in work.get("pages", []) for line in page.get("lines", [])]
     work.setdefault("information", {}).setdefault("attributes", {})["authoring_scenario"] = request.scenario
 
     if request.scenario == "quiet_studio":
