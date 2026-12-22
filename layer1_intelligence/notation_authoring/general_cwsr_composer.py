@@ -1,0 +1,286 @@
+"""General-purpose CWSR v1.2.0 authoring pipeline.
+
+This composer turns user-supplied text and explicit authoring choices into a
+canonical score. It retrieves Layer-1 records for coverage/review, but never
+promotes an unverified record into stroke notation automatically.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable
+
+try:
+    from layer2_notation.notation_system.validation.taxonomy_loader import (
+        load_all_domain_taxonomies, load_taxonomy_manifest,
+    )
+    from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
+except ImportError:  # module execution from package root is preferred
+    from taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest
+    from score_semantic_validator import validate_score
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+KNOWLEDGE_ROOT = REPO_ROOT / "layer1_intelligence" / "knowledge"
+SCRIPT_PROFILES = {"kaishu", "xingshu", "caoshu", "lishu", "zhuanshu", "other"}
+SCHEMA_ID = "cwsr.calligraphy_score"
+SCHEMA_VERSION = "1.2.0"
+
+
+@dataclass
+class AuthoringRequest:
+    text: str
+    script_profile: str
+    title: str | None = None
+    language: str | None = None
+    style: str | None = None
+    exemplar: str | None = None
+    creator: str | None = None
+    score_id: str | None = None
+    score_version: str = "1.2.0-draft"
+    composition: dict[str, Any] = field(default_factory=dict)
+    rhythm: dict[str, Any] | None = None
+    performance: dict[str, Any] | None = None
+    source_refs: list[str] = field(default_factory=list)
+    knowledge_roots: list[str] = field(default_factory=list)
+
+
+def _slug(value: str) -> str:
+    value = re.sub(r"[^a-zA-Z0-9_-]+", "-", value.strip()).strip("-").lower()
+    return value or "authored-work"
+
+
+def _taxonomy_pins() -> dict[str, Any]:
+    manifest = load_taxonomy_manifest()
+    domains = load_all_domain_taxonomies()
+    return {
+        "taxonomy_manifest_version": manifest["taxonomy_manifest_version"],
+        "domains": {name: domains[name]["taxonomy_version"]
+                    for name in ("WORK", "RHYTHM", "PERFORMANCE")},
+    }
+
+
+def parse_text(text: str) -> list[str]:
+    """Split only on explicit line breaks; preserve punctuation and blank lines."""
+    if not isinstance(text, str) or not text:
+        raise ValueError("text must be a non-empty string")
+    # Normalize platform line endings only. Do not trim, reflow, or remove punctuation.
+    return text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+
+
+def _walk_records(value: Any, path: str = "$") -> Iterable[tuple[str, dict[str, Any]]]:
+    if isinstance(value, dict):
+        yield path, value
+        for key, child in value.items():
+            yield from _walk_records(child, f"{path}.{key}")
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from _walk_records(child, f"{path}[{index}]")
+
+
+def retrieve_knowledge(
+    request: AuthoringRequest,
+    knowledge_root: Path | None = None,
+) -> dict[str, Any]:
+    """Find potentially relevant Layer-1 JSON records without treating them as truth.
+
+    The retrieval report is deliberately conservative: matching metadata creates
+    a review candidate, not a verified character/stroke transcription.
+    """
+    root = knowledge_root or KNOWLEDGE_ROOT
+    roots = [Path(p) if Path(p).is_absolute() else REPO_ROOT / p
+             for p in request.knowledge_roots] or [root]
+    candidates: list[dict[str, Any]] = []
+    errors: list[str] = []
+    glyphs = {ch for ch in request.text if not ch.isspace() and not ch in "，。！？；：、,.!?;:"}
+    for base in roots:
+        if not base.exists():
+            errors.append(f"Knowledge location unavailable: {base}")
+            continue
+        for path in sorted(base.rglob("*.json")):
+            try:
+                data = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, json.JSONDecodeError):
+                continue
+            for node_path, record in _walk_records(data):
+                glyph = record.get("glyph") or record.get("character") or record.get("字")
+                if not isinstance(glyph, str) or glyph not in glyphs:
+                    continue
+                script = record.get("script_profile") or record.get("script")
+                if isinstance(script, str):
+                    script = script.lower()
+                    if script not in {request.script_profile, request.script_profile.replace("shu", "")}:
+                        continue
+                style = record.get("style") or record.get("calligrapher") or record.get("exemplar")
+                if request.style and isinstance(style, str):
+                    if request.style.casefold() not in style.casefold():
+                        continue
+                candidates.append({
+                    "glyph": glyph,
+                    "record_path": str(path.relative_to(REPO_ROOT)) if path.is_relative_to(REPO_ROOT) else str(path),
+                    "record_pointer": node_path,
+                    "script_match": script == request.script_profile if isinstance(script, str) else None,
+                    "style_match": bool(request.style and isinstance(style, str) and request.style.casefold() in style.casefold()),
+                    "epistemic_status": record.get("epistemic_status") or record.get("status") or "unclassified",
+                    "review_required": True,
+                    "stroke_plan_imported": False,
+                })
+    return {
+        "candidate_count": len(candidates),
+        "matched_glyphs": sorted({item["glyph"] for item in candidates}),
+        "unmatched_glyphs": sorted(glyphs - {item["glyph"] for item in candidates}),
+        "candidates": candidates,
+        "warnings": errors + (["Retrieved records are review candidates; no stroke plan is imported automatically."]
+                              if candidates else ["No matching Layer-1 character records found; character-level score only."]),
+    }
+
+
+def _validate_request(request: AuthoringRequest) -> None:
+    if request.script_profile not in SCRIPT_PROFILES:
+        raise ValueError(f"Unsupported script_profile {request.script_profile!r}; choose one of {sorted(SCRIPT_PROFILES)}")
+    if not request.text:
+        raise ValueError("text must not be empty")
+    if request.rhythm is not None and not isinstance(request.rhythm, dict):
+        raise ValueError("rhythm must be an authored CWSR rhythm object")
+    if request.performance is not None and not isinstance(request.performance, dict):
+        raise ValueError("performance must be an authored CWSR performance object")
+
+
+def compose_score(
+    request: AuthoringRequest,
+    *,
+    allow_proposed: bool = True,
+    knowledge_root: Path | None = None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Compose and validate one generic CWSR v1.2.0 score plus coverage report."""
+    _validate_request(request)
+    lines = parse_text(request.text)
+    work_slug = _slug(request.title or request.text[:32])
+    work_id = f"work-{work_slug}"
+    page = {
+        "page_id": "page-1",
+        "page_index": 1,
+        "lines": [],
+    }
+    for line_index, line_text in enumerate(lines, start=1):
+        line_id = f"line-{line_index}"
+        chars = []
+        for char_index, glyph in enumerate(line_text, start=1):
+            chars.append({
+                "character_id": f"{line_id}-char-{char_index}",
+                "character_index": char_index,
+                "glyph": glyph,
+                "information": {
+                    "epistemic_status": "authored",
+                    "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
+                },
+            })
+        page["lines"].append({
+            "line_id": line_id,
+            "line_index": line_index,
+            "text": line_text,
+            "characters": chars,
+        })
+    metadata: dict[str, Any] = {
+        "title": request.title or work_slug,
+        "script_profile": request.script_profile,
+        "description": "General-purpose authored CWSR score. Script selection is an authoring constraint, not evidence of a particular calligrapher or historical execution.",
+    }
+    if request.language:
+        metadata["language"] = request.language
+    if request.creator:
+        metadata["creator"] = request.creator
+    if request.source_refs:
+        metadata["source_refs"] = list(request.source_refs)
+    if request.style:
+        metadata["description"] += f" Requested style: {request.style}."
+    if request.exemplar:
+        metadata["description"] += f" Requested exemplar: {request.exemplar}."
+    work: dict[str, Any] = {
+        "work_id": work_id,
+        "title": request.title or work_slug,
+        "text": request.text,
+        "information": {
+            "epistemic_status": "authored",
+            "notes": "Text structure preserves user-provided line breaks and punctuation.",
+        },
+        "pages": [page],
+    }
+    if request.composition:
+        # Composition is authored intent. It is stored only if the caller supplies
+        # canonical WORK annotations in the v1.2.0 annotation shape.
+        annotations = request.composition.get("annotations", [])
+        if annotations:
+            page["composition"] = annotations
+        for key in ("notes",):
+            if key in request.composition:
+                page.setdefault("information", {})[key] = request.composition[key]
+    score = {
+        "schema_id": SCHEMA_ID,
+        "schema_version": SCHEMA_VERSION,
+        "score_id": request.score_id or f"cwsr-{work_slug}-{request.script_profile}-v1-2-0",
+        "score_version": request.score_version,
+        "taxonomy_versions": _taxonomy_pins(),
+        "metadata": metadata,
+        "work": work,
+        "provenance": [{
+            "provenance_id": "prov-user-authored-text",
+            "epistemic_status": "authored",
+            "source": "user-supplied authoring request",
+            "description": "Text and selected authoring constraints supplied explicitly for this score.",
+        }],
+    }
+    if request.rhythm is not None:
+        score["rhythm"] = request.rhythm
+    if request.performance is not None:
+        score["performance"] = request.performance
+    coverage = retrieve_knowledge(request, knowledge_root)
+    coverage.update({
+        "script_profile": request.script_profile,
+        "style": request.style,
+        "exemplar": request.exemplar,
+        "score_level": "character",
+        "stroke_plans_composed": 0,
+        "reason": "No reviewed, schema-compatible stroke transcription was promoted automatically. A human-reviewed knowledge resolver is required before stroke plans can be emitted.",
+    })
+    errors = validate_score(score, allow_proposed=allow_proposed)
+    if errors:
+        raise ValueError("Composed score failed CWSR semantic validation:\n- " + "\n- ".join(errors))
+    return score, coverage
+
+
+def load_request(path: Path) -> AuthoringRequest:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("Request JSON must be an object")
+    allowed = set(AuthoringRequest.__dataclass_fields__)
+    unknown = set(data) - allowed
+    if unknown:
+        raise ValueError(f"Unknown request fields: {sorted(unknown)}")
+    return AuthoringRequest(**data)
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Compose a general CWSR v1.2.0 score from user text, script and optional style.")
+    parser.add_argument("--request", type=Path, required=True, help="JSON authoring request")
+    parser.add_argument("--output", type=Path, required=True, help="Output score JSON")
+    parser.add_argument("--coverage-report", type=Path, help="Optional knowledge coverage JSON")
+    parser.add_argument("--approved-only", action="store_true", help="Reject PROPOSED taxonomy concepts")
+    args = parser.parse_args(argv)
+    request = load_request(args.request)
+    score, coverage = compose_score(request, allow_proposed=not args.approved_only)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.coverage_report:
+        args.coverage_report.parent.mkdir(parents=True, exist_ok=True)
+        args.coverage_report.write_text(json.dumps(coverage, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Wrote {args.output}; knowledge candidates={coverage['candidate_count']}, unmatched glyphs={len(coverage['unmatched_glyphs'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
