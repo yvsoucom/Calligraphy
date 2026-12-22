@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "schema_id": "cwsr.character_composition_record",
+  "purpose": "Represent any character in a text using an extensible, evidence-aware decomposition without assuming that a component list determines stroke order.",
+  "required": [
+    "record_id",
+    "glyph",
+    "script",
+    "analysis_type",
+    "decomposition_status",
+    "elements",
+    "stroke_order_status",
+    "evidence"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "pattern": "^[A-Z0-9._-]+$"
+    },
+    "glyph": {
+      "type": "string",
+      "minLength": 1
+    },
+    "script": {
+      "type": "string",
+      "enum": [
+        "kaishu",
+        "xingshu",
+        "caoshu",
+        "lishu",
+        "zhuanshu",
+        "other"
+      ]
+    },
+    "analysis_type": {
+      "type": "string",
+      "enum": [
+        "pedagogical_component",
+        "dictionary_radical",
+        "structural_analysis",
+        "model_specific",
+        "mixed",
+        "unknown"
+      ]
+    },
+    "decomposition_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "provisional",
+        "partial",
+        "unresolved",
+        "new_registration"
+      ]
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "element_type",
+          "ref_id",
+          "sequence_index",
+          "evidence_status"
+        ],
+        "properties": {
+          "element_type": {
+            "type": "string",
+            "enum": [
+              "component",
+              "stroke_instance",
+              "unresolved_element"
+            ]
+          },
+          "ref_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sequence_index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "evidence_status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "provisional",
+              "inferred",
+              "unknown"
+            ]
+          },
+          "context_note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "stroke_order": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "sequence_index",
+          "stroke_type_ref",
+          "evidence_status"
+        ],
+        "properties": {
+          "sequence_index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "stroke_type_ref": {
+            "type": "string"
+          },
+          "variant_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_status": {
+            "type": "string",
+            "enum": [
+              "verified",
+              "provisional",
+              "inferred",
+              "unknown"
+            ]
+          },
+          "source_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "stroke_order_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "provisional",
+        "partial",
+        "unknown"
+      ]
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "source"
+        ],
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "standard",
+              "teaching",
+              "source_observation",
+              "editorial",
+              "inference",
+              "unknown"
+            ]
+          },
+          "source": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "alternatives": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "analysis_type",
+          "elements",
+          "status"
+        ],
+        "properties": {
+          "analysis_type": {
+            "type": "string"
+          },
+          "elements": {
+            "type": "array"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "rules": [
+    "A record may contain components, standalone stroke instances, or unresolved elements.",
+    "The component decomposition order is not a substitute for a character's verified stroke order.",
+    "A new glyph can be registered even when its decomposition is unknown.",
+    "Do not store geometry, coordinates, vector paths, numeric pressure or physical brush trajectories in this Layer 2 record."
+  ]
+}
