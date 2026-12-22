@@ -366,3 +366,21 @@ The migration is not complete while any production score or consumer still requi
 ### 12.6 Current status
 
 The repository audit and temporary mapping worksheet are preparatory artifacts. No production ID, score occurrence, taxonomy record, schema, renderer or runtime consumer has yet been migrated. The existing `taxonomy.json` v0.3.0 and `symbols.json` v0.4.0 remain untouched until the coordinated migration is ready. All changes target `research/three-layer-agi`; `master` remains untouched.
+
+ 
+### 12.7 Draft target artifacts now created (2026-12-22)
+
+The first forward-only target artifacts have now been created on `research/three-layer-agi`:
+
+- `taxonomy/work_taxonomy.json` — 77 draft concepts;
+- `taxonomy/rhythm_taxonomy.json` — 32 draft concepts;
+- `taxonomy/performance_taxonomy.json` — 29 draft concepts;
+- `schemas/cwsr-domain-taxonomy.schema.json` — shared domain taxonomy record schema;
+- `schemas/cwsr-score-v1.0.0.schema.json` — forward-only score schema draft;
+- `notation-v1.0.0.json` — forward-only notation manifest.
+
+Each of the 41 proposed symbol-bearing mappings has a concept record with its optional embedded `symbol` object. A further 97 draft concepts were seeded from the existing v0.3.0 taxonomy's work/rhythm/performance feature material. All target concept records remain `PROPOSED`; this is a structural draft, not expert approval of every semantic definition.
+
+The v1.0.0 score schema accepts dotted domain-qualified concept IDs, replaces the symbol-registry version pin with per-domain taxonomy versions, separates sequence-verification and stroke-subtype status fields, and rejects the deprecated duplicate `character.stroke_events` field. The new notation manifest no longer contains the duplicated `visual_symbols` list or a standalone symbol-registry path.
+
+The old production `taxonomy.json`, `symbols.json`, `notation.json`, score schema, score instances, authoring code, renderer and validators remain unchanged. No score data migration or runtime consumer migration has been performed yet. The new schema/manifest are forward-only drafts and do not read old IDs.
