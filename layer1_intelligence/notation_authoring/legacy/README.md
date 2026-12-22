@@ -10,13 +10,14 @@ Use `layer1_intelligence.notation_authoring.general_cwsr_composer` for new CWSR 
 - `score_authoring.py` — Wang Xizhi 快雪時晴帖 authoring against the legacy Shu Dao JSON structure.
 - `score_symbol.py` — pre-v1.2 symbolic score compiler dependent on the retired standalone `symbols.json` registry.
 - `rawscoregen.py` and `raw_score_gen/` — preliminary image-extraction/orchestration workflow. Its output is an unreviewed extraction candidate, not validated notation.
+- `score_json/` — legacy Shu Dao JSON score generator and character-template loader. It is retained for historical reproduction, not new CWSR authoring. The character-library root path was adjusted for its archived location; the legacy generator's data-model limitations remain.
 
 The archive preserves source behavior except for the archived `rawscoregen.py` import path and repository-root path constants in moved scripts, which were adjusted for the additional `legacy/` directory level. Historical commands and output formats are not active interfaces.
 
-## Deliberately retained outside this archive
+## Compatibility paths
 
-- `notation_authoring/score_json/` remains in its current location because the existing `cwsr.py` entry point imports it.
-- `layer1_intelligence/agents/gen_score_agent.py` remains in place because `cwsr.py` imports it.
+- `notation_authoring/score_json/` remains as compatibility re-exports; the implementation now lives in `legacy/score_json/`.
+- `layer1_intelligence/agents/gen_score_agent.py` remains as a compatibility re-export; the implementation now lives in Layer 3 because it generates realization parameters.
 - `libai_jingyesi_v12_scenarios.py` remains an active regression-fixture generator and delegates shared composition to the general composer.
 - The v1.2.0 composer and its tests remain active.
 

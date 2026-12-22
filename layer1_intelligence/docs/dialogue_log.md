@@ -3763,3 +3763,31 @@ The user approved implementing automatic discovery of official institutional rec
 
 ### Validation status
 - The cumulative learning/knowledge CI runs were cancelled by workflow concurrency when later commits superseded their branch heads. The current branch CI run after this and subsequent migrations is the authoritative validation.
+
+
+## 2026-12-23 — Archive the legacy Shu Dao score JSON generator
+
+**User request:** Continue the Layer-1 directory audit implementation and save this discussion.
+
+### Audit evidence and ownership
+- The old `score_json/` generator creates historical Shu Dao JSON scores from character templates; it is not the current general CWSR composer.
+- The root `cwsr.py` and archived `legacy/rawscoregen.py` were its known consumers.
+- Its output is a legacy score representation; it must not be confused with current canonical Layer-2 CWSR v1.2.1 instances.
+
+### Phase 6 change
+- Moved the implementation to `notation_authoring/legacy/score_json/`.
+- Updated `cwsr.py` and `legacy/rawscoregen.py` to import the archived implementation directly.
+- Retained `notation_authoring/score_json/` as compatibility re-exports for older callers.
+- Corrected the character library's repository-root calculation for the additional archive directory level.
+- Updated the legacy archive inventory and added import-identity/path regression tests.
+
+### Known limitation preserved
+- The legacy generator still contains old data-model behavior, including a tuple-valued `hint_template` expression. This migration does not silently repair or promote that legacy output; a separate behavior audit is required before any future modernization.
+
+### Safeguards
+- No score templates or Layer-2 data were rewritten.
+- The current general CWSR composer and current score renderers remain unchanged.
+- Compatibility imports are retained.
+
+### Validation status
+- The current cumulative branch CI is pending/running; this commit needs a fresh full CI result.

@@ -4,7 +4,7 @@
 
 from layer1_intelligence.notation_authoring.rendering.pdf.legacy_symbolic.generate_symbolic_score import render_score_pdf_with_char_left
 from layer3_implementation.real_calligraphy.generate_real_calligraphy import CalligraphyRenderer
-from layer1_intelligence.notation_authoring.score_json.generate_score import generate_notes_from_templates_with_lines
+from layer1_intelligence.notation_authoring.legacy.score_json.generate_score import generate_notes_from_templates_with_lines
  
 from layer3_implementation.real_calligraphy.legacy_ai_artist import AI_Artist
  
