@@ -94,6 +94,10 @@ class TrustedSourceProfileProposal:
         if self.decision == "verified" and len(hosts) < 2:
             raise ValueError("Verified proposals require corroboration across at least two distinct hosts")
         declared = {d.casefold().removeprefix("www.") for d in self.official_domains}
+        for url in self.official_urls:
+            host = (urlsplit(url).hostname or "").casefold().removeprefix("www.")
+            if host not in declared:
+                raise ValueError("Every official URL host must appear in official_domains")
         for item in self.evidence:
             if item.role in {"identity", "official_domain"}:
                 host = (urlsplit(item.uri).hostname or "").casefold().removeprefix("www.")
