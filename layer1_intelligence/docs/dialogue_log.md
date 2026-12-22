@@ -1809,3 +1809,15 @@ No production score was rewritten. The Li Bai v0.8.0 source score, old registry,
 
 
 - Final static audit of the saved candidate: JSON parses; all required root fields exist; 20/20 characters and 153/153 canonical stroke records preserve order, IDs and source-reference identity; all 89 concept occurrences use 15 unique domain-qualified IDs present in the three taxonomies; no old ID pattern or standalone registry/legend dependency remains in notation-symbol arrays or score metadata. The four supported line-level continuity occurrences are migrated; the one whole-work occurrence and 111 unverified annotations remain review-gated. The v1 schema now requires domain-taxonomy references rather than a standalone registry. This is a GitHub-side structural audit only: the Python unit tests and a full JSON Schema validator have not been executed, and no renderer/Layer-3 integration validation has been performed.
+
+
+## 2026-12-22 — Separate WORK observations for brush-method visual effects
+
+The user clarified that 藏锋、露锋、中锋、侧锋、回锋、出锋、提按 and 转锋 also need representation on the WORK side because Layer 3 must simulate the resulting calligraphy. The agreed architecture is not to duplicate the PERFORMANCE concepts in WORK. Instead:
+
+- PERFORMANCE retains the physical/embodied brush method, orientation, turning and pressure action.
+- WORK separately records the visible result: stroke start appearance, terminal appearance, contour profile, width profile, turning geometry and apparent axis trace.
+- The cross-domain relationship is a correspondence between process and observable result, not an identity. A static trace may support WORK annotation but does not uniquely prove the underlying PERFORMANCE action.
+- Layer 3 uses WORK as a visual target/constraint and PERFORMANCE as a process description or candidate generation strategy. Both are useful for procedural simulation; WORK alone can still describe or reconstruct an image when process evidence is absent.
+
+Added six PROPOSED stroke-level concepts to `work_taxonomy.json`, and documented the domain distinction and limitations in the taxonomy README and three-domain architecture document. The six additions require expert/source review; no existing PERFORMANCE concept was moved or duplicated. This clarification does not modify the Li Bai migration candidate or any production score.
