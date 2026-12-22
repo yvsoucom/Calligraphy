@@ -2252,3 +2252,99 @@ This is not merely a format conversion. It tests whether the expanded schema and
 ### Status and boundaries
 
 This entry records the decision and migration policy only. No score JSON, PDF, schema, taxonomy, renderer or test was changed in this step; no new validation or PDF regeneration is claimed. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — Hierarchical Organization of Layer-2 Taxonomies
+
+**Record type:** Taxonomy architecture proposal; detailed directory audit and implementation pending  
+**Branch:** `research/three-layer-agi`
+
+### User question
+
+The user asked whether Layer-2 taxonomy should use hierarchical directories for the three CWSR notation domains, with further subdivisions for related concepts, categories and scripts, and asked to save the discussion.
+
+### Recommendation
+
+Organize Layer-2 taxonomy hierarchically, with the three coordinated CWSR notation domains as the top-level semantic branches:
+
+1. **WORK** — the authored work and its structural/compositional organization.
+2. **RHYTHM** — temporal organization, including duration, interval, tempo, grouping, recurrence, accent, suspension/rest and temporal relations.
+3. **PERFORMANCE** — the session and event stream, including phases, embodied movement, gestures, tool/material interaction, writing actions, expression, transitions and presentation.
+
+Within each domain, use a consistent conceptual hierarchy:
+
+`domain → category → subcategory → concepts / taxonomy entries`
+
+The directory hierarchy should mirror stable semantic ownership and aid discovery. It should not force every concept into an identical depth where the domain does not need it. Cross-domain concepts should have one canonical owner and be referenced by stable IDs from other domains rather than duplicated.
+
+### Placement of the five calligraphy scripts
+
+The five scripts—楷书、行书、草书、隶书、篆书—are **WORK script profiles**, not additional top-level notation domains and not peers of WORK/RHYTHM/PERFORMANCE.
+
+They should be grouped under a WORK script/style branch or catalogue. Shared WORK concepts such as stroke families, components, character structure, ordering and layout should remain reusable across script profiles. Script-specific forms or rules may extend or specialize shared concepts, with explicit references to the relevant profile.
+
+### Suggested conceptual layout
+
+```text
+layer2_notation/
+  notation_system/
+    taxonomy/
+      work/
+        categories/
+          script_profiles/
+            kaishu/
+            xingshu/
+            caoshu/
+            lishu/
+            zhuanshu/
+          stroke_taxonomy/
+          component_taxonomy/
+          character_structure/
+          line_page_layout/
+          work_relations/
+      rhythm/
+        categories/
+          time_units/
+          duration_interval/
+          tempo/
+          grouping/
+          accent_dynamics/
+          rest_pause/
+          temporal_relations/
+      performance/
+        categories/
+          session_lifecycle/
+          phases/
+          embodied_movement_gesture/
+          tool_material_interaction/
+          writing_actions/
+          expression/
+          transitions/
+          social_context_presentation/
+      shared/
+        taxonomy_index.json
+        taxonomy_manifest.json
+```
+
+This is a **conceptual proposal**, not an instruction to create all these directories immediately. Existing registries and files should first be audited and mapped into the proposed structure. Exact filenames and category boundaries should follow the actual taxonomy content, not be created merely to make the tree look symmetrical.
+
+### Architectural rules
+
+- Keep WORK, RHYTHM and PERFORMANCE as peer notation domains.
+- Keep script profiles within WORK; the five scripts specialize WORK notation rather than define five new domains.
+- Keep shared scope levels (stroke, character, line, page, whole work) distinct from taxonomy categories. Scope describes where a notation applies; it is not itself a domain.
+- Distinguish taxonomy categories from concrete taxonomy entries, symbol/glyph definitions, schema definitions and notation instances. They are related artifacts but should not be conflated.
+- Give every taxonomy concept a stable semantic ID, definition, parent/category reference, status and provenance as appropriate.
+- Avoid duplicate canonical definitions. Cross-domain relationships should use references and typed relations.
+- Do not make PERFORMANCE events children of character/stroke structure by default; performance remains a parallel event stream linked to WORK elements where applicable.
+- Keep directory organization subordinate to the machine-readable taxonomy contract: moving a file must not silently change its semantic ID or meaning.
+- A taxonomy index/manifest should identify domain, version, canonical file, dependencies and status so validators and authoring tools can load the complete coordinated taxonomy set.
+- Preserve draft/review status and uncertainty; a directory's presence does not imply that its vocabulary is complete or approved.
+
+### Relationship to the extended CWSR schema and Li Bai regeneration
+
+The new directory organization should be treated as a taxonomy packaging and governance decision coordinated with the extended CWSR score schema. Before regenerating the Li Bai 《静夜思》 instance, confirm that the schema references resolvable taxonomy IDs from the canonical WORK, RHYTHM and PERFORMANCE registries. The score should not depend on fragile directory paths as semantic identifiers.
+
+### Status and boundaries
+
+This entry records the recommended architecture only. No taxonomy directories or registry files were moved, created, deleted or rewritten in this step. A repository audit is required before implementation to map existing taxonomy files, identify overlap/duplication, and produce a migration plan that preserves IDs and references. No schema, score instance, renderer, PDF or tests were changed. All work remains on `research/three-layer-agi`; `master` remains untouched.
