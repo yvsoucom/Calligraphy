@@ -191,3 +191,7 @@ The execution bridge stores only a 20-word preview, word count and SHA-256 of re
 ### Search batching refinement
 
 Search requests are grouped by hierarchy scope and CWSR domain. Distinct line/character summaries are aggregated into the same targeted query, while all target task IDs are preserved. This avoids a separate network request for every character without losing traceability. The query batching tests include distinct glyph contexts.
+
+### Coverage completeness safeguard
+
+Reviewed evidence is not automatically treated as a complete domain analysis. A record must explicitly declare `coverage_complete=true` to close a task/domain gap. Records with `coverage_level=framework_only` remain context; task-specific records with `coverage_complete=false` are exposed as partial evidence and keep the gap open. The initial Smithsonian/National Palace Museum object facts are partial whole-work evidence, not a complete WORK analysis.
