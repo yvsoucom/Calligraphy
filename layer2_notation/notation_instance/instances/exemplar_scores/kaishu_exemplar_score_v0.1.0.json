@@ -1097,22 +1097,6 @@
       "container_note": "This is an excerpt-order container only; it does not assert that all excerpt characters occupy one historical calligraphic line."
     }
   ],
-  "art_whole": {
-    "notation_symbols": [],
-    "page": {
-      "page_id": "cwsr-kaishu-exemplar-batch-01-page-01",
-      "page_index": 1,
-      "rhythm": {
-        "status": "unspecified",
-        "evidence": "No page-level rhythm annotation has been authored."
-      },
-      "performance": {
-        "status": "unspecified",
-        "evidence": "No page-level performance annotation has been authored."
-      },
-      "notation_symbols": []
-    }
-  },
   "exemplar_context": {
     "batch_id": "five_script_exemplar_annotation_batch_01",
     "exemplar_id": "KAI.EXEMPLAR.MET.DUOBAOTA_1977_375_13",
