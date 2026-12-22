@@ -46,6 +46,9 @@ class AuthoringRequest:
     composition: dict[str, Any] = field(default_factory=dict)
     rhythm: dict[str, Any] | None = None
     performance: dict[str, Any] | None = None
+    page_work_relations: list[dict[str, Any]] = field(default_factory=list)
+    line_work_relations: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
+    line_rhythm_relations: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
     source_refs: list[str] = field(default_factory=list)
     knowledge_roots: list[str] = field(default_factory=list)
 
@@ -222,6 +225,20 @@ def compose_score(
             "text": line_text,
             "characters": chars,
         })
+    # Pairwise relations are accepted only as explicit author input; the composer
+    # never derives them from adjacency or font metrics.
+    if request.page_work_relations:
+        page["work_relations"] = request.page_work_relations
+    for line_index, relations in request.line_work_relations.items():
+        index = int(line_index)
+        if index < 1 or index > len(page["lines"]):
+            raise ValueError(f"line_work_relations references unknown line index {index}")
+        page["lines"][index - 1]["work_relations"] = relations
+    for line_index, relations in request.line_rhythm_relations.items():
+        index = int(line_index)
+        if index < 1 or index > len(page["lines"]):
+            raise ValueError(f"line_rhythm_relations references unknown line index {index}")
+        page["lines"][index - 1].setdefault("rhythm", {})["relations"] = relations
     metadata: dict[str, Any] = {
         "title": request.title or work_slug,
         "script_profile": request.script_profile,
