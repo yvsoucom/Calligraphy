@@ -18,6 +18,7 @@ notation_instance/
 ├── performance_scenarios/
 └── legacy/
     ├── cwsr_v1_2_0_scenarios/
+    ├── exemplar_scores_draft_v0.1.0/
     ├── obsolete_score_drafts/
     └── shu_dao_score/
 ```
