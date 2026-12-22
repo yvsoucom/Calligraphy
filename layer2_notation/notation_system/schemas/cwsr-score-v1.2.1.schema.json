@@ -1,0 +1,812 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-v1.2.1.schema.json",
+  "title": "CWSR Unified Hierarchical Score",
+  "description": "CWSR v1.2.1 forward-only score contract. Adds explicit WORK spatial and RHYTHM temporal relations between structural occurrences; semantic endpoint, scope, taxonomy and provenance checks are performed by the semantic validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "score_id",
+    "score_version",
+    "taxonomy_versions",
+    "work"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cwsr.calligraphy_score"
+    },
+    "schema_version": {
+      "const": "1.2.1"
+    },
+    "score_id": {
+      "$ref": "#/$defs/id"
+    },
+    "score_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taxonomy_versions": {
+      "$ref": "#/$defs/taxonomyVersions"
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "work": {
+      "$ref": "#/$defs/work"
+    },
+    "rhythm": {
+      "$ref": "#/$defs/rhythm"
+    },
+    "performance": {
+      "$ref": "#/$defs/performance"
+    },
+    "provenance": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/provenance"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taxonomyVersions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taxonomy_manifest_version",
+        "domains"
+      ],
+      "properties": {
+        "taxonomy_manifest_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "domains": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "WORK",
+            "RHYTHM",
+            "PERFORMANCE"
+          ],
+          "properties": {
+            "WORK": {
+              "type": "string",
+              "minLength": 1
+            },
+            "RHYTHM": {
+              "type": "string",
+              "minLength": 1
+            },
+            "PERFORMANCE": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "creator": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "script_profile": {
+          "enum": [
+            "kaishu",
+            "xingshu",
+            "caoshu",
+            "lishu",
+            "zhuanshu",
+            "other"
+          ]
+        },
+        "created_at": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "scopeInformation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null",
+              "array",
+              "object"
+            ]
+          }
+        },
+        "epistemic_status": {
+          "enum": [
+            "authored",
+            "observed",
+            "sourced",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "workAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concept_id"
+      ],
+      "properties": {
+        "annotation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "concept_id": {
+          "type": "string",
+          "pattern": "^cwsr\\.work\\.[a-z0-9_.-]+$"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "integer",
+            "boolean",
+            "object",
+            "array",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "workAnnotations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/workAnnotation"
+      }
+    },
+    "time": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "start": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "duration": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "end": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "clock_reference": {
+          "type": "string"
+        }
+      }
+    },
+    "rhythmAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "concept_id"
+      ],
+      "properties": {
+        "annotation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "concept_id": {
+          "type": "string",
+          "pattern": "^cwsr\\.rhythm\\.[a-z0-9_.-]+$"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "integer",
+            "boolean",
+            "object",
+            "array",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "temporal_role": {
+          "enum": [
+            "intended",
+            "prescribed",
+            "observed",
+            "measured",
+            "realized",
+            "unknown"
+          ]
+        },
+        "time": {
+          "$ref": "#/$defs/time"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "rhythm": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "annotations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rhythmAnnotation"
+          }
+        },
+        "notes": {
+          "type": "string"
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rhythmRelation"
+          }
+        }
+      }
+    },
+    "performanceEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "concept_id"
+      ],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/id"
+        },
+        "concept_id": {
+          "type": "string",
+          "pattern": "^cwsr\\.performance\\.[a-z0-9_.-]+$"
+        },
+        "actor_id": {
+          "type": "string"
+        },
+        "target_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "sequence_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "time": {
+          "$ref": "#/$defs/time"
+        },
+        "expression": {
+          "type": "object",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "integer",
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "epistemic_status": {
+          "enum": [
+            "authored",
+            "prescribed",
+            "observed",
+            "sourced",
+            "inferred",
+            "realized",
+            "unknown"
+          ]
+        },
+        "normative_status": {
+          "enum": [
+            "prescribed",
+            "customary",
+            "optional",
+            "locally_adopted",
+            "contested",
+            "unknown"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "performance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/performanceEvent"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provenance_id",
+        "epistemic_status"
+      ],
+      "properties": {
+        "provenance_id": {
+          "$ref": "#/$defs/id"
+        },
+        "epistemic_status": {
+          "enum": [
+            "authored",
+            "observed",
+            "sourced",
+            "inferred",
+            "realized",
+            "unknown"
+          ]
+        },
+        "source": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "retrieved_at": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
+      }
+    },
+    "work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work_id",
+        "pages"
+      ],
+      "properties": {
+        "work_id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "information": {
+          "$ref": "#/$defs/scopeInformation"
+        },
+        "work_concept_annotations": {
+          "$ref": "#/$defs/workAnnotations"
+        },
+        "rhythm": {
+          "$ref": "#/$defs/rhythm"
+        },
+        "performance": {
+          "$ref": "#/$defs/performance"
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/page"
+          }
+        }
+      }
+    },
+    "page": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page_id",
+        "page_index",
+        "lines"
+      ],
+      "properties": {
+        "page_id": {
+          "$ref": "#/$defs/id"
+        },
+        "page_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "information": {
+          "$ref": "#/$defs/scopeInformation"
+        },
+        "work_concept_annotations": {
+          "$ref": "#/$defs/workAnnotations"
+        },
+        "composition": {
+          "$ref": "#/$defs/workAnnotations"
+        },
+        "rhythm": {
+          "$ref": "#/$defs/rhythm"
+        },
+        "performance": {
+          "$ref": "#/$defs/performance"
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          }
+        },
+        "work_relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/workRelation"
+          }
+        }
+      }
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "line_id",
+        "line_index",
+        "characters"
+      ],
+      "properties": {
+        "line_id": {
+          "$ref": "#/$defs/id"
+        },
+        "line_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "text": {
+          "type": "string"
+        },
+        "information": {
+          "$ref": "#/$defs/scopeInformation"
+        },
+        "work_concept_annotations": {
+          "$ref": "#/$defs/workAnnotations"
+        },
+        "flow": {
+          "$ref": "#/$defs/workAnnotations"
+        },
+        "rhythm": {
+          "$ref": "#/$defs/rhythm"
+        },
+        "performance": {
+          "$ref": "#/$defs/performance"
+        },
+        "characters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/character"
+          }
+        },
+        "work_relations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/workRelation"
+          }
+        }
+      }
+    },
+    "character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character_id",
+        "character_index",
+        "glyph"
+      ],
+      "properties": {
+        "character_id": {
+          "$ref": "#/$defs/id"
+        },
+        "character_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        },
+        "information": {
+          "$ref": "#/$defs/scopeInformation"
+        },
+        "work_concept_annotations": {
+          "$ref": "#/$defs/workAnnotations"
+        },
+        "structure": {
+          "$ref": "#/$defs/workAnnotations"
+        },
+        "rhythm": {
+          "$ref": "#/$defs/rhythm"
+        },
+        "performance": {
+          "$ref": "#/$defs/performance"
+        },
+        "stroke_plan": {
+          "$ref": "#/$defs/strokePlan"
+        }
+      }
+    },
+    "strokePlan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strokes"
+      ],
+      "properties": {
+        "plan_status": {
+          "enum": [
+            "complete",
+            "partial",
+            "provisional",
+            "unknown"
+          ]
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "strokes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stroke"
+          }
+        }
+      }
+    },
+    "stroke": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stroke_id",
+        "stroke_index"
+      ],
+      "properties": {
+        "stroke_id": {
+          "$ref": "#/$defs/id"
+        },
+        "stroke_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "stroke_type_concept_id": {
+          "type": "string",
+          "pattern": "^cwsr\\.work\\.[a-z0-9_.-]+$"
+        },
+        "information": {
+          "$ref": "#/$defs/scopeInformation"
+        },
+        "work_concept_annotations": {
+          "$ref": "#/$defs/workAnnotations"
+        },
+        "rhythm": {
+          "$ref": "#/$defs/rhythm"
+        },
+        "performance": {
+          "$ref": "#/$defs/performance"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "workRelation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation_id",
+        "from_id",
+        "to_id",
+        "concept_id",
+        "value",
+        "epistemic_status"
+      ],
+      "properties": {
+        "relation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "from_id": {
+          "$ref": "#/$defs/id"
+        },
+        "to_id": {
+          "$ref": "#/$defs/id"
+        },
+        "concept_id": {
+          "type": "string",
+          "pattern": "^cwsr\\.work\\.[a-z0-9_.-]+$"
+        },
+        "value": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "classification": {
+              "type": "string"
+            },
+            "measurement": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "unit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "reference_frame": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "epistemic_status": {
+          "enum": [
+            "authored",
+            "observed",
+            "sourced",
+            "inferred",
+            "unknown"
+          ]
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "rhythmRelation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation_id",
+        "from_id",
+        "to_id",
+        "concept_id",
+        "temporal_role"
+      ],
+      "properties": {
+        "relation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "from_id": {
+          "$ref": "#/$defs/id"
+        },
+        "to_id": {
+          "$ref": "#/$defs/id"
+        },
+        "concept_id": {
+          "type": "string",
+          "pattern": "^cwsr\\.rhythm\\.[a-z0-9_.-]+$"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "object",
+            "null"
+          ]
+        },
+        "unit": {
+          "type": "string"
+        },
+        "temporal_role": {
+          "enum": [
+            "intended",
+            "prescribed",
+            "observed",
+            "measured",
+            "realized",
+            "unknown"
+          ]
+        },
+        "time": {
+          "$ref": "#/$defs/time"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
