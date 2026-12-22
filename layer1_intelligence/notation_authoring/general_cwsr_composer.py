@@ -14,9 +14,12 @@ from pathlib import Path
 from typing import Any, Iterable
 from jsonschema import Draft202012Validator
 
-from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
-    build_hierarchical_analysis_plan,
-)
+try:
+    from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
+        build_hierarchical_analysis_plan,
+    )
+except ImportError:
+    from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan
 
 try:
     from layer2_notation.notation_system.validation.taxonomy_loader import (
