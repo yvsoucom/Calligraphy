@@ -2588,3 +2588,40 @@ The manifest loader and test suite were added/updated, but this GitHub-only oper
 ### Architecture precedence
 This modular layout refines the flat three-file draft layout in Section 12.7. It does not supersede the normative concept-owned-symbol decision in Section 12.1–12.6. master remains untouched.
 
+## 2026-12-22 — Execute and Inspect Modular Taxonomy Tests
+
+**User feedback:** The user correctly challenged the suggestion to run tests locally, noting that the assistant can inspect and execute the repository's CI results and asked to save this discussion.
+
+### Actual GitHub Actions run
+- Workflow: `Calligraphy test suite`
+- Run ID: `50978797772` (run #880)
+- Commit under test: `fc1d1037b38ca402800c4a979427bdd7eab8ef27`
+- Job: `unit-tests`
+- Run result: **FAILED**, 104 tests executed, 5 failures.
+- PDF generation for the Li Bai and legacy Shu Dao human-readable scores passed.
+- The new modular taxonomy tests all passed, including:
+  - all domain concepts load once with canonical IDs;
+  - concepts own optional symbols;
+  - five script profiles are located under WORK;
+  - top-level manifest declares exactly three domains;
+  - schema and forward-only score contract;
+  - Li Bai migration candidate uses domain-qualified concept IDs only;
+  - unresolved migration review annotations remain preserved.
+
+### Five failures in existing script-catalogue tests
+1. `test_caoshu_taxonomy`: expected 12 strokes/12 components/12 characters; validator reports 24 strokes/73 components/12 characters.
+2. `test_kaishu_taxonomy_validation`: existing component registry entries 67–99 lack required name, evidence and status fields.
+3. `test_lishu_taxonomy`: expected 12 strokes/12 components/12 characters; validator reports 24 strokes/72 components/12 characters.
+4. `test_xingshu_taxonomy`: expected 12 stroke realizations; validator reports 24.
+5. `test_zhuanshu_taxonomy`: expected 12 strokes/12 components/12 characters; validator reports 24 strokes/76 components/12 characters.
+
+These failures concern the existing script-specific research catalogues and their validators/expectations. They are not failures in the newly added manifest-driven CWSR taxonomy tests. Do not hide or suppress them by weakening tests or changing expected counts without auditing the underlying catalogue data and intended semantics.
+
+### Next actions
+- Keep the modular taxonomy implementation in place; its seven focused tests passed in CI.
+- Separately audit why the script catalogue validators now count additional records and why the Kaishu component entries are incomplete.
+- Determine whether the test expectations are stale or the catalogue data is malformed; preserve evidence and do not assume either explanation.
+- Re-run the complete CI suite after a justified correction.
+- No local test execution was necessary for this result; the actual GitHub Actions run and logs were inspected.
+- No code changes were made in response to the five failures during this diagnostic step.
+
