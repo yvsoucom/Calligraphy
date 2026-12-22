@@ -1,6 +1,6 @@
 # Copyright (c) 2025-2026 Lican Huang
 # Licensed under the MIT License.
-"""Regression tests for the CWSR v1.2.0 human-score PDF path."""
+"""Regression tests for the CWSR v1.2.1 human-score PDF path."""
 
 import json
 import tempfile
@@ -19,9 +19,9 @@ def minimal_score():
     domains = load_all_domain_taxonomies()
     return {
         "schema_id": "cwsr.calligraphy_score",
-        "schema_version": "1.2.0",
+        "schema_version": "1.2.1",
         "score_id": "test-cwsr-v12",
-        "score_version": "1.2.0-test",
+        "score_version": "1.2.1-test",
         "taxonomy_versions": {
             "taxonomy_manifest_version": manifest["taxonomy_manifest_version"],
             "domains": {name: domains[name]["taxonomy_version"]
@@ -61,7 +61,7 @@ def minimal_score():
             "provenance_id": "prov-test",
             "epistemic_status": "authored",
             "source": "synthetic test fixture",
-            "description": "Created only to test v1.2.0 PDF dispatch and layout.",
+            "description": "Created only to test v1.2.1 PDF dispatch and layout.",
         }],
     }
 
@@ -88,7 +88,7 @@ class CWSRV12PDFRendererTests(unittest.TestCase):
     def test_renderer_rejects_non_v12_schema(self):
         from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2 import render_score
         with tempfile.TemporaryDirectory() as directory:
-            with self.assertRaisesRegex(ValueError, "only CWSR schema_version 1.2.0"):
+            with self.assertRaisesRegex(ValueError, "only CWSR schema_version 1.2.1"):
                 render_score({"schema_version": "1.0.0"}, Path(directory) / "bad.pdf")
 
 
