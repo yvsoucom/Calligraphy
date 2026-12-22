@@ -77,45 +77,52 @@ def build_web_search_queries(
     gaps: Iterable[dict[str, Any]], *, title: str | None = None,
     script_profile: str | None = None, style: str | None = None,
     exemplar: str | None = None,
-) -> list[dict[str, str]]:
-    """Build focused, auditable search requests for each task/domain gap."""
-    queries = []
+) -> list[dict[str, Any]]:
+    """Build grouped scope/domain queries while retaining all target tasks.
+
+    One query is generated per scope/domain/context, with distinct glyph or line
+    summaries aggregated into that query. This avoids one network request per
+    character while preserving the target task IDs for downstream evidence use.
+    """
+    grouped: dict[tuple[str, str, str], dict[str, Any]] = {}
     for gap in gaps:
+        scope = str(gap.get("scope") or "")
+        domain = str(gap.get("domain") or "")
         terms = [str(x or "").strip() for x in (
             title, script_profile, style, exemplar,
-            str(gap.get("scope") or "").replace("_", " "),
-            gap.get("scope_content"),
-            gap.get("domain"),
+            scope.replace("_", " "), domain,
         ) if str(x or "").strip()]
-        domain = gap.get("domain")
         if domain == "WORK":
             terms += ["calligraphy structure composition script primary source"]
         elif domain == "RHYTHM":
             terms += ["calligraphy rhythm continuity pace scholarly analysis"]
         elif domain == "PERFORMANCE":
             terms += ["calligraphy brush gesture performance historical evidence"]
-        queries.append({
-            "task_id": str(gap.get("task_id", "")),
-            "target_task_ids": [str(gap.get("task_id", ""))],
-            "scope": str(gap.get("scope") or ""),
-            "node_id": str(gap.get("node_id") or ""),
-            "domain": str(domain or ""),
-            "query": " ".join(terms),
-        })
-    # One web query can serve many same-scope tasks in the same domain.
-    # Keep all task IDs so evidence candidates remain traceable to each gap.
-    grouped = {}
-    for item in queries:
-        key = (item["scope"], item["domain"], item["query"])
+        base_query = " ".join(terms)
+        key = (scope, domain, base_query)
         if key not in grouped:
-            grouped[key] = item
-        else:
-            grouped[key]["target_task_ids"].extend(item["target_task_ids"])
+            grouped[key] = {
+                "task_id": str(gap.get("task_id", "")),
+                "target_task_ids": [],
+                "scope": scope,
+                "node_id": str(gap.get("node_id") or ""),
+                "domain": domain,
+                "scope_contents": [],
+                "query": base_query,
+            }
+        item = grouped[key]
+        task_id = str(gap.get("task_id", ""))
+        if task_id:
+            item["target_task_ids"].append(task_id)
+        content = str(gap.get("scope_content") or "").strip()
+        if content and content not in item["scope_contents"]:
+            item["scope_contents"].append(content)
     result = list(grouped.values())
     for item in result:
         item["target_task_ids"] = list(dict.fromkeys(item["target_task_ids"]))
+        if item["scope_contents"]:
+            item["query"] += " " + " ".join(item["scope_contents"])
     return result
-
 
 def _canonical_url(value: Any) -> str | None:
     if not isinstance(value, str):
