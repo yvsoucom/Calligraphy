@@ -1,14 +1,15 @@
-"""Schema and semantic conformance tests for Li Bai CWSR v1.2.1 scenarios."""
+"""Regression tests for human-authored, one-request/one-scenario CWSR authoring."""
+from __future__ import annotations
+
 import json
 import unittest
 from pathlib import Path
 
 import jsonschema
 
-from layer1_intelligence.notation_authoring.libai_jingyesi_v1_2_1_scenarios import (
-    POEM_LINES,
-    POEM_TEXT,
-    build_three_scenarios,
+from layer1_intelligence.notation_authoring.general_cwsr_composer import (
+    compose_score,
+    load_text_request,
 )
 from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
 
@@ -17,97 +18,123 @@ SCHEMA_PATH = (
     ROOT / "layer2_notation" / "notation_system" / "schemas"
     / "cwsr-score-v1.2.1.schema.json"
 )
+REQUEST_DIR = (
+    ROOT / "layer1_intelligence" / "notation_authoring"
+    / "examples" / "requests"
+)
+EMPTY_KNOWLEDGE = Path("/__cwsr_scenario_request_test_no_knowledge__")
+REQUESTS = {
+    "quiet_studio": "libai_jingyesi_quiet_studio.txt",
+    "rhythm_authored": "libai_jingyesi_rhythm_authored.txt",
+    "full_performance": "libai_jingyesi_full_performance.txt",
+}
 
 
-class TestLiBaiCWSRv12Scenarios(unittest.TestCase):
+class TestCWSRTextRequestScenarios(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         jsonschema.Draft202012Validator.check_schema(cls.schema)
         cls.validator = jsonschema.Draft202012Validator(cls.schema)
-        cls.scenarios = build_three_scenarios()
+        cls.requests = {}
+        cls.scores = {}
+        cls.reports = {}
+        # The test, not the composer, orchestrates three independent invocations.
+        for scenario, filename in REQUESTS.items():
+            request = load_text_request(REQUEST_DIR / filename)
+            if request.scenario != scenario:
+                raise AssertionError(
+                    f"{filename} declares {request.scenario!r}, expected {scenario!r}"
+                )
+            score, report = compose_score(
+                request,
+                allow_proposed=True,
+                knowledge_root=EMPTY_KNOWLEDGE,
+            )
+            cls.requests[scenario] = request
+            cls.scores[scenario] = score
+            cls.reports[scenario] = report
 
-    def test_exactly_three_named_scenarios(self):
-        self.assertEqual(
-            {"01_quiet_studio.json", "02_rhythm_authored.json", "03_full_performance.json"},
-            set(self.scenarios),
-        )
+    def test_three_request_files_select_three_explicit_scenarios(self):
+        self.assertEqual(set(REQUESTS), set(self.requests))
+        for scenario, request in self.requests.items():
+            with self.subTest(scenario=scenario):
+                self.assertEqual(request.scenario, scenario)
+                self.assertEqual(
+                    self.scores[scenario]["work"]["information"]["attributes"][
+                        "authoring_scenario"
+                    ],
+                    scenario,
+                )
+                self.assertEqual(self.reports[scenario]["scenario"], scenario)
 
-    def test_each_scenario_passes_json_schema(self):
-        for filename, score in self.scenarios.items():
-            with self.subTest(scenario=filename):
+    def test_each_score_passes_json_schema_and_semantic_validation(self):
+        for scenario, score in self.scores.items():
+            with self.subTest(scenario=scenario):
                 self.assertEqual([], list(self.validator.iter_errors(score)))
-
-    def test_each_scenario_passes_semantic_validation_in_draft_mode(self):
-        for filename, score in self.scenarios.items():
-            with self.subTest(scenario=filename):
                 self.assertEqual([], validate_score(score, allow_proposed=True))
 
-    def test_all_twenty_character_occurrences_are_preserved(self):
-        expected = "".join(POEM_LINES)
-        self.assertEqual(20, len(expected))
-        for filename, score in self.scenarios.items():
-            with self.subTest(scenario=filename):
-                lines = score["work"]["pages"][0]["lines"]
+    def test_source_text_and_line_structure_are_preserved(self):
+        for scenario, request in self.requests.items():
+            with self.subTest(scenario=scenario):
+                score = self.scores[scenario]
+                self.assertEqual(score["work"]["text"], request.text)
+                expected_lines = request.text.split("\\n")
                 actual_lines = [
                     "".join(character["glyph"] for character in line["characters"])
-                    for line in lines
+                    for line in score["work"]["pages"][0]["lines"]
                 ]
-                self.assertEqual(list(POEM_LINES), actual_lines)
-                self.assertEqual(expected, "".join(actual_lines))
-                self.assertEqual(POEM_TEXT, score["work"]["text"])
+                self.assertEqual(expected_lines, actual_lines)
 
-    def test_three_scenarios_have_distinct_annotation_profiles(self):
-        quiet, rhythm, full = (
-            self.scenarios["01_quiet_studio.json"],
-            self.scenarios["02_rhythm_authored.json"],
-            self.scenarios["03_full_performance.json"],
+    def test_scenarios_have_distinct_annotations_at_correct_scopes(self):
+        quiet = self.scores["quiet_studio"]["work"]
+        rhythm = self.scores["rhythm_authored"]["work"]
+        full = self.scores["full_performance"]["work"]
+
+        self.assertGreater(len(quiet["rhythm"]["annotations"]), 0)
+        self.assertGreater(len(quiet["performance"]["events"]), 0)
+
+        self.assertGreater(len(rhythm["rhythm"]["annotations"]), 0)
+        self.assertTrue(
+            all("rhythm" in line for line in rhythm["pages"][0]["lines"])
         )
-        self.assertLess(
-            len(quiet["work"]["rhythm"]["annotations"]),
-            len(rhythm["work"]["rhythm"]["annotations"]),
+        self.assertNotIn("performance", rhythm)
+
+        self.assertGreater(len(full["performance"]["events"]), 0)
+        self.assertTrue(
+            all("performance" in line for line in full["pages"][0]["lines"])
         )
-        self.assertGreater(
-            sum(len(line.get("rhythm", {}).get("annotations", []))
-                for line in rhythm["work"]["pages"][0]["lines"]),
-            0,
-        )
-        self.assertNotIn("performance", rhythm["work"]["pages"][0]["lines"][0])
-        self.assertGreater(len(full["work"]["performance"]["events"]), 0)
-        self.assertIn("performance", full["work"]["pages"][0]["lines"][0])
         self.assertIn(
             "performance",
-            full["work"]["pages"][0]["lines"][0]["characters"][0],
+            full["pages"][0]["lines"][0]["characters"][0],
         )
 
-    def test_rhythm_authored_scenario_does_not_require_clock_time(self):
-        score = self.scenarios["02_rhythm_authored.json"]
-        self.assertNotIn("clock_reference", json.dumps(score))
-        self.assertTrue(
-            all(
-                "time" not in event
-                for event in score.get("performance", {}).get("events", [])
-            )
-        )
+    def test_relative_rhythm_does_not_claim_clock_time_or_bpm(self):
+        score = self.scores["rhythm_authored"]
+        serialized = json.dumps(score, ensure_ascii=False).lower()
+        self.assertNotIn("clock_reference", serialized)
+        self.assertNotIn('"bpm"', serialized)
+        for event in score.get("performance", {}).get("events", []):
+            self.assertNotIn("time", event)
 
-    def test_full_performance_keeps_audience_presentation_optional(self):
-        score = self.scenarios["03_full_performance.json"]
+    def test_full_performance_presentation_is_optional(self):
+        events = self.scores["full_performance"]["work"]["performance"]["events"]
         presentation = next(
-            event for event in score["work"]["performance"]["events"]
-            if event["event_id"] == "performance-presentation"
+            event for event in events if event["event_id"] == "scenario-presentation"
         )
         self.assertEqual("optional", presentation["normative_status"])
 
-    def test_no_stroke_geometry_or_trajectory_is_fabricated(self):
-        for filename, score in self.scenarios.items():
-            with self.subTest(scenario=filename):
+    def test_no_stroke_geometry_pressure_or_trajectory_is_fabricated(self):
+        for scenario, score in self.scores.items():
+            with self.subTest(scenario=scenario):
+                serialized = json.dumps(score, ensure_ascii=False).lower()
+                self.assertNotIn("stroke_geometry", serialized)
+                self.assertNotIn("trajectory_points", serialized)
+                self.assertNotIn("pressure_curve", serialized)
                 for page in score["work"]["pages"]:
                     for line in page["lines"]:
                         for character in line["characters"]:
                             self.assertNotIn("stroke_plan", character)
-                serialized = json.dumps(score, ensure_ascii=False).lower()
-                self.assertNotIn("trajectory_points", serialized)
-                self.assertNotIn("stroke_geometry", serialized)
 
 
 if __name__ == "__main__":
