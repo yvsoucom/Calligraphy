@@ -26,6 +26,7 @@ jobs:
       - name: Run CWSR v1.2.0 schema and semantic conformance tests
         run: |
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
+          PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
           PYTHONPATH=. python -m unittest discover -s tests -p "test_cwsr_v12_libai_scenarios.py" -v
       - name: Generate three Li Bai CWSR v1.2.0 scenarios
         run: |
@@ -37,7 +38,7 @@ jobs:
             --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
       - name: Validate Li Bai CWSR v1.0.0 migration candidate
         run: |
-          PYTHONPATH=. python -m layer1_intelligence.notation_authoring.cwsr_instance_authoring \
+          PYTHONPATH=. python -m layer1_intelligence.notation_authoring.legacy.cwsr_instance_authoring \
             --score layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json
       - name: Compile Li Bai CWSR v1.0.0 migration-draft PDF
         run: |
