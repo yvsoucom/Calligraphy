@@ -384,3 +384,14 @@ Each of the 41 proposed symbol-bearing mappings has a concept record with its op
 The v1.0.0 score schema accepts dotted domain-qualified concept IDs, replaces the symbol-registry version pin with per-domain taxonomy versions, separates sequence-verification and stroke-subtype status fields, and rejects the deprecated duplicate `character.stroke_events` field. The new notation manifest no longer contains the duplicated `visual_symbols` list or a standalone symbol-registry path.
 
 The old production `taxonomy.json`, `symbols.json`, `notation.json`, score schema, score instances, authoring code, renderer and validators remain unchanged. No score data migration or runtime consumer migration has been performed yet. The new schema/manifest are forward-only drafts and do not read old IDs.
+
+ 
+### 12.8 Context-specific refinement of two ambiguous IDs (2026-12-22)
+
+A field-level inspection of the Li Bai v0.8.0 score found:
+- All 12 `sustain` occurrences are character-level `symbolic_character.rhythm_token = RHYTHM.SUSTAIN`. This supports a score-context-specific RHYTHM proposal, `cwsr.rhythm.sustain`, which does not imply a physical brush hold.
+- Four `continuity` occurrences are line-level and paired with `symbolic_line.rhythm = RHYTHM.CONTINUE`; this supports `cwsr.rhythm.continuity` for those four occurrences.
+- The fifth `continuity` occurrence is whole-work level and remains unresolved between WORK visual continuity and PERFORMANCE gesture continuity. The legacy ID is therefore still marked `needs_semantic_review`; migration must split by occurrence context if the domain review confirms the four line-level cases.
+- `transition`, `echo`, `variation` and `release` do not occur in this Li Bai score and remain unresolved pending review of other score instances and their semantic definitions.
+
+The RHYTHM draft now has 34 concepts (12 symbol-bearing); the three domain files total 140 concepts (43 symbol-bearing). All remain `PROPOSED`.
