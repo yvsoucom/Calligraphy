@@ -4533,3 +4533,17 @@ No files were deleted, renamed or moved. This preserves source evidence, score h
 ### Branch and validation boundary
 
 All audit and documentation updates were committed to research/three-layer-agi. master was not changed. CI #1285 passed on the pre-audit code commit f0a1fe1bae42dca0a625ddcb732d973b7f43ad33; no successful CI is claimed for later documentation commits until their workflow run is checked.
+
+
+### Follow-up corrections found during the same audit
+
+A second pass found additional stale references and corrected them:
+
+- `notation_authoring/legacy/README.md` incorrectly said the active composer was v1.2.0; corrected to v1.2.1.
+- `knowledge/foundations/kaishu/README.md` contained broken relative paths to the self-study records and referred to a nonexistent Layer-2 v0.8.0 candidate path. Corrected the study paths and pointed to the actual archived v0.8.0 machine score.
+- `layer2_notation/README.md` now labels `performance_scenarios/` as historical 0.3.0-draft regression fixtures rather than active score instances.
+- `layer2_notation/notation_instance/README.md` now says the 0.3.0 performance scenarios are historical, are not consumed by the general composer, and are not current v1.2.1 instances.
+- `layer2_notation/notation_instance/legacy/README.md` now distinguishes the active v1.2.1 examples from the historical 0.3.0 performance fixtures awaiting a coordinated move.
+- The audit report now explicitly identifies `cwsr_score_renderer_v1.py` as a historical v1.0.0 renderer importing the archived v1.0.0 builder; it is a candidate for a later explicit legacy renderer package.
+
+These are documentation/status corrections only. The 0.3.0 fixture directory, compatibility shims, old registry and renderers have not been moved or deleted.
