@@ -3520,3 +3520,55 @@ The user approved the next step: implement a reusable Trusted Source Registry in
 
 
 A final validation-path correction ensures that a backend's proposed `high` label is downgraded to `unverified` before assessment validation whenever the registry identity is unmatched, stale, provisional, retired, ambiguous or category-mismatched. This preserves the review record and produces a conservative deferral rather than raising a validation error. Commit: `a718e9b7f197694430c58c39c190741e59a049f2`.
+
+
+## 2026-12-23 — Automated Trusted Source Discovery and Verification
+
+**Record type:** Architecture decision and implementation  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user approved implementing automatic discovery of official institutional records, author identities and publications, collecting evidence for bounded authority scopes, proposing registry profiles, and saving this discussion.
+
+### Design decisions
+1. Candidate identity is supplied as a starting point (name, category, expertise and proposed authority scopes); focused discovery queries are generated automatically. This avoids unconstrained web-wide trust ranking.
+2. Search results and snippets are discovery leads only. Candidate pages must be read through the existing bounded public document reader before any profile evidence can be considered.
+3. An injected verification backend must return role-labelled evidence for identity, official domain, publication and authority scope. Every evidence item includes a source ID, exact URI/title and excerpt.
+4. The workflow validates that each evidence excerpt appears in the actual inspected page text and that identity/official-domain evidence is served from the explicitly declared official host.
+5. A verified profile requires all four core evidence roles and corroboration across at least two distinct hosts. This is an evidence-qualified agent decision, not cryptographic proof of identity or an unconditional endorsement.
+6. Provisional, deferred and rejected proposals are retained in a separate append-only JSONL proposal queue and never promoted into the trusted registry.
+7. Verified profiles are versioned in the existing registry and receive a bounded re-review date. Each calligraphy claim still receives its own source authority/evidence assessment.
+8. The user-facing workflow is exposed as the explicit `source-profile` task on `NotationSystemAgent`; it requires an injected verification backend and configured discovery providers. Automatic web discovery requires the existing web-search configuration.
+
+### Implementation
+- Added `trusted_source_discovery.py`:
+  - category-specific query generation;
+  - candidate page discovery and bounded reading;
+  - `ProfileEvidence` with role, source identity and excerpt verification;
+  - `TrustedSourceProfileProposal` and append-only `ProfileProposalQueue`;
+  - deterministic evidence gates before a profile can enter the registry;
+  - profile versioning and review-date assignment.
+- Added `source-profile` to `NotationSystemAgent`, with candidate/query/queue/registry settings.
+- Added `tests/test_trusted_source_discovery.py` for query generation, verified registration, provisional non-promotion, excerpt integrity, required evidence roles and multi-host corroboration.
+- Added registry serialization fields to `SourceTrustAssessment` so profile version and resolution status persist in claim review records.
+- Tightened official URL/domain consistency and candidate identity/category checks.
+
+### Important limits
+- No live institution has been enrolled or declared verified by this change.
+- No production verification/reasoning backend has been configured here; the workflow is an injectable architecture. Without that backend, it will not make a verification decision.
+- The verifier's reasoning can still be wrong. Exact excerpt matching proves only that the text was retrieved from the cited page, not that the page's assertions are true.
+- The two-host and evidence-role rules are conservative minimum gates, not a universal proof standard. Different source categories may need category-specific criteria in a later version.
+- Existing reader limitations remain for PDFs, image/IIIF records, OCR and JavaScript-heavy pages.
+- Tests are added but have not been run; no test pass or CI result is claimed.
+- All changes are on `research/three-layer-agi`; `master` remains untouched.
+
+### Commits
+- `115ca9244b1ba5a81a3bd02d0761b9286e20543f` — evidence-led discovery workflow.
+- `025464eff204d57dd5d7b3855243c2f214e8cd47` — discovery evidence tests.
+- `b750c9f4dd49207f0f51f2a8146e27e6807dd2c9` — expose source-profile workflow through NotationSystemAgent.
+- `e82f70a2d6ab12c0ace7f0dfe4e5353bc87557ca` — automatic discovery query generation.
+- `338fe5930869b7ebfb5c3ebcb6608ab0005eb88d` — allow automatic query generation through agent requests.
+- `4f2a664a9c27d1c9669fdba11cad1ad1fd7b29d0` — serialize registry provenance on source assessments.
+- `9f18509064f155fb177450e2a6f4cdaddb085073` — validate candidate identity and official URL evidence.
+- `ce63b6a88efe41b6305066a8372b090bc710e78b` — test automatic query generation.
+- `5d9c03fe41282a7d7a718092e0fc24cb180a4139` — tighten discovery signature and URL-domain checks.
