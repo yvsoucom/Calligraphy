@@ -1,0 +1,105 @@
+"""Tests for local-first CWSR knowledge-gap detection and web discovery."""
+import unittest
+
+from layer1_intelligence.knowledge.knowledge_discovery import (
+    assess_local_knowledge_coverage,
+    attach_reviewed_claim,
+    build_web_search_queries,
+    classify_unresolved_gap,
+    collect_web_candidates,
+)
+
+
+class TestKnowledgeDiscovery(unittest.TestCase):
+    def setUp(self):
+        self.plan = {
+            "tasks": [{
+                "task_id": "analyze-character-c1", "scope": "character",
+                "node_id": "c1", "required_domains": ["WORK", "RHYTHM", "PERFORMANCE"],
+                "source_candidates": [{"source_ref": "unreviewed.json"}],
+            }]
+        }
+
+    def test_unreviewed_candidates_do_not_count_as_local_coverage(self):
+        result = assess_local_knowledge_coverage(self.plan, [{
+            "domain": "WORK", "scope": "character",
+            "review_status": "discovered_unreviewed", "knowledge_id": "lead-1",
+        }])
+        self.assertEqual(0, result["covered_count"])
+        self.assertEqual(3, result["gap_count"])
+
+    def test_matching_reviewed_record_covers_only_its_domain(self):
+        result = assess_local_knowledge_coverage(self.plan, [{
+            "domain": "WORK", "scope": "character",
+            "review_status": "verified", "knowledge_id": "work-1",
+            "applies_to": ["c1"],
+        }])
+        self.assertEqual(1, result["covered_count"])
+        self.assertEqual({"RHYTHM", "PERFORMANCE"}, {g["domain"] for g in result["gaps"]})
+
+    def test_queries_are_domain_specific(self):
+        gaps = [{"task_id": "t1", "scope": "character", "node_id": "c1", "domain": "PERFORMANCE"}]
+        queries = build_web_search_queries(gaps, title="静夜思", script_profile="kaishu")
+        self.assertEqual(1, len(queries))
+        self.assertIn("historical evidence", queries[0]["query"])
+        self.assertEqual("t1", queries[0]["task_id"])
+
+    def test_search_hits_are_unreviewed_and_rights_unknown_by_default(self):
+        requests = [{"task_id": "t1", "scope": "line", "node_id": "l1",
+                     "domain": "RHYTHM", "query": "calligraphy rhythm"}]
+        result = collect_web_candidates(requests, lambda q: [{
+            "title": "Example source", "url": "https://example.org/item",
+            "snippet": "Search snippet only",
+        }], accessed_at="2026-12-23T00:00:00Z")
+        candidate = result["candidates"][0]
+        self.assertEqual("discovered_unreviewed", candidate["review_status"])
+        self.assertEqual("unknown", candidate["rights"]["status"])
+        self.assertFalse(candidate["rights"]["download_reuse_allowed"])
+        self.assertEqual([], candidate["evidence_claims"])
+
+    def test_invalid_urls_are_discarded_and_provider_errors_recorded(self):
+        requests = [
+            {"task_id": "t1", "query": "invalid", "scope": "line", "node_id": "l1", "domain": "WORK"},
+            {"task_id": "t2", "query": "error", "scope": "line", "node_id": "l2", "domain": "WORK"},
+        ]
+        def provider(query):
+            if query == "error":
+                raise RuntimeError("offline")
+            return [{"title": "bad", "url": "javascript:alert(1)"}]
+        result = collect_web_candidates(requests, provider)
+        self.assertEqual(0, result["candidate_count"])
+        self.assertEqual(1, len(result["errors"]))
+
+    def test_verified_claim_requires_corroboration_and_rights_clearance(self):
+        candidate = {"candidate_id": "web-1", "rights": {"status": "unknown"}}
+        with self.assertRaises(ValueError):
+            attach_reviewed_claim(candidate, claim="x", evidence_text="y",
+                                  locator="p. 2", reviewer="reviewer",
+                                  review_status="verified")
+        with self.assertRaises(ValueError):
+            attach_reviewed_claim(candidate, claim="x", evidence_text="y",
+                                  locator="p. 2", reviewer="reviewer",
+                                  review_status="verified", rights_status="blocked",
+                                  corroborating_sources=["https://example.org/other"])
+
+    def test_reviewed_claim_keeps_provenance_and_does_not_auto_verify(self):
+        candidate = {"candidate_id": "web-1", "rights": {"status": "unknown"}}
+        record = attach_reviewed_claim(candidate, claim="visible structure",
+                                       evidence_text="The source describes structure.",
+                                       locator="section 3", reviewer="human",
+                                       corroborating_sources=["https://example.org/second"])
+        self.assertEqual("reviewed", record["review_status"])
+        self.assertEqual("unverified", record["verification_status"])
+        self.assertTrue(record["promotion_blocked_until_review"])
+
+    def test_unresolved_gap_states_preserve_unknown_or_conflict(self):
+        gap = {"task_id": "t1"}
+        self.assertEqual("unknown_after_search", classify_unresolved_gap(gap)["gap_status"])
+        self.assertEqual("conflicting", classify_unresolved_gap(
+            gap, reason="conflicting_sources")["gap_status"])
+        self.assertEqual("blocked_by_rights", classify_unresolved_gap(
+            gap, reason="rights_restricted")["gap_status"])
+
+
+if __name__ == "__main__":
+    unittest.main()
