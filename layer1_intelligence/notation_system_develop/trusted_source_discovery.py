@@ -236,7 +236,10 @@ class TrustedSourceDiscoveryAgent:
             self.registry.record(profile)
             registry_result = asdict(profile)
         status = {
-            "verified": "VERIFIED_AND_REGISTERED",
+            "verified": (
+                "VERIFIED_AND_REGISTERED" if registry_result is not None
+                else "VERIFIED_PROPOSAL_NOT_REGISTERED"
+            ),
             "provisional": "PROVISIONAL_PROPOSAL",
             "rejected": "REJECTED",
             "deferred": "NEEDS_MORE_EVIDENCE",
