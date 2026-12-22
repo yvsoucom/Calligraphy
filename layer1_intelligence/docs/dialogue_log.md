@@ -3820,3 +3820,34 @@ The user approved implementing automatic discovery of official institutional rec
 ## 2026-12-23 — Correct legacy raw-score extraction project root
 
 The final path audit found that `legacy/rawscoregen.py` still ascended only two directory levels from `layer1_intelligence/notation_authoring/legacy/`, resolving the project root to `layer1_intelligence/` rather than the repository root. Corrected it to ascend three levels. This affects only the archived script's main-program path resolution; extraction behavior and data were not changed. The full cumulative CI run will validate the final branch state.
+
+
+## 2026-12-23 — Review migration dialogue and strengthen curriculum feedback regression tests
+
+**User request:** Review the phase discussions, inspect the latest commit, continue the work, and save this discussion.
+
+### Repository and commit review
+- Confirmed the active branch is `research/three-layer-agi`; the `master` baseline was not changed.
+- Reviewed the accumulated migration entries and the latest commit `b1cc7fbf9107e7c8a1d4ba59598e71234e1ab1ea` (`Document consolidated Layer-1 subsystem boundaries`).
+- The latest commit updates the root architecture overview, notation-authoring and notation-system documentation, and this dialogue log. It does not alter the three-layer ownership rules or notation-instance data.
+- Confirmed the branch's cumulative GitHub Actions run `51163510256` completed successfully for that commit. The single `unit-tests` job passed CWSR v1.2.1 conformance, three Li Bai scenario generations, human-readable PDF compilation (including the migration draft and legacy Shu Dao PDF), artifact upload, and the complete unittest suite.
+- The successful run validates the tree at `b1cc7fb`; it does not validate later commits automatically.
+
+### Migration dialogue review — accepted decisions retained
+- Layer 1 owns evidence-backed knowledge, notation-system engineering, notation-instance authoring, progressive learning curricula, human-readable score rendering, and feedback review.
+- Layer 2 owns notation definitions/instances and the human-readable symbolic score content. It does not absorb detailed brush geometry merely because an instance is underspecified.
+- Layer 3 owns interpretation, justified realization details, brush/performance parameters, simulation, and actual calligraphy output.
+- Curriculum progress remains gated: only feedback with top-level `review_status: accepted` can be integrated; findings require explicit curriculum-signal mappings; unknown signals are ignored; unresolved findings are excluded; duplicate feedback IDs are idempotent; integration does not complete or human-review exercises.
+- Historical generators and renderers remain archived or compatibility-wrapped where callers may depend on them. No compatibility layer is to be removed without a consumer audit and regression coverage.
+- Source attribution, provenance, rights status, immutable hashes, and evidence limits remain explicit. No unsupported brushwork, geometry, timing, or source rights are inferred.
+
+### Phase 7 — Behavioral tests for accepted-feedback safeguards
+- Added `tests/test_curriculum_feedback_safeguards.py`.
+- Tests cover rejection of pending, merely human-reviewed, and rejected records; acceptance only of explicit known signals from non-unresolved findings; exclusion of unresolved and unmapped findings; preservation of completion/review state; and idempotent processing of duplicate feedback IDs.
+- The production curriculum adapter was not changed; this phase adds regression coverage around its existing safeguards.
+- Commit: `a8556672a2c6970bb2f13158acc3306297dbc245`.
+
+### Validation status and next action
+- The last confirmed green CI run is `51163510256` on `b1cc7fb`.
+- The new regression test has been committed after that run. A fresh CI run for the new branch head is required; do not describe the new test as passing until that run completes.
+- Next: inspect the new CI run, then continue the audit with behavioral tests for evidence/readiness gates in the curriculum selector and provenance/unknown-field handling in the RSL exporter. Keep the existing three-layer boundaries and all rights/evidence safeguards.
