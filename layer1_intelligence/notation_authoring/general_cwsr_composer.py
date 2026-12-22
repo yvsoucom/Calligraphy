@@ -28,7 +28,7 @@ except ImportError:
     from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
-        load_reviewed_knowledge,
+        execute_web_discovery, load_reviewed_knowledge,
     )
 
 try:
