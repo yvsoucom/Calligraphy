@@ -34,6 +34,7 @@ RHYTHM_IDS = {
     "character_pulse": "cwsr.rhythm.character.rhythm.intra_character_pulse",
     "character_pause_release": "cwsr.rhythm.character.rhythm.pause_and_release",
     "cadence": "cwsr.rhythm.cadence",
+    "continuity": "cwsr.rhythm.continuity",
 }
 PERFORMANCE_IDS = {
     "work_expression": "cwsr.performance.whole_work.performance.work_wide_expression",
@@ -152,12 +153,27 @@ def _require_concepts(score: dict[str, Any]) -> None:
         for domain, payload in taxonomy.items()
         for concept in payload["concepts"]
     }
-    for concept_id in RHYTHM_IDS.values():
-        if concept_id not in index or index[concept_id][0] != "RHYTHM":
-            raise ValueError(f"Required RHYTHM concept is absent: {concept_id}")
-    for concept_id in PERFORMANCE_IDS.values():
-        if concept_id not in index or index[concept_id][0] != "PERFORMANCE":
-            raise ValueError(f"Required PERFORMANCE concept is absent: {concept_id}")
+    expected_scopes = {
+        RHYTHM_IDS["macro_tempo_arc"]: "whole_work",
+        RHYTHM_IDS["tension_arc"]: "whole_work",
+        RHYTHM_IDS["line_pause_grouping"]: "line",
+        RHYTHM_IDS["line_tempo_curve"]: "line",
+        RHYTHM_IDS["character_pulse"]: "character",
+        RHYTHM_IDS["character_pause_release"]: "character",
+        RHYTHM_IDS["cadence"]: "whole_work",
+        RHYTHM_IDS["continuity"]: "whole_work",
+        PERFORMANCE_IDS["work_expression"]: "whole_work",
+        PERFORMANCE_IDS["line_gesture"]: "line",
+        PERFORMANCE_IDS["character_gesture"]: "character",
+    }
+    for concept_id, expected_scope in expected_scopes.items():
+        domain = "RHYTHM" if concept_id.startswith("cwsr.rhythm.") else "PERFORMANCE"
+        if concept_id not in index or index[concept_id][0] != domain:
+            raise ValueError(f"Required {domain} concept is absent: {concept_id}")
+        if expected_scope not in index[concept_id][1].get("scope", []):
+            raise ValueError(
+                f"Concept {concept_id} is not declared for {expected_scope} scope"
+            )
 
 
 def build_quiet_studio() -> dict[str, Any]:
@@ -171,7 +187,7 @@ def build_quiet_studio() -> dict[str, Any]:
         "annotations": [
             _annotation(
                 "quiet-rhythm-continuity",
-                "cwsr.rhythm.continuity",
+                RHYTHM_IDS["continuity"],
                 {"mode": "qualitative", "scope": "whole_work"},
                 "A single continuous poem sequence; no measured or prescribed clock time.",
             )
