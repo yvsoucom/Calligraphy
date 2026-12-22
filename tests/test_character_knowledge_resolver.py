@@ -98,7 +98,7 @@ class CharacterKnowledgeResolverTests(unittest.TestCase):
         character = score["work"]["pages"][0]["lines"][0]["characters"][0]
         self.assertNotIn("stroke_plan", character)
         knowledge = report["character_knowledge"]["occurrences"][0]
-        self.assertEqual("not_found", knowledge["knowledge_status"])
+        self.assertEqual("no_exact_character_sequence", knowledge["knowledge_status"])
         self.assertTrue(knowledge["gaps"])
 
 
