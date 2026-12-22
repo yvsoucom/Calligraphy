@@ -24,9 +24,9 @@
     "system": "CWSR",
     "system_version": "1.0.0",
     "dimensions": [
-      "WORK",
-      "RHYTHM",
-      "PERFORMANCE"
+      "structure",
+      "rhythm",
+      "performance"
     ],
     "levels": [
       "stroke",
@@ -41,7 +41,11 @@
     "human_score_style": "symbol_first_music_score",
     "symbolic_semantics": "All authored structure, rhythm and performance semantics should use stable symbol IDs; natural language remains evidence, metadata or explanatory annotation.",
     "stroke_method_note": "GF 0023-2020 primary stroke-feature families and sequence codes are transcribed where source rows were located. Detailed subordinate/compound stroke variants, brush entry/exit, 提按, brush-tip method and ink effects remain unverified until separately checked.",
-    "taxonomy_versions": {}
+    "taxonomy_versions": {
+      "work": "0.1.0-draft",
+      "rhythm": "0.1.0-draft",
+      "performance": "0.1.0-draft"
+    }
   },
   "score_conventions": {
     "human_reading": "Read systems 1 to 4 in sequence. Within each system read character events left-to-right as a timeline; this is separate from traditional vertical page layout.",
