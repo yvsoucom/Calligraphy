@@ -26,7 +26,7 @@ except ImportError:  # module execution from package root is preferred
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 KNOWLEDGE_ROOT = REPO_ROOT / "layer1_intelligence" / "knowledge"
-SCRIPT_PROFILES = {"kaishu", "xingshu", "caoshu", "lishu", "zhuanshu", "other"}
+SCRIPT_PROFILES = {"kaishu", "xingshu", "caoshu", "lishu", "zhuanshu", "other"}\nSCRIPT_NAMES = {"kaishu": {"kaishu", "楷书", "楷書"}, "xingshu": {"xingshu", "行书", "行書"}, "caoshu": {"caoshu", "草书", "草書"}, "lishu": {"lishu", "隶书", "隸書"}, "zhuanshu": {"zhuanshu", "篆书", "篆書"}, "other": {"other"}}
 SCHEMA_ID = "cwsr.calligraphy_score"
 SCHEMA_VERSION = "1.2.0"
 
@@ -113,7 +113,7 @@ def retrieve_knowledge(
                 script = record.get("script_profile") or record.get("script")
                 if isinstance(script, str):
                     script = script.lower()
-                    if script not in {request.script_profile, request.script_profile.replace("shu", "")}:
+                    if script not in SCRIPT_NAMES[request.script_profile]:
                         continue
                 style = record.get("style") or record.get("calligrapher") or record.get("exemplar")
                 if request.style and isinstance(style, str):
