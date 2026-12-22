@@ -16,6 +16,13 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 
+SOURCE_CATEGORIES = {
+    "government_archive", "university", "peer_reviewed",
+    "museum_library", "recognized_expert", "practitioner",
+    "publisher", "general_website", "social_media", "unknown",
+}
+
+
 def _now():
     return datetime.now(timezone.utc)
 
@@ -46,6 +53,8 @@ class TrustedSourceProfile:
     def validate(self):
         if not self.source_key.strip() or not self.display_name.strip():
             raise ValueError("source_key and display_name are required")
+        if self.category not in SOURCE_CATEGORIES:
+            raise ValueError("unsupported source category")
         if self.status not in {"verified", "provisional", "retired"}:
             raise ValueError("unsupported source profile status")
         if self.profile_version < 1:
