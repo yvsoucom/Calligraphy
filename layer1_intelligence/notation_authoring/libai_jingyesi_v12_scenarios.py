@@ -12,7 +12,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from layer2_notation.notation_system.validation.taxonomy_loader import (
+from layer1_intelligence.notation_authoring.general_cwsr_composer import (\n    AuthoringRequest, compose_score,\n)\nfrom layer2_notation.notation_system.validation.taxonomy_loader import (
     load_all_domain_taxonomies,
     load_taxonomy_manifest,
 )
@@ -60,58 +60,33 @@ def _character_id(line_index: int, char_index: int) -> str:
 
 
 def _base_score(score_id: str, scenario_title: str, scenario_description: str) -> dict[str, Any]:
-    pages = [{
-        "page_id": "page-1",
-        "page_index": 1,
-        "lines": [
-            {
-                "line_id": f"line-{line_index}",
-                "line_index": line_index,
-                "text": line_text,
-                "characters": [
-                    {
-                        "character_id": _character_id(line_index, char_index),
-                        "character_index": char_index,
-                        "glyph": glyph,
-                    }
-                    for char_index, glyph in enumerate(line_text, start=1)
-                ],
-            }
-            for line_index, line_text in enumerate(POEM_LINES, start=1)
-        ],
-    }]
-    return {
-        "schema_id": "cwsr.calligraphy_score",
-        "schema_version": "1.2.0",
-        "score_id": score_id,
-        "score_version": "1.2.0-draft",
-        "taxonomy_versions": _taxonomy_pins(),
-        "metadata": {
-            "title": f"李白《静夜思》— {scenario_title}",
-            "language": "zh-Hans",
-            "script_profile": "kaishu",
-            "description": (
-                f"Synthetic authored scenario fixture. {scenario_description} "
-                "It is a notation example, not a historical record of Li Bai's "
-                "calligraphy or a reconstruction of a specific performance."
-            ),
-        },
-        "work": {
-            "work_id": "work-jingyesi",
-            "title": "静夜思",
-            "text": POEM_TEXT,
-            "information": {
-                "description": "Poem by 李白. The instance preserves the common simplified-character text variant and four-verse grouping."
-            },
-            "pages": pages,
-        },
-        "provenance": [{
-            "provenance_id": "prov-synthetic-authoring",
-            "epistemic_status": "authored",
-            "source": "CWSR v1.2.0 Li Bai scenario authoring fixture",
-            "description": "Scenario-specific authored notation; not an observation or historical performance source.",
-        }],
-    }
+    # The common composer owns parsing, stable hierarchy IDs, taxonomy pins,
+    # metadata and provenance. This fixture adds only scenario-specific details.
+    score, _coverage = compose_score(
+        AuthoringRequest(
+            text="\\n".join(POEM_LINES),
+            script_profile="kaishu",
+            title="静夜思",
+            language="zh-Hans",
+            score_id=score_id,
+        ),
+        allow_proposed=True,
+        knowledge_root=Path("/__cwsr_fixture_no_knowledge_scan__"),
+    )
+    score["metadata"]["title"] = f"李白《静夜思》— {scenario_title}"
+    score["metadata"]["description"] = (
+        f"Synthetic authored scenario fixture. {scenario_description} "
+        "It is a notation example, not a historical record of Li Bai's "
+        "calligraphy or a reconstruction of a specific performance."
+    )
+    score["work"]["work_id"] = "work-jingyesi"
+    score["work"]["title"] = "静夜思"
+    score["work"]["text"] = POEM_TEXT
+    score["work"]["information"]["notes"] = (
+        "Poem by 李白. The fixture preserves the common simplified-character "
+        "text variant and four-verse grouping."
+    )
+    return score
 
 
 def _annotation(annotation_id: str, concept_id: str, value: Any, notes: str) -> dict[str, Any]:
