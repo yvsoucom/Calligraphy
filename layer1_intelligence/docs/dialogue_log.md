@@ -3302,3 +3302,10 @@ All moved source files were copied byte-for-byte except the one required archive
 ### Safety and repository constraints
 
 All changes target `research/three-layer-agi`. `master` remains untouched. No archived module is deleted from Git history. The legacy archive is not an invitation to resume these as production authoring paths; any later deletion requires a separate consumer, test and artifact audit.
+
+
+### CI consumer update
+
+The workflow audit found that `.github/workflows/layer1-tests.yml` still invoked the archived v1.0.0 validator at its former package path. Updated it to call `layer1_intelligence.notation_authoring.legacy.cwsr_instance_authoring`. Also added explicit discovery of `layer1_intelligence/notation_authoring/tests` so the new general-composer tests are included in CI rather than being missed by the root `tests/` discovery command.
+
+The archival commit triggered workflow run #1004 before this workflow-path correction; that run's result should not be used as the final verification for the corrected workflow. The workflow update commit is `43b6c978bfcc2eaefb326eb99c51e5678a5d5217`; a new run was not yet visible when checked.
