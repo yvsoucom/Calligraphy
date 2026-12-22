@@ -1806,3 +1806,6 @@ No production score was rewritten. The Li Bai v0.8.0 source score, old registry,
 
 
 - Final forward-only cleanup of the Li Bai candidate: removed residual v0.5 legend IDs, versions, legend-file path and legend-version validation pin from the score metadata. Reworded symbolic semantics to use the three domain taxonomies with optional concept-owned glyph metadata. No `symbols.json`, standalone registry, visual-symbol list, or old legend dependency remains in the candidate.
+
+
+- Final static audit of the saved candidate: JSON parses; all required root fields exist; 20/20 characters and 153/153 canonical stroke records preserve order, IDs and source-reference identity; all 89 concept occurrences use 15 unique domain-qualified IDs present in the three taxonomies; no old ID pattern or standalone registry/legend dependency remains in notation-symbol arrays or score metadata. The four supported line-level continuity occurrences are migrated; the one whole-work occurrence and 111 unverified annotations remain review-gated. The v1 schema now requires domain-taxonomy references rather than a standalone registry. This is a GitHub-side structural audit only: the Python unit tests and a full JSON Schema validator have not been executed, and no renderer/Layer-3 integration validation has been performed.
