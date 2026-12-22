@@ -74,6 +74,10 @@ class TestCWSRTextRequestScenarios(unittest.TestCase):
                 self.assertEqual([], list(self.validator.iter_errors(score)))
                 self.assertEqual([], validate_score(score, allow_proposed=True))
 
+    def test_each_scenario_has_a_distinct_score_identifier(self):
+        identifiers = {score["score_id"] for score in self.scores.values()}
+        self.assertEqual(3, len(identifiers))
+
     def test_source_text_and_line_structure_are_preserved(self):
         for scenario, request in self.requests.items():
             with self.subTest(scenario=scenario):
