@@ -689,6 +689,38 @@
       }
     },
     {
+      "id": "cwsr.rhythm.sustain",
+      "domain": "RHYTHM",
+      "family": "temporal_continuity",
+      "name": {
+        "zh": "节奏持续",
+        "en": "Rhythmic sustain"
+      },
+      "definition": {
+        "zh": "在指定层级维持节奏或时间过程的延续；不表示物理笔毫保持不动。",
+        "en": "Continuation or maintenance of a temporal/rhythmic process at the specified score level; it does not imply that the brush is physically held still."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "page",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Li Bai v0.8.0 score context: 12 character-level RHYTHM.SUSTAIN tokens",
+        "review_required": true
+      },
+      "relations": [],
+      "symbol": {
+        "glyph": "≈",
+        "rendering": "inline",
+        "meaning_zh": "节奏持续",
+        "meaning_en": "sustain or maintain a temporal process"
+      }
+    },
+    {
       "id": "cwsr.rhythm.tempo_mark",
       "domain": "RHYTHM",
       "family": "tempo_mark",
