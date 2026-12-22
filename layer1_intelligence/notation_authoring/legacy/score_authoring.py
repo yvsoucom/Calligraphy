@@ -26,7 +26,7 @@ from reportlab.pdfbase.cidfonts import UnicodeCIDFont
 from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_REFERENCE_JSON = (
     REPO_ROOT / "layer2_notation" / "notation_instance" / "shu_dao_score"
     / "raw_shu_dao_score1" / "shu_dao_score.json"
