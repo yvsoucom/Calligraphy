@@ -623,7 +623,9 @@
           "candidate_new_id": "cwsr.rhythm.continuity",
           "candidate_domain": "RHYTHM",
           "status": "context_supported_proposal",
-          "rationale": "Four line-level occurrences explicitly pair continuity with RHYTHM.CONTINUE; map these occurrences to temporal continuation."
+          "rationale": "Four line-level occurrences explicitly pair continuity with RHYTHM.CONTINUE; map these occurrences to temporal continuation.",
+          "target_taxonomy_file": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
+          "embedded_symbol": "continuity"
         },
         {
           "occurrences": 1,
@@ -719,19 +721,24 @@
     "created_taxonomy_files": [
       {
         "path": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
-        "concept_count": 77
+        "concept_count": 77,
+        "symbol_bearing_concepts": 21
       },
       {
         "path": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
-        "concept_count": 32
+        "concept_count": 34,
+        "symbol_bearing_concepts": 12
       },
       {
         "path": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json",
-        "concept_count": 29
+        "concept_count": 29,
+        "symbol_bearing_concepts": 10
       }
     ],
     "taxonomy_schema": "layer2_notation/notation_system/schemas/cwsr-domain-taxonomy.schema.json",
     "forward_only_score_schema": "layer2_notation/notation_system/schemas/cwsr-score-v1.0.0.schema.json",
-    "note": "Taxonomy seed records are PROPOSED and are not yet production score migrations. Existing legacy taxonomy.json, symbols.json, scores and consumers remain unchanged."
+    "note": "Taxonomy seed records are PROPOSED and are not yet production score migrations. Existing legacy taxonomy.json, symbols.json, scores and consumers remain unchanged.",
+    "total_concepts": 140,
+    "symbol_bearing_concepts": 43
   }
 }
