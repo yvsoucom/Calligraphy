@@ -2948,3 +2948,54 @@ Page composition and line flow remain distinct. Stroke geometry and physical tra
 - No score migration, renderer compatibility or conformance-test success is claimed.
 - Follow-up gates: validate the schema; add positive/negative fixtures; implement semantic validation; migrate authoring and PDF rendering together; review the three performance scenarios; audit active dependencies.
 - All changes target `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-22 — CWSR v1.1.0 Taxonomy and Unique-ID Compliance Review
+
+**Record type:** Source-level taxonomy/schema audit; production changes not made  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user asked to check whether the new v1.1.0 schema uses the domain-specific taxonomies and unique IDs, and to save the discussion.
+
+### Repository evidence reviewed
+Inspected the v1.1.0 score schema, domain taxonomy schema, taxonomy README and top-level manifest, all three domain manifests, shared scope axis, representative concept partitions, and manifest-driven taxonomy loader.
+
+The taxonomy defines three peer domains:
+- WORK: 119 proposed concepts in seven partitions.
+- RHYTHM: 37 proposed concepts.
+- PERFORMANCE: 31 proposed concepts.
+- Shared scopes: stroke, character, line, page and whole_work.
+- Five script profiles belong to WORK.
+- Concepts own canonical domain-qualified IDs and optional symbols. No standalone canonical symbol registry, aliases or runtime legacy-ID resolver.
+
+The domain manifests are currently version `0.1.0-draft` and status `PROPOSED`; the top-level manifest is `1.0.0-draft`. The loader checks manifest/partition identity, counts, domain-qualified prefixes and duplicate concept IDs within each domain.
+
+### Audit conclusion
+**CWSR v1.1.0 is partially aligned but not yet fully taxonomy-conformant.**
+
+Aligned:
+- Separate WORK/RHYTHM/PERFORMANCE ID prefixes are recognized.
+- The nested WORK hierarchy and scope-local rhythm/performance structures exist.
+- No legacy alias resolver or standalone symbol registry is introduced.
+
+Gaps:
+1. Regex prefixes do not prove that a referenced ID exists in the loaded taxonomy.
+2. The score has no explicit per-domain taxonomy version pins or manifest digest.
+3. The schema does not enforce each concept's declared scope.
+4. `notation_symbols` accepts all three domains at any level and uses obsolete/ambiguous symbol-oriented naming; prefer WORK-only concept annotations and typed RHYTHM/PERFORMANCE records.
+5. `stroke_type` is free text rather than a typed WORK concept reference.
+6. Page `composition` and line `flow` accept arbitrary properties, bypassing typed taxonomy references.
+7. Structural, annotation, event and provenance IDs are not guaranteed globally unique by JSON Schema.
+8. Performance targets and provenance references are not checked for resolution.
+9. No policy is enforced for PROPOSED/REJECTED concept status.
+10. Shared scope-axis level numbering runs from stroke to whole_work; document hierarchy runs from whole_work to stroke. Clarify that level 1 is the most granular scope.
+
+### Recommended next revision
+Create a new versioned schema revision rather than silently changing v1.1.0. Add taxonomy version pins; typed domain-specific concept annotation records; scope-aware concept resolution; WORK concept references for known stroke types; typed page/line annotations; and a semantic validator for globally unique IDs, resolved targets, valid scopes, taxonomy status and provenance. The manifest-loaded taxonomy must remain authoritative; do not create a second handwritten registry.
+
+### Saved review
+Created `layer1_intelligence/docs/research_decisions/2026-12-22-cwsr-v1.1.0-taxonomy-and-id-compliance-review.md`.
+
+### Boundaries
+No production schema, taxonomy, score instance, authoring code, renderer, validator, test or CI workflow was changed. No executable JSON Schema conformance or end-to-end validation was run. All changes target `research/three-layer-agi`; `master` remains untouched.
