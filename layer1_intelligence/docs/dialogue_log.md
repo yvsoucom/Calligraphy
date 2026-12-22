@@ -3972,3 +3972,20 @@ The previous scenario-oriented implementation entry is superseded wherever it su
 
 ### Repository status
 This entry records the corrected architecture and required next implementation phase. It does not claim that the existing implementation already satisfies these requirements, and it does not authorize unreviewed code changes. The active branch is `research/three-layer-agi`; `master` remains untouched.
+
+## 2026-12-23 — General CWSR character-knowledge resolution and agent fallback
+
+User clarified that the general composer must use the active CWSR v1.2.1 schema to analyze arbitrary input text hierarchically, not use Li Bai-specific scenario code. Every character (example: 明) must be looked up in Layer-1 knowledge; when knowledge is missing or incomplete, the implemented Layer-1 research agents must be used to investigate the gap, and relevant taxonomies must be checked.
+
+Implementation added on `research/three-layer-agi`:
+
+- Added `layer1_intelligence/notation_authoring/character_knowledge_resolver.py` for exact structured-glyph lookup, sequence integrity checks, CWSR WORK stroke-family scope checks, and Kaishu stroke/component registry validation.
+- Integrated the resolver into `general_cwsr_composer.py` before hierarchical task planning. Source-backed partial stroke plans are represented as partial and retain per-stroke source/provenance data. Detailed subtype mappings and component decompositions are not inferred.
+- The current 明 record is found in `character_stroke_sequences_gf0023_2020.json`: eight GF 0023-2020 primary features (竖、折、横、横、撇、折、横、横); full subtype mapping remains pending. The Kaishu component registry is reusable taxonomy only and does not supply an exact 明 decomposition.
+- Added fallback through the existing `NotationSystemAgent` in `layer1_intelligence/notation_system_develop/notation_system_agent.py`, not the legacy `gen_score_agent.py` compatibility module. It researches unresolved character gaps; web search is enabled by `--web-search` or a configured `BRAVE_SEARCH_API_KEY`. The CLI can disable automatic character-agent research with `--no-agent-research`.
+- Agent discoveries and claims remain review-required. No automatic promotion into the canonical score or verified knowledge corpus is allowed.
+- Added `tests/test_character_knowledge_resolver.py` for exact glyph lookup, partial plans, taxonomy checks, script isolation, unresolved glyphs and agent fallback.
+- Detailed design and limits are recorded in `cwsr_exact_character_knowledge_resolution_2026-12-23.md`.
+
+Validation status: implementation commits are on this research branch; the final GitHub Actions result is still pending. Do not describe the new tests as passing until the run completes. `master` remains untouched.
+
