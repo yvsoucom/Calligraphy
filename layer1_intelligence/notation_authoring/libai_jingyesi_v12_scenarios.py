@@ -89,6 +89,15 @@ def _base_score(score_id: str, scenario_title: str, scenario_description: str) -
         "Poem by 李白. The fixture preserves the common simplified-character "
         "text variant and four-verse grouping."
     )
+    score["provenance"].append({
+        "provenance_id": "prov-synthetic-authoring",
+        "epistemic_status": "authored",
+        "source": "CWSR Li Bai scenario fixture authoring",
+        "description": (
+            "Scenario-specific rhythm and performance annotations are authored "
+            "for this illustrative fixture; they are not historical observations."
+        ),
+    })
     return score
 
 
