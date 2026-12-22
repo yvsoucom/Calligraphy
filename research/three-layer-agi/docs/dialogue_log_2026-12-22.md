@@ -181,3 +181,40 @@ Identical scope/domain/query requests are grouped and retain all target task IDs
 Added tests for query grouping and injected provider/reader execution. In the previous full CI run, all eight initial discovery tests and all six hierarchical planner tests passed; three older tests failed because they referenced the pre-archive migration fixture path. The fixture exists at `layer2_notation/notation_instance/legacy/obsolete_score_drafts/`, so both affected test files have been corrected. Fresh CI verification remains pending.
 
 All changes remain on `research/three-layer-agi`; `master` remains untouched.
+
+
+
+## Continued implementation and first external knowledge expansion — 2026-12-23
+
+The user said "continue" after the first local-first web discovery implementation. Continued on `research/three-layer-agi`; `master` remains untouched.
+
+### Web execution bridge
+
+- Reused existing Layer-1 `BraveWebSearch` and `HttpDocumentReader` adapters from `layer1_intelligence/notation_system_develop/source_adapters.py`.
+- Added `execute_web_discovery()` to connect grouped CWSR search requests to the existing provider and reader.
+- Added opt-in composer CLI flags `--web-search` and `--web-read-limit`; live Brave API access requires `BRAVE_SEARCH_API_KEY`.
+- Query grouping preserves all target task IDs and includes scope content such as a character glyph or line text.
+- Page retrieval is bounded by the existing safe HTTP reader and records only a 20-word preview, word count and SHA-256; no long page text or images are copied.
+- Search candidates and retrieved text remain unreviewed. No claims are generated, verified or promoted automatically.
+
+### Coverage precision
+
+Added `coverage_level=framework_only` handling. General calligraphy theory remains available as context but cannot close a specific task/domain gap. Task evidence must be scoped to the actual target node. This avoids using general brush technique or rhythm descriptions as proof of a particular historical stroke's execution.
+
+### First curated research set
+
+Inspected and registered:
+- Smithsonian National Museum of Asian Art / Freer Gallery object F1976.26 for the Duobao Pagoda Stele.
+- National Palace Museum Taipei record 33063 for a separate Ming rubbing and inscription transcription.
+- The Metropolitan Museum of Art's Dawn Delbanco essay on Chinese calligraphy.
+- Columbia University's Asia for Educators calligraphy teaching material.
+
+Added records to `layer1_intelligence/knowledge/sources/calligraphy/source_registry/sources.json` and `external_research/yan_zhenqing_duobao_pagoda_foundation_2026-12-23.json`. Object-specific records and general framework records have different scope and coverage status. No claims are made about undocumented historical pressure, angle, speed, timing or gestures.
+
+### Tests and CI
+
+Added tests for grouped queries, injected web provider/reader execution, compact retrieved previews, framework-only coverage semantics, and loading the curated evidence file. Corrected two stale test paths that still pointed to the former `notation_instance/instances/` location for a v1.0.0 migration draft now archived under `notation_instance/legacy/obsolete_score_drafts/`.
+
+GitHub Actions run #1126 is associated with commit `ea3bba56bfbe971cb5b5741538dd72b10fc53ccb`; later documentation commit(s) may start a newer run. Do not claim the full suite passes until the latest run for the final branch head completes. Previous run #1111 failed because of the stale fixture paths; all eight earlier knowledge-discovery tests and six hierarchical planner tests passed in that run.
+
+The composer still needs a claim-extraction/reasoning review stage and a controlled knowledge-promotion workflow. Web search and page retrieval are now wired, but API credentials must be configured by the repository owner to run live Brave searches.
