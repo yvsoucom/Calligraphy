@@ -112,6 +112,29 @@ class TrustedSourceVerificationBackend:
         raise NotImplementedError
 
 
+def build_discovery_queries(candidate: dict) -> List[str]:
+    """Create focused discovery queries from candidate identity and expertise."""
+    name = str(candidate.get("display_name", "")).strip()
+    category = str(candidate.get("category", ""))
+    expertise = " ".join(str(x) for x in candidate.get("expertise", [])[:4])
+    scopes = " ".join(str(x) for x in candidate.get("authority_scopes", [])[:3])
+    if not name:
+        raise ValueError("Candidate display_name is required to build discovery queries")
+    queries = [
+        f'"{name}" official website about institution identity',
+        f'"{name}" official publications catalogue research',
+    ]
+    if category in {"university", "recognized_expert", "practitioner"}:
+        queries.append(f'"{name}" official faculty author biography publications {expertise}')
+    elif category in {"museum_library", "government_archive"}:
+        queries.append(f'"{name}" collection catalogue archive records authority {scopes}')
+    elif category == "peer_reviewed":
+        queries.append(f'"{name}" journal publisher editorial board indexing publications')
+    else:
+        queries.append(f'"{name}" expertise publications authority {expertise} {scopes}')
+    return queries
+
+
 class TrustedSourceDiscoveryAgent:
     """Discover candidate identity/publication pages and prepare reviewable profiles."""
     def __init__(self, providers, reader, verification_backend,
@@ -131,6 +154,7 @@ class TrustedSourceDiscoveryAgent:
             raise ValueError("Candidate is missing required fields: " + ", ".join(missing))
         if candidate["category"] not in SOURCE_CATEGORIES:
             raise ValueError("Unsupported source category")
+        queries = list(queries or build_discovery_queries(candidate))
         if not queries or not any(str(query).strip() for query in queries):
             raise ValueError("At least one discovery query is required")
         found = []
@@ -201,7 +225,7 @@ class TrustedSourceDiscoveryAgent:
             "deferred": "NEEDS_MORE_EVIDENCE",
         }[proposal.decision]
         return {
-            "status": status, "proposal": asdict(proposal),
+            "status": status, "queries": queries, "proposal": asdict(proposal),
             "inspected_sources": inspected, "failures": failures,
             "registry_profile": registry_result,
             "limitations": [
