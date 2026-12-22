@@ -35,17 +35,42 @@ Every claim must have one or more `EvidenceLocation` records containing:
 
 Do not invent page numbers, paragraph indices, line numbers, quotations, bibliographic metadata or licenses. A URL alone is not an evidence location. For web sources without pagination, retain the exact quotation and a stable section/paragraph locator when the reader can substantiate it. For image, manuscript and PDF sources, record object/page/folio and image-region coordinates only when actually available.
 
+## Source trust and autonomous claim review
+
+The primary reviewer is an autonomous evidence-review agent. Human review is an optional escalation path for ambiguous, disputed, high-impact or low-confidence cases; it is not a universal prerequisite for corpus acceptance.
+
+Source trust is assessed **for each claim and within the source's demonstrated area of authority**, not assigned as a universal reputation score. Candidate source categories include:
+- government archives and cultural-heritage institutions;
+- universities and academic research units;
+- peer-reviewed journals and scholarly publishers;
+- museums, libraries and cataloguing institutions;
+- recognized scholars and subject-matter experts;
+- established calligraphers, teachers and practitioners;
+- general websites, social media and unknown sources.
+
+A famous institution is not automatically authoritative on every question. A museum collection record may be authoritative for object identity and provenance; a university study may be relevant to historical interpretation; a practitioner may be authoritative about their own documented method or teaching. The reviewer must explain why the source is qualified for the specific claim.
+
+Every cited source receives a claim-specific `SourceTrustAssessment`: category, trust level, authority scope, rationale, verification basis, identity verification and (where possible) an independence group. A domain name or institutional label alone is not proof of identity, expertise, peer review or factual correctness. Preserve the source URL and exact passage so assessments can be audited.
+
+The initial deterministic acceptance gate is deliberately conservative:
+- one verified high-trust source may support agent acceptance when it is directly authoritative for the claim's narrow scope;
+- alternatively, at least two independent medium-trust source groups may corroborate a claim;
+- low-trust or unverified sources alone cannot trigger automatic acceptance;
+- the agent must assess every cited source, explain its decision and retain uncertainty/limitations.
+
+These are minimum gates, not guarantees of truth. The agent must also check whether the exact passage entails the claim, whether the source is primary or secondary, whether the claim exceeds the source's scope, whether contrary evidence exists, and whether the sources are genuinely independent. A source may be highly reliable for one fact and irrelevant for another.
+
 ## Claim lifecycle
 
-`DISCOVERED SOURCE → INSPECTED SOURCE → PENDING CLAIM → HUMAN REVIEW → ACCEPTED KNOWLEDGE → VERSIONED CORPUS`
+`DISCOVERED SOURCE → INSPECTED SOURCE → PENDING CLAIM → AGENT EVIDENCE REVIEW → AGENT DECISION → ACCEPTED LAYER-1 KNOWLEDGE`
 
-Review decisions are:
+Agent decisions are:
 - `accepted`
 - `rejected`
 - `revision_requested`
 - `deferred`
 
-Extraction creates pending claims only. It never writes to the accepted corpus. Promotion is a separate operation and accepts only claims carrying an explicit accepted decision, reviewer identity and acceptance timestamp. Review and corpus stores are append-only JSONL event/record streams; corrections should create new review events or superseding claim versions rather than erase history.
+Human review may be requested as an escalation or audit step. It is not required for every claim. Accepted claims record reviewer identity, review method (agent or human), rationale, source-trust assessments and acceptance timestamp. Only explicitly accepted claims can be promoted into the reusable Layer-1 corpus. Review and corpus stores are append-only JSONL event/record streams; corrections should create new review events or superseding claim versions rather than erase history.
 
 ## Contradiction analysis
 
