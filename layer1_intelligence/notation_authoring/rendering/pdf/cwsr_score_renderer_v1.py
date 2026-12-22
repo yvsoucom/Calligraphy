@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 from typing import Any
 
-from layer1_intelligence.notation_authoring.cwsr_instance_authoring import (
+from layer1_intelligence.notation_authoring.legacy.cwsr_instance_authoring import (
     load_json,
     validate_score_instance,
 )
