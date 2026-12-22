@@ -2662,3 +2662,72 @@ These failures concern the existing script-specific research catalogues and thei
 - The five pre-existing script-catalogue CI failures remain a separate audit task; do not weaken tests or change expected counts merely to obtain a green run.
 
 **Status:** This entry records the agreed next priority and an initial source inspection. No authoring or renderer code was changed in this discussion. The migration has not yet been implemented or validated.
+
+
+## 2026-12-22 — Implement First CWSR v1 Authoring and PDF Migration Slice
+
+**User direction:** Continue the coordinated migration of authoring-instance code and human-readable PDF generation to the modular CWSR schema/taxonomies, and save this discussion.
+
+### Branch and preservation
+- Work remained on `research/three-layer-agi`; `master` was not modified.
+- Implementation was based on the then-current branch after the earlier discussion-save commit. The workflow-generated PDF commit is now branch head `f2d2f9b458dff8ecb828951c7d2520734930de79`; the discussion entry itself is appended in a later commit.
+- Li Bai v0.8.0 remains unchanged as the immutable baseline. The v1.0.0 score remains a migration draft, not a human-approved production score.
+
+### Audit findings and corrections
+1. The v1.0.0 score schema's `art_whole.notation_symbols` incorrectly referenced an undefined `$defs/symbolIds`; the schema defines `conceptIds`. Corrected the reference to `#/$defs/conceptIds`.
+2. The Li Bai v1.0.0 candidate's `performance_hierarchy.symbolic_representation.domain_taxonomies` still pointed to the old flat taxonomy filenames. Updated it to the current WORK/RHYTHM/PERFORMANCE domain manifest paths.
+3. The existing `score_symbol.py` authoring utility still consumes `taxonomy/symbols.json`, writes a standalone symbol legend and pins old taxonomy versions. It is now explicitly documented as a legacy v0.x authoring utility, not a CWSR v1.0.0 authoring path.
+4. The existing generic PDF renderer also used the standalone registry. Added a separate v1.0.0 rendering path and routed schema-version 1.0.0 scores to it before the legacy renderer's registry loading. The archived pre-v1 path remains available for historical score material.
+
+### New authoring/validation path
+Added `layer1_intelligence/notation_authoring/cwsr_instance_authoring.py`:
+- Loads the actual schema and all domain taxonomies through the manifest-driven loader.
+- Validates JSON Schema, domain-qualified concept references, taxonomy version pins, current manifest paths and line-text/character sequence consistency.
+- Provides `build_score_instance()` and CLI `--draft` to create a CWSR v1.0.0 instance from explicitly authored work metadata and `systems[].characters[]`.
+- The builder adds only structural metadata and typed `unspecified` states. It does not invent stroke sequences, geometry, character structure, rhythm, brush actions or concept references.
+- The authoring handoff preserves supplied content and migration-review annotations when serializing a validated instance.
+- Unknown or legacy IDs such as bare `accent` are rejected by schema/reference validation; no runtime alias resolver is introduced.
+
+### New PDF rendering path
+Added `layer1_intelligence/notation_authoring/rendering/pdf/cwsr_score_renderer_v1.py`:
+- Validates the same v1.0.0 machine-readable score before rendering.
+- Loads the complete modular taxonomies and resolves glyphs only from the optional embedded `symbol` object on the referenced concept.
+- Does not load `symbols.json`, create a parallel symbol registry, infer glyphs from prose, or translate legacy IDs.
+- Displays whole-work/page/line/character/stroke information, concept references, explicit gaps, and migration-review open items. It does not produce Layer-3 brush geometry or physical calligraphy.
+- The existing canonical renderer dispatches v1.0.0 scores to this renderer; legacy scores continue through the archived legacy rendering path.
+
+### Tests and CI workflow
+Added `tests/test_cwsr_v1_authoring_renderer.py` covering:
+- Li Bai v1.0.0 migration-candidate schema and taxonomy validation;
+- the schema's concept-ID reference rather than symbol-ID reference;
+- concept-owned glyph resolution;
+- rejection of legacy symbol IDs;
+- structural-only instance building with typed unspecified states;
+- preservation of authored and unresolved review data;
+- successful v1 PDF generation.
+
+Updated `.github/workflows/layer1-tests.yml` to validate the Li Bai v1 migration candidate and generate its migration-draft PDF in addition to the existing v0.8.0 and legacy Shu Dao PDFs.
+
+**Actual GitHub Actions run #900**
+- Run ID: `50984165545`
+- Commit under test: `305468d2497cda89eab5ebdb1cd89f7e59d49e9a`
+- Result: **FAILED** only in the complete suite due to the same five pre-existing script-catalogue failures (Caoshu, Kaishu, Lishu, Xingshu, Zhuanshu).
+- Total: 111 tests; all seven tests in `test_cwsr_v1_authoring_renderer.py` passed.
+- All three PDF generation steps passed: Li Bai v0.8.0, Li Bai v1.0.0 migration draft, and legacy Shu Dao.
+- The explicit v1.0.0 candidate-validation workflow step passed.
+- The generated PDFs were committed by GitHub Actions in commit `f2d2f9b458dff8ecb828951c7d2520734930de79` ("Add generated CWSR human score PDFs [skip ci]").
+
+Generated v1 PDF:
+`layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_human_score_v1.0.0_migration_draft.pdf`
+
+### Remaining migration gates — do not call the full migration complete
+A follow-up inspection of the v1.0.0 Li Bai migration draft found legacy token-bearing nested fields still present:
+- `symbolic_character`: 20 character records;
+- `symbolic_line`: 4 line records;
+- `symbolic_stroke`: 153 stroke records.
+Examples include `STRUCTURE.TOP_BOTTOM`, `RHYTHM.ACCENT`, `COMPOSITION.FLOW`, `STROKE.DIAN`, and `EVIDENCE.STANDARD`. The v1 renderer does not resolve these fields; it reads only domain-qualified `notation_symbols` and concept-owned symbols. However, these old nested annotations remain in the candidate and must be audited before production acceptance. Where a direct mapping is evidence-supported, migrate to the corresponding domain-qualified concept ID; where meaning is ambiguous (for example `COMPOSITION.FLOW`), preserve it in a review/archive ledger rather than guessing. Evidence/status tokens should remain typed provenance/status data, not be promoted to taxonomy concepts.
+- The old `score_symbol.py` remains a documented legacy utility and has not yet been ported or retired.
+- The new authoring builder is a forward-only generic builder for explicitly supplied systems/characters; it does not yet convert every legacy Shu Dao or `score_symbol.py` input format.
+- The five unrelated script-catalogue test failures remain unmodified. Do not weaken their tests or adjust expected counts without a separate data audit.
+
+**Current status:** The first v1 authoring/validation/PDF pipeline slice is implemented and passes its focused tests and CI generation steps. The complete CI suite remains red due to five known unrelated failures. The Li Bai v1 migration candidate still requires the legacy nested-token audit and human review; the PDF is explicitly a migration-draft counterpart, not approval of its notation semantics.
