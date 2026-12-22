@@ -569,7 +569,13 @@
       "mapping_status": "move_out_candidate",
       "target_representation": "typed epistemic/status field: unspecified",
       "score_occurrences_in_libai_v0_8": 16,
-      "rationale": "Must remain distinct from unknown and absent."
+      "rationale": "All 16 Li Bai v0.8.0 occurrences are on gap_after records where rhythm.status, performance.status, spacing.status and the gap status are already explicitly typed as unspecified. Remove the redundant notation_symbols marker; retain the typed status values.",
+      "contextual_evidence": {
+        "occurrences": 16,
+        "all_paths": "systems[].characters[].gap_after",
+        "all_dimension_statuses": "rhythm/performance/spacing = unspecified",
+        "all_gap_statuses": "unspecified"
+      }
     },
     {
       "legacy_id": "unknown",
@@ -584,10 +590,18 @@
       "legacy_id": "unverified",
       "candidate_new_id": null,
       "candidate_domain": null,
-      "mapping_status": "move_out_candidate",
-      "target_representation": "typed verification/provenance status",
+      "mapping_status": "needs_semantic_review",
+      "target_representation": "aspect-specific evidence/verification field, not a generic event-level unverified status",
       "score_occurrences_in_libai_v0_8": 111,
-      "rationale": "Present claim with incomplete verification."
+      "rationale": "All 111 Li Bai v0.8.0 occurrences are on stroke records whose verification_status is primary_feature_transcribed and whose source_reference is moe_gf0023_2020. The legacy unverified marker therefore cannot safely replace the record-level verification_status. It may refer to exemplar-specific calligraphic realization or another untranscribed aspect; define the exact verification dimension before migration.",
+      "contextual_evidence": {
+        "occurrences": 111,
+        "unique_stroke_records": 111,
+        "verification_status_value": "primary_feature_transcribed",
+        "source_reference_source_id": "moe_gf0023_2020",
+        "stroke_variant": null,
+        "required_review": "Identify which aspect is unverified (e.g. exemplar-specific realization) and model that aspect as a typed field."
+      }
     },
     {
       "legacy_id": "line_open",
