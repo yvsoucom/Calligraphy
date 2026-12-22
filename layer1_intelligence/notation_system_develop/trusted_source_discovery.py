@@ -63,6 +63,15 @@ class TrustedSourceProfileProposal:
     def validate(self, inspected_by_id):
         if self.category not in SOURCE_CATEGORIES:
             raise ValueError("Unsupported source category")
+        if not self.official_urls and not self.official_domains:
+            raise ValueError("Official URLs/domains are required")
+        for url in self.official_urls:
+            parsed = urlsplit(url)
+            if parsed.scheme not in {"http", "https"} or not parsed.hostname:
+                raise ValueError("Official URLs must be absolute HTTP(S) URLs")
+        for domain in self.official_domains:
+            if not domain.strip() or "/" in domain or "://" in domain:
+                raise ValueError("Official domains must contain host names only")
         if self.decision not in {"verified", "provisional", "rejected", "deferred"}:
             raise ValueError("Unsupported profile verification decision")
         if not self.source_key.strip() or not self.display_name.strip():
@@ -186,6 +195,10 @@ class TrustedSourceDiscoveryAgent:
         raw = dict(raw)
         raw["evidence"] = [ProfileEvidence(**item) for item in raw.get("evidence", [])]
         proposal = TrustedSourceProfileProposal(**raw)
+        if proposal.display_name.casefold() != str(candidate["display_name"]).casefold():
+            raise ValueError("Verifier changed the candidate identity; create a separate candidate instead")
+        if proposal.category != candidate["category"]:
+            raise ValueError("Verifier changed the candidate source category")
         inspected_by_id = {item["source_id"]: item for item in inspected}
         proposal.validate(inspected_by_id)
         self.queue.append(proposal)
