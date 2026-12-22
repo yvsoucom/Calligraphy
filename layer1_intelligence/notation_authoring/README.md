@@ -61,7 +61,7 @@ The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Whe
 
 ## CWSR v1.2.1 Li Bai scenario fixtures
 
-- `libai_jingyesi_v12_scenarios.py` is a **poem-specific regression fixture generator**, not the general-purpose authoring engine. Its poem text, lineation, Kaishu selection, three scenarios, concept IDs and annotations are deliberately hard-coded to exercise the v1.2.1 schema and semantic validator.
+- `libai_jingyesi_v1_2_1_scenarios.py` is a **poem-specific regression fixture generator**, not the general-purpose authoring engine. Its poem text, lineation, Kaishu selection, three scenarios, concept IDs and annotations are deliberately hard-coded to exercise the v1.2.1 schema and semantic validator.
 - It generates three examples:
   1. `01_quiet_studio.json` — sequence-first, with sparse rhythm/performance annotations.
   2. `02_rhythm_authored.json` — relative duration, grouping, accents, pauses and cadence; no compulsory clock or BPM.
@@ -100,3 +100,37 @@ The request JSON uses AuthoringRequest fields. For example:
 Knowledge retrieval is conservative: the selected script's institutional reference-catalog entries and matching style/exemplar references are reported as contextual evidence; matching character records are reported as review candidates, not automatically treated as verified facts. The first implementation deliberately emits character-level scores and does not synthesize stroke sequences or geometry from ambiguous records. A human-reviewed knowledge resolver is still required before stroke plans can be emitted. Script and style are separate inputs; style/exemplar intent is preserved in work information attributes. RHYTHM/PERFORMANCE can be supplied as explicit canonical v1.2.1 objects and are not inferred from text. The three Li Bai examples now call this common composer for their shared text structure and remain scenario-specific regression fixtures.
 
 Tests are in tests/test_general_cwsr_composer.py. Superseded authoring utilities are preserved under [legacy/](legacy/README.md), outside the active authoring path. See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for design, boundaries and remaining work.
+
+
+## Human-readable CWSR request files and scenario selection
+
+The general composer accepts a JSON request or a human-readable `.txt` request. For new scenario-based authoring, prefer one text file per request. The request file itself must contain an explicit `scenario:` field; the parser extracts it into `AuthoringRequest.scenario`. The composer does not infer a scenario from prose, accept a separate scenario argument, or generate multiple scenarios in one call.
+
+Supported scenario values are:
+
+- `quiet_studio`
+- `rhythm_authored`
+- `full_performance`
+
+Each call processes exactly one request and returns one score:
+
+```python
+request = load_text_request(description_path)
+score, report = compose_score(request)
+```
+
+The three Li Bai example requests are stored separately under `examples/requests/`:
+
+- `libai_jingyesi_quiet_studio.txt`
+- `libai_jingyesi_rhythm_authored.txt`
+- `libai_jingyesi_full_performance.txt`
+
+Run one request at a time from the repository root:
+
+```bash
+PYTHONPATH=. python -m layer1_intelligence.notation_authoring.general_cwsr_composer \
+  --request layer1_intelligence/notation_authoring/examples/requests/libai_jingyesi_quiet_studio.txt \
+  --output score.json --coverage-report coverage.json
+```
+
+JSON requests remain supported for compatibility, but they must now also include a valid `scenario` field. Missing or unsupported scenarios fail validation; there is no silent default. Scenario annotations are authored at their applicable work, line, or character scopes and remain qualitative/semantic where evidence does not support physical execution details. The three existing JSON scenario examples remain unchanged as reference artifacts. The poem-specific fixture generator is retained pending a complete active-branch consumer audit; it is not the general authoring interface.
