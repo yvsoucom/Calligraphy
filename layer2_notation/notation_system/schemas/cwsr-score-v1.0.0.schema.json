@@ -183,7 +183,7 @@
       "type": "object",
       "properties": {
         "notation_symbols": {
-          "$ref": "#/$defs/symbolIds"
+          "$ref": "#/$defs/conceptIds"
         },
         "page": {
           "$ref": "#/$defs/page"
