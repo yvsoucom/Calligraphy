@@ -1,0 +1,975 @@
+{
+  "schema_id": "cwsr.calligraphy_score",
+  "schema_version": "1.0.0",
+  "score_id": "cwsr-zhuanshu-exemplar-batch-01",
+  "score_version": "0.1.0-draft",
+  "work": {
+    "title": "鄧石如《《荀子》宥坐篇軸》— 篆書 exemplar excerpt",
+    "text": "孔子觀於魯桓公之廟有欹器",
+    "script": "zhuanshu",
+    "script_name_zh": "篆書",
+    "calligrapher": "鄧石如",
+    "exemplar_id": "ZHUAN.EXEMPLAR.DPM.DENG_SHIRU_XUNZI_228213"
+  },
+  "notation": {
+    "system": "CWSR",
+    "dimensions": [
+      "structure",
+      "rhythm",
+      "performance"
+    ],
+    "levels": [
+      "stroke",
+      "character",
+      "line",
+      "page",
+      "whole_work"
+    ],
+    "human_score_style": "symbol_first_music_score",
+    "taxonomy_versions": {
+      "work": "0.1.0-draft",
+      "rhythm": "0.1.0-draft",
+      "performance": "0.1.0-draft"
+    },
+    "notation_system_version": "1.0.0"
+  },
+  "performance_hierarchy": {
+    "canonical_levels": [
+      "whole_work",
+      "page",
+      "line",
+      "character",
+      "stroke"
+    ],
+    "symbolic_representation": {
+      "domain_taxonomies": {
+        "work": "0.1.0-draft",
+        "rhythm": "0.1.0-draft",
+        "performance": "0.1.0-draft"
+      },
+      "style": "semantic concept IDs; no glyph symbols asserted in this draft",
+      "unknown_states": {
+        "unspecified": "Not yet annotated; no claim is made.",
+        "unknown": "Evidence exists but cannot resolve the value.",
+        "not_applicable": "The dimension does not apply."
+      },
+      "rule": "Only explicit or source-supported annotations may be encoded; absent values remain unspecified."
+    },
+    "inheritance_rule": "No parent-to-child inheritance is asserted in this exemplar draft; unspecified child values remain unspecified."
+  },
+  "pages": [
+    {
+      "page_id": "cwsr-zhuanshu-exemplar-batch-01-page-01",
+      "page_index": 1,
+      "lines": [
+        {
+          "system_id": "cwsr-zhuanshu-exemplar-batch-01-sequence-container",
+          "text": "孔子觀於魯桓公之廟有欹器",
+          "characters": [
+            {
+              "glyph": "孔",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "ZHUANSHU.B01.CHAR.001",
+                "occurrence_index_in_excerpt": 1,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "子",
+                  "乚"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "子",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "ZHUANSHU.B01.CHAR.002",
+                "occurrence_index_in_excerpt": 2,
+                "component_segmentation_status": "unresolved",
+                "candidate_component_glyphs": [],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "觀",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "ZHUANSHU.B01.CHAR.003",
+                "occurrence_index_in_excerpt": 3,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "雚",
+                  "見"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "於",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "ZHUANSHU.B01.CHAR.004",
+                "occurrence_index_in_excerpt": 4,
+                "component_segmentation_status": "unresolved",
+                "candidate_component_glyphs": [],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "魯",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "ZHUANSHU.B01.CHAR.005",
+                "occurrence_index_in_excerpt": 5,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "魚",
+                  "日"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "桓",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "ZHUANSHU.B01.CHAR.006",
+                "occurrence_index_in_excerpt": 6,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "木",
+                  "亘"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "公",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "ZHUANSHU.B01.CHAR.007",
+                "occurrence_index_in_excerpt": 7,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "八",
+                  "厶"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "之",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "ZHUANSHU.B01.CHAR.008",
+                "occurrence_index_in_excerpt": 8,
+                "component_segmentation_status": "unresolved",
+                "candidate_component_glyphs": [],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "廟",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "ZHUANSHU.B01.CHAR.009",
+                "occurrence_index_in_excerpt": 9,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "广",
+                  "朝"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "有",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "ZHUANSHU.B01.CHAR.010",
+                "occurrence_index_in_excerpt": 10,
+                "component_segmentation_status": "unresolved",
+                "candidate_component_glyphs": [],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "欹",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "ZHUANSHU.B01.CHAR.011",
+                "occurrence_index_in_excerpt": 11,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "奇",
+                  "欠"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            },
+            {
+              "glyph": "器",
+              "rhythm": {
+                "status": "unspecified",
+                "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+              },
+              "performance": {
+                "status": "unspecified",
+                "evidence": "No performance annotation is present in exemplar annotation batch 01."
+              },
+              "notation_symbols": [],
+              "stroke_plan": {
+                "stroke_events": [],
+                "status": "not_transcribed_from_direct_witness"
+              },
+              "exemplar_annotation": {
+                "occurrence_record_id": "ZHUANSHU.B01.CHAR.012",
+                "occurrence_index_in_excerpt": 12,
+                "component_segmentation_status": "candidate_identity_only",
+                "candidate_component_glyphs": [
+                  "口",
+                  "口",
+                  "口",
+                  "口",
+                  "犬"
+                ],
+                "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+                "image_alignment_status": "pending_character_crop_alignment",
+                "image_crop_locator": null,
+                "script_allograph": null,
+                "script_allograph_status": "pending_direct_witness_crop_annotation",
+                "stroke_order_status": "not_assessed",
+                "annotation_notes": [
+                  "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+                ]
+              }
+            }
+          ],
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No line-level temporal annotation has been authored."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No line-level performance annotation has been authored."
+          },
+          "notation_symbols": [],
+          "lineation_status": "not_transcribed_from_source_witness",
+          "container_note": "This is an excerpt-order container only; it does not assert that all excerpt characters occupy one historical calligraphic line."
+        }
+      ],
+      "rhythm": {
+        "status": "unspecified",
+        "evidence": "No page-level rhythm annotation has been authored."
+      },
+      "performance": {
+        "status": "unspecified",
+        "evidence": "No page-level performance annotation has been authored."
+      },
+      "notation_symbols": [],
+      "page_layout_status": "not_transcribed_from_source_witness"
+    }
+  ],
+  "systems": [
+    {
+      "system_id": "cwsr-zhuanshu-exemplar-batch-01-sequence-container",
+      "text": "孔子觀於魯桓公之廟有欹器",
+      "characters": [
+        {
+          "glyph": "孔",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "ZHUANSHU.B01.CHAR.001",
+            "occurrence_index_in_excerpt": 1,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "子",
+              "乚"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "子",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "ZHUANSHU.B01.CHAR.002",
+            "occurrence_index_in_excerpt": 2,
+            "component_segmentation_status": "unresolved",
+            "candidate_component_glyphs": [],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "觀",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "ZHUANSHU.B01.CHAR.003",
+            "occurrence_index_in_excerpt": 3,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "雚",
+              "見"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "於",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "ZHUANSHU.B01.CHAR.004",
+            "occurrence_index_in_excerpt": 4,
+            "component_segmentation_status": "unresolved",
+            "candidate_component_glyphs": [],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "魯",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "ZHUANSHU.B01.CHAR.005",
+            "occurrence_index_in_excerpt": 5,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "魚",
+              "日"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "桓",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "ZHUANSHU.B01.CHAR.006",
+            "occurrence_index_in_excerpt": 6,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "木",
+              "亘"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "公",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "ZHUANSHU.B01.CHAR.007",
+            "occurrence_index_in_excerpt": 7,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "八",
+              "厶"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "之",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "ZHUANSHU.B01.CHAR.008",
+            "occurrence_index_in_excerpt": 8,
+            "component_segmentation_status": "unresolved",
+            "candidate_component_glyphs": [],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "廟",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "ZHUANSHU.B01.CHAR.009",
+            "occurrence_index_in_excerpt": 9,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "广",
+              "朝"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "有",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "ZHUANSHU.B01.CHAR.010",
+            "occurrence_index_in_excerpt": 10,
+            "component_segmentation_status": "unresolved",
+            "candidate_component_glyphs": [],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "欹",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "ZHUANSHU.B01.CHAR.011",
+            "occurrence_index_in_excerpt": 11,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "奇",
+              "欠"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        },
+        {
+          "glyph": "器",
+          "rhythm": {
+            "status": "unspecified",
+            "evidence": "No rhythm annotation is present in exemplar annotation batch 01."
+          },
+          "performance": {
+            "status": "unspecified",
+            "evidence": "No performance annotation is present in exemplar annotation batch 01."
+          },
+          "notation_symbols": [],
+          "stroke_plan": {
+            "stroke_events": [],
+            "status": "not_transcribed_from_direct_witness"
+          },
+          "exemplar_annotation": {
+            "occurrence_record_id": "ZHUANSHU.B01.CHAR.012",
+            "occurrence_index_in_excerpt": 12,
+            "component_segmentation_status": "candidate_identity_only",
+            "candidate_component_glyphs": [
+              "口",
+              "口",
+              "口",
+              "口",
+              "犬"
+            ],
+            "candidate_component_warning": "Modern orthographic identity candidates only; not verified historical decomposition or visible script-specific segmentation.",
+            "image_alignment_status": "pending_character_crop_alignment",
+            "image_crop_locator": null,
+            "script_allograph": null,
+            "script_allograph_status": "pending_direct_witness_crop_annotation",
+            "stroke_order_status": "not_assessed",
+            "annotation_notes": [
+              "Do not infer a historical component form or physical brush action from the modern reference decomposition."
+            ]
+          }
+        }
+      ],
+      "rhythm": {
+        "status": "unspecified",
+        "evidence": "No line-level temporal annotation has been authored."
+      },
+      "performance": {
+        "status": "unspecified",
+        "evidence": "No line-level performance annotation has been authored."
+      },
+      "notation_symbols": [],
+      "lineation_status": "not_transcribed_from_source_witness",
+      "container_note": "This is an excerpt-order container only; it does not assert that all excerpt characters occupy one historical calligraphic line."
+    }
+  ],
+  "art_whole": {
+    "notation_symbols": [],
+    "page": {
+      "page_id": "cwsr-zhuanshu-exemplar-batch-01-page-01",
+      "page_index": 1,
+      "rhythm": {
+        "status": "unspecified",
+        "evidence": "No page-level rhythm annotation has been authored."
+      },
+      "performance": {
+        "status": "unspecified",
+        "evidence": "No page-level performance annotation has been authored."
+      },
+      "notation_symbols": []
+    }
+  },
+  "exemplar_context": {
+    "batch_id": "five_script_exemplar_annotation_batch_01",
+    "exemplar_id": "ZHUAN.EXEMPLAR.DPM.DENG_SHIRU_XUNZI_228213",
+    "witness_description": "Palace Museum object 新00187665; early seal-script work described by the museum as traditional 玉箸篆.",
+    "transcription": "孔子觀於魯桓公之廟有欹器",
+    "transcription_scope": "Only the 10–15 character excerpt represented in the occurrence records; not the full work transcription.",
+    "source_ids": [
+      "dpm_228213_deng_shiru"
+    ],
+    "source_labels": [
+      "Palace Museum, Beijing, object 新00187665 (early traditional 玉箸篆)"
+    ],
+    "image_source": {
+      "url": "https://commons.wikimedia.org/wiki/File:Ancient_prose_from_the_Xunzi,_in_seal_script.jpg",
+      "rights": "Commons reports Public Domain Mark; exact rendition and jurisdictional reuse review still required",
+      "local_asset_status": "not_downloaded"
+    },
+    "text_source": {
+      "source_id": "dpm_228213_deng_shiru",
+      "relationship": "Museum transcription and object record for the same work."
+    },
+    "witness_observations": [
+      "Palace Museum describes fine, even, rounded strokes, slightly flared terminals and tightly controlled structure in this work.",
+      "This early 玉箸篆 profile must not be generalized to all seal-script traditions."
+    ],
+    "transcription_status": "opening_excerpt_from_palace_museum_transcription",
+    "provenance_warning": "The excerpt order is taken from the annotation batch. It is not a verified transcription of the entire work's layout or lineation."
+  },
+  "authoring_status": {
+    "status": "DRAFT_EXEMPLAR_SCORE_PENDING_IMAGE_ALIGNMENT",
+    "human_machine_pair_id": "cwsr-zhuanshu-exemplar-batch-01",
+    "machine_json_is_canonical": true,
+    "human_view_is_derived": true,
+    "visual_character_alignment": "pending",
+    "component_segmentation": "candidate_or_unresolved_only",
+    "script_specific_allographs": "pending",
+    "stroke_order": "not_assessed",
+    "rhythm": "unspecified",
+    "performance": "unspecified",
+    "page_and_line_layout": "not_transcribed",
+    "schema_validation": "not_run_in_this_authoring_step",
+    "practitioner_review": "pending"
+  },
+  "compatibility": {
+    "systems_role": "Schema-required compatibility projection of pages[0].lines; do not independently edit.",
+    "canonical_hierarchy": "pages[].lines[].characters[]"
+  }
+}
