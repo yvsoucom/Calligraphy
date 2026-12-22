@@ -11031,9 +11031,9 @@
     ],
     "symbolic_representation": {
       "domain_taxonomies": {
-        "work": "layer2_notation/notation_system/taxonomy/work_taxonomy.json",
-        "rhythm": "layer2_notation/notation_system/taxonomy/rhythm_taxonomy.json",
-        "performance": "layer2_notation/notation_system/taxonomy/performance_taxonomy.json"
+        "work": "layer2_notation/notation_system/taxonomy/work/manifest.json",
+        "rhythm": "layer2_notation/notation_system/taxonomy/rhythm/manifest.json",
+        "performance": "layer2_notation/notation_system/taxonomy/performance/manifest.json"
       },
       "style": "concept_first_with_optional_embedded_symbols",
       "unknown_states": {
