@@ -12,12 +12,12 @@
       "name_zh": "笔画",
       "scope": [
         "stroke family",
-        "script-specific form",
-        "brush entry",
-        "path intention",
-        "turning",
-        "ending",
-        "connection"
+        "script-specific visible form",
+        "stroke segmentation and connection",
+        "compound-stroke segment sequence",
+        "contour and path geometry",
+        "start and terminal appearance",
+        "width and ink appearance"
       ]
     },
     {
@@ -25,13 +25,14 @@
       "level": 2,
       "name_zh": "字法",
       "scope": [
-        "stroke or component order",
-        "component topology",
+        "character identity and script allograph",
+        "stroke and component order",
+        "component identity, role and hierarchy",
+        "component topology and positional variants",
         "proportion",
         "balance",
         "spacing",
-        "enclosure",
-        "character rhythm"
+        "enclosure"
       ]
     },
     {
@@ -41,10 +42,9 @@
       "scope": [
         "character sequence",
         "inter-character relation",
-        "continuity",
+        "visible continuity and connection",
         "spacing",
-        "size and orientation variation",
-        "line rhythm"
+        "size and orientation variation"
       ]
     },
     {
@@ -89,7 +89,7 @@
       "lishu": "scripts/lishu.json",
       "zhuanshu": "scripts/zhuanshu.json"
     },
-    "description": "Initial source-backed qualitative profiles of script-specific stroke realization and execution tendencies. These are not exhaustive stroke dictionaries or universal rules."
+    "description": "Source-supported qualitative profiles and script-specific WORK catalogues of visible stroke and component realization, orthographic variation, connection and abbreviation. Physical brush execution belongs to PERFORMANCE; temporal organization belongs to RHYTHM. These catalogues are not exhaustive or universal."
   },
   "concepts": [
     {
@@ -2122,6 +2122,759 @@
       "status": "PROPOSED",
       "evidence": {
         "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.dot",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "点类笔画",
+        "en": "Dot-family stroke"
+      },
+      "definition": {
+        "zh": "以点状或短促墨迹为主要可见形态的笔画家族；具体点形须按书体、字例及书写模型区分。",
+        "en": "A stroke family whose visible form is dot-like or compact; individual dot forms must be distinguished by script, character occurrence and model."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.horizontal",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "横类笔画",
+        "en": "Horizontal-family stroke"
+      },
+      "definition": {
+        "zh": "以横向延展为主要方向的笔画家族；不规定起收笔方法或实际运笔动作。",
+        "en": "A stroke family whose principal visible direction is horizontal; it does not prescribe entry/finishing methods or physical execution."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.vertical",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "竖类笔画",
+        "en": "Vertical-family stroke"
+      },
+      "definition": {
+        "zh": "以纵向延展为主要方向的笔画家族；具体直曲、长短及形态依书体和字例记录。",
+        "en": "A stroke family whose principal visible direction is vertical; straightness, curvature, length and form are recorded per script and occurrence."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.left_falling",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "撇类笔画",
+        "en": "Left-falling stroke family"
+      },
+      "definition": {
+        "zh": "以向左下或左向斜势延展为主要可见方向的笔画家族；书体变体须独立描述。",
+        "en": "A stroke family whose visible path generally falls or sweeps toward the left; script-specific variants require separate description."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.right_falling",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "捺类笔画",
+        "en": "Right-falling stroke family"
+      },
+      "definition": {
+        "zh": "以向右下或右向斜势延展为主要可见方向的笔画家族；隶书波磔等特殊形态应作为具体变体记录。",
+        "en": "A stroke family whose visible path generally falls or sweeps toward the right; specialized forms such as clerical wave-like terminals are recorded as variants."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.rising",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "提类笔画",
+        "en": "Rising stroke family"
+      },
+      "definition": {
+        "zh": "以向右上或其他上行方向延展为主要可见特征的笔画家族；此处“提”指笔画形态，不是PERFORMANCE中的提笔动作。",
+        "en": "A stroke family defined by a rising visible path; “rising” here names a stroke form, not the PERFORMANCE action of lifting the brush."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.turning",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "折转类笔画",
+        "en": "Turning stroke family"
+      },
+      "definition": {
+        "zh": "包含方向改变或折转段的笔画形态家族；转角的几何外观属于WORK，实际转锋动作属于PERFORMANCE。",
+        "en": "A family of stroke forms containing a directional change or turn; visible corner geometry belongs to WORK, while the physical brush-turning action belongs to PERFORMANCE."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.hook",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "钩类笔画",
+        "en": "Hook-family stroke"
+      },
+      "definition": {
+        "zh": "以末端钩形或回钩轮廓为主要可见特征的笔画家族；钩形轮廓不等同于收笔动作。",
+        "en": "A stroke family whose visible terminal contour forms a hook or return-hook; the contour is not the same as the finishing action."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.family.compound",
+      "domain": "WORK",
+      "family": "stroke_family",
+      "name": {
+        "zh": "复合笔画",
+        "en": "Compound stroke"
+      },
+      "definition": {
+        "zh": "由两个或多个有序笔形段组成、但在特定字形规范中作为一个笔画单位处理的笔画类型；组成段及其顺序须可追溯。",
+        "en": "A stroke type composed of two or more ordered stroke-form segments but treated as one stroke unit in a given orthographic convention; its segments and order must be traceable."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.segment_sequence",
+      "domain": "WORK",
+      "family": "stroke_structure",
+      "name": {
+        "zh": "复合笔画段序",
+        "en": "Compound-stroke segment sequence"
+      },
+      "definition": {
+        "zh": "描述单个复合笔画内部各可见笔形段的组成及顺序；不得与一个字中多个独立笔画的笔顺混淆。",
+        "en": "Describes the ordered visible segments within one compound stroke; it must not be confused with the order of separate strokes in a character."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Motalova & Matouskova, An Application of the Menzerath–Altmann Law to Contemporary Written Chinese (2014); existing CWSR script-specific stroke registries. Classification is provisional and requires calligraphy-practitioner review.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.connection.inked",
+      "domain": "WORK",
+      "family": "stroke_connection",
+      "name": {
+        "zh": "实连",
+        "en": "Visible inked connection"
+      },
+      "definition": {
+        "zh": "记录相邻笔画单元之间存在连续可见墨迹连接的情况；须依据具体字例图像确认。",
+        "en": "Records a continuous visible ink trace joining adjacent stroke units; must be confirmed from the specific character witness."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.connection.implied",
+      "domain": "WORK",
+      "family": "stroke_connection",
+      "name": {
+        "zh": "意连",
+        "en": "Implied connection"
+      },
+      "definition": {
+        "zh": "记录笔画之间在方向、位置或构形上呈现呼应或承接、但没有连续墨迹相连的情况。",
+        "en": "Records directional, spatial or compositional continuity between strokes without a continuous ink trace joining them."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.connection.separated",
+      "domain": "WORK",
+      "family": "stroke_connection",
+      "name": {
+        "zh": "断开",
+        "en": "Separated stroke units"
+      },
+      "definition": {
+        "zh": "记录相邻笔画在可见墨迹上保持分离的情况；不得仅因距离较近而推断为实连。",
+        "en": "Records adjacent stroke units that remain visibly separate; proximity alone must not be interpreted as an inked connection."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.abbreviation",
+      "domain": "WORK",
+      "family": "stroke_realization",
+      "name": {
+        "zh": "省笔形态",
+        "en": "Stroke abbreviation"
+      },
+      "definition": {
+        "zh": "记录书体规范中可识别的笔画省略、简化或约定性缩写形态；尤其草书必须依据具体草法和字例，不可任意删笔。",
+        "en": "Records recognizable omission, simplification or conventional abbreviation of stroke forms within a script; cursive forms must follow established character-specific conventions, not arbitrary deletion."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.merged_unit",
+      "domain": "WORK",
+      "family": "stroke_realization",
+      "name": {
+        "zh": "笔画合并形态",
+        "en": "Merged stroke form"
+      },
+      "definition": {
+        "zh": "记录多个通常可分析的笔画功能在特定书体字形中合并为一个可见书写形态的情况；逻辑笔画身份与可见连续墨迹应分别保留。",
+        "en": "Records cases where multiple normally distinguishable stroke functions are represented by one visible form in a script-specific glyph; preserve logical stroke identities separately from visible continuity."
+      },
+      "scope": [
+        "stroke",
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.script_variant",
+      "domain": "WORK",
+      "family": "stroke_realization",
+      "name": {
+        "zh": "书体笔形变体",
+        "en": "Script-specific stroke variant"
+      },
+      "definition": {
+        "zh": "记录同一基础笔画家族在不同书体、时代、流派或范本中的可见形态差异；不假定五体共享相同的具体笔形。",
+        "en": "Records visible variation of a shared stroke family across scripts, periods, schools or exemplars; does not assume that all five scripts share identical concrete forms."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.unit",
+      "domain": "WORK",
+      "family": "component_structure",
+      "name": {
+        "zh": "构形部件",
+        "en": "Graphic component unit"
+      },
+      "definition": {
+        "zh": "指构成一个字形的可识别图形单元；部件边界须依据字形证据与所采用的分析模型确定。",
+        "en": "An identifiable graphic unit composing a character form; component boundaries must be determined from glyph evidence and the declared analysis model."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.subcomponent",
+      "domain": "WORK",
+      "family": "component_structure",
+      "name": {
+        "zh": "子部件",
+        "en": "Subcomponent"
+      },
+      "definition": {
+        "zh": "指较大部件内部可继续分解的图形单元；应保留父子层级，避免将所有部件强制压平为单层列表。",
+        "en": "A graphic unit that can be further segmented within a larger component; preserve parent-child hierarchy rather than flattening all components into one level."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.positional_allograph",
+      "domain": "WORK",
+      "family": "component_variant",
+      "name": {
+        "zh": "部件位置变体",
+        "en": "Positional component allograph"
+      },
+      "definition": {
+        "zh": "记录同一部件因处于左旁、右旁、字头、字底或包围位置而形成的可见异形，如水与氵；具体形式按书体和字例核验。",
+        "en": "Records visible allographic changes of a component caused by left, right, top, bottom or enclosing position, such as 水 versus 氵; verify each form by script and character occurrence."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.historical_allograph",
+      "domain": "WORK",
+      "family": "component_variant",
+      "name": {
+        "zh": "历史部件异体",
+        "en": "Historical component allograph"
+      },
+      "definition": {
+        "zh": "记录部件在甲骨、金文、大篆、小篆、隶书、楷书等历史书体中的形体差异；不可用现代楷书部件替代历史字形。",
+        "en": "Records historical changes in component form across oracle-bone, bronze, large-seal, small-seal, clerical, regular and other traditions; modern regular-script components must not replace historical glyph forms."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.semantic_function",
+      "domain": "WORK",
+      "family": "component_linguistic_role",
+      "name": {
+        "zh": "形旁／意符",
+        "en": "Semantic component"
+      },
+      "definition": {
+        "zh": "记录部件在形声或相关构形分析中承担的语义提示功能；这是有来源的文字学标注，不是单凭图像即可确定的视觉属性。",
+        "en": "Records a component's semantic-indication role in phonosemantic or related character analysis; this is sourced orthographic knowledge, not a visual property inferable from the image alone."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.phonetic_function",
+      "domain": "WORK",
+      "family": "component_linguistic_role",
+      "name": {
+        "zh": "声旁／声符",
+        "en": "Phonetic component"
+      },
+      "definition": {
+        "zh": "记录部件在形声构形中承担的读音提示功能；须允许历史音变、声韵关系及例外，不把提示等同于现代普通话同音。",
+        "en": "Records a component's phonetic-indication role in phonosemantic formation; account for historical sound change and exceptions rather than equating it with modern Mandarin homophony."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.radical_indexing_role",
+      "domain": "WORK",
+      "family": "component_linguistic_role",
+      "name": {
+        "zh": "部首检字角色",
+        "en": "Radical indexing role"
+      },
+      "definition": {
+        "zh": "记录某部件在特定字典或检字体系中作为部首的索引角色；部首身份不必等于该字的全部图形构件或语义部件。",
+        "en": "Records a component's indexing role as a radical in a specified dictionary or lookup system; radical status need not equal the character's full graphic decomposition or semantic component."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.position",
+      "domain": "WORK",
+      "family": "component_structure",
+      "name": {
+        "zh": "部件位置",
+        "en": "Component position"
+      },
+      "definition": {
+        "zh": "描述部件在字形空间中的位置关系，如左、右、上、下、中、左上、左下及包围位置；使用具体字形坐标时由Layer 3实现。",
+        "en": "Describes a component's spatial role within the character, such as left, right, top, bottom, center, upper-left, lower-left or enclosing; concrete coordinates are realized in Layer 3."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.order",
+      "domain": "WORK",
+      "family": "component_structure",
+      "name": {
+        "zh": "部件次序",
+        "en": "Component order"
+      },
+      "definition": {
+        "zh": "描述部件在字形构成或书写组织中的顺序，并与笔画次序分别记录；依据字例和书体规范确定。",
+        "en": "Describes component ordering in character construction or writing organization, separately from stroke order; determine it from the exemplar and script convention."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.reduction",
+      "domain": "WORK",
+      "family": "component_variant",
+      "name": {
+        "zh": "部件省变",
+        "en": "Component reduction or transformation"
+      },
+      "definition": {
+        "zh": "记录特定书体尤其草书中依约定发生的部件简化、缩减或形体转换；必须保留原字对应关系和字例来源。",
+        "en": "Records conventional component simplification, reduction or transformation in a specific script, especially cursive; preserve the source-character correspondence and exemplar provenance."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.structure.nested_composition",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "嵌套构形",
+        "en": "Nested component composition"
+      },
+      "definition": {
+        "zh": "描述部件内部继续包含子部件的多层构形关系；结构可递归，但具体分解深度由证据和分析目的决定。",
+        "en": "Describes multi-level character composition in which components contain subcomponents; the structure may be recursive, while segmentation depth depends on evidence and analytical purpose."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.structure.repeated_component",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "重复部件结构",
+        "en": "Repeated-component structure"
+      },
+      "definition": {
+        "zh": "描述两个或多个相同或同源部件重复组合形成的字形结构，如林、森；须保留重复单元之间的位置和层级关系。",
+        "en": "Describes a character structure formed by repeating two or more identical or related components, such as 林 or 森; preserve the positions and hierarchy of the repeated units."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.structure.multi_component_layout",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "多部件组合结构",
+        "en": "Multi-component layout"
+      },
+      "definition": {
+        "zh": "描述三个及以上部件在横向、纵向、中心—两侧或复合布局中的组织方式；不得仅以左右、上下二分法概括所有结构。",
+        "en": "Describes arrangements of three or more components in horizontal, vertical, center-and-side or mixed layouts; not all structures should be reduced to a simple left-right or top-bottom split."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.structure.directional_enclosure",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "包围方向结构",
+        "en": "Directional enclosure structure"
+      },
+      "definition": {
+        "zh": "描述包围部件的开口方向与围合范围，如上包围、下包围、左上包围、左下包围及全包围；具体子型按字例定义。",
+        "en": "Describes the opening direction and extent of an enclosing component, such as upper, lower, upper-left, lower-left or full enclosure; define subtypes from character examples."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.structure.component_spacing",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "部件间距",
+        "en": "Inter-component spacing"
+      },
+      "definition": {
+        "zh": "描述同一字内相邻部件之间的可见间距、疏密和空隙分布；不等同于部件自身比例或整字留白。",
+        "en": "Describes visible spacing, density and gaps between adjacent components within a character; distinct from component proportions and whole-character white space."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.form.script_allograph",
+      "domain": "WORK",
+      "family": "script_form",
+      "name": {
+        "zh": "书体字形异体",
+        "en": "Script-specific character allograph"
+      },
+      "definition": {
+        "zh": "记录同一文字内容在不同书体中的可见字形形式；字符身份、部件分析和具体书体字形必须分层保存。",
+        "en": "Records visible glyph forms of the same textual character across scripts; character identity, component analysis and concrete script glyph must be stored as distinct layers."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.form.historical_variant",
+      "domain": "WORK",
+      "family": "script_form",
+      "name": {
+        "zh": "历史字形变体",
+        "en": "Historical character-form variant"
+      },
+      "definition": {
+        "zh": "记录同一字在不同时期、古文字系统或规范体系中的字形变体；应绑定明确时代、字形来源或范本。",
+        "en": "Records historical character-form variants across periods, early writing systems or standardization regimes; bind each variant to a specific period, glyph source or exemplar."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.form.model_variant",
+      "domain": "WORK",
+      "family": "script_form",
+      "name": {
+        "zh": "范本／流派字形变体",
+        "en": "Model- or school-specific character variant"
+      },
+      "definition": {
+        "zh": "记录同一书体内部因书家、流派、碑帖、时代或范本而出现的字形差异；不得将某一范本特征泛化为整个书体规则。",
+        "en": "Records glyph variation within one script due to calligrapher, school, stele/model, period or exemplar; do not generalize one model's features to the entire script."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
         "review_required": true
       },
       "relations": []
