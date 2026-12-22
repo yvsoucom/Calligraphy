@@ -5,12 +5,11 @@ This directory is the active Layer-2 home for concrete notation instances and re
 ## Active structure
 
 - `instances/libai_jingyesi_v1.2.1_scenarios/` — three canonical CWSR v1.2.1 Li Bai 《静夜思》 scenario JSON instances. The scenarios share the same four-line, 20-character structure and differ only in explicitly authored RHYTHM/PERFORMANCE content. They contain no fabricated gap relations.
-- `instances/exemplar_scores/` — retained exemplar score packages. They remain in the active tree pending dependency confirmation; do not archive them solely because their filenames carry older draft versions.
 - `performance_scenarios/` — reusable performance-context scenario fixtures used by the scenario tests and authoring workflow.
 
 ## Legacy archive
 
-Superseded score artifacts and the former Shu Dao archive are under `legacy/`. They are historical only and must not be used for new authoring or rendering. See `legacy/README.md` for the archive inventory.
+Superseded score artifacts, the unreviewed v0.1.0 five-script exemplar draft batch, and the former Shu Dao archive are under `legacy/`. They are historical only and must not be used for new authoring or rendering. See `legacy/README.md` for the archive inventory.
 
 ## Reference and provenance policy
 
