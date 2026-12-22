@@ -14,10 +14,10 @@ This package is responsible for creating, editing, organizing, and validating co
 
 This package uses a notation system; it does not independently redefine that system. If authoring reveals a limitation, it may submit a documented proposal to `notation_system_develop/`. Any accepted system change must be versioned, and existing artifacts must retain the version against which they were authored.
 
-## Score symbol generation
+## Archived CWSR v1.0.0 migration-candidate authoring
 
-- `cwsr_instance_authoring.py` is the forward-only CWSR v1.0.0 instance validation and authoring handoff. It validates the score schema, loads all three domain taxonomies from their manifests, checks domain-qualified concept references and version pins, and writes the supplied score without inventing or rewriting semantic content.
-- `build_score_instance()` and the `--draft` CLI create a v1.0.0 instance from explicitly authored work metadata and `systems[].characters[]`. The builder supplies only schema-required structure and typed unspecified states; it does not invent stroke sequences, geometry, rhythm, brush actions or concept references.
+- `cwsr_instance_authoring.py` is retained for validation and handling of the archived CWSR v1.0.0 migration candidate. It loads all three domain taxonomies from their manifests, checks domain-qualified concept references and version pins, and writes supplied legacy candidate content without inventing or rewriting semantic content.
+- `build_score_instance()` and the `--draft` CLI create an archived v1.0.0 migration candidate from explicitly authored work metadata and `systems[].characters[]`. This is not the active v1.2.0 authoring path.
 - Run from the repository root:
 
     python -m layer1_intelligence.notation_authoring.cwsr_instance_authoring --draft <authored-content.json> --output <score-v1.0.0.json>
@@ -26,9 +26,11 @@ This package uses a notation system; it does not independently redefine that sys
 
 - The old `score_symbol.py` remains a legacy v0.x authoring utility. It consumes the historical standalone symbol registry and must not be used to create CWSR v1.0.0 instances. The v1.0.0 path has no standalone symbol legend or runtime legacy-ID resolver.
 
-## Human-readable notation rendering
+## Historical and current human-readable notation rendering
 
 Notation-document renderers belong to Layer 1 because they produce human-readable representations of authored notation, not physical calligraphy. The rendering implementations are organized under `rendering/`:
+
+The existing generic PDF/SVG renderer paths described below support legacy and v1.0.0-era score formats. The new CWSR v1.2.0 Li Bai scenario author currently generates and validates canonical JSON instances; a v1.2.0-specific human-readable renderer integration has not yet been implemented.
 
 - `rendering/pdf/cwsr_score_renderer.py` dispatches forward-only v1.0.0 instances to `rendering/pdf/cwsr_score_renderer_v1.py`. The v1 renderer validates the instance and resolves optional glyphs from the embedded `symbol` object of each referenced taxonomy concept. It does not load `symbols.json` or translate legacy IDs.
 - The original renderer path remains available for archived pre-v1.0.0 scores; that legacy path is not the v1 notation contract.
