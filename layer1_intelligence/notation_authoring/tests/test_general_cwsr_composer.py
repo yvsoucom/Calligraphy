@@ -109,20 +109,20 @@ class GeneralComposerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "request.txt"
             path.write_text(
-                "title: Test Work\\n"
-                "script_profile: kaishu\\n"
-                "scenario: rhythm_authored\\n"
-                "composition.orientation: vertical\\n"
-                "authoring_intent: Relative pacing only\\n"
-                "evidence_constraints: No inferred brush geometry\\n"
-                "text: |\\n"
-                "  春眠不觉晓，\\n"
-                "  处处闻啼鸟。\\n",
+                "title: Test Work\n"
+                "script_profile: kaishu\n"
+                "scenario: rhythm_authored\n"
+                "composition.orientation: vertical\n"
+                "authoring_intent: Relative pacing only\n"
+                "evidence_constraints: No inferred brush geometry\n"
+                "text: |\n"
+                "  春眠不觉晓，\n"
+                "  处处闻啼鸟。\n",
                 encoding="utf-8",
             )
             request = load_text_request(path)
         self.assertEqual(request.scenario, "rhythm_authored")
-        self.assertEqual(request.text, "春眠不觉晓，\\n处处闻啼鸟。")
+        self.assertEqual(request.text, "春眠不觉晓，\n处处闻啼鸟。")
         self.assertEqual(request.composition["orientation"], "vertical")
         self.assertEqual(request.authoring_intent, "Relative pacing only")
 
@@ -130,7 +130,7 @@ class GeneralComposerTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "missing-scenario.txt"
             path.write_text(
-                "script_profile: kaishu\\ntext: |\\n  永\\n",
+                "script_profile: kaishu\ntext: |\n  永\n",
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "scenario"):
@@ -150,7 +150,7 @@ class GeneralComposerTests(unittest.TestCase):
 
     def test_scenario_profile_is_applied_to_the_work_hierarchy(self):
         request = AuthoringRequest(
-            text="甲乙\\n丙丁", script_profile="kaishu", scenario="rhythm_authored"
+            text="甲乙\n丙丁", script_profile="kaishu", scenario="rhythm_authored"
         )
         score, report = compose_score(
             request, knowledge_root=Path("/__general_composer_test_empty_knowledge__")
