@@ -66,8 +66,8 @@ SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "c
 class AuthoringRequest:
     text: str
     script_profile: str
-    scenario: str | None = None
     title: str | None = None
+    scenario: str | None = None
     language: str | None = None
     style: str | None = None
     exemplar: str | None = None
@@ -489,7 +489,7 @@ def _apply_scenario_profile(score: dict[str, Any], request: AuthoringRequest) ->
             ),
         ]}
         for line_index, line in enumerate(lines, start=1):
-            line["rhythm"] = {"annotations": [
+            line.setdefault("rhythm", {})["annotations"] = [
                 _scenario_annotation(
                     f"scenario-line-{line_index}-grouping",
                     RHYTHM_CONCEPTS["line_pause_grouping"],
@@ -502,28 +502,28 @@ def _apply_scenario_profile(score: dict[str, Any], request: AuthoringRequest) ->
                     {"profile": "authored_qualitative", "clock_required": False},
                     "Qualitative pacing contour only; not a historical or measured performance claim.",
                 ),
-            ]}
+            ]
         nonempty = [line for line in lines if line.get("characters")]
         if nonempty:
             first_chars = nonempty[0]["characters"]
-            first_chars[0]["rhythm"] = {"annotations": [
+            first_chars[0].setdefault("rhythm", {})["annotations"] = [
                 _scenario_annotation(
                     "scenario-opening-character-pulse", RHYTHM_CONCEPTS["character_pulse"],
                     {"accent": "opening emphasis", "relative_duration": 1.0,
                      "unit": "relative_unit"},
                     "An explicitly authored relative accent, not a measured duration or stroke instruction.",
                 )
-            ]}
+            ]
             last_chars = nonempty[-1]["characters"]
             if last_chars[-1] is not first_chars[0]:
-                last_chars[-1]["rhythm"] = {"annotations": [
+                last_chars[-1].setdefault("rhythm", {})["annotations"] = [
                     _scenario_annotation(
                         "scenario-closing-character-pulse", RHYTHM_CONCEPTS["character_pulse"],
                         {"accent": "final settling", "relative_duration": 1.0,
                          "unit": "relative_unit"},
                         "An explicitly authored relative accent, not a measured duration or stroke instruction.",
                     )
-                ]}
+                ]
     elif request.scenario == "full_performance":
         work["performance"] = {"events": [
             _scenario_event(
