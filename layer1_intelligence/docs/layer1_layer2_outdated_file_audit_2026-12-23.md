@@ -24,7 +24,8 @@ The audit corrected documentation and status labels where the evidence was clear
 - `character_knowledge_resolver.py` and `hierarchical_knowledge_analysis.py` — knowledge resolution and hierarchical analysis planning.
 - `notation_authoring/tests/` — current authoring tests.
 - `notation_authoring/rendering/pdf/cwsr_score_renderer_v1_2_1.py` — canonical v1.2.1 PDF compiler.
-- `notation_authoring/rendering/pdf/cwsr_score_renderer.py` — schema-version dispatcher; its fallback path still supports historical input.
+- `notation_authoring/rendering/pdf/cwsr_score_renderer.py` — schema-version dispatcher; its pre-v1.2.1 fallback still contains historical rendering logic and reads the old symbol registry.
+- `notation_authoring/rendering/pdf/cwsr_score_renderer_v1.py` — v1.0.0 historical renderer that imports the archived v1.0.0 validator/builder; it is a candidate to move under an explicit legacy renderer package after dispatch/tests are updated.
 - `knowledge/sources/calligraphy/` — shared source witnesses, work/calligrapher records, rights and provenance metadata.
 - `knowledge/sources/calligraphy/foundations/` and relevant source-backed knowledge records — reusable source data; preserve evidence and source identity.
 - `notation_system_develop/` — notation-system research, source verification, claim-level knowledge and proposal workflow. This is Layer-1 notation-system engineering, not Layer-2 score-instance storage.
