@@ -5460,3 +5460,33 @@ References consulted:
 - MOE Dictionary of Chinese Character Variants, 疑 entry: https://dict.variants.moe.edu.tw/dictView.jsp?ID=-28663&la=1
 
 This policy applies to the Layer-1 knowledge analysis and the generic CWSR composer; it does not introduce a Li Bai-specific generator or scenario. The canonical score remains blocked until any derived glyph sequences have passed the required evidence and review gates. The master branch remains untouched.
+
+
+
+### Li Bai poem score regeneration check and compositional fallback implementation gate — 2026-12-23
+
+**Record type:** Generation readiness review; canonical score not generated
+**Branch:** `research/three-layer-agi`
+
+The user asked to generate the single Li Bai `静夜思` poem score instance using the previously approved compositional fallback for **疑、霜、望**, and to save this discussion.
+
+The current repository state was inspected:
+- The canonical request remains `layer1_intelligence/notation_authoring/examples/requests/libai_jingyesi_kaishu_v1_2_1.json`.
+- The generic composer remains pinned to CWSR schema v1.2.1 and preserves the four editorial poem lines.
+- The exact-glyph resolver currently accepts exact structured character records and source-backed primary-feature sequences. It does not yet implement component-tree decomposition, rule-based sequence composition, derivation provenance, or an explicit agent acceptance gate for `rule_derived` sequences.
+- The GF 0023-2020 corpus still has unresolved placeholder records for 疑、霜、望. The taxonomy contains general structural concepts such as left-right and top-bottom, but these concepts alone do not establish the actual component tree or internal stroke sequences for a particular glyph.
+- The CWSR v1.2.1 schema requires every character node to carry a complete stroke plan. Therefore an incomplete/provisional score cannot honestly be persisted as a valid canonical instance under the current schema.
+
+**Decision / safe outcome**
+No canonical JSON score or PDF was generated in this pass. The composer was not bypassed, and no guessed component sequences were inserted. The score remains blocked rather than being falsely labelled complete.
+
+**Required implementation before regeneration**
+1. Add a reusable, glyph-independent Layer-1 compositional resolver. It must consume explicit, reviewed character decomposition records rather than infer component identity from visual resemblance.
+2. Resolve each component's stroke sequence independently from accepted knowledge, with jurisdiction/script/form applicability checked.
+3. Apply only explicit, applicable ordering constraints; retain component boundaries and cross-component constraints in a derivation trace.
+4. Emit a distinct `rule_derived` epistemic/derivation status with source IDs, exact locators, rule IDs, component tree, confidence and unresolved assumptions. Never relabel it `source_verified`.
+5. Require the configured agent audit and explicit acceptance decision before the composer may use a derived sequence in a complete Layer-2 instance. Any unresolved component or ordering relation must continue to fail closed.
+6. Extend the CWSR v1.2.1 representation in a schema-compatible way (or version the schema deliberately) so derivation provenance is preserved rather than hidden in generic notes.
+7. Add generic unit and integration tests, then regenerate the poem score and PDF only after all 17 unique glyphs have complete accepted plans and schema/semantic validation passes.
+
+This implementation is general Layer-1 knowledge/composer functionality, not a Li Bai-specific generator. The current poem request remains the regression input. No CI pass or score-generation success is claimed. All work remains on `research/three-layer-agi`; `master` remains untouched.
