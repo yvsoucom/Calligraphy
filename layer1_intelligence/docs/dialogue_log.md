@@ -934,3 +934,31 @@ The WORK taxonomy already has:
 
 #### Decision status
 This is an agreed architectural direction/proposal for the next implementation step. No taxonomy file, manifest, score, composer or schema was modified by this discussion entry. The existing `script_profiles/kaishu.json` is retained; do not create a duplicate catalogue there. All follow-up work remains on `research/three-layer-agi`; `master` is not to be modified without a separate explicit request.
+
+
+### 2026-12-24 — Create the Kaishu stroke-type catalogue with symbol fields
+
+**Record type:** Initial taxonomy implementation and notation-symbol policy  
+**Branch:** `research/three-layer-agi`
+
+#### User confirmation and added requirement
+The user confirmed the proposed first step: create the dedicated Kaishu stroke-type taxonomy under `layer2_notation/notation_system/taxonomy/work/`. The user added that the taxonomy records must also include a `symbol` field, and asked to save this discussion.
+
+#### Decisions
+1. Create `stroke_types/kaishu.json` as the canonical, script-specific WORK stroke-type catalogue. Keep `stroke_forms.json` as the shared cross-script family/structure layer and `script_profiles/kaishu.json` as the qualitative script profile.
+2. Use stable IDs in the namespace `cwsr.work.stroke.type.kaishu.<type>`. Each type points to its broader shared family concept. Names and symbols are descriptive/notation fields, not identities.
+3. Every type record contains a `symbol` field. The value is either a structured symbol object or `null` where no stable reviewed symbol is assigned. This follows the existing manifest governance rule that a concept owns its optional symbol; no standalone symbol registry is introduced.
+4. The symbol object records `glyph`, `scheme`, `codepoint`, `status` and `note`. Initial Unicode CJK Stroke glyphs are marked `PROVISIONAL` and described only as abstract mnemonics—not exact calligraphic contours, stroke-order codes or brush-performance instructions.
+5. The initial catalogue is explicitly non-exhaustive and all entries remain `PROPOSED`. The initial set includes eight atomic forms (点、横、竖、撇、捺、提、折、钩) and six conventional compound forms (横折、横钩、竖钩、撇折、横折钩、竖弯钩).
+6. Compound forms receive their own whole-stroke IDs. Their ordered internal segments are separately recorded using `cwsr.work.stroke.segment_sequence`; this segment sequence is not the ordering of separate character strokes. The proposed decompositions require source/exemplar review.
+7. Evidence references are contextual and scope-limited. No entry is promoted to SOURCE_SUPPORTED, EXPERT_REVIEWED or VALIDATED by this initial implementation. Geometry does not establish brush execution, and a bent path alone does not establish conventional compound identity.
+
+#### Files changed
+- Added `layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json` with 14 proposed Kaishu stroke-type concepts and a `symbol` field on every record.
+- Registered the catalogue in `taxonomy/work/manifest.json` and updated the aggregate concept count.
+- Added a catalogue reference to `taxonomy/work/script_profiles/kaishu.json`; the qualitative profile does not duplicate the type list.
+
+#### Validation boundary and next step
+This is the initial taxonomy structure, not a completed or authoritative exhaustive Kaishu taxonomy. Before migrating Layer-2 score instances, add automated validation for unique IDs, broader-family references, compound segment references, symbol-object shape/codepoints, script scope and evidence metadata. Then review each type and segment pattern against applicable standards and named Kaishu exemplars. Only after that should the generic composer, score schema/semantic validator and tests be migrated to canonical IDs. The coverage report remains a separate QA/evidence sidecar.
+
+All changes are confined to `research/three-layer-agi`; `master` is untouched.
