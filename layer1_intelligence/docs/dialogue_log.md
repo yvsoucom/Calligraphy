@@ -515,3 +515,30 @@ A schema-versioned extension is required before unresolved candidates can be val
 ### Validation boundary
 This entry records the inspection result and the required schema-versioned implementation. No code or schema version has been changed in this commit, and no tests or CI are claimed to pass. CWSR v1.2.1 validation gates remain unchanged. `master` remains untouched.
 
+## 2026-12-23 — Use available stroke candidates and permit explicitly labelled best-effort guesses (CWSR v1.2.1 unchanged)
+
+**User decision:** Keep the active CWSR schema at v1.2.1. Do not introduce a schema version change for this workflow. If a plausible stroke sequence candidate is available, use it in the score and explicitly note that human review may be needed. If reasonable research finds no candidate, the composer may make a best-effort guess, but it must be clearly identified as a machine guess and unverified.
+
+### Source: StrokeOrder.com
+The user supplied https://www.strokeorder.com/ as a reference source. Its public pages describe animated stroke-order guidance for 20,000+ characters, per-character animations, static stroke-order diagrams, and step-by-step guides. Example character page: https://www.strokeorder.com/chinese/%E6%88%91. This is a useful candidate source for stroke-order sequences, not an automatically authoritative standard. Each retrieved character must retain its exact page URL, retrieval date, glyph, form/script applicability, and the relevant diagram/animation locator. The source itself disclaims guarantees of completeness, reliability, and accuracy.
+
+### Terms and rights caution
+The site's Terms of Use state that stroke-order images, animations and worksheets are free for personal/classroom use with attribution and URL, while also restricting website use to personal and non-commercial purposes. Therefore, do not assume its images, animations, worksheets, or extracted content are licensed for commercial redistribution or inclusion in a commercial product/repository. Check current terms and obtain permission or use a separately licensed source before redistributing assets or derived datasets. A URL citation does not itself grant reuse rights.
+
+### Operational policy
+1. Search local trusted Layer-1 knowledge first, then applicable external sources, including StrokeOrder.com.
+2. If a plausible sequence is found, use it as the current working sequence in the Layer-2 score and attach a conspicuous review note: source-derived candidate, not independently verified by this project, human review recommended. Preserve exact source/provenance and form/script applicability.
+3. If multiple sources conflict, retain the conflict in notes and do not conceal the disagreement. Select a working candidate only if the composer has a transparent selection basis; otherwise flag the chosen sequence as tentative and request human review.
+4. For Simplified targets, search Simplified form first. Traditional-form evidence may be used as a fallback candidate only with an explicit Traditional/Simplified form-mismatch note; do not imply equivalence or certainty.
+5. A static character image is evidence of visual form only, not stroke chronology. A numbered stroke diagram, ordered step images, or animation can support a stroke-order candidate if the order is legible and source provenance is captured.
+6. If no usable sequence is found after reasonable research, the composer may produce a best-effort sequence using its available character/component knowledge and general ordering constraints. Mark it explicitly as machine-guessed, unverified, low-confidence/tentative, and requiring human review. Record that no direct source sequence was found and briefly explain the inference basis/limitations. Never fabricate a source or label the guess as sourced.
+7. Preserve the distinction between candidate/guess and human-verified truth in score notes and provenance. Do not silently promote either into trusted Layer-1 knowledge. A human correction should be recorded as an instance-level edit with author and rationale.
+
+### CWSR v1.2.1 compatibility constraint
+The active v1.2.1 schema requires a character `stroke_plan` with `plan_status: complete`, a non-empty ordered stroke list, and `stroke_plan.authoring.origin` from the fixed enum `source_derived`, `human_authored`, or `human_edited`. The semantic validator and composer also reject characters without a complete plan. Existing scope-information attributes and provenance descriptions can carry review notes, confidence/limitations, source references and inference rationale without adding new schema properties.
+
+**Important implementation caveat:** v1.2.1 has no explicit `machine_guessed` authoring-origin value and no first-class candidate status. Do not mislabel a machine guess as human-authored or source-derived merely to pass validation. Before implementing guessed plans under the no-schema-change constraint, inspect the existing supported provenance/notes conventions and choose a truthful encoding that passes the unchanged validator; if no truthful encoding exists, report that narrow incompatibility rather than silently falsifying authorship. Source-backed candidates can be represented as complete working plans with explicit provisional/review-required notes, while preserving their source-derived provenance. Layer-3 output must continue to expose the provisional status and must not imply that review has occurred.
+
+### Validation boundary
+This entry records the user's policy decision and source/rights assessment. No code, schema, tests, or CI were changed or run in this commit. CWSR v1.2.1 remains active; `master` remains untouched.
+
