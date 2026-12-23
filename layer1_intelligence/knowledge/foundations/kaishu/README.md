@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Beginner Kaishu Knowledge Foundation
 
 This directory contains reusable, source-backed calligraphy knowledge for notation-system development.
