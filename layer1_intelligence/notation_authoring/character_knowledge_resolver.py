@@ -516,7 +516,10 @@ def run_notation_agent_for_character_gaps(
                 "gaps": list(item["gaps"]),
             })
     if not gaps:
-        return {"status": "not_needed", "gap_count": 0, "sources": [], "claims": []}
+        return {
+            "status": "not_needed", "gap_count": 0, "sources": [], "claims": [],
+            "unresolved_characters": [], "human_review_required": False,
+        }
 
     instruction_lines = [
         "Research the following character-specific CWSR knowledge gaps. "
@@ -553,6 +556,13 @@ def run_notation_agent_for_character_gaps(
         result = agent.run(request)
         payload = asdict(result)
         payload["knowledge_gap_count"] = len(gaps)
+        payload["unresolved_characters"] = gaps
+        payload["human_review_required"] = True
+        payload["human_action"] = (
+            "Review the retrieved source text and claims for each listed character. "
+            "If retrieval failed or evidence is insufficient/conflicting, manually correct "
+            "the character knowledge or leave the score unresolved; do not guess."
+        )
         payload["promotion_policy"] = (
             "Agent discoveries and extracted claims remain review-required. "
             "No agent output is automatically promoted into the CWSR score or verified corpus."
@@ -562,6 +572,12 @@ def run_notation_agent_for_character_gaps(
         return {
             "status": "agent_unavailable",
             "knowledge_gap_count": len(gaps),
+            "unresolved_characters": gaps,
+            "human_review_required": True,
+            "human_action": (
+                "Automatic research failed. Review the error and manually supply or correct "
+                "the missing character evidence; unresolved fields remain unknown."
+            ),
             "error": str(exc),
             "sources": [],
             "claims": [],
