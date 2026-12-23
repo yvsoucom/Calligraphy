@@ -3,6 +3,9 @@
 The manifest-loaded modular taxonomy is authoritative. This module does not
 create aliases, repair IDs, or infer missing concepts.
 """
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 
 import hashlib
