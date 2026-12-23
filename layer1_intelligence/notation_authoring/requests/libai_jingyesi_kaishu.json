@@ -1,5 +1,5 @@
 {
-  "text": "床前明月光\\n疑是地上霜\\n举头望明月\\n低头思故乡",
+  "text": "床前明月光\n疑是地上霜\n举头望明月\n低头思故乡",
   "script_profile": "kaishu",
   "title": "静夜思",
   "scenario": "source_transcription",
@@ -9,4 +9,3 @@
   "authoring_intent": "Generate a general-composer Layer-2 CWSR notation instance from the supplied four-line poem text, using exact local standard stroke-feature sequences first and licensed source-ordered glyph geometry only for unresolved Kaishu characters.",
   "evidence_constraints": "Keep CWSR v1.2.1 unchanged. Prefer exact GF 0023-2020 source-backed primary-feature sequences. For unresolved Kaishu glyphs, use the recorded Hanzi Writer Data 2.0.1 vector stroke paths as source-ordered geometry only; do not infer stroke-name subtypes, brush execution, historical style, or Li Bai-specific calligraphy. Preserve provenance and limitations at character/stroke level."
 }
-
