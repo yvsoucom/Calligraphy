@@ -51,7 +51,7 @@ Static images can support visible-form or decomposition hypotheses, but cannot e
 
 ## Initial implementation: Chinese Kaishu
 
-`han/kaishu_pilot.json` selects the existing `kaishu` WORK script profile and Yan Zhenqing's 《多寶塔碑》 as the first staged exemplar. It deliberately contains no component catalogue records yet. Exact witness/source alignment, rights review and claim-level evidence must precede catalogue acceptance.
+`han/kaishu_pilot.json` selects the existing `kaishu` WORK script profile and Yan Zhenqing's 《多寶塔碑》 as the first staged exemplar. It links to `han/kaishu_registry.json`, an empty registry scaffold with separate identity, form and occurrence collections. No component records have been populated yet. Exact witness/source alignment, rights review and claim-level evidence must precede catalogue acceptance.
 
 Kana and Hangul are schema-compatible from the start, but their catalogues are explicitly not implemented by this pilot.
 
