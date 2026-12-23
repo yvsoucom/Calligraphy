@@ -63,5 +63,10 @@
     "met_chinese_calligraphy",
     "aam_five_scripts_pdf",
     "smithsonian_understanding_characters"
-  ]
+  ],
+  "stroke_type_catalogue": {
+    "path": "../stroke_types/kaishu.json",
+    "status": "PROPOSED",
+    "note": "Canonical Kaishu stroke-type IDs and optional notation symbols are maintained in the dedicated catalogue; this profile remains qualitative and does not duplicate the type list."
+  }
 }
