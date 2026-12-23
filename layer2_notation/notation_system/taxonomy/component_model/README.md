@@ -57,4 +57,4 @@ Kana and Hangul are schema-compatible from the start, but their catalogues are e
 
 ## Status and migration boundary
 
-All records created under this model begin as proposed/candidate material until reviewed. This addition does not modify the active CWSR score schema, character notation-record schema, composer, resolver, renderer, existing component concept partition, or prior per-script candidate registries. Existing records are not silently migrated.
+All records created under this model begin as proposed/candidate material until reviewed. This addition does not modify the active CWSR score schema, character notation-record schema, composer, resolver, renderer, existing component concept partition, or prior per-script candidate registries. Existing records are not silently migrated. Before operational use, a semantic validator must resolve identity/form/occurrence references, ensure referenced records share compatible family/profile scope, check host-unit and composition consistency, validate order-constraint graphs, and distinguish source-backed from rule-derived claims. JSON Schema validation alone cannot establish those cross-record invariants.
