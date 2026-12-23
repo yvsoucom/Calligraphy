@@ -4905,3 +4905,44 @@ The next code implementation must close the current gap between analysis and sco
 The current composer already calls the analysis-plan builder and records knowledge-coverage reports, but analysis tasks remain pending and completed findings are not yet systematically applied to all appropriate score scopes. The character resolver's conservative partial stroke-plan path remains separate and must continue to enforce its own source and taxonomy checks.
 
 This commit records the approved implementation direction and the decision to retain the analysis module. It does **not** claim that findings integration, the taxonomy/schema refactor, or new regression tests have already been implemented or passed. The previous 197-passed / 2-skipped CI result does not validate this next change. All implementation remains on `research/three-layer-agi`; `master` remains untouched.
+
+## 2026-12-23 — Implement Completed Hierarchical Findings in the General Composer
+
+**Record type:** Implementation and regression-test record  
+**Branch:** `research/three-layer-agi`
+
+### Implementation completed
+
+The user approved proceeding with code changes and tests. The implementation keeps `hierarchical_knowledge_analysis.py` as a separate Layer-1 service and connects its completed findings to the general composer.
+
+1. **Canonical contract validation:** hierarchical analysis now validates the incoming score against the active CWSR v1.2.1 JSON Schema before creating tasks, then loads the manifest-declared taxonomy domains through the existing taxonomy loader. The planner's domain set and domain guidance are derived from those loaded contracts rather than its former hard-coded domain/guidance dictionaries.
+2. **Knowledge-source discovery:** removed the manually maintained global knowledge-file list from the analysis module. Candidate source references are discovered from the Layer-1 calligraphy knowledge corpus. These references remain leads, not trusted claims.
+3. **Completed findings:** added `complete_hierarchical_analysis()`. A finding is eligible only when the record is reviewed/verified, explicitly sets `coverage_complete: true`, matches the exact task domain and scope, explicitly applies to that node, includes a non-empty claim and source references, is not framework-only, and is not rights-blocked. Other records remain gaps or context; the function does not infer facts or taxonomy concepts.
+4. **Composer application:** `general_cwsr_composer.py` now consumes the completed analysis before final schema and semantic validation. Findings are attached to the exact work/page/line/character/stroke node under `information.attributes.hierarchical_knowledge_findings`; source references and a corresponding sourced provenance record are retained. The record preserves verification status, evidence kind, limitations and rights context.
+5. **Coverage policy:** local knowledge coverage now requires an explicit `coverage_complete: true`; missing coverage decisions no longer count as complete evidence.
+6. **Analysis report:** tasks carry per-domain status and structured findings; the report records whether analysis is pending, partial or complete and how many findings were actually applied. Search candidates remain unreviewed and are not promoted into score facts.
+
+### Regression tests added or updated
+
+- A reviewed, complete, exact-scope finding is applied to the correct work node by the composer.
+- Applied findings preserve source references, limitations and provenance linkage.
+- Partial evidence, framework-only context and wrong-node applicability do not become completed findings.
+- Schema-invalid input is rejected before hierarchical task generation.
+- Reviewed knowledge without an explicit complete-coverage decision remains a gap.
+- Existing text-only composer, schema/semantic, scenario-generation and rendering workflow remains covered.
+
+### CI verification
+
+Commit: `1924d21fcf6f06c7d23b7285d83c80eb31e2a143`  
+GitHub Actions run: [51220320379](https://github.com/yvsoucom/Calligraphy/actions/runs/51220320379) — **success**.
+
+The workflow completed all steps, including CWSR schema/semantic conformance, three scenario generations, both PDF renders, artifact upload, and the full test suite: **201 tests passed, 2 skipped**. The new composer integration and evidence-gating tests passed.
+
+### Scope and limitations
+
+- `hierarchical_knowledge_analysis.py` is retained; it is not obsolete and was not deleted.
+- This implementation attaches supported knowledge claims as provenance-backed information attributes. It does not invent WORK/RHYTHM/PERFORMANCE concept annotations when a knowledge record does not explicitly provide a taxonomy-mapped annotation. Taxonomy concept authoring remains subject to explicit concept/scope validation.
+- External search results remain candidates until claim-level review and explicit scope/coverage approval.
+- No new historical stroke order, brush geometry, pressure, angle, timing or gesture is inferred.
+- All changes are on `research/three-layer-agi`; `master` remains untouched.
+
