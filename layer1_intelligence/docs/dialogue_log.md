@@ -5435,3 +5435,28 @@ The first canonical-composer regression run exposed two facts that change the re
 2. With punctuation excluded, the source-backed Layer-1 resolver still cannot determine exact character stroke sequences for **疑、霜、望**. The existing GF 0023-2020 data file contains explicit placeholder rows for these glyphs with null stroke counts/sequences and `unverified_pending_source_row_extraction` status. The composer correctly fails closed on these three glyphs.
 
 No secondary-source sequence has been silently promoted to accepted Layer-1 knowledge, and no synthetic or guessed stroke plan has been inserted. The poem request and composer path remain in place, but CI generation/PDF/branch-persistence steps are gated off until those three exact-glyph records are extracted from a trusted source, provenance-logged, independently checked and accepted. The replacement regression explicitly verifies the fail-closed behavior. This means the obsolete scenario directory is removed, but a valid canonical poem score has **not** yet been regenerated. The master branch remains untouched.
+
+
+### Compositional fallback for unresolved poem glyphs — 2026-12-23
+
+**Decision:** Approved as a conditional fallback, not as permission to invent strokes.
+
+If exact-glyph sequences for **疑、霜、望** remain unavailable after searching the accepted Layer-1 knowledge corpus and trustworthy external references, the knowledge/composer pipeline may attempt a compositional derivation:
+
+1. Decompose the glyph into documented, identifiable components, preserving the target script/jurisdiction (the poem request is simplified Chinese Kaishu).
+2. Establish the component arrangement and relative order using explicit structural relations and verified character-structure rules: left-to-right, top-to-bottom, enclosing/surrounding relations, and any relevant nesting/placement constraints.
+3. Expand each component only from a separately verified component stroke sequence. Apply general stroke-order precedence rules only where they are applicable and do not conflict with a more specific authoritative sequence.
+4. Compose the whole-glyph sequence from those ordered component sequences, recording the exact derivation tree, rule IDs, source references, component boundaries, and any cross-component ordering constraints.
+5. Mark the result as `rule_derived` / provisional, distinct from a directly sourced whole-character sequence. Record confidence, unresolved assumptions, and the source/standard jurisdiction. It must not be promoted to verified knowledge or treated as an authoritative transcription without a separate review/acceptance audit.
+6. If component identity, decomposition, component order, internal stroke sequence, or cross-component ordering cannot be established, preserve the unresolved portion and block a complete stroke plan. Do not fill gaps with visual guesswork, synthetic stroke types, or invented brush geometry.
+
+The distinction is important: component decomposition and left-right/top-bottom structure can constrain a sequence, but do not by themselves prove every stroke or every ordering relation. Rule-based composition is acceptable only to the extent that its inputs and applied rules are themselves grounded.
+
+Initial external research located the official GF 3002-1999 / GB 13000.1 character stroke-order standard and its related component terminology/rules. It describes component-based construction and says characters composed of already-standardized characters/components should follow their standard component sequences; it also distinguishes structural composition from stroke-order sequence. The MOE Dictionary of Chinese Character Variants provides useful structural notes for 霜 (rain component over 相), but is not by itself a complete sequence source for the simplified Mainland Kaishu target. The sources found in this pass did not establish a complete, authoritative per-character stroke sequence for all three target glyphs. Therefore this entry authorizes a provenance-tracked derivation attempt, not immediate acceptance or score regeneration.
+
+References consulted:
+- GF 3002-1999 / GB 13000.1 character stroke-order standard, published by the National Language Commission / Ministry of Education: https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020150902457900316281.pdf
+- MOE Dictionary of Chinese Character Variants, 霜 entry: https://dict.variants.moe.edu.tw/dictView.jsp?ID=49483&la=1&powerMode=2
+- MOE Dictionary of Chinese Character Variants, 疑 entry: https://dict.variants.moe.edu.tw/dictView.jsp?ID=-28663&la=1
+
+This policy applies to the Layer-1 knowledge analysis and the generic CWSR composer; it does not introduce a Li Bai-specific generator or scenario. The canonical score remains blocked until any derived glyph sequences have passed the required evidence and review gates. The master branch remains untouched.
