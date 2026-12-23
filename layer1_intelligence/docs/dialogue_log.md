@@ -124,3 +124,31 @@ After CI run 1548 reported two missing learning-curriculum files, the user asked
 - This fixes the stale test expectation identified in CI; it does not reactivate the Li Bai curriculum or assert that its exemplar claims are currently source-validated.
 - A fresh full Actions run is required before claiming CI passes.
 - `master` remains untouched.
+
+## 2026-12-23 — Keep punctuation outside character stroke-plan resolution
+
+**Record type:** General-composer text classification and regression-test design decision  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user pointed out that punctuation is not a character and asked what the recursive-composer CI error means, how it should be fixed, and what approach is recommended.
+
+### Problem
+The recursive composer regression test supplies text containing punctuation such as `！`, `，` and `？`. The current `_apply_request_stroke_plans` path treats every supplied key as a glyph/character identifier and rejects punctuation as an unknown glyph. This incorrectly routes punctuation through calligraphic character stroke-plan resolution.
+
+### Decision and recommended design
+1. **Classify text units before stroke-plan resolution.** The composer must distinguish calligraphic characters from supported non-character text units such as punctuation and separators.
+2. **Calligraphic characters** continue through the existing Layer-1 knowledge resolution or explicit human-authored Layer-2 stroke-plan path. The existing determinate-plan and evidence gates must not be weakened.
+3. **Punctuation/separators** are preserved in the original source text and in the appropriate page/line/text ordering, but do not receive character decomposition, stroke taxonomy, stroke sequence, or brush-performance plans merely because they occur in the input.
+4. **Do not silently skip arbitrary unknown symbols.** Define an explicit supported punctuation/separator classification policy. A symbol outside the supported character and non-character categories should produce a clear validation diagnostic, not be silently discarded or misclassified.
+5. **Keep the representation honest.** If the current CWSR schema supports punctuation/text tokens, use that representation. If it does not, introduce a versioned, schema-compliant non-calligraphic token representation before emitting it; do not fabricate a calligraphic character record for punctuation.
+6. **Preserve alignment and source fidelity.** Mixed text must retain exact source order and text, including punctuation, across recursive page/line composition. Stroke-plan keys should be required only for calligraphic characters for which a plan is actually required.
+
+### Example
+For input `甲！，乙？`:
+- `甲` and `乙` are sent through calligraphic knowledge/stroke-plan resolution.
+- `！`, `，` and `？` are preserved as punctuation tokens in place and do not require stroke plans.
+
+### Implementation and validation boundary
+This entry records the recommended behavior and architecture decision; it does not claim the code has yet been changed or that the regression test/CI now passes. The next implementation should inspect the active CWSR v1.2.1 schema and recursive composer data model first, then add explicit classification and focused mixed-text tests without weakening character evidence gates. Re-run the targeted recursive-composer tests and the full CI workflow afterward. `master` remains untouched.
+
