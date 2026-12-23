@@ -1,4 +1,7 @@
 """Unit tests for CWSR v1.2.1 semantic validation."""
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 import unittest
 
 from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
