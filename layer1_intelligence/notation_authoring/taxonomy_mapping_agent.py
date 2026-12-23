@@ -310,18 +310,34 @@ def select_ranked_applicable_findings(findings: list[dict[str, Any]]) -> dict[st
                 sum(item["verified_identity"] for item in ranked),
             )
         ordered = sorted(candidates, key=lambda x: rank(x), reverse=True)
-        if len(ordered) > 1 and rank(ordered[0]) == rank(ordered[1]):
+        explicit_conflict = any(
+            str(item.get("contradiction_status", "")).casefold() in {"unresolved", "conflicting"}
+            for item in ordered
+        )
+        equal_rank = len(ordered) > 1 and rank(ordered[0]) == rank(ordered[1])
+        if explicit_conflict or equal_rank:
             unresolved.append({
                 "node_id": key[0], "domain": key[1],
                 "finding_ids": [x.get("finding_id") for x in ordered],
-                "reason": "equal_source_rank_requires_conflict_review",
+                "reason": "unresolved_source_contradiction" if explicit_conflict
+                          else "equal_source_rank_requires_conflict_review",
             })
             continue
         selected.append(ordered[0])
+    selected_rankings = [{
+        "finding_id": item.get("finding_id"),
+        "node_id": item.get("node_id"),
+        "domain": item.get("domain"),
+        "source_ranking": rank_source_evidence(
+            item.get("source_refs", []), item.get("source_assessments", []),
+            domain=str(item.get("domain", "")), scope=str(item.get("scope", "")),
+        ),
+    } for item in selected]
     return {
         "selected_findings": selected,
+        "selected_evidence_rankings": selected_rankings,
         "unresolved_groups": unresolved,
-        "selection_policy": "Only reviewed/verified findings with explicitly accepted taxonomy annotations are eligible. Highest claim-specific applicable source rank wins; equal-ranked alternatives remain unresolved.",
+        "selection_policy": "Only reviewed/verified findings with explicitly accepted taxonomy annotations are eligible. Highest claim-specific applicable source rank wins; equal-ranked or explicitly conflicting alternatives remain unresolved.",
     }
 
 
