@@ -37,15 +37,20 @@ def _canonical_contracts(
         raise FileNotFoundError(f"Active CWSR v1.2.1 schema is missing: {SCHEMA_PATH}")
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     if allow_unresolved_stroke_plans:
-        # The canonical schema factors hierarchy nodes into reusable $defs.
-        character_schema = schema["$defs"]["character"]
+        # The active schema defines the nested work/page/line/character path
+        # inline (the reusable $defs.character is not the schema applied here).
+        # Keep stroke_plan legal but unconstrained in this analysis-only pass so
+        # partial candidates can be inspected. The strict composer/save gate
+        # validates the complete plan against the untouched canonical schema.
+        character_schema = (
+            schema["properties"]["work"]["properties"]["pages"]["items"]
+            ["properties"]["lines"]["items"]["properties"]["characters"]["items"]
+        )
         character_schema["required"] = [
             field for field in character_schema.get("required", [])
             if field != "stroke_plan"
         ]
-        # Draft analysis may inspect an incomplete/partial candidate plan, but
-        # that carrier is not a validated notation instance until final gating.
-        character_schema.get("properties", {}).pop("stroke_plan", None)
+        character_schema.setdefault("properties", {})["stroke_plan"] = {}
     Draft202012Validator(schema).validate(score)
     manifest = load_taxonomy_manifest()
     taxonomies = load_all_domain_taxonomies()
