@@ -20,12 +20,14 @@ try:
     from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
         build_hierarchical_analysis_plan, complete_hierarchical_analysis,
     )
+    from layer1_intelligence.notation_authoring.taxonomy_annotation_mapper import apply_explicit_taxonomy_annotations
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
     )
 except ImportError:
     from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan, complete_hierarchical_analysis
+    from taxonomy_annotation_mapper import apply_explicit_taxonomy_annotations
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
@@ -483,7 +485,18 @@ def _apply_hierarchical_findings(score: dict[str, Any], analysis: dict[str, Any]
         applied.append({"finding_id": finding_id, "node_id": finding.get("node_id"),
                         "scope": finding.get("scope"), "domain": finding.get("domain"),
                         "provenance_id": provenance_id})
-    return {"applied_count": len(applied), "applied_findings": applied}
+    provenance_by_finding = {
+        item["finding_id"]: item["provenance_id"] for item in applied
+    }
+    taxonomy_application = apply_explicit_taxonomy_annotations(
+        score, analysis.get("findings", []),
+        provenance_by_finding=provenance_by_finding,
+    )
+    return {
+        "applied_count": len(applied),
+        "applied_findings": applied,
+        "taxonomy_annotations": taxonomy_application,
+    }
 
 def compose_score(
     request: AuthoringRequest,
