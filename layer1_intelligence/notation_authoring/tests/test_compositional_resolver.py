@@ -1,6 +1,5 @@
 """Regression tests for the reusable compositional resolver."""
 from __future__ import annotations
-
 import unittest
 
 from layer1_intelligence.notation_authoring.compositional_resolver import (
@@ -32,8 +31,7 @@ def four_part_fixture():
     evidence = [
         source("decomp", "decomposition"),
         source("xy", "cross_component_order",
-               rule_family="left_to_right_top_to_bottom",
-               rule_id="generic_xy"),
+               rule_family="left_to_right_top_to_bottom"),
     ]
     return components, evidence
 
@@ -53,17 +51,43 @@ class CompositionalResolverTests(unittest.TestCase):
             {tuple(order) for order in result["candidate_orders"]},
             {("1", "2", "3", "4"), ("1", "3", "2", "4")},
         )
+        self.assertEqual(len(result["edges"]), 4)
 
     def test_extra_sourced_rule_can_resolve_unique_order(self):
         components, evidence = four_part_fixture()
         evidence.append(source(
             "column_before_row", "cross_component_order",
-            rule_id="specific_tie_break",
             precedence=[{"before": "2", "after": "3"}],
         ))
         result = self.resolve(components, evidence)
         self.assertEqual(result["resolution_status"], "unique_order")
         self.assertEqual(result["candidate_orders"], [["1", "2", "3", "4"]])
+
+    def test_two_part_layout_does_not_get_an_unsupported_default_order(self):
+        components = [
+            {"component_id": "left", "position": "left", "decomposition_evidence_refs": ["decomp"]},
+            {"component_id": "right", "position": "right", "decomposition_evidence_refs": ["decomp"]},
+        ]
+        result = self.resolve(components, [source("decomp", "decomposition")])
+        self.assertEqual(result["resolution_status"], "multiple_valid_orders")
+        self.assertEqual(
+            {tuple(order) for order in result["candidate_orders"]},
+            {("left", "right"), ("right", "left")},
+        )
+
+    def test_sourced_exception_overrides_only_named_general_rule(self):
+        components, evidence = four_part_fixture()
+        evidence.append(source(
+            "closure_exception", "exception_rule",
+            overrides_rule_ids=["horizontal_left_to_right"],
+            precedence=[{"before": "4", "after": "1"}],
+        ))
+        result = self.resolve(components, evidence)
+        self.assertEqual(result["resolution_status"], "unique_order")
+        self.assertEqual(result["candidate_orders"], [["3", "4", "1", "2"]])
+        self.assertEqual(result["overridden_general_rule_ids"], ["horizontal_left_to_right"])
+        self.assertTrue(all(edge["rule_id"] != "horizontal_left_to_right"
+                            for edge in result["edges"]))
 
     def test_unique_result_requires_audit_then_explicit_acceptance(self):
         components, evidence = four_part_fixture()
@@ -106,15 +130,38 @@ class CompositionalResolverTests(unittest.TestCase):
             [evidence],
         )["errors"])
 
-    def test_special_exception_is_an_explicit_sourced_edge(self):
+    def test_special_exception_without_override_remains_a_visible_conflict(self):
         components, evidence = four_part_fixture()
         evidence.append(source(
-            "enclosure", "exception_rule", rule_id="enclosure_closure",
+            "enclosure", "exception_rule",
             precedence=[{"before": "4", "after": "1"}],
         ))
         result = self.resolve(components, evidence)
         self.assertEqual(result["resolution_status"], "conflict_cycle")
-        self.assertTrue(any(edge["rule_id"] == "enclosure_closure" for edge in result["edges"]))
+        self.assertTrue(any(edge["rule_id"] == "enclosure" for edge in result["edges"]))
+
+    def test_component_internal_sequence_requires_its_own_evidence(self):
+        components, evidence = four_part_fixture()
+        components[0]["internal_stroke_sequence"] = ["s1", "s2"]
+        components[0]["internal_order_evidence_refs"] = ["internal"]
+        evidence.append(source("internal", "internal_stroke_order"))
+        result = self.resolve(components, evidence)
+        first = next(x for x in result["internal_sequences"] if x["component_id"] == "1")
+        self.assertEqual(first["status"], "source_verified")
+        self.assertEqual(first["stroke_ids"], ["s1", "s2"])
+
+    def test_internal_sequence_without_evidence_is_not_accepted(self):
+        components, evidence = four_part_fixture()
+        components[0]["internal_stroke_sequence"] = ["s1", "s2"]
+        result = self.resolve(components, evidence)
+        self.assertTrue(any("internal sequence has no evidence" in x for x in result["errors"]))
+
+    def test_wrong_claim_type_cannot_support_internal_sequence(self):
+        components, evidence = four_part_fixture()
+        components[0]["internal_stroke_sequence"] = ["s1", "s2"]
+        components[0]["internal_order_evidence_refs"] = ["decomp"]
+        result = self.resolve(components, evidence)
+        self.assertTrue(any("expected internal_stroke_order" in x for x in result["errors"]))
 
     def test_cycles_are_detected(self):
         components, evidence = four_part_fixture()
@@ -152,12 +199,6 @@ class CompositionalResolverTests(unittest.TestCase):
                                    reviewer="agent-a", decision="reject")
         with self.assertRaisesRegex(ValueError, "approved audit"):
             accept_resolution(audited, accepted_by="agent-b", rationale="Rejected.")
-
-    def test_component_internal_sequence_is_not_invented(self):
-        components, evidence = four_part_fixture()
-        result = self.resolve(components, evidence)
-        self.assertNotIn("internal_stroke_sequence", result)
-        self.assertEqual(result["epistemic_status"], "rule_derived")
 
 
 if __name__ == "__main__":
