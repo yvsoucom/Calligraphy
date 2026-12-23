@@ -97,7 +97,15 @@ class TaxonomyMappingAgentTests(unittest.TestCase):
 
     def test_performance_requires_typed_expression(self):
         finding = {"finding_id": "f2", "domain": "PERFORMANCE", "scope": "character",
-                   "claim": "Brush gesture", "source_refs": ["src:2"]}
+                   "claim": "Brush gesture", "source_refs": ["src:2"],
+                   "source_assessments": [{
+                       "source_id": "src:2", "category": "recognized_expert",
+                       "trust_level": "high", "authority_scope": "calligraphy performance brush gesture",
+                       "rationale": "Expert source addresses brush gesture.",
+                       "verification_basis": "Verified author identity and expertise.",
+                       "independence_group": "expert-a", "verified_identity": True,
+                       "registry_status": "verified",
+                   }]}
         def agent(packet):
             return {"assessments": [{
                 "concept_id": "cwsr.performance.character.performance.brush_gesture",
