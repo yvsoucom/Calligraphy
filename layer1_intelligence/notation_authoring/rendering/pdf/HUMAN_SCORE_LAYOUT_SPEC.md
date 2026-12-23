@@ -225,7 +225,7 @@ The actual glyphs and their semantics must be reviewed and fixed in a dedicated 
 
 ## 10. Initial registry and renderer implementation (2026-12-22)
 
-The initial registry is maintained at `layer2_notation/notation_system/taxonomy/symbols.json`, version **0.4.0** (draft for review), with 59 stable semantic IDs. Each entry now includes an example and rendering hint in addition to glyph, category, bilingual meaning and scope. Glyph collisions in the initial set were removed so each registered semantic ID has a distinct glyph in this registry version.
+The historical standalone registry v0.4.0 (59 entries) is archived at `layer2_notation/notation_system/taxonomy/legacy/cwsr-symbol-registry-v0.4.0.json` and is used only by pre-v1.2.1 compatibility rendering. Current v1.2.1 glyph metadata is embedded optionally in the relevant WORK/RHYTHM/PERFORMANCE concept records. Each entry now includes an example and rendering hint in addition to glyph, category, bilingual meaning and scope. Glyph collisions in the initial set were removed so each registered semantic ID has a distinct glyph in this registry version.
 
 The PDF renderer now:
 - Loads the registry as a required input and uses semantic IDs as the lookup key.
