@@ -749,7 +749,7 @@ def compose_score(
     allow_proposed: bool = True,
     knowledge_root: Path | None = None,
     research_agent: Any = None,
-    use_web_research: bool = False,
+    use_web_research: bool = True,
     research_read_limit: int = 5,
     taxonomy_mapping_agent: Any = None,
     external_character_evidence: list[dict[str, Any]] | None = None,
@@ -1270,11 +1270,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     request = load_text_request(args.request) if args.request.suffix.lower() == ".txt" else load_request(args.request)
     research_agent = None
-    use_agent_web = args.web_search or bool(os.environ.get("BRAVE_SEARCH_API_KEY"))
+    # Web is the final fallback for unresolved character gaps. The research agent's
+    # provider order is local catalogue first, then public web; without credentials
+    # the failure is retained in the coverage report for human correction.
+    use_agent_web = not args.no_agent_research
     if not args.no_agent_research:
         # The implemented Layer-1 research agent is invoked only for exact-glyph
-        # knowledge gaps. Web search is used when explicitly requested or when
-        # a provider credential is already configured in the runtime.
+        # knowledge gaps. It tries local catalogue sources first and public web
+        # research only if local retrieval yields no readable source material.
         from layer1_intelligence.notation_system_develop.notation_system_agent import (
             NotationSystemAgent,
         )
