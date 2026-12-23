@@ -1,7 +1,6 @@
-# Yan Zhenqing Regular-Script Learning Corpus
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
 
-Copyright (c) 2025-2026 Lican Huang  
-Licensed under the MIT License. See the project-root LICENSE.
+# Yan Zhenqing Regular-Script Learning Corpus
 
 ## Purpose
 
