@@ -14,11 +14,53 @@ from layer1_intelligence.notation_authoring.general_cwsr_composer import (
 )
 from layer1_intelligence.notation_authoring.character_knowledge_resolver import (
     _analyze_component_order_record,
+    _validate_sequence,
     run_notation_agent_for_character_gaps,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
 KNOWLEDGE_ROOT = ROOT / "layer1_intelligence" / "knowledge"
+
+
+class SequencePromotionPolicyTests(unittest.TestCase):
+    def test_unreviewed_candidate_sequence_cannot_be_promoted(self):
+        record = {
+            "stroke_count": 2,
+            "sequence_codes": [1, 2],
+            "primary_feature_sequence": ["heng", "shu"],
+            "primary_feature_names_zh": ["横", "竖"],
+            "sequence_status": "candidate_pending_official_source_crosscheck",
+            "full_stroke_subtype_status": "pending_subtype_mapping",
+            "source_id": "candidate-source",
+            "source_locator": "candidate record",
+        }
+        taxonomy = {
+            "work_stroke_family_checks": {
+                "heng": {"exists": True, "stroke_scope": True},
+                "shu": {"exists": True, "stroke_scope": True},
+            }
+        }
+        errors = _validate_sequence(record, taxonomy)
+        self.assertTrue(any("sequence_status" in error for error in errors))
+
+    def test_reviewed_primary_feature_transcription_remains_eligible(self):
+        record = {
+            "stroke_count": 2,
+            "sequence_codes": [1, 2],
+            "primary_feature_sequence": ["heng", "shu"],
+            "primary_feature_names_zh": ["横", "竖"],
+            "sequence_status": "primary_feature_transcribed",
+            "full_stroke_subtype_status": "pending_subtype_mapping",
+            "source_id": "moe_gf0023_2020",
+            "source_locator": "GF 0023-2020, test row",
+        }
+        taxonomy = {
+            "work_stroke_family_checks": {
+                "heng": {"exists": True, "stroke_scope": True},
+                "shu": {"exists": True, "stroke_scope": True},
+            }
+        }
+        self.assertEqual([], _validate_sequence(record, taxonomy))
 
 
 class ComponentOrderFallbackTests(unittest.TestCase):
