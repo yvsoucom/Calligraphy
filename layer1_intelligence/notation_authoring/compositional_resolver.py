@@ -142,7 +142,7 @@ def build_precedence_graph(
         if ref not in applicable:
             reasons = rejected_by_id.get(ref)
             if reasons:
-                errors.extend(f"decomposition evidence {ref!r}: {reason}" for reason in reasons)
+                errors.extend(reasons)
             else:
                 errors.append(f"decomposition evidence {ref!r} is absent")
         elif applicable[ref]["claim_type"] != "decomposition":
