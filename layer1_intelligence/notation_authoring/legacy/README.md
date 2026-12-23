@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Legacy notation-authoring utilities
 
 These modules and example-specific artifacts are retained for historical reproducibility and inspection. They are not active authoring interfaces or authoritative calligraphy references. The active score contract is CWSR v1.2.1.
