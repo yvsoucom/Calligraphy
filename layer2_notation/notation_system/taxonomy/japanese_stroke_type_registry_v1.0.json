@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0.0",
-  "registry_id": "japanese_stroke_type_registry",
+  "schema_version": "1.1.0",
+  "registry_id": "japanese_stroke_terminology_and_specificity_registry",
   "language": "Japanese",
   "scripts_in_scope": [
     "Kanji",
@@ -12,12 +12,12 @@
     "Hanja",
     "Chinese calligraphic script profiles"
   ],
-  "status": "initial_reference_catalogue_pending_japanese_practitioner_and_exemplar_review",
+  "status": "localized_terminology_catalogue_no_independent_japanese_stroke_identities_yet",
   "scope": {
-    "purpose": "A Japanese-scoped reference vocabulary for conventional written-stroke (点画) categories across Kanji and Kana.",
-    "coverage_claim": "Initial eight-category educational reference inventory, not an exhaustive inventory of all Japanese handwriting or calligraphic stroke variants.",
+    "purpose": "Record Japanese educational terminology and identify only distinctions that may warrant Japanese-specific stroke concepts after crosswalk review; do not duplicate shared Han stroke identities.",
+    "coverage_claim": "No independent Japanese-only canonical stroke-type identities are asserted in this revision. The Japanese curriculum terms are retained as localized descriptors/crosswalk candidates.",
     "source_basis": "Japanese Ministry of Education curriculum guidance defines 点画 with examples including 横画, 縦画, 左払い, 右払い, 折れ, 曲がり, そり and 点, and states that instruction also applies to lines composing Kana.",
-    "separation": "Stroke category, terminal behavior, character-specific stroke order, written allograph and calligraphic brush execution are separate claims.",
+    "separation": "Localized label is not automatically a distinct stroke identity. Kanji stroke identities use the shared Han stroke vocabulary where applicable; Kana stroke sequences are recorded per grapheme without assuming Han decomposition.",
     "terminal_behaviors": [
       "とめ",
       "はね",
@@ -25,147 +25,38 @@
     ],
     "kana_policy": "The shared category vocabulary may be used to annotate Kana only where the category is applicable to the actual grapheme exemplar; do not impose Han decomposition semantics on Kana."
   },
-  "stroke_types": [
-    {
-      "id": "JPN.STROKE.TEN",
-      "name_ja": "点",
-      "name_en": "dot",
-      "definition": "A compact point-like written stroke category.",
-      "kind": "dot",
-      "language_scope": "Japanese",
-      "script_scope": [
-        "Kanji",
-        "Kana"
-      ],
-      "evidence": "JPN_MEXT_2017_CURRICULUM",
-      "status": "catalogued_pending_exemplar_and_practitioner_review"
-    },
-    {
-      "id": "JPN.STROKE.YOKOKAKU",
-      "name_ja": "横画",
-      "name_en": "horizontal",
-      "definition": "A stroke whose principal direction proceeds horizontally.",
-      "kind": "horizontal",
-      "language_scope": "Japanese",
-      "script_scope": [
-        "Kanji",
-        "Kana"
-      ],
-      "evidence": "JPN_MEXT_2017_CURRICULUM",
-      "status": "catalogued_pending_exemplar_and_practitioner_review"
-    },
-    {
-      "id": "JPN.STROKE.TATEKAKU",
-      "name_ja": "縦画",
-      "name_en": "vertical",
-      "definition": "A stroke whose principal direction proceeds vertically.",
-      "kind": "vertical",
-      "language_scope": "Japanese",
-      "script_scope": [
-        "Kanji",
-        "Kana"
-      ],
-      "evidence": "JPN_MEXT_2017_CURRICULUM",
-      "status": "catalogued_pending_exemplar_and_practitioner_review"
-    },
-    {
-      "id": "JPN.STROKE.HIDARIHARAI",
-      "name_ja": "左払い",
-      "name_en": "left-falling",
-      "definition": "A stroke that falls or sweeps toward the left/lower-left.",
-      "kind": "diagonal",
-      "language_scope": "Japanese",
-      "script_scope": [
-        "Kanji",
-        "Kana"
-      ],
-      "evidence": "JPN_MEXT_2017_CURRICULUM",
-      "status": "catalogued_pending_exemplar_and_practitioner_review"
-    },
-    {
-      "id": "JPN.STROKE.MIGIHARAI",
-      "name_ja": "右払い",
-      "name_en": "right-falling",
-      "definition": "A stroke that sweeps toward the right/lower-right.",
-      "kind": "diagonal",
-      "language_scope": "Japanese",
-      "script_scope": [
-        "Kanji",
-        "Kana"
-      ],
-      "evidence": "JPN_MEXT_2017_CURRICULUM",
-      "status": "catalogued_pending_exemplar_and_practitioner_review"
-    },
-    {
-      "id": "JPN.STROKE.ORE",
-      "name_ja": "折れ",
-      "name_en": "angular-turn",
-      "definition": "A stroke that changes direction with an angular or stopped turn.",
-      "kind": "compound",
-      "language_scope": "Japanese",
-      "script_scope": [
-        "Kanji",
-        "Kana"
-      ],
-      "evidence": "JPN_MEXT_2017_CURRICULUM",
-      "status": "catalogued_pending_exemplar_and_practitioner_review"
-    },
-    {
-      "id": "JPN.STROKE.MAGARI",
-      "name_ja": "曲がり",
-      "name_en": "curve",
-      "definition": "A stroke that changes direction continuously without an angular stop.",
-      "kind": "compound",
-      "language_scope": "Japanese",
-      "script_scope": [
-        "Kanji",
-        "Kana"
-      ],
-      "evidence": "JPN_MEXT_2017_CURRICULUM",
-      "status": "catalogued_pending_exemplar_and_practitioner_review"
-    },
-    {
-      "id": "JPN.STROKE.SORI",
-      "name_ja": "そり",
-      "name_en": "bowed-curve",
-      "definition": "A curved or bowed stroke form distinguished in Japanese writing instruction.",
-      "kind": "compound",
-      "language_scope": "Japanese",
-      "script_scope": [
-        "Kanji",
-        "Kana"
-      ],
-      "evidence": "JPN_MEXT_2017_CURRICULUM",
-      "status": "catalogued_pending_exemplar_and_practitioner_review"
-    }
-  ],
+  "stroke_types": [],
   "terminal_behaviors": [
     {
       "id": "JPN.TERMINAL.TOME",
       "name_ja": "とめ",
       "name_en": "stop",
       "definition": "A terminal behavior in which the writing instrument stops without a flick or sweeping release.",
-      "status": "catalogued_as_terminal_behavior_not_stroke_identity"
+      "status": "localized_terminal_behavior_not_independent_stroke_identity",
+      "note": "Record as a terminal/realization attribute on an applicable shared stroke concept or a specific Japanese grapheme occurrence."
     },
     {
       "id": "JPN.TERMINAL.HANE",
       "name_ja": "はね",
       "name_en": "flick/hook",
       "definition": "A terminal behavior in which the stroke ends with a flicking or hooked release.",
-      "status": "catalogued_as_terminal_behavior_not_stroke_identity"
+      "status": "localized_terminal_behavior_not_independent_stroke_identity",
+      "note": "Record as a terminal/realization attribute on an applicable shared stroke concept or a specific Japanese grapheme occurrence."
     },
     {
       "id": "JPN.TERMINAL.HARAI",
       "name_ja": "はらい",
       "name_en": "sweeping release",
       "definition": "A terminal behavior in which the stroke tapers or sweeps away.",
-      "status": "catalogued_as_terminal_behavior_not_stroke_identity"
+      "status": "localized_terminal_behavior_not_independent_stroke_identity",
+      "note": "Record as a terminal/realization attribute on an applicable shared stroke concept or a specific Japanese grapheme occurrence."
     }
   ],
   "evidence_policy": {
     "unknown_policy": "Use unknown/unverified where a source does not establish the category for the specific script, grapheme, period or exemplar.",
     "stroke_order_policy": "Do not infer stroke order from the category inventory; record order per character/grapheme instance with applicable evidence.",
-    "brush_policy": "This registry does not define brush trajectory, pressure, speed, ink behavior or a particular calligrapher's execution."
+    "brush_policy": "This registry does not define brush trajectory, pressure, speed, ink behavior or a particular calligrapher's execution.",
+    "jp_unique_identity_gate": "Create a Japanese-specific canonical stroke ID only when comparative evidence demonstrates a semantic or structural distinction not represented by the shared Han vocabulary; record exemplar, source, script and period."
   },
   "sources": [
     {
@@ -186,8 +77,116 @@
     }
   ],
   "cautions": [
-    "Do not merge Japanese stroke identities with Chinese stroke IDs merely because labels or shapes appear similar.",
-    "Kana graphemes are not Han components; annotate their actual stroke sequences and forms independently.",
-    "The eight categories are a reference vocabulary, not a claim that every Japanese stroke can be uniquely classified without context."
+    "This file intentionally defines zero new canonical Japanese-only stroke-type IDs at present.",
+    "Japanese Kanji uses Han characters; shared Han stroke identities should be referenced through a reviewed crosswalk rather than duplicated.",
+    "The curriculum labels 折れ, 曲がり and そり are retained as localized descriptors; do not promote them to independent identities until their semantic difference from shared compound/curve concepts is evidenced.",
+    "Kana are not Han characters. Their stroke sequences and allographs are recorded at grapheme-occurrence level; shared geometric primitives may be reused without importing Han decomposition.",
+    "Hentaigana and historical calligraphic variants require separate period- and exemplar-specific evidence."
+  ],
+  "shared_han_concept_links": [
+    {
+      "localized_term": "点",
+      "candidate_shared_concept_id": "KAI.STROKE.DIAN",
+      "relation": "same broad dot family; verify form-specific realization",
+      "status": "candidate_crosswalk"
+    },
+    {
+      "localized_term": "横画",
+      "candidate_shared_concept_id": "KAI.STROKE.HENG",
+      "relation": "same broad horizontal family",
+      "status": "candidate_crosswalk"
+    },
+    {
+      "localized_term": "縦画",
+      "candidate_shared_concept_id": "KAI.STROKE.SHU",
+      "relation": "same broad vertical family",
+      "status": "candidate_crosswalk"
+    },
+    {
+      "localized_term": "左払い",
+      "candidate_shared_concept_id": "KAI.STROKE.PIE",
+      "relation": "broad left-falling correspondence; verify Japanese/Kanji realization",
+      "status": "candidate_crosswalk"
+    },
+    {
+      "localized_term": "右払い",
+      "candidate_shared_concept_id": "KAI.STROKE.NA",
+      "relation": "broad right-falling correspondence; verify Japanese/Kanji realization",
+      "status": "candidate_crosswalk"
+    }
+  ],
+  "localized_terms": [
+    {
+      "term": "点",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_label_shared_concept_candidate"
+    },
+    {
+      "term": "横画",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_label_shared_concept_candidate"
+    },
+    {
+      "term": "縦画",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_label_shared_concept_candidate"
+    },
+    {
+      "term": "左払い",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_label_shared_concept_candidate"
+    },
+    {
+      "term": "右払い",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_label_shared_concept_candidate"
+    },
+    {
+      "term": "折れ",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_label_requires_compound_crosswalk"
+    },
+    {
+      "term": "曲がり",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_label_requires_curve_crosswalk"
+    },
+    {
+      "term": "そり",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "potential_japanese_specific_descriptor_pending_comparative_evidence"
+    }
   ]
 }
