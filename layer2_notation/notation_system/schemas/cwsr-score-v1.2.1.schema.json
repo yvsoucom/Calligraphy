@@ -581,7 +581,8 @@
       "required": [
         "character_id",
         "character_index",
-        "glyph"
+        "glyph",
+        "stroke_plan"
       ],
       "properties": {
         "character_id": {
@@ -619,16 +620,12 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
+        "plan_status",
         "strokes"
       ],
       "properties": {
         "plan_status": {
-          "enum": [
-            "complete",
-            "partial",
-            "provisional",
-            "unknown"
-          ]
+          "const": "complete"
         },
         "source_refs": {
           "$ref": "#/$defs/stringArray"
@@ -637,6 +634,47 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/stroke"
+          },
+          "minItems": 1
+        },
+        "detail_level": {
+          "enum": [
+            "primary_feature",
+            "full_stroke_type"
+          ]
+        },
+        "authoring": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "origin"
+          ],
+          "properties": {
+            "origin": {
+              "enum": [
+                "source_derived",
+                "human_authored",
+                "human_edited"
+              ]
+            },
+            "author": {
+              "type": "string",
+              "minLength": 1
+            },
+            "calligrapher": {
+              "type": "string",
+              "minLength": 1
+            },
+            "revision": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rationale": {
+              "type": "string"
+            },
+            "supersedes_source_refs": {
+              "$ref": "#/$defs/stringArray"
+            }
           }
         }
       }
@@ -646,7 +684,10 @@
       "additionalProperties": false,
       "required": [
         "stroke_id",
-        "stroke_index"
+        "stroke_index",
+        "stroke_type_concept_id",
+        "rhythm",
+        "performance"
       ],
       "properties": {
         "stroke_id": {
