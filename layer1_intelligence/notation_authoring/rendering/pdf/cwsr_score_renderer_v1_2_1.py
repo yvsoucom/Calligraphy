@@ -177,7 +177,7 @@ def _stroke_table_rows(score_data: dict[str, Any]) -> list[dict[str, Any]]:
                         evidence_parts.append("Stroke: " + stroke_sources)
                     if plan.get("detail_level"):
                         evidence_parts.append("Detail: " + str(plan["detail_level"]))
-                    authoring = _obj(plan.get("authoring))
+                    authoring = _obj(plan.get("authoring"))
                     origin = authoring.get("origin")
                     if origin in ("human_authored", "human_edited"):
                         details = {key: authoring.get(key) for key in
