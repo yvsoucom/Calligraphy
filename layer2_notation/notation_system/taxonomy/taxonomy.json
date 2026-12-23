@@ -806,7 +806,7 @@
   },
   "symbol_registry": {
     "path": "legacy/cwsr-symbol-registry-v0.4.0.json",
-    "version": "0.2.0",
-    "status": "PROVISIONAL"
+    "version": "0.4.0",
+    "status": "LEGACY_COMPATIBILITY"
   }
 }
