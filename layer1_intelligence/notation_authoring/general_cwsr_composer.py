@@ -12,6 +12,7 @@ import os
 import re
 import textwrap
 from dataclasses import dataclass, field
+from copy import deepcopy
 from pathlib import Path
 from typing import Any, Iterable
 from jsonschema import Draft202012Validator
@@ -98,6 +99,8 @@ class AuthoringRequest:
     line_rhythm_relations: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
     source_refs: list[str] = field(default_factory=list)
     knowledge_roots: list[str] = field(default_factory=list)
+    # Layer-2 instance-specific plans keyed by character_id or glyph.
+    stroke_plans: dict[str, dict[str, Any]] = field(default_factory=dict)
 
 
 def _slug(value: str) -> str:
@@ -428,6 +431,153 @@ def _validate_request(request: AuthoringRequest) -> None:
 
 
 
+def apply_human_stroke_plan(
+    score: dict[str, Any],
+    character_id: str,
+    stroke_plan: dict[str, Any],
+    *,
+    author: str,
+    calligrapher: str | None = None,
+    revision: str = "1",
+    rationale: str | None = None,
+) -> dict[str, Any]:
+    """Apply a human-authored/edited stroke sequence to one Layer-2 occurrence."""
+    if not isinstance(author, str) or not author.strip():
+        raise ValueError("Human stroke-plan author must be explicitly identified")
+    if not isinstance(stroke_plan, dict) or stroke_plan.get("plan_status") != "complete":
+        raise ValueError("Human stroke plan must declare plan_status='complete'")
+    strokes = stroke_plan.get("strokes")
+    if not isinstance(strokes, list) or not strokes:
+        raise ValueError("Human stroke plan requires a non-empty determinate stroke sequence")
+    characters = [
+        character
+        for page in score.get("work", {}).get("pages", [])
+        for line in page.get("lines", [])
+        for character in line.get("characters", [])
+    ]
+    character = next((item for item in characters if item.get("character_id") == character_id), None)
+    if character is None:
+        raise ValueError(f"Unknown character occurrence {character_id!r}")
+    previous = character.get("stroke_plan")
+    plan = deepcopy(stroke_plan)
+    normalized = []
+    for index, item in enumerate(plan["strokes"], start=1):
+        if not isinstance(item, dict):
+            raise ValueError(f"Stroke {index} must be an object")
+        if item.get("stroke_index", index) != index:
+            raise ValueError(f"Stroke sequence must use contiguous stroke_index values; expected {index}")
+        if not isinstance(item.get("stroke_type_concept_id"), str) or not item.get("stroke_type_concept_id"):
+            raise ValueError(f"Stroke {index} requires a canonical WORK stroke_type_concept_id")
+        if not isinstance(item.get("rhythm"), dict) or not isinstance(item.get("performance"), dict):
+            raise ValueError(f"Stroke {index} requires explicit RHYTHM and PERFORMANCE objects")
+        item["stroke_index"] = index
+        original_id = item.get("stroke_id")
+        item["stroke_id"] = f"{character_id}-stroke-{index}"
+        if original_id and original_id != item["stroke_id"]:
+            item.setdefault("information", {}).setdefault("attributes", {})["template_stroke_id"] = original_id
+        item.setdefault("information", {})["epistemic_status"] = "authored"
+        normalized.append(item)
+    plan["strokes"] = normalized
+    plan["plan_status"] = "complete"
+    authoring = {
+        "origin": "human_edited" if isinstance(previous, dict) else "human_authored",
+        "author": author.strip(),
+        "revision": str(revision),
+    }
+    if calligrapher:
+        authoring["calligrapher"] = calligrapher
+    if rationale:
+        authoring["rationale"] = rationale
+    if isinstance(previous, dict) and previous.get("source_refs"):
+        authoring["supersedes_source_refs"] = list(previous["source_refs"])
+    plan["authoring"] = authoring
+    provenance_id = "prov-human-stroke-plan-" + re.sub(r"[^a-zA-Z0-9_-]+", "-", character_id).strip("-")
+    provenance = score.setdefault("provenance", [])
+    if not any(item.get("provenance_id") == provenance_id for item in provenance if isinstance(item, dict)):
+        provenance.append({
+            "provenance_id": provenance_id,
+            "epistemic_status": "authored",
+            "source": author.strip(),
+            "description": f"Human-authored Layer-2 stroke plan for {character.get('glyph', '')}; revision {revision}.",
+        })
+    for item in plan["strokes"]:
+        refs = item.setdefault("information", {}).setdefault("provenance_refs", [])
+        if provenance_id not in refs:
+            refs.append(provenance_id)
+    character["stroke_plan"] = plan
+    return score
+
+
+def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_proposed: bool = True) -> Path:
+    """Persist a Layer-2 score only after schema and semantic validation."""
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    schema_errors = list(Draft202012Validator(schema).iter_errors(score))
+    if schema_errors:
+        details = [f"{list(error.absolute_path)}: {error.message}" for error in schema_errors]
+        raise ValueError("Cannot save invalid CWSR score instance: " + "; ".join(details))
+    semantic_errors = validate_score(score, allow_proposed=allow_proposed)
+    if semantic_errors:
+        raise ValueError("Cannot save semantically invalid CWSR score instance: " + "; ".join(semantic_errors))
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    return output_path
+
+
+def _apply_request_stroke_plans(score: dict[str, Any], request: AuthoringRequest) -> None:
+    known_keys = set()
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                character_id, glyph = character.get("character_id"), character.get("glyph")
+                plan = request.stroke_plans.get(character_id)
+                key = character_id if plan is not None else glyph
+                if plan is None:
+                    plan = request.stroke_plans.get(glyph)
+                if plan is None:
+                    continue
+                known_keys.add(key)
+                authoring = plan.get("authoring", {}) if isinstance(plan, dict) else {}
+                author = authoring.get("author") or request.creator
+                if not author:
+                    raise ValueError(f"Human stroke plan for {character_id} requires authoring.author or request.creator")
+                apply_human_stroke_plan(
+                    score, character_id, plan, author=author,
+                    calligrapher=authoring.get("calligrapher"),
+                    revision=authoring.get("revision", "1"),
+                    rationale=authoring.get("rationale"),
+                )
+    unknown = set(request.stroke_plans) - known_keys
+    if unknown:
+        raise ValueError(f"stroke_plans contains unknown glyph/character_id keys: {sorted(unknown)}")
+
+
+def _require_determinate_stroke_plans(score: dict[str, Any]) -> None:
+    unresolved = []
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                plan = character.get("stroke_plan")
+                strokes = plan.get("strokes") if isinstance(plan, dict) else None
+                if not isinstance(strokes, list) or not strokes or plan.get("plan_status") != "complete":
+                    unresolved.append(f"{character.get('character_id')} ({character.get('glyph')})")
+                    continue
+                for index, stroke in enumerate(strokes, start=1):
+                    if (stroke.get("stroke_index") != index
+                            or not stroke.get("stroke_type_concept_id")
+                            or not isinstance(stroke.get("rhythm"), dict)
+                            or not isinstance(stroke.get("performance"), dict)):
+                        unresolved.append(f"{character.get('character_id')} ({character.get('glyph')}): stroke {index}")
+                        break
+    if unresolved:
+        raise ValueError(
+            "Cannot generate a CWSR notation instance: determinate stroke type and sequence "
+            "with WORK, RHYTHM, and PERFORMANCE carriers are required. Resolve through reviewed "
+            "Layer-1 knowledge or an explicit human-authored Layer-2 stroke plan. Unresolved: "
+            + ", ".join(unresolved)
+        )
+
+
 def _apply_hierarchical_findings(score: dict[str, Any], analysis: dict[str, Any]) -> dict[str, Any]:
     """Attach reviewed findings and provenance to their exact CWSR hierarchy nodes."""
     nodes: dict[str, dict[str, Any]] = {}
@@ -590,12 +740,14 @@ def compose_score(
         knowledge_root=effective_knowledge_root,
         repo_root=REPO_ROOT,
     )
+    _apply_request_stroke_plans(score, request)
+    _require_determinate_stroke_plans(score)
     coverage = retrieve_knowledge(request, knowledge_root)
     coverage["character_knowledge"] = character_knowledge
     recursive_traversal = _trace_score_hierarchy(score["work"])
     coverage["recursive_composition"] = {
         "strategy": "depth_first_recursive",
-        "canonical_hierarchy": ["whole_work", "page", "line", "character", "optional_stroke"],
+        "canonical_hierarchy": ["whole_work", "page", "line", "character", "stroke"],
         "page_line_counts": [len(page.get("lines", [])) for page in pages],
         "node_events": recursive_traversal,
         "node_count": sum(event["event"] == "enter" for event in recursive_traversal),
@@ -679,15 +831,18 @@ def compose_score(
         "scenario": request.scenario,
         "style": request.style,
         "exemplar": request.exemplar,
-        "score_level": "partial_stroke" if stroke_plan_count else "character",
+        "score_level": "stroke",
         "stroke_plans_composed": stroke_plan_count,
+        "stroke_instances_composed": sum(
+            len(character["stroke_plan"]["strokes"])
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+        ),
         "reason": (
-            "Only exact, internally consistent source-backed primary-feature sequences were "
-            "authored as partial stroke plans. Detailed stroke subtypes and character component "
-            "decomposition remain unresolved unless separately supported and reviewed."
-            if stroke_plan_count else
-            "No exact, taxonomy-compatible character stroke sequence was available. "
-            "The character hierarchy is retained and unresolved details remain explicit."
+            "Every character occurrence has a determinate ordered stroke plan. Source-derived "
+            "primary-feature plans may still disclose unresolved subordinate subtype detail; "
+            "human-authored or human-edited plans remain instance-specific and provenance-backed."
         ),
     })
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
