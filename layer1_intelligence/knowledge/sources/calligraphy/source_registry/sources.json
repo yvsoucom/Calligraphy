@@ -248,6 +248,27 @@
       "limitations": "The image is a 20th-century rubbing, not the original stele or an autograph sheet. Historical transmission/authenticity is debated. The object page is not the transcription source used for this excerpt.",
       "accessed_date": "2026-12-23",
       "review_status": "institutional_object_page_inspected"
+    },
+    {
+      "id": "hanzi_writer_data_make_me_a_hanzi_arphic",
+      "title": "Hanzi Writer Data (v2.0.1), derived from Make Me a Hanzi",
+      "publisher": "chanind/hanzi-writer-data; upstream attribution to Make Me a Hanzi and Arphic Technology",
+      "url": "https://github.com/chanind/hanzi-writer-data",
+      "version": "2.0.1",
+      "license": "Arphic Public License (APL), as stated by upstream README and package metadata; accompanying license copy at layer1_intelligence/knowledge/sources/calligraphy/licenses/ARPHICPL.TXT",
+      "supports": [
+        "Exact Unicode glyph records with ordered vector stroke paths and median centerlines",
+        "Stroke segmentation and sequence order for records present in the dataset",
+        "Reproducible source geometry for standard glyph-form fallback"
+      ],
+      "limitations": "Font-derived standard glyph geometry, not a calligrapher-specific exemplar, historical brush sequence, pedagogical Chinese stroke-name taxonomy, pressure, speed, brush angle or physical brush-tip trajectory. Stroke path order is directly sourced; stroke family labels are not supplied by this dataset.",
+      "lineage": "Make Me a Hanzi; extracted from Arphic Technology fonts, as stated by upstream README.",
+      "data_files": [
+        "layer1_intelligence/knowledge/sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json"
+      ],
+      "access_terms": "Use the upstream dataset and its declared APL terms; do not copy HanziStroke site content or automate extraction from HanziStroke.",
+      "accessed_date": "2026-12-23",
+      "review_status": "source_records_retrieved_and_sequence_counts_checked"
     }
   ],
   "accessed_date": "2026-12-23",
