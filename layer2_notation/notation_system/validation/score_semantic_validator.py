@@ -210,8 +210,32 @@ def validate_score(
                 if isinstance(char, dict):
                     process_scope(char, "character", f"{path}.characters[{i}]")
         elif kind == "character":
-            plan = node.get("stroke_plan", {})
-            for i, stroke in enumerate(plan.get("strokes", []) if isinstance(plan, dict) else []):
+            plan = node.get("stroke_plan")
+            if not isinstance(plan, dict):
+                errors.append(f"{path}.stroke_plan: determinate stroke plan is required")
+                plan = {}
+            if plan.get("plan_status") != "complete":
+                errors.append(f"{path}.stroke_plan.plan_status: must be complete before instance generation")
+            strokes = plan.get("strokes", [])
+            if not isinstance(strokes, list) or not strokes:
+                errors.append(f"{path}.stroke_plan.strokes: a non-empty determinate sequence is required")
+                strokes = []
+            authoring = plan.get("authoring", {})
+            if isinstance(authoring, dict) and authoring.get("origin") in {"human_authored", "human_edited"} and not authoring.get("author"):
+                errors.append(f"{path}.stroke_plan.authoring.author: required for human-authored plans")
+            for i, stroke in enumerate(strokes):
+                if not isinstance(stroke, dict):
+                    errors.append(f"{path}.stroke_plan.strokes[{i}]: must be an object")
+                    continue
+                expected_index = i + 1
+                if stroke.get("stroke_index") != expected_index:
+                    errors.append(f"{path}.stroke_plan.strokes[{i}].stroke_index: expected {expected_index} to preserve the explicit stroke sequence")
+                if not isinstance(stroke.get("stroke_type_concept_id"), str) or not stroke.get("stroke_type_concept_id"):
+                    errors.append(f"{path}.stroke_plan.strokes[{i}].stroke_type_concept_id: determinate WORK stroke type is required")
+                if not isinstance(stroke.get("rhythm"), dict):
+                    errors.append(f"{path}.stroke_plan.strokes[{i}].rhythm: explicit RHYTHM carrier is required")
+                if not isinstance(stroke.get("performance"), dict):
+                    errors.append(f"{path}.stroke_plan.strokes[{i}].performance: explicit PERFORMANCE carrier is required")
                 if isinstance(stroke, dict):
                     process_scope(stroke, "stroke", f"{path}.stroke_plan.strokes[{i}]")
                     stroke_type = stroke.get("stroke_type_concept_id")
