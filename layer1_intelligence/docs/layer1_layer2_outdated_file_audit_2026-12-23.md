@@ -151,3 +151,16 @@ No source evidence, active v1.2.1 score, taxonomy, schema or compatibility shim 
 - Moved the CWSR v1.0.0 renderer module to `layer1_intelligence/notation_authoring/rendering/pdf/legacy/cwsr_score_renderer_v1.py`, added a legacy package README, and updated the public dispatcher and `tests/test_cwsr_v1_authoring_renderer.py` to import the archived renderer from that package.
 - The pre-v1.0.0 renderer is still embedded in `cwsr_score_renderer.py` and still reads the historical standalone symbol registry. It was deliberately not split in this change because its normalization, font and registry helpers are coupled to that path. This is a remaining extraction task, not a completed isolation.
 - `tests/test_cwsr_score_renderer.py` remains as regression coverage for the public dispatcher and legacy inputs; `tests/test_cwsr_v1_2_1_pdf_renderer.py` remains the dedicated current v1.2.1 renderer suite.
+
+
+## 5. Follow-up: taxonomy symbol registry archival (2026-12-23)
+
+The earlier Section 3.4 note that the standalone symbol registry should not yet be moved is superseded by a targeted compatibility migration.
+
+- The original v0.4.0 registry was preserved unchanged at `layer2_notation/notation_system/taxonomy/legacy/cwsr-symbol-registry-v0.4.0.json`.
+- The legacy PDF dispatcher and legacy score-symbol utility now reference the archived path. Historical notation/taxonomy metadata pointers were updated.
+- The active CWSR v1.2.1 taxonomy schema treats `symbol` as an optional concept-owned display glyph. The active modular loader and v1.2.1 renderer do not load the archived registry.
+- The coverage review found 43 embedded glyph-bearing concepts across 187 taxonomy concepts. The other concepts are not assigned arbitrary glyphs; typed values, relations, measurements, descriptions and evidence are more appropriate for many of them. Legacy scope delimiters and epistemic/verification marks remain score-grammar/status concerns, not taxonomy concepts.
+- The archived registry remains required for pre-v1.2.1 compatibility until those consumers and historical score reproduction requirements are retired.
+
+This follow-up does not assert that CI has passed. The complete workflow must be checked after the migration commits.
