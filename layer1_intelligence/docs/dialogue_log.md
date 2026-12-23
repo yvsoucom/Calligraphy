@@ -5009,3 +5009,50 @@ Implementation committed to `research/three-layer-agi`. CI results and PR detail
 ### Evidence-context refinement
 
 The mapping agent's candidate packet now includes the reviewed evidence claims, evidence kind, verification status, source references, and limitations from the underlying knowledge finding. The hierarchical analysis preserves those evidence claims when constructing findings. This gives the injected agent actual claim-level evidence context to assess, rather than asking it to judge support from source identifiers alone. CJK lexical ranking was also corrected to preserve adjacent character bigrams in source order. This remains retrieval-only and cannot authorize a mapping.
+
+
+## 2026-12-23 — Stroke as the Minimum CWSR Analysis Element
+
+**Record type:** User-directed schema change request and implementation boundary  
+**Repository:** yvsoucom/Calligraphy  
+**Branch:** research/three-layer-agi  
+**Active schema:** CWSR v1.2.1
+
+### User decision and next milestone
+
+The user restated the next milestone: verify the latest CI, then implement persistent acceptance for reviewed taxonomy mappings and a complete end-to-end test proving that a reviewed finding becomes a validated formal CWSR annotation. Before that milestone, the user requested a patch to CWSR v1.2.1 so that stroke is the minimum notation element and each stroke carries the WORK, RHYTHM, and PERFORMANCE domains.
+
+### CI verification completed
+
+- Latest evidence-context refinement workflow: [51239929527](https://github.com/yvsoucom/Calligraphy/actions/runs/51239929527).
+- Job `unit-tests` completed with conclusion `success`.
+- CWSR v1.2.1 schema/semantic conformance, scenario generation, current human-readable PDF compilation, artifact handling, and the complete unittest suite all passed.
+- Full suite: **201 tests passed, 2 skipped**.
+- The five `taxonomy_mapping_agent` regression tests passed.
+- PR #4 remains open and unmerged; this verification is for head commit `d193598af5da41ac818b80af7a5c6493b6feab4c`.
+
+### Schema change to implement
+
+- Promote stroke to the lowest/atomic analysis scope. The intended hierarchy is whole work → page → line → character → stroke; stroke is no longer described as an optional analysis level.
+- Every stroke must have explicit carriers for all three domains: WORK, RHYTHM, and PERFORMANCE. Empty/unknown states must remain distinguishable from measured zero or from an unsupported claim.
+- Higher scopes remain available for context, composition, relationships, and aggregation; they do not replace stroke-level domain analysis.
+- Canonical taxonomy domain/scope validation and evidence/provenance rules remain in force.
+- No stroke order, stroke count, subtype, geometry, pressure, timing, brush angle, or gesture may be fabricated. Unsupported details must remain explicitly unknown/unresolved.
+
+### Clarification required before enforcing non-empty stroke plans
+
+The existing v1.2.1 schema already defines a stroke node with WORK, RHYTHM, and PERFORMANCE carriers, but the character's `stroke_plan` is optional and the three stroke-domain carriers are not all required. The user request clearly requires stroke-level domain coverage; it does not yet specify whether every character must contain a non-empty list of actual stroke instances even when reliable stroke decomposition is unavailable, or whether an unresolved/unknown stroke-plan state may be represented without asserting a concrete stroke count. This distinction must be resolved before making non-empty stroke arrays mandatory, to avoid manufacturing stroke instances.
+
+### Implementation status
+
+This entry records the requested schema direction and verified CI baseline. The schema, semantic validator, composer, renderer, fixtures, and regression tests have not yet been changed for the stroke-minimum contract. Do not claim the requested schema patch is complete until those changes and a new CI run are verified.
+
+### Follow-on sequence
+
+1. Finalize the representation of unavailable stroke decomposition without inventing strokes.
+2. Patch the v1.2.1 schema and semantic validation so each actual stroke requires WORK, RHYTHM, and PERFORMANCE carriers.
+3. Update the general composer, relevant renderers/fixtures, and regression tests for the new minimum-scope contract.
+4. Run and verify CI.
+5. Implement durable persistence for explicit taxonomy acceptance and add the full reviewed-finding → accepted mapping → formal annotation → schema/semantic validation end-to-end test.
+
+All changes are to remain on `research/three-layer-agi`; do not modify `master` as part of this patch.
