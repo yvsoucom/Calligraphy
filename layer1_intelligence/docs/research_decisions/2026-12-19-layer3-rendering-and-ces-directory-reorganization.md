@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Layer-3 Rendering and CES Directory Reorganization — 2026-12-19
 
 **Repository:** `yvsoucom/Calligraphy`  
