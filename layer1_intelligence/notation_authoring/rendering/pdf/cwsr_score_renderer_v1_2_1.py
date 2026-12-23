@@ -33,7 +33,7 @@ def _plain(value: Any) -> str:
 def _annotations(scope: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
     found: list[tuple[str, dict[str, Any]]] = []
     for key, domain in (("work_concept_annotations", "WORK"),
-                        ("composition", "WORK"), ("flow", "WORK")):
+                        ("composition", "WORK"), ("flow", "WORK"), ("structure", "WORK")):
         values = scope.get(key, [])
         if isinstance(values, list):
             found.extend((domain, item) for item in values if isinstance(item, dict))
@@ -112,6 +112,79 @@ def _render_value(annotation: dict[str, Any], index: dict[str, tuple[str, dict[s
     glyph = _obj(concept.get("symbol")).get("glyph", "")
     glyph = glyph if isinstance(glyph, str) else ""
     return (glyph + " " if glyph else "") + _annotation_text(annotation, index)
+
+
+
+def _stroke_table_rows(score_data: dict[str, Any]) -> list[dict[str, Any]]:
+    """Flatten the hierarchical score into exactly one display row per stroke."""
+    index = _concept_index()
+    root = _obj(score_data.get("work"))
+
+    def domain_entries(scopes, domain):
+        entries = []
+        for scope_name, scope in scopes:
+            for item_domain, annotation in _annotations(scope):
+                if item_domain == domain:
+                    entries.append(f"{scope_name}: {_render_value(annotation, index)}")
+        return entries
+
+    result = []
+    for page_no, page in enumerate(root.get("pages", []), 1):
+        page = _obj(page)
+        for line_no, line in enumerate(page.get("lines", []), 1):
+            line = _obj(line)
+            for char_pos, character in enumerate(line.get("characters", []), 1):
+                character = _obj(character)
+                plan = _obj(character.get("stroke_plan"))
+                for stroke in plan.get("strokes", []):
+                    stroke = _obj(stroke)
+                    scopes = [
+                        ("WORK", root), ("PAGE", page), ("LINE", line),
+                        ("CHARACTER", character), ("STROKE", stroke),
+                    ]
+                    structure = domain_entries(scopes, "WORK")
+                    stroke_type = stroke.get("stroke_type_concept_id")
+                    if isinstance(stroke_type, str):
+                        concept = index.get(stroke_type, (None, {}))[1]
+                        structure.append(
+                            "STROKE TYPE: " + (_label(concept, stroke_type) if concept else stroke_type)
+                        )
+                    rhythm = domain_entries(scopes, "RHYTHM")
+                    performance = domain_entries(scopes, "PERFORMANCE")
+                    evidence_parts = []
+                    for scope_name, scope in scopes:
+                        info = _obj(scope.get("information"))
+                        status, refs, notes = info.get("epistemic_status"), info.get("source_refs", []), info.get("notes")
+                        if status or refs or notes:
+                            evidence_parts.append(
+                                f"{scope_name}: status={status or 'unspecified'}; refs={_plain(refs)}; notes={notes or ''}"
+                            )
+                    authoring = _obj(plan.get("authoring"))
+                    if authoring:
+                        details = {key: authoring.get(key) for key in
+                                   ("origin", "author", "calligrapher", "revision", "rationale")
+                                   if authoring.get(key) is not None}
+                        evidence_parts.append("Plan: " + _plain(details))
+                    stroke_info = _obj(stroke.get("information"))
+                    if stroke_info:
+                        details = {key: stroke_info.get(key) for key in
+                                   ("epistemic_status", "notes", "source_refs")
+                                   if stroke_info.get(key) is not None}
+                        evidence_parts.append("STROKE: " + _plain(details))
+                    result.append({
+                        "position": (
+                            f"W:{root.get('work_id')} / P:{page.get('page_index', page_no)} / "
+                            f"L:{line.get('line_index', line_no)} / "
+                            f"C:{character.get('character_index', char_pos)}"
+                        ),
+                        "glyph": character.get("glyph", "?"),
+                        "stroke": f"{stroke.get('stroke_index')} / {stroke_type or 'type unspecified'}",
+                        "structure": structure or ["unspecified"],
+                        "rhythm": rhythm or ["unspecified"],
+                        "performance": performance or ["unspecified"],
+                        "evidence": evidence_parts or ["No additional evidence notes."],
+                    })
+    return result
 
 
 def render_score(score: dict[str, Any], output_path: Path) -> Path:
@@ -267,10 +340,17 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
             y -= 8
     pdf.showPage()
 
-    # C — one occurrence per primary row, with optional stroke inventory.
-    y = header("C — CHARACTER DETAIL (ONE OCCURRENCE PER ROW)")
-    columns = [("Page/Line/Pos", 78), ("Glyph", 38), ("Structure", 150),
-               ("Rhythm", 145), ("Performance", 155), ("Evidence / notes", width - 2 * margin - 566)]
+    # C — one row per stroke; parent scopes are visible in the three domain columns.
+    y = header("C — STROKE-BY-STROKE HUMAN SCORE")
+    content_width = width - 2 * margin
+    columns = [
+        ("Hierarchy / occurrence", 118),
+        ("Glyph / stroke order", 78),
+        ("Structure / WORK", 166),
+        ("RHYTHM", 126),
+        ("PERFORMANCE", 140),
+        ("Evidence / authorship", content_width - 628),
+    ]
     xs = [margin]
     for _, col_width in columns:
         xs.append(xs[-1] + col_width)
@@ -278,52 +358,42 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
     def table_header():
         nonlocal y
         pdf.setFillColor(colors.whitesmoke)
-        pdf.rect(margin, y - 16, width - 2 * margin, 16, fill=1, stroke=0)
+        pdf.rect(margin, y - 18, content_width, 18, fill=1, stroke=0)
         pdf.setFillColor(colors.black)
         for i, (label, _) in enumerate(columns):
-            draw(xs[i] + 2, y - 11, label, 5.5, "Helvetica")
-        y -= 20
+            draw(xs[i] + 2, y - 12, label, 5.5, "Helvetica")
+        pdf.setStrokeColor(colors.grey)
+        pdf.line(margin, y - 18, width - margin, y - 18)
+        y -= 22
 
     table_header()
-    row_no = 0
-    for page_no, page in enumerate(pages, 1):
-        page = _obj(page)
-        for line_no, line in enumerate(page.get("lines", []), 1):
-            line = _obj(line)
-            for pos, char in enumerate(line.get("characters", []), 1):
-                char = _obj(char); row_no += 1
-                if y < bottom + 28:
-                    y = new_page("C — CHARACTER DETAIL"); table_header()
-                groups = {"WORK": [], "RHYTHM": [], "PERFORMANCE": []}
-                for domain, annotation in _annotations(char):
-                    groups.setdefault(domain, []).append(_render_value(annotation, index))
-                info = _obj(char.get("information"))
-                evidence = _plain(info.get("epistemic_status", "unspecified"))
-                if info.get("notes"):
-                    evidence += "; " + str(info["notes"])
-                stroke_plan = _obj(char.get("stroke_plan"))
-                stroke_note = ""
-                if stroke_plan:
-                    strokes = stroke_plan.get("strokes", [])
-                    stroke_note = f"Stroke annotations: {len(strokes)}; plan={stroke_plan.get('plan_status', 'unspecified')}"
-                values = [f"{page.get('page_index', page_no)}/{line.get('line_index', line_no)}/{char.get('character_index', pos)}",
-                          char.get("glyph", "?"), " | ".join(groups["WORK"]) or "unspecified",
-                          " | ".join(groups["RHYTHM"]) or "unspecified",
-                          " | ".join(groups["PERFORMANCE"]) or "unspecified",
-                          evidence + (("; " + stroke_note) if stroke_note else "")]
-                wrapped = []
-                for i, value in enumerate(values):
-                    max_chars = max(8, int((columns[i][1] - 5) / 3.2))
-                    text_value = _plain(value)
-                    wrapped.append([text_value[j:j + max_chars] for j in range(0, len(text_value), max_chars)] or [""])
-                row_height = max(24, max(len(cell) for cell in wrapped) * 8 + 8)
-                pdf.setFillColor(colors.white if row_no % 2 else colors.whitesmoke)
-                pdf.rect(margin, y - row_height + 2, width - 2 * margin, row_height, fill=1, stroke=0)
-                pdf.setFillColor(colors.black)
-                for i, cell in enumerate(wrapped):
-                    for j, segment in enumerate(cell):
-                        draw(xs[i] + 2, y - 9 - j * 8, segment, 5.2)
-                y -= row_height
+    stroke_rows = _stroke_table_rows(score)
+    for row_no, row in enumerate(stroke_rows, 1):
+        values = [
+            row["position"], f"{row['glyph']} | {row['stroke']}",
+            " | ".join(row["structure"]), " | ".join(row["rhythm"]),
+            " | ".join(row["performance"]), " | ".join(row["evidence"]),
+        ]
+        wrapped = []
+        for i, value in enumerate(values):
+            max_chars = max(8, int((columns[i][1] - 5) / 3.0))
+            text_value = _plain(value)
+            wrapped.append([text_value[j:j + max_chars] for j in range(0, len(text_value), max_chars)] or [""])
+        row_height = max(25, max(len(cell) for cell in wrapped) * 8 + 9)
+        if y - row_height < bottom:
+            y = new_page("C — STROKE-BY-STROKE HUMAN SCORE")
+            table_header()
+        pdf.setFillColor(colors.white if row_no % 2 else colors.whitesmoke)
+        pdf.rect(margin, y - row_height + 2, content_width, row_height, fill=1, stroke=0)
+        pdf.setFillColor(colors.black)
+        pdf.setStrokeColor(colors.lightgrey)
+        pdf.rect(margin, y - row_height + 2, content_width, row_height, fill=0, stroke=1)
+        for x in xs[1:-1]:
+            pdf.line(x, y - row_height + 2, x, y + 2)
+        for i, cell in enumerate(wrapped):
+            for j, segment in enumerate(cell):
+                draw(xs[i] + 2, y - 9 - j * 8, segment, 5.1)
+        y -= row_height
     pdf.showPage()
 
     # Integrated legend: taxonomy concepts own their optional display glyphs.
