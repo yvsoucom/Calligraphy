@@ -5,7 +5,7 @@ Layer 2 contains notation-system definitions, authored notation instances, and f
 ## Three subdirectories
 
 - `notation_system/` — abstract notation systems: symbols, vocabulary, grammar, structural rules, constraints, schemas, taxonomy and validation. CWSR v1.2.1 is the active score schema.
-- `notation_instance/` — concrete notation instances and scenario fixtures. Superseded or unused instance artifacts are retained under its `legacy/` directory.
+- `notation_instance/` — concrete notation instances and scenario fixtures. Superseded or unverified instance artifacts, including the former Li Bai 《静夜思》 experiments, are retained under its `legacy/` directory.
 - `registered_notation/` — formally registered, reviewed and released versions of notation systems. A registered release is an immutable/versioned adoption record, distinct from an editable working specification and from a score authored with that specification.
 
 ## Current notation-instance organization
@@ -13,7 +13,7 @@ Layer 2 contains notation-system definitions, authored notation instances, and f
 ```text
 notation_instance/
 ├── instances/
-│   ├── libai_jingyesi_v1.2.1_scenarios/
+│   ├── yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.json
 ├── performance_scenarios/
 └── legacy/
     ├── cwsr_v1_2_0_scenarios/
