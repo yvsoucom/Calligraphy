@@ -692,3 +692,31 @@ Do not falsely label a machine guess as source-derived or human-authored. To sup
 
 ### Current implementation status
 This entry records the request and audit only. No composer, schema, validator, score instance or tests were changed or generated in this step. The score-generation task is gated on resolving the three missing character sequences and the machine-inferred origin policy. `master` remains untouched.
+
+
+## 2026-12-23 — Keep CWSR v1.2.1 unchanged and expand stroke-sequence discovery methods
+
+**Record type:** User decision, source-research strategy and composer implementation direction  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+The user explicitly rejected a schema change. CWSR v1.2.1 must remain the active schema. The user directed that the missing character stroke sequences should be found by applying multiple research and reasoning methods, rather than treating the current three-character coverage gap as a reason to version the schema.
+
+### Decisions
+1. **No schema change:** Do not add `machine_inferred` (or any other value) to `stroke_plan.authoring.origin`; do not create CWSR v1.2.2 for this task; do not alter the v1.2.1 schema or weaken its semantic validator.
+2. **Broaden the discovery process:** For each unresolved glyph (currently `疑`, `霜`, and `望` in the chosen Simplified `静夜思` text), systematically search multiple admissible routes:
+   - complete and verify the missing source rows in the official GF 0023-2020 material, where the standard actually covers the target form and claim;
+   - inspect the directly licensed upstream Hanzi Writer Data / Make Me a Hanzi resources and their exact data records and license, rather than bulk-copying HanziStroke;
+   - perform individual visual lookups on HanziStroke and StrokeOrder.com where their terms permit, preserving page URL, retrieval date, target glyph/form, and exact diagram/animation locator;
+   - search reputable dictionaries, educational references, calligraphy manuals and other primary/authoritative sources for the exact glyph and script/form;
+   - compare candidate sequences across sources while checking data lineage so mirrors of the same dataset are not counted as independent corroboration;
+   - apply Layer-1 decomposition and evidence-backed compositional constraints only as a cross-check or constrained derivation, never as a fabricated source citation.
+3. **Target-form applicability:** Prefer Simplified glyph-form evidence for this Simplified poem instance. If Traditional or historical-form evidence is used, record the mismatch and justify any transfer; do not silently treat forms as identical.
+4. **Evidence records:** Preserve each candidate's exact sequence, source title and URL, retrieval date, source/data lineage, license/access terms, glyph and script/form, locator, claim scope, confidence, conflicts and review status. Distinguish a directly observed/source-derived sequence from a sequence reconstructed by applying ordering constraints.
+5. **Do not stop at the first source:** Use several methods and triangulate. If sources disagree, retain the alternatives and explain the adjudication. A sequence is not established merely because multiple websites display it when they share one upstream dataset.
+6. **Respect licenses and access terms:** Do not scrape or bulk-extract HanziStroke. Use upstream data under its own license when suitable, and verify rights before committing source data or derived datasets to the repository.
+7. **Schema-compliant authorship:** A complete sequence must still satisfy the unchanged v1.2.1 authoring-origin enum truthfully. Use `source_derived` only for a sequence genuinely derived from recorded source evidence, `human_authored` only when a human actually authored it, and `human_edited` only after an actual human edit. Do not relabel an automated guess to force validation. The preferred next step is therefore to find defensible source-backed sequences or obtain explicit human-authored/reviewed plans for any remaining glyphs; if neither is available, report the exact unresolved constraint rather than falsifying metadata.
+8. **Generic composer remains generic:** Implement reusable source adapters/resolution strategies in Layer 1 and keep the general composer free of Li Bai-specific code, identifiers, fixtures or hard-coded sequences. The poem remains ordinary user input to the generic composer.
+
+### Scope and status
+This is a decision and research-direction record. It does not claim that the three missing sequences have already been retrieved, that the composer has been updated, or that the Li Bai score has been generated. No schema, composer, validator, score or tests were changed or run in this save operation. `master` remains untouched.
