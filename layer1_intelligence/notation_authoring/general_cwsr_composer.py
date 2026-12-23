@@ -29,7 +29,8 @@ try:
     from layer1_intelligence.notation_authoring.taxonomy_mapping_agent import (
         assess_taxonomy_candidates, select_ranked_applicable_findings,
     )
-    from layer1_intelligence.knowledge.knowledge_discovery import (
+    from layer1_intelligence.notation_authoring.external_instance_evidence import apply_provisional_external_evidence
+from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
     )
@@ -748,6 +749,7 @@ def compose_score(
     use_web_research: bool = False,
     research_read_limit: int = 5,
     taxonomy_mapping_agent: Any = None,
+    external_character_evidence: list[dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
     _validate_request(request)
@@ -832,9 +834,13 @@ def compose_score(
         knowledge_root=effective_knowledge_root,
         repo_root=REPO_ROOT,
     )
+    coverage_external_evidence = apply_provisional_external_evidence(
+        score, external_character_evidence, script_profile=request.script_profile,
+    )
     _apply_request_stroke_plans(score, request)
     coverage = retrieve_knowledge(request, knowledge_root)
     coverage["character_knowledge"] = character_knowledge
+    coverage["external_instance_evidence"] = coverage_external_evidence
     recursive_traversal = _trace_score_hierarchy(score["work"])
     coverage["recursive_composition"] = {
         "strategy": "depth_first_recursive",
