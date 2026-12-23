@@ -27,8 +27,9 @@ def _canonical_contracts(
 
     Hierarchical knowledge analysis runs before research fallback and therefore
     may receive a draft whose character stroke plans are not yet resolved. In
-    that analysis-only mode, relax only the schema's required-property gate for
-    character.stroke_plan; every other v1.2.1 constraint remains active. The
+    that analysis-only mode, remove only the character.stroke_plan carrier from
+    the copied validation schema so incomplete/partial candidates can be analyzed;
+    every other v1.2.1 constraint remains active. The
     composer applies the strict, unmodified schema and semantic validator before
     it can save or return a successful notation instance.
     """
