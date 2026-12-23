@@ -21,6 +21,24 @@ from layer2_notation.notation_system.validation.taxonomy_loader import load_taxo
 ROOT = Path(__file__).resolve().parents[3]
 SCHEMA_PATH = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
 
+def synthetic_stroke_plans(text: str) -> dict[str, dict]:
+    """Explicit synthetic test plans; these are not presented as calligraphy facts."""
+    from layer2_notation.notation_system.validation.taxonomy_loader import load_all_domain_taxonomies
+    taxonomy = load_all_domain_taxonomies()["WORK"]["concepts"]
+    stroke_type = next(item["id"] for item in taxonomy if "stroke" in item.get("scope", []))
+    return {
+        glyph: {
+            "plan_status": "complete",
+            "authoring": {"author": "synthetic test fixture", "origin": "human_authored"},
+            "strokes": [{
+                "stroke_id": "template-stroke-1", "stroke_index": 1,
+                "stroke_type_concept_id": stroke_type, "rhythm": {}, "performance": {},
+            }],
+        }
+        for glyph in dict.fromkeys(ch for ch in text if not ch.isspace())
+    }
+
+
 
 class GeneralComposerTests(unittest.TestCase):
     def test_preserves_line_breaks_punctuation_and_blank_lines(self):
@@ -28,8 +46,8 @@ class GeneralComposerTests(unittest.TestCase):
 
     def test_same_engine_accepts_different_text_script_and_style(self):
         requests = [
-            AuthoringRequest(text="春眠不觉晓，\n处处闻啼鸟。", script_profile="kaishu", scenario="quiet_studio", style="颜体"),
-            AuthoringRequest(text="山重水复疑无路。", script_profile="xingshu", scenario="quiet_studio", style="米芾", exemplar="蜀素帖"),
+            AuthoringRequest(text="春眠不觉晓，\n处处闻啼鸟。", script_profile="kaishu", scenario="quiet_studio", style="颜体", stroke_plans=synthetic_stroke_plans("春眠不觉晓，\n处处闻啼鸟。")),
+            AuthoringRequest(text="山重水复疑无路。", script_profile="xingshu", scenario="quiet_studio", style="米芾", exemplar="蜀素帖", stroke_plans=synthetic_stroke_plans("山重水复疑无路。")),
         ]
         results = []
         for request in requests:
@@ -46,8 +64,8 @@ class GeneralComposerTests(unittest.TestCase):
         self.assertEqual(second["metadata"]["script_profile"], "xingshu")
         self.assertEqual(second["work"]["information"]["attributes"]["requested_style"], "米芾")
         self.assertEqual(second["work"]["information"]["attributes"]["requested_exemplar"], "蜀素帖")
-        self.assertEqual(results[0][1]["score_level"], "character")
-        self.assertEqual(results[0][1]["stroke_plans_composed"], 0)
+        self.assertEqual(results[0][1]["score_level"], "stroke")
+        self.assertGreater(results[0][1]["stroke_plans_composed"], 0)
 
     def test_composed_score_matches_json_schema_and_semantic_contract(self):
         request = AuthoringRequest(
@@ -55,6 +73,7 @@ class GeneralComposerTests(unittest.TestCase):
             script_profile="kaishu",
             scenario="quiet_studio",
             composition={"orientation": "vertical", "density": "open", "spacing": {"character": "1.2"}},
+            stroke_plans=synthetic_stroke_plans("静夜思，\n疑是地上霜。"),
         )
         score, _ = compose_score(
             request, allow_proposed=True,
@@ -150,7 +169,8 @@ class GeneralComposerTests(unittest.TestCase):
 
     def test_scenario_profile_is_applied_to_the_work_hierarchy(self):
         request = AuthoringRequest(
-            text="甲乙\n丙丁", script_profile="kaishu", scenario="rhythm_authored"
+            text="甲乙\n丙丁", script_profile="kaishu", scenario="rhythm_authored",
+            stroke_plans=synthetic_stroke_plans("甲乙\n丙丁"),
         )
         score, report = compose_score(
             request, knowledge_root=Path("/__general_composer_test_empty_knowledge__")
@@ -166,6 +186,15 @@ class GeneralComposerTests(unittest.TestCase):
         serialized = json.dumps(score, ensure_ascii=False).lower()
         self.assertNotIn("stroke_geometry", serialized)
         self.assertNotIn("trajectory_points", serialized)
+
+    def test_instance_generation_fails_without_determinate_stroke_plans(self):
+        request = AuthoringRequest(
+            text="未知字", script_profile="kaishu", scenario="quiet_studio"
+        )
+        with self.assertRaisesRegex(ValueError, "determinate stroke type and sequence"):
+            compose_score(
+                request, knowledge_root=Path("/__general_composer_test_empty_knowledge__")
+            )
 
     def test_invalid_script_is_rejected(self):
         with self.assertRaises(ValueError):
