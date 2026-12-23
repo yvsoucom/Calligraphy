@@ -47,9 +47,17 @@ def build_request() -> AuthoringRequest:
         ),
         evidence_constraints=(
             "Text from NPM P1996; visual reference from Met 1977.375.14a-d is a separate "
-            "witness. Line breaks are editorial. Stroke order is conventional CNS11643/GF "
-            "0023 data, not Yan Zhenqing's historical brush-event sequence."
+            "witness. Line breaks are editorial. The NPM transcription's full stops after "
+            "祭酒 and 序 are omitted from stroke-character nodes and retained in work attributes. "
+            "Stroke order is conventional CNS11643/GF 0023 data, not Yan Zhenqing's historical "
+            "brush-event sequence."
         ),
+        work_attributes={
+            "original_transcription_with_punctuation": "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒。太子少保顏君廟碑銘并序。",
+            "transcription_editorial_punctuation_omitted": ["。"],
+            "transcription_layout_note": "Two editorial transcription lines; not a reproduction of the physical columns or page layout of either witness.",
+            "stroke_sequence_evidence_note": "CNS11643 and GF 0023 provide conventional primary-feature stroke order, not the historical brush-event sequence of this rubbing or of Yan Zhenqing.",
+        },
         source_refs=[
             "npm_yan_family_temple_stele_p1996_transcription",
             "met_yan_family_temple_stele_64029",
