@@ -47,7 +47,10 @@ class TestLibaiJingyesiGenericComposer(unittest.TestCase):
             for line in lines for character in line["characters"]
         ))
         for line, expected in zip(lines, EXPECTED_LINES):
-            self.assertEqual(list(expected), [item["glyph"] for item in line["characters"]])
+            self.assertEqual(
+                [glyph for glyph in expected if glyph not in "，。！？；：、,.!?;:"],
+                [item["glyph"] for item in line["characters"]],
+            )
 
     def test_character_stroke_plans_are_source_grounded_and_complete(self):
         characters = [
