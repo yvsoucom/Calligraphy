@@ -5056,3 +5056,45 @@ This entry records the requested schema direction and verified CI baseline. The 
 5. Implement durable persistence for explicit taxonomy acceptance and add the full reviewed-finding → accepted mapping → formal annotation → schema/semantic validation end-to-end test.
 
 All changes are to remain on `research/three-layer-agi`; do not modify `master` as part of this patch.
+
+
+## 2026-12-23 — Determinate Stroke Plans and Calligrapher-Editable Score Instances
+
+**Record type:** User-confirmed schema semantics and Layer-2/Layer-3 architecture decision  
+**Repository:** yvsoucom/Calligraphy  
+**Branch:** research/three-layer-agi  
+**Active schema:** CWSR v1.2.1
+
+### User clarification
+
+The user resolved the uncertainty around unavailable stroke decomposition: every generated notation instance must contain a determinate stroke plan. If the system cannot determine the required strokes and their sequence from accepted knowledge or explicit human authoring, instance generation must fail. It must not emit a partial or guessed stroke list as if it were complete.
+
+The user also confirmed that stroke types and sequences may be edited by a human, and that different calligraphers may make and save different choices in their own score instances.
+
+### Confirmed design rules
+
+1. **Stroke is the minimum/atomic notation element.** The score hierarchy is whole work → page → line → character → stroke. A character must resolve to a determinate, ordered list of stroke instances before the composer can generate a valid notation instance.
+2. **Fail closed on unresolved decomposition.** Unknown stroke count, type, or sequence is a generation-blocking error. Do not invent a placeholder stroke, silently omit a stroke, or mark an unresolved plan as a successfully generated instance. The analysis/coverage report should identify the unresolved character and missing evidence or human decision.
+3. **Three domains at each stroke.** Every actual stroke node carries the WORK, RHYTHM, and PERFORMANCE domain structures required by the patched CWSR v1.2.1 contract. Their values must be explicit and semantically valid; missing knowledge must not be disguised as measured zero or fabricated physical detail.
+4. **Layer 1 owns reusable knowledge.** Canonical stroke taxonomy, component rules, and evidence-backed stroke decomposition/sequence knowledge remain in Layer 1. Human edits to a particular score do not silently rewrite this shared knowledge corpus.
+5. **Layer 2 owns instance-specific choices.** The notation instance records the selected stroke types, ordering, and the WORK/RHYTHM/PERFORMANCE values for that particular work, character occurrence, and interpretation. A human may revise these values, including changing stroke type or sequence, and save the resulting score instance.
+6. **Calligrapher-specific variants are first-class.** Different calligraphers may have different score instances for the same character or work. Each variant must identify its calligrapher/style or other relevant attribution where known, and retain its own explicit stroke plan. One variant must not overwrite another or mutate canonical Layer-1 knowledge.
+7. **Traceable overrides.** Human-authored or edited stroke plans should preserve the originating knowledge/reference where applicable, editor/author, revision history, rationale, and the distinction between inherited suggestion and accepted instance-level choice. An explicit human-authored plan can resolve an otherwise unavailable decomposition, but its authorship must be recorded rather than presented as independently verified historical fact.
+8. **Layer 3 executes the selected score.** Layer 3 consumes the concrete Layer-2 stroke sequence and its domain instructions to generate/render the realization. It should not independently substitute a different stroke order or calligrapher variant. Any execution-time adaptation or generated geometry remains a Layer-3 realization and must be traceable to the score and implementation.
+
+### Why this is useful for Layer 3
+
+A determinate, editable score is an explicit execution contract. Layer 3 receives a concrete sequence and per-stroke semantic instructions instead of having to guess the decomposition or infer the calligrapher's intended variant. This supports reproducible rendering, comparison of calligrapher-specific styles, controlled experimentation, and faithful execution of human corrections. It also preserves the separation between reusable Layer-1 knowledge, instance-specific Layer-2 notation, and Layer-3 realization.
+
+### Implementation consequences
+
+- Patch CWSR v1.2.1 schema and semantic validation to require a non-empty, determinate stroke plan for each character and the three domain structures on every stroke.
+- Ensure composer generation fails with a structured, actionable error when stroke decomposition or order is unresolved.
+- Add a supported human-authoring/editing path for Layer-2 stroke plans; validate the edited instance against the same schema and semantic rules.
+- Preserve calligrapher-specific variants as separate score instances with provenance and revision metadata.
+- Add regression tests for unresolved-stroke failure, valid human-authored resolution, edited stroke type/order, two distinct calligrapher variants, required per-stroke domain structures, and Layer-3 consumption of the exact saved sequence.
+- Keep the previously approved next milestone: verify CI, implement persistent acceptance of reviewed taxonomy mappings, and add a complete reviewed-finding → accepted mapping → formal annotation → schema/semantic validation end-to-end test. The stroke-schema patch is the immediate priority before that persistence milestone.
+
+### Status boundary
+
+This record captures the user's confirmed design decisions. It does not claim that the schema, composer, score editor, Layer-3 execution path, or tests have yet been modified for this contract. Implement and verify these changes on the research branch; do not modify master.
