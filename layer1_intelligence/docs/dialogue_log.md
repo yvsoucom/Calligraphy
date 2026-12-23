@@ -412,3 +412,21 @@ The user asked whether the current GF 0023-2020 dataset is already saved in the 
 ### Validation boundary
 
 This entry records the policy decision and describes the current repository state. It does not claim that full external-source retrieval/provenance plumbing has already been implemented, nor that the complete official GF dataset is stored in the repository. The next implementation task is to audit/enrich the GF source metadata and design the instance-level external evidence pathway without weakening existing resolver acceptance gates. `master` remains untouched.
+
+
+## 2026-12-23 — GF 0023-2020 source metadata and external evidence in score instances
+
+Decision:
+- The local `character_stroke_sequences_gf0023_2020.json` is a curated project transcription for selected exemplar characters. It is not the complete GF 0023-2020 dataset of 8,105 standardized characters.
+- GF 0023-2020 is treated as an authoritative official standard within its scope: Mainland China standardized regular-script forms and five primary stroke-feature codes (横、竖、撇、点、折). It does not establish historical variants, calligrapher-specific brush execution, or detailed subordinate stroke subtypes.
+- Added `source_registry/gf0023_2020_dataset_metadata.json` to preserve the official source URL, publisher, scope, local-coverage limitation, code interpretation, retrieval/review status, and rights caveat. Public accessibility is not treated as a redistribution license; no license is asserted.
+- Web-found information may be used to create a provisional Layer-2 score instance before promotion into Layer-1 knowledge, but only as structured, claim-level reviewed evidence with exact glyph, matching script profile, jurisdiction, character form, stroke count, sequence codes, source title/URL/locator, evidence text, reviewer and review timestamp.
+- Search snippets and unreviewed retrieved page text remain discovery leads and cannot directly generate stroke plans. Conflicting external sequences are rejected. Existing local/human stroke plans take precedence. Rights-blocked evidence is rejected.
+- Provisional external sequences are recorded in score provenance and stroke attributes as reviewed-but-unpromoted; they are not written into the trusted Layer-1 knowledge corpus. Detailed stroke subtypes and brush execution remain unresolved.
+
+Implementation:
+- Added `notation_authoring/external_instance_evidence.py` with strict validation and provisional score-plan application.
+- Added optional `external_character_evidence` input to `compose_score()`; its report is exposed as `coverage["external_instance_evidence"]`.
+- Added focused tests for accepted reviewed evidence, unreviewed snippet rejection, script/rights checks, preservation of existing plans, conflicting sequences, and composer integration.
+- CWSR schema v1.2.1 authoring-origin enum is respected (`source_derived`); provisional status is carried in rationale/provenance and stroke attributes rather than inventing a new schema enum.
+- This implementation accepts structured reviewed claims supplied to the composer API. The existing generic web reader still does not extract stroke sequences from arbitrary HTML/PDF text automatically; that remains a separate extraction-and-human-review workflow.
