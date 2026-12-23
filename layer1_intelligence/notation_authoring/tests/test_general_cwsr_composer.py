@@ -326,7 +326,8 @@ class GeneralComposerTests(unittest.TestCase):
             for line in page["lines"]
             for character in line["characters"]
         ]
-        self.assertEqual(len(characters), 29)
+        self.assertEqual(len(characters), 32)
+        self.assertEqual(len({character["glyph"] for character in characters}), 29)
         self.assertTrue(all(
             character["stroke_plan"]["plan_status"] == "complete"
             and character["stroke_plan"]["detail_level"] == "primary_feature"
