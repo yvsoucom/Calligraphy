@@ -300,6 +300,50 @@ class GeneralComposerTests(unittest.TestCase):
             saved = save_score_instance(score, Path(tmp) / "yan_family_excerpt.json", allow_proposed=True)
             self.assertTrue(saved.is_file())
 
+    def test_committed_yan_family_temple_excerpt_is_a_valid_layer2_instance(self):
+        from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
+
+        path = (
+            ROOT / "layer2_notation" / "notation_instance" / "instances"
+            / "yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.json"
+        )
+        score = json.loads(path.read_text(encoding="utf-8"))
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(list(Draft202012Validator(schema).iter_errors(score)), [])
+        self.assertEqual(validate_score(score, allow_proposed=True), [])
+        self.assertEqual(score["schema_version"], "1.2.1")
+        self.assertEqual(score["work"]["information"]["epistemic_status"], "sourced")
+        self.assertEqual(
+            score["work"]["information"]["source_refs"],
+            ["npm_yan_family_temple_stele_p1996_transcription"],
+        )
+        self.assertIn("met_yan_family_temple_stele_64029", score["metadata"]["source_refs"])
+        self.assertNotIn("rhythm", score["work"])
+        self.assertNotIn("performance", score["work"])
+        characters = [
+            character
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+        ]
+        self.assertEqual(len(characters), 29)
+        self.assertTrue(all(
+            character["stroke_plan"]["plan_status"] == "complete"
+            and character["stroke_plan"]["detail_level"] == "primary_feature"
+            for character in characters
+        ))
+        self.assertEqual(sum(
+            len(character["stroke_plan"]["strokes"]) for character in characters
+        ), 300)
+        self.assertTrue(all(
+            stroke["rhythm"] == {} and stroke["performance"] == {}
+            for character in characters for stroke in character["stroke_plan"]["strokes"]
+        ))
+        self.assertIn(
+            "prov-npm-yf-p1996-text",
+            score["work"]["information"]["provenance_refs"],
+        )
+
     def test_invalid_script_is_rejected(self):
         with self.assertRaises(ValueError):
             compose_score(
