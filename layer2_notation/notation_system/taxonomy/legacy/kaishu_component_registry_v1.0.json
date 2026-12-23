@@ -1,0 +1,244 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "kaishu_component_registry",
+  "script": "kaishu",
+  "status": "starter_components_pending_review",
+  "component_model": "A reusable component is a symbolic structural unit. Its local stroke references are pedagogical/editorial unless separately verified; character-level stroke order remains an explicit independent sequence.",
+  "components": [
+    {
+      "id": "KAI.COMP.RI",
+      "name": "日",
+      "role": "component_or_standalone",
+      "description": "Sun component; also occurs as a complete character.",
+      "stroke_type_refs": [
+        "KAI.STROKE.SHU",
+        "KAI.STROKE.ZHE",
+        "KAI.STROKE.HENG"
+      ],
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.YUE",
+      "name": "月",
+      "role": "component_or_standalone",
+      "description": "Moon component; also occurs as a complete character.",
+      "stroke_type_refs": [
+        "KAI.STROKE.PIE",
+        "KAI.STROKE.ZHE",
+        "KAI.STROKE.HENG"
+      ],
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.REN_BIAN",
+      "name": "亻",
+      "aliases": [
+        "单人旁"
+      ],
+      "role": "component",
+      "description": "Person-side component.",
+      "stroke_type_refs": [
+        "KAI.STROKE.PIE",
+        "KAI.STROKE.SHU"
+      ],
+      "evidence": "standard_teaching_knowledge",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.MU",
+      "name": "木",
+      "role": "component_or_standalone",
+      "description": "Wood component; also occurs as a complete character.",
+      "stroke_type_refs": [
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.SHU",
+        "KAI.STROKE.PIE",
+        "KAI.STROKE.NA"
+      ],
+      "evidence": "standard_teaching_knowledge",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.GUANG",
+      "name": "广",
+      "role": "component",
+      "description": " 广字头 component.",
+      "stroke_type_refs": [
+        "KAI.STROKE.DIAN",
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.PIE"
+      ],
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.TU",
+      "name": "土",
+      "role": "component",
+      "description": "Earth component.",
+      "stroke_type_refs": [
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.SHU",
+        "KAI.STROKE.HENG"
+      ],
+      "evidence": "standard_teaching_knowledge",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.YE",
+      "name": "也",
+      "role": "component",
+      "description": "也 component.",
+      "stroke_type_refs": [
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.ZHE",
+        "KAI.STROKE.SHU",
+        "KAI.STROKE.ZHE"
+      ],
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.YU",
+      "name": "雨",
+      "role": "component",
+      "description": "Rain top component.",
+      "stroke_type_refs": [
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.SHU",
+        "KAI.STROKE.ZHE",
+        "KAI.STROKE.DIAN"
+      ],
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.MU_EYE",
+      "name": "目",
+      "role": "component",
+      "description": "Eye component.",
+      "stroke_type_refs": [
+        "KAI.STROKE.SHU",
+        "KAI.STROKE.ZHE",
+        "KAI.STROKE.HENG"
+      ],
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.XIN",
+      "name": "心",
+      "role": "component_or_standalone",
+      "description": "Heart component.",
+      "stroke_type_refs": [
+        "KAI.STROKE.DIAN"
+      ],
+      "evidence": "standard_teaching_knowledge",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.TIAN",
+      "name": "田",
+      "role": "component",
+      "description": "Field component.",
+      "stroke_type_refs": [
+        "KAI.STROKE.SHU",
+        "KAI.STROKE.ZHE",
+        "KAI.STROKE.HENG"
+      ],
+      "evidence": "standard_teaching_knowledge",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.GU",
+      "name": "古",
+      "role": "component",
+      "description": "Old/ancient component.",
+      "stroke_type_refs": [
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.SHU",
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.SHU",
+        "KAI.STROKE.ZHE"
+      ],
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.PU",
+      "name": "攵",
+      "aliases": [
+        "反文旁"
+      ],
+      "role": "component",
+      "description": "Wen-side component.",
+      "stroke_type_refs": [
+        "KAI.STROKE.PIE",
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.PIE",
+        "KAI.STROKE.NA"
+      ],
+      "evidence": "standard_teaching_knowledge",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.DA",
+      "name": "大",
+      "role": "component_or_standalone",
+      "description": "Large component.",
+      "stroke_type_refs": [
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.PIE",
+        "KAI.STROKE.NA"
+      ],
+      "evidence": "standard_teaching_knowledge",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.WANG",
+      "name": "王",
+      "role": "component",
+      "description": "King component.",
+      "stroke_type_refs": [
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.SHU",
+        "KAI.STROKE.HENG"
+      ],
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.SHI",
+      "name": "矢",
+      "role": "component",
+      "description": "Arrow component.",
+      "stroke_type_refs": [
+        "KAI.STROKE.PIE",
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.PIE",
+        "KAI.STROKE.NA"
+      ],
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    },
+    {
+      "id": "KAI.COMP.DI",
+      "name": "氐",
+      "role": "component",
+      "description": "Low/base component used in 低.",
+      "stroke_type_refs": [
+        "KAI.STROKE.PIE",
+        "KAI.STROKE.SHU",
+        "KAI.STROKE.HENG",
+        "KAI.STROKE.ZHE",
+        "KAI.STROKE.DIAN"
+      ],
+      "evidence": "editorial_decomposition",
+      "status": "provisional"
+    }
+  ]
+}
