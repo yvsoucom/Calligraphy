@@ -5623,3 +5623,26 @@ CI has **not passed**. The expanded research on two-part, three-part and adjacen
 The requested CI-pass condition has **not** been met. No broader web research or new two-/three-part/adjacency ordering rules have been started. Next work must first reconcile stale tests that depend on removed Li Bai-specific scenario code with the current general-composer architecture, correct the punctuation handling and audit-status regression, then rerun the complete workflow. Do not restore Li Bai-specific scenario code merely to satisfy stale tests; update tests to assert the generic architecture and preserve the rule that the composer is scenario-independent.
 
 No canonical score/PDF was generated. Branch remains `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-23 — CI run 1526 recheck; layout research remains gated
+
+**User request:** Check whether CI passed; if it passed, continue the trusted-source investigation of two-part, three-part and neighbouring-component rules; save this discussion.
+
+### Verified Actions result
+- Commit checked: `a8b7105e7a0af6f66d39929bae37ead9ca61055d`.
+- GitHub Actions run: `1526` (`51292736447`); job `158447816534`.
+- Overall conclusion: **failure**.
+- CWSR v1.2.1 schema/semantic conformance step: **success**.
+- Complete unittest suite: **failure** — 190 tests, 1 failure, 8 errors, 2 skipped.
+
+The detailed log confirms the same outstanding issues from run 1525:
+1. Six relation-test setup errors still load the removed Li Bai scenario fixture at `layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/01_quiet_studio.json`.
+2. The hierarchical knowledge-analysis test still imports the removed Li Bai-specific module `layer1_intelligence.notation_authoring.libai_jingyesi_v1_2_1_scenarios`.
+3. The recursive composer still rejects punctuation keys `！`, `，`, `？` as unknown stroke-plan keys.
+4. The taxonomy mapping test still expects missing audit stage status `incomplete` but receives `failed`.
+
+### Decision
+The full CI workflow has **not passed**. Do not begin the requested external research or implement generalized two-part/three-part/adjacency ordering rules yet. The next implementation work remains to migrate stale Li Bai-specific tests to generic CWSR fixtures/architecture without restoring scenario-specific production code, handle punctuation consistently as non-Hanzi content rather than glyph stroke-plan keys, and align taxonomy audit status with the intended incomplete-vs-failed semantics. Then rerun the entire workflow and verify a successful conclusion.
+
+No canonical score/PDF was generated. Work remains on `research/three-layer-agi`; `master` remains untouched.
