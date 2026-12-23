@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # CWSR v1.2.0 Human-Readable PDF Renderer Implementation
 
 **Date:** 2026-12-22  
