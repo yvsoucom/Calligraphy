@@ -253,6 +253,47 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
         pdf.showPage()
         return header(view, label)
 
+    def wrap_text(value: Any, max_width: float, size: float, font: str) -> list[str]:
+        """Wrap mixed Latin/CJK text by measured PDF width without truncation."""
+        text_value = _plain(value)
+        lines: list[str] = []
+        for paragraph in text_value.splitlines() or [text_value]:
+            words = paragraph.split(" ")
+            current = ""
+            for word in words:
+                candidate = word if not current else current + " " + word
+                if pdfmetrics.stringWidth(candidate, font, size) <= max_width:
+                    current = candidate
+                    continue
+                if current:
+                    lines.append(current)
+                    current = ""
+                # Long identifiers and unspaced CJK text need character-level wrapping.
+                piece = ""
+                for char in word:
+                    candidate_piece = piece + char
+                    if piece and pdfmetrics.stringWidth(candidate_piece, font, size) > max_width:
+                        lines.append(piece)
+                        piece = char
+                    else:
+                        piece = candidate_piece
+                current = piece
+            if current or not words:
+                lines.append(current)
+        return lines or [""]
+
+    def draw_wrapped(
+        x: float, y: float, value: Any, max_width: float, size: float = 6,
+        font: str = "STSong-Light", view: str = "CWSR TAXONOMY KEY / PROVENANCE"
+    ) -> float:
+        for line_text in wrap_text(value, max_width, size, font):
+            if y < bottom + 9:
+                y = new_page(view)
+            pdf.setFont(font, size)
+            pdf.drawString(x, y, line_text)
+            y -= size + 3
+        return y
+
     def draw_annotations(scope: dict[str, Any], x: float, y: float, prefix: str = "") -> float:
         entries = [_render_value(a, index) for _, a in _annotations(scope)]
         if not entries:
@@ -398,9 +439,7 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
         ]
         wrapped = []
         for i, value in enumerate(values):
-            max_chars = max(8, int((columns[i][1] - 5) / 3.0))
-            text_value = _plain(value)
-            wrapped.append([text_value[j:j + max_chars] for j in range(0, len(text_value), max_chars)] or [""])
+            wrapped.append(wrap_text(value, columns[i][1] - 5, 5.1, "STSong-Light"))
         row_height = max(25, max(len(cell) for cell in wrapped) * 8 + 9)
         if y - row_height < bottom:
             y = new_page("C — STROKE-BY-STROKE HUMAN SCORE")
@@ -429,16 +468,30 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
     source_transcription = work_attrs.get("original_transcription_with_punctuation")
     omitted_punctuation = work_attrs.get("transcription_editorial_punctuation_omitted")
     if source_transcription:
-        draw(margin, y, f"Source transcription (punctuated): {source_transcription}", 6)
-        y -= 10
-        draw(margin, y, f"Editorial punctuation omitted from stroke-bearing text: {_plain(omitted_punctuation)}", 6)
-        y -= 12
+        y = draw_wrapped(
+            margin, y, f"Source transcription (punctuated): {source_transcription}",
+            width - 2 * margin, 6, "STSong-Light"
+        )
+        y -= 2
+        y = draw_wrapped(
+            margin, y,
+            f"Editorial punctuation omitted from stroke-bearing text: {_plain(omitted_punctuation)}",
+            width - 2 * margin, 6, "STSong-Light"
+        )
+        y -= 3
     for record in score.get("provenance", []):
         record = _obj(record)
-        draw(margin, y, f"Provenance {record.get('provenance_id', 'unspecified')} | {record.get('epistemic_status', 'unknown')} | {record.get('source', 'source unspecified')} | {record.get('description', '')}", 5.5)
-        y -= 10
-        if y < bottom + 25:
-            y = new_page("CWSR TAXONOMY KEY / PROVENANCE")
+        provenance_text = (
+            f"Provenance {record.get('provenance_id', 'unspecified')} | "
+            f"{record.get('epistemic_status', 'unknown')} | "
+            f"{record.get('source', 'source unspecified')} | "
+            f"{record.get('description', '')}"
+        )
+        y = draw_wrapped(
+            margin, y, provenance_text, width - 2 * margin, 5.5,
+            "STSong-Light"
+        )
+        y -= 3
     for cid, (domain, concept) in used.items():
         if y < bottom + 30:
             y = new_page("CWSR TAXONOMY KEY")
@@ -447,7 +500,11 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
         name = _label(concept, cid)
         definition = _obj(concept.get("definition"))
         definition_text = definition.get("zh") or definition.get("en") or concept.get("description", "")
-        draw(margin + 190, y, f"{domain} | {name} | {_plain(definition_text)}", 6)
-        y -= 13
+        y = draw_wrapped(
+            margin + 190, y, f"{domain} | {name} | {_plain(definition_text)}",
+            width - margin - (margin + 190), 6, "STSong-Light",
+            "CWSR TAXONOMY KEY"
+        )
+        y -= 3
     pdf.save()
     return output_path
