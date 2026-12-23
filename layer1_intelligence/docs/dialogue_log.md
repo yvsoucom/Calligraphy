@@ -4973,4 +4973,4 @@ Added focused tests for exact-scope WORK mapping, wrong-domain/wrong-scope rejec
 
 ### Status
 
-This entry records the implementation submitted with the current branch update. It does not claim that GitHub Actions has completed; CI status is to be checked after submission.
+Implementation is committed on `research/three-layer-agi` and submitted for review in [PR #4](https://github.com/yvsoucom/Calligraphy/pull/4). GitHub Actions run [51222455227](https://github.com/yvsoucom/Calligraphy/actions/runs/51222455227) completed successfully: **204 tests passed, 2 skipped**. CWSR v1.2.1 schema/semantic conformance, all three scenario generations, both PDF compilation paths, and the complete unittest suite passed. The PR is open and ready for review; `master` remains unchanged.
