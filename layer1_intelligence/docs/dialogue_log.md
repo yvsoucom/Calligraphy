@@ -5318,3 +5318,12 @@ The PDF was generated successfully in workflow run `51266176609` and downloaded 
 The renderer has now been updated to wrap mixed Latin/CJK text using measured PDF widths for source transcription, provenance descriptions, taxonomy definitions, and detailed table cells. This should preserve complete provenance strings and improve word boundaries in the evidence column. A fresh PDF must be generated and visually rechecked before this wrapping correction can be considered verified.
 
 The 20-page PDF from run `51266176609` is the first review artifact only; it is not the final approved rendering because its provenance text was truncated.
+
+
+### Full-suite regression cleanup after directory removal — 2026-12-23
+
+The regenerated PDF from workflow run `51266569745` was inspected again after the wrapping change. The final page now displays the complete NPM, Met, CNS11643 and GF 0023-2020 provenance descriptions without the previous fixed-length truncation. The detailed table retains one row per stroke and separate WORK/RHYTHM/PERFORMANCE columns. The PDF remains 20 landscape A4 pages.
+
+The full unittest suite then exposed stale tests that still loaded the deleted `performance_scenarios/*.json` fixtures. Those fixtures are intentionally removed, so the obsolete `tests/test_cwsr_performance_scenarios.py` test module was deleted as part of the directory cleanup. The hierarchical analysis test was also corrected: when optional stroke-analysis tasks are requested, it now expects a task for every stroke present in all character plans, not only the first character. This reflects the current per-character stroke-plan contract.
+
+The full suite must be rerun after these test updates. The previous run passed schema/composer tests, score generation, all PDF compilation steps and artifact uploads, but the complete suite failed on the now-removed fixtures and the stale stroke-task count assertion.
