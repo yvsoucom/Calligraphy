@@ -5243,3 +5243,49 @@ Inspection of the National Palace Museum P1996 collection page confirmed the exa
 The NPM page states that its text and medium-resolution images are available under CC BY 4.0 with attribution; the score uses the NPM text attribution string in its source registry. The Met object remains a separate 20th-century rubbing witness and is marked Public Domain/Open Access. No image-to-text witness identity is implied.
 
 The generic `AuthoringRequest.work_attributes` field was added so source-specific editorial transformations can be recorded at work scope without hard-coding this work into the composer. The source-transcription regression test and generator both supply these attributes.
+
+
+## 2026-12-23 — Remove Layer-2 Performance Scenario Directory and Inspect the Source-Grounded PDF
+
+**Record type:** User-requested Layer-2 cleanup, composer analysis-schema correction, and PDF inspection  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Active score schema:** CWSR v1.2.1
+
+### User instructions
+
+- Remove the entire `layer2_notation/notation_instance/performance_scenarios/` directory.
+- Inspect the generated PDF for the source-grounded Yan Family Temple Stele score.
+- Save this discussion.
+
+### Directory removal
+
+Deleted all four tracked files from the research branch:
+
+- `01_quiet_studio.json`
+- `02_large_format_live.json`
+- `03_contextual_presentation.json`
+- `README.md`
+
+The directory contained illustrative draft performance-scenario fixtures, not canonical Layer-2 notation instances. This cleanup does not remove the separate Li Bai v1.2.1 regression fixtures under `instances/libai_jingyesi_v1.2.1_scenarios/`.
+
+### PDF verification finding
+
+The latest workflow available before this cleanup did not produce the Yan Family Temple Stele PDF. CI failed during the composer test stage before the score-generation and PDF-compilation steps. Therefore, no visual PDF inspection is claimed at this point.
+
+The failure was traced to `hierarchical_knowledge_analysis.py`: the analysis-only schema relaxation modified the reusable `$defs.character`, while the active nested character schema under work → pages → lines → characters is defined inline. The inline character schema therefore continued to reject an existing `stroke_plan` as an unexpected property.
+
+### Corrective implementation
+
+- Updated the analysis-only schema relaxation to target the actual inline nested character schema.
+- In analysis-only mode, `stroke_plan` is optional and its candidate carrier is permissive so incomplete/partial candidates can be analyzed.
+- This relaxation is restricted to the analysis planner. The composer final gate, persisted instance, canonical CWSR v1.2.1 schema and semantic validator remain strict; an incomplete plan cannot become a successful saved score.
+- Added a regression test proving that a partial stroke-plan carrier can be inspected by the analysis planner.
+
+### Next verification
+
+- Run targeted hierarchical-analysis and composer tests, then the full CI workflow.
+- Regenerate the Yan Family Temple Stele score and compile its PDF.
+- Download and visually inspect the actual generated PDF for rendering correctness, one-row-per-stroke structure, separate WORK/RHYTHM/PERFORMANCE columns, legibility, and pagination.
+- Record the PDF inspection findings here. Do not report successful PDF inspection until the generated artifact has been opened and reviewed.
+- Keep all changes on `research/three-layer-agi`; do not modify `master`.
