@@ -3,6 +3,9 @@
 No semantic concept is inferred from prose. A knowledge record must carry an
 explicit taxonomy_annotation with a canonical concept_id and typed value.
 """
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 
 from typing import Any
