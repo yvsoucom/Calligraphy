@@ -5599,3 +5599,27 @@ Commit `718de4bbc134de0cb22d250d51c495d5deafee8b` on `research/three-layer-agi` 
 
 ### Gate status and next step
 CI has **not passed**. The expanded research on two-part, three-part and adjacency rules has therefore **not** been started. The next step is to inspect the Actions run triggered by this correction. Only after the full workflow passes should the resolver be extended and authoritative standards researched. No canonical score/PDF was generated; `master` remains untouched.
+
+
+## 2026-12-23 — CI run 1525 full-suite result and research gate remains closed
+
+**User request:** Recheck CI; if it passes, continue the trusted-source investigation of two-part, three-part and neighbouring-component layout/order rules; save this discussion.
+
+### Verified result
+- GitHub Actions run: `1525` (`51292101558`), job `158445707283`.
+- Overall result: **failure**.
+- CWSR v1.2.1 schema and semantic conformance step: **passed**.
+- Full unittest suite: **failed** — 190 tests run, 1 failure, 8 errors, 2 skipped.
+- The compositional resolver tests, including the previously failing jurisdiction/script/form diagnostic test and wrong-claim-type test, now pass.
+
+### Full-suite failures identified from the Actions log
+- Several relation tests still reference a removed Li Bai scenario fixture: `layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/01_quiet_studio.json` (FileNotFoundError).
+- `test_hierarchical_knowledge_analysis` imports the removed module `layer1_intelligence.notation_authoring.libai_jingyesi_v1_2_1_scenarios` (ModuleNotFoundError).
+- Recursive general composer test rejects punctuation keys `！`, `，`, `？` as unknown stroke-plan glyphs.
+- Taxonomy mapping test expected missing audit stage status `incomplete`, but got `failed`.
+- The complete test suite therefore remains red even though the targeted schema/semantic gate and compositional resolver tests pass.
+
+### Decision
+The requested CI-pass condition has **not** been met. No broader web research or new two-/three-part/adjacency ordering rules have been started. Next work must first reconcile stale tests that depend on removed Li Bai-specific scenario code with the current general-composer architecture, correct the punctuation handling and audit-status regression, then rerun the complete workflow. Do not restore Li Bai-specific scenario code merely to satisfy stale tests; update tests to assert the generic architecture and preserve the rule that the composer is scenario-independent.
+
+No canonical score/PDF was generated. Branch remains `research/three-layer-agi`; `master` remains untouched.
