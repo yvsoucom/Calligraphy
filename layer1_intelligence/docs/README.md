@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Layer 1 Documentation
 
 This directory stores the research dialogue history used by the Calligraphy Layer-1 agents.
