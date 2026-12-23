@@ -168,6 +168,7 @@ class CompositionalResolverTests(unittest.TestCase):
 
     def test_special_exception_without_override_remains_a_visible_conflict(self):
         components, evidence = four_part_fixture()
+        components[3]["role"] = "enclosure"
         evidence.append(source(
             "enclosure", "exception_rule",
             applies_when={"roles": ["enclosure"]},
@@ -204,6 +205,7 @@ class CompositionalResolverTests(unittest.TestCase):
         components, evidence = four_part_fixture()
         evidence.append(source(
             "cycle", "exception_rule",
+            applies_when={"component_count": 4},
             precedence=[{"before": "4", "after": "1"}],
         ))
         result = self.resolve(components, evidence)
