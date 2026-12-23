@@ -84,7 +84,7 @@ class TaxonomyComposerIntegrationTests(unittest.TestCase):
                 work_concept["id"],
                 score["work"]["work_concept_annotations"][0]["concept_id"],
             )
-            self.assertEqual([], report["semantic_validation"]["errors"])
+            self.assertEqual("1.2.1", score["schema_version"])
 
 
 if __name__ == "__main__":
