@@ -4619,3 +4619,41 @@ Updated the compatibility renderer, legacy score-symbol utility, and historical 
 
 
 **Follow-up correction:** The historical `notation.json` and `taxonomy.json` registry pointers now identify the archived file's actual version **0.4.0** (the legacy score fixtures retain their original per-score version pins). The legacy migration map preserves the original source path and records the archived path; the Lishu practice fixture now points to the archived registry. The legacy status vocabulary was left unchanged rather than introducing a new status enum.
+
+
+## 2026-12-23 — Review and Archive `notation_system_develop/score_symbolic`
+
+**Record type:** Layer-1 responsibility audit and legacy-package migration  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user asked whether the Layer-1 `score_symbolic/` directory is outdated, to move it to a legacy directory if so, and to save this discussion.
+
+### Review findings
+The directory was already reduced to three small compatibility files:
+- `__init__.py` — describes the package as a compatibility namespace.
+- `draw_symbol.py` — re-exports the historical drawing helpers.
+- `generate_symbolic_score.py` — re-exports the historical PDF renderer.
+
+There was no active notation-system research or authoring implementation in this directory. The actual legacy renderer already resides at `layer1_intelligence/notation_authoring/rendering/pdf/legacy_symbolic/`. The root `cwsr.py` imports that actual renderer directly. The sole explicit Python dependency on the old package path was the migration regression test; the research README and renderer README also described the old path as a compatibility interface.
+
+### Architecture decision
+The directory is outdated as an active `notation_system_develop` package. Symbol drawing and PDF score layout are rendering responsibilities, not notation-system research or canonical notation definition. The implementation remains in the Layer-1 notation-authoring renderer archive; no renderer implementation was duplicated or moved.
+
+### Migration performed
+1. Preserved the three compatibility wrapper files under `layer1_intelligence/notation_system_develop/legacy/score_symbolic/`.
+2. Added an archive README explaining that the old `notation_system_develop.score_symbolic` import path is retired and that the package is retained only as migration history.
+3. Removed the former active-looking `layer1_intelligence/notation_system_develop/score_symbolic/` directory.
+4. Updated `notation_system_develop/README.md` to distinguish notation-system development from legacy score rendering.
+5. Updated `notation_authoring/rendering/pdf/legacy_symbolic/README.md` to identify the retired compatibility path.
+6. Updated `tests/test_legacy_symbolic_renderer_migration.py` to test that the archived wrapper still re-exports the actual Layer-1 legacy renderer.
+
+### Preserved boundaries
+- The historical implementation remains at `layer1_intelligence/notation_authoring/rendering/pdf/legacy_symbolic/`.
+- The current CWSR v1.2.1 composer and PDF renderer remain the active path for new scores.
+- The root `cwsr.py` import continues to target the actual historical renderer, not the retired wrapper package.
+- No Layer-2 taxonomy, notation schema or score-instance content was changed by this migration.
+- All changes target `research/three-layer-agi`; `master` remains untouched.
+
+### Validation
+The migration regression test was updated but has not yet been executed in this session. CI must be checked before claiming the change passed.
