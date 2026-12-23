@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # 《静夜思》 Human–Machine Performance Score v0.3
 
 **Date:** 2026-12-12  
