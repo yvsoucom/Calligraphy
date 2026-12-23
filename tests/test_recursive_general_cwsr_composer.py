@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import unicodedata
 import unittest
 
 from layer1_intelligence.notation_authoring.general_cwsr_composer import (
@@ -25,7 +26,10 @@ def synthetic_stroke_plans(text: str) -> dict[str, dict]:
                 "stroke_type_concept_id": stroke_type, "rhythm": {}, "performance": {},
             }],
         }
-        for glyph in dict.fromkeys(ch for ch in text if not ch.isspace())
+        for glyph in dict.fromkeys(
+            ch for ch in text
+            if not ch.isspace() and not unicodedata.category(ch).startswith("P")
+        )
     }
 
 
@@ -50,6 +54,18 @@ class RecursiveGeneralComposerTests(unittest.TestCase):
         self.assertEqual(["甲，乙！", "", "丙？"], [
             line["text"] for page in pages for line in page["lines"]
         ])
+        first_line = pages[0]["lines"][0]
+        text_units = first_line["information"]["attributes"]["cwsr_text_units"]
+        self.assertEqual(
+            [("甲", "character"), ("，", "punctuation"),
+             ("乙", "character"), ("！", "punctuation")],
+            [(unit["text"], unit["unit_type"]) for unit in text_units],
+        )
+        self.assertEqual(
+            ["line-1-char-1", None, "line-1-char-2", None],
+            [unit.get("character_id") for unit in text_units],
+        )
+        self.assertEqual(["甲", "乙"], [item["glyph"] for item in first_line["characters"]])
         self.assertEqual(
             ["line-1", "line-2", "line-3"],
             [line["line_id"] for page in pages for line in page["lines"]],
@@ -83,6 +99,29 @@ class RecursiveGeneralComposerTests(unittest.TestCase):
             if event["event"] == "enter" and event["node_id"] == "page-2"
         )
         self.assertLess(page1_return, page2_enter)
+
+    def test_punctuation_cannot_receive_character_stroke_plans(self):
+        request = AuthoringRequest(
+            text="甲，乙",
+            script_profile="kaishu",
+            scenario="quiet_studio",
+            stroke_plans={
+                **synthetic_stroke_plans("甲乙"),
+                "，": synthetic_stroke_plans("甲")["甲"],
+            },
+        )
+        with self.assertRaisesRegex(ValueError, "punctuation is a typed text unit"):
+            compose_score(request, knowledge_root=EMPTY_KNOWLEDGE)
+
+    def test_unsupported_symbol_is_rejected_instead_of_silently_skipped(self):
+        request = AuthoringRequest(
+            text="甲🙂",
+            script_profile="kaishu",
+            scenario="quiet_studio",
+            stroke_plans=synthetic_stroke_plans("甲"),
+        )
+        with self.assertRaisesRegex(ValueError, "Unsupported non-character symbol"):
+            compose_score(request, knowledge_root=EMPTY_KNOWLEDGE)
 
     def test_page_partition_must_cover_every_source_line_exactly(self):
         request = AuthoringRequest(
