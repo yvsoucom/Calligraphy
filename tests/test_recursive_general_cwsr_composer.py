@@ -12,6 +12,23 @@ from layer1_intelligence.notation_authoring.general_cwsr_composer import (
 ROOT = Path(__file__).resolve().parents[1]
 EMPTY_KNOWLEDGE = Path("/__recursive_composer_empty_knowledge__")
 
+def synthetic_stroke_plans(text: str) -> dict[str, dict]:
+    from layer2_notation.notation_system.validation.taxonomy_loader import load_all_domain_taxonomies
+    concepts = load_all_domain_taxonomies()["WORK"]["concepts"]
+    stroke_type = next(item["id"] for item in concepts if "stroke" in item.get("scope", []))
+    return {
+        glyph: {
+            "plan_status": "complete",
+            "authoring": {"origin": "human_authored", "author": "synthetic test fixture"},
+            "strokes": [{
+                "stroke_id": "template-stroke", "stroke_index": 1,
+                "stroke_type_concept_id": stroke_type, "rhythm": {}, "performance": {},
+            }],
+        }
+        for glyph in dict.fromkeys(ch for ch in text if not ch.isspace())
+    }
+
+
 
 class RecursiveGeneralComposerTests(unittest.TestCase):
     def test_composes_multiple_pages_depth_first_and_preserves_source_text(self):
@@ -22,6 +39,7 @@ class RecursiveGeneralComposerTests(unittest.TestCase):
             scenario="quiet_studio",
             title="Recursive Arbitrary Text",
             composition={"page_line_counts": [2, 1]},
+            stroke_plans=synthetic_stroke_plans(source),
         )
         score, report = compose_score(request, knowledge_root=EMPTY_KNOWLEDGE)
 
@@ -38,7 +56,7 @@ class RecursiveGeneralComposerTests(unittest.TestCase):
         )
 
         events = report["recursive_composition"]["node_events"]
-        entered = [event for event in events if event["event"] == "enter"]
+        entered = [event for event in events if event["event"] == "enter" and event["node_type"] != "stroke"]
         self.assertEqual(
             ["whole_work", "page", "line", "character", "character",
              "character", "character", "line", "page", "line", "character",
@@ -52,9 +70,10 @@ class RecursiveGeneralComposerTests(unittest.TestCase):
              "line-3-char-1", "line-3-char-2"],
             [event["node_id"] for event in entered],
         )
-        self.assertEqual(12, report["recursive_composition"]["node_count"])
+        self.assertGreater(report["recursive_composition"]["node_count"], 12)
         self.assertEqual([2, 1], report["recursive_composition"]["page_line_counts"])
-        self.assertFalse(report["recursive_composition"]["optional_strokes_included"])
+        self.assertTrue(report["recursive_composition"]["optional_strokes_included"])
+        self.assertIn("stroke", report["recursive_composition"]["canonical_hierarchy"])
 
         # The page returns only after all of its descendants; then the next page begins.
         page1_return = next(
