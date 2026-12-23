@@ -103,6 +103,7 @@ class TaxonomyComposerIntegrationTests(unittest.TestCase):
             selection = report["accepted_finding_selection"]
             self.assertEqual(1, selection["selected_count"])
             self.assertEqual(["integration-work-finding"], selection["selected_finding_ids"])
+            self.assertEqual("high", selection["selected_evidence_rankings"][0]["source_ranking"][0]["trust_level"])
             self.assertEqual(1, report["knowledge_findings_application"]["applied_count"])
             self.assertEqual(
                 work_concept["id"],
