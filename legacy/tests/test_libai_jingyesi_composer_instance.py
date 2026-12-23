@@ -9,7 +9,7 @@ from layer1_intelligence.notation_authoring.general_cwsr_composer import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-REQUEST = ROOT / "layer1_intelligence" / "notation_authoring" / "examples" / "requests" / "libai_jingyesi_kaishu_v1_2_1.json"
+REQUEST = ROOT / "layer1_intelligence" / "notation_authoring" / "legacy" / "examples" / "requests" / "libai_jingyesi_kaishu_v1_2_1.json"
 EXPECTED_LINES = ["床前明月光，", "疑是地上霜。", "举头望明月，", "低头思故乡。"]
 PUNCTUATION = "，。！？；：、,.!?;:"
 
