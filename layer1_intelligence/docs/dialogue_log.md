@@ -1894,3 +1894,35 @@ This decision supersedes the earlier assumption that all non-verified sequences 
 ### Status and approval boundary
 
 This entry records the user's clarification and the resulting implementation policy. No composer, schema, semantic validator, tests, prose request files, score instances or reports were modified in this step; no tests were run. Implementation remains on `research/three-layer-agi`, and `master` remains untouched.
+
+
+## 2026-12-24 — Implementation authorization and resolver/schema audit
+
+**Record type:** User authorization, implementation acceptance policy and current code audit  
+**Branch:** `research/three-layer-agi`
+
+### User authorization
+
+The user explicitly approved proceeding with the composer, schema/validator and test changes described in the preceding audit, and asked that this discussion be saved. Work is restricted to this branch; `master` remains untouched.
+
+### Confirmed implementation requirements
+
+- Expose one public natural-prose composer entry point, `compose(text: str)`; file loading must read UTF-8 text and pass the resulting string to that same entry point.
+- Keep normalized authoring structures internal. Do not require a YAML-like/key-value header or explicit `scenario:` field in user prose.
+- Infer the script and authoring intent only when the prose supports them. If a required choice is genuinely ambiguous, return a clear clarification error/result rather than silently guessing.
+- Add a natural-prose request fixture for Yan Zhenqing's 《多宝塔碑》, identifying the National Palace Museum Ming-rubbing textual witness (collection record 33063 / 贈拓00036500000) and preserving transcription/layout and historical-performance limitations.
+- Add unified file-driven and direct-string tests through the same public API.
+- Verified sequences may compose as verified; usable candidate sequences may compose only as candidate/provisional and must carry a clear human-review note; a required sequence with no usable verified or candidate sequence must reject composition.
+- Candidate status is not a synonym for completion or verification. Preserve source, rationale, confidence, limitations and alternatives/partial order where present. Do not fabricate a total order from unresolved alternatives.
+
+### Additional evidence from the active resolver and source records
+
+- The GF 0023-2020 local dataset explicitly scopes itself to Mainland China standardized Simplified Chinese forms and primary stroke features. Its records use `sequence_status: primary_feature_transcribed` and `full_stroke_subtype_status: pending_subtype_mapping`; this is an authoritative primary-feature sequence within the stated scope, while subordinate script-specific subtype detail remains unresolved.
+- The resolver currently selects syntactically valid exact-glyph sequences without making `sequence_status` determine verified-versus-candidate acceptance. It currently writes `stroke_plan.plan_status: complete` for the selected GF records even when subordinate subtype mapping is pending. That field currently means a determinate primary-feature sequence exists, but its name can be misread as complete verified calligraphic knowledge; score notes/detail-level must continue to disclose the narrower scope.
+- The separate Li Bai research-candidate dossier is deliberately outside active exact-character search roots and explicitly prohibits promotion of its candidates into composer stroke plans. It must not be silently ingested merely to make candidate tests pass. Candidate acceptance should be tested with a clearly controlled candidate fixture or an explicitly approved candidate source path, not by bypassing the dossier's restrictions.
+- The active schema requires `plan_status: complete`; the semantic validator independently requires the same. A candidate status therefore needs an explicit schema/semantic representation, with a required review note and a machine-readable status.
+- The existing geometry fallback is font-derived ordered vector data, not historical brush execution; its provenance and limitations must remain explicit.
+
+### Current status at the end of this audit
+
+This entry records authorization and the verified source-code/data findings. It does **not** claim that the implementation has been completed. The composer, schema, validator, CLI, README, test suite and request fixtures still require coordinated edits and actual test execution. No score or rendered artifact has been generated in this step. No commit/push of implementation changes is claimed here.
