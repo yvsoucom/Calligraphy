@@ -168,5 +168,35 @@ class TaxonomyMappingAgentTests(unittest.TestCase):
                          result["unresolved_groups"][0]["reason"])
 
 
+    def test_out_of_scope_high_trust_source_does_not_beat_applicable_source(self):
+        findings = [
+            {
+                "finding_id": "irrelevant-high", "node_id": "line-1", "domain": "WORK",
+                "scope": "line", "review_status": "verified",
+                "taxonomy_annotation": {"concept_id": "cwsr.work.balance", "value": "x"},
+                "source_refs": ["src:medical"],
+                "source_assessments": [{
+                    "source_id": "src:medical", "trust_level": "high",
+                    "authority_scope": "medical device calibration",
+                    "verified_identity": True, "registry_status": "verified",
+                }],
+            },
+            {
+                "finding_id": "applicable-low", "node_id": "line-1", "domain": "WORK",
+                "scope": "line", "review_status": "verified",
+                "taxonomy_annotation": {"concept_id": "cwsr.work.balance", "value": "y"},
+                "source_refs": ["src:calligraphy"],
+                "source_assessments": [{
+                    "source_id": "src:calligraphy", "trust_level": "low",
+                    "authority_scope": "calligraphy work composition and line structure",
+                    "verified_identity": False, "registry_status": "provisional",
+                }],
+            },
+        ]
+        result = select_ranked_applicable_findings(findings)
+        self.assertEqual(["applicable-low"],
+                         [item["finding_id"] for item in result["selected_findings"]])
+
+
 if __name__ == "__main__":
     unittest.main()
