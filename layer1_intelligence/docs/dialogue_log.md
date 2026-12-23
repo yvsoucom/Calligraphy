@@ -5490,3 +5490,60 @@ No canonical JSON score or PDF was generated in this pass. The composer was not 
 7. Add generic unit and integration tests, then regenerate the poem score and PDF only after all 17 unique glyphs have complete accepted plans and schema/semantic validation passes.
 
 This implementation is general Layer-1 knowledge/composer functionality, not a Li Bai-specific generator. The current poem request remains the regression input. No CI pass or score-generation success is claimed. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+
+### External compositional stroke-order evidence and quadrant precedence model — 2026-12-23
+
+**Record type:** Approved resolver design refinement; implementation and regression tests remain the next coding task
+**Branch:** `research/three-layer-agi`
+
+The user approved using trustworthy external compositional knowledge when the Layer-1 corpus is insufficient and proposed a four-quadrant component ordering model: left-upper (1), left-lower (2), right-upper (3), right-lower (4), with left-before-right and upper-before-lower.
+
+#### External sources reviewed
+
+1. **GF 3002—1999, GB 13000.1 Character Stroke Order Standard**, issued by the National Language Commission. The standard defines character components and stroke order, describes how sequences for characters built from already standardized characters/components can be determined by those component sequences, and discusses structural analogy and special composite-component cases. It is a primary normative source for the Mainland GB 13000.1 scope, but applicability must be checked against the exact target character/form and the standard's jurisdiction. URL: https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020150902457900316281.pdf
+2. **GF 0017—2013**, issued by the Ministry of Education and National Language Commission. It defines a component as a character-forming unit made of strokes, distinguishes basic and compound components, defines character structure and disassembly, and requires component disassembly to follow the relevant component standards (GF 3001—1997 / GF 0014—2009) and stroke order to follow GF 3002—1999. This is useful for defining the resolver's evidence requirements and decomposition boundaries. URL: https://www.moe.gov.cn/ewebeditor/uploadfile/2015/03/02/20150302164910787.pdf
+3. **Taiwan Ministry of Education, Basic Rules of Stroke Order (2025)**. Its published rules explicitly include left-to-right for side-by-side components and top-to-bottom for upper/lower components, while also documenting exceptions such as enclosures, center-before-sides, bottom enclosure closure, and special component rules. This is an authoritative source for Taiwan's standard-form teaching profile, not automatically the controlling standard for simplified Mainland Kaishu. URL: https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1
+
+#### Quadrant model: precedence constraints, not an unconditional fixed sequence
+
+For four independently identified components occupying the four quadrants:
+- 1 = upper-left
+- 2 = lower-left
+- 3 = upper-right
+- 4 = lower-right
+
+The two general relations yield these precedence edges:
+- upper-before-lower in the left column: 1 < 2
+- upper-before-lower in the right column: 3 < 4
+- left-before-right in the upper row: 1 < 3
+- left-before-right in the lower row: 2 < 4
+
+These edges do **not** uniquely imply the total order 1, 2, 3, 4. At least two topological orders satisfy them: 1, 2, 3, 4 and 1, 3, 2, 4. A resolver must therefore preserve a partial-order graph and must not silently choose one total sequence unless an additional applicable standard rule or character-specific source resolves the choice.
+
+The model is conditional: it applies only when the character's decomposition into those four actual components and their spatial positions has been established by a trusted, target-form-applicable source. It is not permission to divide any glyph visually into quadrants or assume that component completion is always atomic.
+
+#### Resolver requirements refined
+
+- Use external sources when local accepted knowledge is insufficient; store source identity, URL, publisher/authority, version/date, jurisdiction, exact section/page/table/character locator, access date, claim supported, rights status and applicability limitations.
+- Rank evidence by the particular claim and target form. Mainland simplified Kaishu, Taiwan standard forms, historical variants and a calligrapher-specific exemplar are not interchangeable.
+- Keep decomposition evidence separate from stroke-order evidence. A source that establishes a component tree does not necessarily establish the component's internal stroke order.
+- Represent component decomposition as a sourced tree (including alternatives/conflicts) and spatial topology as typed relations.
+- Represent general ordering principles as a directed precedence graph. Validate acyclicity; preserve all source/rule references for each edge.
+- Preserve each component's independently verified internal stroke sequence. Merge component sequences only where component-level and cross-component ordering constraints support it.
+- Add specific exceptions/overrides only from applicable authoritative evidence; do not apply left-right/top-bottom rules over enclosure, center-first, spanning-stroke, or other special rules where those are relevant.
+- Emit a complete sequence only when the constraints and evidence determine a defensible order. If multiple total orders remain, retain ambiguity and do not manufacture a unique sequence.
+- Mark derived results `rule_derived`, preserve derivation and audit trails, and require agent review plus explicit acceptance before composer use. Never relabel a derived sequence as `source_verified`.
+- Keep the mechanism reusable for all characters and scripts; do not hard-code Li Bai glyphs into the resolver.
+
+#### Implementation/test plan
+
+1. Implement generic component-tree and source-evidence models.
+2. Implement rule applicability and precedence-edge generation, including the four-quadrant case and explicit exception rules.
+3. Implement topological-order analysis that reports unique order, multiple valid orders, cycle/conflict, or unresolved component sequence.
+4. Add evidence audit and explicit agent acceptance gates.
+5. Add regression tests for the two valid quadrant orders, non-unique ordering, missing internal component sequence, conflicting source claims, wrong jurisdiction/script applicability, exception precedence, cyclic constraints, and refusal to promote unreviewed derived results.
+6. Integrate with the generic CWSR composer only after the representation can preserve derivation provenance compatibly with schema v1.2.1 (or after a deliberate schema version decision).
+
+No resolver code, score instance or PDF was generated in this discussion-save step. The canonical Li Bai poem score remains blocked until the implementation and audits pass. No CI result is claimed. `master` remains untouched.
