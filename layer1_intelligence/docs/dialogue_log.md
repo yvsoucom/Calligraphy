@@ -5425,3 +5425,13 @@ The request explicitly forbids synthetic stroke plans and unsupported brush geom
 A new regression test, `tests/test_libai_jingyesi_composer_instance.py`, checks the canonical schema and semantic validator, exact four-line/20-character text structure, source-backed complete stroke plans, absence of scenario-injected rhythm/performance content, and the hierarchical analysis report. CI now generates one canonical JSON score, compiles its human-readable PDF, persists the validated JSON score to this research branch, uploads both artifacts, and then runs the complete unittest suite.
 
 The obsolete scenario directory, poem-specific scenario generator and scenario test module have been deleted. The earlier Layer-1 knowledge corpus and legacy score drafts are retained as historical/reference material; they are not silently promoted into the new canonical instance. Generation is not considered complete until the new CI run succeeds and the generated score is committed. `master` remains untouched.
+
+
+### CI-discovered punctuation and unresolved Li Bai glyph evidence — 2026-12-23
+
+The first canonical-composer regression run exposed two facts that change the regeneration gate:
+
+1. The generic composer was creating stroke-bearing character nodes for punctuation. It has been corrected so line/work text preserves punctuation verbatim while punctuation marks are not represented as stroke-bearing character nodes. The recursive-composer regression now verifies that only actual glyphs enter the character/stroke hierarchy.
+2. With punctuation excluded, the source-backed Layer-1 resolver still cannot determine exact character stroke sequences for **疑、霜、望**. The existing GF 0023-2020 data file contains explicit placeholder rows for these glyphs with null stroke counts/sequences and `unverified_pending_source_row_extraction` status. The composer correctly fails closed on these three glyphs.
+
+No secondary-source sequence has been silently promoted to accepted Layer-1 knowledge, and no synthetic or guessed stroke plan has been inserted. The poem request and composer path remain in place, but CI generation/PDF/branch-persistence steps are gated off until those three exact-glyph records are extracted from a trusted source, provenance-logged, independently checked and accepted. The replacement regression explicitly verifies the fail-closed behavior. This means the obsolete scenario directory is removed, but a valid canonical poem score has **not** yet been regenerated. The master branch remains untouched.
