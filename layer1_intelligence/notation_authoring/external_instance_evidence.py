@@ -172,7 +172,10 @@ def apply_provisional_external_evidence(
                     character["stroke_plan"] = {
                         "plan_status": "complete",
                         "detail_level": "primary_feature",
-                        "authoring": {"origin": "external_source_derived_provisional"},
+                        "authoring": {
+                            "origin": "source_derived",
+                            "rationale": "Provisional external evidence; not promoted to Layer-1 knowledge.",
+                        },
                         "source_refs": [source_id],
                         "strokes": strokes,
                     }
