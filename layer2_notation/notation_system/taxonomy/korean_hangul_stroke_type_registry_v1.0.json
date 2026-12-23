@@ -12,7 +12,7 @@
   "status": "hangul_localized_terminology_catalogue_no_independent_primitive_ids_yet",
   "scope": {
     "purpose": "Record Hangul-specific stroke construction context without duplicating generic geometric primitives or Han stroke identities.",
-    "coverage_claim": "No independent Korean-only primitive stroke-type identities are asserted in this revision. Common directional/contour descriptors are retained as generic geometry labels applicable to Hangul Jamo occurrences.",
+    "coverage_claim": "No independent Korean-only primitive stroke-type identities are asserted in this revision. Common directional/contour descriptors are retained as generic geometry labels applicable to Hangul Jamo occurrences. A 2024 HRD Korea standard textbook supplies attested elementary Jamo examples with stroke counts/order diagrams; these examples are recorded at Jamo level rather than promoted to primitive type identities.",
     "unit": "A stroke primitive or contour class used in the construction of a Jamo written form; a Jamo may contain multiple separately ordered strokes.",
     "separation": "Hangul Jamo are alphabetic letters, not Chinese characters. A visible stroke is an occurrence-level construction unit; generic geometry descriptors are not Korean-specific identities.",
     "orthography_policy": "Modern Hangul Jamo and precomposed syllable blocks are distinct levels. The 11,172 modern syllable blocks are compositions, not extra stroke-type identities.",
@@ -42,6 +42,18 @@
       "authority": "Unicode Consortium",
       "use": "Defines modern Hangul Jamo and syllable-block encoding/composition context.",
       "limitations": "Encoding and orthographic structure do not by themselves define calligraphic stroke categories or brush execution."
+    },
+    {
+      "source_id": "KOR_HRDKOREA_STANDARD_KOREAN_TEXTBOOK_2024",
+      "title": "한국산업인력공단, EPS-TOPIK NEW 한국어 표준교재 1: 일상생활 한국어",
+      "url": "https://epstopik.hrdkorea.or.kr/epstopik/eps_klt/EPS-TOPIK_textbook1.pdf",
+      "authority": "Human Resources Development Service of Korea (한국산업인력공단), published 2024-11-30",
+      "use": "Provides modern Hangul Jamo writing-order diagrams and stroke counts for consonants; explicitly says circled numbers and arrows indicate stroke order and direction. Also gives ordered construction of vowel Jamo using vertical and horizontal strokes.",
+      "limitations": "A beginner Korean-language textbook, not an exhaustive Hangul calligraphic taxonomy or evidence for brush execution/historical forms.",
+      "evidence_locators": [
+        "Printed page 30 / PDF page 30: consonant writing table and explanation of numbered stroke-order arrows",
+        "Printed page 31 / PDF page 31: vowel writing order table"
+      ]
     }
   ],
   "cautions": [
@@ -49,7 +61,10 @@
     "Hangul is a Korean alphabet, not a Chinese-character script; do not describe it as containing Chinese characters.",
     "Korean also uses Hanja in some contexts. Hanja character stroke identities should reference the shared Han inventory, with Korean/Hanja-specific forms and ordering recorded only where evidenced.",
     "The listed Korean terms describe generic geometry or stroke construction, not independently unique Korean stroke types.",
-    "Jamo-specific sequences, segmentation, allographs and calligraphic realization belong to evidence-backed Jamo exemplars and score instances."
+    "Jamo-specific sequences, segmentation, allographs and calligraphic realization belong to evidence-backed Jamo exemplars and score instances.",
+    "The HRD Korea examples document pedagogical modern Jamo stroke counts and ordered diagrams; they do not establish a unique Korean primitive stroke taxonomy or brush-calligraphy behavior.",
+    "Where this registry records only a stroke count, the exact path/direction remains untranscribed and must not be reconstructed from the count alone.",
+    "Jamo-specific order is attached to the Jamo exemplar; horizontal/vertical descriptors remain generic geometry labels."
   ],
   "shared_generic_geometry": [
     {
@@ -98,5 +113,108 @@
     "Jamo-specific stroke segmentation and sequence",
     "Jamo combination into precomposed syllable blocks",
     "Jamo allograph and writing/calligraphic realization"
-  ]
+  ],
+  "jamo_stroke_order_examples": {
+    "source_id": "KOR_HRDKOREA_STANDARD_KOREAN_TEXTBOOK_2024",
+    "status": "source_attested_basic_instruction_examples_not_calligraphic_canonical_models",
+    "consonants": [
+      {
+        "jamo": "ㄱ",
+        "strokes": 1,
+        "sequence_detail": "numbered diagram present; directional path not transcribed here"
+      },
+      {
+        "jamo": "ㄴ",
+        "strokes": 1,
+        "sequence_detail": "numbered diagram present; directional path not transcribed here"
+      },
+      {
+        "jamo": "ㄷ",
+        "strokes": 2,
+        "sequence_detail": "numbered diagram present; directional path not transcribed here"
+      },
+      {
+        "jamo": "ㄹ",
+        "strokes": 3,
+        "sequence_detail": "numbered diagram present; directional path not transcribed here"
+      },
+      {
+        "jamo": "ㅁ",
+        "strokes": 3,
+        "sequence_detail": "numbered diagram present; directional path not transcribed here"
+      },
+      {
+        "jamo": "ㅂ",
+        "strokes": 4,
+        "sequence_detail": "numbered diagram present; directional path not transcribed here"
+      },
+      {
+        "jamo": "ㅅ",
+        "strokes": 2,
+        "sequence_detail": "numbered diagram present; directional path not transcribed here"
+      },
+      {
+        "jamo": "ㅇ",
+        "strokes": 1,
+        "sequence_detail": "numbered diagram present; directional path not transcribed here"
+      },
+      {
+        "jamo": "ㅈ",
+        "strokes": 2,
+        "sequence_detail": "numbered diagram present; directional path not transcribed here"
+      },
+      {
+        "jamo": "ㅎ",
+        "strokes": 3,
+        "sequence_detail": "numbered diagram present; directional path not transcribed here"
+      }
+    ],
+    "vowels": [
+      {
+        "jamo": "ㅣ",
+        "strokes": 1,
+        "ordered_geometry": [
+          "vertical"
+        ],
+        "source_order": "one vertical stroke"
+      },
+      {
+        "jamo": "ㅏ",
+        "strokes": 2,
+        "ordered_geometry": [
+          "vertical",
+          "horizontal"
+        ],
+        "source_order": "vertical then horizontal"
+      },
+      {
+        "jamo": "ㅑ",
+        "strokes": 3,
+        "ordered_geometry": [
+          "vertical",
+          "horizontal",
+          "horizontal"
+        ],
+        "source_order": "vertical then upper horizontal then lower horizontal"
+      },
+      {
+        "jamo": "ㅓ",
+        "strokes": 2,
+        "ordered_geometry": [
+          "horizontal",
+          "vertical"
+        ],
+        "source_order": "horizontal then vertical"
+      },
+      {
+        "jamo": "ㅡ",
+        "strokes": 1,
+        "ordered_geometry": [
+          "horizontal"
+        ],
+        "source_order": "one horizontal stroke"
+      }
+    ],
+    "interpretation": "These examples demonstrate that Hangul-specific stroke segmentation and order belong to individual Jamo exemplars. Horizontal and vertical are reusable generic geometry descriptors; the Jamo-specific sequence is not a new Korean-only stroke identity. Do not infer undocumented paths from the count alone."
+  }
 }
