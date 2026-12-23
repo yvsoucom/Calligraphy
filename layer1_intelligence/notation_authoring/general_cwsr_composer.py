@@ -22,7 +22,9 @@ try:
         build_hierarchical_analysis_plan, complete_hierarchical_analysis,
     )
     from layer1_intelligence.notation_authoring.taxonomy_annotation_mapper import apply_explicit_taxonomy_annotations
-    from layer1_intelligence.notation_authoring.taxonomy_mapping_agent import assess_taxonomy_candidates
+    from layer1_intelligence.notation_authoring.taxonomy_mapping_agent import (
+        assess_taxonomy_candidates, select_ranked_applicable_findings,
+    )
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
@@ -30,7 +32,7 @@ try:
 except ImportError:
     from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan, complete_hierarchical_analysis
     from taxonomy_annotation_mapper import apply_explicit_taxonomy_annotations
-    from taxonomy_mapping_agent import assess_taxonomy_candidates
+    from taxonomy_mapping_agent import assess_taxonomy_candidates, select_ranked_applicable_findings
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
@@ -834,14 +836,28 @@ def compose_score(
                 finding, taxonomy_mapping_agent,
             ))
     coverage["taxonomy_mapping_reviews"] = mapping_reviews
-    coverage["taxonomy_mapping_policy"] = (
-        "Candidate ranking is retrieval-only. The injected agent separately assesses semantic "
-        "fit and evidence support. The composer records recommendations but never accepts them. "
-        "An explicit reviewer must call accept_taxonomy_mapping, persist the accepted mapping "
-        "in the reviewed knowledge record, and rerun composition before formal annotation."
+    finding_selection = select_ranked_applicable_findings(
+        coverage["analysis_plan"].get("findings", [])
     )
+    coverage["accepted_finding_selection"] = {
+        "selected_count": len(finding_selection["selected_findings"]),
+        "selected_finding_ids": [x.get("finding_id") for x in finding_selection["selected_findings"]],
+        "unresolved_groups": finding_selection["unresolved_groups"],
+        "policy": finding_selection["selection_policy"],
+    }
+    coverage["taxonomy_mapping_policy"] = (
+        "Source evidence is ranked claim-by-claim within declared authority scope. Taxonomy "
+        "recommendations require semantic fit, direct evidence support and all five audit stages. "
+        "The composer never accepts recommendations. Only reviewed/verified findings with an "
+        "explicitly accepted taxonomy annotation are eligible; highest-ranked applicable findings "
+        "are selected, while equal-ranked conflicts remain unresolved."
+    )
+    application_analysis = {
+        **coverage["analysis_plan"],
+        "findings": finding_selection["selected_findings"],
+    }
     coverage["knowledge_findings_application"] = _apply_hierarchical_findings(
-        score, coverage["analysis_plan"]
+        score, application_analysis
     )
     coverage["web_discovery_requests"] = build_web_search_queries(
         coverage["local_knowledge_coverage"]["gaps"],
