@@ -23,5 +23,8 @@
     "existing_cwsr_score_schema_unchanged": true,
     "semantic_reference_validation_required": true,
     "expert_acceptance_required": true
+  },
+  "registries": {
+    "han_kaishu": "han/kaishu_registry.json"
   }
 }
