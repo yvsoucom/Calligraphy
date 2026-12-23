@@ -4547,3 +4547,25 @@ A second pass found additional stale references and corrected them:
 - The audit report now explicitly identifies `cwsr_score_renderer_v1.py` as a historical v1.0.0 renderer importing the archived v1.0.0 builder; it is a candidate for a later explicit legacy renderer package.
 
 These are documentation/status corrections only. The 0.3.0 fixture directory, compatibility shims, old registry and renderers have not been moved or deleted.
+
+
+## 2026-12-23 — Archive Historical Performance Fixtures and Isolate v1.0.0 Renderer
+
+**User request:** proceed with the next cleanup steps identified by the Layer-1/Layer-2 outdated-file audit, and save the discussion.
+
+**CI check before migration:** GitHub Actions run #1309 (`51199161614`) on commit `fee2a23a40dd054c9d2daa2513a582da7e2e3ff1` completed successfully. Schema/semantic conformance, scenario generation, both PDF compilation steps, artifact upload, and the complete unittest suite all passed.
+
+**Layer-2 migration:**
+- Copied the three synthetic CWSR 0.3.0-draft performance fixtures and their README into `notation_instance/legacy/performance_scenarios_v0.3.0_draft/`.
+- Updated `tests/test_cwsr_performance_scenarios.py` to load the archived location. It remains part of the complete test suite as explicit historical regression coverage.
+- Updated the Layer-2 root README, notation-instance README, legacy archive README and the audit report. The 0.3.0-draft family is no longer presented as an active instance collection.
+
+**Layer-1 renderer migration:**
+- Copied the CWSR v1.0.0 renderer module into `notation_authoring/rendering/pdf/legacy/cwsr_score_renderer_v1.py`.
+- Added `rendering/pdf/legacy/__init__.py` and a README describing the archived renderer contract.
+- Updated the public `cwsr_score_renderer.py` dispatcher to import the v1.0.0 renderer from the explicit legacy package.
+- Updated Layer-1 authoring and PDF-renderer documentation to distinguish active v1.2.1 compilation from historical v1.0.0 reproduction.
+
+**Important remaining boundary:** the pre-v1.0.0 rendering fallback and its standalone-symbol-registry helpers remain embedded in the public dispatcher. They were not extracted in this migration because the legacy normalization, font and registry helpers are coupled to that path. `tests/test_cwsr_score_renderer.py` remains as dispatcher/legacy regression coverage; `tests/test_cwsr_v1_2_1_pdf_renderer.py` remains the dedicated current compiler suite. Do not claim complete historical-renderer isolation until the pre-v1.0.0 fallback is separately extracted and a repository-wide import/path scan passes.
+
+No historical JSON content was altered; the fixtures are being relocated as a directory-level lifecycle correction. All changes remain on `research/three-layer-agi`; `master` is untouched. CI for the migration commit must be checked before claiming the migration passed.
