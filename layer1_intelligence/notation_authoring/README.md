@@ -59,18 +59,13 @@ The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Whe
 - Every authored Layer-2 instance should preserve source traceability in its provenance metadata: stable source ID, source role, Layer-1 relative path or public URL, rights/license, retrieval date, and checksum when available. Do not use machine-specific absolute paths.
 
 
-## CWSR v1.2.1 Li Bai scenario fixtures
+## Li Bai 静夜思 CWSR v1.2.1 canonical instance
 
-- `libai_jingyesi_v1_2_1_scenarios.py` is a **poem-specific regression fixture generator**, not the general-purpose authoring engine. Its poem text, lineation, Kaishu selection, three scenarios, concept IDs and annotations are deliberately hard-coded to exercise the v1.2.1 schema and semantic validator.
-- It generates three examples:
-  1. `01_quiet_studio.json` — sequence-first, with sparse rhythm/performance annotations.
-  2. `02_rhythm_authored.json` — relative duration, grouping, accents, pauses and cadence; no compulsory clock or BPM.
-  3. `03_full_performance.json` — optional preparation, embodied movement, brush handling, writing, review and audience-facing presentation.
-- Run from the repository root:
+The former three-scenario fixtures and poem-specific generator have been removed. The poem is now authored as one canonical Layer-2 instance through `general_cwsr_composer.py`, using the request file:
 
-    PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v12_scenarios
+`examples/requests/libai_jingyesi_kaishu_v1_2_1.json`
 
-- These fixtures remain useful regression examples. Do not extend this file into a collection of poem-specific production generators. New user works should be authored through the implemented `general_cwsr_composer.py` entry point.
+The request selects Kaishu as a script constraint and the neutral `source_transcription` mode. It preserves the four editorial poem lines and does not inject scenario-authored rhythm or performance annotations. Character stroke plans must come from exact-glyph, source-backed Layer-1 knowledge; synthetic plans, unresolved conflicts, and unsupported brush-performance details are not accepted. CI generates and validates the canonical JSON instance and its human-readable PDF under `layer2_notation/notation_instance/instances/`.
 
 ## General-purpose CWSR v1.2.1 composer — implemented
 
