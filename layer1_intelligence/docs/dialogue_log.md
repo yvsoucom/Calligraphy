@@ -4575,3 +4575,44 @@ No historical JSON content was altered; the three original fixture paths and ori
 
 
 **Final migration CI result — 2026-12-23:** GitHub Actions run #1336 (`51210761954`) on commit `ae19baa213e58bcb49b3d0537ea1d939eeb10a9b` completed successfully. The CWSR v1.2.1 schema/semantic tests, three-scenario generation, both human-readable PDF compilation steps, PDF artifact upload and complete unittest suite all passed. The stale v1.0.0 test import correction is therefore validated. `master` remains at `0c27f6e8e1251a635fe316680c375b8e22bde19a` and was not modified.
+
+
+## 2026-12-23 — Taxonomy-Wide Optional Symbol Policy and Registry Archival
+
+**Record type:** Taxonomy symbol-coverage review, compatibility migration and documentation update  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+The user approved the second approach: the `symbol` field remains optional rather than being mandatory or populated with `null` for every concept. The user also requested the broadest practical symbol coverage and that this discussion be saved.
+
+### Final policy
+- The `symbol` property is uniformly available to concepts in all three peer domains: WORK, RHYTHM and PERFORMANCE.
+- Include an embedded symbol object whenever a concept has a clear, stable, semantically useful glyph.
+- Omit the property when a concept is better expressed as a typed value, relation, measurement, descriptive feature, linguistic/orthographic analysis or evidence record.
+- Do not invent glyphs simply to increase coverage, duplicate a glyph for unrelated meanings, or turn structural delimiters and epistemic/verification states into domain concepts.
+- The semantic concept ID and definition remain authoritative; the glyph is only a replaceable human-facing display form.
+- Concepts without a glyph omit `symbol`; the field is not populated with `null`.
+
+### Coverage review
+Reviewed the manifest-declared taxonomy: 119 WORK concepts, 37 RHYTHM concepts and 31 PERFORMANCE concepts (187 total). Forty-three concepts currently carry embedded symbol objects. The remaining 144 concepts were reviewed as a coverage gap, not treated as a quota. Their definitions largely describe analytical attributes, component/character/line/page relations, temporal profiles, or multi-part observations that should be represented by structured values and relations rather than an arbitrary single glyph.
+
+The existing 43 embedded glyphs cover the legacy registry's domain-concept meanings. The remaining legacy registry entries are score-grammar delimiters and epistemic/verification markers (for example, page/line/character boundaries, stroke-event marks, unspecified, unknown and unverified). These belong to score structure or typed information status, not as extra concept-owned glyphs. Therefore no additional taxonomy glyphs were added merely to mirror the entire legacy registry.
+
+### Schema, tests and documentation
+1. Clarified the optional `symbol` property's purpose in `cwsr-domain-taxonomy.schema.json`; it remains optional and accepts an object only when a glyph is defined.
+2. Added a regression test that the field is available but not required, that current glyph coverage remains at least 43, and that embedded glyphs are unique across the three domains.
+3. Updated the taxonomy and notation-system READMEs and the root README to explain the optional concept-owned model and the legacy boundary.
+4. Updated the human-score layout specification to distinguish historical registry use from current v1.2.1 concept-owned glyphs.
+
+### Legacy registry archival
+Moved the unchanged v0.4.0 registry (59 entries, original status `DRAFT_FOR_REVIEW`) to:
+
+`layer2_notation/notation_system/taxonomy/legacy/cwsr-symbol-registry-v0.4.0.json`
+
+Updated the compatibility renderer, legacy score-symbol utility, and historical notation/taxonomy pointers to the archived path. The modular taxonomy loader and dedicated v1.2.1 renderer remain independent of the registry. Added `taxonomy/legacy/README.md` to document retention and retirement conditions.
+
+### Validation status and boundaries
+- The registry move is a location change, not semantic approval or a migration of old score IDs.
+- Pre-v1.2.1 score rendering remains a compatibility responsibility; do not delete the archived registry until those consumers and reproduction requirements are retired.
+- The new taxonomy test has been added, but no CI result is claimed in this record. A workflow run is required to verify the complete change set.
+- All changes target `research/three-layer-agi`; `master` remains untouched.
