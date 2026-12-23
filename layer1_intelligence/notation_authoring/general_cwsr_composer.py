@@ -1,8 +1,8 @@
 """General-purpose CWSR v1.2.1 authoring pipeline.
 
 This composer turns user-supplied text into a schema-pinned hierarchical score.
-Exact source-backed primary-feature sequences may be represented as partial
-stroke plans; unresolved subtypes and component structures remain explicit.
+Exact source-backed primary-feature sequences form complete plans at their
+declared granularity; unresolved subtypes and component structures remain explicit.
 """
 from __future__ import annotations
 
@@ -792,7 +792,7 @@ def compose_score(
         "node_events": recursive_traversal,
         "node_count": sum(event["event"] == "enter" for event in recursive_traversal),
         "traversal_order": "source_order_depth_first_with_parent_return",
-        "optional_strokes_included": any(
+        "stroke_nodes_included": any(
             event["node_type"] == "stroke" and event["event"] == "enter"
             for event in recursive_traversal
         ),
