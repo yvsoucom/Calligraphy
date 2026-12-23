@@ -238,6 +238,68 @@ class GeneralComposerTests(unittest.TestCase):
                 request, knowledge_root=Path("/__general_composer_test_empty_knowledge__")
             )
 
+    def test_source_transcription_composes_real_yan_family_temple_excerpt(self):
+        text = "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒\\n太子少保顏君廟碑銘并序"
+        request = AuthoringRequest(
+            text=text,
+            title="顏家廟碑 — opening transcription excerpt",
+            creator="Yan Zhenqing (institutional attribution; historical transmission debated)",
+            language="zh-Hant",
+            script_profile="kaishu",
+            scenario="source_transcription",
+            style="Yan Zhenqing-attributed Kaishu; source-witness study",
+            exemplar="Met object 64029 (visual reference only; distinct from NPM P1996 text witness)",
+            score_id="cwsr-yan-family-temple-stele-opening-excerpt-kaishu-source-transcription-v1-2-1",
+            authoring_intent="Create a source-grounded transcription excerpt without inventing historical performance, rhythm, geometry, or brush execution.",
+            evidence_constraints="Text from NPM P1996; visual reference from Met 1977.375.14a-d is a separate witness. Line breaks are editorial. Stroke order is conventional CNS11643/GF 0023 data, not Yan Zhenqing's historical brush-event sequence.",
+            source_refs=[
+                "npm_yan_family_temple_stele_p1996_transcription",
+                "met_yan_family_temple_stele_64029",
+                "cns11643_full_character_library",
+                "moe_gf0023_2020",
+            ],
+            text_source_refs=["npm_yan_family_temple_stele_p1996_transcription"],
+            text_provenance={
+                "provenance_id": "prov-npm-yf-p1996-text",
+                "epistemic_status": "sourced",
+                "source": "National Palace Museum, 顏氏家廟碑（一）冊, P1996",
+                "description": "Opening inscription text transcribed from the NPM P1996 collection record. This is a distinct album witness from the Met 1977.375.14a-d rubbing.",
+            },
+            additional_provenance=[{
+                "provenance_id": "prov-met-yf-64029-image",
+                "epistemic_status": "sourced",
+                "source": "The Metropolitan Museum of Art, object 64029",
+                "description": "Visual reference image for the 20th-century rubbing of the stele dated 780; used as a separate visual witness, not as the source of the NPM text transcription.",
+                "sha256": "cddd29cfe88163bb2c4e57b95632cf8d013c5b687418f08fdb891248063941fd",
+            }],
+        )
+        score, report = compose_score(request, allow_proposed=True)
+        self.assertEqual(score["work"]["text"], text)
+        self.assertEqual(report["scenario"], "source_transcription")
+        self.assertNotIn("rhythm", score["work"])
+        self.assertNotIn("performance", score["work"])
+        characters = [
+            character
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+        ]
+        self.assertEqual(len(characters), len(text.replace("\\n", "")))
+        self.assertTrue(all(character["stroke_plan"]["plan_status"] == "complete" for character in characters))
+        self.assertTrue(all(character["stroke_plan"]["strokes"] for character in characters))
+        self.assertTrue(all(
+            isinstance(stroke.get("rhythm"), dict) and isinstance(stroke.get("performance"), dict)
+            for character in characters for stroke in character["stroke_plan"]["strokes"]
+        ))
+        self.assertEqual(score["work"]["information"]["epistemic_status"], "sourced")
+        self.assertEqual(score["work"]["information"]["source_refs"], [
+            "npm_yan_family_temple_stele_p1996_transcription"
+        ])
+        self.assertEqual(score["provenance"][0]["provenance_id"], "prov-npm-yf-p1996-text")
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = save_score_instance(score, Path(tmp) / "yan_family_excerpt.json", allow_proposed=True)
+            self.assertTrue(saved.is_file())
+
     def test_invalid_script_is_rejected(self):
         with self.assertRaises(ValueError):
             compose_score(
