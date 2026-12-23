@@ -1024,3 +1024,56 @@ The repository already contained an earlier 32-entry Kaishu reference catalogue 
 
 #### Verification boundary
 The file must report 32 unique concepts, 32 symbol fields and a `feature_names_present` list equal to the user's exact 32-name inventory. All entries remain `PROPOSED`; this inventory correction is not expert validation. The Li Bai score, composer and score schema are not migrated by this change. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+### 2026-12-24 — Component identities belong in the Layer-2 notation system
+
+**Record type:** Layer-2 taxonomy architecture decision and component-inventory discussion  
+**Branch:** `research/three-layer-agi`
+
+#### User question and proposed inventory
+The user asked whether character component parts should also be represented in the Layer-2 notation system, and supplied a proposed inventory of 100 component names/labels. The inventory includes standalone-looking forms (for example 人、口、木、水), positional forms (for example 亻、氵、扌、讠、钅、衤), and labels explicitly marked as component identities (for example “丨 component identity”, “石 component identity”, “龍 component identity”). It also mixes Simplified and Traditional forms.
+
+#### Decision
+**Yes. Reusable component identities and their classification belong in the Layer-2 WORK notation system.** They are part of the vocabulary used to describe the visible organization of character forms. They should not be confined to individual character score instances or embedded in Layer-3 rendering code.
+
+#### Architectural separation
+
+1. **Layer 2 — notation system / taxonomy**
+   - Defines reusable component concepts and stable canonical component IDs.
+   - Records canonical names, display forms/glyphs, aliases, script and orthographic scope, component family/type, and evidence/provenance.
+   - Models relationships such as broader/narrower concepts, parent/subcomponent relations, positional allographs, historical allographs, and Simplified–Traditional form mappings where supported.
+   - Distinguishes a component identity from a particular visible glyph or positional form. For example, a shared identity may have a form used on the left side of a character; the relationship must be explicit rather than inferred from visual similarity.
+   - Keeps radical/indexing role, semantic function and phonetic function as separately sourced annotations. These roles are not interchangeable with graphic component identity.
+
+2. **Layer 2 — notation instances / character scores**
+   - Records which component identities and forms occur in a specific character occurrence.
+   - Stores the actual decomposition hierarchy, parent-child relations, spatial/structural roles, ordering constraints, and source/exemplar references for that occurrence.
+   - Allows alternative or uncertain decompositions to coexist with confidence and review status. A proposed taxonomy entry does not prove that a particular character contains that component.
+   - Preserves the distinction between component order and stroke order.
+
+3. **Layer 3 — implementation**
+   - Uses the Layer-2 decomposition as input when deriving or realizing geometry, trajectories, layout and rendered output.
+   - May resolve coordinates and implementation-specific details, but must not become the authoritative store of component identity or orthographic taxonomy.
+
+#### Interpretation of the supplied 100 labels
+- Treat the list as a **candidate inventory**, not as 100 already validated canonical concepts.
+- Do not assume every listed string denotes a distinct component identity. Some entries may be positional forms/allographs, alternate orthographic forms, aliases, subcomponents, or labels for a visual identity that is not itself a standalone character.
+- Preserve distinctions between identity and form. For example, 人 and 亻, 水 and 氵, 心 and 忄, 手 and 扌, 火 and 灬, 言 and 讠, 金 and 钅, 衣 and 衤, and 馬/马 or 魚/鱼 require explicit relationship types and script/form scope; do not collapse them into unrelated entries or silently treat them as identical glyphs.
+- Entries marked “component identity” should be stored as identity labels/records where justified, not blindly interpreted as literal glyph strings or as ordinary standalone characters.
+- Simplified and Traditional forms may be linked where a reliable source establishes the mapping, but mappings must be explicit and scope-aware. A Traditional form is not automatic evidence for the exact structure or stroke sequence of its Simplified counterpart.
+- Static images may support visual-form and decomposition hypotheses, but cannot establish temporal stroke order.
+
+#### Relationship to the existing taxonomy
+The current `layer2_notation/notation_system/taxonomy/work/components.json` defines general component concepts and relations (such as component unit, subcomponent, positional allograph, historical allograph, semantic/phonetic roles, radical-indexing role, position and order). It is a **conceptual schema layer**, not yet a complete catalogue of the individual reusable component identities in the supplied inventory. The next taxonomy design should extend this cleanly—likely with a dedicated component-identity catalogue or catalogues—rather than adding 100 raw names as untyped concepts to the existing generic file.
+
+#### Recommended implementation sequence
+1. Audit the 100 labels and normalize them into candidate identity records, preserving the user's supplied labels and order as source metadata.
+2. Classify each candidate as identity, glyph/form, positional allograph, alias, subcomponent, or unresolved candidate; record Simplified/Traditional and script scope explicitly.
+3. Assign stable canonical CWSR IDs only after identity boundaries and relationships are clear. Keep glyphs/display symbols separate from IDs.
+4. Attach applicable evidence and provenance at the level of the claim being made; keep unsupported or ambiguous candidates proposed/unresolved.
+5. Register the resulting catalogue in the WORK taxonomy manifest and add validation for unique IDs, valid relations, form mappings, scope and evidence metadata.
+6. Only then use those IDs in Layer-2 character instances and update composer/schema/tests as a coordinated migration. Do not infer component decomposition or stroke order from the inventory alone.
+
+#### Scope and status
+This entry records the agreed architectural direction and interpretation of the supplied inventory. It does not create or validate the 100 component records, modify `components.json`, migrate character scores, or change the composer/schema. All follow-up work remains on `research/three-layer-agi`; `master` remains untouched unless separately requested.
