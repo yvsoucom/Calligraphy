@@ -164,3 +164,6 @@ The earlier Section 3.4 note that the standalone symbol registry should not yet 
 - The archived registry remains required for pre-v1.2.1 compatibility until those consumers and historical score reproduction requirements are retired.
 
 This follow-up does not assert that CI has passed. The complete workflow must be checked after the migration commits.
+
+
+**Follow-up detail:** The historical registry pointers now identify archive version 0.4.0; the migration map preserves the original path as provenance, and the legacy Lishu fixture points to the archive. Per-score historical version pins were not rewritten.
