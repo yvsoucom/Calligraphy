@@ -3,6 +3,9 @@
 This module is glyph- and poem-independent. It derives only constraints supported
 by applicable evidence; it never invents component membership or stroke order.
 """
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 from collections import defaultdict
 from copy import deepcopy
