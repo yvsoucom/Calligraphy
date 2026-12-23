@@ -455,3 +455,31 @@ Implementation:
 - The general composer enables web research for unresolved character gaps by default when the research agent is enabled; local catalogue search remains first.
 - Added regression tests for empty local results, unreadable local sources, successful local retrieval (no unnecessary web request), and failures from all providers.
 - Retrieved source text and claims remain unverified/review-required; this change does not auto-apply web findings as accepted Layer-1 knowledge or as a verified stroke plan.
+
+
+## 2026-12-23 — Uncertain stroke-sequence candidates, Traditional Chinese fallback, and image evidence
+
+**Record type:** Character-sequence confidence and multilingual/script-form evidence policy
+
+### User clarification
+The user requested that the score retain a stroke sequence even when confidence is low, rather than treating the character as if no sequence exists. The user also asked to use Traditional Chinese evidence when Simplified Chinese evidence is unavailable, and whether a sequence may be guessed from a character image.
+
+### Decisions
+1. **Keep uncertain candidates.** If a proposed sequence exists but confidence is insufficient, preserve it in the Layer-2 score instance as a candidate. Record its confidence/status, the reason for uncertainty, supporting and conflicting evidence, and the exact source excerpt/locator. Do not erase it merely because it is not verified.
+2. **Do not equate candidate availability with acceptance.** A low-confidence or provisional sequence must not be represented as a verified/accepted stroke plan. The score should distinguish at least: no candidate found; candidate sequence available but unverified/low confidence; conflicting candidates; reviewed provisional candidate; and accepted sequence. Use schema-supported fields in CWSR v1.2.1; if it cannot express the distinctions, propose a deliberate schema version rather than inventing fields.
+3. **Retain source-level confidence explanations.** Confidence should not be an unexplained number alone. Record why confidence is limited (e.g. source is secondary, script/form mismatch, incomplete excerpt, no exact locator, disagreement between sources, or inferred decomposition). Preserve source title, URL, page/section/row, retrieval date, relevant original text, target glyph, script/form and jurisdiction.
+4. **Use Traditional Chinese evidence as an additional fallback.** If no adequate Simplified Chinese evidence is available, search for the corresponding Traditional Chinese character/form and retain its evidence in the score. Do not automatically transfer its stroke sequence to the Simplified form: simplified/traditional correspondences can involve structural changes, different component arrangements, or non-one-to-one mappings. Record the exact form represented by each source and mark any cross-form application as an explicit hypothesis requiring review.
+5. **Keep target form primary.** Prefer evidence matching the target glyph, script, form, style and historical scope. Traditional-form evidence can inform comparison or suggest a candidate for a Simplified target, but it is not automatically equivalent evidence for that target.
+6. **Character images may be evidence, but must not be used to guess stroke order from appearance alone.** A static character image can support visual observations about glyph shape, visible components, layout and variant form, subject to source/provenance and image quality. It generally cannot establish the temporal stroke sequence, hidden pen lifts, stroke direction, or construction order. A numbered stroke diagram, step-by-step image series, or animation may provide sequence evidence if its source, ordering convention and applicability are verified. Otherwise, image-derived interpretations remain visual hypotheses/candidates and must be labelled as such.
+7. **No silent promotion.** Image-derived, Traditional-form-derived or other externally retrieved candidates remain in the score's evidence/review notes. They do not become trusted Layer-1 knowledge without source/applicability review, validation and explicit acceptance.
+
+### Implementation implications
+- Extend the Layer-2 instance-level review notes so a character can have a non-empty candidate sequence and still carry an unresolved/low-confidence status.
+- Preserve the exact retrieved excerpt and source metadata beside the relevant unresolved claim; do not build a separate review interface.
+- Keep evidence for different script forms separate and explicitly link corresponding forms only when the mapping is supported.
+- Distinguish visual-form evidence from stroke-order evidence in claim types and validation.
+- Add tests for low-confidence candidate retention, Traditional-to-Simplified form mismatch, conflicting script-form candidates, static-image evidence not proving stroke order, and properly sourced numbered/animated stroke evidence.
+- Inspect CWSR v1.2.1 before selecting the concrete representation; do not weaken existing determinate-plan, provenance or acceptance gates.
+
+### Status boundary
+This entry records the user's requested policy and design decisions. It does not claim that these behaviors have been implemented or that any image-derived or Traditional Chinese candidate has been verified. `master` remains untouched.
