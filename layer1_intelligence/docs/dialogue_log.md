@@ -5567,3 +5567,18 @@ No resolver code, score instance or PDF was generated in this discussion-save st
 Fix diagnostic propagation/validation for the two failing tests, rerun the complete workflow, and proceed to authoritative decomposition and ordering research only after CI passes. Then model two-part vertical/horizontal structures, three-part mixed arrangements and adjacency as evidence-backed spatial/topological relations rather than hard-coded assumptions.
 
 No score or PDF was generated. `master` remains untouched.
+
+
+## 2026-12-23 — Compositional resolver diagnostic correction
+
+**User request:** Continue the resolver work, enforce the CI gate before broader layout-rule research, and save this discussion.
+
+The previous GitHub Actions run (run 1520, job 158435748822) was confirmed failed. Its detailed log showed that all 13 CWSR schema/semantic tests passed, while 2 of 12 compositional-resolver tests failed because the resolver collapsed evidence applicability and claim-type failures into overly broad diagnostics.
+
+**Code correction committed** on `research/three-layer-agi`:
+- Commit: `80720fe06eca83a28715bf10b986c2fef486b0b5`
+- For a referenced decomposition record that is rejected, the resolver now propagates the specific applicability reasons (for example, `jurisdiction mismatch`) into the result errors instead of hiding them behind a generic message.
+- A referenced record with the wrong decomposition claim type now reports that condition explicitly.
+- A precedence edge backed by an evidence record of the wrong claim type now includes the diagnostic phrase `wrong claim type`, while retaining the fail-closed behavior.
+
+The change is diagnostic only: it does not relax evidence applicability, accept an invalid decomposition, or permit an unsupported ordering edge. No two-part, three-part or adjacency rule research has been started; the user's CI-pass condition remains in force. The next step is to inspect the new Actions run and confirm the full workflow passes before doing that research. No canonical score/PDF was generated. `master` remains untouched.
