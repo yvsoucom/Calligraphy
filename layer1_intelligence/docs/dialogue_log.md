@@ -5547,3 +5547,23 @@ The model is conditional: it applies only when the character's decomposition int
 6. Integrate with the generic CWSR composer only after the representation can preserve derivation provenance compatibly with schema v1.2.1 (or after a deliberate schema version decision).
 
 No resolver code, score instance or PDF was generated in this discussion-save step. The canonical Li Bai poem score remains blocked until the implementation and audits pass. No CI result is claimed. `master` remains untouched.
+
+
+## 2026-12-23 — Compositional resolver CI failure and expanded-rule research gate
+
+**User request:** Check whether the compositional resolver CI passed; if passed, continue researching authoritative rules for two-part and three-part layouts, neighbouring components, and save the discussion.
+
+### CI result
+- Commit under check: `71e2be1012a52ff683ced57b01ff9aed114dd048`.
+- GitHub Actions run: `51289181922`, run 1520, “Calligraphy test suite”.
+- Result: **failure**, job `unit-tests`, failing step “Run CWSR v1.2.1 schema and semantic conformance tests”. The full unittest step was skipped because the preceding command failed.
+- The resolver test module ran 12 tests; 10 passed and 2 failed:
+  1. `test_jurisdiction_script_and_form_mismatch_are_rejected`: expected a specific “jurisdiction mismatch” diagnostic, but the resolver returned the broader “decomposition evidence ... absent, inapplicable, or wrong claim type” message.
+  2. `test_unknown_component_and_wrong_claim_type_fail_closed`: expected a “wrong claim type” diagnostic, but the expected message was not present.
+- Other resolver tests shown in the log passed, including quadrant ambiguity, sourced tie-break, audit/acceptance gates, cycle detection and no poem-specific logic.
+- Because CI did not pass, the user's explicit condition for proceeding to the expanded two-part/three-part web research was not met. No new web research or resolver extension was performed in this turn.
+
+### Next required action
+Fix diagnostic propagation/validation for the two failing tests, rerun the complete workflow, and proceed to authoritative decomposition and ordering research only after CI passes. Then model two-part vertical/horizontal structures, three-part mixed arrangements and adjacency as evidence-backed spatial/topological relations rather than hard-coded assumptions.
+
+No score or PDF was generated. `master` remains untouched.
