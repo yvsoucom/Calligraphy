@@ -178,9 +178,8 @@ def build_precedence_graph(
         else:
             errors.append("four-quadrant layout requires sourced left-right/top-bottom rule evidence")
 
-    for rule in (item for item in evidence if item.get("claim_type") in {
-        "cross_component_order", "exception_rule"
-    } and item.get("evidence_id") in applicable):
+    for rule in (item for item in evidence
+                 if item.get("evidence_id") in applicable and item.get("precedence")):
         for relation in rule.get("precedence", []):
             add_edge(str(relation.get("before")), str(relation.get("after")),
                      str(rule.get("rule_id") or rule["evidence_id"]), rule["evidence_id"])
