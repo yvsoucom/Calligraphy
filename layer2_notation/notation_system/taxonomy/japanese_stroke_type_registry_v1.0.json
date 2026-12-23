@@ -1,0 +1,193 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "japanese_stroke_type_registry",
+  "language": "Japanese",
+  "scripts_in_scope": [
+    "Kanji",
+    "Hiragana",
+    "Katakana"
+  ],
+  "scripts_out_of_scope_or_separate": [
+    "Hentaigana (requires historical/variant-specific extension)",
+    "Hanja",
+    "Chinese calligraphic script profiles"
+  ],
+  "status": "initial_reference_catalogue_pending_japanese_practitioner_and_exemplar_review",
+  "scope": {
+    "purpose": "A Japanese-scoped reference vocabulary for conventional written-stroke (点画) categories across Kanji and Kana.",
+    "coverage_claim": "Initial eight-category educational reference inventory, not an exhaustive inventory of all Japanese handwriting or calligraphic stroke variants.",
+    "source_basis": "Japanese Ministry of Education curriculum guidance defines 点画 with examples including 横画, 縦画, 左払い, 右払い, 折れ, 曲がり, そり and 点, and states that instruction also applies to lines composing Kana.",
+    "separation": "Stroke category, terminal behavior, character-specific stroke order, written allograph and calligraphic brush execution are separate claims.",
+    "terminal_behaviors": [
+      "とめ",
+      "はね",
+      "はらい"
+    ],
+    "kana_policy": "The shared category vocabulary may be used to annotate Kana only where the category is applicable to the actual grapheme exemplar; do not impose Han decomposition semantics on Kana."
+  },
+  "stroke_types": [
+    {
+      "id": "JPN.STROKE.TEN",
+      "name_ja": "点",
+      "name_en": "dot",
+      "definition": "A compact point-like written stroke category.",
+      "kind": "dot",
+      "language_scope": "Japanese",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "evidence": "JPN_MEXT_2017_CURRICULUM",
+      "status": "catalogued_pending_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "JPN.STROKE.YOKOKAKU",
+      "name_ja": "横画",
+      "name_en": "horizontal",
+      "definition": "A stroke whose principal direction proceeds horizontally.",
+      "kind": "horizontal",
+      "language_scope": "Japanese",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "evidence": "JPN_MEXT_2017_CURRICULUM",
+      "status": "catalogued_pending_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "JPN.STROKE.TATEKAKU",
+      "name_ja": "縦画",
+      "name_en": "vertical",
+      "definition": "A stroke whose principal direction proceeds vertically.",
+      "kind": "vertical",
+      "language_scope": "Japanese",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "evidence": "JPN_MEXT_2017_CURRICULUM",
+      "status": "catalogued_pending_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "JPN.STROKE.HIDARIHARAI",
+      "name_ja": "左払い",
+      "name_en": "left-falling",
+      "definition": "A stroke that falls or sweeps toward the left/lower-left.",
+      "kind": "diagonal",
+      "language_scope": "Japanese",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "evidence": "JPN_MEXT_2017_CURRICULUM",
+      "status": "catalogued_pending_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "JPN.STROKE.MIGIHARAI",
+      "name_ja": "右払い",
+      "name_en": "right-falling",
+      "definition": "A stroke that sweeps toward the right/lower-right.",
+      "kind": "diagonal",
+      "language_scope": "Japanese",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "evidence": "JPN_MEXT_2017_CURRICULUM",
+      "status": "catalogued_pending_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "JPN.STROKE.ORE",
+      "name_ja": "折れ",
+      "name_en": "angular-turn",
+      "definition": "A stroke that changes direction with an angular or stopped turn.",
+      "kind": "compound",
+      "language_scope": "Japanese",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "evidence": "JPN_MEXT_2017_CURRICULUM",
+      "status": "catalogued_pending_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "JPN.STROKE.MAGARI",
+      "name_ja": "曲がり",
+      "name_en": "curve",
+      "definition": "A stroke that changes direction continuously without an angular stop.",
+      "kind": "compound",
+      "language_scope": "Japanese",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "evidence": "JPN_MEXT_2017_CURRICULUM",
+      "status": "catalogued_pending_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "JPN.STROKE.SORI",
+      "name_ja": "そり",
+      "name_en": "bowed-curve",
+      "definition": "A curved or bowed stroke form distinguished in Japanese writing instruction.",
+      "kind": "compound",
+      "language_scope": "Japanese",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "evidence": "JPN_MEXT_2017_CURRICULUM",
+      "status": "catalogued_pending_exemplar_and_practitioner_review"
+    }
+  ],
+  "terminal_behaviors": [
+    {
+      "id": "JPN.TERMINAL.TOME",
+      "name_ja": "とめ",
+      "name_en": "stop",
+      "definition": "A terminal behavior in which the writing instrument stops without a flick or sweeping release.",
+      "status": "catalogued_as_terminal_behavior_not_stroke_identity"
+    },
+    {
+      "id": "JPN.TERMINAL.HANE",
+      "name_ja": "はね",
+      "name_en": "flick/hook",
+      "definition": "A terminal behavior in which the stroke ends with a flicking or hooked release.",
+      "status": "catalogued_as_terminal_behavior_not_stroke_identity"
+    },
+    {
+      "id": "JPN.TERMINAL.HARAI",
+      "name_ja": "はらい",
+      "name_en": "sweeping release",
+      "definition": "A terminal behavior in which the stroke tapers or sweeps away.",
+      "status": "catalogued_as_terminal_behavior_not_stroke_identity"
+    }
+  ],
+  "evidence_policy": {
+    "unknown_policy": "Use unknown/unverified where a source does not establish the category for the specific script, grapheme, period or exemplar.",
+    "stroke_order_policy": "Do not infer stroke order from the category inventory; record order per character/grapheme instance with applicable evidence.",
+    "brush_policy": "This registry does not define brush trajectory, pressure, speed, ink behavior or a particular calligrapher's execution."
+  },
+  "sources": [
+    {
+      "source_id": "JPN_MEXT_2017_CURRICULUM",
+      "title": "文部科学省, 小学校学習指導要領（平成29年告示）解説 国語編",
+      "url": "https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf",
+      "authority": "Japanese Ministry of Education, Culture, Sports, Science and Technology",
+      "use": "Defines 点画 and gives the eight listed categories; explicitly includes lines composing Kana in the instruction scope.",
+      "limitations": "Curriculum guidance, not a complete calligraphic taxonomy or a source for historical allographs or practitioner-specific brush execution."
+    },
+    {
+      "source_id": "YOKOHAMA_SHOSHA_GUIDE",
+      "title": "横浜市教育委員会, 読みやすく、整った正しい文字を指導しましょう",
+      "url": "https://www.edu.city.yokohama.jp/tr/ky/hamaup/theme04/docs/syosya/20230801syosya.pdf",
+      "authority": "Yokohama City education resource",
+      "use": "Illustrates basic point-stroke categories and distinguishes terminal forms such as とめ, はね and はらい.",
+      "limitations": "Educational teaching resource; not a universal historical or calligraphic inventory."
+    }
+  ],
+  "cautions": [
+    "Do not merge Japanese stroke identities with Chinese stroke IDs merely because labels or shapes appear similar.",
+    "Kana graphemes are not Han components; annotate their actual stroke sequences and forms independently.",
+    "The eight categories are a reference vocabulary, not a claim that every Japanese stroke can be uniquely classified without context."
+  ]
+}
