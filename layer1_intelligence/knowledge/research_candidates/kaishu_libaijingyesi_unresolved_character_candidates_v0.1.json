@@ -113,7 +113,7 @@
     },
     {
       "glyph": "霜",
-      "unicode_codepoint": "U+霜",
+      "unicode_codepoint": "U+971C",
       "stroke_count": 17,
       "candidate_primary_feature_names_zh": ["横", "点", "折", "竖", "点", "点", "撇", "点", "横", "竖", "撇", "点", "竖", "折", "横", "横", "横"],
       "candidate_sequence_codes": [1, 4, 5, 2, 4, 4, 3, 4, 1, 2, 3, 4, 2, 5, 1, 1, 1],
