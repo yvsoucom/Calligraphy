@@ -13,6 +13,7 @@ from pathlib import Path
 from layer1_intelligence.notation_authoring.general_cwsr_composer import (
     compose_score,
     load_request,
+    load_text_request,
     save_score_instance,
 )
 
@@ -27,7 +28,11 @@ def main() -> int:
     parser.add_argument("--reject-proposed", action="store_true")
     args = parser.parse_args()
 
-    request = load_request(args.request)
+    request = (
+        load_text_request(args.request)
+        if args.request.suffix.lower() == ".txt"
+        else load_request(args.request)
+    )
     allow_proposed = not args.reject_proposed
     score, coverage = compose_score(
         request,
