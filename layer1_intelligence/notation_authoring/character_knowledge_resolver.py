@@ -267,6 +267,14 @@ def _validate_sequence(record: dict[str, Any], taxonomy: dict[str, Any]) -> list
         check = taxonomy["work_stroke_family_checks"].get(feature, {})
         if not check.get("exists") or not check.get("stroke_scope"):
             errors.append(f"primary feature {feature!r} has no matching CWSR WORK stroke-family concept")
+    if record.get("sequence_status") != "primary_feature_transcribed":
+        errors.append(
+            "sequence_status must be primary_feature_transcribed before a sequence can be promoted"
+        )
+    if record.get("full_stroke_subtype_status") not in {
+        "pending_subtype_mapping", "complete"
+    }:
+        errors.append("full_stroke_subtype_status must be pending_subtype_mapping or complete")
     if not record.get("source_id") or not record.get("source_locator"):
         errors.append("character sequence record must identify source_id and source_locator")
     return errors
