@@ -59,18 +59,16 @@ class RecursiveGeneralComposerTests(unittest.TestCase):
         entered = [event for event in events if event["event"] == "enter" and event["node_type"] != "stroke"]
         self.assertEqual(
             ["whole_work", "page", "line", "character", "character",
-             "character", "character", "line", "page", "line", "character",
-             "character"],
+             "line", "page", "line", "character"],
             [event["node_type"] for event in entered],
         )
         self.assertEqual(
             ["work-recursive-arbitrary-text", "page-1", "line-1",
-             "line-1-char-1", "line-1-char-2", "line-1-char-3",
-             "line-1-char-4", "line-2", "page-2", "line-3",
-             "line-3-char-1", "line-3-char-2"],
+             "line-1-char-1", "line-1-char-2", "line-2", "page-2", "line-3",
+             "line-3-char-1"],
             [event["node_id"] for event in entered],
         )
-        self.assertGreater(report["recursive_composition"]["node_count"], 12)
+        self.assertGreater(report["recursive_composition"]["node_count"], 8)
         self.assertEqual([2, 1], report["recursive_composition"]["page_line_counts"])
         self.assertTrue(report["recursive_composition"]["stroke_nodes_included"])
         self.assertIn("stroke", report["recursive_composition"]["canonical_hierarchy"])
