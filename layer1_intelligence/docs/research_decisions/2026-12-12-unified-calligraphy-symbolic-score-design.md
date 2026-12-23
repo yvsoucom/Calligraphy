@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Unified Calligraphy Symbolic Score: Stroke to Whole Artwork
 
 **Date:** 2026-12-12  
