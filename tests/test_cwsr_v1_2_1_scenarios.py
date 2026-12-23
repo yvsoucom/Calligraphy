@@ -1,15 +1,22 @@
-"""Regression tests for human-authored, one-request/one-scenario CWSR authoring."""
+"""Regression tests for text-file-driven, one-request/one-score CWSR authoring."""
 from __future__ import annotations
 
 import json
+import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import jsonschema
 
 from layer1_intelligence.notation_authoring.general_cwsr_composer import (
-    compose_score,
     load_text_request,
+)
+from layer1_intelligence.notation_authoring.libai_jingyesi_v1_2_1_scenarios import (
+    REQUEST_DIR,
+    SCENARIO_REQUESTS,
+    compose_text_file,
+    write_three_scenarios,
 )
 from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
 
@@ -18,15 +25,10 @@ SCHEMA_PATH = (
     ROOT / "layer2_notation" / "notation_system" / "schemas"
     / "cwsr-score-v1.2.1.schema.json"
 )
-REQUEST_DIR = (
-    ROOT / "layer1_intelligence" / "notation_authoring"
-    / "examples" / "requests"
-)
 EMPTY_KNOWLEDGE = Path("/__cwsr_scenario_request_test_no_knowledge__")
 REQUESTS = {
-    "quiet_studio": "libai_jingyesi_quiet_studio.txt",
-    "rhythm_authored": "libai_jingyesi_rhythm_authored.txt",
-    "full_performance": "libai_jingyesi_full_performance.txt",
+    scenario: filename
+    for scenario, filename, _output_filename in SCENARIO_REQUESTS
 }
 
 
@@ -39,21 +41,59 @@ class TestCWSRTextRequestScenarios(unittest.TestCase):
         cls.requests = {}
         cls.scores = {}
         cls.reports = {}
-        # The test, not the composer, orchestrates three independent invocations.
+        # The driver loads one .txt request and invokes the general composer once
+        # for that request. No score construction occurs in the driver itself.
         for scenario, filename in REQUESTS.items():
-            request = load_text_request(REQUEST_DIR / filename)
-            if request.scenario != scenario:
-                raise AssertionError(
-                    f"{filename} declares {request.scenario!r}, expected {scenario!r}"
-                )
-            score, report = compose_score(
-                request,
-                allow_proposed=True,
-                knowledge_root=EMPTY_KNOWLEDGE,
+            score, report = compose_text_file(
+                REQUEST_DIR / filename,
+                expected_scenario=scenario,
             )
+            request = load_text_request(REQUEST_DIR / filename)
             cls.requests[scenario] = request
             cls.scores[scenario] = score
             cls.reports[scenario] = report
+
+    def test_driver_is_configured_with_exactly_three_text_requests(self):
+        self.assertEqual(3, len(SCENARIO_REQUESTS))
+        self.assertEqual(set(REQUESTS), {
+            "quiet_studio", "rhythm_authored", "full_performance"
+        })
+        self.assertTrue(all(filename.endswith(".txt") for filename in REQUESTS.values()))
+
+    def test_driver_rejects_non_text_request_files(self):
+        with self.assertRaisesRegex(ValueError, r"Only .*\.txt"):
+            compose_text_file(
+                REQUEST_DIR / "not-a-text-request.json",
+                expected_scenario="quiet_studio",
+            )
+
+    def test_writer_loops_over_three_text_files_and_writes_one_score_each(self):
+        # Avoid repeating the composer work here; setUpClass has already exercised
+        # the real one-file/one-composer path for all three requests.
+        scores_by_scenario = self.scores.copy()
+
+        def fake_compose_text_file(request_path, *, expected_scenario):
+            self.assertEqual(".txt", request_path.suffix)
+            return scores_by_scenario[expected_scenario], {}
+
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            output_dir = Path(temporary_directory)
+            with patch(
+                "layer1_intelligence.notation_authoring.libai_jingyesi_v1_2_1_scenarios.compose_text_file",
+                side_effect=fake_compose_text_file,
+            ) as mocked:
+                written = write_three_scenarios(
+                    output_dir=output_dir,
+                    request_dir=REQUEST_DIR,
+                )
+
+            self.assertEqual(3, mocked.call_count)
+            self.assertEqual(3, len(written))
+            self.assertEqual(3, len(list(output_dir.glob("*.json"))))
+            for path in written:
+                self.assertTrue(path.is_file())
+                score = json.loads(path.read_text(encoding="utf-8"))
+                self.assertEqual("1.2.1", score["schema_version"])
 
     def test_three_request_files_select_three_explicit_scenarios(self):
         self.assertEqual(set(REQUESTS), set(self.requests))
