@@ -29,7 +29,7 @@ from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, 
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_SOURCE = None
-DEFAULT_SYMBOLS = REPO_ROOT / "layer2_notation" / "notation_system" / "taxonomy" / "symbols.json"
+DEFAULT_SYMBOLS = REPO_ROOT / "layer2_notation" / "notation_system" / "taxonomy" / "legacy" / "cwsr-symbol-registry-v0.4.0.json"
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "layer2_notation" / "notation_instance" / "instances" / "new_instance"
 DEFAULT_STEM = "kuai_xue_shi_qing_24char_cwsr"
 CJK_FONT = "STSong-Light"
