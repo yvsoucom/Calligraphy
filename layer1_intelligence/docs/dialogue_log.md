@@ -4974,3 +4974,33 @@ Added focused tests for exact-scope WORK mapping, wrong-domain/wrong-scope rejec
 ### Status
 
 Implementation is committed on `research/three-layer-agi` and submitted for review in [PR #4](https://github.com/yvsoucom/Calligraphy/pull/4). GitHub Actions run [51222455227](https://github.com/yvsoucom/Calligraphy/actions/runs/51222455227) completed successfully: **204 tests passed, 2 skipped**. CWSR v1.2.1 schema/semantic conformance, all three scenario generations, both PDF compilation paths, and the complete unittest suite passed. The PR is open and ready for review; `master` remains unchanged.
+
+
+## 2026-12-23 — Agent-Assisted Taxonomy Mapping Review Workflow
+
+**User authorization:** Implement the six-stage candidate mapping, semantic assessment, evidence assessment, explicit acceptance, composer application, and validation sequence.
+
+### Architecture and safeguards
+
+- Added `taxonomy_mapping_agent.py` as a distinct Layer-1 review component.
+- Candidate retrieval uses canonical manifest-loaded domain taxonomies and filters by exact domain and scope. Lexical relevance only ranks candidates; it is not a semantic decision.
+- An injected mapping agent receives the claim, evidence references, and candidate definitions. It must return separate semantic and evidence assessments for each proposed concept.
+- Semantic assessment must explicitly confirm domain and scope fit. Evidence assessment must identify source references already attached to the finding; invented or unrelated references are rejected.
+- Both assessments must pass before a candidate is marked eligible for acceptance. This is still not acceptance.
+- `accept_taxonomy_mapping` requires an explicit reviewer identity and typed annotation value; PERFORMANCE requires a non-empty scalar-valued expression.
+- Acceptance is auditable in `taxonomy_mapping_review` and creates the explicit `taxonomy_annotation` consumed by the existing composer mapper.
+- The composer accepts an optional injected `taxonomy_mapping_agent`. It emits review recommendations in its coverage report but never accepts a mapping automatically.
+- Findings without suitable candidates, sufficient evidence, or explicit acceptance remain provenance-backed information attributes.
+- The existing composer schema and semantic validation remain the final gate. No brush geometry, timing, stroke actions, or other unsupported physical facts are invented.
+
+### Regression tests
+
+Added tests for domain/scope candidate filtering, separate semantic/evidence assessment, rejection of unrelated source references, explicit reviewer acceptance, and PERFORMANCE expression requirements.
+
+### Operational note
+
+The acceptance function updates the in-memory reviewed record. The caller must persist that updated record to its existing corpus location under the project's normal review/write procedure; the composer does not silently rewrite source knowledge files. Recomposition then consumes the accepted mapping and runs CWSR v1.2.1 JSON Schema and semantic validation.
+
+### Status
+
+Implementation committed to `research/three-layer-agi`. CI results and PR details are to be appended after the workflow completes.
