@@ -4657,3 +4657,42 @@ The directory is outdated as an active `notation_system_develop` package. Symbol
 
 ### Validation
 The migration regression test was updated but has not yet been executed in this session. CI must be checked before claiming the change passed.
+
+## 2026-12-23 — Convert Li Bai v1.2.1 Scenario Script to a Text-Only Composer Driver
+
+**Record type:** Authoring-driver refactor and regression-test alignment  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+
+The user requested that `libai_jingyesi_v1_2_1_scenarios.py` accept only text files, pass each text request to the general composer, loop over the three request files, and save this discussion.
+
+### Review findings
+
+The previous script duplicated score-authoring responsibilities: it embedded the poem text, constructed a base score, hard-coded taxonomy concept IDs, and implemented three separate scenario annotation builders. This bypassed the intended text-request workflow and repeated functionality already present in `general_cwsr_composer.py`.
+
+The repository already contains three human-readable requests under `layer1_intelligence/notation_authoring/examples/requests/`. Each file carries the work text and an explicit `scenario:` field. The general composer provides `load_text_request(path)` and `compose_score(request)`; its scenario profile handler owns scenario-specific annotations and their correct score scopes.
+
+### Architecture decision
+
+The Li Bai module is now only a small regression driver:
+
+1. Its inputs are exclusively the three checked-in `.txt` request files; non-`.txt` paths are rejected.
+2. It loops over `quiet_studio`, `rhythm_authored`, and `full_performance` request files.
+3. Each file is loaded independently with `load_text_request`. The declared scenario is checked against the expected scenario associated with that fixture filename.
+4. The resulting request object is passed to `compose_score` exactly once. The scenario is read from the text request; the driver does not pass a separate scenario argument.
+5. Each composer invocation returns one score and one coverage report; the driver writes the score as one Layer-2 JSON instance.
+6. The driver no longer embeds poem content, taxonomy IDs, score nodes, rhythm annotations, performance events, or scenario authoring functions.
+
+The general composer remains the sole owner of parsing, hierarchical score composition, scenario-specific WORK/RHYTHM/PERFORMANCE construction, taxonomy resolution, provenance, and schema/semantic validation. The three request files remain illustrative fixtures, not special cases in the composer.
+
+### Tests and documentation
+
+- Reworked `tests/test_cwsr_v1_2_1_scenarios.py` to exercise the text-only driver, verify the three-file loop and one-score-per-request behavior, reject non-text inputs, and retain schema, semantic, scenario-scope, source-text-preservation, and no-fabricated-geometry assertions.
+- Updated the notation-authoring README to describe the script as a thin text-request driver rather than a hard-coded score generator.
+- This refactor does not change the general composer, CWSR v1.2.1 schema, taxonomy, or the three existing Layer-2 score artifacts.
+
+### Validation boundary
+
+The source and regression tests have been updated on `research/three-layer-agi`. The tests and GitHub Actions workflow must be run before claiming the refactor passes. `master` remains untouched.
+
