@@ -45,7 +45,7 @@
       "stroke"
     ],
     "symbolic_representation": {
-      "registry": "layer2_notation/notation_system/taxonomy/symbols.json",
+      "registry": "layer2_notation/notation_system/taxonomy/legacy/cwsr-symbol-registry-v0.4.0.json",
       "registry_version": "0.3.3",
       "style": "symbol_first_music_score",
       "unknown_states": {
