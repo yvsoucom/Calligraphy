@@ -4696,3 +4696,34 @@ The general composer remains the sole owner of parsing, hierarchical score compo
 
 The source and regression tests have been updated on `research/three-layer-agi`. The tests and GitHub Actions workflow must be run before claiming the refactor passes. `master` remains untouched.
 
+## 2026-12-23 — Regenerate Three CWSR v1.2.1 Instances and Repair Stale Test Import
+
+**Record type:** Composer regeneration, test maintenance, and CI artifact retention  
+**Branch:** research/three-layer-agi
+
+### User request
+
+The user asked to rerun the text-file-driven scenario test to generate new Layer-2 instances and save this discussion.
+
+### Review of the previous CI run
+
+The workflow for commit ce630ec06c7e7fd790044370daf56b48ff937548 (run 51215548367) completed with an overall failure, but the failure was isolated to the final broad unittest-discovery step:
+
+- CWSR schema and semantic conformance tests passed.
+- The three-request composer generation step passed.
+- Both PDF rendering steps and PDF artifact upload passed.
+- The full unittest suite discovered 192 tests, with one import error and two skips.
+- The import error was tests/test_hierarchical_knowledge_analysis.py importing the removed build_quiet_studio helper from the now-thin text-file driver.
+
+The old builder import was incompatible with the deliberate refactor. The test should obtain its score through the current request-file to general composer path.
+
+### Changes made for the rerun
+
+1. Updated tests/test_hierarchical_knowledge_analysis.py to call compose_text_file(REQUEST_DIR / libai_jingyesi_quiet_studio.txt, expected_scenario=quiet_studio) in setup. The test no longer imports or depends on retired scenario-builder functions.
+2. Updated .github/workflows/layer1-tests.yml so the CI artifact retains all three generated JSON score instances as well as the existing PDF outputs: 01_quiet_studio.json, 02_rhythm_authored.json, and 03_full_performance.json.
+3. The existing generator continues to read only the three .txt request files and delegates each request to the general CWSR composer. It creates one new score per request in the Layer-2 instance output directory.
+
+### Validation boundary
+
+The new commit-triggered CI run must complete before reporting that regeneration and the complete test suite passed. The three JSON files will be retained as a downloadable workflow artifact, making the regenerated outputs available independently of the checked-in fixture versions. This workflow change does not auto-commit generated outputs back into the repository. master remains untouched.
+
