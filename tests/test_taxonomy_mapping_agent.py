@@ -2,7 +2,15 @@ import unittest
 
 from layer1_intelligence.notation_authoring.taxonomy_mapping_agent import (
     accept_taxonomy_mapping, assess_taxonomy_candidates, build_taxonomy_candidate_packet,
+    rank_source_evidence, select_ranked_applicable_findings,
 )
+
+
+def passing_audit():
+    return {stage: {"status": "passed", "rationale": "Fixture explicitly audited."}
+            for stage in ("source_identity", "authority_scope",
+                          "corroboration_and_conflicts",
+                          "applicability_and_granularity", "rights_review")}
 
 
 class TaxonomyMappingAgentTests(unittest.TestCase):
@@ -42,6 +50,7 @@ class TaxonomyMappingAgentTests(unittest.TestCase):
                              "rationale": "The claim concerns compositional balance."},
                 "evidence": {"status": "supports", "source_refs": ["src:1"],
                              "rationale": "The cited source directly documents the claim."},
+                "audit": passing_audit(),
             }]}
         result = assess_taxonomy_candidates(self.finding, agent, taxonomies=self.taxonomies)
         self.assertEqual(result["review_status"], "awaiting_explicit_acceptance")
@@ -68,6 +77,7 @@ class TaxonomyMappingAgentTests(unittest.TestCase):
                 "concept_id": "cwsr.work.balance",
                 "semantic": {"status": "supported", "domain_match": True, "scope_match": True},
                 "evidence": {"status": "supports", "source_refs": ["src:1"]},
+                "audit": passing_audit(),
             }]}
         review = assess_taxonomy_candidates(self.finding, agent, taxonomies=self.taxonomies)
         finding = {**self.finding, "taxonomy_mapping_review": review}
@@ -85,6 +95,7 @@ class TaxonomyMappingAgentTests(unittest.TestCase):
                 "concept_id": "cwsr.performance.character.performance.brush_gesture",
                 "semantic": {"status": "supported", "domain_match": True, "scope_match": True},
                 "evidence": {"status": "supports", "source_refs": ["src:2"]},
+                "audit": passing_audit(),
             }]}
         finding["taxonomy_mapping_review"] = assess_taxonomy_candidates(finding, agent, taxonomies=self.taxonomies)
         with self.assertRaises(ValueError):
@@ -94,6 +105,51 @@ class TaxonomyMappingAgentTests(unittest.TestCase):
                                            expression={"gesture": "documented"}, reviewer="reviewer-1",
                                            taxonomies=self.taxonomies)
         self.assertEqual(accepted["taxonomy_annotation"]["expression"]["gesture"], "documented")
+
+
+    def test_missing_audit_stage_blocks_acceptance(self):
+        def agent(packet):
+            return {"assessments": [{
+                "concept_id": "cwsr.work.balance",
+                "semantic": {"status": "supported", "domain_match": True, "scope_match": True},
+                "evidence": {"status": "supports", "source_refs": ["src:1"]},
+                "audit": {"source_identity": "passed"},
+            }]}
+        result = assess_taxonomy_candidates(self.finding, agent, taxonomies=self.taxonomies)
+        item = result["assessments"][0]
+        self.assertEqual("incomplete", item["audit"]["status"])
+        self.assertFalse(item["eligible_for_explicit_acceptance"])
+
+    def test_source_ranking_is_claim_specific_and_keeps_unassessed_sources(self):
+        ranked = rank_source_evidence(["src:low", "src:high", "src:unknown"], [
+            {"source_id": "src:low", "trust_level": "low", "authority_scope": "general calligraphy",
+             "verified_identity": False, "registry_status": "provisional"},
+            {"source_id": "src:high", "trust_level": "high", "authority_scope": "calligraphy stroke sequence",
+             "verified_identity": True, "registry_status": "verified",
+             "independence_group": "national-standard"},
+        ])
+        self.assertEqual(["src:high", "src:low", "src:unknown"],
+                         [item["source_id"] for item in ranked])
+        self.assertEqual("unassessed", ranked[-1]["assessment_status"])
+
+    def test_ranked_selection_keeps_equal_rank_conflicts_unresolved(self):
+        findings = []
+        for identifier in ("f1", "f2"):
+            findings.append({
+                "finding_id": identifier, "node_id": "line-1", "domain": "WORK",
+                "review_status": "verified",
+                "taxonomy_annotation": {"concept_id": "cwsr.work.balance", "value": "balanced"},
+                "source_refs": [identifier],
+                "source_assessments": [{
+                    "source_id": identifier, "trust_level": "high",
+                    "authority_scope": "calligraphy work structure",
+                    "verified_identity": True, "registry_status": "verified",
+                }],
+            })
+        result = select_ranked_applicable_findings(findings)
+        self.assertEqual([], result["selected_findings"])
+        self.assertEqual("equal_source_rank_requires_conflict_review",
+                         result["unresolved_groups"][0]["reason"])
 
 
 if __name__ == "__main__":
