@@ -8,6 +8,9 @@ from layer1_intelligence.notation_system_develop.research_agents import (
     NotationResearchAgent,
 )
 from layer1_intelligence.notation_system_develop.research_models import SourceRecord
+from layer1_intelligence.notation_authoring.character_knowledge_resolver import (
+    run_notation_agent_for_character_gaps,
+)
 
 
 class FakeProvider:
@@ -77,6 +80,28 @@ class ResearchWebFallbackTests(unittest.TestCase):
         self.assertEqual(local.calls, 1)
         self.assertEqual(web.calls, 0)
         self.assertEqual(report.inspected[0]["uri"], "https://local.example/a")
+
+    def test_agent_failure_identifies_unresolved_glyph_for_human_correction(self):
+        class BrokenAgent:
+            def run(self, request):
+                raise RuntimeError("web search unavailable")
+
+        report = run_notation_agent_for_character_gaps(
+            {
+                "occurrences": [{
+                    "glyph": "静",
+                    "script_profile": "kaishu",
+                    "gaps": ["missing reviewed primary stroke sequence"],
+                }]
+            },
+            repository_root=__import__("pathlib").Path("."),
+            use_web=True,
+            agent=BrokenAgent(),
+        )
+        self.assertEqual(report["status"], "agent_unavailable")
+        self.assertTrue(report["human_review_required"])
+        self.assertEqual(report["unresolved_characters"][0]["glyph"], "静")
+        self.assertIn("manually supply or correct", report["human_action"])
 
     def test_all_provider_failures_are_visible_in_report(self):
         local = FakeProvider("local", error="catalog unavailable")
