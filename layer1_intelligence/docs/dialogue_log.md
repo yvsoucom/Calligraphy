@@ -639,3 +639,56 @@ This reuse requires no schema-version change and preserves the user's earlier pr
 
 ### Validation boundary
 This is a source assessment and schema inspection/design record. No schema, composer, validator, tests or CI were changed or run in this entry. `master` remains untouched.
+
+
+## 2026-12-23 — Composer update and Li Bai 《静夜思》 score-generation request; source-coverage gate
+
+**Record type:** Implementation request, source audit and schema decision gate  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user asked to update the general CWSR composer, generate a Li Bai 《静夜思》 score instance, and save this discussion. The immediately preceding agreement was to reuse CWSR v1.2.1's existing `information.notes` and structured `information.attributes` at work/page/line/character/stroke scopes rather than add duplicate note fields.
+
+### Active composer audit
+The active `layer1_intelligence/notation_authoring/general_cwsr_composer.py`:
+- constructs the generic whole-work → page → line → character hierarchy and preserves punctuation as typed line text units rather than character stroke plans;
+- invokes the exact-glyph Layer-1 resolver;
+- applies explicitly supplied human stroke plans and reviewed external instance evidence;
+- rejects any character without a non-empty determinate ordered stroke plan;
+- validates the score against CWSR v1.2.1 schema and semantic validator before returning it.
+
+The composer currently does not automatically use HanziStroke as a source adapter. The existing character resolver uses the curated GF 0023-2020 primary-feature dataset and requires exact-glyph source records; its current corpus is not complete for all 20 characters in the chosen Simplified poem text.
+
+### Li Bai poem coverage audit
+The intended first poem instance uses the established 20-character, four-line text:
+- 床前明月光
+- 疑是地上霜
+- 举头望明月
+- 低头思故乡
+
+Inspection of `layer1_intelligence/knowledge/sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json` found 19 records in the curated subset. Exact source-backed primary-feature sequences are present for 17 distinct poem glyphs. The following three glyph records explicitly have no sequence codes, no source ID and no locator:
+- 疑
+- 霜
+- 望
+
+The dataset itself states that these three rows are pending source-row extraction and that no character-specific sequence is asserted. Do not fabricate GF 0023-2020 citations for them.
+
+### HanziStroke source and rights findings
+The user suggested https://www.hanzistroke.com/ as an additional useful reference. Current public About page says its character animations use Hanzi Writer and its stroke data. Hanzi Writer documents that its stroke-order data derives from Make Me a Hanzi and is distributed separately under the Arphic Public License. See:
+- https://www.hanzistroke.com/about
+- https://github.com/chanind/hanzi-writer
+- https://github.com/chanind/hanzi-writer-data
+
+HanziStroke's Terms, last updated October 2, 2026, prohibit scraping, crawling, copying, bulk downloading and systematic extraction, and grant only a limited personal, non-commercial learning license. Therefore:
+- HanziStroke may be used for careful individual lookup/visual cross-check, preserving the exact page URL and retrieval date.
+- Do not automate bulk extraction or redistribute HanziStroke site content/assets/collections without written permission.
+- If the project needs reusable machine-readable stroke data, assess the upstream Hanzi Writer Data / Make Me a Hanzi dataset and its Arphic Public License directly, rather than copying HanziStroke's presentation or content.
+- Do not treat HanziStroke and Hanzi Writer Data as independent corroborating sources when they share the same underlying data lineage.
+
+### Outstanding v1.2.1 compatibility blocker
+The user has not yet explicitly authorized a schema-version change. CWSR v1.2.1 permits only `source_derived`, `human_authored`, or `human_edited` for `stroke_plan.authoring.origin`. It has no honest machine-inferred origin. Character-level `information.epistemic_status = inferred` and `information.notes` do not resolve this separate required authoring-origin field.
+
+Do not falsely label a machine guess as source-derived or human-authored. To support the user's requirement that every character has a working sequence even when only a machine inference is available, the narrowest honest change is a coordinated new schema version adding a machine-inference origin (e.g. `machine_inferred`), with corresponding composer, validator and regression-test updates. If v1.2.1 must remain unchanged, the composer must fail/report when no defensible source-backed or human-authored sequence exists.
+
+### Current implementation status
+This entry records the request and audit only. No composer, schema, validator, score instance or tests were changed or generated in this step. The score-generation task is gated on resolving the three missing character sequences and the machine-inferred origin policy. `master` remains untouched.
