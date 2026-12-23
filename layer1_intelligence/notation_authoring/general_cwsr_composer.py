@@ -101,6 +101,7 @@ class AuthoringRequest:
     text_source_refs: list[str] = field(default_factory=list)
     text_provenance: dict[str, Any] | None = None
     additional_provenance: list[dict[str, Any]] = field(default_factory=list)
+    work_attributes: dict[str, Any] = field(default_factory=dict)
     knowledge_roots: list[str] = field(default_factory=list)
     # Layer-2 instance-specific plans keyed by character_id or glyph.
     stroke_plans: dict[str, dict[str, Any]] = field(default_factory=dict)
@@ -337,13 +338,16 @@ def _build_recursive_work_tree(
                 "Text structure preserves user-provided line breaks and punctuation.",
             ),
             "attributes": {
-                key: value for key, value in (
-                    ("requested_style", request.style),
-                    ("requested_exemplar", request.exemplar),
-                    ("authoring_scenario", request.scenario),
-                    ("authoring_intent", request.authoring_intent),
-                    ("evidence_constraints", request.evidence_constraints),
-                ) if value is not None
+                **deepcopy(request.work_attributes),
+                **{
+                    key: value for key, value in (
+                        ("requested_style", request.style),
+                        ("requested_exemplar", request.exemplar),
+                        ("authoring_scenario", request.scenario),
+                        ("authoring_intent", request.authoring_intent),
+                        ("evidence_constraints", request.evidence_constraints),
+                    ) if value is not None
+                },
             },
         },
     }
