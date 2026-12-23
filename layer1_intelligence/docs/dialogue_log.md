@@ -5170,3 +5170,67 @@ This record captures the user's confirmed design decisions. It does not claim th
 - Inspect failures, update fixtures/tests as necessary, and verify that the generated v1.2.1 PDF contains one row per stroke and the three separate domain columns.
 - Keep the previously approved follow-on milestone after this patch: durable persistence of explicit taxonomy acceptance and an end-to-end reviewed finding → accepted mapping → formal CWSR annotation → schema/semantic validation test.
 - Do not modify master as part of this work.
+
+
+## 2026-12-23 — First Source-Grounded Yan Family Temple Stele CWSR v1.2.1 Instance
+
+**Record type:** Real source-transcription instance generation, provenance separation, composer support and regression validation  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Active schema:** CWSR v1.2.1
+
+### User request
+
+The user authorized generating a real score instance and saving this discussion. The first real example uses the opening transcription excerpt of 顏家廟碑 (Yan Family Temple Stele), not the synthetic Li Bai scenario fixtures.
+
+### Source and witness separation
+
+The score records three evidence layers without conflating their scope:
+
+1. **Text transcription:** National Palace Museum, `顏氏家廟碑（一）冊`, collection record P1996. The excerpt text is transcribed from this record. Its text attribution is CC BY 4.0 as stated in the museum collection record.
+2. **Visual comparison witness:** The Metropolitan Museum of Art, object 64029, accession 1977.375.14a–d. This is a 20th-century rubbing of the stele dated 780 and is Public Domain/Open Access. It is recorded as a separate visual reference, not as the source of the NPM text transcription.
+3. **Character stroke-order evidence:** CNS11643 Full Character Library attribute tables supply Traditional Chinese character mapping, stroke counts and numeric primary-feature sequences. The data is under Taiwan's Open Government Data License v1.0 with source attribution. Codes 1–5 are mapped to horizontal, vertical, left-falling, dot and turning primary features. The shared character 故 is sourced from the existing GF 0023-2020 sequence corpus.
+
+The score does **not** claim that the NPM album and Met rubbing are the same physical witness, that the Met photograph was used for pixel-level line segmentation, or that the CNS/GF sequence is Yan Zhenqing's historical brush-event sequence. The Met record describes its object as a 20th-century rubbing of a stele dated 780. Scholarship on the stele's transmission/authenticity is contested; no autograph claim is made.
+
+### Generated instance
+
+Committed instance:
+
+`layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.json`
+
+- Work: 顏家廟碑 — opening transcription excerpt.
+- Text: `唐故通議大夫行薛王友柱國贈秘書少監國子祭酒` / `太子少保顏君廟碑銘并序`.
+- Two editorial transcription lines; these are not asserted to reproduce the physical column/line layout of either museum witness.
+- 32 character occurrences, 29 unique glyphs, 300 ordered stroke entries.
+- Every character has a complete, non-empty stroke plan at `primary_feature` granularity.
+- Every stroke has a canonical WORK family concept ID and explicit empty RHYTHM and PERFORMANCE carriers.
+- No work-level rhythm/performance is inferred. No pressure, speed, geometry, trajectory, detailed brush gesture or historical performance event is fabricated.
+- The score remains a draft because the current WORK stroke-family taxonomy concepts are provisional; validation is run in explicit draft/allow-proposed mode. It is not represented as a fully reviewed final transcription.
+
+### Generic composer changes
+
+- Added a generic `source_transcription` scenario. It adds no invented work-level rhythm or performance annotations.
+- Added `text_source_refs`, `text_provenance` and `additional_provenance` to the authoring request so source-transcribed text, visual references and knowledge-derived stroke sequences retain separate provenance.
+- Work/page/line/character text nodes carry sourced epistemic status and the text source reference when the request is source-backed.
+- Added reproducible generator:
+  `layer1_intelligence/notation_authoring/examples/generate_yan_family_temple_stele_excerpt.py`.
+- Added the CNS11643 Traditional-character sequence extract:
+  `layer1_intelligence/knowledge/sources/calligraphy/foundations/character_stroke_sequences_cns11643_yan_family_temple_stele_excerpt.json`.
+- Registered CNS11643, NPM P1996 and Met object 64029 in the calligraphy source registry.
+- The pre-research hierarchical-analysis draft validator uses the canonical `$defs.character` schema and relaxes only the required `stroke_plan` property while knowledge research is still allowed to run. The final composer gate still uses the unmodified v1.2.1 schema and semantic validator; an unresolved character cannot be saved as a successful score.
+- Updated the composer report key to `stroke_nodes_included`; corrected stale PDF layout specification and README statements that still described stroke records as optional.
+
+### Tests and CI
+
+- Added composer test for source-backed generation of the Yan Family Stele excerpt.
+- Added a committed-instance regression test checking JSON Schema and semantic validation, source separation, 32 occurrences, 29 unique glyphs, 300 stroke entries, and empty per-stroke RHYTHM/PERFORMANCE carriers.
+- CI run `51262834485` failed on the first attempt because the analysis helper traversed the schema as inline nested properties instead of its reusable `$defs`.
+- CI run `51263219202` confirmed the static score passed schema and semantic validation, and the other composer tests passed; its source-composer test exposed a literal `\\n` test-input escaping error. Both issues were corrected.
+- Latest workflow run at the time of this record: `51263400315`, triggered for commit `8080716bf7aee926dd92f14c44a3d77938974a29`. It is pending; no passing CI claim is made here.
+
+### Scope and next steps
+
+- All work remains on `research/three-layer-agi`; `master` is not modified.
+- PR #4 remains open and unmerged.
+- After CI passes, compile and inspect the PDF for this actual instance. Then continue with a larger excerpt only after text transcription and Traditional-character sequence coverage remain fully source-backed. Human/domain review is still needed before promoting provisional taxonomy concepts or treating the excerpt as a definitive historical calligraphy transcription.
