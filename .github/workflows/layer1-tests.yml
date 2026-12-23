@@ -32,7 +32,7 @@ jobs:
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
       - name: Generate Li Bai score instance from generic composer
-        if: contains(github.event.head_commit.modified, 'layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.json') || contains(github.event.head_commit.added, 'layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.json')
+        if: github.event_name == 'push'
         run: |
           PYTHONPATH=. python tools/generate_cwsr_score.py \
             --request layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.json \
