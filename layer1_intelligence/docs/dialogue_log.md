@@ -339,3 +339,46 @@ The current integration analyzes and reports component-order candidates; it does
 - Regression tests were added/updated, but no local test execution was available through the GitHub file-edit operation. A fresh GitHub Actions run must confirm syntax and test results before claiming success.
 - No Li Bai-specific logic was added to the general composer.
 - `master` remains untouched; changes are confined to `research/three-layer-agi`.
+
+
+## 2026-12-23 — Li Bai unresolved Kaishu character evidence research
+
+**User authorization:** Proceed with the missing character-specific decomposition and internal stroke-knowledge work for the Li Bai 《静夜思》 exemplar, and save the discussion.
+
+### Corpus audit
+The active GF 0023-2020 character sequence file currently has 19 records for the poem's distinct glyphs. Fifteen have a transcribed primary-feature sequence; four remain explicitly unverified pending source-row extraction: **静、疑、霜、望**. This corrects the previous informal reference to three unresolved glyphs.
+
+GF 0023-2020 is the right normative source for the Mainland simplified standard-form baseline: it covers 8,105 standardized characters and defines the five primary stroke features (横、竖、撇、点、折) as codes 1–5. It does not provide calligrapher-specific brush execution or prove a historical exemplar's style.
+
+### Research candidates created
+Added:
+- `layer1_intelligence/knowledge/research_candidates/kaishu_libaijingyesi_unresolved_character_candidates_v0.1.json`
+- `layer1_intelligence/knowledge/research_candidates/README.md`
+
+The dossier records secondary-source candidate sequences and structural hypotheses:
+- 静: 青 + 争, left-right candidate.
+- 疑: 匕 + 矢 + 疋, upper components over lower component candidate.
+- 霜: 雨 over 相 (represented provisionally as 雨 + 木 + 目 leaves).
+- 望: 亡 + 月 + 王, top-to-bottom candidate.
+
+Each candidate includes stroke-count/sequence claims, component spans, source URLs, source limitations, and a promotion checklist. The candidate sequence sources include OpenHanzi, 五雅, 笔顺字典/18dao and Hanzi Move. Their claims are not being represented as verified official GF row transcriptions.
+
+### Critical evidence boundary
+The component-internal sequences in this dossier are provisional slices of the candidate whole-character sequence, not independently sourced component records. They must not be treated as verified internal stroke knowledge. The component structures themselves also require exact-form evidence and review. No component ordering exception has been asserted for these characters; an exception may be applied only after its structural preconditions are evidenced for the actual character.
+
+### Resolver safeguard
+Updated `character_knowledge_resolver.py` so a character sequence is eligible for promotion only when `sequence_status == "primary_feature_transcribed"` and the full-subtype status is recognized. Unreviewed candidate statuses therefore cannot silently become sourced stroke plans even if candidate records are accidentally copied into an active search directory.
+
+Added regression tests for rejection of an unreviewed candidate sequence and continued eligibility of an approved primary-feature transcription.
+
+### Remaining work before completion
+1. Inspect the exact GF 0023-2020 rows for 静、疑、霜、望 and record printed page/table locators.
+2. Cross-check candidate codes and counts against those rows; retain any disagreement as a conflict.
+3. Verify each character decomposition from a source that directly supports that character's component membership.
+4. Source component-internal sequences independently in the exact positional forms used.
+5. Encode applicable normal ordering constraints; apply an exceptional rule only when its structural selector matches the evidenced character decomposition.
+6. Audit and explicitly accept a unique component-derived order before enabling it in the composer.
+7. Run the Li Bai composer end-to-end and regression suite after the evidence is promoted.
+
+### Current status
+This is a research and safety-gate milestone, **not completion of all four characters**. The candidate dossier is intentionally excluded from active composer knowledge. Existing 15 transcribed sequences remain unchanged. `master` remains untouched.
