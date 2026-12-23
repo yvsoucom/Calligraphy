@@ -37,15 +37,11 @@ def _canonical_contracts(
         raise FileNotFoundError(f"Active CWSR v1.2.1 schema is missing: {SCHEMA_PATH}")
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     if allow_unresolved_stroke_plans:
-        # The active schema defines the nested work/page/line/character path
-        # inline (the reusable $defs.character is not the schema applied here).
+        # Character nodes are factored into the canonical reusable $defs.character.
         # Keep stroke_plan legal but unconstrained in this analysis-only pass so
         # partial candidates can be inspected. The strict composer/save gate
         # validates the complete plan against the untouched canonical schema.
-        character_schema = (
-            schema["properties"]["work"]["properties"]["pages"]["items"]
-            ["properties"]["lines"]["items"]["properties"]["characters"]["items"]
-        )
+        character_schema = schema["$defs"]["character"]
         character_schema["required"] = [
             field for field in character_schema.get("required", [])
             if field != "stroke_plan"
