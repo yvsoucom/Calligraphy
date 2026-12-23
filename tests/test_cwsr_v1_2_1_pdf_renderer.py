@@ -115,6 +115,14 @@ class CWSRV12PDFRendererTests(unittest.TestCase):
         self.assertTrue({"structure", "rhythm", "performance"}.issubset(rows[0]))
         self.assertEqual(2, sum(row["glyph"] == "床" for row in rows))
 
+    def test_stroke_rows_keep_evidence_compact_and_scope_labeled(self):
+        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_1 import _stroke_table_rows
+        score = minimal_score()
+        rows = _stroke_table_rows(score)
+        self.assertEqual(rows[0]["position"], "P1 / L1 / C1")
+        self.assertEqual(rows[0]["stroke"], "1")
+        self.assertLess(len(" | ".join(rows[0]["evidence"])), 100)
+
     def test_renderer_rejects_non_v12_schema(self):
         from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_1 import render_score
         with tempfile.TemporaryDirectory() as directory:
