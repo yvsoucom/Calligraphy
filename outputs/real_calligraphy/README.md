@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Repository real-calligraphy outputs
 
 This repository-level directory is reserved for artifacts produced by executing a Layer-3 Calligraphy Execution Score (CES) through `layer3_implementation/real_calligraphy/` or another realization backend. It is deliberately outside the three layers so UNH-AGI orchestration and other project-level consumers can locate generated results through a stable shared path.
