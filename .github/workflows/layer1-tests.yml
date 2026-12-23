@@ -48,6 +48,9 @@ jobs:
           path: |
             layer2_notation/notation_instance/legacy/obsolete_score_drafts/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
             layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/01_quiet_studio.pdf
+            layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/01_quiet_studio.json
+            layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/02_rhythm_authored.json
+            layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/03_full_performance.json
           if-no-files-found: error
       - name: Keep generated PDFs as workflow artifacts
         run: echo "Human-readable score PDFs are retained in the cwsr-human-score-pdfs workflow artifact."
