@@ -20,11 +20,30 @@ except ImportError:
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
 
-def _canonical_contracts(score: dict[str, Any]) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Validate the score and load every taxonomy partition declared by the manifest."""
+def _canonical_contracts(
+    score: dict[str, Any], *, allow_unresolved_stroke_plans: bool = False
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Validate the score structure and load every taxonomy partition.
+
+    Hierarchical knowledge analysis runs before research fallback and therefore
+    may receive a draft whose character stroke plans are not yet resolved. In
+    that analysis-only mode, relax only the schema's required-property gate for
+    character.stroke_plan; every other v1.2.1 constraint remains active. The
+    composer applies the strict, unmodified schema and semantic validator before
+    it can save or return a successful notation instance.
+    """
     if not SCHEMA_PATH.is_file():
         raise FileNotFoundError(f"Active CWSR v1.2.1 schema is missing: {SCHEMA_PATH}")
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    if allow_unresolved_stroke_plans:
+        character_schema = (
+            schema["properties"]["work"]["properties"]["pages"]["items"]
+            ["properties"]["lines"]["items"]["properties"]["characters"]["items"]
+        )
+        character_schema["required"] = [
+            field for field in character_schema.get("required", [])
+            if field != "stroke_plan"
+        ]
     Draft202012Validator(schema).validate(score)
     manifest = load_taxonomy_manifest()
     taxonomies = load_all_domain_taxonomies()
@@ -147,7 +166,9 @@ def build_hierarchical_analysis_plan(
     include_optional_strokes: bool = False,
 ) -> dict[str, Any]:
     """Create one analysis task per actual work/page/line/character and optional stroke."""
-    manifest, taxonomies = _canonical_contracts(score)
+    manifest, taxonomies = _canonical_contracts(
+        score, allow_unresolved_stroke_plans=True
+    )
     domains = tuple(manifest["domains"])
     domain_guidance = {d: str(taxonomies[d].get("description") or taxonomies[d].get("title") or f"Apply canonical {d} knowledge at this scope.") for d in domains}
     work = score.get("work", {})
