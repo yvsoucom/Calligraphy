@@ -72,7 +72,7 @@ class RecursiveGeneralComposerTests(unittest.TestCase):
         )
         self.assertGreater(report["recursive_composition"]["node_count"], 12)
         self.assertEqual([2, 1], report["recursive_composition"]["page_line_counts"])
-        self.assertTrue(report["recursive_composition"]["optional_strokes_included"])
+        self.assertTrue(report["recursive_composition"]["stroke_nodes_included"])
         self.assertIn("stroke", report["recursive_composition"]["canonical_hierarchy"])
 
         # The page returns only after all of its descendants; then the next page begins.
@@ -124,7 +124,7 @@ class RecursiveGeneralComposerTests(unittest.TestCase):
             len(score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"]),
             len(strokes),
         )
-        self.assertTrue(report["recursive_composition"]["optional_strokes_included"])
+        self.assertTrue(report["recursive_composition"]["stroke_nodes_included"])
         self.assertTrue(all(event["parent_id"] == "line-1-char-1" for event in strokes))
 
 
