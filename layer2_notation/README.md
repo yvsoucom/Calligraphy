@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Layer 2 — Notation
 
 Layer 2 contains notation-system definitions, authored notation instances, and formally registered notation releases. It is the human-readable and machine-readable interchange layer between Layer-1 intelligence and Layer-3 interpretation.
