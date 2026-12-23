@@ -837,13 +837,13 @@ def compose_score(
         knowledge_root=effective_knowledge_root,
         repo_root=REPO_ROOT,
     )
+    _apply_request_stroke_plans(score, request)
     coverage_external_evidence = apply_provisional_external_evidence(
         score,
         external_character_evidence if external_character_evidence is not None
         else request.external_character_evidence,
         script_profile=request.script_profile,
     )
-    _apply_request_stroke_plans(score, request)
     coverage = retrieve_knowledge(request, knowledge_root)
     coverage["character_knowledge"] = character_knowledge
     coverage["external_instance_evidence"] = coverage_external_evidence
