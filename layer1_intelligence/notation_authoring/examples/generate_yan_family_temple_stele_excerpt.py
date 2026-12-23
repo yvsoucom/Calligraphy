@@ -4,6 +4,9 @@ The transcription text is from the National Palace Museum P1996 album record.
 The Met 1977.375.14a-d image is recorded separately as a visual reference
 witness; the two witnesses are not conflated.
 """
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 
 import json
