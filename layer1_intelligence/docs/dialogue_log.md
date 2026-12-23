@@ -79,3 +79,22 @@ The existing resolver already implemented the four quadrant edges and topologica
 - No external expansion of two-part, three-part, adjacency or other layout rules was undertaken. The earlier CI-pass gate for that broader research remains in force.
 - No Li Bai-specific logic or assumptions were added. The resolver remains glyph-/poem-independent; a poem may be ordinary input to the general composer, but does not supply stroke-order evidence.
 - No canonical character sequence, score instance or SVG was generated in this code-update task. `master` remains untouched.
+
+
+## 2026-12-23 — Keep the Li Bai renderer fixture in the legacy archive
+
+**Record type:** Legacy fixture path correction and test-maintenance decision  
+**Branch:** `research/three-layer-agi`
+
+### User request
+After CI run 1546 exposed a test lookup for the old path `tests/fixtures/notation_instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json`, the user asked to move the Li Bai fixture to legacy and save this discussion.
+
+### Repository finding and change
+- The fixture itself was already present at `legacy/test_fixtures/notation_instances/libai_jingyesi_kaishu_symbolic_score_v0.5.json`; it was not necessary or appropriate to duplicate it under the active test-fixture directory.
+- The stale reference was in `tests/test_cwsr_score_renderer.py`, whose `SCORE_PATH` still pointed to the former active path.
+- Updated `SCORE_PATH` to the existing legacy archive location. The fixture remains archived and is not copied back into `tests/fixtures/notation_instances/`.
+
+### Validation boundary
+- Change committed on `research/three-layer-agi`; a new Actions run is required to confirm that the path error is resolved and to expose any subsequent failures.
+- This is a path correction only. It does not revalidate the archived Li Bai score as a canonical calligraphy reference, nor does it change the general composer or its evidence requirements.
+- `master` remains untouched.
