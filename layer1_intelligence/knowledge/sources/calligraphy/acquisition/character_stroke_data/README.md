@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Character-Level Standard Stroke Data
 
 This directory contains per-character standard stroke geometry/order and later semantic classification for the 24 main-text character occurrences in 快雪時晴帖.
