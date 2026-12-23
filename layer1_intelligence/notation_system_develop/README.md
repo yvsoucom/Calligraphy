@@ -96,11 +96,9 @@ The CLI also searches the committed local five-script catalog when it exists. Re
 
 `IMPLEMENTED` means code exists; it does not mean the full workflow has been validated.
 
-## Existing symbolic score development
+## Historical symbolic score renderer
 
-- `score_symbolic/` contains compact-symbol mappings and PDF score-layout/rendering helpers.
-- These helpers are exploratory implementation, not the canonical notation specification.
-- Adopted notation definitions belong in `layer2_notation/`; authored scores and instances remain there as well.
+The former `score_symbolic/` package was not notation-system development: it contained legacy display-symbol helpers and a PDF renderer. The actual implementation belongs to `layer1_intelligence/notation_authoring/rendering/pdf/legacy_symbolic/`. The old compatibility re-export package has been archived at `legacy/score_symbolic/` and is not an active import interface. The root `cwsr.py` pipeline imports the renderer from its current Layer-1 rendering location. Adopted notation definitions belong in `layer2_notation/`; authored scores and instances remain there as well.
 
 
 ## Unified agent route
