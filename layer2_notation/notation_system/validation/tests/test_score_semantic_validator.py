@@ -23,7 +23,14 @@ def candidate_score():
                 "page_id": "page-1", "page_index": 1,
                 "lines": [{
                     "line_id": "line-1", "line_index": 1,
-                    "characters": [{"character_id": "char-1", "character_index": 1, "glyph": "永"}],
+                    "characters": [{
+                        "character_id": "char-1", "character_index": 1, "glyph": "永",
+                        "stroke_plan": {"plan_status": "complete", "strokes": [{
+                            "stroke_id": "char-1-stroke-1", "stroke_index": 1,
+                            "stroke_type_concept_id": concept_id("WORK", "stroke"),
+                            "rhythm": {}, "performance": {},
+                        }]},
+                    }],
                 }],
             }],
         },
@@ -36,9 +43,39 @@ def concept_id(domain, required_scope):
 
 
 class TestScoreSemanticValidator(unittest.TestCase):
-    def test_glyph_only_candidate_passes_in_draft_mode(self):
+    def test_determinate_stroke_candidate_passes_in_draft_mode(self):
         score = candidate_score()
         self.assertEqual([], validate_score(score, allow_proposed=True))
+
+    def test_missing_stroke_plan_fails(self):
+        score = candidate_score()
+        del score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]
+        errors = validate_score(score, allow_proposed=True)
+        self.assertTrue(any("determinate stroke plan is required" in error for error in errors))
+
+    def test_empty_stroke_sequence_fails(self):
+        score = candidate_score()
+        score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"] = []
+        errors = validate_score(score, allow_proposed=True)
+        self.assertTrue(any("non-empty determinate sequence" in error for error in errors))
+
+    def test_stroke_requires_rhythm_performance_and_work_type(self):
+        score = candidate_score()
+        stroke = score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"][0]
+        del stroke["rhythm"]
+        del stroke["performance"]
+        del stroke["stroke_type_concept_id"]
+        errors = validate_score(score, allow_proposed=True)
+        self.assertTrue(any("explicit RHYTHM carrier" in error for error in errors))
+        self.assertTrue(any("explicit PERFORMANCE carrier" in error for error in errors))
+        self.assertTrue(any("determinate WORK stroke type" in error for error in errors))
+
+    def test_non_contiguous_stroke_order_fails(self):
+        score = candidate_score()
+        stroke = score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"][0]
+        stroke["stroke_index"] = 2
+        errors = validate_score(score, allow_proposed=True)
+        self.assertTrue(any("expected 1" in error for error in errors))
 
     def test_unknown_concept_fails(self):
         score = candidate_score()
