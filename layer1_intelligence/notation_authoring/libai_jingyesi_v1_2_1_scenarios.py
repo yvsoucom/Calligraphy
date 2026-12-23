@@ -99,7 +99,7 @@ def _base_score(score_id: str, scenario_title: str, scenario_description: str) -
             title="静夜思",
             language="zh-Hans",
             score_id=score_id,
-            stroke_plans=_synthetic_fixture_stroke_plans("\\n".join(POEM_LINES)),
+            stroke_plans=_synthetic_fixture_stroke_plans("\n".join(POEM_LINES)),
         ),
         allow_proposed=True,
         knowledge_root=Path("/__cwsr_fixture_no_knowledge_scan__"),
