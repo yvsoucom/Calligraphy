@@ -1486,3 +1486,36 @@ Removed the newly introduced files:
 - `layer2_notation/notation_system/schemas/component-records.schema.json`
 
 The existing Kaishu v1.1 registry was inspected and left unchanged during this cleanup. No Japanese or Korean registry has been created yet. The next implementation step is to audit the v1.1 field structure and planned additions, then expand that registry without losing its existing data; Japanese and Korean registries should be created separately when their initial scopes and evidence sources are ready. `master` remains untouched.
+
+
+## 2026-12-24 — Kaishu v1.1 registry structural audit and expansion
+
+**Record type:** Existing-registry audit and metadata extension  
+**Branch:** `research/three-layer-agi`
+
+### User instruction
+Proceed with the existing-registry approach: expand the existing `kaishu_component_registry_v1.1.json`, keep Japanese and Korean registries separate by language/script, and save this discussion. Do not recreate the removed `component_model` directory.
+
+### Audit findings
+- Existing file: `layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.1.json`.
+- The registry contains 100 component records and 95 distinct displayed labels.
+- Five displayed labels occur twice under different stable IDs: 力 (`KAI.COMP.LI_DAO`, `KAI.COMP.LI`), 雨 (`KAI.COMP.YU`, `KAI.COMP.YU_RAIN`), 衣 (`KAI.COMP.YI`, `KAI.COMP.YI_CLOTHES`), 石 (`KAI.COMP.STONE`, `KAI.COMP.SHI_STONE`), 示 (`KAI.COMP.ALTAR`, `KAI.COMP.SHI_RITUAL`). These are possible duplicate identities, not automatically proven duplicates. Both records and IDs are retained pending evidence/provenance reconciliation.
+- The 14 labels previously listed as unmatched against the GF 0014/GF 3001 inventories—`⺗、⺩、⺮、⻊、乀、亅、古、林、牜、足、頁、風、魚、龍`—are all already present in the current registry. No duplicate entries were added.
+- The registry contains two record shapes: 67 legacy-shape records and 33 extended-shape records. Bulk normalization is deferred until field semantics and evidence/provenance are audited.
+- `乀` and `亅` are currently represented as basic stroke-form elements inside the component inventory; their classification/scope should be reviewed, not silently deleted or reclassified.
+- Positional forms such as `⺗、⺩、⺮、⻊、牜` require care: keep positional glyph forms distinct from broader component identity and do not infer calligraphic allograph equivalence from Unicode glyphs.
+
+### Change made
+Added a `registry_audit` metadata section to the existing v1.1 JSON file. It records the counts, possible duplicate groups, classification review items, the reconciliation of all 14 prior unmatched labels, the mixed record-shape observation and a staged follow-up review list. Existing component records and stable IDs were not removed or rewritten.
+
+### Boundaries and next steps
+1. Expand this same Kaishu registry only with genuinely missing, source-supported candidates after comparison with the existing records; do not inflate it with duplicates.
+2. Reconcile the five duplicate-label groups using source/provenance and identity semantics; preserve IDs and evidence even if aliases or cross-references are later introduced.
+3. Audit the 67/33 record-shape split before any migration or normalization.
+4. Review the classification of basic stroke-form elements and positional forms.
+5. Create separate Japanese and Korean registry files only when their scopes and evidence sources are ready. Japanese Kanji and Kana must remain distinguishable; Korean Hangul Jamo/compound Jamo/syllable-block structure must remain distinct from Hanja.
+6. Preserve the separation among identity, written form/allograph, character-specific occurrence/decomposition, temporal stroke order and calligraphic execution.
+7. The removed `component_model` directory and shared schema are not to be recreated. `master` remains untouched.
+
+### Verification
+The updated Kaishu JSON was serialized as valid JSON by the update workflow. A post-write fetch and structural verification is required before claiming final repository verification; no schema-level or semantic validator has been run as part of this audit.
