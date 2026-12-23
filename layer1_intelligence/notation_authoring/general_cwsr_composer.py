@@ -11,6 +11,7 @@ import json
 import os
 import re
 import textwrap
+import unicodedata
 from dataclasses import dataclass, field
 from copy import deepcopy
 from pathlib import Path
@@ -236,6 +237,30 @@ def _text_information(request: AuthoringRequest, notes: str) -> dict[str, Any]:
     return info
 
 
+def _classify_text_unit(glyph: str) -> str:
+    """Classify one source code point without treating punctuation as a character.
+
+    CWSR v1.2.1 stores the typed sequence in the extensible line information
+    attributes; only character units receive character/stroke-plan nodes.
+    """
+    if not isinstance(glyph, str) or len(glyph) != 1:
+        raise ValueError("A text unit must be exactly one Unicode code point")
+    if glyph.isspace() or unicodedata.category(glyph).startswith("Z"):
+        return "separator"
+    category = unicodedata.category(glyph)
+    if category.startswith("P"):
+        return "punctuation"
+    if category.startswith("S") or category.startswith("C"):
+        raise ValueError(
+            f"Unsupported non-character symbol {glyph!r} (Unicode category {category}); "
+            "use a supported calligraphic character, punctuation mark, or separator"
+        )
+    return "character"
+
+
+def _calligraphic_glyphs(text: str) -> set[str]:
+    return {glyph for glyph in text if _classify_text_unit(glyph) == "character"}
+
 def _build_recursive_work_tree(
     request: AuthoringRequest,
     lines: list[str],
@@ -277,38 +302,42 @@ def _build_recursive_work_tree(
             line_cursor += 1
             global_line_index += 1
             line_id = f"line-{global_line_index}"
-            character_specs = [
-                {
-                    "node_type": "character",
-                    "id_field": "character_id",
-                    "payload": {
-                        "character_id": f"{line_id}-char-{char_index}",
-                        "character_index": char_index,
-                        "glyph": glyph,
-                        "information": _text_information(
-                            request,
-                            "Text unit copied from the declared transcription source; glyph identity is not a visual segmentation claim."
-                            if request.text_source_refs else
-                            "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
-                        ),
-                    },
-                }
-                for char_index, glyph in enumerate(
-                    (item for item in line_text if not item.isspace() and item not in "，。！？；：、,.!?;:"),
-                    start=1,
-                )
-            ]
+            character_specs = []
+            text_units = []
+            character_index = 0
+            for source_index, glyph in enumerate(line_text):
+                unit_type = _classify_text_unit(glyph)
+                unit = {"source_index": source_index, "text": glyph, "unit_type": unit_type}
+                if unit_type == "character":
+                    character_index += 1
+                    character_id = f"{line_id}-char-{character_index}"
+                    unit["character_id"] = character_id
+                    character_specs.append({
+                        "node_type": "character", "id_field": "character_id",
+                        "payload": {
+                            "character_id": character_id, "character_index": character_index,
+                            "glyph": glyph,
+                            "information": _text_information(
+                                request,
+                                "Text unit copied from the declared transcription source; glyph identity is not a visual segmentation claim."
+                                if request.text_source_refs else
+                                "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
+                            ),
+                        },
+                    })
+                text_units.append(unit)
+            line_information = _text_information(
+                request,
+                "Editorial transcription line; not a claim about the source witness's physical column or line layout."
+                if request.text_source_refs else
+                "Line text preserves the explicit authoring request.",
+            )
+            line_information.setdefault("attributes", {})["cwsr_text_units"] = text_units
             line_spec = {
                 "node_type": "line", "id_field": "line_id",
                 "payload": {
                     "line_id": line_id, "line_index": global_line_index,
-                    "text": line_text,
-                    "information": _text_information(
-                        request,
-                        "Editorial transcription line; not a claim about the source witness's physical column or line layout."
-                        if request.text_source_refs else
-                        "Line text preserves the explicit authoring request.",
-                    ),
+                    "text": line_text, "information": line_information,
                 },
                 "children_key": "characters", "children": character_specs,
             }
@@ -391,7 +420,7 @@ def retrieve_knowledge(
     script_references: list[dict[str, Any]] = []
     style_references: list[dict[str, Any]] = []
     errors: list[str] = []
-    glyphs = {ch for ch in request.text if not ch.isspace() and not ch in "，。！？；：、,.!?;:"}
+    glyphs = _calligraphic_glyphs(request.text)
     for base in roots:
         if not base.exists():
             errors.append(f"Knowledge location unavailable: {base}")
@@ -596,6 +625,16 @@ def _apply_request_stroke_plans(score: dict[str, Any], request: AuthoringRequest
                 )
     unknown = set(request.stroke_plans) - known_keys
     if unknown:
+        punctuation = sorted(
+            key for key in unknown
+            if isinstance(key, str) and len(key) == 1
+            and _classify_text_unit(key) == "punctuation"
+        )
+        if punctuation:
+            raise ValueError(
+                "stroke_plans must target calligraphic character glyphs or character_id values; "
+                f"punctuation is a typed text unit, not a character stroke plan: {punctuation}"
+            )
         raise ValueError(f"stroke_plans contains unknown glyph/character_id keys: {sorted(unknown)}")
 
 
