@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Claim-Level Knowledge Extraction and Review — Design and Status
 
 **Status:** Initial claim/review primitives implemented; orchestration integration and source-location enrichment remain open.  
