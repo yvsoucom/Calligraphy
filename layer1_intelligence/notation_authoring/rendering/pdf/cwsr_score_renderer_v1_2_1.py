@@ -151,34 +151,49 @@ def _stroke_table_rows(score_data: dict[str, Any]) -> list[dict[str, Any]]:
                         )
                     rhythm = domain_entries(scopes, "RHYTHM")
                     performance = domain_entries(scopes, "PERFORMANCE")
+                    character_info = _obj(character.get("information"))
+                    stroke_info = _obj(stroke.get("information"))
+                    source_labels = {
+                        "npm_yan_family_temple_stele_p1996_transcription": "NPM P1996",
+                        "met_yan_family_temple_stele_64029": "Met 64029",
+                        "cns11643_full_character_library": "CNS11643",
+                        "moe_gf0023_2020": "GF 0023-2020",
+                    }
+
+                    def short_sources(values):
+                        return ", ".join(
+                            source_labels.get(value, str(value))
+                            for value in values if isinstance(value, str)
+                        )
+
                     evidence_parts = []
-                    for scope_name, scope in scopes:
-                        info = _obj(scope.get("information"))
-                        status, refs, notes = info.get("epistemic_status"), info.get("source_refs", []), info.get("notes")
-                        if status or refs or notes:
-                            evidence_parts.append(
-                                f"{scope_name}: status={status or 'unspecified'}; refs={_plain(refs)}; notes={notes or ''}"
-                            )
-                    authoring = _obj(plan.get("authoring"))
-                    if authoring:
+                    text_sources = short_sources(character_info.get("source_refs", []))
+                    stroke_sources = short_sources(
+                        stroke_info.get("source_refs", stroke.get("source_refs", []))
+                    )
+                    if text_sources:
+                        evidence_parts.append("Text: " + text_sources)
+                    if stroke_sources:
+                        evidence_parts.append("Stroke: " + stroke_sources)
+                    if plan.get("detail_level"):
+                        evidence_parts.append("Detail: " + str(plan["detail_level"]))
+                    authoring = _obj(plan.get("authoring))
+                    origin = authoring.get("origin")
+                    if origin in ("human_authored", "human_edited"):
                         details = {key: authoring.get(key) for key in
                                    ("origin", "author", "calligrapher", "revision", "rationale")
                                    if authoring.get(key) is not None}
                         evidence_parts.append("Plan: " + _plain(details))
-                    stroke_info = _obj(stroke.get("information"))
-                    if stroke_info:
-                        details = {key: stroke_info.get(key) for key in
-                                   ("epistemic_status", "notes", "source_refs")
-                                   if stroke_info.get(key) is not None}
-                        evidence_parts.append("STROKE: " + _plain(details))
+                    elif origin:
+                        evidence_parts.append("Plan: " + str(origin).replace("_", "-"))
                     result.append({
                         "position": (
-                            f"W:{root.get('work_id')} / P:{page.get('page_index', page_no)} / "
-                            f"L:{line.get('line_index', line_no)} / "
-                            f"C:{character.get('character_index', char_pos)}"
+                            f"P{page.get('page_index', page_no)} / "
+                            f"L{line.get('line_index', line_no)} / "
+                            f"C{character.get('character_index', char_pos)}"
                         ),
                         "glyph": character.get("glyph", "?"),
-                        "stroke": f"{stroke.get('stroke_index')} / {stroke_type or 'type unspecified'}",
+                        "stroke": str(stroke.get("stroke_index", "?")),
                         "structure": structure or ["unspecified"],
                         "rhythm": rhythm or ["unspecified"],
                         "performance": performance or ["unspecified"],
@@ -277,20 +292,27 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
         vertical = str(attrs.get("character_direction", attrs.get("writing_direction", ""))).lower()
         rtl = "right-to-left" in str(attrs.get("line_order", "")).lower()
         is_vertical = "vertical" in vertical or "top-to-bottom" in vertical
-        col_gap = min(58, (width - 2 * margin - 40) / max(1, len(lines)))
-        for line_pos, line in enumerate(lines):
-            line = _obj(line)
-            x = width - margin - 35 - line_pos * col_gap if rtl else margin + 20 + line_pos * col_gap
-            draw(x, y, f"L{line.get('line_index', line_pos + 1)}", 7, "Helvetica")
-            chars = line.get("characters", [])
-            if is_vertical:
+        if is_vertical:
+            col_gap = min(58, (width - 2 * margin - 40) / max(1, len(lines)))
+            for line_pos, line in enumerate(lines):
+                line = _obj(line)
+                x = width - margin - 35 - line_pos * col_gap if rtl else margin + 20 + line_pos * col_gap
+                draw(x, y, f"L{line.get('line_index', line_pos + 1)}", 7, "Helvetica")
+                chars = line.get("characters", [])
                 step = min(30, max(14, (y - bottom - 28) / max(1, len(chars))))
                 for pos, char in enumerate(chars):
                     draw(x, y - 18 - pos * step, _obj(char).get("glyph", "?"), 13)
-            else:
-                draw(x, y - 20, "".join(str(_obj(c).get("glyph", "")) for c in chars), 12)
-            draw(x, y - (min(18 + len(chars) * 30, y - bottom) if is_vertical else 38),
-                 f"line {line.get('line_index', line_pos + 1)}", 5, "Helvetica")
+                draw(x, y - min(18 + len(chars) * 30, y - bottom),
+                     f"line {line.get('line_index', line_pos + 1)}", 5, "Helvetica")
+        else:
+            line_y = y
+            for line_pos, line in enumerate(lines):
+                line = _obj(line)
+                if line_y < bottom + 18:
+                    line_y = new_page("A — PAGE OVERVIEW", f"Page {page.get('page_index', page_no)} continued")
+                glyphs = "".join(str(_obj(char).get("glyph", "")) for char in line.get("characters", []))
+                draw(margin + 20, line_y, f"L{line.get('line_index', line_pos + 1)}: {glyphs}", 11)
+                line_y -= 24
         pdf.showPage()
 
     # B — sequential line score. Each character occurrence stays in source order.
@@ -344,12 +366,12 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
     y = header("C — STROKE-BY-STROKE HUMAN SCORE")
     content_width = width - 2 * margin
     columns = [
-        ("Hierarchy / occurrence", 118),
-        ("Glyph / stroke order", 78),
-        ("Structure / WORK", 166),
-        ("RHYTHM", 126),
-        ("PERFORMANCE", 140),
-        ("Evidence / authorship", content_width - 628),
+        ("Hierarchy / occurrence", 92),
+        ("Glyph / stroke order", 62),
+        ("Structure / WORK", 178),
+        ("RHYTHM", 108),
+        ("PERFORMANCE", 116),
+        ("Evidence / authorship", content_width - 556),
     ]
     xs = [margin]
     for _, col_width in columns:
