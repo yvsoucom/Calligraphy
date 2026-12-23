@@ -5303,3 +5303,18 @@ A regression test was added for a partial stroke-plan carrier. The final compose
 The corrected analysis-only schema patch passed the workflow's CWSR schema/semantic conformance stage and all composer/notation-authoring tests. The source-grounded score generator also completed successfully and regenerated the 32-character, 300-stroke instance.
 
 PDF compilation then exposed a pre-existing Python syntax typo in the v1.2.1 renderer (`plan.get("authoring")` had a missing quote). This was corrected on the research branch. The PDF has not yet been compiled or visually inspected; a fresh workflow run is required to verify rendering and create the downloadable artifact.
+
+
+### First visual inspection and provenance wrapping correction — 2026-12-23
+
+The PDF was generated successfully in workflow run `51266176609` and downloaded as artifact `yan-family-temple-stele-source-score`. The PDF is 20 landscape A4 pages. Visual inspection of the overview, line-score, stroke-table, and final provenance/key pages confirmed:
+
+- The first view presents the two editorial transcription lines.
+- The second view preserves the 32 character occurrences in their two line sequences.
+- The detailed view uses one row per stroke and has separate Structure/WORK, RHYTHM and PERFORMANCE columns.
+- Empty RHYTHM/PERFORMANCE carriers render as “unspecified”, not as measured zeroes.
+- The final taxonomy/provenance page truncated long source descriptions because the renderer's simple `draw` helper clipped text to a fixed character count.
+
+The renderer has now been updated to wrap mixed Latin/CJK text using measured PDF widths for source transcription, provenance descriptions, taxonomy definitions, and detailed table cells. This should preserve complete provenance strings and improve word boundaries in the evidence column. A fresh PDF must be generated and visually rechecked before this wrapping correction can be considered verified.
+
+The 20-page PDF from run `51266176609` is the first review artifact only; it is not the final approved rendering because its provenance text was truncated.
