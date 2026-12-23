@@ -1,9 +1,10 @@
 """Exact-glyph knowledge retrieval and conservative CWSR character enrichment.
 
-The resolver consumes structured Layer-1 character records. It may author a
-partial stroke plan only when a source provides a count and a complete ordered
-primary-feature sequence. It never upgrades primary feature codes into detailed
-stroke subtypes or invents component decomposition.
+The resolver prefers exact structured Layer-1 primary-feature sequences. For
+Kaishu glyphs without such a sequence, it can use the licensed Hanzi Writer Data
+fallback for source-ordered vector stroke geometry, while explicitly leaving
+Chinese stroke-name/subtype classification and brush execution unresolved.
+It never invents source claims or component decomposition.
 """
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
