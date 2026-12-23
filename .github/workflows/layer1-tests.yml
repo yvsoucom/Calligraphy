@@ -31,20 +31,5 @@ jobs:
         run: |
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
-      - name: Generate Li Bai score instance from generic composer
-        if: github.event_name == 'push'
-        run: |
-          PYTHONPATH=. python tools/generate_cwsr_score.py \
-            --request layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.json \
-            --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json \
-            --coverage-report layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json
-          git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json
-          if ! git diff --cached --quiet; then
-            git commit -m "data: generate Li Bai Jingyesi CWSR v1.2.1 instance"
-            git push
-          fi
       - name: Run complete unittest suite
         run: python -m unittest discover -s tests -v
