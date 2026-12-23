@@ -139,8 +139,8 @@ def _stroke_table_rows(score_data: dict[str, Any]) -> list[dict[str, Any]]:
                 for stroke in plan.get("strokes", []):
                     stroke = _obj(stroke)
                     scopes = [
-                        ("WORK", root), ("PAGE", page), ("LINE", line),
-                        ("CHARACTER", character), ("STROKE", stroke),
+                        ("SCORE", score_data), ("WORK", root), ("PAGE", page),
+                        ("LINE", line), ("CHARACTER", character), ("STROKE", stroke),
                     ]
                     structure = domain_entries(scopes, "WORK")
                     stroke_type = stroke.get("stroke_type_concept_id")
