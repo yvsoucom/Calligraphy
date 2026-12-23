@@ -8,7 +8,8 @@ from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis impo
     build_hierarchical_analysis_plan,
 )
 from layer1_intelligence.notation_authoring.libai_jingyesi_v1_2_1_scenarios import (
-    build_quiet_studio,
+    REQUEST_DIR,
+    compose_text_file,
 )
 
 
@@ -21,7 +22,12 @@ class Request:
 
 class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
     def setUp(self):
-        self.score = build_quiet_studio()
+        # Build the analysis input through the current text-file -> general
+        # composer path; do not depend on retired scenario builder functions.
+        self.score, self.coverage_report = compose_text_file(
+            REQUEST_DIR / "libai_jingyesi_quiet_studio.txt",
+            expected_scenario="quiet_studio",
+        )
         self.knowledge_root = Path("/__cwsr_test_no_knowledge_scan__")
 
     def test_creates_whole_page_line_and_every_character_task(self):
