@@ -62,10 +62,14 @@ def build_taxonomy_candidate_packet(
             "ranking_note": "Retrieval hint only; not a semantic or evidence assessment.",
         })
     candidates.sort(key=lambda item: (-item["lexical_relevance"], item["concept_id"]))
+    source_ranking = rank_source_evidence(
+        finding.get("source_refs", []), finding.get("source_assessments", [])
+    )
     return {
         "finding_id": finding.get("finding_id"), "node_id": finding.get("node_id"),
         "domain": domain, "scope": scope,
         "claim": claim, "source_refs": list(finding.get("source_refs", [])),
+        "source_ranking": source_ranking,
         "evidence_claims": finding.get("evidence_claims", []),
         "evidence_kind": finding.get("evidence_kind"),
         "verification_status": finding.get("verification_status"),
@@ -106,7 +110,8 @@ def assess_taxonomy_candidates(
             continue
         semantic = assessment.get("semantic", {})
         evidence = assessment.get("evidence", {})
-        if not isinstance(semantic, dict) or not isinstance(evidence, dict):
+        audit = assessment.get("audit", {})
+        if not isinstance(semantic, dict) or not isinstance(evidence, dict) or not isinstance(audit, dict):
             continue
         semantic_status = semantic.get("status")
         evidence_status = evidence.get("status")
@@ -119,6 +124,7 @@ def assess_taxonomy_candidates(
             evidence_status, cited = "insufficient", []
         if evidence_status == "supports" and not cited:
             evidence_status = "insufficient"
+        audit_result = normalize_mapping_audit(audit, finding)
         validated.append({
             "concept_id": concept_id,
             "semantic": {
@@ -133,12 +139,14 @@ def assess_taxonomy_candidates(
                 "rationale": str(evidence.get("rationale", "")),
                 "limitations": list(evidence.get("limitations", [])),
             },
+            "audit": audit_result,
             "eligible_for_explicit_acceptance": (
                 semantic_status == "supported"
                 and semantic.get("domain_match") is True
                 and semantic.get("scope_match") is True
                 and evidence_status == "supports"
                 and bool(cited)
+                and audit_result["status"] == "passed"
             ),
         })
     return {
@@ -146,8 +154,130 @@ def assess_taxonomy_candidates(
         "review_status": "awaiting_explicit_acceptance" if any(
             item["eligible_for_explicit_acceptance"] for item in validated
         ) else "unmapped_or_insufficient",
-        "acceptance_policy": "Agent assessments are recommendations only. A reviewer must explicitly accept a concept and provide its typed annotation value.",
+        "source_ranking": packet.get("source_ranking", []),
+        "review_stages": [
+            "source_identity", "authority_scope", "corroboration_and_conflicts",
+            "applicability_and_granularity", "rights_review",
+        ],
+        "acceptance_policy": "Recommendations are not accepted knowledge. All audit stages and semantic/evidence checks must pass before a reviewer may explicitly accept a typed mapping.",
     }
+
+AUDIT_STAGES = (
+    "source_identity", "authority_scope", "corroboration_and_conflicts",
+    "applicability_and_granularity", "rights_review",
+)
+TRUST_ORDER = {"high": 3, "medium": 2, "low": 1, "unverified": 0}
+
+
+def rank_source_evidence(source_refs: list[str], assessments: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Rank source evidence for this claim, never as a universal reputation score.
+
+    Authority scope and verified identity are claim-specific gates. Unassessed
+    sources remain visible at the bottom instead of being silently discarded.
+    """
+    by_id = {item.get("source_id"): item for item in assessments if isinstance(item, dict)}
+    ranked = []
+    for source_id in dict.fromkeys(x for x in source_refs if isinstance(x, str) and x):
+        item = by_id.get(source_id, {})
+        trust = item.get("trust_level", "unverified")
+        registry = item.get("registry_status", "not_configured")
+        authority = str(item.get("authority_scope", "")).casefold()
+        scope_match = bool(authority) and any(
+            token in authority for token in ("all", "calligraphy", "stroke", "work", "rhythm", "performance")
+        )
+        verified = item.get("verified_identity") is True and registry in {"verified", "not_configured"}
+        ranked.append({
+            "source_id": source_id,
+            "trust_level": trust if trust in TRUST_ORDER else "unverified",
+            "trust_rank": TRUST_ORDER.get(trust, 0),
+            "verified_identity": item.get("verified_identity") is True,
+            "registry_status": registry,
+            "authority_scope": item.get("authority_scope", ""),
+            "authority_scope_applicability": "declared_relevant" if scope_match else "unproven",
+            "independence_group": item.get("independence_group", "") or source_id,
+            "rationale": item.get("rationale", ""),
+            "verification_basis": item.get("verification_basis", ""),
+            "assessment_status": "assessed" if item else "unassessed",
+            "_verified_sort": int(verified),
+            "_scope_sort": int(scope_match),
+        })
+    ranked.sort(key=lambda x: (
+        -x["_scope_sort"], -x["trust_rank"], -x["_verified_sort"],
+        x["independence_group"], x["source_id"],
+    ))
+    for item in ranked:
+        item.pop("_verified_sort", None)
+        item.pop("_scope_sort", None)
+    return ranked
+
+
+def normalize_mapping_audit(audit: dict[str, Any], finding: dict[str, Any]) -> dict[str, Any]:
+    """Normalize the five required audit stages; missing stages fail closed."""
+    allowed = {"passed", "failed", "uncertain", "not_assessed"}
+    checks = []
+    for stage in AUDIT_STAGES:
+        raw = audit.get(stage, {})
+        if isinstance(raw, str):
+            raw = {"status": raw}
+        if not isinstance(raw, dict):
+            raw = {}
+        status = raw.get("status", "not_assessed")
+        if status not in allowed:
+            status = "not_assessed"
+        checks.append({
+            "stage": stage, "status": status,
+            "rationale": str(raw.get("rationale", "")),
+            "limitations": list(raw.get("limitations", [])),
+            "source_refs": list(raw.get("source_refs", [])),
+        })
+    failed = any(item["status"] == "failed" for item in checks)
+    passed = all(item["status"] == "passed" for item in checks)
+    return {
+        "status": "failed" if failed else "passed" if passed else "incomplete",
+        "checks": checks,
+        "source_ranking": rank_source_evidence(
+            finding.get("source_refs", []), finding.get("source_assessments", [])
+        ),
+        "policy": "Source trust ranks evidence for this claim only; it does not establish entailment. Missing audit stages block acceptance.",
+    }
+
+
+def select_ranked_applicable_findings(findings: list[dict[str, Any]]) -> dict[str, Any]:
+    """Select one strongest accepted finding per node/domain; retain unresolved ties/conflicts."""
+    groups: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for finding in findings:
+        if finding.get("review_status") not in {"reviewed", "verified"}:
+            continue
+        if not isinstance(finding.get("taxonomy_annotation"), dict):
+            continue
+        key = (str(finding.get("node_id", "")), str(finding.get("domain", "")).upper())
+        groups.setdefault(key, []).append(finding)
+    selected, unresolved = [], []
+    for key, candidates in groups.items():
+        def rank(finding):
+            ranked = rank_source_evidence(
+                finding.get("source_refs", []), finding.get("source_assessments", [])
+            )
+            return (
+                max((item["trust_rank"] for item in ranked), default=0),
+                sum(item["trust_rank"] for item in ranked),
+                sum(item["verified_identity"] for item in ranked),
+            )
+        ordered = sorted(candidates, key=lambda x: rank(x), reverse=True)
+        if len(ordered) > 1 and rank(ordered[0]) == rank(ordered[1]):
+            unresolved.append({
+                "node_id": key[0], "domain": key[1],
+                "finding_ids": [x.get("finding_id") for x in ordered],
+                "reason": "equal_source_rank_requires_conflict_review",
+            })
+            continue
+        selected.append(ordered[0])
+    return {
+        "selected_findings": selected,
+        "unresolved_groups": unresolved,
+        "selection_policy": "Only reviewed/verified findings with explicitly accepted taxonomy annotations are eligible. Highest claim-specific applicable source rank wins; equal-ranked alternatives remain unresolved.",
+    }
+
 
 
 def accept_taxonomy_mapping(
