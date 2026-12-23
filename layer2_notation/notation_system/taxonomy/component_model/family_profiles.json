@@ -16,7 +16,7 @@
         "han_component"
       ],
       "composition_model": "Evidence-qualified graphic component decomposition with nested components, regional/historical forms and character-specific occurrences.",
-      "implementation_status": "architecture_defined_catalogue_not_started"
+      "implementation_status": "kaishu_pilot_registry_scaffold_created_catalogue_not_started"
     },
     {
       "family_id": "kana",
