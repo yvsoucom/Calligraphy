@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Notation Authoring
 
 This package is responsible for creating, editing, organizing, and validating concrete notation artifacts using an identified notation-system version.
