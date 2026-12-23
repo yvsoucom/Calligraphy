@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # 懷素《自敘帖》— 草書 Exemplar Human Score
 
 **Score ID:** `cwsr-caoshu-exemplar-batch-01`  
