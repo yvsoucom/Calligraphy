@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # CWSR Taxonomy
 
 This directory contains the modular draft canonical taxonomy for one CWSR notation system. The taxonomy has three peer semantic domains: WORK, RHYTHM and PERFORMANCE.

@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Layer-2 notation-instance legacy archive
 
 This directory contains superseded or inactive notation-instance artifacts retained for historical traceability.

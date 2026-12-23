@@ -1,8 +1,10 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Legacy notation-authoring utilities
 
-These modules are retained for historical reproducibility and inspection. They are not the active CWSR v1.2.0 authoring pipeline.
+These modules and example-specific artifacts are retained for historical reproducibility and inspection. They are not active authoring interfaces or authoritative calligraphy references. The active score contract is CWSR v1.2.1.
 
-Use `layer1_intelligence.notation_authoring.general_cwsr_composer` for new CWSR v1.2.0 work.
+Use `layer1_intelligence.notation_authoring.general_cwsr_composer` for new CWSR v1.2.1 work.
 
 ## Archived modules
 
@@ -10,7 +12,8 @@ Use `layer1_intelligence.notation_authoring.general_cwsr_composer` for new CWSR 
 - `score_authoring.py` — Wang Xizhi 快雪時晴帖 authoring against the legacy Shu Dao JSON structure.
 - `score_symbol.py` — pre-v1.2 symbolic score compiler dependent on the retired standalone `symbols.json` registry.
 - `rawscoregen.py` and `raw_score_gen/` — preliminary image-extraction/orchestration workflow. Its output is an unreviewed extraction candidate, not validated notation.
-- `score_json/` — legacy Shu Dao JSON score generator and character-template loader. It is retained for historical reproduction, not new CWSR authoring. The character-library root path was adjusted for its archived location; the legacy generator's data-model limitations remain.
+- `score_json/` — legacy Shu Dao JSON score generator and character-template loader. It is retained for historical reproduction, not new CWSR authoring.
+- `examples/requests/` — Li Bai 《静夜思》 request files, retained as superseded experiments only; they are not trusted reference scores or active composer examples. The character-library root path was adjusted for its archived location; the legacy generator's data-model limitations remain.
 
 The archive preserves source behavior except for the archived `rawscoregen.py` import path and repository-root path constants in moved scripts, which were adjusted for the additional `legacy/` directory level. Historical commands and output formats are not active interfaces.
 

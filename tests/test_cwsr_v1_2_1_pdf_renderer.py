@@ -17,6 +17,7 @@ from layer2_notation.notation_system.validation.taxonomy_loader import (
 def minimal_score():
     manifest = load_taxonomy_manifest()
     domains = load_all_domain_taxonomies()
+    stroke_type = next(item["id"] for item in domains["WORK"]["concepts"] if "stroke" in item.get("scope", []))
     return {
         "schema_id": "cwsr.calligraphy_score",
         "schema_version": "1.2.1",
@@ -49,9 +50,24 @@ def minimal_score():
                     "line_index": 1,
                     "text": "床前明月光",
                     "characters": [
-                        {"character_id": f"char-{i}", "character_index": i, "glyph": glyph,
-                         "information": {"epistemic_status": "authored",
-                                        "notes": "Text-only placeholder; no stroke transcription."}}
+                        {
+                            "character_id": f"char-{i}", "character_index": i, "glyph": glyph,
+                            "information": {"epistemic_status": "authored"},
+                            "structure": [],
+                            "stroke_plan": {
+                                "plan_status": "complete",
+                                "authoring": {"origin": "human_authored", "author": "synthetic PDF test"},
+                                "strokes": [
+                                    {
+                                        "stroke_id": f"char-{i}-stroke-{stroke_index}",
+                                        "stroke_index": stroke_index,
+                                        "stroke_type_concept_id": stroke_type,
+                                        "rhythm": {}, "performance": {},
+                                    }
+                                    for stroke_index in range(1, 3 if i == 1 else 2)
+                                ],
+                            },
+                        }
                         for i, glyph in enumerate("床前明月光", 1)
                     ],
                 }],
@@ -84,6 +100,28 @@ class CWSRV12PDFRendererTests(unittest.TestCase):
             self.assertEqual(result, output_path)
             self.assertTrue(output_path.is_file())
             self.assertGreater(output_path.stat().st_size, 500)
+
+    def test_detail_view_builds_one_row_per_stroke_with_separate_domain_columns(self):
+        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_1 import _stroke_table_rows
+        score = minimal_score()
+        rows = _stroke_table_rows(score)
+        expected = sum(
+            len(character["stroke_plan"]["strokes"])
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+        )
+        self.assertEqual(expected, len(rows))
+        self.assertTrue({"structure", "rhythm", "performance"}.issubset(rows[0]))
+        self.assertEqual(2, sum(row["glyph"] == "床" for row in rows))
+
+    def test_stroke_rows_keep_evidence_compact_and_scope_labeled(self):
+        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_1 import _stroke_table_rows
+        score = minimal_score()
+        rows = _stroke_table_rows(score)
+        self.assertEqual(rows[0]["position"], "P1 / L1 / C1")
+        self.assertEqual(rows[0]["stroke"], "1")
+        self.assertLess(len(" | ".join(rows[0]["evidence"])), 100)
 
     def test_renderer_rejects_non_v12_schema(self):
         from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1_2_1 import render_score

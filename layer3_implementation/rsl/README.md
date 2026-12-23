@@ -1,7 +1,6 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Recursive Self-Loop (RSL)
-
-Copyright (c) 2025-2026 Lican Huang. Licensed under MIT.
-
 RSL is the iterative research and optimization process for the entire calligraphy notation pipeline, not merely renderer tuning.
 
 ## Loop
@@ -95,31 +94,6 @@ set top-level `review_status` to `accepted`. Use the Layer-1 adapter only
 after that review step.
 
 
-## Independent learning case study: Li Bai's 《静夜思》
+## Archived RSL experiments
 
-Layer 1's source-grounded Kaishu study is recorded in
-`layer1_intelligence/notation_system_develop/knowledge/self_study_li_bai_jingyesi_kaishu_v1.md`.
-It synthesizes institutional and university sources, applies the principles to the
-current 20-character score, and records the RSL experiment protocol and blockers.
-
-The current whole-poem RSL experiment is **blocked pending a lawful fixed reference**:
-the reference manifest has no locally acquired immutable image, SHA-256, or character
-crop boxes. The currently listed exact-poem candidate has unresolved reuse rights.
-Do not report similarity metrics or treat procedural seed geometry as a completed
-calligraphy reconstruction. The comparator's geometric metrics are not judgments of
-historical authenticity or artistic quality. See the study record for the required
-reference acquisition, annotation, feedback review, and candidate-revision sequence.
-
- 
-The first-character research output is
-`layer1_intelligence/notation_system_develop/knowledge/self_study_li_bai_jingyesi_kaishu_char01_chuang_output.json`.
-It is suitable as a source-grounded Layer-1 input for a future candidate revision,
-but it contains no glyph-specific geometry. Do not pass its symbolic sequence to
-a renderer as if it were a completed stroke trajectory.
-
- 
-The first source-grounded Layer-2 candidate is
-`layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json`.
-It adds dictionary-supported component-form evidence for 床 while preserving
-unknown brush and geometry fields. It is a pending-review score candidate, not
-a simulated RSL result.
+The previous Li Bai 《静夜思》 candidate batch and reference manifest are retained under `layer3_implementation/rsl/legacy/`. They are historical experiments only. Their existence does not establish a lawful fixed reference, verified calligraphy reconstruction, or validated RSL result. They are not active RSL inputs.

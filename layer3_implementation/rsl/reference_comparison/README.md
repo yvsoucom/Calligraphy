@@ -1,7 +1,6 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Whole-poem reference comparison
-
-Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.
-
 This module defines a reproducible comparison workflow for all 20 characters of Li Bai's 《静夜思》 in the current beginner Kaishu score.
 
 ## Artifacts

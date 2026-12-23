@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # CWSR Performance Event Vocabulary and Symbol-Family Proposal
 
 **Copyright (c) 2025-2026 Lican Huang**  

@@ -1,9 +1,12 @@
 """General-purpose CWSR v1.2.1 authoring pipeline.
 
 This composer turns user-supplied text into a schema-pinned hierarchical score.
-Exact source-backed primary-feature sequences may be represented as partial
-stroke plans; unresolved subtypes and component structures remain explicit.
+Exact source-backed primary-feature sequences form complete plans at their
+declared granularity; unresolved subtypes and component structures remain explicit.
 """
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 
 import argparse
@@ -11,21 +14,29 @@ import json
 import os
 import re
 import textwrap
+import unicodedata
 from dataclasses import dataclass, field
+from copy import deepcopy
 from pathlib import Path
 from typing import Any, Iterable
 from jsonschema import Draft202012Validator
 
 try:
     from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
-        build_hierarchical_analysis_plan,
+        build_hierarchical_analysis_plan, complete_hierarchical_analysis,
+    )
+    from layer1_intelligence.notation_authoring.taxonomy_annotation_mapper import apply_explicit_taxonomy_annotations
+    from layer1_intelligence.notation_authoring.taxonomy_mapping_agent import (
+        assess_taxonomy_candidates, select_ranked_applicable_findings,
     )
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
     )
 except ImportError:
-    from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan
+    from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan, complete_hierarchical_analysis
+    from taxonomy_annotation_mapper import apply_explicit_taxonomy_annotations
+    from taxonomy_mapping_agent import assess_taxonomy_candidates, select_ranked_applicable_findings
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
@@ -52,7 +63,7 @@ except ImportError:
 REPO_ROOT = Path(__file__).resolve().parents[2]
 KNOWLEDGE_ROOT = REPO_ROOT / "layer1_intelligence" / "knowledge"
 SCRIPT_PROFILES = {"kaishu", "xingshu", "caoshu", "lishu", "zhuanshu", "other"}
-SCENARIO_PROFILES = {"quiet_studio", "rhythm_authored", "full_performance"}
+SCENARIO_PROFILES = {"quiet_studio", "rhythm_authored", "full_performance", "source_transcription"}
 RHYTHM_CONCEPTS = {
     "macro_tempo_arc": "cwsr.rhythm.whole_work.rhythm.macro_tempo_arc",
     "line_pause_grouping": "cwsr.rhythm.line.rhythm.pause_grouping",
@@ -93,7 +104,13 @@ class AuthoringRequest:
     line_work_relations: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
     line_rhythm_relations: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
     source_refs: list[str] = field(default_factory=list)
+    text_source_refs: list[str] = field(default_factory=list)
+    text_provenance: dict[str, Any] | None = None
+    additional_provenance: list[dict[str, Any]] = field(default_factory=list)
+    work_attributes: dict[str, Any] = field(default_factory=dict)
     knowledge_roots: list[str] = field(default_factory=list)
+    # Layer-2 instance-specific plans keyed by character_id or glyph.
+    stroke_plans: dict[str, dict[str, Any]] = field(default_factory=dict)
 
 
 def _slug(value: str) -> str:
@@ -206,6 +223,47 @@ def _trace_score_hierarchy(
     return events
 
 
+def _text_information(request: AuthoringRequest, notes: str) -> dict[str, Any]:
+    """Build evidence-aware information for text copied from a source or authored by a user."""
+    info: dict[str, Any] = {
+        "epistemic_status": "sourced" if request.text_source_refs else "authored",
+        "notes": notes,
+    }
+    if request.text_source_refs:
+        info["source_refs"] = list(request.text_source_refs)
+        provenance_id = (
+            request.text_provenance.get("provenance_id")
+            if isinstance(request.text_provenance, dict) else None
+        )
+        if provenance_id:
+            info["provenance_refs"] = [provenance_id]
+    return info
+
+
+def _classify_text_unit(glyph: str) -> str:
+    """Classify one source code point without treating punctuation as a character.
+
+    CWSR v1.2.1 stores the typed sequence in the extensible line information
+    attributes; only character units receive character/stroke-plan nodes.
+    """
+    if not isinstance(glyph, str) or len(glyph) != 1:
+        raise ValueError("A text unit must be exactly one Unicode code point")
+    if glyph.isspace() or unicodedata.category(glyph).startswith("Z"):
+        return "separator"
+    category = unicodedata.category(glyph)
+    if category.startswith("P"):
+        return "punctuation"
+    if category.startswith("S") or category.startswith("C"):
+        raise ValueError(
+            f"Unsupported non-character symbol {glyph!r} (Unicode category {category}); "
+            "use a supported calligraphic character, punctuation mark, or separator"
+        )
+    return "character"
+
+
+def _calligraphic_glyphs(text: str) -> set[str]:
+    return {glyph for glyph in text if _classify_text_unit(glyph) == "character"}
+
 def _build_recursive_work_tree(
     request: AuthoringRequest,
     lines: list[str],
@@ -247,27 +305,42 @@ def _build_recursive_work_tree(
             line_cursor += 1
             global_line_index += 1
             line_id = f"line-{global_line_index}"
-            character_specs = [
-                {
-                    "node_type": "character",
-                    "id_field": "character_id",
-                    "payload": {
-                        "character_id": f"{line_id}-char-{char_index}",
-                        "character_index": char_index,
-                        "glyph": glyph,
-                        "information": {
-                            "epistemic_status": "authored",
-                            "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
+            character_specs = []
+            text_units = []
+            character_index = 0
+            for source_index, glyph in enumerate(line_text):
+                unit_type = _classify_text_unit(glyph)
+                unit = {"source_index": source_index, "text": glyph, "unit_type": unit_type}
+                if unit_type == "character":
+                    character_index += 1
+                    character_id = f"{line_id}-char-{character_index}"
+                    unit["character_id"] = character_id
+                    character_specs.append({
+                        "node_type": "character", "id_field": "character_id",
+                        "payload": {
+                            "character_id": character_id, "character_index": character_index,
+                            "glyph": glyph,
+                            "information": _text_information(
+                                request,
+                                "Text unit copied from the declared transcription source; glyph identity is not a visual segmentation claim."
+                                if request.text_source_refs else
+                                "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
+                            ),
                         },
-                    },
-                }
-                for char_index, glyph in enumerate(line_text, start=1)
-            ]
+                    })
+                text_units.append(unit)
+            line_information = _text_information(
+                request,
+                "Editorial transcription line; not a claim about the source witness's physical column or line layout."
+                if request.text_source_refs else
+                "Line text preserves the explicit authoring request.",
+            )
+            line_information.setdefault("attributes", {})["cwsr_text_units"] = text_units
             line_spec = {
                 "node_type": "line", "id_field": "line_id",
                 "payload": {
                     "line_id": line_id, "line_index": global_line_index,
-                    "text": line_text,
+                    "text": line_text, "information": line_information,
                 },
                 "children_key": "characters", "children": character_specs,
             }
@@ -276,8 +349,14 @@ def _build_recursive_work_tree(
         page_payload: dict[str, Any] = {
             "page_id": page_id, "page_index": page_index,
         }
-        if page_attributes:
-            page_payload["information"] = {"attributes": dict(page_attributes)}
+        if page_attributes or request.text_source_refs:
+            page_payload["information"] = _text_information(
+                request,
+                "Editorial transcription page; not a claim about the source witness's physical page or leaf layout."
+                if request.text_source_refs else "Page attributes are authored constraints.",
+            )
+            if page_attributes:
+                page_payload["information"]["attributes"] = dict(page_attributes)
         page_specs.append({
             "node_type": "page", "id_field": "page_id",
             "payload": page_payload, "children_key": "lines",
@@ -289,16 +368,23 @@ def _build_recursive_work_tree(
         "title": request.title or work_slug,
         "text": request.text,
         "information": {
-            "epistemic_status": "authored",
-            "notes": "Text structure preserves user-provided line breaks and punctuation.",
+            **_text_information(
+                request,
+                "Text structure preserves the declared transcription's editorial line breaks; these do not encode physical source layout."
+                if request.text_source_refs else
+                "Text structure preserves user-provided line breaks and punctuation.",
+            ),
             "attributes": {
-                key: value for key, value in (
-                    ("requested_style", request.style),
-                    ("requested_exemplar", request.exemplar),
-                    ("authoring_scenario", request.scenario),
-                    ("authoring_intent", request.authoring_intent),
-                    ("evidence_constraints", request.evidence_constraints),
-                ) if value is not None
+                **deepcopy(request.work_attributes),
+                **{
+                    key: value for key, value in (
+                        ("requested_style", request.style),
+                        ("requested_exemplar", request.exemplar),
+                        ("authoring_scenario", request.scenario),
+                        ("authoring_intent", request.authoring_intent),
+                        ("evidence_constraints", request.evidence_constraints),
+                    ) if value is not None
+                },
             },
         },
     }
@@ -337,7 +423,7 @@ def retrieve_knowledge(
     script_references: list[dict[str, Any]] = []
     style_references: list[dict[str, Any]] = []
     errors: list[str] = []
-    glyphs = {ch for ch in request.text if not ch.isspace() and not ch in "，。！？；：、,.!?;:"}
+    glyphs = _calligraphic_glyphs(request.text)
     for base in roots:
         if not base.exists():
             errors.append(f"Knowledge location unavailable: {base}")
@@ -423,6 +509,236 @@ def _validate_request(request: AuthoringRequest) -> None:
         raise ValueError("performance must be an authored CWSR performance object")
 
 
+
+def apply_human_stroke_plan(
+    score: dict[str, Any],
+    character_id: str,
+    stroke_plan: dict[str, Any],
+    *,
+    author: str,
+    calligrapher: str | None = None,
+    revision: str = "1",
+    rationale: str | None = None,
+) -> dict[str, Any]:
+    """Apply a human-authored/edited stroke sequence to one Layer-2 occurrence."""
+    if not isinstance(author, str) or not author.strip():
+        raise ValueError("Human stroke-plan author must be explicitly identified")
+    if not isinstance(stroke_plan, dict) or stroke_plan.get("plan_status") != "complete":
+        raise ValueError("Human stroke plan must declare plan_status='complete'")
+    strokes = stroke_plan.get("strokes")
+    if not isinstance(strokes, list) or not strokes:
+        raise ValueError("Human stroke plan requires a non-empty determinate stroke sequence")
+    characters = [
+        character
+        for page in score.get("work", {}).get("pages", [])
+        for line in page.get("lines", [])
+        for character in line.get("characters", [])
+    ]
+    character = next((item for item in characters if item.get("character_id") == character_id), None)
+    if character is None:
+        raise ValueError(f"Unknown character occurrence {character_id!r}")
+    previous = character.get("stroke_plan")
+    plan = deepcopy(stroke_plan)
+    normalized = []
+    for index, item in enumerate(plan["strokes"], start=1):
+        if not isinstance(item, dict):
+            raise ValueError(f"Stroke {index} must be an object")
+        if item.get("stroke_index", index) != index:
+            raise ValueError(f"Stroke sequence must use contiguous stroke_index values; expected {index}")
+        if not isinstance(item.get("stroke_type_concept_id"), str) or not item.get("stroke_type_concept_id"):
+            raise ValueError(f"Stroke {index} requires a canonical WORK stroke_type_concept_id")
+        if not isinstance(item.get("rhythm"), dict) or not isinstance(item.get("performance"), dict):
+            raise ValueError(f"Stroke {index} requires explicit RHYTHM and PERFORMANCE objects")
+        item["stroke_index"] = index
+        original_id = item.get("stroke_id")
+        item["stroke_id"] = f"{character_id}-stroke-{index}"
+        if original_id and original_id != item["stroke_id"]:
+            item.setdefault("information", {}).setdefault("attributes", {})["template_stroke_id"] = original_id
+        item.setdefault("information", {})["epistemic_status"] = "authored"
+        normalized.append(item)
+    plan["strokes"] = normalized
+    plan["plan_status"] = "complete"
+    authoring = {
+        "origin": "human_edited" if isinstance(previous, dict) else "human_authored",
+        "author": author.strip(),
+        "revision": str(revision),
+    }
+    if calligrapher:
+        authoring["calligrapher"] = calligrapher
+    if rationale:
+        authoring["rationale"] = rationale
+    if isinstance(previous, dict) and previous.get("source_refs"):
+        authoring["supersedes_source_refs"] = list(previous["source_refs"])
+    plan["authoring"] = authoring
+    provenance_id = "prov-human-stroke-plan-" + re.sub(r"[^a-zA-Z0-9_-]+", "-", character_id).strip("-")
+    provenance = score.setdefault("provenance", [])
+    if not any(item.get("provenance_id") == provenance_id for item in provenance if isinstance(item, dict)):
+        provenance.append({
+            "provenance_id": provenance_id,
+            "epistemic_status": "authored",
+            "source": author.strip(),
+            "description": f"Human-authored Layer-2 stroke plan for {character.get('glyph', '')}; revision {revision}.",
+        })
+    for item in plan["strokes"]:
+        refs = item.setdefault("information", {}).setdefault("provenance_refs", [])
+        if provenance_id not in refs:
+            refs.append(provenance_id)
+    character["stroke_plan"] = plan
+    return score
+
+
+def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_proposed: bool = True) -> Path:
+    """Persist a Layer-2 score only after schema and semantic validation."""
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    schema_errors = list(Draft202012Validator(schema).iter_errors(score))
+    if schema_errors:
+        details = [f"{list(error.absolute_path)}: {error.message}" for error in schema_errors]
+        raise ValueError("Cannot save invalid CWSR score instance: " + "; ".join(details))
+    semantic_errors = validate_score(score, allow_proposed=allow_proposed)
+    if semantic_errors:
+        raise ValueError("Cannot save semantically invalid CWSR score instance: " + "; ".join(semantic_errors))
+    output_path = Path(output_path)
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    output_path.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return output_path
+
+
+def _apply_request_stroke_plans(score: dict[str, Any], request: AuthoringRequest) -> None:
+    known_keys = set()
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                character_id, glyph = character.get("character_id"), character.get("glyph")
+                plan = request.stroke_plans.get(character_id)
+                key = character_id if plan is not None else glyph
+                if plan is None:
+                    plan = request.stroke_plans.get(glyph)
+                if plan is None:
+                    continue
+                known_keys.add(key)
+                authoring = plan.get("authoring", {}) if isinstance(plan, dict) else {}
+                author = authoring.get("author") or request.creator
+                if not author:
+                    raise ValueError(f"Human stroke plan for {character_id} requires authoring.author or request.creator")
+                apply_human_stroke_plan(
+                    score, character_id, plan, author=author,
+                    calligrapher=authoring.get("calligrapher"),
+                    revision=authoring.get("revision", "1"),
+                    rationale=authoring.get("rationale"),
+                )
+    unknown = set(request.stroke_plans) - known_keys
+    if unknown:
+        punctuation = sorted(
+            key for key in unknown
+            if isinstance(key, str) and len(key) == 1
+            and _classify_text_unit(key) == "punctuation"
+        )
+        if punctuation:
+            raise ValueError(
+                "stroke_plans must target calligraphic character glyphs or character_id values; "
+                f"punctuation is a typed text unit, not a character stroke plan: {punctuation}"
+            )
+        raise ValueError(f"stroke_plans contains unknown glyph/character_id keys: {sorted(unknown)}")
+
+
+def _require_determinate_stroke_plans(score: dict[str, Any]) -> None:
+    unresolved = []
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                plan = character.get("stroke_plan")
+                strokes = plan.get("strokes") if isinstance(plan, dict) else None
+                if not isinstance(strokes, list) or not strokes or plan.get("plan_status") != "complete":
+                    unresolved.append(f"{character.get('character_id')} ({character.get('glyph')})")
+                    continue
+                for index, stroke in enumerate(strokes, start=1):
+                    if (stroke.get("stroke_index") != index
+                            or not stroke.get("stroke_type_concept_id")
+                            or not isinstance(stroke.get("rhythm"), dict)
+                            or not isinstance(stroke.get("performance"), dict)):
+                        unresolved.append(f"{character.get('character_id')} ({character.get('glyph')}): stroke {index}")
+                        break
+    if unresolved:
+        raise ValueError(
+            "Cannot generate a CWSR notation instance: determinate stroke type and sequence "
+            "with WORK, RHYTHM, and PERFORMANCE carriers are required. Resolve through reviewed "
+            "Layer-1 knowledge or an explicit human-authored Layer-2 stroke plan. Unresolved: "
+            + ", ".join(unresolved)
+        )
+
+
+def _apply_hierarchical_findings(score: dict[str, Any], analysis: dict[str, Any]) -> dict[str, Any]:
+    """Attach reviewed findings and provenance to their exact CWSR hierarchy nodes."""
+    nodes: dict[str, dict[str, Any]] = {}
+
+    def visit(node: dict[str, Any], id_key: str, child_key: str | None = None) -> None:
+        if isinstance(node.get(id_key), str):
+            nodes[node[id_key]] = node
+        if child_key:
+            next_keys = {"pages": ("page_id", "lines"), "lines": ("line_id", "characters"),
+                         "characters": ("character_id", None)}
+            for child in node.get(child_key, []):
+                if isinstance(child, dict) and child_key in next_keys:
+                    visit(child, *next_keys[child_key])
+        if id_key == "character_id":
+            plan = node.get("stroke_plan", {})
+            for stroke in plan.get("strokes", []) if isinstance(plan, dict) else []:
+                if isinstance(stroke, dict) and isinstance(stroke.get("stroke_id"), str):
+                    nodes[stroke["stroke_id"]] = stroke
+
+    visit(score["work"], "work_id", "pages")
+    provenance = score.setdefault("provenance", [])
+    known = {item.get("provenance_id") for item in provenance if isinstance(item, dict)}
+    applied = []
+    for finding in analysis.get("findings", []):
+        node = nodes.get(finding.get("node_id"))
+        if node is None:
+            continue
+        finding_id = str(finding.get("finding_id") or "finding")
+        safe_id = re.sub(r"[^a-zA-Z0-9_-]+", "-", finding_id).strip("-")[:48] or "finding"
+        provenance_id = f"prov-knowledge-{safe_id}"
+        if provenance_id not in known:
+            provenance.append({
+                "provenance_id": provenance_id, "epistemic_status": "sourced",
+                "source": ", ".join(finding.get("source_refs", [])),
+                "description": finding.get("claim", ""),
+            })
+            known.add(provenance_id)
+        information = node.setdefault("information", {})
+        attributes = information.setdefault("attributes", {})
+        entries = attributes.setdefault("hierarchical_knowledge_findings", [])
+        entry = {
+            "finding_id": finding_id, "domain": finding.get("domain"),
+            "claim": finding.get("claim"),
+            "verification_status": finding.get("verification_status"),
+            "limitations": finding.get("limitations"),
+            "evidence_kind": finding.get("evidence_kind"),
+            "rights": finding.get("rights"),
+        }
+        if entry not in entries:
+            entries.append(entry)
+        information["source_refs"] = list(dict.fromkeys(
+            information.get("source_refs", []) + finding.get("source_refs", [])
+        ))
+        information["provenance_refs"] = list(dict.fromkeys(
+            information.get("provenance_refs", []) + [provenance_id]
+        ))
+        applied.append({"finding_id": finding_id, "node_id": finding.get("node_id"),
+                        "scope": finding.get("scope"), "domain": finding.get("domain"),
+                        "provenance_id": provenance_id})
+    provenance_by_finding = {
+        item["finding_id"]: item["provenance_id"] for item in applied
+    }
+    taxonomy_application = apply_explicit_taxonomy_annotations(
+        score, analysis.get("findings", []),
+        provenance_by_finding=provenance_by_finding,
+    )
+    return {
+        "applied_count": len(applied),
+        "applied_findings": applied,
+        "taxonomy_annotations": taxonomy_application,
+    }
+
 def compose_score(
     request: AuthoringRequest,
     *,
@@ -431,6 +747,7 @@ def compose_score(
     research_agent: Any = None,
     use_web_research: bool = False,
     research_read_limit: int = 5,
+    taxonomy_mapping_agent: Any = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
     _validate_request(request)
@@ -493,12 +810,15 @@ def compose_score(
         "taxonomy_versions": _taxonomy_pins(),
         "metadata": metadata,
         "work": work,
-        "provenance": [{
-            "provenance_id": "prov-user-authored-text",
-            "epistemic_status": "authored",
-            "source": "user-supplied authoring request",
-            "description": "Text and selected authoring constraints supplied explicitly for this score.",
-        }],
+        "provenance": [
+            deepcopy(request.text_provenance) if isinstance(request.text_provenance, dict) else {
+                "provenance_id": "prov-user-authored-text",
+                "epistemic_status": "authored",
+                "source": "user-supplied authoring request",
+                "description": "Text and selected authoring constraints supplied explicitly for this score.",
+            },
+            *deepcopy(request.additional_provenance),
+        ],
     }
     if request.rhythm is not None:
         score["rhythm"] = request.rhythm
@@ -512,32 +832,31 @@ def compose_score(
         knowledge_root=effective_knowledge_root,
         repo_root=REPO_ROOT,
     )
+    _apply_request_stroke_plans(score, request)
     coverage = retrieve_knowledge(request, knowledge_root)
     coverage["character_knowledge"] = character_knowledge
     recursive_traversal = _trace_score_hierarchy(score["work"])
     coverage["recursive_composition"] = {
         "strategy": "depth_first_recursive",
-        "canonical_hierarchy": ["whole_work", "page", "line", "character", "optional_stroke"],
+        "canonical_hierarchy": ["whole_work", "page", "line", "character", "stroke"],
         "page_line_counts": [len(page.get("lines", [])) for page in pages],
         "node_events": recursive_traversal,
         "node_count": sum(event["event"] == "enter" for event in recursive_traversal),
         "traversal_order": "source_order_depth_first_with_parent_return",
-        "optional_strokes_included": any(
+        "stroke_nodes_included": any(
             event["node_type"] == "stroke" and event["event"] == "enter"
             for event in recursive_traversal
         ),
     }
-    coverage["analysis_plan"] = build_hierarchical_analysis_plan(
-        score,
-        request,
-        knowledge_root=knowledge_root or KNOWLEDGE_ROOT,
+    analysis_plan = build_hierarchical_analysis_plan(
+        score, request, knowledge_root=effective_knowledge_root,
         include_optional_strokes=True,
     )
     character_knowledge_by_glyph = {
         item["glyph"]: item
         for item in character_knowledge.get("occurrences", [])
     }
-    for task in coverage["analysis_plan"].get("tasks", []):
+    for task in analysis_plan.get("tasks", []):
         if task.get("scope") == "character":
             glyph_knowledge = character_knowledge_by_glyph.get(
                 task.get("scope_content"), {}
@@ -550,7 +869,41 @@ def compose_score(
             }
     reviewed_records = load_reviewed_knowledge(effective_knowledge_root)
     coverage["local_knowledge_coverage"] = assess_local_knowledge_coverage(
-        coverage["analysis_plan"], reviewed_records
+        analysis_plan, reviewed_records
+    )
+    coverage["analysis_plan"] = complete_hierarchical_analysis(analysis_plan, reviewed_records)
+    mapping_reviews = []
+    if taxonomy_mapping_agent is not None:
+        for finding in coverage["analysis_plan"].get("findings", []):
+            if isinstance(finding.get("taxonomy_annotation"), dict):
+                continue
+            mapping_reviews.append(assess_taxonomy_candidates(
+                finding, taxonomy_mapping_agent,
+            ))
+    coverage["taxonomy_mapping_reviews"] = mapping_reviews
+    finding_selection = select_ranked_applicable_findings(
+        coverage["analysis_plan"].get("findings", [])
+    )
+    coverage["accepted_finding_selection"] = {
+        "selected_count": len(finding_selection["selected_findings"]),
+        "selected_finding_ids": [x.get("finding_id") for x in finding_selection["selected_findings"]],
+        "selected_evidence_rankings": finding_selection["selected_evidence_rankings"],
+        "unresolved_groups": finding_selection["unresolved_groups"],
+        "policy": finding_selection["selection_policy"],
+    }
+    coverage["taxonomy_mapping_policy"] = (
+        "Source evidence is ranked claim-by-claim within declared authority scope. Taxonomy "
+        "recommendations require semantic fit, direct evidence support and all five audit stages. "
+        "The composer never accepts recommendations. Only reviewed/verified findings with an "
+        "explicitly accepted taxonomy annotation are eligible; highest-ranked applicable findings "
+        "are selected, while equal-ranked conflicts remain unresolved."
+    )
+    application_analysis = {
+        **coverage["analysis_plan"],
+        "findings": finding_selection["selected_findings"],
+    }
+    coverage["knowledge_findings_application"] = _apply_hierarchical_findings(
+        score, application_analysis
     )
     coverage["web_discovery_requests"] = build_web_search_queries(
         coverage["local_knowledge_coverage"]["gaps"],
@@ -572,6 +925,7 @@ def compose_score(
             read_limit=research_read_limit,
             agent=research_agent,
         )
+    _require_determinate_stroke_plans(score)
     stroke_plan_count = sum(
         1
         for page in score.get("work", {}).get("pages", [])
@@ -584,15 +938,18 @@ def compose_score(
         "scenario": request.scenario,
         "style": request.style,
         "exemplar": request.exemplar,
-        "score_level": "partial_stroke" if stroke_plan_count else "character",
+        "score_level": "stroke",
         "stroke_plans_composed": stroke_plan_count,
+        "stroke_instances_composed": sum(
+            len(character["stroke_plan"]["strokes"])
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+        ),
         "reason": (
-            "Only exact, internally consistent source-backed primary-feature sequences were "
-            "authored as partial stroke plans. Detailed stroke subtypes and character component "
-            "decomposition remain unresolved unless separately supported and reviewed."
-            if stroke_plan_count else
-            "No exact, taxonomy-compatible character stroke sequence was available. "
-            "The character hierarchy is retained and unresolved details remain explicit."
+            "Every character occurrence has a determinate ordered stroke plan. Source-derived "
+            "primary-feature plans may still disclose unresolved subordinate subtype detail; "
+            "human-authored or human-edited plans remain instance-specific and provenance-backed."
         ),
     })
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
@@ -742,6 +1099,11 @@ def _apply_scenario_profile(score: dict[str, Any], request: AuthoringRequest) ->
                         "An explicitly authored relative accent, not a measured duration or stroke instruction.",
                     )
                 ]
+    elif request.scenario == "source_transcription":
+        # A historical/source transcription carries no inferred historical rhythm
+        # or performance events. Empty stroke-level domain carriers are supplied
+        # by the character resolver, and source evidence remains separately scoped.
+        pass
     elif request.scenario == "full_performance":
         work["performance"] = {"events": [
             _scenario_event(
@@ -932,7 +1294,7 @@ def main(argv: list[str] | None = None) -> int:
     analysis_path = args.coverage_report or args.output.with_name(args.output.stem + ".analysis.json")
     analysis_path.parent.mkdir(parents=True, exist_ok=True)
     analysis_path.write_text(json.dumps(coverage, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {args.output}; analysis plan={analysis_path}; pending analysis tasks={coverage['analysis_plan']['task_count']}")
+    print(f"Wrote {args.output}; analysis plan={analysis_path}; completed analysis tasks={coverage['analysis_plan']['completed_task_count']}/{coverage['analysis_plan']['task_count']}")
     return 0
 
 

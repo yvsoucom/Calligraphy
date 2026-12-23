@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Notation Authoring
 
 This package is responsible for creating, editing, organizing, and validating concrete notation artifacts using an identified notation-system version.
@@ -31,13 +33,13 @@ Notation-document renderers belong to Layer 1 because they produce human-readabl
 
 The PDF renderer now supports three distinct input generations: archived pre-v1.0.0 scores, forward-only v1.0.0 instances, and canonical CWSR v1.2.1 instances. The v1.2.1 path compiles the `work.pages[].lines[].characters[]` hierarchy and resolves concept glyphs from the manifest-loaded domain taxonomies.
 
-- `rendering/pdf/cwsr_score_renderer.py` dispatches v1.2.1 instances to `rendering/pdf/cwsr_score_renderer_v1_2.py` and v1.0.0 instances to `rendering/pdf/cwsr_score_renderer_v1.py`. Both current paths resolve optional glyphs from taxonomy concepts and do not load the retired standalone symbol registry.
+- `rendering/pdf/cwsr_score_renderer.py` dispatches v1.2.1 instances to `rendering/pdf/cwsr_score_renderer_v1_2_1.py` and v1.0.0 instances to `rendering/pdf/cwsr_score_renderer_v1.py`. Both current paths resolve optional glyphs from taxonomy concepts and do not load the retired standalone symbol registry.
 - The original renderer path remains available for archived pre-v1.0.0 scores; that legacy path is not the v1 notation contract.
 - `rendering/svg/symbol_score_renderer.py` renders the legacy symbolic-score layout to SVG and can optionally export PDF, PNG, or JPG.
 - `legacy/score_symbol.py` contains a score-specific PDF authoring layout for its own historical CWSR draft format.
 - `legacy/score_json/` contains the archived Shu Dao JSON score generator and character-template loader. Compatibility re-exports remain under `score_json/`.
 
-The canonical JSON notation instance remains authoritative. Store a generated PDF/SVG counterpart with its Layer-2 notation instance, preserving the source score ID/version and renderer provenance. The v1.2.1 PDF has page overview, multi-character line score, one-character-per-row detail, and a taxonomy-concept key. Example commands from the repository root:
+The canonical JSON notation instance remains authoritative. Store a generated PDF/SVG counterpart with its Layer-2 notation instance, preserving the source score ID/version and renderer provenance. The v1.2.1 PDF contains synchronized page-overview, multi-character line-score and stroke-by-stroke views. The detailed view has exactly one row per stroke, with separate Structure/WORK, RHYTHM and PERFORMANCE columns, scope-labelled work/page/line/character context, and compact evidence/authorship. A taxonomy/provenance key follows the table. Example commands from the repository root:
 
 ```bash
 python -m layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer \
@@ -59,18 +61,9 @@ The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Whe
 - Every authored Layer-2 instance should preserve source traceability in its provenance metadata: stable source ID, source role, Layer-1 relative path or public URL, rights/license, retrieval date, and checksum when available. Do not use machine-specific absolute paths.
 
 
-## CWSR v1.2.1 Li Bai scenario fixtures
+## Archived Li Bai 《静夜思》 experiments
 
-- `libai_jingyesi_v1_2_1_scenarios.py` is a **poem-specific regression fixture generator**, not the general-purpose authoring engine. Its poem text, lineation, Kaishu selection, three scenarios, concept IDs and annotations are deliberately hard-coded to exercise the v1.2.1 schema and semantic validator.
-- It generates three examples:
-  1. `01_quiet_studio.json` — sequence-first, with sparse rhythm/performance annotations.
-  2. `02_rhythm_authored.json` — relative duration, grouping, accents, pauses and cadence; no compulsory clock or BPM.
-  3. `03_full_performance.json` — optional preparation, embodied movement, brush handling, writing, review and audience-facing presentation.
-- Run from the repository root:
-
-    PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v12_scenarios
-
-- These fixtures remain useful regression examples. Do not extend this file into a collection of poem-specific production generators. New user works should be authored through the implemented `general_cwsr_composer.py` entry point.
+Li Bai-specific request files and score-generation experiments have been moved under `legacy/`. They are retained only for historical inspection and reproducibility. They are not canonical examples, trusted calligraphy references, or active composer inputs. The old poem-specific test has been moved outside the active test suite. Do not restore Li Bai-specific paths to CI or use these artifacts to establish stroke order, style, rhythm, or performance.
 
 ## General-purpose CWSR v1.2.1 composer — implemented
 
@@ -97,40 +90,11 @@ The request JSON uses AuthoringRequest fields. For example:
       "composition": {"orientation": "vertical", "density": "open"}
     }
 
-Knowledge retrieval is conservative: the selected script's institutional reference-catalog entries and matching style/exemplar references are reported as contextual evidence; matching character records are reported as review candidates, not automatically treated as verified facts. The first implementation deliberately emits character-level scores and does not synthesize stroke sequences or geometry from ambiguous records. A human-reviewed knowledge resolver is still required before stroke plans can be emitted. Script and style are separate inputs; style/exemplar intent is preserved in work information attributes. RHYTHM/PERFORMANCE can be supplied as explicit canonical v1.2.1 objects and are not inferred from text. The three Li Bai examples now call this common composer for their shared text structure and remain scenario-specific regression fixtures.
+Knowledge retrieval is conservative: the selected script's institutional reference-catalog entries and matching style/exemplar references are reported as contextual evidence; matching character records are reported as review candidates, not automatically treated as verified facts. The first implementation deliberately emits character-level scores and does not synthesize stroke sequences or geometry from ambiguous records. A human-reviewed knowledge resolver is still required before stroke plans can be emitted. Script and style are separate inputs; style/exemplar intent is preserved in work information attributes. RHYTHM/PERFORMANCE can be supplied as explicit canonical v1.2.1 objects and are not inferred from text. Example-specific requests are not part of the general composer's regression contract.
 
-Tests are in tests/test_general_cwsr_composer.py. Superseded authoring utilities are preserved under [legacy/](legacy/README.md), outside the active authoring path. See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for design, boundaries and remaining work.
+General composer tests are in layer1_intelligence/notation_authoring/tests/test_general_cwsr_composer.py. Superseded authoring utilities are preserved under [legacy/](legacy/README.md), outside the active authoring path. See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for design, boundaries and remaining work.
 
 
-## Human-readable CWSR request files and scenario selection
+## Request-driven authoring
 
-The general composer accepts a JSON request or a human-readable `.txt` request. For new scenario-based authoring, prefer one text file per request. The request file itself must contain an explicit `scenario:` field; the parser extracts it into `AuthoringRequest.scenario`. The composer does not infer a scenario from prose, accept a separate scenario argument, or generate multiple scenarios in one call.
-
-Supported scenario values are:
-
-- `quiet_studio`
-- `rhythm_authored`
-- `full_performance`
-
-Each call processes exactly one request and returns one score:
-
-```python
-request = load_text_request(description_path)
-score, report = compose_score(request)
-```
-
-The three Li Bai example requests are stored separately under `examples/requests/`:
-
-- `libai_jingyesi_quiet_studio.txt`
-- `libai_jingyesi_rhythm_authored.txt`
-- `libai_jingyesi_full_performance.txt`
-
-Run one request at a time from the repository root:
-
-```bash
-PYTHONPATH=. python -m layer1_intelligence.notation_authoring.general_cwsr_composer \
-  --request layer1_intelligence/notation_authoring/examples/requests/libai_jingyesi_quiet_studio.txt \
-  --output score.json --coverage-report coverage.json
-```
-
-JSON requests remain supported for compatibility, but they must now also include a valid `scenario` field. Missing or unsupported scenarios fail validation; there is no silent default. Scenario annotations are authored at their applicable work, line, or character scopes and remain qualitative/semantic where evidence does not support physical execution details. The three existing JSON scenario examples remain unchanged as reference artifacts. The poem-specific fixture generator is retained pending a complete active-branch consumer audit; it is not the general authoring interface.
+The general composer accepts user-provided text and a declared script profile, optional style/exemplar, composition preferences, and explicit evidence-backed annotations. Regression tests should use neutral synthetic inputs or independently source-verified reference works. Example-specific requests belong in `legacy/` unless they are explicitly approved, provenance-checked active examples.

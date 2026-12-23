@@ -24,8 +24,8 @@ class Layer1LearningPathTests(unittest.TestCase):
 
     def test_curriculum_and_feedback_schemas_are_present_and_valid_json(self):
         paths = (
-            LEARNING / "curricula" / "kaishu_jingyesi_foundation_v0.1.json",
-            LEARNING / "curricula" / "kaishu_jingyesi_progress.example.json",
+            LEARNING / "legacy" / "curricula" / "kaishu_jingyesi_foundation_v0.1.json",
+            LEARNING / "legacy" / "curricula" / "kaishu_jingyesi_progress.example.json",
             LEARNING / "curricula" / "schemas" / "curriculum-progress.schema.json",
             LEARNING / "curricula" / "schemas" / "calligraphy-exercise.schema.json",
             LEARNING / "feedback" / "rsl_feedback.schema.json",

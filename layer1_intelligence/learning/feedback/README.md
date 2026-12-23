@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # RSL Feedback Intake
 
 The exporter converts a Layer-3 RSL controller result into review-pending Layer-1 feedback records. It preserves metrics and hashes, but does not infer classifications, evidence status, or curriculum weakness mappings.

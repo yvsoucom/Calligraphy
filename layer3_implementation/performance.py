@@ -5,6 +5,9 @@ relative beats at Layer 2; this interpreter resolves them to seconds for a chose
 tempo and emits abstract brush-action instructions. It does not claim to reproduce
 an undocumented historical performance.
 """
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 
 from copy import deepcopy

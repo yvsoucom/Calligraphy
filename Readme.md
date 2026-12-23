@@ -1,10 +1,8 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see `LICENSE`.
+
 # CWSR — Calligraphy Writing Score Representation
 
 **A Computational Notation Framework for Representing, Analyzing, and Reconstructing Calligraphic Writing Processes**
-
-Copyright © 2026 Lican Huang  
-License: MIT
-
 ## Overview
 
 Calligraphy Writing Score Representation (CWSR) represents calligraphy as both a structured visual work and a temporal performance process. It describes not only the appearance of written characters, but also how strokes, characters, lines and compositions unfold through gesture, rhythm and expression.

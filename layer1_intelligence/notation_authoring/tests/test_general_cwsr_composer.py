@@ -1,4 +1,7 @@
 """Tests for the general-purpose CWSR v1.2.1 authoring composer."""
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 
 import json
@@ -11,6 +14,8 @@ from jsonschema import Draft202012Validator
 from layer1_intelligence.notation_authoring.general_cwsr_composer import (
     AuthoringRequest,
     compose_score,
+    apply_human_stroke_plan,
+    save_score_instance,
     load_text_request,
     parse_text,
     retrieve_knowledge,
@@ -21,6 +26,24 @@ from layer2_notation.notation_system.validation.taxonomy_loader import load_taxo
 ROOT = Path(__file__).resolve().parents[3]
 SCHEMA_PATH = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
 
+def synthetic_stroke_plans(text: str) -> dict[str, dict]:
+    """Explicit synthetic test plans; these are not presented as calligraphy facts."""
+    from layer2_notation.notation_system.validation.taxonomy_loader import load_all_domain_taxonomies
+    taxonomy = load_all_domain_taxonomies()["WORK"]["concepts"]
+    stroke_type = next(item["id"] for item in taxonomy if "stroke" in item.get("scope", []))
+    return {
+        glyph: {
+            "plan_status": "complete",
+            "authoring": {"author": "synthetic test fixture", "origin": "human_authored"},
+            "strokes": [{
+                "stroke_id": "template-stroke-1", "stroke_index": 1,
+                "stroke_type_concept_id": stroke_type, "rhythm": {}, "performance": {},
+            }],
+        }
+        for glyph in dict.fromkeys(ch for ch in text if not ch.isspace() and ch not in "，。！？；：、,.!?;:")
+    }
+
+
 
 class GeneralComposerTests(unittest.TestCase):
     def test_preserves_line_breaks_punctuation_and_blank_lines(self):
@@ -28,8 +51,8 @@ class GeneralComposerTests(unittest.TestCase):
 
     def test_same_engine_accepts_different_text_script_and_style(self):
         requests = [
-            AuthoringRequest(text="春眠不觉晓，\n处处闻啼鸟。", script_profile="kaishu", scenario="quiet_studio", style="颜体"),
-            AuthoringRequest(text="山重水复疑无路。", script_profile="xingshu", scenario="quiet_studio", style="米芾", exemplar="蜀素帖"),
+            AuthoringRequest(text="春眠不觉晓，\n处处闻啼鸟。", script_profile="kaishu", scenario="quiet_studio", style="颜体", stroke_plans=synthetic_stroke_plans("春眠不觉晓，\n处处闻啼鸟。")),
+            AuthoringRequest(text="山重水复疑无路。", script_profile="xingshu", scenario="quiet_studio", style="米芾", exemplar="蜀素帖", stroke_plans=synthetic_stroke_plans("山重水复疑无路。")),
         ]
         results = []
         for request in requests:
@@ -46,8 +69,8 @@ class GeneralComposerTests(unittest.TestCase):
         self.assertEqual(second["metadata"]["script_profile"], "xingshu")
         self.assertEqual(second["work"]["information"]["attributes"]["requested_style"], "米芾")
         self.assertEqual(second["work"]["information"]["attributes"]["requested_exemplar"], "蜀素帖")
-        self.assertEqual(results[0][1]["score_level"], "character")
-        self.assertEqual(results[0][1]["stroke_plans_composed"], 0)
+        self.assertEqual(results[0][1]["score_level"], "stroke")
+        self.assertGreater(results[0][1]["stroke_plans_composed"], 0)
 
     def test_composed_score_matches_json_schema_and_semantic_contract(self):
         request = AuthoringRequest(
@@ -55,6 +78,7 @@ class GeneralComposerTests(unittest.TestCase):
             script_profile="kaishu",
             scenario="quiet_studio",
             composition={"orientation": "vertical", "density": "open", "spacing": {"character": "1.2"}},
+            stroke_plans=synthetic_stroke_plans("静夜思，\n疑是地上霜。"),
         )
         score, _ = compose_score(
             request, allow_proposed=True,
@@ -150,7 +174,8 @@ class GeneralComposerTests(unittest.TestCase):
 
     def test_scenario_profile_is_applied_to_the_work_hierarchy(self):
         request = AuthoringRequest(
-            text="甲乙\n丙丁", script_profile="kaishu", scenario="rhythm_authored"
+            text="甲乙\n丙丁", script_profile="kaishu", scenario="rhythm_authored",
+            stroke_plans=synthetic_stroke_plans("甲乙\n丙丁"),
         )
         score, report = compose_score(
             request, knowledge_root=Path("/__general_composer_test_empty_knowledge__")
@@ -166,6 +191,172 @@ class GeneralComposerTests(unittest.TestCase):
         serialized = json.dumps(score, ensure_ascii=False).lower()
         self.assertNotIn("stroke_geometry", serialized)
         self.assertNotIn("trajectory_points", serialized)
+
+    def test_human_can_edit_and_persist_a_calligrapher_specific_stroke_variant(self):
+        request = AuthoringRequest(
+            text="甲", script_profile="kaishu", scenario="quiet_studio",
+            stroke_plans=synthetic_stroke_plans("甲"),
+        )
+        score, _ = compose_score(
+            request, allow_proposed=True,
+            knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+        )
+        taxonomy = __import__(
+            "layer2_notation.notation_system.validation.taxonomy_loader",
+            fromlist=["load_all_domain_taxonomies"],
+        ).load_all_domain_taxonomies()
+        stroke_type = next(
+            item["id"] for item in taxonomy["WORK"]["concepts"]
+            if "stroke" in item.get("scope", [])
+        )
+        character_id = score["work"]["pages"][0]["lines"][0]["characters"][0]["character_id"]
+        apply_human_stroke_plan(
+            score, character_id,
+            {
+                "plan_status": "complete",
+                "strokes": [
+                    {"stroke_index": 1, "stroke_type_concept_id": stroke_type, "rhythm": {}, "performance": {}},
+                    {"stroke_index": 2, "stroke_type_concept_id": stroke_type, "rhythm": {}, "performance": {}},
+                ],
+            },
+            author="human reviewer", calligrapher="Calligrapher A",
+            revision="2", rationale="Edited instance-specific stroke order.",
+        )
+        plan = score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]
+        self.assertEqual(2, len(plan["strokes"]))
+        self.assertEqual("human_edited", plan["authoring"]["origin"])
+        self.assertEqual("Calligrapher A", plan["authoring"]["calligrapher"])
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = save_score_instance(score, Path(tmp) / "variant.json", allow_proposed=True)
+            self.assertTrue(saved.is_file())
+            persisted = json.loads(saved.read_text(encoding="utf-8"))
+            self.assertEqual(2, len(persisted["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"]))
+
+    def test_instance_generation_fails_without_determinate_stroke_plans(self):
+        request = AuthoringRequest(
+            text="未知字", script_profile="kaishu", scenario="quiet_studio"
+        )
+        with self.assertRaisesRegex(ValueError, "determinate stroke type and sequence"):
+            compose_score(
+                request, knowledge_root=Path("/__general_composer_test_empty_knowledge__")
+            )
+
+    def test_source_transcription_composes_real_yan_family_temple_excerpt(self):
+        text = "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒\n太子少保顏君廟碑銘并序"
+        request = AuthoringRequest(
+            text=text,
+            title="顏家廟碑 — opening transcription excerpt",
+            creator="Yan Zhenqing (institutional attribution; historical transmission debated)",
+            language="zh-Hant",
+            script_profile="kaishu",
+            scenario="source_transcription",
+            style="Yan Zhenqing-attributed Kaishu; source-witness study",
+            exemplar="Met object 64029 (visual reference only; distinct from NPM P1996 text witness)",
+            score_id="cwsr-yan-family-temple-stele-opening-excerpt-kaishu-source-transcription-v1-2-1",
+            authoring_intent="Create a source-grounded transcription excerpt without inventing historical performance, rhythm, geometry, or brush execution.",
+            evidence_constraints="Text from NPM P1996; visual reference from Met 1977.375.14a-d is a separate witness. Line breaks are editorial. The NPM transcription's full stops after 祭酒 and 序 are omitted from stroke-character nodes and retained in work attributes. Stroke order is conventional CNS11643/GF 0023 data, not Yan Zhenqing's historical brush-event sequence.",
+            work_attributes={
+                "original_transcription_with_punctuation": "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒。太子少保顏君廟碑銘并序。",
+                "transcription_editorial_punctuation_omitted": ["。"],
+                "transcription_layout_note": "Two editorial transcription lines; not a reproduction of the physical columns or page layout of either witness.",
+                "stroke_sequence_evidence_note": "CNS11643 and GF 0023 provide conventional primary-feature stroke order, not the historical brush-event sequence of this rubbing or of Yan Zhenqing.",
+            },
+            source_refs=[
+                "npm_yan_family_temple_stele_p1996_transcription",
+                "met_yan_family_temple_stele_64029",
+                "cns11643_full_character_library",
+                "moe_gf0023_2020",
+            ],
+            text_source_refs=["npm_yan_family_temple_stele_p1996_transcription"],
+            text_provenance={
+                "provenance_id": "prov-npm-yf-p1996-text",
+                "epistemic_status": "sourced",
+                "source": "National Palace Museum, 顏氏家廟碑（一）冊, P1996",
+                "description": "Opening inscription text transcribed from the NPM P1996 collection record. This is a distinct album witness from the Met 1977.375.14a-d rubbing.",
+            },
+            additional_provenance=[{
+                "provenance_id": "prov-met-yf-64029-image",
+                "epistemic_status": "sourced",
+                "source": "The Metropolitan Museum of Art, object 64029",
+                "description": "Visual reference image for the 20th-century rubbing of the stele dated 780; used as a separate visual witness, not as the source of the NPM text transcription.",
+                "sha256": "cddd29cfe88163bb2c4e57b95632cf8d013c5b687418f08fdb891248063941fd",
+            }],
+        )
+        score, report = compose_score(request, allow_proposed=True)
+        self.assertEqual(score["work"]["text"], text)
+        self.assertEqual(
+            score["work"]["information"]["attributes"]["original_transcription_with_punctuation"],
+            "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒。太子少保顏君廟碑銘并序。",
+        )
+        self.assertEqual(report["scenario"], "source_transcription")
+        self.assertNotIn("rhythm", score["work"])
+        self.assertNotIn("performance", score["work"])
+        characters = [
+            character
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+        ]
+        self.assertEqual(len(characters), len(text.replace("\n", "")))
+        self.assertTrue(all(character["stroke_plan"]["plan_status"] == "complete" for character in characters))
+        self.assertTrue(all(character["stroke_plan"]["strokes"] for character in characters))
+        self.assertTrue(all(
+            isinstance(stroke.get("rhythm"), dict) and isinstance(stroke.get("performance"), dict)
+            for character in characters for stroke in character["stroke_plan"]["strokes"]
+        ))
+        self.assertEqual(score["work"]["information"]["epistemic_status"], "sourced")
+        self.assertEqual(score["work"]["information"]["source_refs"], [
+            "npm_yan_family_temple_stele_p1996_transcription"
+        ])
+        self.assertEqual(score["provenance"][0]["provenance_id"], "prov-npm-yf-p1996-text")
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = save_score_instance(score, Path(tmp) / "yan_family_excerpt.json", allow_proposed=True)
+            self.assertTrue(saved.is_file())
+
+    def test_committed_yan_family_temple_excerpt_is_a_valid_layer2_instance(self):
+        from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
+
+        path = (
+            ROOT / "layer2_notation" / "notation_instance" / "instances"
+            / "yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.json"
+        )
+        score = json.loads(path.read_text(encoding="utf-8"))
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(list(Draft202012Validator(schema).iter_errors(score)), [])
+        self.assertEqual(validate_score(score, allow_proposed=True), [])
+        self.assertEqual(score["schema_version"], "1.2.1")
+        self.assertEqual(score["work"]["information"]["epistemic_status"], "sourced")
+        self.assertEqual(
+            score["work"]["information"]["source_refs"],
+            ["npm_yan_family_temple_stele_p1996_transcription"],
+        )
+        self.assertIn("met_yan_family_temple_stele_64029", score["metadata"]["source_refs"])
+        self.assertNotIn("rhythm", score["work"])
+        self.assertNotIn("performance", score["work"])
+        characters = [
+            character
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+        ]
+        self.assertEqual(len(characters), 32)
+        self.assertEqual(len({character["glyph"] for character in characters}), 29)
+        self.assertTrue(all(
+            character["stroke_plan"]["plan_status"] == "complete"
+            and character["stroke_plan"]["detail_level"] == "primary_feature"
+            for character in characters
+        ))
+        self.assertEqual(sum(
+            len(character["stroke_plan"]["strokes"]) for character in characters
+        ), 300)
+        self.assertTrue(all(
+            stroke["rhythm"] == {} and stroke["performance"] == {}
+            for character in characters for stroke in character["stroke_plan"]["strokes"]
+        ))
+        self.assertIn(
+            "prov-npm-yf-p1996-text",
+            score["work"]["information"]["provenance_refs"],
+        )
 
     def test_invalid_script_is_rejected(self):
         with self.assertRaises(ValueError):

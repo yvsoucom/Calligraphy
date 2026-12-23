@@ -1,19 +1,23 @@
 """Tests for the evidence-aware hierarchical CWSR analysis task planner."""
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 import copy
 import unittest
 from pathlib import Path
 
+from layer1_intelligence.notation_authoring.general_cwsr_composer import AuthoringRequest, compose_score
 from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
-    DOMAINS,
-    build_hierarchical_analysis_plan,
+    DOMAINS, build_hierarchical_analysis_plan,
 )
-from layer1_intelligence.notation_authoring.libai_jingyesi_v1_2_1_scenarios import (
-    build_quiet_studio,
-)
+
+EMPTY_KNOWLEDGE = Path("/__cwsr_test_no_knowledge_scan__")
+GENERIC_TEXT = "甲乙丙丁戊\n己庚辛壬癸\n子丑寅卯辰\n巳午未申酉"
+WORK_ID = "work-generic-hierarchy-test"
 
 
 class Request:
-    title = "静夜思"
+    title = "Generic Hierarchy Test"
     style = None
     exemplar = None
     script_profile = "kaishu"
@@ -21,8 +25,14 @@ class Request:
 
 class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
     def setUp(self):
-        self.score = build_quiet_studio()
-        self.knowledge_root = Path("/__cwsr_test_no_knowledge_scan__")
+        self.score, _ = compose_score(
+            AuthoringRequest(
+                text=GENERIC_TEXT, script_profile="kaishu",
+                scenario="quiet_studio", title=Request.title,
+            ),
+            knowledge_root=EMPTY_KNOWLEDGE,
+        )
+        self.knowledge_root = EMPTY_KNOWLEDGE
 
     def test_creates_whole_page_line_and_every_character_task(self):
         plan = build_hierarchical_analysis_plan(
@@ -38,6 +48,18 @@ class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
         self.assertEqual("whole_artwork", tasks[0]["scope"])
         self.assertEqual(20, sum(task["scope"] == "character" for task in tasks))
 
+    def test_analysis_only_validation_accepts_partial_stroke_plan_carrier(self):
+        score = copy.deepcopy(self.score)
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        character["stroke_plan"] = {
+            "plan_status": "partial",
+            "strokes": [{"stroke_id": "candidate-1", "stroke_index": 1}],
+        }
+        plan = build_hierarchical_analysis_plan(
+            score, Request(), knowledge_root=self.knowledge_root
+        )
+        self.assertGreater(plan["task_count"], 0)
+
     def test_every_scope_requires_all_three_domains(self):
         plan = build_hierarchical_analysis_plan(
             self.score, Request(), knowledge_root=self.knowledge_root
@@ -51,25 +73,30 @@ class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
         plan = build_hierarchical_analysis_plan(
             self.score, Request(), knowledge_root=self.knowledge_root
         )
-        by_scope = {task["scope"]: task for task in plan["tasks"] if task["scope"] in {"whole_artwork", "page"}}
+        by_scope = {
+            task["scope"]: task for task in plan["tasks"]
+            if task["scope"] in {"whole_artwork", "page"}
+        }
         self.assertEqual([], by_scope["whole_artwork"]["parent_context_ids"])
-        self.assertEqual(["work-jingyesi"], by_scope["page"]["parent_context_ids"])
-        line = next(task for task in plan["tasks"] if task["scope"] == "line" and task["node_id"] == "line-1")
-        self.assertEqual(["work-jingyesi", "page-1"], line["parent_context_ids"])
-        character = next(task for task in plan["tasks"] if task["scope"] == "character" and task["node_id"] == "line-1-char-1")
-        self.assertEqual(
-            ["work-jingyesi", "page-1", "line-1"],
-            character["parent_context_ids"],
+        self.assertEqual([WORK_ID], by_scope["page"]["parent_context_ids"])
+        line = next(
+            task for task in plan["tasks"]
+            if task["scope"] == "line" and task["node_id"] == "line-1"
         )
+        self.assertEqual([WORK_ID, "page-1"], line["parent_context_ids"])
+        character = next(
+            task for task in plan["tasks"]
+            if task["scope"] == "character" and task["node_id"] == "line-1-char-1"
+        )
+        self.assertEqual([WORK_ID, "page-1", "line-1"], character["parent_context_ids"])
 
-    def test_optional_stroke_tasks_are_created_only_when_requested(self):
+    def test_stroke_tasks_cover_every_present_character_stroke_when_requested(self):
         score = copy.deepcopy(self.score)
         character = score["work"]["pages"][0]["lines"][0]["characters"][0]
         character["stroke_plan"] = {
             "plan_status": "partial",
             "strokes": [{
-                "stroke_id": "stroke-1",
-                "stroke_index": 1,
+                "stroke_id": "stroke-1", "stroke_index": 1,
                 "information": {"epistemic_status": "unknown"},
             }],
         }
@@ -82,9 +109,15 @@ class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
         )
         self.assertFalse(any(t["scope"] == "stroke" for t in without["tasks"]))
         stroke_tasks = [t for t in with_strokes["tasks"] if t["scope"] == "stroke"]
-        self.assertEqual(1, len(stroke_tasks))
+        expected_strokes = sum(
+            len(character.get("stroke_plan", {}).get("strokes", []))
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+        )
+        self.assertEqual(expected_strokes, len(stroke_tasks))
         self.assertEqual(
-            ["work-jingyesi", "page-1", "line-1", "line-1-char-1"],
+            [WORK_ID, "page-1", "line-1", "line-1-char-1"],
             stroke_tasks[0]["parent_context_ids"],
         )
 

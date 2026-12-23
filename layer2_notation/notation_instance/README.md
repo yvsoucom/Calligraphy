@@ -1,15 +1,17 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Notation Instances
 
 This directory is the active Layer-2 home for concrete notation instances and reusable scenario fixtures.
 
 ## Active structure
 
-- `instances/libai_jingyesi_v1.2.1_scenarios/` — three canonical CWSR v1.2.1 Li Bai 《静夜思》 scenario JSON instances. The scenarios share the same four-line, 20-character structure and differ only in explicitly authored RHYTHM/PERFORMANCE content. They contain no fabricated gap relations.
+- `instances/` — only active, provenance-reviewed notation instances. The current source-grounded example is Yan Zhenqing's 顏氏家廟碑 opening excerpt.
 - `performance_scenarios/` — reusable performance-context scenario fixtures used by the scenario tests and authoring workflow.
 
 ## Legacy archive
 
-Superseded score artifacts, the unreviewed v0.1.0 five-script exemplar draft batch, and the former Shu Dao archive are under `legacy/`. They are historical only and must not be used for new authoring or rendering. See `legacy/README.md` for the archive inventory.
+Superseded score artifacts, the former Li Bai 《静夜思》 experiments, the unreviewed v0.1.0 five-script exemplar draft batch, and the former Shu Dao archive are under `legacy/`. They are historical only and must not be used for new authoring or rendering. See `legacy/README.md` for the archive inventory.
 
 ## Reference and provenance policy
 
@@ -21,4 +23,4 @@ Each instance declares its notation-system identifier and version. Machine-reada
 
 ## Migration policy
 
-CWSR v1.2.1 is the active score schema. v1.2.0 is retired from active authoring. Historical v1.2.0 files are preserved under `legacy/cwsr_v1_2_0_scenarios/`; migrated v1.2.1 JSONs preserve source content and provenance and do not invent spatial or temporal relations.
+CWSR v1.2.1 is the active score schema. v1.2.0 is retired from active authoring. Historical v1.2.0 files are preserved under `legacy/cwsr_v1_2_0_scenarios/`. Li Bai-specific examples are archived and are not approved as canonical or source-authoritative references.

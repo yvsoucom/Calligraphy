@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # 王羲之（傳）《快雪時晴帖》— 行書 Exemplar Human Score
 
 **Score ID:** `cwsr-xingshu-exemplar-batch-01`  

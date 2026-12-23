@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Layer-1 Knowledge
 
 This package owns reusable knowledge used by notation-system research and notation authoring. Keep knowledge records distinct from source materials and from Layer-2 notation instances.

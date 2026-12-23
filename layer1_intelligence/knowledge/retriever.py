@@ -1,4 +1,7 @@
 """Lexical retrieval that returns evidence, not unsupported generated answers."""
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 
 import re

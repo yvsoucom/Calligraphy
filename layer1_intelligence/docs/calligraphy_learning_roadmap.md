@@ -1,9 +1,8 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Calligraphy Learning Roadmap
 
 **Direction:** Learn calligraphy from authentic, well-documented masters and exemplars, then write arbitrary user-provided or self-composed text in the learned style. The goal is not to reproduce one fixed text across five scripts.
-
-Copyright (c) 2025-2026 Lican Huang  
-Licensed under the MIT License. See the project-root LICENSE.
 
 ## 1. Learning objective
 

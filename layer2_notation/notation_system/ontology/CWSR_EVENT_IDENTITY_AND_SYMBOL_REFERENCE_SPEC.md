@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # CWSR Event Identity and Symbol Reference Specification
 
 **Status:** Proposed canonical design for unified-schema review; production implementation pending  

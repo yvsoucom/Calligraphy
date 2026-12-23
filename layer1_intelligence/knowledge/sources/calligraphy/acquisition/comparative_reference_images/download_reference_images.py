@@ -1,3 +1,7 @@
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
+
 #!/usr/bin/env python3
 """Conservative downloader for comparative calligraphy references.
 

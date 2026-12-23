@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # CWSR schemas
 
 - `cwsr-score-v1.2.1.schema.json` is the sole active canonical score schema.

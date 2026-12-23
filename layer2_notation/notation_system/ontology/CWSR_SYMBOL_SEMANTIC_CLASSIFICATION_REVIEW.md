@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # CWSR Symbol Semantic Classification Review
 
 **Status:** Complete first-pass review of all 59 current registry entries; proposed classification only, pending user/practitioner approval  

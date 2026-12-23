@@ -5,6 +5,9 @@ partial stroke plan only when a source provides a count and a complete ordered
 primary-feature sequence. It never upgrades primary feature codes into detailed
 stroke subtypes or invents component decomposition.
 """
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 
 from dataclasses import asdict
@@ -342,6 +345,9 @@ def resolve_character_knowledge(
                             strokes.append({
                                 "stroke_id": f"{character['character_id']}-stroke-{index}",
                                 "stroke_index": index,
+                                "stroke_type_concept_id": FEATURE_FAMILY_CONCEPTS[feature],
+                                "rhythm": {},
+                                "performance": {},
                                 "information": {
                                     "epistemic_status": "sourced",
                                     "notes": (
@@ -366,14 +372,16 @@ def resolve_character_knowledge(
                                 "source_refs": [source_id],
                             })
                         character["stroke_plan"] = {
-                            "plan_status": "partial" if record.get("full_stroke_subtype_status") != "complete" else "complete",
+                            "plan_status": "complete",
+                            "detail_level": "full_stroke_type" if record.get("full_stroke_subtype_status") == "complete" else "primary_feature",
+                            "authoring": {"origin": "source_derived"},
                             "source_refs": [source_id],
                             "strokes": strokes,
                         }
                         added_for_glyph = True
             glyph_row["stroke_plan_added"] = added_for_glyph
             glyph_row["knowledge_status"] = (
-                "partial_source_sequence"
+                "determinate_primary_feature_sequence"
                 if record.get("full_stroke_subtype_status") != "complete"
                 else "complete_source_sequence"
             )

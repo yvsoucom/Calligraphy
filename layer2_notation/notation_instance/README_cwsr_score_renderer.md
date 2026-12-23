@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # CWSR notation PDF renderer — implementation moved to Layer 1
 
 The generic CWSR PDF renderer is part of Layer-1 notation authoring because it generates a human-readable representation of a notation score. Its canonical implementation and usage documentation now live at:

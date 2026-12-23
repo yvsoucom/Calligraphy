@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Layer-1 Agent Compatibility
 
 The historical `gen_score_agent.py` implementation has moved to

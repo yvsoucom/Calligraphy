@@ -193,6 +193,61 @@
       "limitations": "This is a Ming-dynasty rubbing, distinct from the Smithsonian's 20th-century rubbing. The displayed rights conditions are asset-specific; verify the exact selected image rendition before reuse.",
       "accessed_date": "2026-12-23",
       "review_status": "reviewed"
+    },
+    {
+      "id": "cns11643_full_character_library",
+      "title": "CNS11643 Full Character Library — character stroke-count and stroke-sequence attributes",
+      "publisher": "Taiwan Ministry of Digital Affairs; Taiwan Open Data Portal",
+      "url": "https://www.cns11643.gov.tw/",
+      "official_dataset": "https://data.gov.tw/dataset/5961",
+      "attribute_format_description": "https://www.cns11643.gov.tw/pageView.jsp?ID=59&la=1",
+      "mirror_repository": "https://github.com/yintzuyuan/CNS11643-OpenData",
+      "mirror_commit": "27a0ea7451215a4b4e5bad0fa1640977630e4b00",
+      "license": "Taiwan Open Government Data License, Version 1.0",
+      "attribution": "Source: Ministry of Digital Affairs, CNS11643 Full Character Library, https://www.cns11643.gov.tw/",
+      "source_type": "official_government_open_data",
+      "supports": [
+        "Traditional Chinese CNS11643 character-to-Unicode mapping",
+        "Character-specific conventional stroke counts",
+        "Character-specific numeric primary-feature sequences using 1=橫, 2=豎, 3=撇, 4=點, 5=折"
+      ],
+      "limitations": "Conventional character-form stroke order, not an exemplar-specific historical calligraphic sequence. Does not encode complete subordinate stroke subtypes, brush geometry, pressure, speed or actual brush-tip trajectory.",
+      "accessed_date": "2026-12-23",
+      "review_status": "source_tables_inspected_and_sequence_lengths_checked"
+    },
+    {
+      "id": "npm_yan_family_temple_stele_p1996_transcription",
+      "title": "顏氏家廟碑（一）冊 (P1996) — inscription transcription",
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/1996?dep=P",
+      "source_type": "museum_collection_record_and_transcription",
+      "license": "CC BY 4.0 text attribution as stated by the National Palace Museum",
+      "attribution": "顏氏家廟碑（一）冊。國立故宮博物院，台北，CC BY 4.0 @ www.npm.gov.tw",
+      "supports": [
+        "Kaishu identification",
+        "Inscription text transcription for the first album volume",
+        "Character sequence for an editorial transcription excerpt"
+      ],
+      "limitations": "This is a distinct museum album witness, not the Met 1977.375.14a–d rubbing. Do not treat its text transcription as pixel-level segmentation or proof of identical glyph forms in the Met photograph.",
+      "accessed_date": "2026-12-23",
+      "review_status": "institutional_record_inspected"
+    },
+    {
+      "id": "met_yan_family_temple_stele_64029",
+      "title": "Yan Family Temple Stele, object 64029",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/64029?showOnly=openAccess",
+      "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/64029",
+      "object_number": "1977.375.14a–d",
+      "license": "Public Domain / The Met Open Access",
+      "supports": [
+        "Visual reference witness identification",
+        "20th-century rubbing of a stele dated 780",
+        "Object attribution, accession and museum provenance"
+      ],
+      "limitations": "The image is a 20th-century rubbing, not the original stele or an autograph sheet. Historical transmission/authenticity is debated. The object page is not the transcription source used for this excerpt.",
+      "accessed_date": "2026-12-23",
+      "review_status": "institutional_object_page_inspected"
     }
   ],
   "accessed_date": "2026-12-23",

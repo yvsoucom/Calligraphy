@@ -4,6 +4,9 @@ This is a deterministic baseline, not a language-understanding model. It propose
 candidate statements from dialogue and preserves source record IDs. Nothing is
 considered verified merely because it was extracted.
 """
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 
 import hashlib

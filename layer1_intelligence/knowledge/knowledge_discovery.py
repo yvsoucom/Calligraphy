@@ -5,6 +5,9 @@ built-in network client: callers inject a search provider so web access,
 credentials, rate limits, and source policies remain configurable.
 Search hits are candidates, never verified knowledge.
 """
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 
 from datetime import datetime, timezone

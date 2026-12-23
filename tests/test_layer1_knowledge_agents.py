@@ -1,3 +1,7 @@
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
+
 import tempfile
 import unittest
 from pathlib import Path

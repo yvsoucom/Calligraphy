@@ -3,6 +3,9 @@
 Coordinates and brush dynamics are explicit machine parameters. The compiler does
 not claim that estimated geometry is an authoritative historical trace.
 """
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 import hashlib
 import json

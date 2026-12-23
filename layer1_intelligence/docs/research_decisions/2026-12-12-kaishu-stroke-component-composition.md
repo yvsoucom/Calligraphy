@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Kaishu Stroke Types and Reusable Character Components
 
 **Date:** 2026-12-12  

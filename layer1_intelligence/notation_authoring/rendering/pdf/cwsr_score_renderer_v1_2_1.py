@@ -33,7 +33,7 @@ def _plain(value: Any) -> str:
 def _annotations(scope: dict[str, Any]) -> list[tuple[str, dict[str, Any]]]:
     found: list[tuple[str, dict[str, Any]]] = []
     for key, domain in (("work_concept_annotations", "WORK"),
-                        ("composition", "WORK"), ("flow", "WORK")):
+                        ("composition", "WORK"), ("flow", "WORK"), ("structure", "WORK")):
         values = scope.get(key, [])
         if isinstance(values, list):
             found.extend((domain, item) for item in values if isinstance(item, dict))
@@ -114,6 +114,94 @@ def _render_value(annotation: dict[str, Any], index: dict[str, tuple[str, dict[s
     return (glyph + " " if glyph else "") + _annotation_text(annotation, index)
 
 
+
+def _stroke_table_rows(score_data: dict[str, Any]) -> list[dict[str, Any]]:
+    """Flatten the hierarchical score into exactly one display row per stroke."""
+    index = _concept_index()
+    root = _obj(score_data.get("work"))
+
+    def domain_entries(scopes, domain):
+        entries = []
+        for scope_name, scope in scopes:
+            for item_domain, annotation in _annotations(scope):
+                if item_domain == domain:
+                    entries.append(f"{scope_name}: {_render_value(annotation, index)}")
+        return entries
+
+    result = []
+    for page_no, page in enumerate(root.get("pages", []), 1):
+        page = _obj(page)
+        for line_no, line in enumerate(page.get("lines", []), 1):
+            line = _obj(line)
+            for char_pos, character in enumerate(line.get("characters", []), 1):
+                character = _obj(character)
+                plan = _obj(character.get("stroke_plan"))
+                for stroke in plan.get("strokes", []):
+                    stroke = _obj(stroke)
+                    scopes = [
+                        ("SCORE", score_data), ("WORK", root), ("PAGE", page),
+                        ("LINE", line), ("CHARACTER", character), ("STROKE", stroke),
+                    ]
+                    structure = domain_entries(scopes, "WORK")
+                    stroke_type = stroke.get("stroke_type_concept_id")
+                    if isinstance(stroke_type, str):
+                        concept = index.get(stroke_type, (None, {}))[1]
+                        structure.append(
+                            "STROKE TYPE: " + (_label(concept, stroke_type) if concept else stroke_type)
+                        )
+                    rhythm = domain_entries(scopes, "RHYTHM")
+                    performance = domain_entries(scopes, "PERFORMANCE")
+                    character_info = _obj(character.get("information"))
+                    stroke_info = _obj(stroke.get("information"))
+                    source_labels = {
+                        "npm_yan_family_temple_stele_p1996_transcription": "NPM P1996",
+                        "met_yan_family_temple_stele_64029": "Met 64029",
+                        "cns11643_full_character_library": "CNS11643",
+                        "moe_gf0023_2020": "GF 0023-2020",
+                    }
+
+                    def short_sources(values):
+                        return ", ".join(
+                            source_labels.get(value, str(value))
+                            for value in values if isinstance(value, str)
+                        )
+
+                    evidence_parts = []
+                    text_sources = short_sources(character_info.get("source_refs", []))
+                    stroke_sources = short_sources(
+                        stroke_info.get("source_refs", stroke.get("source_refs", []))
+                    )
+                    if text_sources:
+                        evidence_parts.append("Text: " + text_sources)
+                    if stroke_sources:
+                        evidence_parts.append("Stroke: " + stroke_sources)
+                    if plan.get("detail_level"):
+                        evidence_parts.append("Detail: " + str(plan["detail_level"]))
+                    authoring = _obj(plan.get("authoring"))
+                    origin = authoring.get("origin")
+                    if origin in ("human_authored", "human_edited"):
+                        details = {key: authoring.get(key) for key in
+                                   ("origin", "author", "calligrapher", "revision", "rationale")
+                                   if authoring.get(key) is not None}
+                        evidence_parts.append("Plan: " + _plain(details))
+                    elif origin:
+                        evidence_parts.append("Plan: " + str(origin).replace("_", "-"))
+                    result.append({
+                        "position": (
+                            f"P{page.get('page_index', page_no)} / "
+                            f"L{line.get('line_index', line_no)} / "
+                            f"C{character.get('character_index', char_pos)}"
+                        ),
+                        "glyph": character.get("glyph", "?"),
+                        "stroke": str(stroke.get("stroke_index", "?")),
+                        "structure": structure or ["unspecified"],
+                        "rhythm": rhythm or ["unspecified"],
+                        "performance": performance or ["unspecified"],
+                        "evidence": evidence_parts or ["No additional evidence notes."],
+                    })
+    return result
+
+
 def render_score(score: dict[str, Any], output_path: Path) -> Path:
     if score.get("schema_id") != "cwsr.calligraphy_score" or score.get("schema_version") != "1.2.1":
         raise ValueError("This renderer accepts only CWSR schema_version 1.2.1.")
@@ -165,6 +253,47 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
         pdf.showPage()
         return header(view, label)
 
+    def wrap_text(value: Any, max_width: float, size: float, font: str) -> list[str]:
+        """Wrap mixed Latin/CJK text by measured PDF width without truncation."""
+        text_value = _plain(value)
+        lines: list[str] = []
+        for paragraph in text_value.splitlines() or [text_value]:
+            words = paragraph.split(" ")
+            current = ""
+            for word in words:
+                candidate = word if not current else current + " " + word
+                if pdfmetrics.stringWidth(candidate, font, size) <= max_width:
+                    current = candidate
+                    continue
+                if current:
+                    lines.append(current)
+                    current = ""
+                # Long identifiers and unspaced CJK text need character-level wrapping.
+                piece = ""
+                for char in word:
+                    candidate_piece = piece + char
+                    if piece and pdfmetrics.stringWidth(candidate_piece, font, size) > max_width:
+                        lines.append(piece)
+                        piece = char
+                    else:
+                        piece = candidate_piece
+                current = piece
+            if current or not words:
+                lines.append(current)
+        return lines or [""]
+
+    def draw_wrapped(
+        x: float, y: float, value: Any, max_width: float, size: float = 6,
+        font: str = "STSong-Light", view: str = "CWSR TAXONOMY KEY / PROVENANCE"
+    ) -> float:
+        for line_text in wrap_text(value, max_width, size, font):
+            if y < bottom + 9:
+                y = new_page(view)
+            pdf.setFont(font, size)
+            pdf.drawString(x, y, line_text)
+            y -= size + 3
+        return y
+
     def draw_annotations(scope: dict[str, Any], x: float, y: float, prefix: str = "") -> float:
         entries = [_render_value(a, index) for _, a in _annotations(scope)]
         if not entries:
@@ -204,20 +333,27 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
         vertical = str(attrs.get("character_direction", attrs.get("writing_direction", ""))).lower()
         rtl = "right-to-left" in str(attrs.get("line_order", "")).lower()
         is_vertical = "vertical" in vertical or "top-to-bottom" in vertical
-        col_gap = min(58, (width - 2 * margin - 40) / max(1, len(lines)))
-        for line_pos, line in enumerate(lines):
-            line = _obj(line)
-            x = width - margin - 35 - line_pos * col_gap if rtl else margin + 20 + line_pos * col_gap
-            draw(x, y, f"L{line.get('line_index', line_pos + 1)}", 7, "Helvetica")
-            chars = line.get("characters", [])
-            if is_vertical:
+        if is_vertical:
+            col_gap = min(58, (width - 2 * margin - 40) / max(1, len(lines)))
+            for line_pos, line in enumerate(lines):
+                line = _obj(line)
+                x = width - margin - 35 - line_pos * col_gap if rtl else margin + 20 + line_pos * col_gap
+                draw(x, y, f"L{line.get('line_index', line_pos + 1)}", 7, "Helvetica")
+                chars = line.get("characters", [])
                 step = min(30, max(14, (y - bottom - 28) / max(1, len(chars))))
                 for pos, char in enumerate(chars):
                     draw(x, y - 18 - pos * step, _obj(char).get("glyph", "?"), 13)
-            else:
-                draw(x, y - 20, "".join(str(_obj(c).get("glyph", "")) for c in chars), 12)
-            draw(x, y - (min(18 + len(chars) * 30, y - bottom) if is_vertical else 38),
-                 f"line {line.get('line_index', line_pos + 1)}", 5, "Helvetica")
+                draw(x, y - min(18 + len(chars) * 30, y - bottom),
+                     f"line {line.get('line_index', line_pos + 1)}", 5, "Helvetica")
+        else:
+            line_y = y
+            for line_pos, line in enumerate(lines):
+                line = _obj(line)
+                if line_y < bottom + 18:
+                    line_y = new_page("A — PAGE OVERVIEW", f"Page {page.get('page_index', page_no)} continued")
+                glyphs = "".join(str(_obj(char).get("glyph", "")) for char in line.get("characters", []))
+                draw(margin + 20, line_y, f"L{line.get('line_index', line_pos + 1)}: {glyphs}", 11)
+                line_y -= 24
         pdf.showPage()
 
     # B — sequential line score. Each character occurrence stays in source order.
@@ -267,10 +403,17 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
             y -= 8
     pdf.showPage()
 
-    # C — one occurrence per primary row, with optional stroke inventory.
-    y = header("C — CHARACTER DETAIL (ONE OCCURRENCE PER ROW)")
-    columns = [("Page/Line/Pos", 78), ("Glyph", 38), ("Structure", 150),
-               ("Rhythm", 145), ("Performance", 155), ("Evidence / notes", width - 2 * margin - 566)]
+    # C — one row per stroke; parent scopes are visible in the three domain columns.
+    y = header("C — STROKE-BY-STROKE HUMAN SCORE")
+    content_width = width - 2 * margin
+    columns = [
+        ("Hierarchy / occurrence", 92),
+        ("Glyph / stroke order", 62),
+        ("Structure / WORK", 178),
+        ("RHYTHM", 108),
+        ("PERFORMANCE", 116),
+        ("Evidence / authorship", content_width - 556),
+    ]
     xs = [margin]
     for _, col_width in columns:
         xs.append(xs[-1] + col_width)
@@ -278,52 +421,40 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
     def table_header():
         nonlocal y
         pdf.setFillColor(colors.whitesmoke)
-        pdf.rect(margin, y - 16, width - 2 * margin, 16, fill=1, stroke=0)
+        pdf.rect(margin, y - 18, content_width, 18, fill=1, stroke=0)
         pdf.setFillColor(colors.black)
         for i, (label, _) in enumerate(columns):
-            draw(xs[i] + 2, y - 11, label, 5.5, "Helvetica")
-        y -= 20
+            draw(xs[i] + 2, y - 12, label, 5.5, "Helvetica")
+        pdf.setStrokeColor(colors.grey)
+        pdf.line(margin, y - 18, width - margin, y - 18)
+        y -= 22
 
     table_header()
-    row_no = 0
-    for page_no, page in enumerate(pages, 1):
-        page = _obj(page)
-        for line_no, line in enumerate(page.get("lines", []), 1):
-            line = _obj(line)
-            for pos, char in enumerate(line.get("characters", []), 1):
-                char = _obj(char); row_no += 1
-                if y < bottom + 28:
-                    y = new_page("C — CHARACTER DETAIL"); table_header()
-                groups = {"WORK": [], "RHYTHM": [], "PERFORMANCE": []}
-                for domain, annotation in _annotations(char):
-                    groups.setdefault(domain, []).append(_render_value(annotation, index))
-                info = _obj(char.get("information"))
-                evidence = _plain(info.get("epistemic_status", "unspecified"))
-                if info.get("notes"):
-                    evidence += "; " + str(info["notes"])
-                stroke_plan = _obj(char.get("stroke_plan"))
-                stroke_note = ""
-                if stroke_plan:
-                    strokes = stroke_plan.get("strokes", [])
-                    stroke_note = f"Stroke annotations: {len(strokes)}; plan={stroke_plan.get('plan_status', 'unspecified')}"
-                values = [f"{page.get('page_index', page_no)}/{line.get('line_index', line_no)}/{char.get('character_index', pos)}",
-                          char.get("glyph", "?"), " | ".join(groups["WORK"]) or "unspecified",
-                          " | ".join(groups["RHYTHM"]) or "unspecified",
-                          " | ".join(groups["PERFORMANCE"]) or "unspecified",
-                          evidence + (("; " + stroke_note) if stroke_note else "")]
-                wrapped = []
-                for i, value in enumerate(values):
-                    max_chars = max(8, int((columns[i][1] - 5) / 3.2))
-                    text_value = _plain(value)
-                    wrapped.append([text_value[j:j + max_chars] for j in range(0, len(text_value), max_chars)] or [""])
-                row_height = max(24, max(len(cell) for cell in wrapped) * 8 + 8)
-                pdf.setFillColor(colors.white if row_no % 2 else colors.whitesmoke)
-                pdf.rect(margin, y - row_height + 2, width - 2 * margin, row_height, fill=1, stroke=0)
-                pdf.setFillColor(colors.black)
-                for i, cell in enumerate(wrapped):
-                    for j, segment in enumerate(cell):
-                        draw(xs[i] + 2, y - 9 - j * 8, segment, 5.2)
-                y -= row_height
+    stroke_rows = _stroke_table_rows(score)
+    for row_no, row in enumerate(stroke_rows, 1):
+        values = [
+            row["position"], f"{row['glyph']} | {row['stroke']}",
+            " | ".join(row["structure"]), " | ".join(row["rhythm"]),
+            " | ".join(row["performance"]), " | ".join(row["evidence"]),
+        ]
+        wrapped = []
+        for i, value in enumerate(values):
+            wrapped.append(wrap_text(value, columns[i][1] - 5, 5.1, "STSong-Light"))
+        row_height = max(25, max(len(cell) for cell in wrapped) * 8 + 9)
+        if y - row_height < bottom:
+            y = new_page("C — STROKE-BY-STROKE HUMAN SCORE")
+            table_header()
+        pdf.setFillColor(colors.white if row_no % 2 else colors.whitesmoke)
+        pdf.rect(margin, y - row_height + 2, content_width, row_height, fill=1, stroke=0)
+        pdf.setFillColor(colors.black)
+        pdf.setStrokeColor(colors.lightgrey)
+        pdf.rect(margin, y - row_height + 2, content_width, row_height, fill=0, stroke=1)
+        for x in xs[1:-1]:
+            pdf.line(x, y - row_height + 2, x, y + 2)
+        for i, cell in enumerate(wrapped):
+            for j, segment in enumerate(cell):
+                draw(xs[i] + 2, y - 9 - j * 8, segment, 5.1)
+        y -= row_height
     pdf.showPage()
 
     # Integrated legend: taxonomy concepts own their optional display glyphs.
@@ -332,12 +463,35 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
     y -= 16
     draw(margin, y, f"Schema: {score.get('schema_version')} | Score version: {score.get('score_version')} | Renderer: {RENDERER_VERSION}", 6, "Helvetica")
     y -= 12
+    work_info = _obj(work.get("information"))
+    work_attrs = _obj(work_info.get("attributes"))
+    source_transcription = work_attrs.get("original_transcription_with_punctuation")
+    omitted_punctuation = work_attrs.get("transcription_editorial_punctuation_omitted")
+    if source_transcription:
+        y = draw_wrapped(
+            margin, y, f"Source transcription (punctuated): {source_transcription}",
+            width - 2 * margin, 6, "STSong-Light"
+        )
+        y -= 2
+        y = draw_wrapped(
+            margin, y,
+            f"Editorial punctuation omitted from stroke-bearing text: {_plain(omitted_punctuation)}",
+            width - 2 * margin, 6, "STSong-Light"
+        )
+        y -= 3
     for record in score.get("provenance", []):
         record = _obj(record)
-        draw(margin, y, f"Provenance {record.get('provenance_id', 'unspecified')} | {record.get('epistemic_status', 'unknown')} | {record.get('source', 'source unspecified')} | {record.get('description', '')}", 5.5)
-        y -= 10
-        if y < bottom + 25:
-            y = new_page("CWSR TAXONOMY KEY / PROVENANCE")
+        provenance_text = (
+            f"Provenance {record.get('provenance_id', 'unspecified')} | "
+            f"{record.get('epistemic_status', 'unknown')} | "
+            f"{record.get('source', 'source unspecified')} | "
+            f"{record.get('description', '')}"
+        )
+        y = draw_wrapped(
+            margin, y, provenance_text, width - 2 * margin, 5.5,
+            "STSong-Light"
+        )
+        y -= 3
     for cid, (domain, concept) in used.items():
         if y < bottom + 30:
             y = new_page("CWSR TAXONOMY KEY")
@@ -346,7 +500,11 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
         name = _label(concept, cid)
         definition = _obj(concept.get("definition"))
         definition_text = definition.get("zh") or definition.get("en") or concept.get("description", "")
-        draw(margin + 190, y, f"{domain} | {name} | {_plain(definition_text)}", 6)
-        y -= 13
+        y = draw_wrapped(
+            margin + 190, y, f"{domain} | {name} | {_plain(definition_text)}",
+            width - margin - (margin + 190), 6, "STSong-Light",
+            "CWSR TAXONOMY KEY"
+        )
+        y -= 3
     pdf.save()
     return output_path

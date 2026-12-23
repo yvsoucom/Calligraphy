@@ -1,4 +1,7 @@
 """Command-line compiler for Layer-2 calligraphy notation descriptions."""
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 import argparse
 from .instance import load_description, compile_instance, save_instance
 

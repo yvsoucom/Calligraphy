@@ -1,0 +1,11 @@
+{
+  "title": "静夜思",
+  "text": "床前明月光，\n疑是地上霜。\n举头望明月，\n低头思故乡。",
+  "script_profile": "kaishu",
+  "scenario": "source_transcription",
+  "language": "zh",
+  "score_id": "cwsr-libai-jingyesi-kaishu-v1-2-1",
+  "score_version": "1.2.1",
+  "authoring_intent": "Generate one canonical poem notation instance through the general CWSR v1.2.1 composer. Preserve the four editorial poem lines. Use only exact-glyph, source-backed Layer-1 character stroke sequences; leave unsupported subtypes, components, rhythm and performance details unspecified.",
+  "evidence_constraints": "Do not infer a calligrapher-specific style, brush geometry, pressure, speed, trajectory, or performance. Do not use synthetic stroke plans. Resolve exact glyph sequences from reviewed Layer-1 knowledge and fail if a required sequence is unavailable or conflicting."
+}

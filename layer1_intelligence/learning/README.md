@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Layer-1 Learning
 
 This subsystem owns progressive learning curricula, exercise selection, learner progress, and the controlled routing of accepted RSL feedback into future learning priorities.

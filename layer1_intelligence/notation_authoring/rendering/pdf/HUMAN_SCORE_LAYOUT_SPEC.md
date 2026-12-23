@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # CWSR Human Score PDF Layout Specification
 
 **Copyright (c) 2025-2026 Lican Huang**  
@@ -15,15 +17,17 @@ The PDF must support both spatial understanding of calligraphy and sequential re
 
 The universal hierarchy is:
 
-`work → pages[] → lines[] → characters[]`
+`work → pages[] → lines[] → characters[] → stroke_plan.strokes[]`
 
 - A work has one or more pages.
 - Every page contains one or more lines.
 - Every line contains ordered character occurrences.
+- Every character occurrence must have a determinate, non-empty, ordered stroke plan before a notation instance can be generated.
+- Each stroke is the minimum/atomic notation element and carries a canonical WORK stroke type plus explicit RHYTHM and PERFORMANCE objects. Empty domain objects mean no annotation was authored; they do not imply measured zero.
 - A one-page work is represented by one page; a one-line work is represented by one line on that page.
 - Traditional vertical writing may specify top-to-bottom character order and right-to-left line order. Direction is explicit score/layout metadata, not an assumption baked into the renderer.
 - Inter-character, inter-line, and inter-page gaps are events/relations, not character elements.
-- Stroke descriptions are optional Layer-2 annotations. Layer 3 may resolve a character into strokes from named knowledge resources and realize geometry, trajectory, brush action, pressure, angle, ink and rendering.
+- Stroke descriptions are mandatory Layer-2 notation. Layer 3 executes the selected stroke sequence and realizes geometry, trajectory, brush action, pressure, angle, ink and rendering without silently substituting a different sequence.
 
 Legacy `systems[]` and root `lines[]` may be accepted by a compatibility adapter, but new canonical instances should use `pages[].lines[].characters[]`.
 
@@ -42,7 +46,7 @@ Their scope changes by level:
 | Page | Distribution and flow across the page | Page-wide visual/gestural character |
 | Line | Line pacing, continuity and cadence | Line gesture and expressive direction |
 | Character | Character duration, emphasis and pauses | Character-specific expression and gesture |
-| Stroke (optional notation; detailed realization in Layer 3) | Stroke timing and relative pace | Brush movement and execution intention |
+| Stroke (minimum notation element) | Stroke timing and relative pace | Brush movement and execution intention |
 
 Lower levels may inherit applicable parent constraints and refine them. An explicit lower-level value may override a parent value only according to documented inheritance/override semantics. Missing values remain unspecified; the compiler must not invent them.
 
@@ -72,19 +76,20 @@ Purpose: read the work as a continuous performance, analogous in sequence organi
 - Preserve cadence and continuity events.
 - Do not force calligraphy into a five-line musical staff. Use a CWSR-specific sequence/table/flow layout.
 
-### View C — Character-detail score (default detailed view)
+### View C — Stroke-by-stroke hierarchical score (default detailed view)
 
-Purpose: teaching, inspection and notation validation.
+Purpose: teaching, inspection, editing and notation validation.
 
-- **One character occurrence per row.**
-- Each row displays at least: page/line/character position, character glyph, character identity/structure information, rhythm, performance and evidence/verification status.
-- Include component/structure hints and stroke count/order only when present in the JSON.
-- Optional stroke inventory may appear as a nested sub-row or expandable/detail block, but it must not replace the one-character-per-row primary organization.
-- Repeated occurrences of the same glyph remain separate rows because their position, rhythm or performance may differ.
+- **Exactly one primary data row per stroke instance.** The ordered rows are the executable Layer-2 sequence for each character occurrence.
+- Columns are separate: hierarchy/occurrence, glyph and stroke order, Structure/WORK, RHYTHM, PERFORMANCE, and evidence/authorship.
+- Work, page, line and character scopes may each span multiple stroke rows. Their annotations are shown in the corresponding domain column with an explicit scope label; they are not flattened into one undifferentiated description.
+- Character structure/component annotations appear in the Structure/WORK column. Each stroke's canonical WORK stroke type is shown in the same column.
+- Stroke-level RHYTHM and PERFORMANCE appear in their own columns. Parent-scope rhythm/performance context is shown with its scope identified.
+- Repeated occurrences of the same glyph remain separate groups and retain their own stroke IDs, sequence, calligrapher attribution and edit history.
+- A human may edit a score instance's stroke types or order. The edited plan is saved as an instance-specific Layer-2 variant with author, calligrapher (when known), revision and rationale; it does not overwrite reusable Layer-1 knowledge.
+- Unknown stroke count, type or order blocks instance generation. The PDF never fabricates placeholder strokes or silently omits unresolved characters.
+- Layer-3 geometry, pressure and trajectories remain realization output, not Layer-2 notation.
 
-### Optional appendix — stroke/realization detail
-
-A stroke-by-stroke appendix may be included when the score explicitly provides stroke annotations or when a Layer-3 realization report is attached. It is supplementary and must not define the primary Layer-2 human score layout. Layer-3 geometry and trajectories must remain clearly identified as realization output, not Layer-2 semantic notation.
 
 ## 5. JSON/PDF consistency
 
@@ -104,9 +109,9 @@ The renderer refactor is complete when:
 2. A one-page/one-line score renders through the same hierarchy.
 3. Page overview reflects declared Zhangfa and direction metadata.
 4. Line score displays multiple characters and inter-character rhythm/gap events.
-5. Character-detail view has exactly one character occurrence per primary row.
+5. Character-detail view has exactly one row per stroke, with separate Structure/WORK, RHYTHM and PERFORMANCE columns and explicit parent-scope context.
 6. Work/page/line/character rhythm and performance are displayed at their own scope when present.
-7. Missing values are shown as unspecified rather than inferred.
+7. Missing values are shown as unspecified rather than inferred; unresolved stroke plans block instance generation.
 8. Repeated glyph occurrences remain distinct.
 9. Existing legacy Shu Dao and current Li Bai score inputs remain readable through compatibility handling until migrated.
 10. Tests verify ordering, scope, gaps, missing values, and JSON-to-PDF consistency.
@@ -242,12 +247,13 @@ Key design constraints:
 
 The v1.2.1 PDF compiler is implemented in `cwsr_score_renderer_v1_2.py` and is selected by the public `cwsr_score_renderer.py` dispatcher when `schema_version == "1.2.1"`.
 
-- The source hierarchy is read directly from `work.pages[].lines[].characters[]`; optional stroke records are read from `character.stroke_plan.strokes[]`.
+- The source hierarchy is read directly from `work.pages[].lines[].characters[]`; every character must have a complete, non-empty `character.stroke_plan.strokes[]` sequence before a valid instance can be rendered.
 - WORK annotations (`work_concept_annotations`, page `composition`, line `flow`, character `structure`), RHYTHM annotations and PERFORMANCE events are rendered at the scope where they occur.
 - Concept IDs are resolved only through the manifest-loaded WORK/RHYTHM/PERFORMANCE taxonomy. A concept's optional embedded `symbol.glyph` is a display form; its stable concept ID and definition remain authoritative. There is no v1.2.1 lookup in the retired `symbols.json` registry and no legacy-ID aliasing.
-- The PDF contains page overview, multi-character line score, one-character-occurrence-per-row detail, and a compact taxonomy key/provenance section. The key is part of the same document, not a fourth score view.
+- The PDF contains three synchronized views: page overview, multi-character line score, and a detailed stroke-by-stroke human score. The detailed view has exactly one row per stroke, with separate Structure/WORK, RHYTHM and PERFORMANCE columns and a compact evidence/authorship column. Work/page/line/character context is scope-labelled in every descendant stroke row; a taxonomy/provenance key follows the detail table.
+- The page overview respects declared vertical layout when present. If character direction is unspecified, lines are shown as separate labelled rows rather than being placed in overlapping pseudo-columns.
 - Directional layout attributes are displayed or applied only when explicitly declared in page `information.attributes`; missing directions are not guessed.
-- Stroke details are optional and remain semantic Layer-2 annotations. Geometry and trajectories remain Layer-3 realization outputs.
+- Stroke sequence, order and canonical WORK stroke type are required Layer-2 instance data. RHYTHM and PERFORMANCE carriers are explicit; empty objects mean no annotation was authored. Geometry and trajectories remain Layer-3 realization outputs.
 
 **Schema limitation:** CWSR v1.2.1 currently has no dedicated inter-character or inter-line gap-event object. The renderer can display a gap/rest when represented by valid scoped taxonomy annotations, but it cannot create a distinct relational gap event from mere adjacency. Adding a first-class gap relation requires a versioned notation-schema change and is not silently introduced by PDF code.
 
@@ -265,3 +271,12 @@ The design proposal is recorded in [CWSR Inter-Character and Inter-Line Gap Rela
 - PERFORMANCE events (actions associated with a transition, where authored or evidenced).
 
 Until that version is accepted and implemented, the v1.2.1 renderer must display only information explicitly represented by v1.2.1 annotations. It must not infer pairwise endpoints from adjacency or turn spatial spacing into temporal pause. This clarification supersedes any implication in earlier layout requirements that every canonical v1.2.1 score can already encode first-class gap events.
+
+
+## 14. Stroke-minimum schema and hierarchical human-score rows (2026-12-23)
+
+CWSR v1.2.1 now requires a determinate, non-empty, ordered `stroke_plan` on every character. Every stroke requires a canonical WORK `stroke_type_concept_id` and explicit `rhythm` and `performance` objects. An empty RHYTHM/PERFORMANCE object means no value was authored; it must not be replaced with invented values.
+
+The composer accepts human-authored plans keyed by character occurrence ID or glyph, and `apply_human_stroke_plan` supports occurrence-specific edits. Human-authored/edited variants record author, calligrapher when known, revision and rationale. `save_score_instance` validates the schema and semantic contract before writing the JSON instance. Source-derived primary-feature sequences count as determinate at that declared granularity; unresolved subordinate subtype detail remains disclosed rather than silently fabricated.
+
+The default detailed PDF view is now a stroke-row table. Each stroke is one row; Structure/WORK, RHYTHM and PERFORMANCE are separate columns. Work/page/line/character annotations remain scope-labelled context across the multiple stroke rows belonging to their descendants. This replaces the former one-character-per-row primary layout.
