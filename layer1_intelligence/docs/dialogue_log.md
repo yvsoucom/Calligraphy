@@ -785,7 +785,8 @@ The dedicated generation workflow completed successfully:
 The full repository unittest run still fails on pre-existing unrelated tests: 204 tests ran, with 1 failure, 7 errors and 2 skipped. The observed failures include hierarchical knowledge-analysis tests whose synthetic glyph fixtures (甲、乙、丙、丁、戊、己、庚、辛、壬、癸、子、丑、寅、卯、辰、巳、午、未、申、酉) have no determinate stroke plans, plus a taxonomy-mapping test expecting `incomplete` where the current implementation reports `failed`. The new fallback tests and focused composer/schema tests pass; do not describe the complete repository suite as green.
 
 ### Commits and scope
-- Final generated score commit: `e81498e` (full SHA `e81498e` as shown in the workflow log; the commit is linked below).
+- Initial generated score + coverage commit: `bfbdf1685ba21b62a915097d668f4a1491f30f08`.
+- Final stable score-ID correction commit: `e81498e14583f93adeb7b2507f1a6a3fd3e518df`.
 - Score file: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`.
 - Coverage file: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`.
 - All changes are on `research/three-layer-agi`; `master` remains untouched.
