@@ -36,6 +36,14 @@ class TaxonomyMappingAgentTests(unittest.TestCase):
             "finding_id": "f1", "node_id": "line-1", "domain": "WORK",
             "scope": "line", "claim": "The line has balanced composition.",
             "source_refs": ["src:1"],
+            "source_assessments": [{
+                "source_id": "src:1", "category": "museum_library",
+                "trust_level": "high", "authority_scope": "calligraphy work composition",
+                "rationale": "Institutional source relevant to the claim.",
+                "verification_basis": "Official source record checked.",
+                "independence_group": "museum-a", "verified_identity": True,
+                "registry_status": "verified",
+            }],
         }
 
     def test_candidate_retrieval_filters_domain_and_exact_scope(self):
