@@ -58,18 +58,19 @@ The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Whe
 - Every authored Layer-2 instance should preserve source traceability in its provenance metadata: stable source ID, source role, Layer-1 relative path or public URL, rights/license, retrieval date, and checksum when available. Do not use machine-specific absolute paths.
 
 
-## CWSR v1.2.1 Li Bai scenario fixtures
+## CWSR v1.2.1 Li Bai text-request regression driver
 
-- `libai_jingyesi_v1_2_1_scenarios.py` is a **poem-specific regression fixture generator**, not the general-purpose authoring engine. Its poem text, lineation, Kaishu selection, three scenarios, concept IDs and annotations are deliberately hard-coded to exercise the v1.2.1 schema and semantic validator.
-- It generates three examples:
-  1. `01_quiet_studio.json` — sequence-first, with sparse rhythm/performance annotations.
-  2. `02_rhythm_authored.json` — relative duration, grouping, accents, pauses and cadence; no compulsory clock or BPM.
-  3. `03_full_performance.json` — optional preparation, embodied movement, brush handling, writing, review and audience-facing presentation.
-- Run from the repository root:
+- `libai_jingyesi_v1_2_1_scenarios.py` is a thin regression-test driver, not a score generator or authoring engine.
+- It accepts only human-readable `.txt` request files and loops over exactly three checked-in requests:
+  1. `examples/requests/libai_jingyesi_quiet_studio.txt`
+  2. `examples/requests/libai_jingyesi_rhythm_authored.txt`
+  3. `examples/requests/libai_jingyesi_full_performance.txt`
+- Each request declares its own `scenario:` value. The driver parses that file with `load_text_request`, verifies the expected scenario, and calls `compose_score` exactly once for that file. The general composer owns all WORK/RHYTHM/PERFORMANCE score construction and validation; the driver contains no poem text, taxonomy concept IDs, or scenario annotation logic.
+- One request produces one Layer-2 JSON score. Run from the repository root:
 
     PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v1_2_1_scenarios
 
-- These fixtures remain useful regression examples. Do not extend this file into a collection of poem-specific production generators. New user works should be authored through the implemented `general_cwsr_composer.py` entry point.
+- These remain regression examples for the general composer. New user works should be authored through `general_cwsr_composer.py`, not by adding poem-specific branches to this driver.
 
 ## General-purpose CWSR v1.2.1 composer — implemented
 
