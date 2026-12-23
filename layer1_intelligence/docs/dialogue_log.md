@@ -1719,3 +1719,65 @@ The earlier phrase “the parser may identify scenario intent” should not be r
 
 This entry clarifies the intended public contract. It does not claim that the composer code or tests have been refactored. Implementation should be reviewed against this corrected contract before changes are made. `master` remains untouched.
 
+## 2026-12-24 — Regenerate Li Bai and Yan Zhenqing score instances through prose requests
+
+**Record type:** Score-generation plan, source-witness selection and taxonomy-ID policy  
+**Branch:** `research/three-layer-agi`
+
+### User request
+
+The user asked to regenerate score instances for Li Bai's 《静夜思》 using plain-text request files, and also create a score instance for Yan Zhenqing's 《多宝塔碑》, using taxonomy IDs and saving this discussion.
+
+### Agreed generation arrangement
+
+1. **Li Bai 《静夜思》:** create three independent ordinary-prose request files for the three reusable authoring scenarios already used by the project:
+   - quiet-studio composition;
+   - authored-rhythm composition;
+   - full-performance composition.
+   
+   Each file contains natural paragraphs describing the poem, script/style, intended scenario, desired score detail and evidence constraints. No mandatory key-value headers or explicit `scenario:` field. Each file is passed as text to the same public composer function, and each invocation produces one newly generated score instance and one analysis/coverage report. These are new generated artifacts, not migrations or copies of the archived Li Bai scores.
+
+2. **Yan Zhenqing 《多宝塔碑》:** create a separate natural-prose request for a source-transcription study. Use the National Palace Museum's record for **明拓唐顏真卿多寶塔墨拓本 冊**, collection record 33063 / object number 贈拓00036500000, as the selected textual witness. Its collection page supplies an inscription transcription beginning 大唐西京千福寺多寶佛塔感應碑文 and identifies the work as Kaishu. Preserve that this is a Ming-dynasty rubbing witness, not the original Tang stele and not the Smithsonian's separate 20th-century rubbing.
+   
+   Smithsonian Freer object F1976.26 separately identifies a 20th-century rubbing of the 752 inscription, but its current record states “Usage Conditions Apply.” Do not download, redistribute, embed or use its image pixels in the score without rights clarification. The score request may identify it as a related catalogue witness, but must not conflate it with the NPM textual witness.
+
+### Taxonomy-ID policy
+
+- All three domain versions (WORK, RHYTHM and PERFORMANCE) and the top-level taxonomy manifest version must be pinned in every generated score using the repository's taxonomy loader.
+- Use exact concept IDs that actually exist in the loaded domain taxonomies and whose declared scope applies to the target node. Do not manufacture IDs from labels or use free-text substitutes where a controlled concept is available.
+- Use WORK IDs for supported visible/structural concepts and stroke-form identities; RHYTHM IDs for authored or source-supported temporal organization; PERFORMANCE IDs only for supported performance actions or clearly labelled authored intentions.
+- A taxonomy ID's existence—especially in a PROPOSED taxonomy—does not prove that the associated claim is historically verified. Preserve concept status, evidence, source applicability and uncertainty in the instance/analysis report.
+- For Li Bai, do not treat the poem text as evidence of calligraphic stroke order, Yan-style appearance, rhythm or brush execution. Character-specific sequence must come from applicable knowledge/evidence and be qualified as conventional, candidate, reviewed or verified as appropriate.
+- For 《多宝塔碑》, distinguish textual transcription, conventional character stroke order, visible rubbing observations, and historical brush-event/performance claims. Do not infer brush pressure, speed, trajectory or the historical calligrapher's exact movements from textual transcription alone. Any source-image analysis must identify the exact rubbing witness and rights-cleared asset.
+
+### Required prerequisite: fix the composer before generating
+
+Repository inspection on this branch shows that the current public implementation does **not yet satisfy** the prose-only API decision:
+- `compose_score` still takes an internal `AuthoringRequest` object rather than one plain-text string.
+- `load_text_request(path)` still parses a fixed key/value header format and requires explicit `script_profile` and `scenario` fields.
+- `_validate_request` still rejects a missing explicit scenario.
+
+Therefore, do not claim that prose-only requests have already been composed, and do not work around the agreed interface by writing structured headers or calling the internal dataclass directly. First refactor the public function to accept ordinary text and keep normalized structured data private. A file-reading adapter and direct typed/pasted input must call that same function. Then add the four prose request files, run the unified file-driven regression test plus direct-string parity tests, and generate the four score/report pairs through that API.
+
+### Validation and artifact gates
+
+- Audit the current CWSR v1.2.1 schema and semantic validator before generation, particularly how unresolved/low-confidence stroke-sequence candidates are represented. Preserve candidate availability and confidence limitations; do not falsely mark incomplete knowledge as a complete verified stroke plan.
+- Verify exact text, punctuation, source witness, provenance, taxonomy pins and concept scope for every score.
+- Validate every generated JSON against the CWSR v1.2.1 JSON Schema and semantic validator; retain each analysis/coverage report.
+- Render PDF/SVG only after the canonical JSON passes validation. Rendering is a derived presentation, not evidence of historical correctness.
+- Keep prior Li Bai artifacts in the legacy archive. Do not overwrite them or reactivate poem-specific builders.
+- Keep all work on `research/three-layer-agi`; `master` remains untouched.
+
+### Sources reviewed
+
+- National Palace Museum, **明拓唐顏真卿多寶塔墨拓本 冊**, collection record 33063: https://digitalarchive.npm.gov.tw/Collection/Detail/33063?dep=P
+- Smithsonian National Museum of Asian Art, **The Duobao Pagoda Stele in standard script**, object F1976.26: https://asia-archive.si.edu/object/F1976.26/
+- Smithsonian current collection record and media-rights statement: https://asia.si.edu/explore-art-culture/collections/search/edanmdm%3Afsg_F1976.26/
+- Palace Museum, **多宝塔碑**, object 新00045721: https://www.dpm.org.cn/collection/impres/234169.html
+- Palace Museum, **宋拓多宝塔感应碑册**, object 新00107837: https://www.dpm.org.cn/collection/impres/259373.html
+- Palace Museum, **宋拓唐颜真卿书多宝塔感应碑册**, object 故00004674: https://www.dpm.org.cn/collection/impres/261924.html
+
+### Implementation boundary
+
+This entry records the requested generation plan and the evidence/API constraints found during inspection. In this step, no composer code, request files, score instances, reports, PDFs or SVGs were generated or modified. The next implementation step is the prose-only composer refactor and its tests, followed by the four new request-driven generations. `master` remains untouched.
+
