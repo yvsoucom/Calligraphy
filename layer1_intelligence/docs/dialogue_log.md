@@ -382,3 +382,33 @@ Added regression tests for rejection of an unreviewed candidate sequence and con
 
 ### Current status
 This is a research and safety-gate milestone, **not completion of all four characters**. The candidate dossier is intentionally excluded from active composer knowledge. Existing 15 transcribed sequences remain unchanged. `master` remains untouched.
+
+
+
+## 2026-12-23 — GF 0023-2020 as trusted knowledge and external evidence during score composition
+
+**Record type:** Knowledge-source policy and composer evidence policy  
+**Branch:** `research/three-layer-agi`
+
+### User questions and accepted decisions
+
+The user asked whether the current GF 0023-2020 dataset is already saved in the project, whether a trustworthy dataset should be saved as knowledge, and whether web-found information that is not yet in the knowledge base may still be used to generate a score instance.
+
+1. **Existing project data:** The project already contains a curated character-level transcription file at `layer1_intelligence/knowledge/sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json`. It is an active Layer-1 knowledge resource, not merely a research-candidate file. It contains selected character records for the current exemplar work, not the complete official GF 0023-2020 dataset. Do not describe this curated file as the full 8,105-character standard dataset.
+2. **Trust and scope:** GF 0023-2020 is treated as an authoritative normative source for the standardized Mainland Chinese character forms and the primary stroke-feature codes within its stated scope. Its five codes (横、竖、撇、点、折) do not by themselves establish subordinate stroke subtypes, brush movement, pressure, rhythm, historical forms, or a particular calligrapher's style.
+3. **Knowledge admission:** Keep trustworthy, relevant material in Layer-1 knowledge with source identity, exact version/edition, jurisdiction and script/form scope, claim type, source locator, retrieval/provenance details, access/licensing terms where known, and integrity metadata where a source file is stored. Preserve uncertainty when a field is not verified; do not invent license or provenance details. The existing GF transcription file should be treated as a curated subset, and its official source metadata should be checked/enriched rather than implying the complete standard is stored.
+4. **Web evidence during composition:** Information found on the web may be used to help generate a Layer-2 notation-instance score even if it has not yet been admitted to persistent Layer-1 knowledge. The composer/retrieval workflow must retain the exact source, locator/URL, retrieval date, claim supported, applicability scope, and confidence/status in the instance's evidence/provenance record. It must distinguish externally retrieved evidence from reviewed Layer-1 knowledge and from rule-derived results.
+5. **No silent promotion:** Web retrieval does not automatically make a claim trusted knowledge. Unreviewed external evidence may support a provisional candidate or trigger a review requirement, but must not silently pass the accepted-knowledge gate or be represented as source-verified. Promotion into active Layer-1 knowledge requires source/applicability review, validation, and explicit acceptance.
+6. **Failure and ambiguity:** If sources conflict, are inapplicable to the selected script/form/jurisdiction/period, or do not support the precise claim needed, preserve the conflict or knowledge gap. Do not fabricate a complete stroke sequence, decomposition, internal component order, or calligraphic performance detail.
+
+### Implementation implications
+
+- Keep the current GF 0023-2020 transcription in the active Layer-1 knowledge tree, but label it accurately as a curated transcription subset.
+- Do not bulk-import the full official standard unless the source file, legal/access terms, format, and extraction quality have been checked.
+- The general composer should be able to consult external evidence for a particular instance without requiring every retrieved item to be permanently installed in the knowledge base first.
+- Add or reuse an explicit instance-level evidence record/status model so the generated score can distinguish `layer1_reviewed_knowledge`, `external_retrieved_unreviewed`, and `rule_derived` evidence, with provenance and review state.
+- Only evidence that satisfies the relevant acceptance policy may be used to claim a fully determined, accepted stroke plan. Provisional external evidence must remain visible as provisional and may block final acceptance.
+
+### Validation boundary
+
+This entry records the policy decision and describes the current repository state. It does not claim that full external-source retrieval/provenance plumbing has already been implemented, nor that the complete official GF dataset is stored in the repository. The next implementation task is to audit/enrich the GF source metadata and design the instance-level external evidence pathway without weakening existing resolver acceptance gates. `master` remains untouched.
