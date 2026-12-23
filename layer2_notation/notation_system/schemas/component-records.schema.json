@@ -593,6 +593,81 @@
             "host_unit",
             "identity_ref"
           ]
+        },
+        {
+          "if": {
+            "properties": {
+              "script_family": {
+                "const": "han"
+              }
+            },
+            "required": [
+              "script_family"
+            ]
+          },
+          "then": {
+            "properties": {
+              "host_unit": {
+                "properties": {
+                  "unit_type": {
+                    "const": "han_character"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "script_family": {
+                "const": "kana"
+              }
+            },
+            "required": [
+              "script_family"
+            ]
+          },
+          "then": {
+            "properties": {
+              "host_unit": {
+                "properties": {
+                  "unit_type": {
+                    "enum": [
+                      "kana_grapheme_sequence",
+                      "other_written_unit"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "script_family": {
+                "const": "hangul"
+              }
+            },
+            "required": [
+              "script_family"
+            ]
+          },
+          "then": {
+            "properties": {
+              "host_unit": {
+                "properties": {
+                  "unit_type": {
+                    "enum": [
+                      "hangul_syllable_block",
+                      "other_written_unit"
+                    ]
+                  }
+                }
+              }
+            }
+          }
         }
       ],
       "unevaluatedProperties": false
