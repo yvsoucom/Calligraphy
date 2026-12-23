@@ -98,3 +98,29 @@ After CI run 1546 exposed a test lookup for the old path `tests/fixtures/notatio
 - Change committed on `research/three-layer-agi`; a new Actions run is required to confirm that the path error is resolved and to expose any subsequent failures.
 - This is a path correction only. It does not revalidate the archived Li Bai score as a canonical calligraphy reference, nor does it change the general composer or its evidence requirements.
 - `master` remains untouched.
+
+
+## 2026-12-23 — Preserve archived Li Bai learning curricula and correct smoke-test paths
+
+**Record type:** Legacy curriculum recovery/path correction and regression-test maintenance  
+**Branch:** `research/three-layer-agi`
+
+### User request
+After CI run 1548 reported two missing learning-curriculum files, the user asked to fix the issue, restore the files if appropriate, and save this discussion.
+
+### Repository finding
+- The two JSON files were not lost. They had already been retained under `layer1_intelligence/learning/legacy/curricula/`:
+  - `kaishu_jingyesi_foundation_v0.1.json`
+  - `kaishu_jingyesi_progress.example.json`
+- Their active-path copies had been removed when the Li Bai `静夜思` examples and fixtures were archived in commit `7b663fad680856f5cb71e027c6ec9245382146cb`.
+- The files are explicitly Li Bai/静夜思-specific, and the established architecture requires such artifacts to remain in the legacy archive rather than be reintroduced as active general curricula.
+
+### Decision and change
+1. Kept both curriculum files in `layer1_intelligence/learning/legacy/curricula/`; did not duplicate or restore them to the active `curricula/` directory.
+2. Corrected `tests/test_layer1_learning_paths.py` so its JSON smoke test checks the two archived files at their actual legacy paths, while continuing to check the active curriculum schemas and RSL feedback schema at their canonical locations.
+3. Preserved the import smoke tests for the active learning modules. This distinguishes active reusable learning infrastructure from the archived Li Bai-specific curriculum data.
+
+### Validation boundary
+- This fixes the stale test expectation identified in CI; it does not reactivate the Li Bai curriculum or assert that its exemplar claims are currently source-validated.
+- A fresh full Actions run is required before claiming CI passes.
+- `master` remains untouched.
