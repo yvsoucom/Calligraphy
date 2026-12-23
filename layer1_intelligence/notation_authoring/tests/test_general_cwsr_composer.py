@@ -11,6 +11,8 @@ from jsonschema import Draft202012Validator
 from layer1_intelligence.notation_authoring.general_cwsr_composer import (
     AuthoringRequest,
     compose_score,
+    apply_human_stroke_plan,
+    save_score_instance,
     load_text_request,
     parse_text,
     retrieve_knowledge,
@@ -186,6 +188,46 @@ class GeneralComposerTests(unittest.TestCase):
         serialized = json.dumps(score, ensure_ascii=False).lower()
         self.assertNotIn("stroke_geometry", serialized)
         self.assertNotIn("trajectory_points", serialized)
+
+    def test_human_can_edit_and_persist_a_calligrapher_specific_stroke_variant(self):
+        request = AuthoringRequest(
+            text="甲", script_profile="kaishu", scenario="quiet_studio",
+            stroke_plans=synthetic_stroke_plans("甲"),
+        )
+        score, _ = compose_score(
+            request, allow_proposed=True,
+            knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+        )
+        taxonomy = __import__(
+            "layer2_notation.notation_system.validation.taxonomy_loader",
+            fromlist=["load_all_domain_taxonomies"],
+        ).load_all_domain_taxonomies()
+        stroke_type = next(
+            item["id"] for item in taxonomy["WORK"]["concepts"]
+            if "stroke" in item.get("scope", [])
+        )
+        character_id = score["work"]["pages"][0]["lines"][0]["characters"][0]["character_id"]
+        apply_human_stroke_plan(
+            score, character_id,
+            {
+                "plan_status": "complete",
+                "strokes": [
+                    {"stroke_index": 1, "stroke_type_concept_id": stroke_type, "rhythm": {}, "performance": {}},
+                    {"stroke_index": 2, "stroke_type_concept_id": stroke_type, "rhythm": {}, "performance": {}},
+                ],
+            },
+            author="human reviewer", calligrapher="Calligrapher A",
+            revision="2", rationale="Edited instance-specific stroke order.",
+        )
+        plan = score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]
+        self.assertEqual(2, len(plan["strokes"]))
+        self.assertEqual("human_edited", plan["authoring"]["origin"])
+        self.assertEqual("Calligrapher A", plan["authoring"]["calligrapher"])
+        with tempfile.TemporaryDirectory() as tmp:
+            saved = save_score_instance(score, Path(tmp) / "variant.json", allow_proposed=True)
+            self.assertTrue(saved.is_file())
+            persisted = json.loads(saved.read_text(encoding="utf-8"))
+            self.assertEqual(2, len(persisted["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"]))
 
     def test_instance_generation_fails_without_determinate_stroke_plans(self):
         request = AuthoringRequest(
