@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Human-Readable CWSR Score Presentation Audit — 2026-12-22
 
 ## Purpose
