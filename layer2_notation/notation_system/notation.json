@@ -524,9 +524,9 @@
   },
   "symbol_registry": {
     "path": "taxonomy/legacy/cwsr-symbol-registry-v0.4.0.json",
-    "version": "0.3.3",
-    "status": "PROVISIONAL",
-    "description": "Canonical semantic symbol IDs and glyphs for structure, rhythm, performance, and multi-scale composition."
+    "version": "0.4.0",
+    "status": "LEGACY_COMPATIBILITY",
+    "description": "Archived pre-v1.2.1 semantic symbol registry; current concepts own optional embedded glyphs."
   },
   "hierarchical_performance_sequence": {
     "name": "CWSR nested performance event sequence",
