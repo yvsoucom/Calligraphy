@@ -129,11 +129,6 @@ def apply_provisional_external_evidence(
                 "provenance_id": provenance_id,
                 "epistemic_status": "sourced",
                 "source": source["title"],
-                "description": (
-                    "Externally retrieved, claim-level reviewed evidence used provisionally "
-                    "for this score instance only. It has not been promoted to trusted Layer-1 "
-                    "knowledge and requires separate source/scope review for promotion."
-                ),
                 "retrieved_at": source.get("accessed_at") or claim["reviewed_at"],
                 "description": (
                     "Externally retrieved, claim-level reviewed evidence used provisionally "
