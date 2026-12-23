@@ -1443,3 +1443,12 @@ The new model manifest declares the schema, family profiles, Kaishu pilot and em
   - Han family profile status: `fe38b1ab3c7994595adf4b44b5dbe98b3a01ae2f`
   - Model manifest/registry and pilot updates are included in the preceding branch history.
 - `master` remains untouched.
+
+
+### Follow-up path correction and final verification
+- Corrected the schema-reference paths in `han/kaishu_pilot.json` and the component-model README so they resolve from their actual repository directories.
+- Pilot path correction commit: `d4b27954e304c8513fba1d2cfd0d5ef2e32cbd6c`.
+- README path correction commit: `d1e0aa2b594cb34b655421d76fa66e0cb5c80365`.
+- Re-fetched the schema, model manifest, family profiles, pilot, registry and dialogue log from `research/three-layer-agi`. All newly added/updated JSON files parsed successfully; the dialogue entry was present.
+- The push-triggered GitHub Actions run associated with the dialogue-log commit was observed as pending (run 1811, ID `51413208436`). No CI pass is claimed.
+- Final scope remains documentation and data-contract scaffolding only; `master` and existing production schemas/code remain unchanged.
