@@ -1151,3 +1151,75 @@ Before assigning final canonical IDs to the 100 candidates, classify each suppli
 
 #### Scope and status
 This record establishes the cross-script architecture and the interpretation of the 100 candidates. It does not yet validate or normalize each of the 100 entries, create component records, change script profiles, or migrate character scores. All follow-up work remains on `research/three-layer-agi`; `master` remains untouched unless separately requested.
+
+
+### 2026-12-24 — Evidence audit of the 100 candidate component labels
+
+**Record type:** Source-based component inventory audit and evidence-count discussion  
+**Branch:** `research/three-layer-agi`
+
+#### User request
+The user asked, for the supplied inventory of 100 component labels, how many can be supported by trustworthy evidence, which they are, and asked to save the discussion.
+
+#### Sources examined and scope
+
+1. **GF 0014—2009, 《现代常用字部件及部件名称规范》**
+   - Ministry of Education / State Language Commission standard for component analysis and explanation in education, dictionary compilation and related modern-character applications.
+   - The Ministry of Education's release states that it decomposes 3,500 modern commonly used Chinese characters, yielding 514 components grouped into 441 groups.
+   - Official announcement: `https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/tnull_45766.html`
+   - Official standard attachment page: `https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html`
+
+2. **GF 3001—1997, 《信息处理用 GB 13000.1 字符集汉字部件规范》**
+   - State Language Commission standard for the GB 13000.1 character set, primarily intended for Chinese information processing.
+   - It defines 560 basic components grouped into 393 groups, based on decomposition and analysis of the 20,902-character repertoire.
+   - It explicitly distinguishes basic components and their related forms; it also explains when positional shape changes are recognized with a corresponding component.
+   - Public standard copy: `https://www.unicode.org/irg/docs/n2740-GF3001-1997.pdf`
+
+3. **Li Xiaotong and Zhang Xiaoheng, 2013, “现代汉字的部件笔顺与部件序”**
+   - Academic comparison of the two standards. It transcribes the shared inventory (364 components), the GF 3001-only inventory (197), and the GF 0014-only inventory (150), and discusses differences in segmentation and variant handling.
+   - Source: `https://www.amcle.org/files/file/19-04-%E7%8E%B0%E4%BB%A3%E6%B1%89%E5%AD%97%E7%9A%84%E9%83%A8%E4%BB%B6%E7%AC%94%E9%A1%BA%E4%B8%8E%E9%83%A8%E4%BB%B6%E5%BA%8F/?csrfKey=c941b7c21d91da93ecc8d0d6207f48c0&do=download`
+
+#### Counting method and result
+
+- The user's supplied inventory contains **100 entries**.
+- Five entries repeat an already-listed glyph but add the annotation “component identity”; therefore the inventory contains **95 distinct literal glyph labels**.
+- Comparing those labels against the two standards' transcribed component inventories gives:
+  - **78 distinct labels** present in the GF 0014—2009 514-component inventory.
+  - **3 additional distinct labels** present in GF 3001—1997 but not in the GF 0014 inventory: **貝、走、門**.
+  - **81 of 95 distinct labels** therefore have direct component-inventory support in at least one of the two standards.
+  - At the original 100-row level, 86 rows refer to one of those supported labels because five rows are repeated identity annotations.
+- This is a literal form/inventory match count, not a count of 81 distinct underlying component identities. Some supported forms are grouped as related forms or positional variants in the standards. Identity deduplication must use the source's group/variant relationships and orthographic scope, not simple string matching.
+- The count is an initial source-transcription audit. Before production acceptance, preserve exact standard table identifiers, group numbers, entry labels and variant notes in per-record provenance, and independently verify any OCR/transcription-sensitive glyphs against the official PDF.
+
+#### The 81 supported labels, in the user's original order with duplicate annotations collapsed
+
+**GF 0014—2009 inventory (78 labels):**
+
+三、丨、丶、丿、人、亻、刀、刂、力、十、又、口、囗、土、士、大、女、子、宀、小、山、川、工、广、弓、彳、心、忄、手、扌、攴、攵、文、方、日、月、木、欠、止、水、氵、火、灬、牛、犬、王、田、目、石、示、礻、禾、竹、米、糸、羊、耳、肉、舟、艹、虫、衣、衤、言、讠、车、辶、酉、金、钅、长、阝、雨、革、食、马、鱼、鸟。
+
+**Additional GF 3001—1997 labels (3):**
+
+貝、走、門。
+
+#### The 14 labels not found as exact component entries in either of these two inventories
+
+⺗、⺩、⺮、⻊、乀、亅、古、林、牜、足、頁、風、魚、龍。
+
+Important interpretation:
+- “Not found in these two inventories” does **not** mean “not a real component” or “cannot have trustworthy evidence.” It means this audit has not established direct membership in either of these two particular component lists.
+- Some entries may be CJK radical glyphs or alternate radical forms (⺗、⺩、⺮、⻊), stroke symbols (乀、亅), compound components rather than basic components (for example 古、林), or script-/tradition-/orthography-specific forms (for example 魚、龍、頁、風). They need a different evidence route and explicit classification; do not silently promote them as basic component identities.
+- “古” occurs as an example character in the GF 3001 table's examples for 口, and “林” occurs as an example for 木; these example occurrences do not establish that 古 or 林 is itself an entry in that basic-component inventory. “足” likewise occurs as an example under 止, not as a separate entry there. Avoid false-positive matching against example-character columns or unrelated page text.
+- “貝” is listed as a related form in the GF 3001 table's group for 贝; it should be represented with that source relationship rather than automatically treated as an unrelated identity.
+- “走” and “門” occur as component entries in GF 3001. Their presence in that wider repertoire does not imply they are included in the modern common-character GF 0014 list.
+
+#### Evidence policy and next steps
+
+1. Use GF 0014 as direct evidence for the modern commonly used character-component scope it defines, and GF 3001 for its GB 13000.1 repertoire and information-processing scope. Neither standard alone is a universal component ontology for every historical script, calligraphic tradition or individual exemplar.
+2. Do not treat GF 0023—2020 stroke-order records or Unihan radical assignments as equivalent to a complete component inventory. They can support other claim types, but their scope differs.
+3. For the 14 unmatched labels, investigate appropriate additional sources, including Unicode CJK Radical data, the Ministry of Education Dictionary of Chinese Character Variants, CHISE/IDS decomposition data, and script-/period-specific primary exemplars. Distinguish direct normative evidence, research-database corroboration, and exemplar-specific visual evidence.
+4. Keep component identity, written form/allograph, positional variant, orthographic mapping, compound component, and character-specific occurrence as separate data concepts.
+5. Preserve the original 100 user-supplied entries and their order as source input. Do not delete or merge candidates merely because they are absent from these two standards.
+6. Do not create or promote final canonical records until the 81 supported forms are mapped to source groups/variant relations and the 14 unmatched labels receive a documented disposition.
+
+#### Scope and status
+This entry records the source-based initial count and the evidence boundary. It does not create the 100 component records, alter `components.json`, migrate score instances, or change the composer/schema. All work remains on `research/three-layer-agi`; `master` remains untouched.
