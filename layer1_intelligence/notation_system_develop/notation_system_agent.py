@@ -192,6 +192,9 @@ class NotationSystemAgent:
                 "evidence": [to_dict(x) for x in report.evidence],
                 "synthesis": report.synthesis,
                 "claims": [to_dict(x) for x in report.claims],
+                "selected_provider": report.selected_provider,
+                "research_fallback_status": report.research_fallback_status,
+                "limitations": list(report.limitations),
             }
             result.limitations.extend(report.limitations)
             if plan.task == "notation":
