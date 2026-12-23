@@ -1,7 +1,7 @@
 {
   "schema_id": "cwsr.calligraphy_score",
   "schema_version": "1.2.1",
-  "score_id": "cwsr-authored-work-kaishu-source_transcription-v1-2-1",
+  "score_id": "cwsr-libai-jingyesi-kaishu-v1-2-1",
   "score_version": "1.2.1-draft",
   "taxonomy_versions": {
     "taxonomy_manifest_version": "1.0.0-draft",
