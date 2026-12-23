@@ -1645,3 +1645,26 @@ The user observed that Japanese and Korean both use Chinese characters and asked
 - No stroke identity was invented to preserve a nonzero count. No shared Chinese registry was changed.
 - No tests or expert review are claimed. `master` remains untouched.
 
+## 2026-12-24 — Evidence review of Japanese stroke crosswalks and Korean Hangul Jamo examples
+
+**Record type:** Source-qualified cross-script taxonomy review  
+**Branch:** `research/three-layer-agi`
+
+### Japanese review
+- Reviewed the Japanese Ministry of Education's `小学校学習指導要領（平成29年告示）解説 国語編`, especially the elementary writing guidance (PDF p. 59) and the brush-pressure discussion (PDF p. 96).
+- The source lists 点, 横画, 縦画, 左払い, 右払い, 折れ, 曲がり and そり as 点画 categories, and explicitly says instruction also covers lines composing Kana.
+- The same source distinguishes stroke category from the writing process 始筆・送筆・終筆, identifies terminal forms とめ・はね・はらい, and discusses pressure/brush-tip movement differences across stroke categories.
+- Therefore, the eight labels remain Japanese curriculum terminology, not proof of eight unique Japanese stroke identities. The five candidate links to KAI.STROKE.* remain provisional conceptual correspondences, not accepted identity equivalences.
+- 折れ, 曲がり and そり must remain distinct localized categories until Japanese Kanji/Kana exemplars and the shared-Han definitions are compared. No new Japanese-only canonical ID is justified by the curriculum source alone.
+
+### Korean Hangul evidence review
+- Added the 2024 Human Resources Development Service of Korea (한국산업인력공단) `EPS-TOPIK NEW 한국어 표준교재 1` as a source. Its consonant table (printed p. 30) gives Jamo-specific stroke counts and numbered order/direction diagrams; the vowel table (printed p. 31) gives ordered horizontal/vertical construction.
+- Recorded sourced examples: ㄱ 1 stroke, ㄴ 1, ㄷ 2, ㄹ 3, ㅁ 3, ㅂ 4, ㅅ 2, ㅇ 1, ㅈ 2 and ㅎ 3. For vowels, the text explicitly gives ㅣ = vertical; ㅏ = vertical then horizontal; ㅑ = vertical then upper/lower horizontals; ㅓ = horizontal then vertical; ㅡ = horizontal.
+- This supports attaching segmentation/order to individual Jamo exemplars. Horizontal and vertical remain generic geometry descriptors, not Korean-only canonical identities. Exact consonant paths are not transcribed from the count alone.
+
+### Result and boundaries
+- Japanese registry: retained zero Japanese-only canonical stroke IDs; strengthened the MEXT evidence locator and made every Han crosswalk explicitly provisional.
+- Korean registry: retained zero Korean-only primitive stroke IDs; added source-attested Jamo examples and an HRD Korea reference.
+- No Chinese stroke/component registry was changed. No historical Hangul, artist-specific brush execution or Japanese historical allograph claim is made. No expert review or runtime test is claimed. `master` remains untouched.
+- The evidence supports per-script/per-grapheme or per-Jamo occurrence records, while avoiding duplicate language-level stroke identities.
+
