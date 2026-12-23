@@ -28,7 +28,7 @@ OUTPUT = (
 def build_request() -> AuthoringRequest:
     """Return the explicit source and transcription request; no historical performance is inferred."""
     text = (
-        "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒\\n"
+        "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒\n"
         "太子少保顏君廟碑銘并序"
     )
     return AuthoringRequest(
