@@ -229,3 +229,16 @@ The user approved the recommended implementation: classify punctuation before ch
 - Targeted tests and the latest full GitHub Actions workflow must be checked before claiming regression success.
 - No punctuation stroke geometry or visual placement is invented here.
 - `master` remains untouched.
+
+
+### Validation update — 2026-12-23
+- Latest workflow run for implementation commit `dfd092ce9ba4b1f1182ad54f96c42da246f98799`: run **1555**, ID `51310175482`.
+- CWSR v1.2.1 schema and semantic conformance step: **passed**.
+- All tests in `test_recursive_general_cwsr_composer.py`, including mixed-text preservation, punctuation stroke-plan rejection, and unsupported-symbol rejection: **passed**.
+- Full unittest suite: **failed**, 195 tests, 1 failure, 7 errors, 2 skipped.
+- The remaining failures are outside this punctuation change:
+  - Six setup errors in `tests/test_hierarchical_knowledge_analysis.py`: its arbitrary 甲–酉 input does not supply determinate stroke plans, and the general composer correctly enforces the existing character stroke-plan gate.
+  - One failure in `tests/test_taxonomy_mapping_agent.py::test_missing_audit_stage_blocks_acceptance`: expected audit status `incomplete`, received `failed`.
+- These are consistent with the previously observed CI blockers; this punctuation change did not weaken the composer gate or alter taxonomy audit logic.
+- Workflow: https://github.com/yvsoucom/Calligraphy/actions/runs/51310175482
+- The punctuation-specific regression tests pass, but the branch-wide CI is **not green**. `master` remains untouched.
