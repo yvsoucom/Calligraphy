@@ -15,9 +15,9 @@
     "note": "A named exemplar selection is not itself evidence for any component identity, decomposition, stroke order or brush execution. Each annotated claim must cite the exact witness and locator."
   },
   "record_model": {
-    "identity_schema": "../schemas/component-records.schema.json#/$defs/identity",
-    "form_schema": "../schemas/component-records.schema.json#/$defs/form",
-    "occurrence_schema": "../schemas/component-records.schema.json#/$defs/occurrence"
+    "identity_schema": "../../../schemas/component-records.schema.json#/$defs/identity_schema",
+    "form_schema": "../../../schemas/component-records.schema.json#/$defs/form_schema",
+    "occurrence_schema": "../../../schemas/component-records.schema.json#/$defs/occurrence_schema"
   },
   "catalogue_status": "empty_registry_scaffold_created_source_annotation_pending",
   "acceptance_gates": [
