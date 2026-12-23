@@ -183,6 +183,7 @@ class NotationSystemAgent:
             report = NotationResearchAgent(
                 providers, self.reader, store=store, synthesizer=synthesizer,
                 claim_review_queue=review_queue, claim_review_agent=claim_reviewer,
+                fallback_on_empty=True,
             ).run(request.instruction, read_limit=max(1, min(request.read_limit, 20)))
             result.research = {
                 "question": report.question,
