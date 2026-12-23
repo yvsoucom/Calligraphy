@@ -399,7 +399,7 @@ class GeneralComposerTests(unittest.TestCase):
         self.assertEqual(character["stroke_plan"]["detail_level"], "primary_feature")
         self.assertEqual(
             character["stroke_plan"]["authoring"]["origin"],
-            "external_source_derived_provisional",
+            "source_derived",
         )
 
 
