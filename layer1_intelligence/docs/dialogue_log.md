@@ -1691,3 +1691,31 @@ The current active implementation exposes `AuthoringRequest` and `load_text_requ
 ### Implementation boundary
 This entry records the agreed design direction only. No composer code, test files, request fixtures, score instances or schemas were changed in this step. Implementation and validation remain separate work. Keep changes on `research/three-layer-agi`; leave `master` untouched.
 
+## 2026-12-24 — Clarify the composer as a prose-in, general-purpose function
+
+**Record type:** Correction and clarification of the public composer API  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+
+The user corrected the previous wording: the composer is a function called by other programs or users with paragraphs of ordinary text. Those paragraphs naturally describe the requested work and may mention its script, style, scenario, performance, constraints and other requirements. The composer must not require structured headers or an explicit scenario field.
+
+### Final interface decision
+
+1. **One public argument:** The public composer is a function conceptually equivalent to `compose(text: str)`. Its only required argument is a plain-text string, which may contain one paragraph or multiple paragraphs.
+2. **Natural prose, not a mini-language:** The text is not required to follow a fixed header layout, key-value syntax, JSON structure, tagged template or mandatory field order. Users may describe the intended calligraphy request naturally.
+3. **All request dimensions are expressed in prose:** Work/content, script, style, scenario, desired detail, performance/rhythm instructions and constraints may be stated wherever natural in the text. None is exposed as a separate required function parameter.
+4. **Scenario is not a required field:** The composer may infer the scenario or authoring mode from the described intent as part of interpretation. It must not reject an otherwise meaningful request merely because there is no literal `scenario:` header. If the text genuinely leaves an essential choice unresolved, the composer should report the ambiguity or ask for clarification rather than silently inventing an answer.
+5. **Internal structure is private:** Parsing may produce an internal normalized request/model (including an `AuthoringRequest`-like object), but callers never need to construct or know that structure. Internal structured representation does not justify imposing structured input syntax on users.
+6. **Direct and file-based calls are identical:** A user interface can pass typed/pasted text directly. A CLI or test may read a text file and pass its contents to the same function. File reading is caller/adapter responsibility; it must not create a second composition API or parsing path.
+7. **Unified tests:** A unified test may iterate over three separate prose request files representing different authoring scenarios. For each file, it reads the complete text and calls the same `compose(text)` function. Also test direct in-memory prose input. No test supplies a separate scenario argument or requires structured headers.
+8. **Generic composition and validation:** Each call produces one composition result/score and its associated report. Tests check general CWSR hierarchy, WORK/RHYTHM/PERFORMANCE content, evidence/provenance, uncertainty and schema/semantic validity. They must not encode Li Bai-specific composer behavior or equate successful generation with source verification.
+
+### Correction to the previous entry
+
+The earlier phrase “the parser may identify scenario intent” should not be read as requiring scenario extraction into a mandatory field or as requiring the user to label a scenario explicitly. The user supplies prose; interpretation is the composer's responsibility. The earlier reference to three scenario text files remains a test arrangement only, not a public input format.
+
+### Implementation boundary
+
+This entry clarifies the intended public contract. It does not claim that the composer code or tests have been refactored. Implementation should be reviewed against this corrected contract before changes are made. `master` remains untouched.
+
