@@ -37,7 +37,7 @@ def synthetic_stroke_plans(text: str) -> dict[str, dict]:
                 "stroke_type_concept_id": stroke_type, "rhythm": {}, "performance": {},
             }],
         }
-        for glyph in dict.fromkeys(ch for ch in text if not ch.isspace())
+        for glyph in dict.fromkeys(ch for ch in text if not ch.isspace() and ch not in "，。！？；：、,.!?;:")
     }
 
 
