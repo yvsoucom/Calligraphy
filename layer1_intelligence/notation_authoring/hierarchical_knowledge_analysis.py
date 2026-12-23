@@ -42,6 +42,9 @@ def _canonical_contracts(
             field for field in character_schema.get("required", [])
             if field != "stroke_plan"
         ]
+        # Draft analysis may inspect an incomplete/partial candidate plan, but
+        # that carrier is not a validated notation instance until final gating.
+        character_schema.get("properties", {}).pop("stroke_plan", None)
     Draft202012Validator(schema).validate(score)
     manifest = load_taxonomy_manifest()
     taxonomies = load_all_domain_taxonomies()
