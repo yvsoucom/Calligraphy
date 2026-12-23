@@ -75,7 +75,7 @@
       "status": "candidate_pending_jamo_exemplar_and_practitioner_review"
     },
     {
-      "id": "KOR.HANGUL.STROKE.OWNSASEON",
+      "id": "KOR.HANGUL.STROKE.OREUNSASEON",
       "name_ko": "오른쪽 사선획",
       "name_en": "right-diagonal",
       "definition": "A diagonal stroke slanting toward the lower-right or upper-right according to the specific Jamo form; direction must be recorded per occurrence.",
