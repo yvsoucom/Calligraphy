@@ -39,6 +39,17 @@ class TestCWSRDomainTaxonomies(unittest.TestCase):
                 self.assertNotIn("aliases",c)
                 if "symbol" in c: self.assertTrue(c["symbol"].get("glyph"))
 
+    def test_symbol_field_is_optional_and_coverage_is_evidence_bounded(self):
+        schema=json.loads((SCHEMA_DIR/"cwsr-domain-taxonomy.schema.json").read_text(encoding="utf-8"))
+        concept=schema["$defs"]["concept"]
+        self.assertIn("symbol",concept["properties"])
+        self.assertNotIn("symbol",concept["required"])
+        self.assertEqual(concept["properties"]["symbol"]["type"],"object")
+        concepts=[c for data in load_all_domain_taxonomies().values() for c in data["concepts"]]
+        symbols=[c["symbol"]["glyph"] for c in concepts if c.get("symbol")]
+        self.assertGreaterEqual(len(symbols),43)
+        self.assertEqual(len(symbols),len(set(symbols)))
+
     def test_five_scripts_are_work_profiles(self):
         m=json.loads((TAXONOMY_ROOT/"work"/"manifest.json").read_text(encoding="utf-8"))
         self.assertEqual(set(m["script_profiles"]["profile_files"]),{"kaishu","xingshu","caoshu","lishu","zhuanshu"})
