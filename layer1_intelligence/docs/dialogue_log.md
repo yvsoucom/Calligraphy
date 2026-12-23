@@ -4737,3 +4737,48 @@ The complete unittest suite then ran 197 tests and exposed two stale assertions 
 
 The corrected commit bc6577a1a328110ab1d0e5f2803f20c2d053e59e completed GitHub Actions run 51217051236 successfully. All workflow steps passed, including CWSR schema/semantic conformance, three-file composer generation, both PDF renders, JSON/PDF artifact upload, and the complete unittest suite (197 tests; success, with 2 skips). The generated score JSON files and PDFs are retained in artifact cwsr-human-score-pdfs (artifact ID 17614660822; expires 2027-03-23). The two stale work-ID assertions were corrected to work-authored-work. No production composer code was changed by this test repair. master remains untouched.
 
+
+
+## 2026-12-23 — Make Hierarchical Knowledge Analysis Schema- and Taxonomy-Driven
+
+**Record type:** Authoring architecture decision and implementation review  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+
+The user questioned whether `hierarchical_knowledge_analysis.py` should validate and guide analysis from the active CWSR v1.2.1 schema and the manifest-loaded taxonomy, rather than maintaining separately defined constants. The user requested that this discussion be saved.
+
+### Review findings
+
+The current `layer1_intelligence/notation_authoring/hierarchical_knowledge_analysis.py` still defines its own:
+- `DOMAINS = ("WORK", "RHYTHM", "PERFORMANCE")`;
+- `DOMAIN_GUIDANCE` text for the three domains; and
+- `GLOBAL_KNOWLEDGE_FILES` filename list.
+
+These are parallel, manually maintained definitions. The current CWSR v1.2.1 score schema already declares the canonical score structure, schema version, taxonomy-version pins, and the WORK/RHYTHM/PERFORMANCE data locations. The taxonomy manifest declares the domain manifests and shared scope resource; each domain manifest declares its complete concept-file set. The existing taxonomy loader is the authoritative mechanism for loading and validating complete domain taxonomies.
+
+### Architecture decision
+
+Refactor hierarchical knowledge analysis to be **contract-driven, not constant-driven**:
+
+1. Resolve and verify the active CWSR v1.2.1 schema from the repository's canonical schema location. Validate the incoming score against that schema before creating analysis tasks. Do not duplicate schema structure or version rules in the analysis module.
+2. Read the taxonomy manifest and load all declared domains through the existing taxonomy loader. Do not hard-code the domain tuple, taxonomy filenames, concept IDs, or concept counts in the analysis module.
+3. Derive the available semantic domains and concept vocabulary from the successfully loaded taxonomy. Domain-specific guidance should be metadata owned by the taxonomy/notation-system contract where appropriate, or be generated from canonical domain definitions; it must not become a second, divergent hard-coded taxonomy.
+4. Resolve each annotation, relation, and stroke-type concept ID against the loaded taxonomy for its declared domain. Report unknown IDs, wrong-domain IDs, unavailable taxonomy partitions, and version mismatches as explicit validation/evidence findings. Never silently accept or invent a concept.
+5. Derive analysis scopes and permissible node structure from the v1.2.1 schema and the shared taxonomy scope axis. Preserve the current recursive hierarchy (whole work → page → line → character → optional stroke), but avoid treating a separately maintained scope list as authoritative.
+6. Keep evidence retrieval distinct from taxonomy validation. Source catalogues and knowledge records are candidate evidence, not taxonomy concepts and not verified claims. Remove the hard-coded global source-file list in favor of manifest/catalogue-driven discovery or a clearly configured knowledge-source index with provenance.
+7. Keep the conservative epistemic policy: a schema-valid score or taxonomy-valid concept reference does not prove historical or calligraphic correctness. Source authority, applicability, provenance, and uncertainty still require explicit assessment.
+
+### Implementation and test implications
+
+The current implementation has been reviewed and the above direction is approved as the target design. This entry records the decision; it does **not** claim that `hierarchical_knowledge_analysis.py` has already been refactored or that tests/CI have run for this change.
+
+The refactor should add tests proving that:
+- changing a manifest-declared domain/concept set changes what the analysis module recognizes without editing its Python source;
+- unknown and cross-domain concept IDs are reported;
+- invalid v1.2.1 score structure is rejected before task generation;
+- scopes and optional stroke tasks follow the schema/shared scope contract;
+- incomplete or invalid taxonomy loading fails explicitly rather than falling back to locally defined constants; and
+- no hard-coded domain list, taxonomy concept IDs, taxonomy file list, or global knowledge filename list remains in the analysis module.
+
+The earlier 197-passed / 2-skipped CI result applies to the preceding composer and test changes only; it is not validation of this planned refactor. All subsequent implementation remains on `research/three-layer-agi`; `master` is to remain untouched.
