@@ -119,6 +119,39 @@ def _validate_internal_sequences(components: list[dict[str, Any]],
     return result
 
 
+def _exception_component_match(rule: dict[str, Any], components: list[dict[str, Any]]) -> tuple[bool, str]:
+    """Require an exception to identify the component structure it applies to.
+
+    A script/form match alone is insufficient: an enclosure/center-first or other
+    exceptional ordering rule is character-structure-specific. Supported selectors
+    are exact component IDs, component count, positions, roles and component names.
+    All supplied selectors must match. An empty/missing selector fails closed.
+    """
+    selector = rule.get("applies_when")
+    if not isinstance(selector, dict) or not selector:
+        return False, "exception has no character-component applicability selector"
+    ids = {str(item.get("component_id")) for item in components}
+    positions = {str(item.get("position")) for item in components if item.get("position") is not None}
+    roles = {str(item.get("role")) for item in components if item.get("role") is not None}
+    names = {str(item.get("name") or item.get("component_name") or item.get("glyph"))
+             for item in components
+             if item.get("name") or item.get("component_name") or item.get("glyph")}
+    if "component_count" in selector and selector["component_count"] != len(components):
+        return False, "exception component_count does not match this character"
+    if "component_ids" in selector and not set(map(str, selector["component_ids"])).issubset(ids):
+        return False, "exception component_ids do not match this character"
+    if "positions" in selector and not set(map(str, selector["positions"])).issubset(positions):
+        return False, "exception positions do not match this character"
+    if "roles" in selector and not set(map(str, selector["roles"])).issubset(roles):
+        return False, "exception roles do not match this character"
+    if "component_names" in selector and not set(map(str, selector["component_names"])).issubset(names):
+        return False, "exception component_names do not match this character"
+    supported = {"component_count", "component_ids", "positions", "roles", "component_names"}
+    if not (set(selector) & supported):
+        return False, "exception selector contains no supported structural condition"
+    return True, "exception component structure matches"
+
+
 def build_precedence_graph(components: list[dict[str, Any]], evidence: list[dict[str, Any]], *,
                            script_profile: str, character_form: str,
                            jurisdiction: str | None = None, max_orders: int = 256) -> dict[str, Any]:
@@ -146,6 +179,18 @@ def build_precedence_graph(components: list[dict[str, Any]], evidence: list[dict
             applicable[item["evidence_id"]] = item
         else:
             rejected.append({"evidence_id": item.get("evidence_id"), "reasons": reasons})
+
+    # Exceptional rules are not globally applicable merely because their source
+    # matches script/form/jurisdiction. They must match this character's actual
+    # component structure before they can add precedence or override a general rule.
+    rejected_exceptions: list[dict[str, Any]] = []
+    for evidence_id, source in list(applicable.items()):
+        if source.get("claim_type") != "exception_rule":
+            continue
+        matches, reason = _exception_component_match(source, components)
+        if not matches:
+            applicable.pop(evidence_id)
+            rejected_exceptions.append({"evidence_id": evidence_id, "reason": reason})
 
     decomposition_refs = [ref for item in components
                           for ref in item.get("decomposition_evidence_refs", [])]
@@ -223,6 +268,7 @@ def build_precedence_graph(components: list[dict[str, Any]], evidence: list[dict
         "orders_truncated": truncated, "resolution_status": status,
         "internal_sequences": internal_sequences,
         "applicable_evidence_ids": sorted(applicable), "rejected_evidence": rejected,
+        "rejected_exceptions": rejected_exceptions,
         "overridden_general_rule_ids": sorted(overridden),
         "errors": sorted(set(errors)),
         "audit": {"status": "pending", "reviewer": None, "decision": None, "notes": ""},
