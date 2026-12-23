@@ -29,3 +29,53 @@ The general composer must remain independent of Li Bai-specific logic. The user 
 
 ### Scope and status
 This record establishes the intended architecture and test policy. It does not claim that a new Li Bai score instance has been generated, that any existing Li Bai reference has been revalidated, or that CI currently passes. Code/test changes and a fresh Actions run are separate follow-up work. `master` remains untouched.
+
+
+## 2026-12-23 — Evidence-backed component-part sequence rules and resolver update
+
+**Record type:** General calligraphy composition rule refinement and implementation; CI validation pending  
+**Branch:** `research/three-layer-agi`
+
+### User request and prior rule recovered
+The user asked to revisit the previously proposed component-part sequencing rules, update the resolver code and tests, and save this discussion. The recovered proposal was:
+- Establish the character's actual component decomposition and spatial positions from applicable trusted evidence before applying ordering rules.
+- For a four-component quadrant layout, label upper-left = 1, lower-left = 2, upper-right = 3, lower-right = 4.
+- Apply left-to-right and top-to-bottom as precedence constraints:
+  - 1 precedes 2 (left column, top to bottom).
+  - 3 precedes 4 (right column, top to bottom).
+  - 1 precedes 3 (upper row, left to right).
+  - 2 precedes 4 (lower row, left to right).
+- These constraints do not determine a unique total order. Both 1-2-3-4 and 1-3-2-4 satisfy them. Preserve the partial-order graph and ambiguity; do not select one arbitrarily.
+- Preserve each component's internal stroke sequence only when independently supported by applicable stroke-order evidence.
+- Treat enclosure/closure, center-first, spanning-stroke and other character-specific rules as explicit exceptions supported by applicable evidence; do not silently force generic spatial rules over them.
+- Keep decomposition evidence separate from internal stroke-order evidence and cross-component ordering evidence. A source proving one claim does not automatically prove another.
+- Evidence applicability must match target script, character form and jurisdiction; historical/calligrapher-specific claims also need their own scope review before active use.
+- Derived results remain `rule_derived`, with derivation/audit trail; an agent review and explicit acceptance gate are required before composer use. A derived candidate is never relabelled `source_verified`.
+
+### Code review findings
+The existing resolver already implemented the four quadrant edges and topological enumeration, but did not preserve component-internal sequences as a separate evidence-checked result. It also treated a sourced exception as another edge only, so an exception intended to supersede a general rule could create a cycle without a way to state the exact rule it overrides. Two-/three-part positional defaults were deliberately not inferred because the broader source research gate has not been cleared.
+
+### Changes committed
+1. Updated `layer1_intelligence/notation_authoring/compositional_resolver.py`:
+   - Versioned the resolver result as `evidence_aware_compositional_resolver_v2`.
+   - Added a distinct per-component internal sequence record. If supplied, the stroke sequence must be non-empty, have unique non-empty stroke IDs, cite evidence, and every cited record must be applicable and have claim type `internal_stroke_order`. Missing/wrong evidence produces errors; no internal sequence is invented.
+   - Kept decomposition, internal stroke order and cross-component order as separate evidence claim types.
+   - Added explicit exception override semantics: an applicable `exception_rule` may name exact `overrides_rule_ids`; only those general edges are suppressed. An exception without an explicit override remains additive, so a genuine conflict/cycle stays visible rather than being silently resolved.
+   - Kept four-quadrant ordering as four pairwise constraints and retained topological enumeration/ambiguity.
+   - Explicitly leaves two-/three-part layouts unordered unless applicable evidence supplies precedence edges.
+   - Retained independent audit and explicit acceptance gates.
+2. Expanded `layer1_intelligence/notation_authoring/tests/test_compositional_resolver.py`:
+   - Verifies both valid quadrant orders remain possible.
+   - Verifies a sourced extra relation can resolve the partial order.
+   - Verifies a two-part left/right layout receives no unsupported default sequence.
+   - Verifies a sourced exception suppresses only the named general rule and can resolve the resulting graph.
+   - Verifies an exception without override remains a visible cycle/conflict.
+   - Verifies internal stroke sequences require their own evidence and reject wrong claim types.
+   - Retains applicability, cycle, audit/acceptance, unknown-component and poem-independence tests.
+
+### Validation boundary and next gate
+- The edits are committed on `research/three-layer-agi`; GitHub Actions is expected to run against the latest commit. Do not claim tests pass until the latest full workflow reports success.
+- The last observed Actions run before these code changes was run 1543 (ID `51297057169`): CWSR v1.2.1 schema/semantic conformance passed, but the complete unittest suite failed. This is not evidence that the current resolver changes pass or fail; the new commits require their own run and diagnosis.
+- No external expansion of two-part, three-part, adjacency or other layout rules was undertaken. The earlier CI-pass gate for that broader research remains in force.
+- No Li Bai-specific logic or assumptions were added. The resolver remains glyph-/poem-independent; a poem may be ordinary input to the general composer, but does not supply stroke-order evidence.
+- No canonical character sequence, score instance or SVG was generated in this code-update task. `master` remains untouched.
