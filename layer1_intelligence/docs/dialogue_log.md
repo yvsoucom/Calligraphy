@@ -595,3 +595,47 @@ To satisfy mandatory per-character sequences including machine guesses, the narr
 
 ### Validation boundary
 This is an inspection/design finding only. No schema, composer, validator, tests or CI were changed or run. `master` remains untouched.
+
+
+## 2026-12-23 — HanziStroke as an additional fallback and hierarchy-level notes in CWSR v1.2.1
+
+**Record type:** External reference assessment and schema reuse decision  
+**Branch:** `research/three-layer-agi`
+
+### User suggestion
+The user suggested https://www.hanzistroke.com/ as another potentially useful source for character stroke-order sequences and asked whether CWSR v1.2.1 should be patched to add a note field at each level.
+
+### HanziStroke assessment
+The site's public About page describes character lookup, stroke-order animations, writing practice and printable resources. It states that its character animations use Hanzi Writer and its stroke data. This makes HanziStroke a potentially useful discovery and fallback reference for a character-level working sequence, but not an independent authority or proof of calligrapher-specific brush execution.
+
+Operational rules:
+1. Add HanziStroke to the external fallback source pool alongside StrokeOrder.com, after trusted local Layer-1 knowledge and applicable local methods.
+2. Use it as a candidate source, not as an automatically trusted standard. Preserve the exact character-page URL, retrieval date, target glyph, script/form applicability, and the relevant animation/diagram locator where available.
+3. Where practical, identify the underlying data source (the site says its animations use Hanzi Writer stroke data) and distinguish the platform displaying the data from the origin of the underlying stroke data. Do not count two sites displaying the same underlying dataset as independent corroboration.
+4. Preserve uncertainty, conflicts and form mismatch at the character level. Do not silently promote a retrieved sequence into trusted Layer-1 knowledge.
+5. Respect the site's current Terms. They prohibit scraping, crawling, copying, bulk downloading and systematic extraction, and limit the content license to personal, non-commercial learning; they also restrict republishing substantial collections or creating competing datasets/services without written permission. Therefore do not automate bulk harvesting or redistribute HanziStroke content/derived collections in the repository or a commercial product without written permission or a separately verified license. A source URL is not a reuse license.
+
+### CWSR v1.2.1 hierarchy-level note-field inspection
+Inspection of the active `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json` on this branch confirms that the schema already provides a common optional `information` object referencing `scopeInformation` at every relevant hierarchy level:
+- work
+- page
+- line
+- character
+- stroke
+
+The shared `scopeInformation` definition already supports `notes`, `description`, `epistemic_status`, `source_refs`, `provenance_refs`, and structured `attributes`. In addition, several domain-specific structures (such as rhythm/performance annotations) already have their own `notes` properties.
+
+### Recommendation / decision recorded
+Do **not** add a second, direct `note` or `notes` property to each hierarchy object in v1.2.1. That would duplicate the existing `information.notes` mechanism and create two competing places for the same information. Use:
+- `work.information.notes`
+- `page.information.notes`
+- `line.information.notes`
+- `character.information.notes`
+- `stroke.information.notes`
+
+Use the corresponding `information.attributes` for structured fields when needed, and use the appropriate scope's `source_refs` / `provenance_refs` for traceability. Character-level uncertainty about a working sequence belongs in `character.information.notes` and/or `character.information.attributes`, not only in a score-wide note.
+
+This reuse requires no schema-version change and preserves the user's earlier preference to keep CWSR v1.2.1 active. It does not solve the separate authoring-origin incompatibility for machine-guessed plans: v1.2.1 still permits only `source_derived`, `human_authored`, or `human_edited` as `stroke_plan.authoring.origin`. Do not mislabel a machine guess to satisfy that enum; keep that implementation blocker explicit pending a separate decision.
+
+### Validation boundary
+This is a source assessment and schema inspection/design record. No schema, composer, validator, tests or CI were changed or run in this entry. `master` remains untouched.
