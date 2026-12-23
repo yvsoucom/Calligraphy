@@ -5327,3 +5327,49 @@ The regenerated PDF from workflow run `51266569745` was inspected again after th
 The full unittest suite then exposed stale tests that still loaded the deleted `performance_scenarios/*.json` fixtures. Those fixtures are intentionally removed, so the obsolete `tests/test_cwsr_performance_scenarios.py` test module was deleted as part of the directory cleanup. The hierarchical analysis test was also corrected: when optional stroke-analysis tasks are requested, it now expects a task for every stroke present in all character plans, not only the first character. This reflects the current per-character stroke-plan contract.
 
 The full suite must be rerun after these test updates. The previous run passed schema/composer tests, score generation, all PDF compilation steps and artifact uploads, but the complete suite failed on the now-removed fixtures and the stale stroke-task count assertion.
+
+
+### Taxonomy-mapping recommendation, source-trust ranking and multi-stage audit — 2026-12-23
+
+**Record type:** Approved development direction; implementation and integration regression tests are the next task
+**Branch:** `research/three-layer-agi`
+
+The user directed that the next development task be the taxonomy-mapping recommendation and review stage, followed by integration regression tests. The composer may select a notation instance using an explicit ranking of applicable evidence from higher-trust to lower-trust sources. The user also asked whether knowledge enhancement should be reviewed/audited through multiple steps; the agreed direction is yes.
+
+#### Instance-selection rule
+
+The composer should select the strongest applicable knowledge/evidence available for the requested work and scope. Source ranking is claim-specific and domain-specific, not a universal source reputation score. A source can rank highly for object identity or transcription while being weak or irrelevant for brush execution, rhythm, historical practice, or character-specific stroke order. The selection record must preserve source identity, exact evidence locations, authority scope, independence group, verification state, license/rights metadata, and the reason for selection. Lower-ranked sources remain available as corroboration or counter-evidence; ranking must not erase disagreement.
+
+A high-trust source is not automatically proof of every claim. Source trust and claim support are separate assessments. The ranking may prioritize which evidence is examined first, but acceptance still requires that the cited passage directly supports the bounded claim within its scope.
+
+#### Multi-stage recommendation and audit workflow
+
+1. **Evidence discovery and ranking:** retrieve Layer-1 accepted knowledge first; when coverage is insufficient, discover external sources. Rank evidence by verified identity, source category/authority within the claim's subject, directness, provenance completeness, independence/corroboration, currency where relevant, applicability to script/style/period/scope, and rights status. Keep unknown and unverified sources visible but lower-ranked.
+2. **Taxonomy candidate retrieval:** retrieve only canonical CWSR concepts matching the finding's domain and exact scope. Lexical similarity is a retrieval hint, not a semantic decision.
+3. **Semantic mapping recommendation:** recommend one or more canonical concepts, explaining domain fit, scope fit, terminology equivalence, alternatives, and unresolved ambiguity. The agent must be allowed to recommend no mapping.
+4. **Evidence audit:** inspect each source and exact evidence location; verify source identity/URI, quote location, authority scope, source type, claim entailment, and whether the source supports the proposed taxonomy detail. Record limitations and unsupported inferences.
+5. **Independent corroboration and contradiction audit:** identify independent source groups, detect duplicate/dependent sources, compare conflicting evidence, and distinguish real conflict from differences in scope, terminology, period, method, or epistemic status. Do not manufacture consensus.
+6. **Applicability and granularity audit:** check script, calligrapher/style, work, historical period, node scope, and detail level. In particular, do not infer stroke subtypes, brush gestures, geometry, pressure, speed, or timing beyond the evidence.
+7. **Decision and acceptance:** produce a structured agent decision (accepted/rejected/revision_requested/deferred) with rationale and audit trail. A human reviewer is an escalation path for disputed, high-impact, ambiguous, or low-confidence cases, not a mandatory reviewer for every claim. Only explicitly accepted findings may enter reusable Layer-1 knowledge. Taxonomy mapping acceptance must remain a separate explicit decision and must not be inferred from source rank or an agent recommendation alone.
+8. **Instance selection and validation:** the composer selects accepted, applicable findings and their accepted taxonomy mappings; provisional or unresolved material must remain explicitly marked and must not silently become canonical annotation. Generate the Layer-2 CWSR v1.2.1 instance and run schema plus semantic validation.
+
+#### Audit record requirements
+
+Each recommendation/review record should preserve: finding and target node IDs; domain and exact scope; candidate concept IDs; selected concept and alternatives; source references and exact evidence locations; per-source trust assessment and authority scope; independence groups; semantic assessment; evidence-entailment assessment; contradiction/applicability/granularity checks; limitations; reviewer/agent identity and method; decision status; timestamps; and explicit acceptance event where applicable. Review history should be append-only or versioned so corrections do not erase prior decisions.
+
+#### Architectural boundaries
+
+- Layer 1 owns source discovery, knowledge analysis, trust assessment, taxonomy recommendations, multi-stage audits, review history, and accepted reusable knowledge.
+- Layer 2 owns canonical CWSR taxonomy/schema and the generated notation-instance score. The instance records which accepted knowledge and mappings were used.
+- Layer 3 executes the selected Layer-2 instance; it must not silently replace the selected notation, invent missing historical detail, or turn generated realization into evidence.
+- The general composer remains scenario-independent and schema-pinned to CWSR v1.2.1. Li Bai-specific fixtures or scenario logic must not become part of the generic mapping/review mechanism.
+
+#### Implementation sequence
+
+1. Extend the existing taxonomy mapping recommendation/review stage rather than creating a parallel mapping authority.
+2. Integrate claim-specific source ranking and multi-stage audit records with the existing trusted-source registry and claim-level review lifecycle; preserve source-trust versus claim-support separation.
+3. Wire the composer to select the highest-ranked applicable accepted findings and expose provenance, rejected/uncertain candidates, and mapping decisions in its report.
+4. Add unit tests for ranking, authority-scope mismatch, quote/evidence audit, source independence, contradictions, applicability/granularity, explicit acceptance, and fail-closed behavior.
+5. Add end-to-end integration regression tests from source discovery/review through taxonomy mapping, accepted-knowledge selection, CWSR v1.2.1 instance generation, schema validation, and semantic validation. Include cases where high source rank does not entail the claim, where sources conflict, and where no mapping is justified.
+
+No implementation completion is claimed by this log entry. The current green CI baseline is workflow run `51266884086` on the branch head before this new task. `master` remains untouched.
