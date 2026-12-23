@@ -293,7 +293,10 @@ def _build_recursive_work_tree(
                         ),
                     },
                 }
-                for char_index, glyph in enumerate(line_text, start=1)
+                for char_index, glyph in enumerate(
+                    (item for item in line_text if not item.isspace() and item not in "，。！？；：、,.!?;:"),
+                    start=1,
+                )
             ]
             line_spec = {
                 "node_type": "line", "id_field": "line_id",
