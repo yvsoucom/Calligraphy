@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Five-Script Exemplar Score Drafts — Batch 01
 
 **Status:** Draft review package, version 0.1.0; direct-image annotation and practitioner review pending.  
