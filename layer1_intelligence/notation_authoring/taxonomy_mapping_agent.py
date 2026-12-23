@@ -230,15 +230,38 @@ def normalize_mapping_audit(audit: dict[str, Any], finding: dict[str, Any]) -> d
             "limitations": list(raw.get("limitations", [])),
             "source_refs": list(raw.get("source_refs", [])),
         })
+    ranked = rank_source_evidence(
+        finding.get("source_refs", []), finding.get("source_assessments", [])
+    )
+    ranked_by_id = {item["source_id"]: item for item in ranked}
+    allowed_refs = set(ranked_by_id)
+    for check in checks:
+        if check["status"] == "passed" and not check["rationale"].strip():
+            check["status"] = "failed"
+            check["limitations"].append("A passed audit stage requires a rationale.")
+        if any(ref not in allowed_refs for ref in check["source_refs"]):
+            check["status"] = "failed"
+            check["limitations"].append("Audit cites a source outside the finding evidence set.")
+        if check["stage"] == "source_identity" and check["status"] == "passed":
+            if not ranked or any(not item["verified_identity"] for item in ranked):
+                check["status"] = "failed"
+                check["limitations"].append("Source identity is not verified for every cited source.")
+        if check["stage"] == "authority_scope" and check["status"] == "passed":
+            if not ranked or any(item["authority_scope_applicability"] != "declared_relevant"
+                                 for item in ranked):
+                check["status"] = "failed"
+                check["limitations"].append("Source authority scope is not demonstrated as applicable.")
+    if finding.get("rights", {}).get("status") == "blocked":
+        rights_check = next(item for item in checks if item["stage"] == "rights_review")
+        rights_check["status"] = "failed"
+        rights_check["limitations"].append("Rights status is blocked.")
     failed = any(item["status"] == "failed" for item in checks)
     passed = all(item["status"] == "passed" for item in checks)
     return {
         "status": "failed" if failed else "passed" if passed else "incomplete",
         "checks": checks,
-        "source_ranking": rank_source_evidence(
-            finding.get("source_refs", []), finding.get("source_assessments", [])
-        ),
-        "policy": "Source trust ranks evidence for this claim only; it does not establish entailment. Missing audit stages block acceptance.",
+        "source_ranking": ranked,
+        "policy": "Source trust ranks evidence for this claim only; it does not establish entailment. Missing audit stages, unverified identities, inapplicable authority scopes, and blocked rights prevent acceptance.",
     }
 
 
