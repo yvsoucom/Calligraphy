@@ -1316,3 +1316,63 @@ Sources:
 
 ### Scope and status
 This entry records the East Asian project scope and recommended architecture. It does not yet add Japanese/Korean catalogues, profiles, exemplars or code, and it does not alter the current component catalogue, CWSR schema, composer or renderer. Work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-24 — Create East Asian calligraphy component-parts taxonomy
+
+**Record type:** Cross-script component/constituent taxonomy proposal and repository documentation  \
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user agreed to create an East Asian calligraphy component-parts taxonomy and asked to save this discussion.
+
+### Scope and governing decision
+Calligraphy is an East Asian calligraphy research and implementation project, not a Chinese-only project. Its long-term architecture covers Chinese, Japanese and Korean writing systems. The current Chinese Kaishu / Yan Zhenqing 《多寶塔碑》 work remains a staged first implementation, not a limit on project scope.
+
+The taxonomy must not force all scripts into one universal component inventory. It uses shared metadata and relationship concepts while retaining family-specific constituent models:
+
+1. **Han-character family:** Chinese Hanzi, Japanese Kanji and Korean Hanja. Share Han identity concepts only where supported, while preserving Simplified Chinese, Traditional Chinese, Japanese and Korean regional glyph conventions, historical forms, and exemplar-specific realizations.
+2. **Japanese Kana family:** Hiragana, Katakana and historical Kana (including Hentaigana when in scope). Distinguish base graphemes, small Kana, dakuten/handakuten modifiers, combined Kana sequences, historical variants and connected calligraphic execution. Do not model Kana as ordinary Han components merely because of their historical derivation.
+3. **Korean Hangul family:** consonant/vowel Jamo, compound or historical Jamo, positional forms (choseong/jungseong/jongseong), syllable-block composition and actual calligraphic realization. A Hangul syllable block is not a Han-character component decomposition.
+
+### Core entity distinctions
+The model separates:
+- writing-system/script profile;
+- encoded character or grapheme identity;
+- reusable component/constituent identity;
+- component form/allograph;
+- composition rule;
+- character-/grapheme-/Jamo-specific occurrence;
+- calligraphic realization (stroke/gesture sequence, geometry, trajectory, tool behavior, timing and layout).
+
+It also defines typed relations such as `has_form`, `positional_form_of`, `historical_form_of`, `orthographic_correspondence`, `component_of`, `subcomponent_of`, `composed_from`, `derived_from`, and `used_as_radical_index`. Visual resemblance or shared encoding alone must not create identity equivalence.
+
+### Evidence and acceptance policy
+- Match each source to the exact claim type, script, language/tradition, region, orthography and period.
+- Keep decomposition, glyph form, stroke order, functional role and calligraphic execution as separate evidence claims.
+- GF 0014—2009 and GF 3001—1997 remain useful within their defined Chinese component-analysis scopes; neither is a universal normative ontology for Japanese or Korean calligraphy. GF 3001's mixed GB 13000.1 repertoire does not remove the need for Japanese-/Korean-specific evidence.
+- Unicode is a character/script encoding reference, not a complete component decomposition or calligraphy standard.
+- Static images may support form/decomposition hypotheses but cannot establish temporal stroke order or brush trajectory.
+- Preserve low-confidence candidates, competing analyses, provenance, uncertainty and review status. Do not automatically transfer Traditional Chinese stroke sequences to Simplified forms or infer that related forms have identical calligraphic execution.
+- Keep candidate availability distinct from verified acceptance; derived rules require IDs, audit trails and review gates.
+
+### Layer allocation
+- **Layer 1:** notation-system engineering, taxonomy concepts, script profiles, evidence policy and composition-rule authoring.
+- **Layer 2:** shared metadata, family-specific taxonomies, regional/historical forms, occurrences, notation instances, evidence and uncertainty/review states.
+- **Layer 3:** script-specific geometry, trajectories, brush behavior, layout and rendering, with feedback to the notation layers.
+
+Shared infrastructure is encouraged, but validators and models must not force Kana or Hangul through Han component rules.
+
+### Repository documentation created
+Created `layer1_intelligence/docs/east_asian_component_parts_taxonomy.md` with:
+- purpose and taxonomy entity levels;
+- cross-script metadata and typed relationship vocabulary;
+- Han, Kana and Hangul family-specific constituent classifications;
+- layer allocation;
+- evidence and acceptance rules;
+- staged development plan and explicit non-goals.
+
+The taxonomy document is an architecture proposal. It does not create or normalize the component catalogue, assign final canonical IDs to the 100 candidate labels, change CWSR schemas/resolvers/composers/renderers, migrate score instances, or claim Japanese/Korean modules are implemented.
+
+### Commit and scope
+The taxonomy document was created on `research/three-layer-agi` in commit `3144bc2bb8a8e1c804da3fecfe3d635791e24220`. The dialogue-log update is recorded separately below after its commit is verified. `master` remains untouched.
