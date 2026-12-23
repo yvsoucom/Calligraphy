@@ -13,6 +13,27 @@ from layer1_intelligence.notation_authoring.general_cwsr_composer import (
 )
 from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
 
+def synthetic_stroke_plans(text: str) -> dict[str, dict]:
+    from layer2_notation.notation_system.validation.taxonomy_loader import load_all_domain_taxonomies
+    concepts = load_all_domain_taxonomies()["WORK"]["concepts"]
+    stroke_type = next(item["id"] for item in concepts if "stroke" in item.get("scope", []))
+    return {
+        glyph: {
+            "plan_status": "complete",
+            "authoring": {
+                "origin": "human_authored",
+                "author": "synthetic scenario test",
+                "rationale": "Synthetic test-only stroke row, not a calligraphy transcription.",
+            },
+            "strokes": [{
+                "stroke_id": "template-stroke", "stroke_index": 1,
+                "stroke_type_concept_id": stroke_type, "rhythm": {}, "performance": {},
+            }],
+        }
+        for glyph in dict.fromkeys(ch for ch in text if not ch.isspace())
+    }
+
+
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = (
     ROOT / "layer2_notation" / "notation_system" / "schemas"
@@ -46,6 +67,7 @@ class TestCWSRTextRequestScenarios(unittest.TestCase):
                 raise AssertionError(
                     f"{filename} declares {request.scenario!r}, expected {scenario!r}"
                 )
+            request.stroke_plans = synthetic_stroke_plans(request.text)
             score, report = compose_score(
                 request,
                 allow_proposed=True,
@@ -138,7 +160,9 @@ class TestCWSRTextRequestScenarios(unittest.TestCase):
                 for page in score["work"]["pages"]:
                     for line in page["lines"]:
                         for character in line["characters"]:
-                            self.assertNotIn("stroke_plan", character)
+                            self.assertIn("stroke_plan", character)
+                            self.assertEqual("complete", character["stroke_plan"]["plan_status"])
+                            self.assertIn("synthetic test", character["stroke_plan"]["authoring"]["rationale"])
 
 
 if __name__ == "__main__":
