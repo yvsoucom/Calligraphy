@@ -75,7 +75,7 @@ class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
             character["parent_context_ids"],
         )
 
-    def test_optional_stroke_tasks_are_created_only_when_requested(self):
+    def test_stroke_tasks_cover_every_present_character_stroke_when_requested(self):
         score = copy.deepcopy(self.score)
         character = score["work"]["pages"][0]["lines"][0]["characters"][0]
         character["stroke_plan"] = {
@@ -95,7 +95,13 @@ class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
         )
         self.assertFalse(any(t["scope"] == "stroke" for t in without["tasks"]))
         stroke_tasks = [t for t in with_strokes["tasks"] if t["scope"] == "stroke"]
-        self.assertEqual(1, len(stroke_tasks))
+        expected_strokes = sum(
+            len(character.get("stroke_plan", {}).get("strokes", []))
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+        )
+        self.assertEqual(expected_strokes, len(stroke_tasks))
         self.assertEqual(
             ["work-jingyesi", "page-1", "line-1", "line-1-char-1"],
             stroke_tasks[0]["parent_context_ids"],
