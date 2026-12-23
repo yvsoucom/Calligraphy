@@ -27,7 +27,7 @@ jobs:
         run: |
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
-          PYTHONPATH=. python -m unittest tests.test_libai_jingyesi_composer_instance -v
+          PYTHONPATH=. python -m unittest discover -s tests -p "test_libai_jingyesi_composer_instance.py" -v
       - name: Generate canonical Li Bai poem score with the general composer
         run: |
           PYTHONPATH=. python -m layer1_intelligence.notation_authoring.general_cwsr_composer \
