@@ -1519,3 +1519,52 @@ Added a `registry_audit` metadata section to the existing v1.1 JSON file. It rec
 
 ### Verification
 The updated Kaishu JSON was serialized as valid JSON by the update workflow. A post-write fetch and structural verification is required before claiming final repository verification; no schema-level or semantic validator has been run as part of this audit.
+
+
+## 2026-12-24 — Cross-script component inventory count and Japanese/Korean registries
+
+**Record type:** Inventory audit and creation of language-specific candidate registries  
+**Branch:** `research/three-layer-agi`
+
+### User request
+Check whether the component identity inventory exceeds 600, create Japanese and Korean component-part inventories, and save this discussion.
+
+### Count audit
+The five existing Chinese script registries contain the following current record counts (the obsolete Kaishu v1.0 starter registry is excluded because Kaishu v1.1 is the current registry):
+- Caoshu: 73
+- Kaishu v1.1: 100
+- Lishu: 72
+- Xingshu: 73
+- Zhuanshu: 76
+- **Chinese-script subtotal: 394 registry records**
+
+The count is a count of script-scoped candidate records, not a verified global count of unique component shapes. In particular, some entries across script registries may represent corresponding identities or allographs; they must not be blindly summed as globally unique shapes.
+
+### New Japanese registry
+Created `layer2_notation/notation_system/taxonomy/japanese_kanji_radical_index_registry_v1.0.json` with 214 entries, one for each Kangxi radical index position represented in the Unicode Kangxi Radicals block (U+2F00–U+2FD5).
+
+**Scope limitation:** This is a Japanese-scoped Kanji radical-index inventory, not a complete Japanese component-part catalogue. Unicode/Unihan documents the 214-radical Kangxi radical-stroke indexing basis, but that does not prove that each index glyph is the Japanese written allograph, a Japanese calligraphic component form, or a universal character decomposition. Japanese form/allograph and character-context review remain pending. Hiragana, Katakana and Hentaigana are explicitly outside this Kanji registry and must not be forced into Han radical semantics.
+
+### New Korean registry
+Created `layer2_notation/notation_system/taxonomy/korean_hangul_jamo_component_registry_v1.0.json` with 67 modern conjoining-jamo role records:
+- Choseong (leading): 19
+- Jungseong (vowel): 21
+- Jongseong (trailing): 27
+
+Unicode specifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo, with 11,172 modern precomposed syllable blocks. The 11,172 syllable blocks are compositions, not additional primitive component identities. Compound jamo remain encoded jamo units unless a separate evidence-backed decomposition model is introduced. Hanja is explicitly outside this Hangul registry and requires a separate scope.
+
+### Combined inventory count
+- Existing Chinese-script candidate records: 394
+- Japanese Kanji radical-index records: 214
+- Korean modern Hangul Jamo role records: 67
+- **Combined script-scoped registry records: 675**
+
+This exceeds 600 as a count of registry records. It must **not** be described as 675 globally unique component shapes or 675 fully validated calligraphic components. The Japanese 214 are radical-index entries whose Japanese forms remain unverified; the Korean 67 are modern Jamo identities in positional roles, not brush-stroke or calligraphic allograph claims. The 394 Chinese entries also remain candidate inventories with cross-script and within-registry reconciliation still needed.
+
+### Evidence sources
+- Unicode Consortium, UAX #38, *Unicode Han Database (Unihan)*: https://www.unicode.org/reports/tr38/ — radical-stroke data is based on the 214-radical Kangxi system; scope is indexing, not a complete Japanese component ontology.
+- Unicode Consortium, *The Unicode Standard*, Chapter 18, Section 18.6, *Hangul*: https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-18/ — modern Hangul Jamo classes and 19/21/27 leading/vowel/trailing counts; syllable-block composition.
+- Unicode Consortium, UAX #29, *Unicode Text Segmentation*: https://www.unicode.org/reports/tr29/ — standard Korean syllable-block structure and conjoining-jamo representation.
+
+### Verification and boundaries
+The two newly created files were fetched back from the target branch and parsed as JSON. Verify exact entry counts, unique IDs and codepoint coverage before treating the inventory as complete for its stated scope. No claim is made that Japanese calligraphic variants, archaic Hangul, Hanja, Kana, or practitioner-specific execution have been exhaustively catalogued. No shared `component_model` directory was recreated. `master` remains untouched.
