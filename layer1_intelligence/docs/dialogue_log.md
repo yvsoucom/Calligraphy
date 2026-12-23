@@ -720,3 +720,73 @@ The user explicitly rejected a schema change. CWSR v1.2.1 must remain the active
 
 ### Scope and status
 This is a decision and research-direction record. It does not claim that the three missing sequences have already been retrieved, that the composer has been updated, or that the Li Bai score has been generated. No schema, composer, validator, score or tests were changed or run in this save operation. `master` remains untouched.
+
+
+## 2026-12-23 — Resolve missing 静夜思 glyph sequences through licensed source geometry and generate CWSR v1.2.1 score
+
+**Record type:** User decision, multi-source research, Layer-1 resolver/composer implementation, generated Layer-2 instance and validation  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+The user explicitly directed that CWSR v1.2.1 must remain unchanged and that the missing stroke sequences should be found using multiple methods. No schema-version change, new authoring-origin enum, validator weakening or fabricated authorship is permitted.
+
+### Source research and evidence outcome
+The three glyphs missing from the curated GF 0023-2020 primary-feature subset were resolved with an additional source route:
+- `疑`: 14 ordered source strokes.
+- `霜`: 17 ordered source strokes.
+- `望`: 11 ordered source strokes.
+
+The fallback records were retrieved directly from the upstream `chanind/hanzi-writer-data` repository, dataset version 2.0.1, with exact per-glyph Git blob identifiers, record URLs, vector paths and median points retained. Upstream describes the data lineage as Make Me a Hanzi / Arphic Technology font data and declares the Arphic Public License. The applicable license text is copied into the repository at `layer1_intelligence/knowledge/sources/calligraphy/licenses/ARPHICPL.TXT`; the source is registered in the calligraphy source registry.
+
+Other individual lookup sources (including StrokeOrder.com, HanziStroke and Chinese stroke-order reference pages) were used as discovery/cross-check routes for glyph identity and stroke counts. HanziStroke's anti-scraping and non-commercial terms were respected: no bulk extraction or redistribution of its site content was performed. Websites displaying the same upstream Hanzi Writer data are not counted as independent corroboration.
+
+**Scope limitation:** Hanzi Writer Data supplies ordered stroke segmentation, vector path geometry and median points. It does not supply pedagogical Chinese stroke-name/subtype labels or a calligrapher-specific brush-performance sequence. The three fallback characters therefore use the existing CWSR WORK concept `cwsr.work.stroke.path_geometry`, with exact source geometry preserved at stroke level. The instance does not falsely claim that this is a historical calligrapher's brush trajectory. Detailed stroke-name/subtype mapping and brush execution remain open for separate evidence/review.
+
+### Implementation
+1. Added `layer1_intelligence/knowledge/sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json` containing the exact upstream ordered geometry records for the three glyphs.
+2. Added the upstream APL license copy and registered the dataset, version, lineage, license, access constraints, source URLs and limitations in `layer1_intelligence/knowledge/sources/calligraphy/source_registry/sources.json`.
+3. Updated `layer1_intelligence/notation_authoring/character_knowledge_resolver.py`:
+   - exact local GF 0023-2020 primary-feature sequences remain first priority;
+   - when an exact local sequence is absent, Kaishu may use the licensed Hanzi Writer ordered vector geometry fallback;
+   - stroke order and geometry are source-derived, while unsupplied stroke-name labels and brush execution are explicitly not inferred;
+   - provenance, source blob IDs, record URLs, vector paths and median points are retained.
+4. Updated `layer1_intelligence/notation_authoring/general_cwsr_composer.py` to document and use the reusable Layer-1 fallback through its existing generic resolver call. No Li Bai-specific branch, glyph list or hard-coded poem sequence was added to the general composer.
+5. Added `layer1_intelligence/notation_authoring/tests/test_hanzi_writer_geometry_fallback.py` and a generic CLI `tools/generate_cwsr_score.py`. The request for this particular poem is kept separately at `layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.json`.
+
+### Generated score
+The general composer generated and saved:
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`
+
+The score uses the exact four-line input:
+- 床前明月光
+- 疑是地上霜
+- 举头望明月
+- 低头思故乡
+
+Generation output:
+- Score ID: `cwsr-libai-jingyesi-kaishu-v1-2-1`
+- Schema: `cwsr.calligraphy_score` v`1.2.1` (unchanged)
+- Character occurrences: 20
+- Complete non-empty stroke plans: 20
+- Stroke instances: 153
+- The three geometry-fallback characters carry 14, 17 and 11 ordered strokes respectively.
+- The remaining character plans use the local exact-glyph GF 0023-2020 primary-feature records. The coverage report identifies 17 distinct glyphs in the poem, of which 3 use the new geometry fallback and 14 use the local primary-feature sequences.
+
+The score was saved only after both JSON Schema validation and the CWSR semantic validator succeeded. Every stroke retains the required WORK, RHYTHM and PERFORMANCE carriers.
+
+### Test and CI results
+The dedicated generation workflow completed successfully:
+- Hanzi Writer fallback tests: 2 passed.
+- General composer tests: 15 passed.
+- CWSR semantic/schema validation tests: 13 passed.
+- Score generation and schema/semantic validation: passed.
+
+The full repository unittest run still fails on pre-existing unrelated tests: 204 tests ran, with 1 failure, 7 errors and 2 skipped. The observed failures include hierarchical knowledge-analysis tests whose synthetic glyph fixtures (甲、乙、丙、丁、戊、己、庚、辛、壬、癸、子、丑、寅、卯、辰、巳、午、未、申、酉) have no determinate stroke plans, plus a taxonomy-mapping test expecting `incomplete` where the current implementation reports `failed`. The new fallback tests and focused composer/schema tests pass; do not describe the complete repository suite as green.
+
+### Commits and scope
+- Final generated score commit: `e81498e` (full SHA `e81498e` as shown in the workflow log; the commit is linked below).
+- Score file: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`.
+- Coverage file: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`.
+- All changes are on `research/three-layer-agi`; `master` remains untouched.
+- CWSR v1.2.1 schema and semantic contract remain unchanged.
