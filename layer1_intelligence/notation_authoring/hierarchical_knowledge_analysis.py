@@ -36,10 +36,8 @@ def _canonical_contracts(
         raise FileNotFoundError(f"Active CWSR v1.2.1 schema is missing: {SCHEMA_PATH}")
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     if allow_unresolved_stroke_plans:
-        character_schema = (
-            schema["properties"]["work"]["properties"]["pages"]["items"]
-            ["properties"]["lines"]["items"]["properties"]["characters"]["items"]
-        )
+        # The canonical schema factors hierarchy nodes into reusable $defs.
+        character_schema = schema["$defs"]["character"]
         character_schema["required"] = [
             field for field in character_schema.get("required", [])
             if field != "stroke_plan"
