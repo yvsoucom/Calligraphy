@@ -1452,3 +1452,37 @@ The new model manifest declares the schema, family profiles, Kaishu pilot and em
 - Re-fetched the schema, model manifest, family profiles, pilot, registry and dialogue log from `research/three-layer-agi`. All newly added/updated JSON files parsed successfully; the dialogue entry was present.
 - The push-triggered GitHub Actions run associated with the dialogue-log commit was observed as pending (run 1811, ID `51413208436`). No CI pass is claimed.
 - Final scope remains documentation and data-contract scaffolding only; `master` and existing production schemas/code remain unchanged.
+
+
+## 2026-12-24 — Use existing script-specific component registries; remove component_model scaffold
+
+**Record type:** Registry architecture correction and repository cleanup  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user rejected the newly introduced `component_model` directory and requested that the existing `kaishu_component_registry_v1.1.json` be expanded instead. Japanese and Korean data are to use separate, clearly named registry files rather than being placed in the Kaishu registry or a shared `component_model` directory.
+
+### Repository inspection
+- Confirmed the existing active file at `layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.1.json`.
+- Its current metadata identifies it as schema version 1.1.0, registry ID `kaishu_component_registry`, script profile `kaishu`, and status `expanded_candidate_inventory_pending_review`.
+- The file is an existing substantial candidate inventory (60,194 bytes), with component identities, positional variants, evidence/status fields and explicit cautions. It is the starting point for further Kaishu expansion; it must not be replaced by an empty scaffold.
+- The separate `component_model` directory and the associated `schemas/component-records.schema.json` were introduced in the immediately preceding implementation and are not to remain as a parallel registry architecture.
+
+### Decisions
+1. **Chinese Kaishu:** Keep `taxonomy/kaishu_component_registry_v1.1.json` as the authoritative working registry and expand it in place or through a deliberate versioned successor when the user approves that versioning. Preserve existing IDs, records, evidence, uncertainty and review states.
+2. **Japanese:** Use a separate Japanese-specific registry filename under the existing taxonomy directory. It must model Japanese writing-system scope explicitly: Kanji forms/usage must not be assumed identical to Mainland Chinese or other Han forms, and Kana graphemes and their historical/variant forms must not be forced into Han-component semantics.
+3. **Korean:** Use a separate Korean-specific registry filename under the same taxonomy directory. Hangul Jamo, compound Jamo, positional forms and syllable-block composition must be represented according to Korean orthographic/structural rules; Hanja, where included, must remain distinguishable from Hangul.
+4. **No parallel shared directory:** Do not recreate `component_model` or a generic shared component registry. Cross-registry consistency should come from compatible field meanings and evidence/provenance conventions, while each registry remains script-/language-specific.
+5. **Evidence boundaries:** Identity, written form/allograph, character-specific occurrence/decomposition, temporal stroke order and calligraphic execution remain distinct claims. Unicode equivalence or a static image alone does not establish identical glyph form, decomposition, stroke order or brush execution.
+6. **Expansion discipline:** Add records only with applicable evidence, provenance, source scope and explicit candidate/review/acceptance status. Do not promote unverified candidates to validated facts.
+
+### Repository cleanup performed
+Removed the newly introduced files:
+- `layer2_notation/notation_system/taxonomy/component_model/README.md`
+- `layer2_notation/notation_system/taxonomy/component_model/family_profiles.json`
+- `layer2_notation/notation_system/taxonomy/component_model/manifest.json`
+- `layer2_notation/notation_system/taxonomy/component_model/han/kaishu_pilot.json`
+- `layer2_notation/notation_system/taxonomy/component_model/han/kaishu_registry.json`
+- `layer2_notation/notation_system/schemas/component-records.schema.json`
+
+The existing Kaishu v1.1 registry was inspected and left unchanged during this cleanup. No Japanese or Korean registry has been created yet. The next implementation step is to audit the v1.1 field structure and planned additions, then expand that registry without losing its existing data; Japanese and Korean registries should be created separately when their initial scopes and evidence sources are ready. `master` remains untouched.
