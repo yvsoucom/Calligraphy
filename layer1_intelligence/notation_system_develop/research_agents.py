@@ -25,6 +25,8 @@ class ResearchReport:
     proposals: list = field(default_factory=list)
     claims: list = field(default_factory=list)
     limitations: list = field(default_factory=list)
+    selected_provider: str = ""
+    research_fallback_status: str = "not_attempted"
 
 
 class ResearchPlanner:
@@ -66,7 +68,7 @@ class NotationResearchAgent:
             report.limitations.append(
                 f"Provider {type(provider).__name__} search failed: {exc}"
             )
-            return [], []
+            return [], [], []
         inspected, evidence = [], []
         for source in sources[:max(1,read_limit)]:
             try:
