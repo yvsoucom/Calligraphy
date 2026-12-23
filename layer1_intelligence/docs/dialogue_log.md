@@ -5373,3 +5373,39 @@ Each recommendation/review record should preserve: finding and target node IDs; 
 5. Add end-to-end integration regression tests from source discovery/review through taxonomy mapping, accepted-knowledge selection, CWSR v1.2.1 instance generation, schema validation, and semantic validation. Include cases where high source rank does not entail the claim, where sources conflict, and where no mapping is justified.
 
 No implementation completion is claimed by this log entry. The current green CI baseline is workflow run `51266884086` on the branch head before this new task. `master` remains untouched.
+
+
+### Taxonomy mapping agent and general composer integration — 2026-12-23
+
+**Record type:** Implementation and regression-test work carried out; CI verification pending
+**Branch:** `research/three-layer-agi`
+
+Implemented the first coding milestone against the approved taxonomy-mapping/evidence-ranking specification.
+
+#### Code changes
+
+- Extended `taxonomy_mapping_agent.py` with claim-specific source ranking. Ranking records trust level, verified identity, registry status, declared authority scope, independence group, rationale and whether the source assessment exists. Unassessed sources remain visible at the bottom; trust rank is not treated as proof of claim entailment.
+- Added five explicit taxonomy-mapping audit stages: source identity, authority scope, corroboration/conflicts, applicability/granularity, and rights review. Missing stages remain incomplete and block explicit acceptance. Passed stages require a rationale. Unverified source identity, authority-scope mismatch, invalid source references, and blocked rights fail closed.
+- Taxonomy acceptance remains explicit and typed. A recommendation or high source rank alone cannot add an annotation.
+- Added accepted-finding selection: only reviewed/verified findings carrying an explicit taxonomy annotation are eligible; selection is by highest claim-specific source rank per target node/domain. Equal-ranked competing findings remain unresolved rather than being arbitrarily chosen.
+- Extended hierarchical analysis findings to carry source assessments, script/style/period applicability context, and contradiction status from reviewed knowledge records.
+- Integrated the selection stage into `general_cwsr_composer.py`. The composer reports selected finding IDs and unresolved groups and applies only selected accepted findings to the generated score. Mapping recommendations remain in the report and are not silently accepted.
+- Kept the generic composer scenario-independent and pinned to CWSR v1.2.1.
+
+#### Regression coverage added/updated
+
+- Taxonomy-agent tests cover complete and incomplete audit records, explicit acceptance, performance typed expressions, source ranking with unassessed evidence, and equal-rank conflict handling.
+- Added a composer integration test that builds a score from a temporary reviewed-knowledge corpus containing competing high- and low-trust records, verifies that the higher-ranked accepted finding is selected, and verifies that the selected annotation is present in the returned CWSR score. Successful return from `compose_score` exercises both schema and semantic validation gates.
+
+#### Commits
+
+- `64f7b0d` — claim-specific source ranking and staged taxonomy audits.
+- `b241e51` — preserve source assessments and applicability in hierarchical findings.
+- `622825d` — integrate accepted-finding selection into the composer.
+- `ce980a8` — taxonomy audit and source-ranking tests.
+- `cabf7d6` / `38f3745` — composer integration regression test and validation assertion correction.
+- `f63bd17` — fail-closed audit checks for source identity, authority scope and rights.
+- `8fe7708` / `b90efa5` — verified source fixtures for audit tests.
+- `02d9cdd` — compare high-trust and lower-trust competing records in the composer integration test.
+
+CI runs triggered during the sequence were cancelled by subsequent pushes. The latest implementation commit is `02d9cdd`; a green full-suite result has not yet been confirmed. Continue by checking the latest workflow run, correcting any failures, and only then report completion. `master` remains untouched.
