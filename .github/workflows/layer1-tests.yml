@@ -28,33 +28,5 @@ jobs:
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
           PYTHONPATH=. python -m unittest discover -s tests -p "test_libai_jingyesi_composer_instance.py" -v
-      - name: Generate canonical Li Bai poem score with the general composer
-        run: |
-          PYTHONPATH=. python -m layer1_intelligence.notation_authoring.general_cwsr_composer \
-            --request layer1_intelligence/notation_authoring/examples/requests/libai_jingyesi_kaishu_v1_2_1.json \
-            --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json \
-            --approved-only --no-agent-research
-      - name: Compile canonical Li Bai poem score PDF
-        run: |
-          PYTHONPATH=. python tools/render_cwsr_score.py \
-            --score layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json \
-            --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.pdf
-      - name: Persist regenerated canonical score on the research branch
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Regenerate Li Bai Jingyesi CWSR v1.2.1 instance"
-            git push
-          fi
-      - name: Upload canonical Li Bai score and human-readable PDF
-        uses: actions/upload-artifact@v4
-        with:
-          name: libai-jingyesi-cwsr-v1.2.1
-          path: |
-            layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json
-            layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.pdf
-          if-no-files-found: error
       - name: Run complete unittest suite
         run: python -m unittest discover -s tests -v
