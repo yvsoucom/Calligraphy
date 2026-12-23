@@ -58,10 +58,10 @@
     {
       "path": "stroke_types/kaishu.json",
       "role": "script_specific_stroke_types",
-      "concept_count": 14
+      "concept_count": 32
     }
   ],
-  "concept_count": 133,
+  "concept_count": 151,
   "governance": {
     "concept_owns_optional_symbol": true,
     "standalone_symbol_registry": false,
