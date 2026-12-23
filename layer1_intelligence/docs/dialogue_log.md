@@ -4616,3 +4616,6 @@ Updated the compatibility renderer, legacy score-symbol utility, and historical 
 - Pre-v1.2.1 score rendering remains a compatibility responsibility; do not delete the archived registry until those consumers and reproduction requirements are retired.
 - The new taxonomy test has been added, but no CI result is claimed in this record. A workflow run is required to verify the complete change set.
 - All changes target `research/three-layer-agi`; `master` remains untouched.
+
+
+**Follow-up correction:** The historical `notation.json` and `taxonomy.json` registry pointers now identify the archived file's actual version **0.4.0** (the legacy score fixtures retain their original per-score version pins). The legacy migration map preserves the original source path and records the archived path; the Lishu practice fixture now points to the archived registry. The legacy status vocabulary was left unchanged rather than introducing a new status enum.
