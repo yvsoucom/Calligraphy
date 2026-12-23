@@ -113,6 +113,8 @@ class AuthoringRequest:
     knowledge_roots: list[str] = field(default_factory=list)
     # Layer-2 instance-specific plans keyed by character_id or glyph.
     stroke_plans: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # Claim-level reviewed external evidence for provisional instance composition.
+    external_character_evidence: list[dict[str, Any]] = field(default_factory=list)
 
 
 def _slug(value: str) -> str:
@@ -836,7 +838,10 @@ def compose_score(
         repo_root=REPO_ROOT,
     )
     coverage_external_evidence = apply_provisional_external_evidence(
-        score, external_character_evidence, script_profile=request.script_profile,
+        score,
+        external_character_evidence if external_character_evidence is not None
+        else request.external_character_evidence,
+        script_profile=request.script_profile,
     )
     _apply_request_stroke_plans(score, request)
     coverage = retrieve_knowledge(request, knowledge_root)
