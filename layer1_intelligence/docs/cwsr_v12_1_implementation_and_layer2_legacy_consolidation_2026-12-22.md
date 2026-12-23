@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # CWSR v1.2.1 Implementation and Layer-2 Legacy Consolidation
 
 **Date:** 2026-12-22  
