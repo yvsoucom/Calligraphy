@@ -4946,3 +4946,31 @@ The workflow completed all steps, including CWSR schema/semantic conformance, th
 - No new historical stroke order, brush geometry, pressure, angle, timing or gesture is inferred.
 - All changes are on `research/three-layer-agi`; `master` remains untouched.
 
+
+
+## 2026-12-23 — Explicit Taxonomy Mapping for Hierarchical Findings
+
+**Record type:** Implementation decision and limitation closure  
+**Branch:** `research/three-layer-agi`
+
+### Confirmed distinction
+
+A provenance-backed information attribute records a reviewed claim and its evidence. It is not itself a formal CWSR WORK, RHYTHM, or PERFORMANCE annotation. Formal annotation requires an explicit canonical taxonomy concept ID, matching domain, and concept-permitted scope.
+
+### Implementation
+
+- Reviewed knowledge records may now carry an explicit `taxonomy_annotation` object. The composer does not infer a concept ID from claim prose or keyword similarity.
+- The new taxonomy annotation mapper resolves concept IDs from the manifest-loaded WORK/RHYTHM/PERFORMANCE taxonomies.
+- It verifies that the concept belongs to the finding's domain and that the concept's declared `scope` includes the exact score-node scope.
+- WORK findings are represented by WORK concept annotations; RHYTHM findings by rhythm annotations; PERFORMANCE findings by performance events, each with provenance and source references.
+- Invalid, unknown, wrong-domain, wrong-scope, rejected, or malformed mappings are not emitted as formal annotations and are reported in the application result.
+- Findings without an explicit mapping remain provenance-backed information attributes only. This preserves the distinction between evidence and formal notation.
+- Existing scenario authoring remains separate; this change does not auto-translate arbitrary prose or fabricate physical brush actions, geometry, timing, or measured values.
+
+### Regression coverage
+
+Added focused tests for exact-scope WORK mapping, wrong-domain/wrong-scope rejection, and the schema-specific RHYTHM/PERFORMANCE carriers. CI must validate the changes against the full CWSR v1.2.1 schema and semantic validator.
+
+### Status
+
+This entry records the implementation submitted with the current branch update. It does not claim that GitHub Actions has completed; CI status is to be checked after submission.
