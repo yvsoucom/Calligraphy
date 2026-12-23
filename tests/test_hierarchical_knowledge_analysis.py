@@ -59,12 +59,12 @@ class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
         )
         by_scope = {task["scope"]: task for task in plan["tasks"] if task["scope"] in {"whole_artwork", "page"}}
         self.assertEqual([], by_scope["whole_artwork"]["parent_context_ids"])
-        self.assertEqual(["work-jingyesi"], by_scope["page"]["parent_context_ids"])
+        self.assertEqual(["work-authored-work"], by_scope["page"]["parent_context_ids"])
         line = next(task for task in plan["tasks"] if task["scope"] == "line" and task["node_id"] == "line-1")
-        self.assertEqual(["work-jingyesi", "page-1"], line["parent_context_ids"])
+        self.assertEqual(["work-authored-work", "page-1"], line["parent_context_ids"])
         character = next(task for task in plan["tasks"] if task["scope"] == "character" and task["node_id"] == "line-1-char-1")
         self.assertEqual(
-            ["work-jingyesi", "page-1", "line-1"],
+            ["work-authored-work", "page-1", "line-1"],
             character["parent_context_ids"],
         )
 
@@ -90,7 +90,7 @@ class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
         stroke_tasks = [t for t in with_strokes["tasks"] if t["scope"] == "stroke"]
         self.assertEqual(1, len(stroke_tasks))
         self.assertEqual(
-            ["work-jingyesi", "page-1", "line-1", "line-1-char-1"],
+            ["work-authored-work", "page-1", "line-1", "line-1-char-1"],
             stroke_tasks[0]["parent_context_ids"],
         )
 
