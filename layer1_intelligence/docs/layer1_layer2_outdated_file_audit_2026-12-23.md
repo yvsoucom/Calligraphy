@@ -25,7 +25,7 @@ The audit corrected documentation and status labels where the evidence was clear
 - `notation_authoring/tests/` — current authoring tests.
 - `notation_authoring/rendering/pdf/cwsr_score_renderer_v1_2_1.py` — canonical v1.2.1 PDF compiler.
 - `notation_authoring/rendering/pdf/cwsr_score_renderer.py` — schema-version dispatcher; its pre-v1.2.1 fallback still contains historical rendering logic and reads the old symbol registry.
-- `notation_authoring/rendering/pdf/cwsr_score_renderer_v1.py` — v1.0.0 historical renderer that imports the archived v1.0.0 validator/builder; it is a candidate to move under an explicit legacy renderer package after dispatch/tests are updated.
+- `notation_authoring/rendering/pdf/legacy/cwsr_score_renderer_v1.py` — archived v1.0.0 renderer, imported only by the public schema dispatcher for historical score reproduction.
 - `knowledge/sources/calligraphy/` — shared source witnesses, work/calligrapher records, rights and provenance metadata.
 - `knowledge/sources/calligraphy/foundations/` and relevant source-backed knowledge records — reusable source data; preserve evidence and source identity.
 - `notation_system_develop/` — notation-system research, source verification, claim-level knowledge and proposal workflow. This is Layer-1 notation-system engineering, not Layer-2 score-instance storage.
@@ -116,17 +116,16 @@ The ontology directory contains valuable design history, but several documents s
 - `layer1_intelligence/docs/human_score_presentation_audit_2026-12-22.md` — labelled the earlier three-view layout as historical and superseded.
 - `layer1_intelligence/docs/cwsr_v12_pdf_renderer_implementation_2026-12-22.md` — labelled the earlier three-view/one-character-per-row implementation as historical.
 - `layer1_intelligence/docs/cwsr_v1_2_1_hierarchical_authoring_audit_2026-12-22.md` — updated validation status to record CI run #1285.
-- `layer2_notation/notation_instance/performance_scenarios/README.md` — corrected the archived schema path and marked the examples historical.
+- `layer2_notation/notation_instance/legacy/performance_scenarios_v0.3.0_draft/README.md` — retained the historical schema and provenance explanation at the new archive location.
 - `layer2_notation/notation_system/ontology/` — added an index README and marked three pre-v1.2.1 schema design documents as historical.
 
-## 5. No destructive cleanup performed
+## 5. Controlled archive migrations
 
-No file was deleted, renamed, or moved by this audit. This is intentional:
-- historical scores and source evidence are retained;
-- compatibility shims remain until consumer audit;
-- old flat taxonomy resources remain until legacy renderer/test isolation;
-- the 0.3.0 performance scenario examples remain in place until their test path is moved in the same change;
-- ambiguous image assets remain until provenance is established.
+The initial audit made no destructive changes. The subsequent bounded migration moved only two historical resources after preserving their contents and updating consumers:
+- the three 0.3.0-draft performance fixtures and README now live under `notation_instance/legacy/performance_scenarios_v0.3.0_draft/`; their focused regression test points to the archived path;
+- the v1.0.0 PDF renderer now lives under `notation_authoring/rendering/pdf/legacy/`, and the public dispatcher imports it from that package.
+
+No source evidence, active v1.2.1 score, taxonomy, schema or compatibility shim was deleted. The pre-v1.0.0 renderer fallback remains in the dispatcher pending a separate extraction. Ambiguous image assets remain pending provenance review.
 
 ## 6. Follow-up work
 
@@ -139,14 +138,14 @@ No file was deleted, renamed, or moved by this audit. This is intentional:
 7. Remove compatibility re-exports only after confirming no supported caller depends on them.
 8. Re-run schema, semantic, authoring, renderer, complete unit and PDF artifact checks after each migration batch.
 
-**Validation boundary:** CI run #1285 passed for commit `f0a1fe1bae42dca0a625ddcb732d973b7f43ad33`, including CWSR v1.2.1 schema/semantic conformance, scenario generation, both PDF compilation steps, artifact upload and complete unittest suite. The documentation-only audit commits do not change schema/runtime behavior; their own push-triggered CI status should be checked separately before any subsequent code migration.
+**Validation boundary:** CI run #1285 passed for the earlier v1.2.1 implementation baseline. The migration commit `303b525e92132e924accc1da770b20c3be4b05bf` triggered workflow run #1330 (`51210523072`); its final status is pending verification. Do not claim this migration passed CI until that run completes.
 
 **Branch boundary:** all changes remain on `research/three-layer-agi`; `master` is unchanged.
 
 
 ## Follow-up implementation — 2026-12-23
 
-- Archived the three CWSR 0.3.0-draft performance scenario JSON files and their README under `layer2_notation/notation_instance/legacy/performance_scenarios_v0.3.0_draft/`. The JSON contents were copied unchanged; the original paths are being removed after the archived copies and test path are updated.
+- Archived the three CWSR 0.3.0-draft performance scenario JSON files and their README under `layer2_notation/notation_instance/legacy/performance_scenarios_v0.3.0_draft/`. The JSON contents were copied unchanged; the original active-looking paths have been removed after the archived copies and test path were verified.
 - Updated `tests/test_cwsr_performance_scenarios.py` to read the archived fixtures. The focused test remains in the main test suite so its historical schema/reference/time-model regression coverage continues to run.
 - Updated Layer-2 root, notation-instance and legacy archive documentation. The 0.3.0-draft family is no longer presented as an active instance directory.
 - Moved the CWSR v1.0.0 renderer module to `layer1_intelligence/notation_authoring/rendering/pdf/legacy/cwsr_score_renderer_v1.py`, added a legacy package README, and updated the public dispatcher to import the archived renderer from that package.
