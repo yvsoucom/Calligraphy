@@ -18,8 +18,10 @@ except ImportError:
 def _tokens(value: str) -> set[str]:
     text = str(value or "").casefold()
     latin = set(re.findall(r"[a-z0-9_]+", text))
-    cjk = set(re.findall(r"[\u4e00-\u9fff]", text))
-    bigrams = {a + b for a, b in zip(sorted(cjk), sorted(cjk)[1:])}
+    cjk_sequences = re.findall(r"[\u4e00-\u9fff]+", text)
+    cjk = {char for sequence in cjk_sequences for char in sequence}
+    bigrams = {sequence[index:index + 2] for sequence in cjk_sequences
+               for index in range(len(sequence) - 1)}
     return latin | cjk | bigrams
 
 
@@ -64,6 +66,10 @@ def build_taxonomy_candidate_packet(
         "finding_id": finding.get("finding_id"), "node_id": finding.get("node_id"),
         "domain": domain, "scope": scope,
         "claim": claim, "source_refs": list(finding.get("source_refs", [])),
+        "evidence_claims": finding.get("evidence_claims", []),
+        "evidence_kind": finding.get("evidence_kind"),
+        "verification_status": finding.get("verification_status"),
+        "limitations": finding.get("limitations", []),
         "candidate_count": len(candidates),
         "candidates": candidates[:limit],
         "status": "candidates_available" if candidates else "unmapped",
