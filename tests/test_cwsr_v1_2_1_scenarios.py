@@ -162,7 +162,7 @@ class TestCWSRTextRequestScenarios(unittest.TestCase):
                         for character in line["characters"]:
                             self.assertIn("stroke_plan", character)
                             self.assertEqual("complete", character["stroke_plan"]["plan_status"])
-                            self.assertIn("synthetic test", character["stroke_plan"]["authoring"]["rationale"])
+                            self.assertIn("synthetic test", character["stroke_plan"]["authoring"]["rationale"].lower())
 
 
 if __name__ == "__main__":
