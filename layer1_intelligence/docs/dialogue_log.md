@@ -1583,3 +1583,40 @@ The two newly created files were fetched back from the target branch and parsed 
 
 ### Verification
 The archived file and active registry paths are to be fetched after the move to confirm the archive exists, the old root path is absent, and the active v1.1 file remains. `master` remains untouched.
+## 2026-12-24 — Japanese and Korean stroke-type registries
+
+**Record type:** Language-specific stroke-type reference catalogues  
+**Branch:** `research/three-layer-agi`
+
+### User request
+Add Japanese and Korean stroke types, in addition to the existing component registries, and save this discussion.
+
+### Architecture decisions
+- Stroke type is distinct from component identity, written form/allograph, character/Jamo occurrence, stroke order and calligraphic execution.
+- Japanese and Korean stroke-type inventories are separate language-/script-scoped catalogues. They are not merged into the Chinese Kaishu stroke registry and do not reuse Chinese stroke IDs.
+- A stroke-type catalogue does not determine the order or brush trajectory of a particular character. Those claims require character/Jamo-specific evidence.
+- No shared component or stroke registry directory is introduced.
+
+### Japanese registry
+Created `layer2_notation/notation_system/taxonomy/japanese_stroke_type_registry_v1.0.json`.
+- Initial eight 点画 categories: 点, 横画, 縦画, 左払い, 右払い, 折れ, 曲がり and そり.
+- Records cover Kanji and Kana as a shared Japanese writing-instruction vocabulary, while explicitly avoiding Han-component decomposition semantics for Kana.
+- Terminal behaviors とめ, はね and はらい are represented separately from stroke identity.
+- Source basis: Japanese MEXT elementary curriculum guidance, which defines 点画 using these categories and states that instruction also applies to lines composing Kana; Yokohama City education material provides supplementary teaching examples.
+- Status remains pending Japanese practitioner and exemplar review; this is not an exhaustive calligraphic catalogue.
+
+### Korean registry
+Created `layer2_notation/notation_system/taxonomy/korean_hangul_stroke_type_registry_v1.0.json`.
+- Initial eight structural descriptors: 가로획, 세로획, 짧은 가로획, 짧은 세로획, 왼쪽 사선획, 오른쪽 사선획, 둥근획 and 꺾임획.
+- Scope is modern Hangul Jamo writing. A Jamo may comprise multiple ordered strokes; direction, segmentation and stroke order must be attached to a specific Jamo exemplar.
+- The inventory is explicitly a candidate structural vocabulary, not an official exhaustive list of Korean calligraphic stroke names.
+- Hanja and historical Hangul forms are outside the initial scope.
+- Sources: Republic of Korea Ministry of Justice Hangul writing instruction for examples of modern consonant stroke construction and order; Unicode Chapter 18 for Jamo and syllable-block encoding context. Unicode is not treated as a calligraphic stroke taxonomy.
+
+### Evidence and review boundaries
+- Do not transfer Chinese brush-method terms, stroke identities or Eight Principles labels to Japanese or Korean without language-/tradition-specific evidence.
+- Do not infer stroke order from a stroke-type label.
+- Static glyphs and encoding data do not establish brush trajectory, pressure, speed, ink behavior or historical calligraphic realization.
+- Both registries are initial reference catalogues with explicit pending-review status. No tests or expert validation are claimed.
+- Existing Chinese stroke registries and component registries were not modified. `master` remains untouched.
+
