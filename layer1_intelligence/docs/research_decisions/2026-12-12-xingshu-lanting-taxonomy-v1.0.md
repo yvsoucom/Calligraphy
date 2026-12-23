@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Xingshu Taxonomy v1.0: Wang Xizhi's Lanting Xu
 
 **Date:** 2026-12-12  
