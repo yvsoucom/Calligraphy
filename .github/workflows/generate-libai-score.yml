@@ -8,7 +8,7 @@ on:
   push:
     branches: [research/three-layer-agi]
     paths:
-      - "layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.json"
+      - "layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt"
 
 permissions:
   contents: write
@@ -33,7 +33,7 @@ jobs:
       - name: Generate and validate score with the generic composer
         run: |
           PYTHONPATH=. python tools/generate_cwsr_score.py \
-            --request layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.json \
+            --request layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt \
             --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json \
             --coverage-report layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json
       - name: Commit validated score
