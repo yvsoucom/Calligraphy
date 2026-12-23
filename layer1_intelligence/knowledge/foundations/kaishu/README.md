@@ -34,22 +34,6 @@ python -m unittest tests.test_kaishu_beginner_package
 The checks verify poem character count/order, four-verse segmentation, source identifiers, the eight-method teaching set, and that unverified stroke sequences remain explicitly untranscribed. They do not replace calligraphy-teacher review.
 
 
-## Independent source-grounded study example
+## Archived example-specific studies
 
-`self_study_li_bai_jingyesi_kaishu_v1.md` records an AI-led study using institutional
-and university sources, applies the extracted principles to Li Bai's 《静夜思》,
-and defines the next RSL experiment. Treat it as an initial research synthesis,
-not expert certification or a replacement for source-level evidence and review.
-
- 
-The concrete first-character output for 床 is stored in
-`self_study_li_bai_jingyesi_kaishu_char01_chuang_output.json`. It records the
-GF 0023-2020 seven-stroke sequence, the Ministry of Education dictionary's
-standard component description, and the remaining unknowns. It is a research
-record, not a brush rendering.
-
- 
-The source-grounded Layer-2 candidate is
-`layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_symbolic_score_v0.8.0_candidate.json`.
-It updates the evidence for 床 only and remains pending domain review; the
-existing score is preserved unchanged.
+The earlier Li Bai 《静夜思》 self-study, character output, and associated curriculum were moved to `layer1_intelligence/knowledge/legacy/` and `layer1_intelligence/learning/legacy/`. They are preserved as research history only; they are not part of the reusable Kaishu knowledge foundation and are not authoritative source records.
