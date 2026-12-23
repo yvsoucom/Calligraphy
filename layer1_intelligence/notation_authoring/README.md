@@ -31,8 +31,7 @@ Notation-document renderers belong to Layer 1 because they produce human-readabl
 
 The PDF entry point supports three input generations: archived pre-v1.0.0 scores, forward-only v1.0.0 instances, and canonical CWSR v1.2.1 instances. The v1.2.1 path compiles the `work.pages[].lines[].characters[]` hierarchy and resolves concept glyphs from the manifest-loaded domain taxonomies.
 
-- `rendering/pdf/cwsr_score_renderer.py` dispatches v1.2.1 instances to `rendering/pdf/cwsr_score_renderer_v1_2_1.py` and v1.0.0 instances to `rendering/pdf/cwsr_score_renderer_v1.py`. Both current paths resolve optional glyphs from taxonomy concepts and do not load the retired standalone symbol registry.
-- The original renderer path remains available for archived pre-v1.0.0 scores; that legacy path is not the v1 notation contract.
+- `rendering/pdf/cwsr_score_renderer.py` dispatches active v1.2.1 instances to `rendering/pdf/cwsr_score_renderer_v1_2_1.py`. Its v1.0.0 compatibility branch imports `rendering/pdf/legacy/cwsr_score_renderer_v1.py`; this is historical only. Pre-v1.0.0 rendering remains in the dispatcher as a compatibility fallback and is not a current notation contract.
 - `rendering/svg/symbol_score_renderer.py` renders the legacy symbolic-score layout to SVG and can optionally export PDF, PNG, or JPG.
 - `legacy/score_symbol.py` contains a score-specific PDF authoring layout for its own historical CWSR draft format.
 - `legacy/score_json/` contains the archived Shu Dao JSON score generator and character-template loader. Compatibility re-exports remain under `score_json/`.
