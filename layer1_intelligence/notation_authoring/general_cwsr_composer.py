@@ -1,8 +1,9 @@
 """General-purpose CWSR v1.2.1 authoring pipeline.
 
 This composer turns user-supplied text into a schema-pinned hierarchical score.
-Exact source-backed primary-feature sequences form complete plans at their
-declared granularity; unresolved subtypes and component structures remain explicit.
+Exact local primary-feature sequences take priority; the Layer-1 resolver may use
+licensed source-ordered vector geometry as a Kaishu fallback when exact sequence
+records are absent. Unsupported stroke labels and brush execution remain explicit.
 """
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
@@ -831,6 +832,9 @@ def compose_score(
         score["performance"] = request.performance
     _apply_scenario_profile(score, request)
     effective_knowledge_root = knowledge_root or KNOWLEDGE_ROOT
+    # Layer 1 resolves exact local character records first, then its licensed
+    # source-ordered geometry fallback for unresolved Kaishu glyphs. The generic
+    # composer remains independent of any particular poem or work.
     character_knowledge = resolve_character_knowledge(
         score,
         request,
