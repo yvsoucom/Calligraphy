@@ -43,6 +43,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-1-char-1-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -52,6 +70,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-1-char-2-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -61,6 +97,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-1-char-3-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -70,6 +124,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-1-char-4-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -79,6 +151,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-1-char-5-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               }
             ],
@@ -145,6 +235,24 @@
                       ]
                     }
                   ]
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-2-char-1-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -154,6 +262,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-2-char-2-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -163,6 +289,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-2-char-3-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -172,6 +316,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-2-char-4-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -196,6 +358,24 @@
                       "provenance_refs": [
                         "prov-synthetic-authoring"
                       ]
+                    }
+                  ]
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-2-char-5-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
                     }
                   ]
                 }
@@ -247,6 +427,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-3-char-1-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -256,6 +454,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-3-char-2-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -282,6 +498,24 @@
                       ]
                     }
                   ]
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-3-char-3-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -291,6 +525,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-3-char-4-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -300,6 +552,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-3-char-5-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               }
             ],
@@ -349,6 +619,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-4-char-1-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -358,6 +646,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-4-char-2-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -367,6 +673,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-4-char-3-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -376,6 +700,24 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription."
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-4-char-4-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
+                    }
+                  ]
                 }
               },
               {
@@ -400,6 +742,24 @@
                       "provenance_refs": [
                         "prov-synthetic-authoring"
                       ]
+                    }
+                  ]
+                },
+                "stroke_plan": {
+                  "plan_status": "complete",
+                  "authoring": {
+                    "origin": "human_authored",
+                    "author": "CWSR synthetic scenario fixture",
+                    "revision": "fixture-1",
+                    "rationale": "Synthetic one-stroke row for schema and renderer regression tests; not a calligraphy transcription."
+                  },
+                  "strokes": [
+                    {
+                      "stroke_id": "line-4-char-5-stroke-1",
+                      "stroke_index": 1,
+                      "stroke_type_concept_id": "cwsr.work.stroke.family.dot",
+                      "rhythm": {},
+                      "performance": {}
                     }
                   ]
                 }
