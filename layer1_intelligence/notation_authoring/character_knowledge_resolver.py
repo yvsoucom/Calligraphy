@@ -180,6 +180,58 @@ def _load_component_registry(script_profile: str, repo_root: Path) -> dict[str, 
     }
 
 
+def _analyze_component_order_record(
+    record: dict[str, Any], *, script_profile: str
+) -> dict[str, Any]:
+    """Analyze an exact-glyph decomposition with the evidence-aware rule resolver.
+
+    The reusable component registry is never treated as a character decomposition.
+    A decomposition record must carry its own components and ordering evidence.
+    Results remain candidates until uniquely ordered, audited and accepted.
+    """
+    structure = record.get("components") or record.get("component_structure")
+    if isinstance(structure, dict):
+        components = structure.get("components")
+    else:
+        components = structure
+    evidence = record.get("component_order_evidence")
+    character_form = record.get("character_form")
+    jurisdiction = record.get("jurisdiction")
+    if not isinstance(components, list) or not components:
+        return {
+            "status": "no_character_specific_decomposition",
+            "reason": "The exact-glyph record does not contain a component list.",
+        }
+    if not isinstance(evidence, list) or not evidence:
+        return {
+            "status": "decomposition_without_ordering_evidence",
+            "reason": "Component membership alone does not establish component stroke order.",
+        }
+    if not isinstance(character_form, str) or not character_form.strip():
+        return {
+            "status": "missing_character_form",
+            "reason": "Character-form scope is required before applying component-order rules.",
+        }
+    try:
+        from layer1_intelligence.notation_authoring.compositional_resolver import (
+            build_precedence_graph, is_usable_by_composer,
+        )
+        result = build_precedence_graph(
+            components, evidence, script_profile=script_profile,
+            character_form=character_form, jurisdiction=jurisdiction,
+        )
+        return {
+            "status": (
+                "accepted_unique_component_order"
+                if is_usable_by_composer(result)
+                else "component_order_requires_review_or_is_ambiguous"
+            ),
+            "resolution": result,
+        }
+    except (TypeError, ValueError, KeyError) as exc:
+        return {"status": "invalid_component_order_record", "reason": str(exc)}
+
+
 def _validate_sequence(record: dict[str, Any], taxonomy: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     count = record.get("stroke_count")
@@ -395,9 +447,26 @@ def resolve_character_knowledge(
             glyph_row["gaps"].append("Exact-glyph sequence records failed structural or taxonomy validation.")
 
         if not structure_matches:
-            glyph_row["gaps"].append("No exact-glyph component decomposition record was found; do not infer component membership from the reusable registry.")
+            glyph_row["component_structure_status"] = "no_character_specific_decomposition"
+            glyph_row["gaps"].append(
+                "No exact-glyph component decomposition record was found; the reusable component registry cannot establish character membership."
+            )
         else:
             glyph_row["component_structure_status"] = "candidate_record_requires_review"
+            glyph_row["component_order_analyses"] = [
+                {
+                    "record_path": str(path.relative_to(repo_root)) if path.is_relative_to(repo_root) else str(path),
+                    **_analyze_component_order_record(record, script_profile=request.script_profile),
+                }
+                for path, record in structure_matches
+            ]
+            if not any(
+                item.get("status") == "accepted_unique_component_order"
+                for item in glyph_row["component_order_analyses"]
+            ):
+                glyph_row["gaps"].append(
+                    "Character decomposition was found, but no unique audited and accepted component-derived stroke order is available."
+                )
 
         occurrences.append(glyph_row)
 
