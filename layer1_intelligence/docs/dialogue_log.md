@@ -244,3 +244,55 @@ The user approved the recommended implementation: classify punctuation before ch
 - These are consistent with the previously observed CI blockers; this punctuation change did not weaken the composer gate or alter taxonomy audit logic.
 - Workflow: https://github.com/yvsoucom/Calligraphy/actions/runs/51310175482
 - The punctuation-specific regression tests pass, but the branch-wide CI is **not green**. `master` remains untouched.
+
+## 2026-12-23 — Knowledge-driven stroke-sequence resolution and component-order exceptions
+
+**Record type:** Composer audit and accepted resolution policy  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+
+The user asked that the general composer determine stroke sequences from Layer-1 knowledge. If an exact sequence is not found, it should use component-part ordering rules. Before applying an exceptional ordering rule, the composer must check whether the character actually has the component structure to which that exception applies. If the exception's structural condition is met, apply the exception; otherwise use the normal component-part ordering rules.
+
+### Composer audit
+
+Inspected:
+- `layer1_intelligence/notation_authoring/general_cwsr_composer.py`
+- `layer1_intelligence/notation_authoring/character_knowledge_resolver.py`
+- `layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.1.json`
+- `layer1_intelligence/knowledge/sources/calligraphy/foundations/standard_stroke_knowledge.json`
+
+Current behavior:
+1. The resolver searches for exact-glyph, script-matched Layer-1 records containing a character-specific primary-feature sequence.
+2. It validates sequence length, code/feature consistency, taxonomy family availability and source locator metadata.
+3. It refuses to silently choose between conflicting exact-glyph sequences.
+4. When no valid exact sequence exists, it reports a knowledge gap.
+5. It loads the Kaishu reusable component registry, but currently does not use it to decompose a character or derive an ordered sequence.
+6. The composer currently does not implement the requested component-order fallback or conditional exception handling. The reusable component registry is not character-specific decomposition evidence and must not be treated as proof that a given character contains a component.
+
+### Accepted resolution algorithm
+
+For each character occurrence and selected script:
+
+1. **Exact knowledge first.** Search applicable, reviewed Layer-1 character-specific sequence records. Check exact glyph/form, script, jurisdiction/standard scope, source status, provenance and sequence consistency. If one unambiguous applicable sequence is valid, use it and retain its source/provenance.
+2. **Resolve actual structure if exact sequence is absent.** Retrieve or derive a character-specific component decomposition from reviewed evidence. Match the actual character form and script. A reusable component catalogue may identify candidate component identities and positional variants, but registry membership alone does not prove decomposition.
+3. **Check exception applicability before applying an exception.** For every exceptional ordering rule, evaluate its explicit structural preconditions against the resolved decomposition. Apply the exception only when those preconditions are positively established for this character and script. Record the matched condition, rule ID, evidence and rationale.
+4. **Otherwise use normal component-part rules.** If the character does not satisfy the exception's structural preconditions, apply the ordinary applicable component ordering rules (such as left-to-right, top-to-bottom, enclosure/internal ordering, and applicable within-component stroke rules).
+5. **Preserve uncertainty.** If the structure is unresolved, the exception applicability is ambiguous, rules conflict, or the resulting order is underdetermined, do not fabricate a complete sequence. Report the precise unresolved condition for review.
+6. **Validate and explain.** Validate the resulting order for completeness, contiguous stroke indices, script-specific stroke taxonomy and consistency with all applicable precedence constraints. Preserve whether the result is source-derived, rule-inferred, reviewed or disputed, together with provenance and a machine-readable decision trace.
+
+### Architectural constraints
+
+- Implement this in the general knowledge resolver/composer, not in Li Bai-specific code.
+- Use the active CWSR v1.2.1 schema and manifest-loaded taxonomy; do not create a second hard-coded stroke concept registry.
+- Keep character-specific decomposition distinct from reusable component inventory.
+- Keep script boundaries: a Kaishu component-order rule or exception must not automatically be applied to Xingshu, Caoshu, Lishu or Zhuanshu.
+- Exact source-backed character sequences take precedence over inferred component rules, subject to applicability and conflict checks.
+- Do not weaken the composer's determinate-plan validation merely to make tests pass.
+
+### Next implementation and validation
+
+Implement the resolution stages as explicit, testable functions and decision records. Add tests for: exact sequence precedence; missing exact sequence with ordinary component fallback; an exception whose structural precondition is met; an exception whose precondition is not met; unresolved/ambiguous decomposition; conflicting rules; and script mismatch. Then use the Li Bai `静夜思` Kaishu text as an end-to-end regression case, ensuring punctuation remains a typed non-character unit.
+
+This entry records the accepted design decision and the audit finding. It does not claim that component-rule fallback or exception handling has already been implemented. `master` remains untouched.
+
