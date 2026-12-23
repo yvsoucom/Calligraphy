@@ -59,13 +59,9 @@ The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Whe
 - Every authored Layer-2 instance should preserve source traceability in its provenance metadata: stable source ID, source role, Layer-1 relative path or public URL, rights/license, retrieval date, and checksum when available. Do not use machine-specific absolute paths.
 
 
-## Li Bai 静夜思 CWSR v1.2.1 canonical instance
+## Archived Li Bai 《静夜思》 experiments
 
-The former three-scenario fixtures and poem-specific generator have been removed. The poem is now authored as one canonical Layer-2 instance through `general_cwsr_composer.py`, using the request file:
-
-`examples/requests/libai_jingyesi_kaishu_v1_2_1.json`
-
-The request selects Kaishu as a script constraint and the neutral `source_transcription` mode. It preserves the four editorial poem lines and does not inject scenario-authored rhythm or performance annotations. Character stroke plans must come from exact-glyph, source-backed Layer-1 knowledge; synthetic plans, unresolved conflicts, and unsupported brush-performance details are not accepted. CI generates and validates the canonical JSON instance and its human-readable PDF under `layer2_notation/notation_instance/instances/`.
+Li Bai-specific request files and score-generation experiments have been moved under `legacy/`. They are retained only for historical inspection and reproducibility. They are not canonical examples, trusted calligraphy references, or active composer inputs. The old poem-specific test has been moved outside the active test suite. Do not restore Li Bai-specific paths to CI or use these artifacts to establish stroke order, style, rhythm, or performance.
 
 ## General-purpose CWSR v1.2.1 composer — implemented
 
@@ -92,40 +88,11 @@ The request JSON uses AuthoringRequest fields. For example:
       "composition": {"orientation": "vertical", "density": "open"}
     }
 
-Knowledge retrieval is conservative: the selected script's institutional reference-catalog entries and matching style/exemplar references are reported as contextual evidence; matching character records are reported as review candidates, not automatically treated as verified facts. The first implementation deliberately emits character-level scores and does not synthesize stroke sequences or geometry from ambiguous records. A human-reviewed knowledge resolver is still required before stroke plans can be emitted. Script and style are separate inputs; style/exemplar intent is preserved in work information attributes. RHYTHM/PERFORMANCE can be supplied as explicit canonical v1.2.1 objects and are not inferred from text. The three Li Bai examples now call this common composer for their shared text structure and remain scenario-specific regression fixtures.
+Knowledge retrieval is conservative: the selected script's institutional reference-catalog entries and matching style/exemplar references are reported as contextual evidence; matching character records are reported as review candidates, not automatically treated as verified facts. The first implementation deliberately emits character-level scores and does not synthesize stroke sequences or geometry from ambiguous records. A human-reviewed knowledge resolver is still required before stroke plans can be emitted. Script and style are separate inputs; style/exemplar intent is preserved in work information attributes. RHYTHM/PERFORMANCE can be supplied as explicit canonical v1.2.1 objects and are not inferred from text. Example-specific requests are not part of the general composer's regression contract.
 
 Tests are in tests/test_general_cwsr_composer.py. Superseded authoring utilities are preserved under [legacy/](legacy/README.md), outside the active authoring path. See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for design, boundaries and remaining work.
 
 
-## Human-readable CWSR request files and scenario selection
+## Request-driven authoring
 
-The general composer accepts a JSON request or a human-readable `.txt` request. For new scenario-based authoring, prefer one text file per request. The request file itself must contain an explicit `scenario:` field; the parser extracts it into `AuthoringRequest.scenario`. The composer does not infer a scenario from prose, accept a separate scenario argument, or generate multiple scenarios in one call.
-
-Supported scenario values are:
-
-- `quiet_studio`
-- `rhythm_authored`
-- `full_performance`
-
-Each call processes exactly one request and returns one score:
-
-```python
-request = load_text_request(description_path)
-score, report = compose_score(request)
-```
-
-The three Li Bai example requests are stored separately under `examples/requests/`:
-
-- `libai_jingyesi_quiet_studio.txt`
-- `libai_jingyesi_rhythm_authored.txt`
-- `libai_jingyesi_full_performance.txt`
-
-Run one request at a time from the repository root:
-
-```bash
-PYTHONPATH=. python -m layer1_intelligence.notation_authoring.general_cwsr_composer \
-  --request layer1_intelligence/notation_authoring/examples/requests/libai_jingyesi_quiet_studio.txt \
-  --output score.json --coverage-report coverage.json
-```
-
-JSON requests remain supported for compatibility, but they must now also include a valid `scenario` field. Missing or unsupported scenarios fail validation; there is no silent default. Scenario annotations are authored at their applicable work, line, or character scopes and remain qualitative/semantic where evidence does not support physical execution details. The three existing JSON scenario examples remain unchanged as reference artifacts. The poem-specific fixture generator is retained pending a complete active-branch consumer audit; it is not the general authoring interface.
+The general composer accepts user-provided text and a declared script profile, optional style/exemplar, composition preferences, and explicit evidence-backed annotations. Regression tests should use neutral synthetic inputs or independently source-verified reference works. Example-specific requests belong in `legacy/` unless they are explicitly approved, provenance-checked active examples.
