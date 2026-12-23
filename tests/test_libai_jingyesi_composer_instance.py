@@ -41,7 +41,11 @@ class TestLibaiJingyesiGenericComposer(unittest.TestCase):
         pages = self.score["work"]["pages"]
         lines = [line for page in pages for line in page["lines"]]
         self.assertEqual(EXPECTED_LINES, [line["text"] for line in lines])
-        self.assertEqual(20, sum(len(line["characters"]) for line in lines))
+        self.assertEqual(24, sum(len(line["characters"]) for line in lines))
+        self.assertEqual(20, sum(
+            character["glyph"] not in "，。！？；：、,.!?;:"
+            for line in lines for character in line["characters"]
+        ))
         for line, expected in zip(lines, EXPECTED_LINES):
             self.assertEqual(list(expected), [item["glyph"] for item in line["characters"]])
 
@@ -81,8 +85,8 @@ class TestLibaiJingyesiGenericComposer(unittest.TestCase):
             self.report["recursive_composition"]["canonical_hierarchy"],
         )
         self.assertEqual("kaishu", self.report["script_profile"])
-        self.assertEqual(20, len(self.report["character_knowledge"]["occurrences"]))
-        self.assertGreater(self.report["stroke_plan_count"], 0)
+        self.assertEqual(17, len(self.report["character_knowledge"]["occurrences"]))
+        self.assertGreater(self.report["stroke_plans_composed"], 0)
 
 
 if __name__ == "__main__":
