@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Notation Instances
 
 This directory is the active Layer-2 home for concrete notation instances and reusable scenario fixtures.
