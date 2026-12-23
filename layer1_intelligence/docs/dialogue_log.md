@@ -191,3 +191,41 @@ The proposition “calligraphy never includes punctuation” is false as a gener
 ### Scope and validation boundary
 This is a web-source research and architecture decision record, not an implementation commit. The cited sources support the distinctions above but do not establish one universal punctuation placement rule for every script, period, genre or calligrapher. Future rules must be scoped to the target artifact and source tradition. The recursive-composer punctuation bug remains to be fixed and tested separately. `master` remains untouched.
 
+
+
+## 2026-12-23 — Implement typed punctuation units in the general CWSR composer
+
+**Record type:** General-composer implementation and regression tests  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+The user approved the recommended implementation: classify punctuation before character stroke-plan resolution, preserve source order, keep punctuation outside Han-character decomposition/stroke plans, and save the discussion.
+
+### Schema review and representation decision
+- Inspected the active CWSR v1.2.1 schema. It does not define a dedicated line-level punctuation/token array.
+- The existing line `information.attributes` field permits structured extension data. To avoid changing the pinned v1.2.1 schema or inventing a new schema version in this focused fix, the composer now stores an ordered `cwsr_text_units` sequence there.
+- Each token records its zero-based source code-point index, exact text, and unit type. Character tokens additionally point to their corresponding `character_id`; punctuation and whitespace separators do not become character nodes.
+- The existing line `text` and whole-work `text` remain unchanged, preserving exact source content and order.
+
+### Code changes
+1. Added Unicode-category classification in `general_cwsr_composer.py`:
+   - Unicode punctuation categories are typed as `punctuation`.
+   - Whitespace and Unicode separators are typed as `separator`.
+   - Other printable text units continue through the existing character path.
+   - Unsupported symbol/control categories raise an explicit diagnostic rather than being silently skipped.
+2. The recursive tree builder now creates character nodes only for character units and records all units, including punctuation and separators, in the ordered line-level extension.
+3. Knowledge retrieval now searches only character units, not punctuation or separators.
+4. `stroke_plans` remains restricted to character glyphs or character occurrence IDs. Supplying a punctuation mark as a stroke-plan key now raises a specific error explaining that punctuation is a typed text unit, not a character stroke plan.
+5. The Han-character determinate stroke-plan requirement and WORK/RHYTHM/PERFORMANCE carrier checks remain unchanged.
+
+### Regression tests added/updated
+- The multi-page mixed-text test now verifies that `甲，乙！` is represented as character/punctuation/character/punctuation in exact source order, with character IDs only on the two character tokens.
+- Synthetic stroke plans are generated only for character units.
+- Added a test proving punctuation cannot receive a character stroke plan.
+- Added a test proving an unsupported symbol (emoji in the test case) produces a clear diagnostic rather than being silently discarded.
+
+### Validation boundary
+- This implementation uses the existing schema extension point; it does not claim that v1.2.1 now has a formally standardized punctuation ontology or dedicated renderer. The `cwsr_text_units` attribute is a composer-level typed representation pending broader schema/renderer design.
+- Targeted tests and the latest full GitHub Actions workflow must be checked before claiming regression success.
+- No punctuation stroke geometry or visual placement is invented here.
+- `master` remains untouched.
