@@ -27,6 +27,5 @@ jobs:
         run: |
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
-          PYTHONPATH=. python -m unittest discover -s tests -p "test_libai_jingyesi_composer_instance.py" -v
       - name: Run complete unittest suite
         run: python -m unittest discover -s tests -v
