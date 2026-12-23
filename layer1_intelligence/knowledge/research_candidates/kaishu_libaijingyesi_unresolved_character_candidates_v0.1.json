@@ -1,0 +1,163 @@
+{
+  "schema_version": "0.1.0",
+  "artifact_id": "kaishu-libaijingyesi-unresolved-character-candidates",
+  "title": "Research candidates for four unresolved Kaishu characters in Li Bai's Jingyesi",
+  "status": "candidate_evidence_pending_primary_source_review",
+  "scope": {
+    "work": "李白《静夜思》",
+    "script_profile": "kaishu",
+    "character_form": "Mainland China simplified standard form",
+    "target_glyphs": ["静", "疑", "霜", "望"],
+    "policy": "Research-only. This file is deliberately outside active exact-character knowledge search roots. No candidate sequence or component-internal sequence may be promoted to a composer stroke plan."
+  },
+  "feature_code_map": {
+    "1": "heng",
+    "2": "shu",
+    "3": "pie",
+    "4": "dian",
+    "5": "zhe"
+  },
+  "source_records": [
+    {
+      "source_id": "openhanzi_jing_gf0023_candidate",
+      "title": "开放汉字 — 静 (jìng), 14 strokes",
+      "publisher": "OpenHanzi",
+      "url": "https://openhanzi.com/hanzi/%E9%9D%99/",
+      "rights": "CC BY-SA 4.0 as stated by the provider",
+      "supports": ["静 stroke count", "ordered stroke names", "provider states the order follows GF 0023-2020"],
+      "limitations": "Secondary transcription, not a direct transcription checked against the relevant official GF 0023-2020 table row. Requires independent row verification and attribution review."
+    },
+    {
+      "source_id": "wuyabook_yi_candidate",
+      "title": "五雅 — 疑 character record",
+      "publisher": "五雅",
+      "url": "https://wuyabook.com/characters/details/hanzi%3A%E7%96%91",
+      "rights": "Unknown; metadata/reference only",
+      "supports": ["疑 stroke count", "ordered primary stroke descriptions", "component/radical metadata"],
+      "limitations": "Not an official Mainland standard publication. Must be cross-checked against GF 0023-2020."
+    },
+    {
+      "source_id": "bishun18dao_yi_candidate",
+      "title": "笔顺字典 — 疑 stroke order",
+      "publisher": "笔顺字典",
+      "url": "https://bishun.18dao.net/zh-hans/hanzi/%E7%96%91",
+      "rights": "Unknown; metadata/reference only",
+      "supports": ["疑 stroke count", "ordered stroke descriptions"],
+      "limitations": "Provider says its drawing is based on an original XML data file; upstream provenance and jurisdiction are not established. Treat as corroborative candidate only."
+    },
+    {
+      "source_id": "bishun18dao_shuang_candidate",
+      "title": "笔顺字典 — 霜 stroke order",
+      "publisher": "笔顺字典",
+      "url": "https://bishun.18dao.net/zh-hans/hanzi/%E9%9C%9C",
+      "rights": "Unknown; metadata/reference only",
+      "supports": ["霜 stroke count", "ordered stroke descriptions"],
+      "limitations": "Provider says its drawing is based on an original XML data file; upstream provenance and jurisdiction are not established. Requires independent Mainland standard cross-check."
+    },
+    {
+      "source_id": "hanzi_move_wang_candidate",
+      "title": "Hanzi Move — 望, Mainland China stroke order",
+      "publisher": "Hanzi Move",
+      "url": "https://hanzi.zzxxccvv.com/zh-CN/c/%E6%9C%9B",
+      "rights": "Underlying stroke data attribution and license must be checked before copying data",
+      "supports": ["Mainland China locale sequence for 望", "stroke count", "regional comparison"],
+      "limitations": "Secondary presentation; the sequence is not a direct official GF row transcription. Do not confuse its Korea/Japan/Taiwan variants with the Mainland sequence."
+    },
+    {
+      "source_id": "twpen_yi_shuang_candidate",
+      "title": "Taiwan MOE-based stroke-order dictionary pages for 疑 and 霜",
+      "publisher": "筆順字典 / twpen.com",
+      "url": "https://www.twpen.com/%E7%96%91.html",
+      "rights": "Unknown; metadata/reference only",
+      "supports": ["independent traditional-character stroke-order animation for 疑; corresponding 霜 page https://www.twpen.com/%E9%9C%9C.html"],
+      "limitations": "Taiwan traditional-character resource. It is useful as a comparison, not as a substitute for Mainland simplified-form GF 0023-2020."
+    }
+  ],
+  "characters": [
+    {
+      "glyph": "静",
+      "unicode_codepoint": "U+9759",
+      "stroke_count": 14,
+      "candidate_primary_feature_names_zh": ["横", "横", "竖", "横", "竖", "横折", "横", "横", "撇", "横撇", "横折", "横", "横", "竖钩"],
+      "candidate_sequence_codes": [1, 1, 2, 1, 2, 5, 1, 1, 3, 5, 5, 1, 1, 2],
+      "candidate_decomposition": {
+        "layout": "left_right",
+        "components": [
+          {"component_id": "qing", "name": "青", "position": "left", "candidate_stroke_span": [1, 8]},
+          {"component_id": "zheng", "name": "争", "position": "right", "candidate_stroke_span": [9, 14]}
+        ]
+      },
+      "internal_sequence_status": "candidate_sliced_from_whole_character_sequence_not_independently_verified",
+      "exception_status": "no_exception_claimed",
+      "evidence_status": "secondary_source_candidate_pending_official_row_verification",
+      "source_refs": ["openhanzi_jing_gf0023_candidate"]
+    },
+    {
+      "glyph": "疑",
+      "unicode_codepoint": "U+7591",
+      "stroke_count": 14,
+      "candidate_primary_feature_names_zh": ["撇", "折", "撇", "横", "横", "撇", "点", "折", "点", "折", "竖", "横", "撇", "点"],
+      "candidate_sequence_codes": [3, 5, 3, 1, 1, 3, 4, 5, 4, 5, 2, 1, 3, 4],
+      "candidate_decomposition": {
+        "layout": "top_components_over_lower_component",
+        "components": [
+          {"component_id": "bi", "name": "匕", "position": "upper_left", "candidate_stroke_span": [1, 2]},
+          {"component_id": "shi", "name": "矢", "position": "upper_right", "candidate_stroke_span": [3, 7]},
+          {"component_id": "pi", "name": "疋", "position": "lower", "candidate_stroke_span": [8, 14]}
+        ]
+      },
+      "internal_sequence_status": "candidate_sliced_from_whole_character_sequence_not_independently_verified",
+      "exception_status": "no_exception_claimed",
+      "evidence_status": "two_secondary_sources_agree_candidate_pending_official_row_verification",
+      "source_refs": ["wuyabook_yi_candidate", "bishun18dao_yi_candidate"]
+    },
+    {
+      "glyph": "霜",
+      "unicode_codepoint": "U+霜",
+      "stroke_count": 17,
+      "candidate_primary_feature_names_zh": ["横", "点", "折", "竖", "点", "点", "撇", "点", "横", "竖", "撇", "点", "竖", "折", "横", "横", "横"],
+      "candidate_sequence_codes": [1, 4, 5, 2, 4, 4, 3, 4, 1, 2, 3, 4, 2, 5, 1, 1, 1],
+      "candidate_decomposition": {
+        "layout": "top_over_lower_left_right",
+        "components": [
+          {"component_id": "yu", "name": "雨", "position": "upper", "candidate_stroke_span": [1, 8]},
+          {"component_id": "mu", "name": "木", "position": "lower_left", "candidate_stroke_span": [9, 12]},
+          {"component_id": "mu_eye", "name": "目", "position": "lower_right", "candidate_stroke_span": [13, 17]}
+        ]
+      },
+      "internal_sequence_status": "candidate_sliced_from_whole_character_sequence_not_independently_verified",
+      "exception_status": "no_exception_claimed",
+      "evidence_status": "single_secondary_source_candidate_pending_official_row_verification",
+      "source_refs": ["bishun18dao_shuang_candidate"]
+    },
+    {
+      "glyph": "望",
+      "unicode_codepoint": "U+671B",
+      "stroke_count": 11,
+      "candidate_primary_feature_names_zh": ["竖", "横", "竖弯钩", "竖撇", "横折钩", "横", "横", "横", "横", "竖", "横"],
+      "candidate_sequence_codes": [2, 1, 5, 3, 5, 1, 1, 1, 1, 2, 1],
+      "candidate_decomposition": {
+        "layout": "top_to_bottom",
+        "components": [
+          {"component_id": "wang_top", "name": "亡", "position": "upper", "candidate_stroke_span": [1, 3]},
+          {"component_id": "yue", "name": "月", "position": "middle", "candidate_stroke_span": [4, 7]},
+          {"component_id": "wang_bottom", "name": "王", "position": "lower", "candidate_stroke_span": [8, 11]}
+        ]
+      },
+      "internal_sequence_status": "candidate_sliced_from_whole_character_sequence_not_independently_verified",
+      "exception_status": "no_exception_claimed",
+      "evidence_status": "single_secondary_source_candidate_pending_official_row_verification",
+      "source_refs": ["hanzi_move_wang_candidate"]
+    }
+  ],
+  "promotion_requirements": [
+    "Inspect the exact GF 0023-2020 row for each Mainland simplified character and record its printed page/table locator.",
+    "Cross-check candidate sequence codes and stroke counts against the official row; preserve discrepancies rather than selecting silently.",
+    "Verify each decomposition against a source that explicitly supports character-specific component membership, not the reusable component registry alone.",
+    "Retrieve independent stroke sequences for each component in the exact positional/allographic form used in the character; do not treat slices cut from a whole-character candidate as independent evidence.",
+    "Encode normal component-order constraints with cited evidence. Add an exceptional rule only when its structural preconditions are evidenced for that exact character.",
+    "Run the component-order resolver, audit the result, and explicitly accept only a unique, error-free order.",
+    "Only after all requirements are met may accepted data be moved into the active exact-character knowledge corpus."
+  ],
+  "non_promotion_notice": "All sequences and decompositions in this file are research candidates only. They must not be consumed by the active composer or used to create complete stroke plans."
+}
