@@ -430,3 +430,9 @@ Implementation:
 - Added focused tests for accepted reviewed evidence, unreviewed snippet rejection, script/rights checks, preservation of existing plans, conflicting sequences, and composer integration.
 - CWSR schema v1.2.1 authoring-origin enum is respected (`source_derived`); provisional status is carried in rationale/provenance and stroke attributes rather than inventing a new schema enum.
 - This implementation accepts structured reviewed claims supplied to the composer API. The existing generic web reader still does not extract stroke sequences from arbitrary HTML/PDF text automatically; that remains a separate extraction-and-human-review workflow.
+
+
+Implementation follow-up:
+- `AuthoringRequest` now accepts `external_character_evidence`, so a JSON authoring request can carry reviewed structured external claims; `compose_score()` also accepts the explicit API argument.
+- External evidence is applied after local knowledge enrichment and user-authored stroke plans, ensuring local and human-authored plans take precedence. The coverage report states how many external records were applied or rejected.
+- The external provenance object uses only fields allowed by CWSR v1.2.1; provisional state is recorded in the description, plan rationale and stroke attributes.
