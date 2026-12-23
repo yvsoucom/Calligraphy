@@ -4733,3 +4733,7 @@ The commit-triggered workflow run 51216857161 (commit 759421f56ef0f9f5c0319128da
 
 The complete unittest suite then ran 197 tests and exposed two stale assertions in tests/test_hierarchical_knowledge_analysis.py. They expected the former fixture-specific work ID work-jingyesi, while the generic composer correctly assigns work-authored-work. Updated both assertions to the composer-generated ID; no production composer code or score-generation behavior was changed. A new CI run is triggered by this correction and must be checked before declaring the complete suite green.
 
+### Final rerun verification
+
+The corrected commit bc6577a1a328110ab1d0e5f2803f20c2d053e59e completed GitHub Actions run 51217051236 successfully. All workflow steps passed, including CWSR schema/semantic conformance, three-file composer generation, both PDF renders, JSON/PDF artifact upload, and the complete unittest suite (197 tests; success, with 2 skips). The generated score JSON files and PDFs are retained in artifact cwsr-human-score-pdfs (artifact ID 17614660822; expires 2027-03-23). The two stale work-ID assertions were corrected to work-authored-work. No production composer code was changed by this test repair. master remains untouched.
+
