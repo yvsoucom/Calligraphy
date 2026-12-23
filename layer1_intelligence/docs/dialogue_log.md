@@ -4727,3 +4727,9 @@ The old builder import was incompatible with the deliberate refactor. The test s
 
 The new commit-triggered CI run must complete before reporting that regeneration and the complete test suite passed. The three JSON files will be retained as a downloadable workflow artifact, making the regenerated outputs available independently of the checked-in fixture versions. This workflow change does not auto-commit generated outputs back into the repository. master remains untouched.
 
+### Rerun result and follow-up correction
+
+The commit-triggered workflow run 51216857161 (commit 759421f56ef0f9f5c0319128da7374d48a6ec626) successfully completed the schema/semantic conformance step, regenerated the three JSON instances from the three text requests, rendered both PDFs, and uploaded the expanded cwsr-human-score-pdfs artifact. The artifact is retained by GitHub Actions and includes the three JSON score files. The artifact is available until 2027-03-23.
+
+The complete unittest suite then ran 197 tests and exposed two stale assertions in tests/test_hierarchical_knowledge_analysis.py. They expected the former fixture-specific work ID work-jingyesi, while the generic composer correctly assigns work-authored-work. Updated both assertions to the composer-generated ID; no production composer code or score-generation behavior was changed. A new CI run is triggered by this correction and must be checked before declaring the complete suite green.
+
