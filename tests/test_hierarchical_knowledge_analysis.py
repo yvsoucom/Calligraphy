@@ -39,7 +39,7 @@ class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
         self.assertEqual(1 + 1 + 4 + 20, len(tasks))
         self.assertEqual(26, plan["task_count"])
         self.assertEqual(
-            ["whole_artwork", "page", "line", "line"],
+            ["whole_artwork", "page", "line", "character"],
             [task["scope"] for task in tasks[:4]],
         )
         self.assertEqual("whole_artwork", tasks[0]["scope"])
