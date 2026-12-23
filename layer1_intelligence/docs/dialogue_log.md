@@ -1848,3 +1848,49 @@ This is a material scope dependency, not a test-fixture issue. The score model m
 This audit and discussion entry is saved. No composer code, schema, validator, test, README, CLI, request fixture, score instance, coverage report or rendered artifact was changed in this step. No test was run, and no generation success is claimed. `master` remains untouched.
 
 Before implementation commits, the user must approve the schema/semantic-validator scope expansion needed to represent candidate and unresolved stroke sequences. The affected files, risk and validation plan are now explicit above.
+
+
+## 2026-12-24 — Clarify candidate stroke-sequence acceptance versus unresolved rejection
+
+**Record type:** User decision refining composer validation and human-review policy  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+
+The user clarified the stroke-sequence gate for composer generation:
+
+- A character whose required stroke sequence remains genuinely unresolved must be rejected; the composer must not generate a score by inventing or omitting the required sequence.
+- A character with an available candidate sequence may be accepted for composition.
+- Candidate sequences must carry an explicit note indicating that human review is needed. They must not be presented as verified or authoritative merely because the composer can use them.
+
+### Agreed policy
+
+1. **No usable sequence (unresolved): reject.** If a required character has neither a verified sequence nor a usable candidate sequence, composition fails with a clear diagnostic identifying the character and unresolved requirement. The composer must not guess a sequence.
+2. **Candidate sequence available: accept with review warning.** The candidate may be included in the generated score, but its epistemic/verification status must remain candidate/provisional. Add an explicit human-readable note, for example: “Needs human review; this stroke sequence is provisional and has not been verified.” Preserve the candidate source, rationale, confidence/limitations and any alternative ordering where available.
+3. **Verified sequence: accept as verified.** A sequence may be treated as verified only when the applicable evidence and review/acceptance requirements have actually been satisfied. Preserve its provenance and verification status.
+4. **Do not conflate availability with verification.** “Usable for generating a draft score” and “verified as authoritative” are different states. A candidate can satisfy the first without satisfying the second.
+5. **Human review is a gate for promotion, not necessarily for draft generation.** Candidate-based scores may be generated as reviewable drafts; candidate claims must not be promoted to verified knowledge until the required human review and acceptance are recorded.
+
+### Schema and validator implications
+
+The existing v1.2.1 schema and semantic validator currently require `stroke_plan.plan_status = complete` and a determinate stroke sequence. The implementation must be revised so that:
+- unresolved required sequences still fail;
+- candidate sequences with sufficient structure to instantiate a provisional sequence can pass draft-generation validation;
+- candidate status and the human-review note are explicit, machine-readable and visible in the score/report;
+- verified status remains distinct from candidate status.
+
+The exact representation and whether this requires a new schema version must be determined by auditing the complete schema, validator, taxonomy/provenance conventions and existing instances before implementation. Do not label a candidate `complete` or verified merely to bypass the current validator. If candidate alternatives do not determine a single sequence, preserve the alternatives/partial order and do not fabricate a total order; composition should only proceed where the score schema can represent that uncertainty honestly.
+
+### Effect on the pending composer task
+
+The prose-only public composer refactor, Duobao Pagoda prose request file(s), and unified file-driven test remain the next implementation work. The unified test should include at least:
+- a verified-sequence case that composes;
+- a candidate-sequence case that composes and carries the human-review note/status;
+- an unresolved-sequence case that is rejected;
+- direct in-memory prose and file-loaded prose using the same public composer function.
+
+This decision supersedes the earlier assumption that all non-verified sequences must be rejected. It does not relax the rejection rule for genuinely unresolved characters.
+
+### Status and approval boundary
+
+This entry records the user's clarification and the resulting implementation policy. No composer, schema, semantic validator, tests, prose request files, score instances or reports were modified in this step; no tests were run. Implementation remains on `research/three-layer-agi`, and `master` remains untouched.
