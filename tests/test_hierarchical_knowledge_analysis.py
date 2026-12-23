@@ -38,6 +38,19 @@ class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
         self.assertEqual("whole_artwork", tasks[0]["scope"])
         self.assertEqual(20, sum(task["scope"] == "character" for task in tasks))
 
+    def test_analysis_only_validation_accepts_partial_stroke_plan_carrier(self):
+        score = copy.deepcopy(self.score)
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        character["stroke_plan"] = {
+            "plan_status": "partial",
+            "strokes": [{"stroke_id": "candidate-1", "stroke_index": 1}],
+        }
+        plan = build_hierarchical_analysis_plan(
+            score, Request(), knowledge_root=self.knowledge_root
+        )
+        self.assertGreater(plan["task_count"], 0)
+        # This permissive analysis pass is not the final score-validation gate.
+
     def test_every_scope_requires_all_three_domains(self):
         plan = build_hierarchical_analysis_plan(
             self.score, Request(), knowledge_root=self.knowledge_root
