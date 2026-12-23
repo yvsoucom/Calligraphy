@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "record_type": "source_dataset_metadata",
+  "source_id": "moe_gf0023_2020",
+  "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+  "standard": "GF 0023-2020",
+  "publisher": "Ministry of Education and National Language Commission, People's Republic of China",
+  "official_source_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf",
+  "source_authority": "official_national_standard",
+  "publication_year": 2020,
+  "effective_year": 2021,
+  "standard_scope": {
+    "jurisdiction": "Mainland China",
+    "character_set": "Table of Commonly Used Standard Chinese Characters",
+    "character_count": 8105,
+    "script": "regular script (楷书)",
+    "provides": [
+      "standardized character forms",
+      "character-specific stroke counts",
+      "character-specific stroke-order sequences represented by five primary stroke-feature codes",
+      "definitions of stroke, stroke feature, stroke order and stroke combination"
+    ],
+    "does_not_provide": [
+      "historical calligraphic variants outside its standardized forms",
+      "calligrapher-specific brush gestures",
+      "pressure, speed, brush angle, trajectory or detailed brush execution",
+      "a complete mapping from the five primary feature codes to all subordinate stroke subtypes"
+    ]
+  },
+  "local_dataset_status": {
+    "path": "layer1_intelligence/knowledge/sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+    "coverage": "curated character records for current project exemplars; not a complete transcription of all 8,105 standard entries",
+    "record_status": "reviewed_local_transcriptions_with_individual_source_locators",
+    "warning": "Do not describe the local JSON file as the complete GF 0023-2020 dataset."
+  },
+  "data_interpretation": {
+    "code_map": {
+      "1": "横",
+      "2": "竖",
+      "3": "撇",
+      "4": "点",
+      "5": "折"
+    },
+    "scope_warning": "The five codes represent primary stroke features, not full detailed stroke subtype labels or brush-performance instructions."
+  },
+  "rights_and_reuse": {
+    "license": "not_asserted",
+    "source_access": "publicly accessible official PDF",
+    "redistribution_permission": "not_verified",
+    "policy": "Retain source attribution and use only the minimum factual transcription needed. Do not assume that public accessibility grants permission to redistribute the complete standard or reproduce its tables."
+  },
+  "retrieval_and_review": {
+    "retrieved_at": "2026-12-23",
+    "review_status": "reviewed_for_scope_and_source_identity",
+    "review_note": "Official source identity and declared scope have been checked. Individual character rows still require exact page/table/entry verification before transcription into local knowledge."
+  },
+  "copyright": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License; see the repository-root LICENSE file. This project metadata does not claim ownership of the referenced standard."
+}

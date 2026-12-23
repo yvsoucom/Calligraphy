@@ -82,6 +82,7 @@ class CompositionalResolverTests(unittest.TestCase):
         components, evidence = four_part_fixture()
         evidence.append(source(
             "closure_exception", "exception_rule",
+            applies_when={"component_ids": ["1", "2", "3", "4"], "component_count": 4},
             overrides_rule_ids=["horizontal_left_to_right"],
             precedence=[{"before": "4", "after": "1"}],
         ))
@@ -91,6 +92,38 @@ class CompositionalResolverTests(unittest.TestCase):
         self.assertEqual(result["overridden_general_rule_ids"], ["horizontal_left_to_right"])
         self.assertTrue(all(edge["rule_id"] != "horizontal_left_to_right"
                             for edge in result["edges"]))
+
+    def test_exception_is_ignored_when_character_structure_does_not_match(self):
+        components, evidence = four_part_fixture()
+        evidence.append(source(
+            "enclosure_exception", "exception_rule",
+            applies_when={"roles": ["enclosure"], "component_count": 4},
+            overrides_rule_ids=["horizontal_left_to_right"],
+            precedence=[{"before": "4", "after": "1"}],
+        ))
+        result = self.resolve(components, evidence)
+        self.assertEqual(result["resolution_status"], "multiple_valid_orders")
+        self.assertEqual([], result["overridden_general_rule_ids"])
+        self.assertEqual(
+            [{"evidence_id": "enclosure_exception",
+              "reason": "exception roles do not match this character"}],
+            result["rejected_exceptions"],
+        )
+
+    def test_exception_without_structural_selector_is_not_applied(self):
+        components, evidence = four_part_fixture()
+        evidence.append(source(
+            "unscoped_exception", "exception_rule",
+            overrides_rule_ids=["horizontal_left_to_right"],
+            precedence=[{"before": "4", "after": "1"}],
+        ))
+        result = self.resolve(components, evidence)
+        self.assertEqual(result["resolution_status"], "multiple_valid_orders")
+        self.assertEqual([], result["overridden_general_rule_ids"])
+        self.assertTrue(any(
+            item["evidence_id"] == "unscoped_exception"
+            for item in result["rejected_exceptions"]
+        ))
 
     def test_unique_result_requires_audit_then_explicit_acceptance(self):
         components, evidence = four_part_fixture()
@@ -135,8 +168,10 @@ class CompositionalResolverTests(unittest.TestCase):
 
     def test_special_exception_without_override_remains_a_visible_conflict(self):
         components, evidence = four_part_fixture()
+        components[3]["role"] = "enclosure"
         evidence.append(source(
             "enclosure", "exception_rule",
+            applies_when={"roles": ["enclosure"]},
             precedence=[{"before": "4", "after": "1"}],
         ))
         result = self.resolve(components, evidence)
@@ -170,6 +205,7 @@ class CompositionalResolverTests(unittest.TestCase):
         components, evidence = four_part_fixture()
         evidence.append(source(
             "cycle", "exception_rule",
+            applies_when={"component_count": 4},
             precedence=[{"before": "4", "after": "1"}],
         ))
         result = self.resolve(components, evidence)

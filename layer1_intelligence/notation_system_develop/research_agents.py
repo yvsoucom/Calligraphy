@@ -25,6 +25,8 @@ class ResearchReport:
     proposals: list = field(default_factory=list)
     claims: list = field(default_factory=list)
     limitations: list = field(default_factory=list)
+    selected_provider: str = ""
+    research_fallback_status: str = "not_attempted"
 
 
 class ResearchPlanner:
@@ -51,33 +53,76 @@ class EvidenceSynthesizer:
 
 class NotationResearchAgent:
     def __init__(self, providers, reader, store=None, synthesizer=None,
-                 claim_review_queue=None, claim_review_agent=None):
+                 claim_review_queue=None, claim_review_agent=None,
+                 fallback_on_empty=False):
         self.providers=list(providers); self.reader=reader; self.store=store
         self.synthesizer=synthesizer or EvidenceSynthesizer()
         self.claim_review_queue=claim_review_queue
         self.claim_review_agent=claim_review_agent
-    def run(self, question, read_limit=8):
-        plan=ResearchPlanner().plan(question)
-        report=ResearchReport(question=question)
-        report.sources=discover_sources(plan["queries"][0],self.providers)
-        unique={}
-        for source in report.sources:
-            unique.setdefault((source.uri.rstrip("/").casefold(),source.title.casefold()),source)
-        report.sources=list(unique.values())
-        for source in report.sources[:max(1,read_limit)]:
+        self.fallback_on_empty=bool(fallback_on_empty)
+
+    def _inspect_provider(self, provider, question, read_limit, report):
+        try:
+            sources=discover_sources(question,[provider])
+        except Exception as exc:
+            report.limitations.append(
+                f"Provider {type(provider).__name__} search failed: {exc}"
+            )
+            return [], [], []
+        inspected, evidence = [], []
+        for source in sources[:max(1,read_limit)]:
             try:
                 body=self.reader.read(source)
-                report.inspected.append({"source_id":source.source_id,"title":source.title,
-                                         "uri":source.uri,"text":body[:20000]})
-                report.evidence.append(record_evidence(
+                inspected.append({"source_id":source.source_id,"title":source.title,
+                                  "uri":source.uri,"text":body[:20000]})
+                evidence.append(record_evidence(
                     question,"Source text retrieved for review.",source,self.store,
                     evidence_kind="unknown",excerpt=body[:1000],
                     limitations="Retrieval is not verification; claims require source-level review."))
             except Exception as exc:
                 report.limitations.append(f"{source.uri}: {exc}")
+        return sources, inspected, evidence
+
+    def run(self, question, read_limit=8):
+        plan=ResearchPlanner().plan(question)
+        report=ResearchReport(question=question)
+        if self.fallback_on_empty:
+            # Providers are ordered by the caller: local catalog first, public web
+            # last. Advance only when the current provider cannot yield readable
+            # source material; never combine a weak local hit with web results.
+            selected_sources=[]
+            for provider in self.providers:
+                sources, inspected, evidence = self._inspect_provider(
+                    provider, question, read_limit, report
+                )
+                report.sources.extend(sources)
+                if inspected:
+                    report.inspected=inspected
+                    report.evidence=evidence
+                    report.selected_provider=type(provider).__name__
+                    break
+            report.research_fallback_status = (
+                "source_text_retrieved" if report.inspected
+                else "all_providers_failed_or_returned_no_readable_sources"
+            )
+        else:
+            report.sources=discover_sources(plan["queries"][0],self.providers)
+            unique={}
+            for source in report.sources:
+                unique.setdefault((source.uri.rstrip("/").casefold(),source.title.casefold()),source)
+            report.sources=list(unique.values())
+            for source in report.sources[:max(1,read_limit)]:
+                try:
+                    body=self.reader.read(source)
+                    report.inspected.append({"source_id":source.source_id,"title":source.title,
+                                             "uri":source.uri,"text":body[:20000]})
+                    report.evidence.append(record_evidence(
+                        question,"Source text retrieved for review.",source,self.store,
+                        evidence_kind="unknown",excerpt=body[:1000],
+                        limitations="Retrieval is not verification; claims require source-level review."))
+                except Exception as exc:
+                    report.limitations.append(f"{source.uri}: {exc}")
         report.synthesis=self.synthesizer.synthesize(question,report.inspected)
-        # Reuse the single synthesis response: extraction must not trigger a
-        # second, potentially divergent model call for the same source set.
         class _SynthesisClaims:
             def extract(self, _question, _sources):
                 return report.synthesis.get("claims", [])

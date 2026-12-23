@@ -366,5 +366,46 @@ class GeneralComposerTests(unittest.TestCase):
             )
 
 
+    def test_reviewed_external_evidence_can_fill_unresolved_instance_glyph(self):
+        request = AuthoringRequest(text="永", script_profile="kaishu", scenario="quiet_studio")
+        external = [{
+            "glyph": "永",
+            "script": "kaishu",
+            "jurisdiction": "Mainland China",
+            "character_form": "standardized simplified form",
+            "stroke_count": 3,
+            "sequence_codes": [1, 2, 3],
+            "source": {
+                "title": "Reviewed character sequence source",
+                "url": "https://example.org/characters/yong",
+                "locator": "Table 1, entry 永",
+                "accessed_at": "2026-12-23T00:00:00Z",
+            },
+            "evidence_claim": {
+                "claim": "The cited entry gives this primary-feature sequence.",
+                "evidence_text": "永: 1, 2, 3",
+                "review_status": "reviewed",
+                "reviewer": "test reviewer",
+                "reviewed_at": "2026-12-23T00:00:00Z",
+            },
+        }]
+        score, report = compose_score(
+            request,
+            knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+            external_character_evidence=external,
+        )
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        self.assertEqual(report["external_instance_evidence"]["applied_count"], 1)
+        self.assertEqual(character["stroke_plan"]["detail_level"], "primary_feature")
+        self.assertEqual(
+            character["stroke_plan"]["authoring"]["origin"],
+            "source_derived",
+        )
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(list(Draft202012Validator(schema).iter_errors(score)), [])
+        from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
+        self.assertEqual(validate_score(score, allow_proposed=True), [])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -13,11 +13,115 @@ from layer1_intelligence.notation_authoring.general_cwsr_composer import (
     compose_score,
 )
 from layer1_intelligence.notation_authoring.character_knowledge_resolver import (
+    _analyze_component_order_record,
+    _validate_sequence,
     run_notation_agent_for_character_gaps,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
 KNOWLEDGE_ROOT = ROOT / "layer1_intelligence" / "knowledge"
+
+
+class SequencePromotionPolicyTests(unittest.TestCase):
+    def test_unreviewed_candidate_sequence_cannot_be_promoted(self):
+        record = {
+            "stroke_count": 2,
+            "sequence_codes": [1, 2],
+            "primary_feature_sequence": ["heng", "shu"],
+            "primary_feature_names_zh": ["横", "竖"],
+            "sequence_status": "candidate_pending_official_source_crosscheck",
+            "full_stroke_subtype_status": "pending_subtype_mapping",
+            "source_id": "candidate-source",
+            "source_locator": "candidate record",
+        }
+        taxonomy = {
+            "work_stroke_family_checks": {
+                "heng": {"exists": True, "stroke_scope": True},
+                "shu": {"exists": True, "stroke_scope": True},
+            }
+        }
+        errors = _validate_sequence(record, taxonomy)
+        self.assertTrue(any("sequence_status" in error for error in errors))
+
+    def test_reviewed_primary_feature_transcription_remains_eligible(self):
+        record = {
+            "stroke_count": 2,
+            "sequence_codes": [1, 2],
+            "primary_feature_sequence": ["heng", "shu"],
+            "primary_feature_names_zh": ["横", "竖"],
+            "sequence_status": "primary_feature_transcribed",
+            "full_stroke_subtype_status": "pending_subtype_mapping",
+            "source_id": "moe_gf0023_2020",
+            "source_locator": "GF 0023-2020, test row",
+        }
+        taxonomy = {
+            "work_stroke_family_checks": {
+                "heng": {"exists": True, "stroke_scope": True},
+                "shu": {"exists": True, "stroke_scope": True},
+            }
+        }
+        self.assertEqual([], _validate_sequence(record, taxonomy))
+
+
+class ComponentOrderFallbackTests(unittest.TestCase):
+    def test_exact_decomposition_is_sent_to_evidence_aware_component_rules(self):
+        record = {
+            "character_form": "simplified",
+            "jurisdiction": "CN",
+            "components": [
+                {"component_id": "left", "position": "left",
+                 "decomposition_evidence_refs": ["decomp"],
+                 "internal_stroke_sequence": ["l1"],
+                 "internal_order_evidence_refs": ["left_order"]},
+                {"component_id": "right", "position": "right",
+                 "decomposition_evidence_refs": ["decomp"],
+                 "internal_stroke_sequence": ["r1"],
+                 "internal_order_evidence_refs": ["right_order"]},
+            ],
+            "component_order_evidence": [
+                {
+                    "evidence_id": "decomp", "source_id": "src",
+                    "publisher": "Standards body", "title": "Character decomposition",
+                    "url": "https://example.org/decomp", "claim_type": "decomposition",
+                    "locator": "entry", "jurisdiction": "CN",
+                    "script_profile": "kaishu", "character_form": "simplified",
+                    "rights_status": "metadata_only",
+                },
+                {
+                    "evidence_id": "left_order", "source_id": "src",
+                    "publisher": "Standards body", "title": "Left component order",
+                    "url": "https://example.org/order", "claim_type": "internal_stroke_order",
+                    "locator": "entry", "jurisdiction": "CN",
+                    "script_profile": "kaishu", "character_form": "simplified",
+                    "rights_status": "metadata_only",
+                },
+                {
+                    "evidence_id": "right_order", "source_id": "src",
+                    "publisher": "Standards body", "title": "Right component order",
+                    "url": "https://example.org/order", "claim_type": "internal_stroke_order",
+                    "locator": "entry", "jurisdiction": "CN",
+                    "script_profile": "kaishu", "character_form": "simplified",
+                    "rights_status": "metadata_only",
+                },
+            ],
+        }
+        result = _analyze_component_order_record(record, script_profile="kaishu")
+        self.assertEqual(
+            "component_order_requires_review_or_is_ambiguous", result["status"]
+        )
+        resolution = result["resolution"]
+        self.assertEqual("multiple_valid_orders", resolution["resolution_status"])
+        self.assertEqual(2, len(resolution["candidate_orders"]))
+        self.assertEqual(
+            {"left", "right"},
+            {item["component_id"] for item in resolution["internal_sequences"]},
+        )
+
+    def test_component_registry_alone_does_not_create_character_decomposition(self):
+        result = _analyze_component_order_record(
+            {"character_form": "simplified"}, script_profile="kaishu"
+        )
+        self.assertEqual("no_character_specific_decomposition", result["status"])
 
 
 class CharacterKnowledgeResolverTests(unittest.TestCase):

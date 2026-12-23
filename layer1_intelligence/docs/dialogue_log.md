@@ -244,3 +244,550 @@ The user approved the recommended implementation: classify punctuation before ch
 - These are consistent with the previously observed CI blockers; this punctuation change did not weaken the composer gate or alter taxonomy audit logic.
 - Workflow: https://github.com/yvsoucom/Calligraphy/actions/runs/51310175482
 - The punctuation-specific regression tests pass, but the branch-wide CI is **not green**. `master` remains untouched.
+
+## 2026-12-23 — Knowledge-driven stroke-sequence resolution and component-order exceptions
+
+**Record type:** Composer audit and accepted resolution policy  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+
+The user asked that the general composer determine stroke sequences from Layer-1 knowledge. If an exact sequence is not found, it should use component-part ordering rules. Before applying an exceptional ordering rule, the composer must check whether the character actually has the component structure to which that exception applies. If the exception's structural condition is met, apply the exception; otherwise use the normal component-part ordering rules.
+
+### Composer audit
+
+Inspected:
+- `layer1_intelligence/notation_authoring/general_cwsr_composer.py`
+- `layer1_intelligence/notation_authoring/character_knowledge_resolver.py`
+- `layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.1.json`
+- `layer1_intelligence/knowledge/sources/calligraphy/foundations/standard_stroke_knowledge.json`
+
+Current behavior:
+1. The resolver searches for exact-glyph, script-matched Layer-1 records containing a character-specific primary-feature sequence.
+2. It validates sequence length, code/feature consistency, taxonomy family availability and source locator metadata.
+3. It refuses to silently choose between conflicting exact-glyph sequences.
+4. When no valid exact sequence exists, it reports a knowledge gap.
+5. It loads the Kaishu reusable component registry, but currently does not use it to decompose a character or derive an ordered sequence.
+6. The composer currently does not implement the requested component-order fallback or conditional exception handling. The reusable component registry is not character-specific decomposition evidence and must not be treated as proof that a given character contains a component.
+
+### Accepted resolution algorithm
+
+For each character occurrence and selected script:
+
+1. **Exact knowledge first.** Search applicable, reviewed Layer-1 character-specific sequence records. Check exact glyph/form, script, jurisdiction/standard scope, source status, provenance and sequence consistency. If one unambiguous applicable sequence is valid, use it and retain its source/provenance.
+2. **Resolve actual structure if exact sequence is absent.** Retrieve or derive a character-specific component decomposition from reviewed evidence. Match the actual character form and script. A reusable component catalogue may identify candidate component identities and positional variants, but registry membership alone does not prove decomposition.
+3. **Check exception applicability before applying an exception.** For every exceptional ordering rule, evaluate its explicit structural preconditions against the resolved decomposition. Apply the exception only when those preconditions are positively established for this character and script. Record the matched condition, rule ID, evidence and rationale.
+4. **Otherwise use normal component-part rules.** If the character does not satisfy the exception's structural preconditions, apply the ordinary applicable component ordering rules (such as left-to-right, top-to-bottom, enclosure/internal ordering, and applicable within-component stroke rules).
+5. **Preserve uncertainty.** If the structure is unresolved, the exception applicability is ambiguous, rules conflict, or the resulting order is underdetermined, do not fabricate a complete sequence. Report the precise unresolved condition for review.
+6. **Validate and explain.** Validate the resulting order for completeness, contiguous stroke indices, script-specific stroke taxonomy and consistency with all applicable precedence constraints. Preserve whether the result is source-derived, rule-inferred, reviewed or disputed, together with provenance and a machine-readable decision trace.
+
+### Architectural constraints
+
+- Implement this in the general knowledge resolver/composer, not in Li Bai-specific code.
+- Use the active CWSR v1.2.1 schema and manifest-loaded taxonomy; do not create a second hard-coded stroke concept registry.
+- Keep character-specific decomposition distinct from reusable component inventory.
+- Keep script boundaries: a Kaishu component-order rule or exception must not automatically be applied to Xingshu, Caoshu, Lishu or Zhuanshu.
+- Exact source-backed character sequences take precedence over inferred component rules, subject to applicability and conflict checks.
+- Do not weaken the composer's determinate-plan validation merely to make tests pass.
+
+### Next implementation and validation
+
+Implement the resolution stages as explicit, testable functions and decision records. Add tests for: exact sequence precedence; missing exact sequence with ordinary component fallback; an exception whose structural precondition is met; an exception whose precondition is not met; unresolved/ambiguous decomposition; conflicting rules; and script mismatch. Then use the Li Bai `静夜思` Kaishu text as an end-to-end regression case, ensuring punctuation remains a typed non-character unit.
+
+This entry records the accepted design decision and the audit finding. It does not claim that component-rule fallback or exception handling has already been implemented. `master` remains untouched.
+
+
+
+## 2026-12-23 — Composer stroke-order resolution: exact knowledge, component rules and structural exceptions
+
+**Record type:** Composer resolution algorithm and regression-test update  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+The user confirmed this order for determining a character's stroke sequence:
+
+1. Search Layer-1 knowledge for an applicable exact-character sequence.
+2. If no applicable exact sequence exists, use the character's evidenced component decomposition and the general component-ordering rules.
+3. Before applying an exceptional ordering rule, verify that the actual character decomposition satisfies the exception's structural conditions.
+4. If the structure does not match, reject that exception and use the normal component-ordering rules.
+5. If the structure matches, apply the documented exception, including only the explicitly named overrides.
+6. Preserve ambiguity and missing evidence; do not invent a total order or component-internal stroke sequence.
+
+### Composer review findings
+- The general composer already invokes exact-glyph Layer-1 knowledge resolution before its hierarchical analysis.
+- Exact, source-backed primary-feature sequences are preferred. Conflicting or invalid exact records remain unresolved; a reusable component catalogue is not proof of a character's decomposition.
+- The resolver previously identified exact-glyph decomposition records as candidates but did not pass their structure and ordering evidence to the compositional resolver.
+- The compositional resolver previously accepted an exception based on script/form/jurisdiction applicability and named overrides, without requiring that the actual character's component structure matched the exception.
+
+### Code changes on the research branch
+1. `character_knowledge_resolver.py` now passes exact-glyph component decomposition records, when they contain their own component list and component-order evidence, to the reusable evidence-aware compositional resolver.
+2. Missing decomposition, missing ordering evidence, missing character-form scope, invalid records, ambiguity, and unaccepted results remain explicit. The general component registry alone is never used to infer a character's actual components.
+3. `compositional_resolver.py` now requires an exception's `applies_when` structural selector to match the actual components. Supported selectors include component IDs, component count, positions, roles and component names. Every supplied selector must match. An exception without a structural selector is rejected.
+4. A structurally inapplicable exception is excluded from precedence edges and override processing and is reported under `rejected_exceptions`. Applicable exceptions still override only the explicitly named general rule IDs.
+5. Regression tests cover a matching exception, a mismatched exception, an exception without a structural selector, and the composer handing exact decomposition evidence to the component resolver.
+
+### Important completeness boundary
+The current reusable Kaishu component registry is marked as a candidate inventory pending review; it is not a source-backed decomposition for each character. The active exact-character sequence corpus does not currently provide a reviewed decomposition and complete component-internal stroke sequences for every glyph in `静夜思`. Therefore this change does **not** fabricate missing stroke plans. A complete component-derived stroke sequence is usable only when:
+- the exact character decomposition is evidenced;
+- the component ordering resolves uniquely under applicable rules (including a structurally matched exception, if any);
+- each component's internal stroke sequence has its own applicable evidence; and
+- the result has passed audit and explicit acceptance.
+
+The current integration analyzes and reports component-order candidates; it does not claim to have generated a complete fallback stroke plan for characters lacking the required evidence. The next evidence task is to establish character-specific decompositions and internal sequences for the unresolved Li Bai exemplar glyphs, then verify the composer can consume accepted results.
+
+### Validation boundary
+- Regression tests were added/updated, but no local test execution was available through the GitHub file-edit operation. A fresh GitHub Actions run must confirm syntax and test results before claiming success.
+- No Li Bai-specific logic was added to the general composer.
+- `master` remains untouched; changes are confined to `research/three-layer-agi`.
+
+
+## 2026-12-23 — Li Bai unresolved Kaishu character evidence research
+
+**User authorization:** Proceed with the missing character-specific decomposition and internal stroke-knowledge work for the Li Bai 《静夜思》 exemplar, and save the discussion.
+
+### Corpus audit
+The active GF 0023-2020 character sequence file currently has 19 records for the poem's distinct glyphs. Fifteen have a transcribed primary-feature sequence; four remain explicitly unverified pending source-row extraction: **静、疑、霜、望**. This corrects the previous informal reference to three unresolved glyphs.
+
+GF 0023-2020 is the right normative source for the Mainland simplified standard-form baseline: it covers 8,105 standardized characters and defines the five primary stroke features (横、竖、撇、点、折) as codes 1–5. It does not provide calligrapher-specific brush execution or prove a historical exemplar's style.
+
+### Research candidates created
+Added:
+- `layer1_intelligence/knowledge/research_candidates/kaishu_libaijingyesi_unresolved_character_candidates_v0.1.json`
+- `layer1_intelligence/knowledge/research_candidates/README.md`
+
+The dossier records secondary-source candidate sequences and structural hypotheses:
+- 静: 青 + 争, left-right candidate.
+- 疑: 匕 + 矢 + 疋, upper components over lower component candidate.
+- 霜: 雨 over 相 (represented provisionally as 雨 + 木 + 目 leaves).
+- 望: 亡 + 月 + 王, top-to-bottom candidate.
+
+Each candidate includes stroke-count/sequence claims, component spans, source URLs, source limitations, and a promotion checklist. The candidate sequence sources include OpenHanzi, 五雅, 笔顺字典/18dao and Hanzi Move. Their claims are not being represented as verified official GF row transcriptions.
+
+### Critical evidence boundary
+The component-internal sequences in this dossier are provisional slices of the candidate whole-character sequence, not independently sourced component records. They must not be treated as verified internal stroke knowledge. The component structures themselves also require exact-form evidence and review. No component ordering exception has been asserted for these characters; an exception may be applied only after its structural preconditions are evidenced for the actual character.
+
+### Resolver safeguard
+Updated `character_knowledge_resolver.py` so a character sequence is eligible for promotion only when `sequence_status == "primary_feature_transcribed"` and the full-subtype status is recognized. Unreviewed candidate statuses therefore cannot silently become sourced stroke plans even if candidate records are accidentally copied into an active search directory.
+
+Added regression tests for rejection of an unreviewed candidate sequence and continued eligibility of an approved primary-feature transcription.
+
+### Remaining work before completion
+1. Inspect the exact GF 0023-2020 rows for 静、疑、霜、望 and record printed page/table locators.
+2. Cross-check candidate codes and counts against those rows; retain any disagreement as a conflict.
+3. Verify each character decomposition from a source that directly supports that character's component membership.
+4. Source component-internal sequences independently in the exact positional forms used.
+5. Encode applicable normal ordering constraints; apply an exceptional rule only when its structural selector matches the evidenced character decomposition.
+6. Audit and explicitly accept a unique component-derived order before enabling it in the composer.
+7. Run the Li Bai composer end-to-end and regression suite after the evidence is promoted.
+
+### Current status
+This is a research and safety-gate milestone, **not completion of all four characters**. The candidate dossier is intentionally excluded from active composer knowledge. Existing 15 transcribed sequences remain unchanged. `master` remains untouched.
+
+
+
+## 2026-12-23 — GF 0023-2020 as trusted knowledge and external evidence during score composition
+
+**Record type:** Knowledge-source policy and composer evidence policy  
+**Branch:** `research/three-layer-agi`
+
+### User questions and accepted decisions
+
+The user asked whether the current GF 0023-2020 dataset is already saved in the project, whether a trustworthy dataset should be saved as knowledge, and whether web-found information that is not yet in the knowledge base may still be used to generate a score instance.
+
+1. **Existing project data:** The project already contains a curated character-level transcription file at `layer1_intelligence/knowledge/sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json`. It is an active Layer-1 knowledge resource, not merely a research-candidate file. It contains selected character records for the current exemplar work, not the complete official GF 0023-2020 dataset. Do not describe this curated file as the full 8,105-character standard dataset.
+2. **Trust and scope:** GF 0023-2020 is treated as an authoritative normative source for the standardized Mainland Chinese character forms and the primary stroke-feature codes within its stated scope. Its five codes (横、竖、撇、点、折) do not by themselves establish subordinate stroke subtypes, brush movement, pressure, rhythm, historical forms, or a particular calligrapher's style.
+3. **Knowledge admission:** Keep trustworthy, relevant material in Layer-1 knowledge with source identity, exact version/edition, jurisdiction and script/form scope, claim type, source locator, retrieval/provenance details, access/licensing terms where known, and integrity metadata where a source file is stored. Preserve uncertainty when a field is not verified; do not invent license or provenance details. The existing GF transcription file should be treated as a curated subset, and its official source metadata should be checked/enriched rather than implying the complete standard is stored.
+4. **Web evidence during composition:** Information found on the web may be used to help generate a Layer-2 notation-instance score even if it has not yet been admitted to persistent Layer-1 knowledge. The composer/retrieval workflow must retain the exact source, locator/URL, retrieval date, claim supported, applicability scope, and confidence/status in the instance's evidence/provenance record. It must distinguish externally retrieved evidence from reviewed Layer-1 knowledge and from rule-derived results.
+5. **No silent promotion:** Web retrieval does not automatically make a claim trusted knowledge. Unreviewed external evidence may support a provisional candidate or trigger a review requirement, but must not silently pass the accepted-knowledge gate or be represented as source-verified. Promotion into active Layer-1 knowledge requires source/applicability review, validation, and explicit acceptance.
+6. **Failure and ambiguity:** If sources conflict, are inapplicable to the selected script/form/jurisdiction/period, or do not support the precise claim needed, preserve the conflict or knowledge gap. Do not fabricate a complete stroke sequence, decomposition, internal component order, or calligraphic performance detail.
+
+### Implementation implications
+
+- Keep the current GF 0023-2020 transcription in the active Layer-1 knowledge tree, but label it accurately as a curated transcription subset.
+- Do not bulk-import the full official standard unless the source file, legal/access terms, format, and extraction quality have been checked.
+- The general composer should be able to consult external evidence for a particular instance without requiring every retrieved item to be permanently installed in the knowledge base first.
+- Add or reuse an explicit instance-level evidence record/status model so the generated score can distinguish `layer1_reviewed_knowledge`, `external_retrieved_unreviewed`, and `rule_derived` evidence, with provenance and review state.
+- Only evidence that satisfies the relevant acceptance policy may be used to claim a fully determined, accepted stroke plan. Provisional external evidence must remain visible as provisional and may block final acceptance.
+
+### Validation boundary
+
+This entry records the policy decision and describes the current repository state. It does not claim that full external-source retrieval/provenance plumbing has already been implemented, nor that the complete official GF dataset is stored in the repository. The next implementation task is to audit/enrich the GF source metadata and design the instance-level external evidence pathway without weakening existing resolver acceptance gates. `master` remains untouched.
+
+
+## 2026-12-23 — GF 0023-2020 source metadata and external evidence in score instances
+
+Decision:
+- The local `character_stroke_sequences_gf0023_2020.json` is a curated project transcription for selected exemplar characters. It is not the complete GF 0023-2020 dataset of 8,105 standardized characters.
+- GF 0023-2020 is treated as an authoritative official standard within its scope: Mainland China standardized regular-script forms and five primary stroke-feature codes (横、竖、撇、点、折). It does not establish historical variants, calligrapher-specific brush execution, or detailed subordinate stroke subtypes.
+- Added `source_registry/gf0023_2020_dataset_metadata.json` to preserve the official source URL, publisher, scope, local-coverage limitation, code interpretation, retrieval/review status, and rights caveat. Public accessibility is not treated as a redistribution license; no license is asserted.
+- Web-found information may be used to create a provisional Layer-2 score instance before promotion into Layer-1 knowledge, but only as structured, claim-level reviewed evidence with exact glyph, matching script profile, jurisdiction, character form, stroke count, sequence codes, source title/URL/locator, evidence text, reviewer and review timestamp.
+- Search snippets and unreviewed retrieved page text remain discovery leads and cannot directly generate stroke plans. Conflicting external sequences are rejected. Existing local/human stroke plans take precedence. Rights-blocked evidence is rejected.
+- Provisional external sequences are recorded in score provenance and stroke attributes as reviewed-but-unpromoted; they are not written into the trusted Layer-1 knowledge corpus. Detailed stroke subtypes and brush execution remain unresolved.
+
+Implementation:
+- Added `notation_authoring/external_instance_evidence.py` with strict validation and provisional score-plan application.
+- Added optional `external_character_evidence` input to `compose_score()`; its report is exposed as `coverage["external_instance_evidence"]`.
+- Added focused tests for accepted reviewed evidence, unreviewed snippet rejection, script/rights checks, preservation of existing plans, conflicting sequences, and composer integration.
+- CWSR schema v1.2.1 authoring-origin enum is respected (`source_derived`); provisional status is carried in rationale/provenance and stroke attributes rather than inventing a new schema enum.
+- This implementation accepts structured reviewed claims supplied to the composer API. The existing generic web reader still does not extract stroke sequences from arbitrary HTML/PDF text automatically; that remains a separate extraction-and-human-review workflow.
+
+
+Implementation follow-up:
+- `AuthoringRequest` now accepts `external_character_evidence`, so a JSON authoring request can carry reviewed structured external claims; `compose_score()` also accepts the explicit API argument.
+- External evidence is applied after local knowledge enrichment and user-authored stroke plans, ensuring local and human-authored plans take precedence. The coverage report states how many external records were applied or rejected.
+- The external provenance object uses only fields allowed by CWSR v1.2.1; provisional state is recorded in the description, plan rationale and stroke attributes.
+
+
+## 2026-12-23 — Public web research as the final character-knowledge fallback
+
+Decision:
+- Resolve character knowledge through existing local Layer-1 records and applicable compositional/rule-based methods first.
+- Invoke the Layer-1 NotationSystemAgent for remaining exact-character gaps.
+- Within that research agent, try the local script-reference catalogue first. Use public web research only if the local provider returns no sources or no readable source text (including source-read failures).
+- Do not treat a search hit or successfully downloaded page as proof that the character question has been answered. Retrieved text remains review-required; synthesis without a configured reasoning backend explicitly returns NEEDS_REVIEW and asks for human review.
+- If local and web retrieval both fail, retain provider errors, source-read errors, and an explicit `all_providers_failed_or_returned_no_readable_sources` status in the coverage report. The character remains unresolved for human correction; do not invent a stroke sequence or silently substitute a candidate.
+- The explicit `--no-agent-research` option remains an opt-out. Otherwise the CLI enables the web provider as the last fallback. If `BRAVE_SEARCH_API_KEY` is missing or web search fails, that failure is surfaced in the report rather than hidden.
+- The generic web-discovery route for other hierarchical gaps remains separate and retains its existing `--web-search` control.
+
+Implementation:
+- `NotationResearchAgent` now supports ordered fallback: it advances to the next provider only when the current provider cannot provide readable source text.
+- `NotationSystemAgent` enables this local-first fallback for research tasks and returns the selected provider, fallback status, and limitations in its structured result.
+- The general composer enables web research for unresolved character gaps by default when the research agent is enabled; local catalogue search remains first.
+- Added regression tests for empty local results, unreadable local sources, successful local retrieval (no unnecessary web request), and failures from all providers.
+- Retrieved source text and claims remain unverified/review-required; this change does not auto-apply web findings as accepted Layer-1 knowledge or as a verified stroke plan.
+
+
+## 2026-12-23 — Uncertain stroke-sequence candidates, Traditional Chinese fallback, and image evidence
+
+**Record type:** Character-sequence confidence and multilingual/script-form evidence policy
+
+### User clarification
+The user requested that the score retain a stroke sequence even when confidence is low, rather than treating the character as if no sequence exists. The user also asked to use Traditional Chinese evidence when Simplified Chinese evidence is unavailable, and whether a sequence may be guessed from a character image.
+
+### Decisions
+1. **Keep uncertain candidates.** If a proposed sequence exists but confidence is insufficient, preserve it in the Layer-2 score instance as a candidate. Record its confidence/status, the reason for uncertainty, supporting and conflicting evidence, and the exact source excerpt/locator. Do not erase it merely because it is not verified.
+2. **Do not equate candidate availability with acceptance.** A low-confidence or provisional sequence must not be represented as a verified/accepted stroke plan. The score should distinguish at least: no candidate found; candidate sequence available but unverified/low confidence; conflicting candidates; reviewed provisional candidate; and accepted sequence. Use schema-supported fields in CWSR v1.2.1; if it cannot express the distinctions, propose a deliberate schema version rather than inventing fields.
+3. **Retain source-level confidence explanations.** Confidence should not be an unexplained number alone. Record why confidence is limited (e.g. source is secondary, script/form mismatch, incomplete excerpt, no exact locator, disagreement between sources, or inferred decomposition). Preserve source title, URL, page/section/row, retrieval date, relevant original text, target glyph, script/form and jurisdiction.
+4. **Use Traditional Chinese evidence as an additional fallback.** If no adequate Simplified Chinese evidence is available, search for the corresponding Traditional Chinese character/form and retain its evidence in the score. Do not automatically transfer its stroke sequence to the Simplified form: simplified/traditional correspondences can involve structural changes, different component arrangements, or non-one-to-one mappings. Record the exact form represented by each source and mark any cross-form application as an explicit hypothesis requiring review.
+5. **Keep target form primary.** Prefer evidence matching the target glyph, script, form, style and historical scope. Traditional-form evidence can inform comparison or suggest a candidate for a Simplified target, but it is not automatically equivalent evidence for that target.
+6. **Character images may be evidence, but must not be used to guess stroke order from appearance alone.** A static character image can support visual observations about glyph shape, visible components, layout and variant form, subject to source/provenance and image quality. It generally cannot establish the temporal stroke sequence, hidden pen lifts, stroke direction, or construction order. A numbered stroke diagram, step-by-step image series, or animation may provide sequence evidence if its source, ordering convention and applicability are verified. Otherwise, image-derived interpretations remain visual hypotheses/candidates and must be labelled as such.
+7. **No silent promotion.** Image-derived, Traditional-form-derived or other externally retrieved candidates remain in the score's evidence/review notes. They do not become trusted Layer-1 knowledge without source/applicability review, validation and explicit acceptance.
+
+### Implementation implications
+- Extend the Layer-2 instance-level review notes so a character can have a non-empty candidate sequence and still carry an unresolved/low-confidence status.
+- Preserve the exact retrieved excerpt and source metadata beside the relevant unresolved claim; do not build a separate review interface.
+- Keep evidence for different script forms separate and explicitly link corresponding forms only when the mapping is supported.
+- Distinguish visual-form evidence from stroke-order evidence in claim types and validation.
+- Add tests for low-confidence candidate retention, Traditional-to-Simplified form mismatch, conflicting script-form candidates, static-image evidence not proving stroke order, and properly sourced numbered/animated stroke evidence.
+- Inspect CWSR v1.2.1 before selecting the concrete representation; do not weaken existing determinate-plan, provenance or acceptance gates.
+
+### Status boundary
+This entry records the user's requested policy and design decisions. It does not claim that these behaviors have been implemented or that any image-derived or Traditional Chinese candidate has been verified. `master` remains untouched.
+
+## 2026-12-23 — Implementation gate for unresolved stroke-sequence candidates
+
+**Record type:** CWSR schema compatibility finding and implementation decision  
+**Branch:** `research/three-layer-agi`
+
+### User authorization
+The user approved proceeding with implementation and saving the discussion about retaining uncertain stroke-sequence candidates, Traditional Chinese fallback, and character-image evidence.
+
+### Repository inspection
+Inspection of the active branch confirmed that CWSR v1.2.1 cannot currently represent a character with a candidate sequence but no accepted stroke plan:
+- The v1.2.1 character schema requires `stroke_plan`.
+- The v1.2.1 `strokePlan` definition requires `plan_status: complete` and a non-empty stroke array.
+- The semantic validator independently rejects a missing/incomplete plan and requires a determinate ordered sequence before instance generation.
+- The general composer also calls `_require_determinate_stroke_plans` and fails if any character has no complete plan.
+
+### Implementation decision
+Do not work around these gates by fabricating a complete plan, marking an uncertain candidate as accepted, hiding the candidate in an unrelated field, or weakening v1.2.1 validation.
+
+A schema-versioned extension is required before unresolved candidates can be valid score content. The proposed CWSR v1.2.2 change should:
+1. Permit a character to have no accepted `stroke_plan` while carrying one or more structured `stroke_sequence_candidates`.
+2. Keep candidate sequence records distinct from accepted `stroke_plan` data.
+3. Store candidate status (for example `unreviewed`, `low_confidence`, `conflicting`, `reviewed_provisional`), confidence/limitations, exact source excerpt, title, URL, locator, retrieval date, script, character form, jurisdiction, evidence type and provenance.
+4. Preserve Simplified and Traditional forms as distinct. A Traditional-form candidate may be retained for comparison against a Simplified target but must be marked non-applicable to the target unless an explicit, reviewed form-equivalence claim supports transfer.
+5. Distinguish `visual_form_evidence`, `stroke_order_evidence`, and `brush_execution_evidence`. A static character image may support visual-form observations but cannot establish temporal stroke order. Numbered diagrams or stepwise/animated sources may support stroke-order candidates when their sequence convention and provenance are documented.
+6. Keep image-derived and cross-form-derived sequences provisional until claim-level review and explicit acceptance.
+7. Update the general composer and semantic validator so a score with unresolved candidate-only characters is valid as a candidate-level Layer-2 instance, while Layer-3 execution/rendering still requires an accepted determinate plan.
+8. Add regression tests for candidate retention, low-confidence status, Traditional/Simplified mismatch, conflicting candidates, static images not proving order, and properly sourced numbered/animated stroke-order evidence.
+
+### Validation boundary
+This entry records the inspection result and the required schema-versioned implementation. No code or schema version has been changed in this commit, and no tests or CI are claimed to pass. CWSR v1.2.1 validation gates remain unchanged. `master` remains untouched.
+
+## 2026-12-23 — Use available stroke candidates and permit explicitly labelled best-effort guesses (CWSR v1.2.1 unchanged)
+
+**User decision:** Keep the active CWSR schema at v1.2.1. Do not introduce a schema version change for this workflow. If a plausible stroke sequence candidate is available, use it in the score and explicitly note that human review may be needed. If reasonable research finds no candidate, the composer may make a best-effort guess, but it must be clearly identified as a machine guess and unverified.
+
+### Source: StrokeOrder.com
+The user supplied https://www.strokeorder.com/ as a reference source. Its public pages describe animated stroke-order guidance for 20,000+ characters, per-character animations, static stroke-order diagrams, and step-by-step guides. Example character page: https://www.strokeorder.com/chinese/%E6%88%91. This is a useful candidate source for stroke-order sequences, not an automatically authoritative standard. Each retrieved character must retain its exact page URL, retrieval date, glyph, form/script applicability, and the relevant diagram/animation locator. The source itself disclaims guarantees of completeness, reliability, and accuracy.
+
+### Terms and rights caution
+The site's Terms of Use state that stroke-order images, animations and worksheets are free for personal/classroom use with attribution and URL, while also restricting website use to personal and non-commercial purposes. Therefore, do not assume its images, animations, worksheets, or extracted content are licensed for commercial redistribution or inclusion in a commercial product/repository. Check current terms and obtain permission or use a separately licensed source before redistributing assets or derived datasets. A URL citation does not itself grant reuse rights.
+
+### Operational policy
+1. Search local trusted Layer-1 knowledge first, then applicable external sources, including StrokeOrder.com.
+2. If a plausible sequence is found, use it as the current working sequence in the Layer-2 score and attach a conspicuous review note: source-derived candidate, not independently verified by this project, human review recommended. Preserve exact source/provenance and form/script applicability.
+3. If multiple sources conflict, retain the conflict in notes and do not conceal the disagreement. Select a working candidate only if the composer has a transparent selection basis; otherwise flag the chosen sequence as tentative and request human review.
+4. For Simplified targets, search Simplified form first. Traditional-form evidence may be used as a fallback candidate only with an explicit Traditional/Simplified form-mismatch note; do not imply equivalence or certainty.
+5. A static character image is evidence of visual form only, not stroke chronology. A numbered stroke diagram, ordered step images, or animation can support a stroke-order candidate if the order is legible and source provenance is captured.
+6. If no usable sequence is found after reasonable research, the composer may produce a best-effort sequence using its available character/component knowledge and general ordering constraints. Mark it explicitly as machine-guessed, unverified, low-confidence/tentative, and requiring human review. Record that no direct source sequence was found and briefly explain the inference basis/limitations. Never fabricate a source or label the guess as sourced.
+7. Preserve the distinction between candidate/guess and human-verified truth in score notes and provenance. Do not silently promote either into trusted Layer-1 knowledge. A human correction should be recorded as an instance-level edit with author and rationale.
+
+### CWSR v1.2.1 compatibility constraint
+The active v1.2.1 schema requires a character `stroke_plan` with `plan_status: complete`, a non-empty ordered stroke list, and `stroke_plan.authoring.origin` from the fixed enum `source_derived`, `human_authored`, or `human_edited`. The semantic validator and composer also reject characters without a complete plan. Existing scope-information attributes and provenance descriptions can carry review notes, confidence/limitations, source references and inference rationale without adding new schema properties.
+
+**Important implementation caveat:** v1.2.1 has no explicit `machine_guessed` authoring-origin value and no first-class candidate status. Do not mislabel a machine guess as human-authored or source-derived merely to pass validation. Before implementing guessed plans under the no-schema-change constraint, inspect the existing supported provenance/notes conventions and choose a truthful encoding that passes the unchanged validator; if no truthful encoding exists, report that narrow incompatibility rather than silently falsifying authorship. Source-backed candidates can be represented as complete working plans with explicit provisional/review-required notes, while preserving their source-derived provenance. Layer-3 output must continue to expose the provisional status and must not imply that review has occurred.
+
+### Validation boundary
+This entry records the user's policy decision and source/rights assessment. No code, schema, tests, or CI were changed or run in this commit. CWSR v1.2.1 remains active; `master` remains untouched.
+
+
+
+## 2026-12-23 — Mandatory per-character stroke sequences and character-level uncertainty notes
+
+**Record type:** General-composer completeness requirement and uncertainty representation decision  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+The user clarified that every calligraphic character in a Layer-2 score instance must have a stroke sequence. StrokeOrder.com may be used as a fallback when local knowledge and other methods do not produce a usable sequence. When confidence is insufficient, uncertainty should be recorded at the character level (a character-level field/note), rather than omitting the sequence.
+
+### Decisions
+1. **Complete character coverage:** Every calligraphic character represented in a Layer-2 score instance must carry a non-empty working stroke sequence. The composer must not leave a character without a sequence merely because confidence is low.
+2. **Evidence priority:** Use trusted local Layer-1 knowledge and applicable local compositional methods first; then search suitable external sources. StrokeOrder.com is an available fallback when the other methods do not work. It is not automatically authoritative; retain the exact character-page URL, retrieval date, glyph/form/script applicability and diagram/animation locator where available.
+3. **Character-level uncertainty:** When a sequence is tentative, attach an explicit note to that character indicating that the sequence is provisional/unverified and human review is recommended. Record the reason for uncertainty, confidence/limitations, evidence and provenance, source conflicts, and whether the sequence is source-derived or inferred. Do not rely only on a score-wide generic warning.
+4. **Best-effort fallback:** If no usable source-derived candidate can be found after reasonable attempts, generate a best-effort working sequence from available character/component knowledge and applicable ordering constraints. Mark it clearly at the character level as machine-guessed, unverified, low-confidence/tentative and requiring human review. Record that no direct sequence source was found and summarize the inference basis/limitations. Never invent a source or describe a guess as source-derived or human-authored.
+5. **Conflict and script-form handling:** Preserve conflicting candidates and the basis for choosing any working sequence. Prefer the target glyph/form. Traditional-form evidence used for a Simplified target must carry an explicit form-mismatch warning; do not imply automatic equivalence.
+6. **Schema constraint:** Keep CWSR v1.2.1 unchanged. Before implementation, inspect its existing character-level fields and permitted extension/attribute conventions to determine where the uncertainty note, confidence, provenance and review recommendation can be truthfully stored. Do not add unsupported schema properties, misstate authorship/origin, or weaken validators simply to force acceptance.
+7. **Layer-3 behavior:** Layer-3 renderers/executors must preserve or surface the character-level provisional/guessed status and must not present an unreviewed sequence as verified. Human corrections are recorded in the Layer-2 instance with reviewer/author and rationale.
+
+### Relationship to earlier decisions
+This decision refines the earlier candidate/guess policy: candidate sequences and best-effort guesses are retained as working sequences, and every calligraphic character must have one in the score instance. Punctuation and other non-character tokens remain outside character stroke-plan resolution and do not require stroke sequences.
+
+### Implementation and validation boundary
+This is a policy/design record only. No schema or code was changed and no tests or CI were run in this commit. The next implementation step is to inspect the exact v1.2.1 character-level schema and validator conventions, then add the uncertainty note without changing the schema. If v1.2.1 has no truthful supported place for a machine-guessed origin or character-level review note, report that precise incompatibility rather than misrepresenting the data. `master` remains untouched.
+
+
+## 2026-12-23 — v1.2.1 character-level uncertainty support and machine-guess origin blocker
+
+**Record type:** Schema/validator inspection and implementation gate  
+**Branch:** `research/three-layer-agi`
+
+### User instruction
+The user approved continuing the implementation investigation and saving this discussion. The required behavior is that every calligraphic character in a Layer-2 score instance has a non-empty working stroke sequence. StrokeOrder.com is a fallback when local knowledge and other methods do not work. Low confidence must be recorded at the character level.
+
+### Exact v1.2.1 findings
+Inspection of `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json` confirms:
+1. The character object already has an optional `information` property referencing `scopeInformation`.
+2. `scopeInformation` supports character-level `notes`, `epistemic_status` (including `sourced`, `inferred`, and `unknown`), `source_refs`, `provenance_refs`, and an extensible `attributes` object whose values may be structured objects/arrays as well as scalar values. This is a truthful existing location for a character-specific uncertainty/review record without changing the schema.
+3. The character object also requires `stroke_plan`. `strokePlan.plan_status` is fixed to `complete`, and `strokes` must be a non-empty array.
+4. `strokePlan.authoring.origin` is required and its enum is exactly `source_derived`, `human_authored`, or `human_edited`. There is no `machine_guessed` or `machine_inferred` value.
+5. The semantic validator independently requires a complete plan and non-empty determinate ordered strokes for every character. It checks that human-authored/human-edited plans have an author, but it does not provide a separate uncertainty or machine-guess origin mechanism.
+
+### Safe implementation conclusion
+- **Character-level uncertainty notes are schema-compatible without a version change.** Use `character.information.notes` and/or structured `character.information.attributes` to record status, confidence/limitations, review recommendation, evidence conflicts, source/form applicability and inference rationale. Set `epistemic_status` consistently (for example `sourced` for source-backed candidates and `inferred` for rule-/model-inferred content), and preserve source/provenance references. Do not put this information only at work or score level.
+- **Source-backed candidates:** A source-derived working sequence can retain `stroke_plan.authoring.origin = source_derived` while the character-level information explicitly says the sequence is provisional/unverified and human review is recommended. This is not an acceptance claim.
+- **Machine guesses:** v1.2.1 has no truthful `stroke_plan.authoring.origin` for a machine-generated guess. It would be false to label a guess `source_derived`, `human_authored`, or `human_edited`. Character-level `information.epistemic_status = inferred` can accurately describe the epistemic status, but it does not satisfy the separate required `stroke_plan.authoring.origin` field. Therefore the full requirement—every character has a sequence, including a no-source machine guess—cannot yet be implemented honestly under the unchanged v1.2.1 contract.
+- Do not bypass the blocker by falsifying origin, dropping the plan, or weakening validation. No schema or code changes were made in this investigation.
+
+### Next decision required
+To satisfy mandatory per-character sequences including machine guesses, the narrowest honest schema change would be to extend the allowed authoring-origin values with a machine-inference origin (for example `machine_inferred`) while retaining the existing complete-plan requirement and recording the character-level uncertainty details in the already-supported `information` object. This would require a schema version change and synchronized validator/composer/tests. If the user's no-schema-change constraint remains absolute, the system must stop and report characters for which only an unsupported machine guess is possible rather than mislabel the guess.
+
+### Validation boundary
+This is an inspection/design finding only. No schema, composer, validator, tests or CI were changed or run. `master` remains untouched.
+
+
+## 2026-12-23 — HanziStroke as an additional fallback and hierarchy-level notes in CWSR v1.2.1
+
+**Record type:** External reference assessment and schema reuse decision  
+**Branch:** `research/three-layer-agi`
+
+### User suggestion
+The user suggested https://www.hanzistroke.com/ as another potentially useful source for character stroke-order sequences and asked whether CWSR v1.2.1 should be patched to add a note field at each level.
+
+### HanziStroke assessment
+The site's public About page describes character lookup, stroke-order animations, writing practice and printable resources. It states that its character animations use Hanzi Writer and its stroke data. This makes HanziStroke a potentially useful discovery and fallback reference for a character-level working sequence, but not an independent authority or proof of calligrapher-specific brush execution.
+
+Operational rules:
+1. Add HanziStroke to the external fallback source pool alongside StrokeOrder.com, after trusted local Layer-1 knowledge and applicable local methods.
+2. Use it as a candidate source, not as an automatically trusted standard. Preserve the exact character-page URL, retrieval date, target glyph, script/form applicability, and the relevant animation/diagram locator where available.
+3. Where practical, identify the underlying data source (the site says its animations use Hanzi Writer stroke data) and distinguish the platform displaying the data from the origin of the underlying stroke data. Do not count two sites displaying the same underlying dataset as independent corroboration.
+4. Preserve uncertainty, conflicts and form mismatch at the character level. Do not silently promote a retrieved sequence into trusted Layer-1 knowledge.
+5. Respect the site's current Terms. They prohibit scraping, crawling, copying, bulk downloading and systematic extraction, and limit the content license to personal, non-commercial learning; they also restrict republishing substantial collections or creating competing datasets/services without written permission. Therefore do not automate bulk harvesting or redistribute HanziStroke content/derived collections in the repository or a commercial product without written permission or a separately verified license. A source URL is not a reuse license.
+
+### CWSR v1.2.1 hierarchy-level note-field inspection
+Inspection of the active `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json` on this branch confirms that the schema already provides a common optional `information` object referencing `scopeInformation` at every relevant hierarchy level:
+- work
+- page
+- line
+- character
+- stroke
+
+The shared `scopeInformation` definition already supports `notes`, `description`, `epistemic_status`, `source_refs`, `provenance_refs`, and structured `attributes`. In addition, several domain-specific structures (such as rhythm/performance annotations) already have their own `notes` properties.
+
+### Recommendation / decision recorded
+Do **not** add a second, direct `note` or `notes` property to each hierarchy object in v1.2.1. That would duplicate the existing `information.notes` mechanism and create two competing places for the same information. Use:
+- `work.information.notes`
+- `page.information.notes`
+- `line.information.notes`
+- `character.information.notes`
+- `stroke.information.notes`
+
+Use the corresponding `information.attributes` for structured fields when needed, and use the appropriate scope's `source_refs` / `provenance_refs` for traceability. Character-level uncertainty about a working sequence belongs in `character.information.notes` and/or `character.information.attributes`, not only in a score-wide note.
+
+This reuse requires no schema-version change and preserves the user's earlier preference to keep CWSR v1.2.1 active. It does not solve the separate authoring-origin incompatibility for machine-guessed plans: v1.2.1 still permits only `source_derived`, `human_authored`, or `human_edited` as `stroke_plan.authoring.origin`. Do not mislabel a machine guess to satisfy that enum; keep that implementation blocker explicit pending a separate decision.
+
+### Validation boundary
+This is a source assessment and schema inspection/design record. No schema, composer, validator, tests or CI were changed or run in this entry. `master` remains untouched.
+
+
+## 2026-12-23 — Composer update and Li Bai 《静夜思》 score-generation request; source-coverage gate
+
+**Record type:** Implementation request, source audit and schema decision gate  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user asked to update the general CWSR composer, generate a Li Bai 《静夜思》 score instance, and save this discussion. The immediately preceding agreement was to reuse CWSR v1.2.1's existing `information.notes` and structured `information.attributes` at work/page/line/character/stroke scopes rather than add duplicate note fields.
+
+### Active composer audit
+The active `layer1_intelligence/notation_authoring/general_cwsr_composer.py`:
+- constructs the generic whole-work → page → line → character hierarchy and preserves punctuation as typed line text units rather than character stroke plans;
+- invokes the exact-glyph Layer-1 resolver;
+- applies explicitly supplied human stroke plans and reviewed external instance evidence;
+- rejects any character without a non-empty determinate ordered stroke plan;
+- validates the score against CWSR v1.2.1 schema and semantic validator before returning it.
+
+The composer currently does not automatically use HanziStroke as a source adapter. The existing character resolver uses the curated GF 0023-2020 primary-feature dataset and requires exact-glyph source records; its current corpus is not complete for all 20 characters in the chosen Simplified poem text.
+
+### Li Bai poem coverage audit
+The intended first poem instance uses the established 20-character, four-line text:
+- 床前明月光
+- 疑是地上霜
+- 举头望明月
+- 低头思故乡
+
+Inspection of `layer1_intelligence/knowledge/sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json` found 19 records in the curated subset. Exact source-backed primary-feature sequences are present for 17 distinct poem glyphs. The following three glyph records explicitly have no sequence codes, no source ID and no locator:
+- 疑
+- 霜
+- 望
+
+The dataset itself states that these three rows are pending source-row extraction and that no character-specific sequence is asserted. Do not fabricate GF 0023-2020 citations for them.
+
+### HanziStroke source and rights findings
+The user suggested https://www.hanzistroke.com/ as an additional useful reference. Current public About page says its character animations use Hanzi Writer and its stroke data. Hanzi Writer documents that its stroke-order data derives from Make Me a Hanzi and is distributed separately under the Arphic Public License. See:
+- https://www.hanzistroke.com/about
+- https://github.com/chanind/hanzi-writer
+- https://github.com/chanind/hanzi-writer-data
+
+HanziStroke's Terms, last updated October 2, 2026, prohibit scraping, crawling, copying, bulk downloading and systematic extraction, and grant only a limited personal, non-commercial learning license. Therefore:
+- HanziStroke may be used for careful individual lookup/visual cross-check, preserving the exact page URL and retrieval date.
+- Do not automate bulk extraction or redistribute HanziStroke site content/assets/collections without written permission.
+- If the project needs reusable machine-readable stroke data, assess the upstream Hanzi Writer Data / Make Me a Hanzi dataset and its Arphic Public License directly, rather than copying HanziStroke's presentation or content.
+- Do not treat HanziStroke and Hanzi Writer Data as independent corroborating sources when they share the same underlying data lineage.
+
+### Outstanding v1.2.1 compatibility blocker
+The user has not yet explicitly authorized a schema-version change. CWSR v1.2.1 permits only `source_derived`, `human_authored`, or `human_edited` for `stroke_plan.authoring.origin`. It has no honest machine-inferred origin. Character-level `information.epistemic_status = inferred` and `information.notes` do not resolve this separate required authoring-origin field.
+
+Do not falsely label a machine guess as source-derived or human-authored. To support the user's requirement that every character has a working sequence even when only a machine inference is available, the narrowest honest change is a coordinated new schema version adding a machine-inference origin (e.g. `machine_inferred`), with corresponding composer, validator and regression-test updates. If v1.2.1 must remain unchanged, the composer must fail/report when no defensible source-backed or human-authored sequence exists.
+
+### Current implementation status
+This entry records the request and audit only. No composer, schema, validator, score instance or tests were changed or generated in this step. The score-generation task is gated on resolving the three missing character sequences and the machine-inferred origin policy. `master` remains untouched.
+
+
+## 2026-12-23 — Keep CWSR v1.2.1 unchanged and expand stroke-sequence discovery methods
+
+**Record type:** User decision, source-research strategy and composer implementation direction  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+The user explicitly rejected a schema change. CWSR v1.2.1 must remain the active schema. The user directed that the missing character stroke sequences should be found by applying multiple research and reasoning methods, rather than treating the current three-character coverage gap as a reason to version the schema.
+
+### Decisions
+1. **No schema change:** Do not add `machine_inferred` (or any other value) to `stroke_plan.authoring.origin`; do not create CWSR v1.2.2 for this task; do not alter the v1.2.1 schema or weaken its semantic validator.
+2. **Broaden the discovery process:** For each unresolved glyph (currently `疑`, `霜`, and `望` in the chosen Simplified `静夜思` text), systematically search multiple admissible routes:
+   - complete and verify the missing source rows in the official GF 0023-2020 material, where the standard actually covers the target form and claim;
+   - inspect the directly licensed upstream Hanzi Writer Data / Make Me a Hanzi resources and their exact data records and license, rather than bulk-copying HanziStroke;
+   - perform individual visual lookups on HanziStroke and StrokeOrder.com where their terms permit, preserving page URL, retrieval date, target glyph/form, and exact diagram/animation locator;
+   - search reputable dictionaries, educational references, calligraphy manuals and other primary/authoritative sources for the exact glyph and script/form;
+   - compare candidate sequences across sources while checking data lineage so mirrors of the same dataset are not counted as independent corroboration;
+   - apply Layer-1 decomposition and evidence-backed compositional constraints only as a cross-check or constrained derivation, never as a fabricated source citation.
+3. **Target-form applicability:** Prefer Simplified glyph-form evidence for this Simplified poem instance. If Traditional or historical-form evidence is used, record the mismatch and justify any transfer; do not silently treat forms as identical.
+4. **Evidence records:** Preserve each candidate's exact sequence, source title and URL, retrieval date, source/data lineage, license/access terms, glyph and script/form, locator, claim scope, confidence, conflicts and review status. Distinguish a directly observed/source-derived sequence from a sequence reconstructed by applying ordering constraints.
+5. **Do not stop at the first source:** Use several methods and triangulate. If sources disagree, retain the alternatives and explain the adjudication. A sequence is not established merely because multiple websites display it when they share one upstream dataset.
+6. **Respect licenses and access terms:** Do not scrape or bulk-extract HanziStroke. Use upstream data under its own license when suitable, and verify rights before committing source data or derived datasets to the repository.
+7. **Schema-compliant authorship:** A complete sequence must still satisfy the unchanged v1.2.1 authoring-origin enum truthfully. Use `source_derived` only for a sequence genuinely derived from recorded source evidence, `human_authored` only when a human actually authored it, and `human_edited` only after an actual human edit. Do not relabel an automated guess to force validation. The preferred next step is therefore to find defensible source-backed sequences or obtain explicit human-authored/reviewed plans for any remaining glyphs; if neither is available, report the exact unresolved constraint rather than falsifying metadata.
+8. **Generic composer remains generic:** Implement reusable source adapters/resolution strategies in Layer 1 and keep the general composer free of Li Bai-specific code, identifiers, fixtures or hard-coded sequences. The poem remains ordinary user input to the generic composer.
+
+### Scope and status
+This is a decision and research-direction record. It does not claim that the three missing sequences have already been retrieved, that the composer has been updated, or that the Li Bai score has been generated. No schema, composer, validator, score or tests were changed or run in this save operation. `master` remains untouched.
+
+
+## 2026-12-23 — Resolve missing 静夜思 glyph sequences through licensed source geometry and generate CWSR v1.2.1 score
+
+**Record type:** User decision, multi-source research, Layer-1 resolver/composer implementation, generated Layer-2 instance and validation  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+The user explicitly directed that CWSR v1.2.1 must remain unchanged and that the missing stroke sequences should be found using multiple methods. No schema-version change, new authoring-origin enum, validator weakening or fabricated authorship is permitted.
+
+### Source research and evidence outcome
+The three glyphs missing from the curated GF 0023-2020 primary-feature subset were resolved with an additional source route:
+- `疑`: 14 ordered source strokes.
+- `霜`: 17 ordered source strokes.
+- `望`: 11 ordered source strokes.
+
+The fallback records were retrieved directly from the upstream `chanind/hanzi-writer-data` repository, dataset version 2.0.1, with exact per-glyph Git blob identifiers, record URLs, vector paths and median points retained. Upstream describes the data lineage as Make Me a Hanzi / Arphic Technology font data and declares the Arphic Public License. The applicable license text is copied into the repository at `layer1_intelligence/knowledge/sources/calligraphy/licenses/ARPHICPL.TXT`; the source is registered in the calligraphy source registry.
+
+Other individual lookup sources (including StrokeOrder.com, HanziStroke and Chinese stroke-order reference pages) were used as discovery/cross-check routes for glyph identity and stroke counts. HanziStroke's anti-scraping and non-commercial terms were respected: no bulk extraction or redistribution of its site content was performed. Websites displaying the same upstream Hanzi Writer data are not counted as independent corroboration.
+
+**Scope limitation:** Hanzi Writer Data supplies ordered stroke segmentation, vector path geometry and median points. It does not supply pedagogical Chinese stroke-name/subtype labels or a calligrapher-specific brush-performance sequence. The three fallback characters therefore use the existing CWSR WORK concept `cwsr.work.stroke.path_geometry`, with exact source geometry preserved at stroke level. The instance does not falsely claim that this is a historical calligrapher's brush trajectory. Detailed stroke-name/subtype mapping and brush execution remain open for separate evidence/review.
+
+### Implementation
+1. Added `layer1_intelligence/knowledge/sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json` containing the exact upstream ordered geometry records for the three glyphs.
+2. Added the upstream APL license copy and registered the dataset, version, lineage, license, access constraints, source URLs and limitations in `layer1_intelligence/knowledge/sources/calligraphy/source_registry/sources.json`.
+3. Updated `layer1_intelligence/notation_authoring/character_knowledge_resolver.py`:
+   - exact local GF 0023-2020 primary-feature sequences remain first priority;
+   - when an exact local sequence is absent, Kaishu may use the licensed Hanzi Writer ordered vector geometry fallback;
+   - stroke order and geometry are source-derived, while unsupplied stroke-name labels and brush execution are explicitly not inferred;
+   - provenance, source blob IDs, record URLs, vector paths and median points are retained.
+4. Updated `layer1_intelligence/notation_authoring/general_cwsr_composer.py` to document and use the reusable Layer-1 fallback through its existing generic resolver call. No Li Bai-specific branch, glyph list or hard-coded poem sequence was added to the general composer.
+5. Added `layer1_intelligence/notation_authoring/tests/test_hanzi_writer_geometry_fallback.py` and a generic CLI `tools/generate_cwsr_score.py`. The request for this particular poem is kept separately at `layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.json`.
+
+### Generated score
+The general composer generated and saved:
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`
+
+The score uses the exact four-line input:
+- 床前明月光
+- 疑是地上霜
+- 举头望明月
+- 低头思故乡
+
+Generation output:
+- Score ID: `cwsr-libai-jingyesi-kaishu-v1-2-1`
+- Schema: `cwsr.calligraphy_score` v`1.2.1` (unchanged)
+- Character occurrences: 20
+- Complete non-empty stroke plans: 20
+- Stroke instances: 153
+- The three geometry-fallback characters carry 14, 17 and 11 ordered strokes respectively.
+- The remaining character plans use the local exact-glyph GF 0023-2020 primary-feature records. The coverage report identifies 17 distinct glyphs in the poem, of which 3 use the new geometry fallback and 14 use the local primary-feature sequences.
+
+The score was saved only after both JSON Schema validation and the CWSR semantic validator succeeded. Every stroke retains the required WORK, RHYTHM and PERFORMANCE carriers.
+
+### Test and CI results
+The dedicated generation workflow completed successfully:
+- Hanzi Writer fallback tests: 2 passed.
+- General composer tests: 15 passed.
+- CWSR semantic/schema validation tests: 13 passed.
+- Score generation and schema/semantic validation: passed.
+
+The full repository unittest run still fails on pre-existing unrelated tests: 204 tests ran, with 1 failure, 7 errors and 2 skipped. The observed failures include hierarchical knowledge-analysis tests whose synthetic glyph fixtures (甲、乙、丙、丁、戊、己、庚、辛、壬、癸、子、丑、寅、卯、辰、巳、午、未、申、酉) have no determinate stroke plans, plus a taxonomy-mapping test expecting `incomplete` where the current implementation reports `failed`. The new fallback tests and focused composer/schema tests pass; do not describe the complete repository suite as green.
+
+### Commits and scope
+- Initial generated score + coverage commit: `bfbdf1685ba21b62a915097d668f4a1491f30f08`.
+- Final stable score-ID correction commit: `e81498e14583f93adeb7b2507f1a6a3fd3e518df`.
+- Score file: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`.
+- Coverage file: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`.
+- All changes are on `research/three-layer-agi`; `master` remains untouched.
+- CWSR v1.2.1 schema and semantic contract remain unchanged.

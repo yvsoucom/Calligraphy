@@ -6,7 +6,9 @@ import copy
 import unittest
 from pathlib import Path
 
-from layer1_intelligence.notation_authoring.general_cwsr_composer import AuthoringRequest, compose_score
+from layer1_intelligence.notation_authoring.general_cwsr_composer import (
+    SCHEMA_ID, SCHEMA_VERSION, _taxonomy_pins,
+)
 from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
     DOMAINS, build_hierarchical_analysis_plan,
 )
@@ -23,15 +25,51 @@ class Request:
     script_profile = "kaishu"
 
 
+def build_analysis_only_score():
+    """Build a structural draft without inventing character stroke sequences.
+
+    These tests exercise the analysis planner, not score generation. Character
+    stroke plans are deliberately absent so the planner can create research
+    tasks for unresolved glyphs without treating them as verified notation.
+    """
+    lines = []
+    for line_index, text in enumerate(GENERIC_TEXT.split("\n"), start=1):
+        characters = [
+            {
+                "character_id": f"line-{line_index}-char-{character_index}",
+                "character_index": character_index,
+                "glyph": glyph,
+            }
+            for character_index, glyph in enumerate(text, start=1)
+        ]
+        lines.append({
+            "line_id": f"line-{line_index}",
+            "line_index": line_index,
+            "text": text,
+            "characters": characters,
+        })
+    return {
+        "schema_id": SCHEMA_ID,
+        "schema_version": SCHEMA_VERSION,
+        "score_id": "cwsr-generic-hierarchy-analysis-test",
+        "score_version": "analysis-test",
+        "taxonomy_versions": _taxonomy_pins(),
+        "work": {
+            "work_id": WORK_ID,
+            "title": Request.title,
+            "text": GENERIC_TEXT,
+            "pages": [{
+                "page_id": "page-1",
+                "page_index": 1,
+                "lines": lines,
+            }],
+        },
+    }
+
+
 class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
     def setUp(self):
-        self.score, _ = compose_score(
-            AuthoringRequest(
-                text=GENERIC_TEXT, script_profile="kaishu",
-                scenario="quiet_studio", title=Request.title,
-            ),
-            knowledge_root=EMPTY_KNOWLEDGE,
-        )
+        self.score = build_analysis_only_score()
         self.knowledge_root = EMPTY_KNOWLEDGE
 
     def test_creates_whole_page_line_and_every_character_task(self):

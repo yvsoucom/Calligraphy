@@ -1,8 +1,9 @@
 """General-purpose CWSR v1.2.1 authoring pipeline.
 
 This composer turns user-supplied text into a schema-pinned hierarchical score.
-Exact source-backed primary-feature sequences form complete plans at their
-declared granularity; unresolved subtypes and component structures remain explicit.
+Exact local primary-feature sequences take priority; the Layer-1 resolver may use
+licensed source-ordered vector geometry as a Kaishu fallback when exact sequence
+records are absent. Unsupported stroke labels and brush execution remain explicit.
 """
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
@@ -29,6 +30,7 @@ try:
     from layer1_intelligence.notation_authoring.taxonomy_mapping_agent import (
         assess_taxonomy_candidates, select_ranked_applicable_findings,
     )
+    from layer1_intelligence.notation_authoring.external_instance_evidence import apply_provisional_external_evidence
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
@@ -37,6 +39,7 @@ except ImportError:
     from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan, complete_hierarchical_analysis
     from taxonomy_annotation_mapper import apply_explicit_taxonomy_annotations
     from taxonomy_mapping_agent import assess_taxonomy_candidates, select_ranked_applicable_findings
+    from layer1_intelligence.notation_authoring.external_instance_evidence import apply_provisional_external_evidence
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
@@ -111,6 +114,8 @@ class AuthoringRequest:
     knowledge_roots: list[str] = field(default_factory=list)
     # Layer-2 instance-specific plans keyed by character_id or glyph.
     stroke_plans: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # Claim-level reviewed external evidence for provisional instance composition.
+    external_character_evidence: list[dict[str, Any]] = field(default_factory=list)
 
 
 def _slug(value: str) -> str:
@@ -745,9 +750,10 @@ def compose_score(
     allow_proposed: bool = True,
     knowledge_root: Path | None = None,
     research_agent: Any = None,
-    use_web_research: bool = False,
+    use_web_research: bool = True,
     research_read_limit: int = 5,
     taxonomy_mapping_agent: Any = None,
+    external_character_evidence: list[dict[str, Any]] | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
     _validate_request(request)
@@ -826,6 +832,9 @@ def compose_score(
         score["performance"] = request.performance
     _apply_scenario_profile(score, request)
     effective_knowledge_root = knowledge_root or KNOWLEDGE_ROOT
+    # Layer 1 resolves exact local character records first, then its licensed
+    # source-ordered geometry fallback for unresolved Kaishu glyphs. The generic
+    # composer remains independent of any particular poem or work.
     character_knowledge = resolve_character_knowledge(
         score,
         request,
@@ -833,8 +842,15 @@ def compose_score(
         repo_root=REPO_ROOT,
     )
     _apply_request_stroke_plans(score, request)
+    coverage_external_evidence = apply_provisional_external_evidence(
+        score,
+        external_character_evidence if external_character_evidence is not None
+        else request.external_character_evidence,
+        script_profile=request.script_profile,
+    )
     coverage = retrieve_knowledge(request, knowledge_root)
     coverage["character_knowledge"] = character_knowledge
+    coverage["external_instance_evidence"] = coverage_external_evidence
     recursive_traversal = _trace_score_hierarchy(score["work"])
     coverage["recursive_composition"] = {
         "strategy": "depth_first_recursive",
@@ -1258,11 +1274,14 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     request = load_text_request(args.request) if args.request.suffix.lower() == ".txt" else load_request(args.request)
     research_agent = None
-    use_agent_web = args.web_search or bool(os.environ.get("BRAVE_SEARCH_API_KEY"))
+    # Web is the final fallback for unresolved character gaps. The research agent's
+    # provider order is local catalogue first, then public web; without credentials
+    # the failure is retained in the coverage report for human correction.
+    use_agent_web = not args.no_agent_research
     if not args.no_agent_research:
         # The implemented Layer-1 research agent is invoked only for exact-glyph
-        # knowledge gaps. Web search is used when explicitly requested or when
-        # a provider credential is already configured in the runtime.
+        # knowledge gaps. It tries local catalogue sources first and public web
+        # research only if local retrieval yields no readable source material.
         from layer1_intelligence.notation_system_develop.notation_system_agent import (
             NotationSystemAgent,
         )

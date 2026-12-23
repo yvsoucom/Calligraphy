@@ -1,9 +1,10 @@
 """Exact-glyph knowledge retrieval and conservative CWSR character enrichment.
 
-The resolver consumes structured Layer-1 character records. It may author a
-partial stroke plan only when a source provides a count and a complete ordered
-primary-feature sequence. It never upgrades primary feature codes into detailed
-stroke subtypes or invents component decomposition.
+The resolver prefers exact structured Layer-1 primary-feature sequences. For
+Kaishu glyphs without such a sequence, it can use the licensed Hanzi Writer Data
+fallback for source-ordered vector stroke geometry, while explicitly leaving
+Chinese stroke-name/subtype classification and brush execution unresolved.
+It never invents source claims or component decomposition.
 """
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
@@ -180,6 +181,58 @@ def _load_component_registry(script_profile: str, repo_root: Path) -> dict[str, 
     }
 
 
+def _analyze_component_order_record(
+    record: dict[str, Any], *, script_profile: str
+) -> dict[str, Any]:
+    """Analyze an exact-glyph decomposition with the evidence-aware rule resolver.
+
+    The reusable component registry is never treated as a character decomposition.
+    A decomposition record must carry its own components and ordering evidence.
+    Results remain candidates until uniquely ordered, audited and accepted.
+    """
+    structure = record.get("components") or record.get("component_structure")
+    if isinstance(structure, dict):
+        components = structure.get("components")
+    else:
+        components = structure
+    evidence = record.get("component_order_evidence")
+    character_form = record.get("character_form")
+    jurisdiction = record.get("jurisdiction")
+    if not isinstance(components, list) or not components:
+        return {
+            "status": "no_character_specific_decomposition",
+            "reason": "The exact-glyph record does not contain a component list.",
+        }
+    if not isinstance(evidence, list) or not evidence:
+        return {
+            "status": "decomposition_without_ordering_evidence",
+            "reason": "Component membership alone does not establish component stroke order.",
+        }
+    if not isinstance(character_form, str) or not character_form.strip():
+        return {
+            "status": "missing_character_form",
+            "reason": "Character-form scope is required before applying component-order rules.",
+        }
+    try:
+        from layer1_intelligence.notation_authoring.compositional_resolver import (
+            build_precedence_graph, is_usable_by_composer,
+        )
+        result = build_precedence_graph(
+            components, evidence, script_profile=script_profile,
+            character_form=character_form, jurisdiction=jurisdiction,
+        )
+        return {
+            "status": (
+                "accepted_unique_component_order"
+                if is_usable_by_composer(result)
+                else "component_order_requires_review_or_is_ambiguous"
+            ),
+            "resolution": result,
+        }
+    except (TypeError, ValueError, KeyError) as exc:
+        return {"status": "invalid_component_order_record", "reason": str(exc)}
+
+
 def _validate_sequence(record: dict[str, Any], taxonomy: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     count = record.get("stroke_count")
@@ -215,9 +268,119 @@ def _validate_sequence(record: dict[str, Any], taxonomy: dict[str, Any]) -> list
         check = taxonomy["work_stroke_family_checks"].get(feature, {})
         if not check.get("exists") or not check.get("stroke_scope"):
             errors.append(f"primary feature {feature!r} has no matching CWSR WORK stroke-family concept")
+    if record.get("sequence_status") != "primary_feature_transcribed":
+        errors.append(
+            "sequence_status must be primary_feature_transcribed before a sequence can be promoted"
+        )
+    if record.get("full_stroke_subtype_status") not in {
+        "pending_subtype_mapping", "complete"
+    }:
+        errors.append("full_stroke_subtype_status must be pending_subtype_mapping or complete")
     if not record.get("source_id") or not record.get("source_locator"):
         errors.append("character sequence record must identify source_id and source_locator")
     return errors
+
+
+def _load_hanzi_writer_geometry_record(glyph: str, knowledge_root: Path) -> tuple[Path, dict[str, Any]] | None:
+    """Load one exact-glyph ordered vector record from the licensed upstream fallback."""
+    path = knowledge_root / "sources" / "calligraphy" / "foundations" / "hanzi_writer_stroke_geometry_fallback.json"
+    data = _read_json(path)
+    if not isinstance(data, dict):
+        return None
+    for record in data.get("records", []):
+        if (
+            isinstance(record, dict)
+            and record.get("glyph") == glyph
+            and record.get("script_profile") == "kaishu"
+            and isinstance(record.get("stroke_paths"), list)
+            and record.get("stroke_paths")
+            and isinstance(record.get("medians"), list)
+            and len(record["medians"]) == len(record["stroke_paths"])
+        ):
+            return path, record
+    return None
+
+
+def _apply_hanzi_writer_geometry(
+    score: dict[str, Any],
+    glyph: str,
+    character_id: str,
+    record: dict[str, Any],
+    *,
+    source_id: str,
+    provenance_id: str,
+) -> None:
+    """Attach source-ordered glyph geometry without inventing stroke-name labels."""
+    strokes = []
+    for index, (path_data, median) in enumerate(
+        zip(record["stroke_paths"], record["medians"]), start=1
+    ):
+        strokes.append({
+            "stroke_id": f"{character_id}-stroke-{index}",
+            "stroke_index": index,
+            "stroke_type_concept_id": "cwsr.work.stroke.path_geometry",
+            "rhythm": {},
+            "performance": {},
+            "information": {
+                "epistemic_status": "sourced",
+                "notes": (
+                    "The ordered stroke path and median are copied from the source data. "
+                    "This record does not supply a Chinese stroke-name/subtype label or "
+                    "a calligrapher-specific brush trajectory."
+                ),
+                "attributes": {
+                    "geometry_format": "Hanzi Writer SVG path data",
+                    "geometry_path": path_data,
+                    "median_points": median,
+                    "source_stroke_index": index,
+                    "coordinate_space": "Hanzi Writer glyph canvas",
+                    "stroke_name_classification": "not_supplied_by_source",
+                },
+                "source_refs": [source_id],
+                "provenance_refs": [provenance_id],
+            },
+            "source_refs": [source_id],
+        })
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                if character.get("character_id") != character_id:
+                    continue
+                if character.get("glyph") != glyph:
+                    raise ValueError("Character ID/glyph mismatch while applying source geometry")
+                if character.get("stroke_plan"):
+                    return
+                character["stroke_plan"] = {
+                    "plan_status": "complete",
+                    "authoring": {"origin": "source_derived"},
+                    "source_refs": [source_id],
+                    "strokes": strokes,
+                }
+                information = character.setdefault("information", {})
+                information["epistemic_status"] = "sourced"
+                notes = information.get("notes", "")
+                addition = (
+                    "Stroke count, segmentation, order, vector paths and medians are source-derived "
+                    "from Hanzi Writer Data (Make Me a Hanzi / Arphic font lineage). The source is "
+                    "font-derived standard glyph geometry, not a historical calligrapher's exemplar. "
+                    "Chinese pedagogical stroke-name/subtype labels and brush execution are not "
+                    "provided; do not infer them from this geometry record."
+                )
+                information["notes"] = (notes + " " + addition).strip()
+                information.setdefault("source_refs", [])
+                if source_id not in information["source_refs"]:
+                    information["source_refs"].append(source_id)
+                information.setdefault("provenance_refs", [])
+                if provenance_id not in information["provenance_refs"]:
+                    information["provenance_refs"].append(provenance_id)
+                attributes = information.setdefault("attributes", {})
+                attributes["stroke_sequence_basis"] = "source_ordered_vector_geometry"
+                attributes["stroke_name_classification"] = "not_supplied_by_source"
+                attributes["source_dataset"] = "hanzi-writer-data 2.0.1"
+                attributes["source_glyph_record"] = record.get("upstream_record_url")
+                attributes["source_blob_sha"] = record.get("upstream_blob_sha")
+                attributes["source_stroke_count"] = record.get("stroke_count")
+                return
 
 
 def resolve_character_knowledge(
@@ -388,16 +551,89 @@ def resolve_character_knowledge(
             if record.get("full_stroke_subtype_status") != "complete":
                 glyph_row["gaps"].append("Full script-specific stroke subtype mapping remains unresolved.")
         elif not sequence_matches:
-            glyph_row["knowledge_status"] = "no_exact_character_sequence"
-            glyph_row["gaps"].append("No exact-glyph character-specific stroke sequence record was found.")
+            geometry_match = (
+                _load_hanzi_writer_geometry_record(glyph, knowledge_root)
+                if request.script_profile == "kaishu" else None
+            )
+            if geometry_match:
+                geometry_path, geometry_record = geometry_match
+                source_id = "hanzi_writer_data_make_me_a_hanzi_arphic"
+                provenance_id = "prov-knowledge-hanzi-writer-data-arphic"
+                source_meta = _source_metadata(knowledge_root, source_id)
+                if not any(
+                    item.get("provenance_id") == provenance_id
+                    for item in score.setdefault("provenance", [])
+                    if isinstance(item, dict)
+                ):
+                    score["provenance"].append({
+                        "provenance_id": provenance_id,
+                        "epistemic_status": "sourced",
+                        "source": source_meta.get("title") or source_id,
+                        "description": (
+                            "Ordered vector stroke paths and median centerlines from Hanzi Writer "
+                            "Data 2.0.1, derived from Make Me a Hanzi and Arphic font data. "
+                            "The data provides stroke segmentation/order and geometry, not "
+                            "pedagogical stroke-name labels or calligrapher-specific brush execution."
+                        ),
+                        "sha256": hashlib.sha256(geometry_path.read_bytes()).hexdigest(),
+                    })
+                added_for_glyph = False
+                for page in score.get("work", {}).get("pages", []):
+                    for line in page.get("lines", []):
+                        for character in line.get("characters", []):
+                            if character.get("glyph") != glyph or character.get("stroke_plan"):
+                                continue
+                            _apply_hanzi_writer_geometry(
+                                score, glyph, character["character_id"], geometry_record,
+                                source_id=source_id, provenance_id=provenance_id,
+                            )
+                            added_for_glyph = True
+                glyph_row["stroke_plan_added"] = added_for_glyph
+                glyph_row["knowledge_status"] = "source_ordered_stroke_geometry"
+                glyph_row["source_records"].append({
+                    "path": str(geometry_path.relative_to(repo_root)) if geometry_path.is_relative_to(repo_root) else str(geometry_path),
+                    "source_id": source_id,
+                    "source_title": source_meta.get("title"),
+                    "source_url": source_meta.get("url"),
+                    "source_locator": geometry_record.get("upstream_path"),
+                    "source_record_url": geometry_record.get("upstream_record_url"),
+                    "source_blob_sha": geometry_record.get("upstream_blob_sha"),
+                    "character_form": geometry_record.get("character_form"),
+                    "stroke_count": geometry_record.get("stroke_count"),
+                    "license": source_meta.get("license"),
+                    "sequence_basis": "ordered_source_vector_stroke_array",
+                })
+                glyph_row["gaps"].append(
+                    "Source stroke geometry is complete, but Chinese stroke-name/subtype labels and calligrapher-specific brush execution remain unresolved."
+                )
+            else:
+                glyph_row["knowledge_status"] = "no_exact_character_sequence"
+                glyph_row["gaps"].append("No exact-glyph character-specific stroke sequence record was found.")
         elif invalid_sequence_records:
             glyph_row["knowledge_status"] = "invalid_or_unmapped_sequence"
             glyph_row["gaps"].append("Exact-glyph sequence records failed structural or taxonomy validation.")
 
         if not structure_matches:
-            glyph_row["gaps"].append("No exact-glyph component decomposition record was found; do not infer component membership from the reusable registry.")
+            glyph_row["component_structure_status"] = "no_character_specific_decomposition"
+            glyph_row["gaps"].append(
+                "No exact-glyph component decomposition record was found; the reusable component registry cannot establish character membership."
+            )
         else:
             glyph_row["component_structure_status"] = "candidate_record_requires_review"
+            glyph_row["component_order_analyses"] = [
+                {
+                    "record_path": str(path.relative_to(repo_root)) if path.is_relative_to(repo_root) else str(path),
+                    **_analyze_component_order_record(record, script_profile=request.script_profile),
+                }
+                for path, record in structure_matches
+            ]
+            if not any(
+                item.get("status") == "accepted_unique_component_order"
+                for item in glyph_row["component_order_analyses"]
+            ):
+                glyph_row["gaps"].append(
+                    "Character decomposition was found, but no unique audited and accepted component-derived stroke order is available."
+                )
 
         occurrences.append(glyph_row)
 
@@ -439,7 +675,10 @@ def run_notation_agent_for_character_gaps(
                 "gaps": list(item["gaps"]),
             })
     if not gaps:
-        return {"status": "not_needed", "gap_count": 0, "sources": [], "claims": []}
+        return {
+            "status": "not_needed", "gap_count": 0, "sources": [], "claims": [],
+            "unresolved_characters": [], "human_review_required": False,
+        }
 
     instruction_lines = [
         "Research the following character-specific CWSR knowledge gaps. "
@@ -476,6 +715,13 @@ def run_notation_agent_for_character_gaps(
         result = agent.run(request)
         payload = asdict(result)
         payload["knowledge_gap_count"] = len(gaps)
+        payload["unresolved_characters"] = gaps
+        payload["human_review_required"] = True
+        payload["human_action"] = (
+            "Review the retrieved source text and claims for each listed character. "
+            "If retrieval failed or evidence is insufficient/conflicting, manually correct "
+            "the character knowledge or leave the score unresolved; do not guess."
+        )
         payload["promotion_policy"] = (
             "Agent discoveries and extracted claims remain review-required. "
             "No agent output is automatically promoted into the CWSR score or verified corpus."
@@ -485,6 +731,12 @@ def run_notation_agent_for_character_gaps(
         return {
             "status": "agent_unavailable",
             "knowledge_gap_count": len(gaps),
+            "unresolved_characters": gaps,
+            "human_review_required": True,
+            "human_action": (
+                "Automatic research failed. Review the error and manually supply or correct "
+                "the missing character evidence; unresolved fields remain unknown."
+            ),
             "error": str(exc),
             "sources": [],
             "claims": [],

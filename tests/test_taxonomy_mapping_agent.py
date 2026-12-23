@@ -126,14 +126,20 @@ class TaxonomyMappingAgentTests(unittest.TestCase):
                                            taxonomies=self.taxonomies)
         self.assertEqual(accepted["taxonomy_annotation"]["expression"]["gesture"], "documented")
 
-
     def test_missing_audit_stage_blocks_acceptance(self):
         def agent(packet):
             return {"assessments": [{
                 "concept_id": "cwsr.work.balance",
                 "semantic": {"status": "supported", "domain_match": True, "scope_match": True},
                 "evidence": {"status": "supports", "source_refs": ["src:1"]},
-                "audit": {"source_identity": "passed"},
+                # The supplied stage is validly passed; the other four are absent.
+                # Missing stages should therefore be incomplete, not a failed audit.
+                "audit": {
+                    "source_identity": {
+                        "status": "passed",
+                        "rationale": "Fixture identity was checked.",
+                    },
+                },
             }]}
         result = assess_taxonomy_candidates(self.finding, agent, taxonomies=self.taxonomies)
         item = result["assessments"][0]
@@ -170,7 +176,6 @@ class TaxonomyMappingAgentTests(unittest.TestCase):
         self.assertEqual([], result["selected_findings"])
         self.assertEqual("equal_source_rank_requires_conflict_review",
                          result["unresolved_groups"][0]["reason"])
-
 
     def test_out_of_scope_high_trust_source_does_not_beat_applicable_source(self):
         findings = [
