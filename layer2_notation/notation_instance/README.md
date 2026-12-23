@@ -5,7 +5,7 @@ This directory contains the active Layer-2 notation instances plus explicitly id
 ## Active structure
 
 - `instances/libai_jingyesi_v1.2.1_scenarios/` — three canonical CWSR v1.2.1 Li Bai 《静夜思》 scenario JSON instances. The scenarios share the same four-line, 20-character structure and differ only in explicitly authored RHYTHM/PERFORMANCE content. They contain no fabricated gap relations.
-- `performance_scenarios/` — historical synthetic 0.3.0-draft design fixtures. Their schema is archived under `notation_system/schemas/legacy/`; the complete unittest suite retains them only as legacy regression inputs. They are not consumed by the general composer and are not active CWSR v1.2.1 instances. A future cleanup should move them under `legacy/` and update the test path atomically.
+- `legacy/performance_scenarios_v0.3.0_draft/` — archived synthetic 0.3.0-draft design fixtures. Their schema is archived under `notation_system/schemas/legacy/`; the complete unittest suite retains them only as legacy regression inputs. They are not consumed by the general composer and are not active CWSR v1.2.1 instances.
 
 ## Legacy archive
 
