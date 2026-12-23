@@ -25,7 +25,7 @@ The audit corrected documentation and status labels where the evidence was clear
 - `notation_authoring/tests/` — current authoring tests.
 - `notation_authoring/rendering/pdf/cwsr_score_renderer_v1_2_1.py` — canonical v1.2.1 PDF compiler.
 - `notation_authoring/rendering/pdf/cwsr_score_renderer.py` — schema-version dispatcher; its pre-v1.2.1 fallback still contains historical rendering logic and reads the old symbol registry.
-- `notation_authoring/rendering/pdf/legacy/cwsr_score_renderer_v1.py` — archived v1.0.0 renderer, imported only by the public schema dispatcher for historical score reproduction.
+- `notation_authoring/rendering/pdf/legacy/cwsr_score_renderer_v1.py` — archived v1.0.0 renderer, imported by the public schema dispatcher and its dedicated historical regression test.
 - `knowledge/sources/calligraphy/` — shared source witnesses, work/calligrapher records, rights and provenance metadata.
 - `knowledge/sources/calligraphy/foundations/` and relevant source-backed knowledge records — reusable source data; preserve evidence and source identity.
 - `notation_system_develop/` — notation-system research, source verification, claim-level knowledge and proposal workflow. This is Layer-1 notation-system engineering, not Layer-2 score-instance storage.
@@ -148,6 +148,6 @@ No source evidence, active v1.2.1 score, taxonomy, schema or compatibility shim 
 - Archived the three CWSR 0.3.0-draft performance scenario JSON files and their README under `layer2_notation/notation_instance/legacy/performance_scenarios_v0.3.0_draft/`. The JSON contents were copied unchanged; the original active-looking paths have been removed after the archived copies and test path were verified.
 - Updated `tests/test_cwsr_performance_scenarios.py` to read the archived fixtures. The focused test remains in the main test suite so its historical schema/reference/time-model regression coverage continues to run.
 - Updated Layer-2 root, notation-instance and legacy archive documentation. The 0.3.0-draft family is no longer presented as an active instance directory.
-- Moved the CWSR v1.0.0 renderer module to `layer1_intelligence/notation_authoring/rendering/pdf/legacy/cwsr_score_renderer_v1.py`, added a legacy package README, and updated the public dispatcher to import the archived renderer from that package.
+- Moved the CWSR v1.0.0 renderer module to `layer1_intelligence/notation_authoring/rendering/pdf/legacy/cwsr_score_renderer_v1.py`, added a legacy package README, and updated the public dispatcher and `tests/test_cwsr_v1_authoring_renderer.py` to import the archived renderer from that package.
 - The pre-v1.0.0 renderer is still embedded in `cwsr_score_renderer.py` and still reads the historical standalone symbol registry. It was deliberately not split in this change because its normalization, font and registry helpers are coupled to that path. This is a remaining extraction task, not a completed isolation.
 - `tests/test_cwsr_score_renderer.py` remains as regression coverage for the public dispatcher and legacy inputs; `tests/test_cwsr_v1_2_1_pdf_renderer.py` remains the dedicated current v1.2.1 renderer suite.
