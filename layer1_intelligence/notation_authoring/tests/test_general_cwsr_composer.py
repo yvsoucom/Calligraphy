@@ -401,6 +401,10 @@ class GeneralComposerTests(unittest.TestCase):
             character["stroke_plan"]["authoring"]["origin"],
             "source_derived",
         )
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(list(Draft202012Validator(schema).iter_errors(score)), [])
+        from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
+        self.assertEqual(validate_score(score, allow_proposed=True), [])
 
 
 if __name__ == "__main__":
