@@ -566,3 +566,32 @@ This decision refines the earlier candidate/guess policy: candidate sequences an
 
 ### Implementation and validation boundary
 This is a policy/design record only. No schema or code was changed and no tests or CI were run in this commit. The next implementation step is to inspect the exact v1.2.1 character-level schema and validator conventions, then add the uncertainty note without changing the schema. If v1.2.1 has no truthful supported place for a machine-guessed origin or character-level review note, report that precise incompatibility rather than misrepresenting the data. `master` remains untouched.
+
+
+## 2026-12-23 — v1.2.1 character-level uncertainty support and machine-guess origin blocker
+
+**Record type:** Schema/validator inspection and implementation gate  
+**Branch:** `research/three-layer-agi`
+
+### User instruction
+The user approved continuing the implementation investigation and saving this discussion. The required behavior is that every calligraphic character in a Layer-2 score instance has a non-empty working stroke sequence. StrokeOrder.com is a fallback when local knowledge and other methods do not work. Low confidence must be recorded at the character level.
+
+### Exact v1.2.1 findings
+Inspection of `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json` confirms:
+1. The character object already has an optional `information` property referencing `scopeInformation`.
+2. `scopeInformation` supports character-level `notes`, `epistemic_status` (including `sourced`, `inferred`, and `unknown`), `source_refs`, `provenance_refs`, and an extensible `attributes` object whose values may be structured objects/arrays as well as scalar values. This is a truthful existing location for a character-specific uncertainty/review record without changing the schema.
+3. The character object also requires `stroke_plan`. `strokePlan.plan_status` is fixed to `complete`, and `strokes` must be a non-empty array.
+4. `strokePlan.authoring.origin` is required and its enum is exactly `source_derived`, `human_authored`, or `human_edited`. There is no `machine_guessed` or `machine_inferred` value.
+5. The semantic validator independently requires a complete plan and non-empty determinate ordered strokes for every character. It checks that human-authored/human-edited plans have an author, but it does not provide a separate uncertainty or machine-guess origin mechanism.
+
+### Safe implementation conclusion
+- **Character-level uncertainty notes are schema-compatible without a version change.** Use `character.information.notes` and/or structured `character.information.attributes` to record status, confidence/limitations, review recommendation, evidence conflicts, source/form applicability and inference rationale. Set `epistemic_status` consistently (for example `sourced` for source-backed candidates and `inferred` for rule-/model-inferred content), and preserve source/provenance references. Do not put this information only at work or score level.
+- **Source-backed candidates:** A source-derived working sequence can retain `stroke_plan.authoring.origin = source_derived` while the character-level information explicitly says the sequence is provisional/unverified and human review is recommended. This is not an acceptance claim.
+- **Machine guesses:** v1.2.1 has no truthful `stroke_plan.authoring.origin` for a machine-generated guess. It would be false to label a guess `source_derived`, `human_authored`, or `human_edited`. Character-level `information.epistemic_status = inferred` can accurately describe the epistemic status, but it does not satisfy the separate required `stroke_plan.authoring.origin` field. Therefore the full requirement—every character has a sequence, including a no-source machine guess—cannot yet be implemented honestly under the unchanged v1.2.1 contract.
+- Do not bypass the blocker by falsifying origin, dropping the plan, or weakening validation. No schema or code changes were made in this investigation.
+
+### Next decision required
+To satisfy mandatory per-character sequences including machine guesses, the narrowest honest schema change would be to extend the allowed authoring-origin values with a machine-inference origin (for example `machine_inferred`) while retaining the existing complete-plan requirement and recording the character-level uncertainty details in the already-supported `information` object. This would require a schema version change and synchronized validator/composer/tests. If the user's no-schema-change constraint remains absolute, the system must stop and report characters for which only an unsupported machine guess is possible rather than mislabel the guess.
+
+### Validation boundary
+This is an inspection/design finding only. No schema, composer, validator, tests or CI were changed or run. `master` remains untouched.
