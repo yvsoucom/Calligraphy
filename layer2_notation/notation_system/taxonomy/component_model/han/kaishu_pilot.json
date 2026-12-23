@@ -19,7 +19,7 @@
     "form_schema": "../schemas/component-records.schema.json#/$defs/form",
     "occurrence_schema": "../schemas/component-records.schema.json#/$defs/occurrence"
   },
-  "catalogue_status": "not_started",
+  "catalogue_status": "empty_registry_scaffold_created_source_annotation_pending",
   "acceptance_gates": [
     "Confirm the exact source witness, object identifier, image rendition, attribution and rights.",
     "Create reusable Han component identities only where the applicable source or reviewed analysis supports them.",
@@ -34,5 +34,6 @@
     "Korean Hanja-specific forms",
     "Hangul",
     "automatic canonicalization of the existing 100 candidate labels"
-  ]
+  ],
+  "registry_path": "kaishu_registry.json"
 }
