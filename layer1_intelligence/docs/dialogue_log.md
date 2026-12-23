@@ -152,3 +152,42 @@ For input `甲！，乙？`:
 ### Implementation and validation boundary
 This entry records the recommended behavior and architecture decision; it does not claim the code has yet been changed or that the regression test/CI now passes. The next implementation should inspect the active CWSR v1.2.1 schema and recursive composer data model first, then add explicit classification and focused mixed-text tests without weakening character evidence gates. Re-run the targeted recursive-composer tests and the full CI workflow afterward. `master` remains untouched.
 
+## 2026-12-23 — Web-source review: punctuation in Chinese calligraphy and manuscripts
+
+**Record type:** External-source research and notation-model refinement  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user asked for web research to check whether calligraphy includes punctuation and to save the discussion.
+
+### Findings from external sources
+1. **Traditional calligraphic/textual practice:** The Metropolitan Museum of Art's essay *Chinese Calligraphy* explains that traditional Chinese texts were generally arranged in vertical columns and did not use modern punctuation. It also describes the established stroke order of individual characters and the compositional rhythm of calligraphic writing. This supports distinguishing historical unpunctuated calligraphic exemplars from modern punctuated works.  
+   Source: https://www.metmuseum.org/essays/chinese-calligraphy
+2. **Historical manuscript marks:** Unicode working-group document N4847, *Two Marks in Ancient Chinese Texts*, describes hook-shaped punctuation marks in ancient bamboo, wooden and silk texts, including Mawangdui silk manuscripts. It notes that these marks indicated pauses or divisions, while their precise function varied by manuscript/context. This demonstrates that marks functioning as punctuation or textual division could occur within handwritten historical textual artifacts; it does not establish that every such mark was part of the original calligrapher's composition.  
+   Source: https://unicode.org/wg2/docs/n4847-TwoMarksAncientChinese.pdf
+3. **Modern Chinese orthography:** Shui Duen Chan's Cambridge University Press chapter, *Appendix: Punctuation*, treats punctuation as part of Chinese orthography and describes its role in indicating pauses, expression functions and sentence/text organization. It notes that punctuation is a relatively recent standard feature of Chinese writing compared with traditional printed texts.  
+   Source: https://www.cambridge.org/core/books/abs/reference-grammar-of-chinese/appendix-punctuation/577DDD747DFA9BC1F2C183BDF52083B3
+4. **Historical development and placement:** The Academy of Chinese Studies article *General Rules for Punctuation* describes early pause/section marks, later punctuation conventions, and the standardization of modern Chinese punctuation.  
+   Source: https://chiculture.org.hk/en/china-five-thousand-years/3032
+5. **Editorial vs manuscript punctuation:** The *Database of Medieval Chinese Texts* introduction distinguishes punctuation found in the manuscript from punctuation supplied by editors for a parallel edition. This is important for provenance: not every punctuation mark visible in a modern transcription or edition belongs to the original handwritten artifact.  
+   Source: https://www.database-of-medieval-chinese-texts.be/media/pdf/introduction.pdf
+
+### Conclusion
+The proposition “calligraphy never includes punctuation” is false as a general rule. A more accurate conclusion is:
+- Many traditional Chinese calligraphic works and source texts, especially formal classical exemplars, contain no modern punctuation.
+- Historical manuscripts can contain handwritten pause/division marks, but their authorial status and function must be established case by case.
+- Modern calligraphic works can reproduce punctuated Chinese text; modern punctuation is an integral part of written Chinese orthography.
+- Punctuation is a written element that may appear in a calligraphic work, but it is not a Han character and must not automatically be processed through the Han-character decomposition and stroke-plan pipeline.
+
+### Architecture recommendation
+1. Model text as an ordered sequence of typed written units, not as a flat list in which every code point is assumed to be a Han character.
+2. Keep at least these semantic categories distinct: calligraphic Han character; punctuation mark; spacing/layout separator; and annotation/editorial mark where relevant.
+3. Preserve punctuation in the source text and page/line composition. Give punctuation its own glyph/mark rendering and placement path; do not demand Han-character taxonomy, decomposition or character stroke-order evidence for it.
+4. Distinguish punctuation authored as part of the calligraphic work from marks added by a later reader/editor. Record provenance/attribution where known; if unknown, retain uncertainty rather than asserting authorial status.
+5. Do not assume every punctuation mark has no strokes or no drawing sequence. It may have a graphic form and execution/rendering behavior of its own; the key point is that it is not a Han-character stroke plan.
+6. Use the active CWSR schema v1.2.1 only if it already supports typed non-character text units. If not, design a backward-compatible/versioned schema extension rather than inventing unsupported fields or misclassifying punctuation as a character.
+7. Add regression cases for mixed Han text and punctuation, historical annotation marks, and punctuation provenance where applicable. Ensure source text and ordering are preserved and that Han-character evidence gates remain unchanged.
+
+### Scope and validation boundary
+This is a web-source research and architecture decision record, not an implementation commit. The cited sources support the distinctions above but do not establish one universal punctuation placement rule for every script, period, genre or calligrapher. Future rules must be scoped to the target artifact and source tradition. The recursive-composer punctuation bug remains to be fixed and tested separately. `master` remains untouched.
+
