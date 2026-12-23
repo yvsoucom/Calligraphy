@@ -1781,3 +1781,70 @@ Therefore, do not claim that prose-only requests have already been composed, and
 
 This entry records the requested generation plan and the evidence/API constraints found during inspection. In this step, no composer code, request files, score instances, reports, PDFs or SVGs were generated or modified. The next implementation step is the prose-only composer refactor and its tests, followed by the four new request-driven generations. `master` remains untouched.
 
+
+
+## 2026-12-24 — Composer refactor and Duobao Pagoda prose request: implementation audit
+
+**Record type:** Implementation request, API audit and schema dependency finding  
+**Branch:** `research/three-layer-agi`
+
+### User request
+
+The user asked to update the general CWSR composer, create natural-prose request text files for Yan Zhenqing's 《多宝塔碑》, load those files in a unified test that calls the composer, and save this discussion.
+
+### Current implementation findings
+
+The active branch was inspected before changes:
+
+- `general_cwsr_composer.py` still exposes `compose_score(request: AuthoringRequest)`; it does not yet expose the agreed prose-only `compose(text: str)` public entry point.
+- `load_text_request(path)` still parses a fixed key/value header mini-language and requires both `script_profile` and `scenario`.
+- `_validate_request` still requires an explicit scenario.
+- Both the module CLI and `tools/generate_cwsr_score.py` currently load a structured internal request before calling `compose_score`.
+- The notation-authoring README currently describes the structured request API as implemented; it must be corrected when the public API is actually refactored.
+- The active tests still assert that a text request without an explicit scenario is invalid. Those tests must be replaced by prose-input and file/direct-input parity tests.
+
+### Additional blocking dependency: incomplete stroke plans
+
+The schema and semantic validator were inspected because the previously recorded policy requires uncertain candidates and unresolved knowledge to remain visible rather than being discarded or falsely marked complete.
+
+- The active CWSR v1.2.1 JSON Schema currently constrains a present `stroke_plan.plan_status` to `complete`.
+- The active semantic validator requires every character node to have a non-empty, determinate, contiguous stroke sequence with a WORK stroke type and RHYTHM/PERFORMANCE carriers.
+- The composer independently enforces the same all-characters-complete condition through `_require_determinate_stroke_plans`.
+- Therefore, merely changing the composer parser/API will not permit a truthful Duobao transcription score when one or more glyphs have only candidate or unresolved stroke-order evidence. The schema and semantic validator currently prevent that representation.
+
+This is a material scope dependency, not a test-fixture issue. The score model must be extended in a versioned, schema-valid way to distinguish at least: (a) verified/accepted complete sequence, (b) available but unaccepted candidate sequence(s), and (c) no determinate sequence currently available. A candidate must not be treated as an accepted sequence, and the instance/report must preserve why confidence is limited. Whether this is a compatible optional extension or requires a new schema version must be decided by inspecting the complete schema/validator and existing instances before implementation.
+
+### Duobao request/source boundary
+
+- Use the National Palace Museum record 33063 / object 贈拓00036500000 as the selected Ming-dynasty rubbing witness for the transcription request.
+- Do not conflate that textual witness with the Smithsonian's separate 20th-century rubbing F1976.26.
+- The request text must identify the requested text as an excerpt/transcription study and must not imply that editorial line breaks reproduce the rubbing's physical layout.
+- Textual transcription alone does not prove conventional stroke order, visible stroke construction, historical brush-event order, rhythm, pressure, speed or trajectory.
+- The request and resulting score must pin the exact loaded WORK/RHYTHM/PERFORMANCE taxonomy versions and use only exact IDs whose domain and scope are valid. Taxonomy membership does not itself verify a historical claim.
+
+### Proposed implementation scope for approval
+
+1. Refactor the composer to expose one public prose entry point, conceptually `compose(text: str)`. Direct input and file-loaded input must call this same function. Keep any normalized request object private.
+2. Replace the strict header parser with a plain-text reader/adapter; do not require key/value headers or an explicit scenario field. If the prose leaves an essential authoring choice genuinely ambiguous, return a clear clarification result rather than guessing.
+3. Update both CLI entry points and README to use the prose API.
+4. Add one Duobao Pagoda prose request fixture, with its excerpt, witness identity, attribution caveat, transcription/layout limits, evidence constraints and no unsupported historical-performance assumptions.
+5. Add one unified test that reads the prose fixture(s), calls the same public composer function for each file, and checks the generated score/report; also add direct in-memory text parity.
+6. Extend schema/semantic validation and composer coverage reporting to preserve candidate/unresolved stroke knowledge truthfully. Decide whether this requires a new CWSR schema version before editing.
+7. Validate taxonomy IDs and scope, provenance, JSON Schema and semantic conformance. Do not generate a score or claim a successful composer run until these gates pass.
+
+### Files identified for the implementation review
+
+- `layer1_intelligence/notation_authoring/general_cwsr_composer.py`
+- `layer1_intelligence/notation_authoring/tests/test_general_cwsr_composer.py`
+- `layer1_intelligence/notation_authoring/README.md`
+- `tools/generate_cwsr_score.py`
+- `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json` (or a newly versioned successor)
+- `layer2_notation/notation_system/validation/score_semantic_validator.py`
+- `layer1_intelligence/notation_authoring/requests/` (new Duobao prose request fixture; exact filename to be selected)
+- `layer1_intelligence/docs/dialogue_log.md`
+
+### Status and approval boundary
+
+This audit and discussion entry is saved. No composer code, schema, validator, test, README, CLI, request fixture, score instance, coverage report or rendered artifact was changed in this step. No test was run, and no generation success is claimed. `master` remains untouched.
+
+Before implementation commits, the user must approve the schema/semantic-validator scope expansion needed to represent candidate and unresolved stroke sequences. The affected files, risk and validation plan are now explicit above.
