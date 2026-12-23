@@ -1376,3 +1376,70 @@ The taxonomy document is an architecture proposal. It does not create or normali
 
 ### Commit and scope
 The taxonomy document was created on `research/three-layer-agi` in commit `3144bc2bb8a8e1c804da3fecfe3d635791e24220`. The dialogue-log update is recorded separately below after its commit is verified. `master` remains untouched.
+
+
+## 2026-12-24 — Implement shared East Asian constituent identity/form/occurrence data model
+
+**Record type:** Cross-script Layer-2 data contract and initial Han/Kaishu pilot scaffold  \
+**Branch:** `research/three-layer-agi`
+
+### User request
+Following the East Asian component-parts taxonomy proposal, the user approved proceeding with the shared identity/form/occurrence data schema, using Chinese Kaishu as the first implementation while keeping Japanese Kana and Korean Hangul compatible, and asked to save the discussion.
+
+### Repository inspection and compatibility boundary
+- Reviewed the existing WORK `components.json`, which contains ten abstract CWSR taxonomy concepts. It is a concept partition, not a populated catalogue of reusable component identities. It was left unchanged.
+- Reviewed the active CWSR domain taxonomy schema, the five existing Chinese script profiles, and the separate character notation-record schema.
+- Kept the existing CWSR score schema v1.2.1 and character notation-record schema v1.1.0 unchanged. The new constituent record model is a separate Layer-2 knowledge/registry contract; it does not silently alter current score records or the composer.
+- Preserved the existing five Chinese script profiles as WORK profiles. Han/Kana/Hangul are writing-system families for the broader component/constituent model, not replacements for those five Chinese calligraphy profiles.
+
+### Shared record model created
+Created `layer2_notation/notation_system/schemas/component-records.schema.json` (Draft 2020-12, model version 1.0.0). It defines three distinct record types under one schema:
+1. **Identity:** reusable Han component, Kana grapheme, or Hangul Jamo/compound Jamo identity.
+2. **Form:** a written form/allograph tied to an identity and qualified by script profile and, where applicable, region, orthography, period, position, style/tradition and exemplar.
+3. **Occurrence:** the use of an identity/form in a specific host unit, with parent/child structure, position/slot, typed composition relations and pairwise ordering constraints.
+
+Stable ID namespaces are distinct:
+- `cwsr.constituent.<id>`
+- `cwsr.form.<id>`
+- `cwsr.occurrence.<id>`
+
+The schema uses one shared envelope but conditional family rules:
+- Han identities use Han component kinds and occurrences are hosted by Han characters.
+- Kana identities use Kana grapheme kinds and occurrences are hosted by Kana grapheme sequences or other written units.
+- Hangul identities use Jamo/compound-Jamo kinds and occurrences can be hosted by Hangul syllable blocks or other written units.
+
+The occurrence model preserves partial ordering as pairwise constraints rather than requiring an unsupported total order. Geometry, coordinates, bounding boxes, paths and physical brush trajectories are excluded and remain Layer 3 responsibilities.
+
+### Family profiles and manifest
+Created `layer2_notation/notation_system/taxonomy/component_model/family_profiles.json` and `manifest.json`.
+- Han profile covers Chinese Hanzi, Japanese Kanji and Korean Hanja while preserving regional and historical forms.
+- Kana profile covers Hiragana, Katakana and historical Kana (including Hentaigana when in scope), with modifiers and combinations kept distinct from Han components.
+- Hangul profile covers Jamo, compound/historical Jamo, positional slots and syllable-block composition; spatial block composition is distinct from temporal writing order.
+- Cross-family identity is not inferred from visual resemblance. Encoding equivalence alone does not prove equal glyph shape, decomposition, stroke order or calligraphic execution.
+
+### Initial Chinese Kaishu pilot
+Created:
+- `layer2_notation/notation_system/taxonomy/component_model/han/kaishu_pilot.json`
+- `layer2_notation/notation_system/taxonomy/component_model/han/kaishu_registry.json`
+
+The pilot selects the existing `kaishu` script profile and Yan Zhenqing's 《多寶塔碑》 as the first staged exemplar. The registry is an **empty scaffold** with separate identity, form and occurrence collections; no component records have been invented or promoted. The exact witness, object/image rendition, rights, attribution and character-level locators must be checked before annotation. Each decomposition, form, stroke-order and execution claim requires evidence of its own applicable type.
+
+The family profile status records that the Han/Kaishu pilot scaffold exists but its catalogue has not started. Kana and Hangul remain schema-compatible architectural profiles, not implemented catalogues.
+
+### Documentation
+Created `layer2_notation/notation_system/taxonomy/component_model/README.md` describing the model, namespaces, family semantics, evidence boundaries, Layer responsibilities and migration boundary.
+
+The new model manifest declares the schema, family profiles, Kaishu pilot and empty registry. Existing `components.json`, existing five script profiles, CWSR taxonomy manifests/loaders, score schemas, character records, composer, resolver and renderer were not modified.
+
+### Validation boundary
+- The new schema JSON and manifest JSON were fetched from the branch and parsed successfully as JSON after the final schema edits.
+- This is a syntax check, **not** a full JSON Schema meta-validation or instance-validation run. No test suite or CI success is claimed for this schema-only addition.
+- A semantic validator is still required to resolve cross-record references, ensure identity/form/occurrence family and profile compatibility, check composition consistency and ordering graphs, and distinguish source-backed claims from derived claims. JSON Schema alone cannot validate those cross-record invariants.
+- The next implementation gate is to add focused schema/semantic tests and only then populate the Kaishu registry from a rights-cleared, exact source witness. Kana and Hangul need their own script-appropriate evidence and validators.
+
+### Commits
+- Schema and initial model files were created/updated in a sequence of commits on `research/three-layer-agi`, ending with:
+  - README update: `f5a78ce2af70a128bd3d1e67bb66b3f73fe0a70d`
+  - Han family profile status: `fe38b1ab3c7994595adf4b44b5dbe98b3a01ae2f`
+  - Model manifest/registry and pilot updates are included in the preceding branch history.
+- `master` remains untouched.
