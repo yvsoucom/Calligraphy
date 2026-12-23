@@ -5004,3 +5004,8 @@ The acceptance function updates the in-memory reviewed record. The caller must p
 ### Status
 
 Implementation committed to `research/three-layer-agi`. CI results and PR details are to be appended after the workflow completes.
+
+
+### Evidence-context refinement
+
+The mapping agent's candidate packet now includes the reviewed evidence claims, evidence kind, verification status, source references, and limitations from the underlying knowledge finding. The hierarchical analysis preserves those evidence claims when constructing findings. This gives the injected agent actual claim-level evidence context to assess, rather than asking it to judge support from source identifiers alone. CJK lexical ranking was also corrected to preserve adjacent character bigrams in source order. This remains retrieval-only and cannot authorize a mapping.
