@@ -18,7 +18,7 @@ KNOWLEDGE_ROOT = ROOT / "layer1_intelligence" / "knowledge"
 
 
 class CharacterKnowledgeResolverTests(unittest.TestCase):
-    def test_ming_retrieves_exact_record_and_creates_only_partial_stroke_plan(self):
+    def test_ming_retrieves_exact_record_and_creates_determinate_primary_feature_plan(self):
         request = AuthoringRequest(
             text="明",
             script_profile="kaishu",
@@ -30,7 +30,7 @@ class CharacterKnowledgeResolverTests(unittest.TestCase):
         character = score["work"]["pages"][0]["lines"][0]["characters"][0]
         plan = character["stroke_plan"]
         self.assertEqual("明", character["glyph"])
-        self.assertEqual("partial", plan["plan_status"])
+        self.assertEqual("complete", plan["plan_status"])
         self.assertEqual(8, len(plan["strokes"]))
         self.assertEqual(
             ["shu", "zhe", "heng", "heng", "pie", "zhe", "heng", "heng"],
@@ -39,7 +39,8 @@ class CharacterKnowledgeResolverTests(unittest.TestCase):
                 for stroke in plan["strokes"]
             ],
         )
-        self.assertTrue(all("stroke_type_concept_id" not in s for s in plan["strokes"]))
+        self.assertTrue(all("stroke_type_concept_id" in s for s in plan["strokes"]))
+        self.assertTrue(all(isinstance(s["rhythm"], dict) and isinstance(s["performance"], dict) for s in plan["strokes"]))
         self.assertTrue(all(s["information"]["epistemic_status"] == "sourced" for s in plan["strokes"]))
         self.assertEqual(["moe_gf0023_2020"], plan["source_refs"])
         self.assertIn(
@@ -48,7 +49,7 @@ class CharacterKnowledgeResolverTests(unittest.TestCase):
         )
 
         knowledge = report["character_knowledge"]["occurrences"][0]
-        self.assertEqual("partial_source_sequence", knowledge["knowledge_status"])
+        self.assertEqual("determinate_primary_feature_sequence", knowledge["knowledge_status"])
         self.assertTrue(knowledge["stroke_plan_added"])
         self.assertEqual(1, knowledge["sequence_record_count"])
         self.assertEqual(0, knowledge["component_record_count"])
@@ -58,7 +59,7 @@ class CharacterKnowledgeResolverTests(unittest.TestCase):
         self.assertTrue(all(item["status"] == "PROPOSED" for item in family_checks.values()))
         self.assertEqual([], knowledge["taxonomy_validation"]["script_stroke_registry"]["validation_errors"])
         self.assertEqual([], knowledge["component_registry"]["validation_errors"])
-        self.assertEqual("partial_stroke", report["score_level"])
+        self.assertEqual("stroke", report["score_level"])
         self.assertEqual(1, report["stroke_plans_composed"])
 
         character_tasks = [
@@ -73,17 +74,14 @@ class CharacterKnowledgeResolverTests(unittest.TestCase):
         self.assertEqual(8, len(stroke_tasks))
         self.assertEqual("明", character_tasks[0]["scope_content"])
 
-    def test_kaishu_record_is_not_reused_for_xingshu(self):
+    def test_kaishu_record_is_not_reused_for_xingshu_and_generation_fails(self):
         request = AuthoringRequest(
             text="明",
             script_profile="xingshu",
             scenario="quiet_studio",
         )
-        score, report = compose_score(request, knowledge_root=KNOWLEDGE_ROOT)
-        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
-        self.assertNotIn("stroke_plan", character)
-        knowledge = report["character_knowledge"]["occurrences"][0]
-        self.assertEqual("no_exact_character_sequence", knowledge["knowledge_status"])
+        with self.assertRaisesRegex(ValueError, "明"):
+            compose_score(request, knowledge_root=KNOWLEDGE_ROOT)
 
     def test_unknown_glyph_remains_unresolved(self):
         request = AuthoringRequest(
@@ -91,15 +89,11 @@ class CharacterKnowledgeResolverTests(unittest.TestCase):
             script_profile="kaishu",
             scenario="quiet_studio",
         )
-        score, report = compose_score(
-            request,
-            knowledge_root=Path("/__character_knowledge_test_empty__"),
-        )
-        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
-        self.assertNotIn("stroke_plan", character)
-        knowledge = report["character_knowledge"]["occurrences"][0]
-        self.assertEqual("no_exact_character_sequence", knowledge["knowledge_status"])
-        self.assertTrue(knowledge["gaps"])
+        with self.assertRaisesRegex(ValueError, "龘"):
+            compose_score(
+                request,
+                knowledge_root=Path("/__character_knowledge_test_empty__"),
+            )
 
 
 @dataclass
@@ -163,14 +157,13 @@ class NotationAgentFallbackTests(unittest.TestCase):
             scenario="quiet_studio",
         )
         agent = _FakeAgent()
-        _, report = compose_score(
-            request,
-            knowledge_root=Path("/__character_knowledge_test_empty__"),
-            research_agent=agent,
-            use_web_research=True,
-        )
-        self.assertIn("character_agent_research", report)
-        self.assertEqual("龘", report["character_knowledge"]["occurrences"][0]["glyph"])
+        with self.assertRaisesRegex(ValueError, "龘"):
+            compose_score(
+                request,
+                knowledge_root=Path("/__character_knowledge_test_empty__"),
+                research_agent=agent,
+                use_web_research=True,
+            )
         self.assertIn("龘", agent.request.instruction)
         self.assertTrue(agent.request.use_web)
 
