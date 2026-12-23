@@ -37,7 +37,7 @@ The PDF renderer now supports three distinct input generations: archived pre-v1.
 - `legacy/score_symbol.py` contains a score-specific PDF authoring layout for its own historical CWSR draft format.
 - `legacy/score_json/` contains the archived Shu Dao JSON score generator and character-template loader. Compatibility re-exports remain under `score_json/`.
 
-The canonical JSON notation instance remains authoritative. Store a generated PDF/SVG counterpart with its Layer-2 notation instance, preserving the source score ID/version and renderer provenance. The v1.2.1 PDF uses one integrated hierarchical stroke-row table: one row per stroke, with separate Structure/WORK, RHYTHM and PERFORMANCE columns and scope-labelled work/page/line/character context. A taxonomy/provenance key is supplementary. Example commands from the repository root:
+The canonical JSON notation instance remains authoritative. Store a generated PDF/SVG counterpart with its Layer-2 notation instance, preserving the source score ID/version and renderer provenance. The v1.2.1 PDF contains synchronized page-overview, multi-character line-score and stroke-by-stroke views. The detailed view has exactly one row per stroke, with separate Structure/WORK, RHYTHM and PERFORMANCE columns, scope-labelled work/page/line/character context, and compact evidence/authorship. A taxonomy/provenance key follows the table. Example commands from the repository root:
 
 ```bash
 python -m layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer \
