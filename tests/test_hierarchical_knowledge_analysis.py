@@ -1,15 +1,18 @@
 """Tests for the evidence-aware hierarchical CWSR analysis task planner."""
 import copy
+import json
+import tempfile
 import unittest
 from pathlib import Path
 
+from layer1_intelligence.notation_authoring.general_cwsr_composer import compose_score
 from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
-    DOMAINS,
-    build_hierarchical_analysis_plan,
+    DOMAINS, build_hierarchical_analysis_plan, complete_hierarchical_analysis,
 )
 from layer1_intelligence.notation_authoring.libai_jingyesi_v1_2_1_scenarios import (
     REQUEST_DIR,
     compose_text_file,
+    load_text_request,
 )
 
 
@@ -109,6 +112,66 @@ class TestHierarchicalKnowledgeAnalysis(unittest.TestCase):
         )
         pages = [t for t in plan["tasks"] if t["scope"] == "page"]
         self.assertEqual({"page-1", "page-2"}, {t["node_id"] for t in pages})
+
+
+    def test_only_explicit_complete_reviewed_exact_scope_findings_complete_tasks(self):
+        plan = build_hierarchical_analysis_plan(self.score, Request(), knowledge_root=self.knowledge_root)
+        target = next(task for task in plan["tasks"] if task["scope"] == "character")
+        node_id = target["node_id"]
+        records = [
+            {"knowledge_id": "partial", "domain": "WORK", "scope": "character",
+             "review_status": "reviewed", "coverage_complete": False,
+             "applies_to": [node_id], "claim": "partial", "source_ids": ["src-1"]},
+            {"knowledge_id": "framework", "domain": "RHYTHM", "scope": "character",
+             "review_status": "reviewed", "coverage_complete": True, "coverage_level": "framework_only",
+             "applies_to": [node_id], "claim": "general framework", "source_ids": ["src-2"]},
+            {"knowledge_id": "wrong-node", "domain": "PERFORMANCE", "scope": "character",
+             "review_status": "verified", "coverage_complete": True, "applies_to": ["another-character"],
+             "claim": "not applicable", "source_ids": ["src-3"]},
+            {"knowledge_id": "supported", "domain": "WORK", "scope": "character",
+             "review_status": "reviewed", "coverage_complete": True, "coverage_level": "task_evidence",
+             "applies_to": [node_id], "claim": "A scoped source-backed claim.",
+             "source_ids": ["museum-record-1"], "limitations": "Does not establish brush execution."},
+        ]
+        result = complete_hierarchical_analysis(plan, records)
+        completed_target = next(task for task in result["tasks"] if task["node_id"] == node_id)
+        self.assertEqual("partial", completed_target["analysis_status"])
+        self.assertEqual(["supported"], [finding["finding_id"] for finding in completed_target["findings"]])
+        self.assertEqual("museum-record-1", completed_target["findings"][0]["source_refs"][0])
+        self.assertFalse(result["analysis_complete"])
+
+    def test_schema_invalid_score_is_rejected_before_task_generation(self):
+        invalid = copy.deepcopy(self.score)
+        invalid["schema_version"] = "wrong"
+        with self.assertRaises(Exception):
+            build_hierarchical_analysis_plan(invalid, Request(), knowledge_root=self.knowledge_root)
+
+    def test_composer_applies_completed_findings_to_exact_score_scope(self):
+        request = load_text_request(REQUEST_DIR / "libai_jingyesi_quiet_studio.txt")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            initial_score, _ = compose_score(request, knowledge_root=root)
+            work_id = initial_score["work"]["work_id"]
+            record = {
+                "knowledge_id": "test-reviewed-work-finding", "domain": "WORK",
+                "scope": "whole_artwork", "coverage_level": "task_evidence",
+                "coverage_complete": True, "applies_to": [work_id], "review_status": "reviewed",
+                "verification_status": "reviewed_not_independently_verified",
+                "claim": "The work-level catalogue identity is supported by this test record.",
+                "source_ids": ["test-catalogue-record"], "evidence_kind": "institutional_object_metadata",
+                "limitations": "Does not support character stroke execution.", "rights": {"status": "unknown"},
+            }
+            (root / "reviewed-work.json").write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+            score, report = compose_score(request, knowledge_root=root)
+            attributes = score["work"]["information"]["attributes"]
+            findings = attributes["hierarchical_knowledge_findings"]
+            self.assertEqual(1, len(findings))
+            self.assertEqual("WORK", findings[0]["domain"])
+            self.assertIn("test-catalogue-record", score["work"]["information"]["source_refs"])
+            provenance_id = score["work"]["information"]["provenance_refs"][0]
+            self.assertIn(provenance_id, {item["provenance_id"] for item in score["provenance"]})
+            self.assertEqual(1, report["knowledge_findings_application"]["applied_count"])
+            self.assertEqual(work_id, report["knowledge_findings_application"]["applied_findings"][0]["node_id"])
 
     def test_plan_never_claims_analysis_is_already_complete(self):
         plan = build_hierarchical_analysis_plan(

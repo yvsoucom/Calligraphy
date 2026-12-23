@@ -34,10 +34,19 @@ class TestKnowledgeDiscovery(unittest.TestCase):
         result = assess_local_knowledge_coverage(self.plan, [{
             "domain": "WORK", "scope": "character",
             "review_status": "verified", "knowledge_id": "work-1",
-            "applies_to": ["c1"],
+            "coverage_complete": True, "applies_to": ["c1"],
         }])
         self.assertEqual(1, result["covered_count"])
         self.assertEqual({"RHYTHM", "PERFORMANCE"}, {g["domain"] for g in result["gaps"]})
+
+
+    def test_reviewed_record_without_explicit_coverage_decision_is_not_complete(self):
+        result = assess_local_knowledge_coverage(self.plan, [{
+            "domain": "WORK", "scope": "character", "review_status": "reviewed",
+            "knowledge_id": "work-unknown-coverage", "applies_to": ["c1"],
+        }])
+        self.assertEqual(0, result["covered_count"])
+        self.assertEqual(3, result["gap_count"])
 
     def test_framework_only_knowledge_is_context_not_task_coverage(self):
         result = assess_local_knowledge_coverage(self.plan, [{

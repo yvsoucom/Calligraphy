@@ -18,14 +18,14 @@ from jsonschema import Draft202012Validator
 
 try:
     from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
-        build_hierarchical_analysis_plan,
+        build_hierarchical_analysis_plan, complete_hierarchical_analysis,
     )
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
     )
 except ImportError:
-    from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan
+    from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan, complete_hierarchical_analysis
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
@@ -423,6 +423,68 @@ def _validate_request(request: AuthoringRequest) -> None:
         raise ValueError("performance must be an authored CWSR performance object")
 
 
+
+def _apply_hierarchical_findings(score: dict[str, Any], analysis: dict[str, Any]) -> dict[str, Any]:
+    """Attach reviewed findings and provenance to their exact CWSR hierarchy nodes."""
+    nodes: dict[str, dict[str, Any]] = {}
+
+    def visit(node: dict[str, Any], id_key: str, child_key: str | None = None) -> None:
+        if isinstance(node.get(id_key), str):
+            nodes[node[id_key]] = node
+        if child_key:
+            next_keys = {"pages": ("page_id", "lines"), "lines": ("line_id", "characters"),
+                         "characters": ("character_id", None)}
+            for child in node.get(child_key, []):
+                if isinstance(child, dict) and child_key in next_keys:
+                    visit(child, *next_keys[child_key])
+        if id_key == "character_id":
+            plan = node.get("stroke_plan", {})
+            for stroke in plan.get("strokes", []) if isinstance(plan, dict) else []:
+                if isinstance(stroke, dict) and isinstance(stroke.get("stroke_id"), str):
+                    nodes[stroke["stroke_id"]] = stroke
+
+    visit(score["work"], "work_id", "pages")
+    provenance = score.setdefault("provenance", [])
+    known = {item.get("provenance_id") for item in provenance if isinstance(item, dict)}
+    applied = []
+    for finding in analysis.get("findings", []):
+        node = nodes.get(finding.get("node_id"))
+        if node is None:
+            continue
+        finding_id = str(finding.get("finding_id") or "finding")
+        safe_id = re.sub(r"[^a-zA-Z0-9_-]+", "-", finding_id).strip("-")[:48] or "finding"
+        provenance_id = f"prov-knowledge-{safe_id}"
+        if provenance_id not in known:
+            provenance.append({
+                "provenance_id": provenance_id, "epistemic_status": "sourced",
+                "source": ", ".join(finding.get("source_refs", [])),
+                "description": finding.get("claim", ""),
+            })
+            known.add(provenance_id)
+        information = node.setdefault("information", {})
+        attributes = information.setdefault("attributes", {})
+        entries = attributes.setdefault("hierarchical_knowledge_findings", [])
+        entry = {
+            "finding_id": finding_id, "domain": finding.get("domain"),
+            "claim": finding.get("claim"),
+            "verification_status": finding.get("verification_status"),
+            "limitations": finding.get("limitations"),
+            "evidence_kind": finding.get("evidence_kind"),
+            "rights": finding.get("rights"),
+        }
+        if entry not in entries:
+            entries.append(entry)
+        information["source_refs"] = list(dict.fromkeys(
+            information.get("source_refs", []) + finding.get("source_refs", [])
+        ))
+        information["provenance_refs"] = list(dict.fromkeys(
+            information.get("provenance_refs", []) + [provenance_id]
+        ))
+        applied.append({"finding_id": finding_id, "node_id": finding.get("node_id"),
+                        "scope": finding.get("scope"), "domain": finding.get("domain"),
+                        "provenance_id": provenance_id})
+    return {"applied_count": len(applied), "applied_findings": applied}
+
 def compose_score(
     request: AuthoringRequest,
     *,
@@ -527,17 +589,15 @@ def compose_score(
             for event in recursive_traversal
         ),
     }
-    coverage["analysis_plan"] = build_hierarchical_analysis_plan(
-        score,
-        request,
-        knowledge_root=knowledge_root or KNOWLEDGE_ROOT,
+    analysis_plan = build_hierarchical_analysis_plan(
+        score, request, knowledge_root=effective_knowledge_root,
         include_optional_strokes=True,
     )
     character_knowledge_by_glyph = {
         item["glyph"]: item
         for item in character_knowledge.get("occurrences", [])
     }
-    for task in coverage["analysis_plan"].get("tasks", []):
+    for task in analysis_plan.get("tasks", []):
         if task.get("scope") == "character":
             glyph_knowledge = character_knowledge_by_glyph.get(
                 task.get("scope_content"), {}
@@ -550,7 +610,11 @@ def compose_score(
             }
     reviewed_records = load_reviewed_knowledge(effective_knowledge_root)
     coverage["local_knowledge_coverage"] = assess_local_knowledge_coverage(
-        coverage["analysis_plan"], reviewed_records
+        analysis_plan, reviewed_records
+    )
+    coverage["analysis_plan"] = complete_hierarchical_analysis(analysis_plan, reviewed_records)
+    coverage["knowledge_findings_application"] = _apply_hierarchical_findings(
+        score, coverage["analysis_plan"]
     )
     coverage["web_discovery_requests"] = build_web_search_queries(
         coverage["local_knowledge_coverage"]["gaps"],
@@ -932,7 +996,7 @@ def main(argv: list[str] | None = None) -> int:
     analysis_path = args.coverage_report or args.output.with_name(args.output.stem + ".analysis.json")
     analysis_path.parent.mkdir(parents=True, exist_ok=True)
     analysis_path.write_text(json.dumps(coverage, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"Wrote {args.output}; analysis plan={analysis_path}; pending analysis tasks={coverage['analysis_plan']['task_count']}")
+    print(f"Wrote {args.output}; analysis plan={analysis_path}; completed analysis tasks={coverage['analysis_plan']['completed_task_count']}/{coverage['analysis_plan']['task_count']}")
     return 0
 
 
