@@ -13,11 +13,73 @@ from layer1_intelligence.notation_authoring.general_cwsr_composer import (
     compose_score,
 )
 from layer1_intelligence.notation_authoring.character_knowledge_resolver import (
+    _analyze_component_order_record,
     run_notation_agent_for_character_gaps,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
 KNOWLEDGE_ROOT = ROOT / "layer1_intelligence" / "knowledge"
+
+
+class ComponentOrderFallbackTests(unittest.TestCase):
+    def test_exact_decomposition_is_sent_to_evidence_aware_component_rules(self):
+        record = {
+            "character_form": "simplified",
+            "jurisdiction": "CN",
+            "components": [
+                {"component_id": "left", "position": "left",
+                 "decomposition_evidence_refs": ["decomp"],
+                 "internal_stroke_sequence": ["l1"],
+                 "internal_order_evidence_refs": ["left_order"]},
+                {"component_id": "right", "position": "right",
+                 "decomposition_evidence_refs": ["decomp"],
+                 "internal_stroke_sequence": ["r1"],
+                 "internal_order_evidence_refs": ["right_order"]},
+            ],
+            "component_order_evidence": [
+                {
+                    "evidence_id": "decomp", "source_id": "src",
+                    "publisher": "Standards body", "title": "Character decomposition",
+                    "url": "https://example.org/decomp", "claim_type": "decomposition",
+                    "locator": "entry", "jurisdiction": "CN",
+                    "script_profile": "kaishu", "character_form": "simplified",
+                    "rights_status": "metadata_only",
+                },
+                {
+                    "evidence_id": "left_order", "source_id": "src",
+                    "publisher": "Standards body", "title": "Left component order",
+                    "url": "https://example.org/order", "claim_type": "internal_stroke_order",
+                    "locator": "entry", "jurisdiction": "CN",
+                    "script_profile": "kaishu", "character_form": "simplified",
+                    "rights_status": "metadata_only",
+                },
+                {
+                    "evidence_id": "right_order", "source_id": "src",
+                    "publisher": "Standards body", "title": "Right component order",
+                    "url": "https://example.org/order", "claim_type": "internal_stroke_order",
+                    "locator": "entry", "jurisdiction": "CN",
+                    "script_profile": "kaishu", "character_form": "simplified",
+                    "rights_status": "metadata_only",
+                },
+            ],
+        }
+        result = _analyze_component_order_record(record, script_profile="kaishu")
+        self.assertEqual(
+            "component_order_requires_review_or_is_ambiguous", result["status"]
+        )
+        resolution = result["resolution"]
+        self.assertEqual("multiple_valid_orders", resolution["resolution_status"])
+        self.assertEqual(2, len(resolution["candidate_orders"]))
+        self.assertEqual(
+            {"left", "right"},
+            {item["component_id"] for item in resolution["internal_sequences"]},
+        )
+
+    def test_component_registry_alone_does_not_create_character_decomposition(self):
+        result = _analyze_component_order_record(
+            {"character_form": "simplified"}, script_profile="kaishu"
+        )
+        self.assertEqual("no_character_specific_decomposition", result["status"])
 
 
 class CharacterKnowledgeResolverTests(unittest.TestCase):
