@@ -4572,3 +4572,6 @@ No historical JSON content was altered; the three original fixture paths and ori
 
 
 **Post-migration dependency correction:** the first full-suite run exposed one direct test import still using the former v1.0.0 renderer module path (`tests/test_cwsr_v1_authoring_renderer.py`). Updated it to import from `rendering/pdf/legacy/cwsr_score_renderer_v1.py`. The v1.2.1 schema/scenario/PDF workflow stages had passed in that run; the complete unittest stage failed only at this stale test import. A new full workflow run is required after this correction.
+
+
+**Final migration CI result — 2026-12-23:** GitHub Actions run #1336 (`51210761954`) on commit `ae19baa213e58bcb49b3d0537ea1d939eeb10a9b` completed successfully. The CWSR v1.2.1 schema/semantic tests, three-scenario generation, both human-readable PDF compilation steps, PDF artifact upload and complete unittest suite all passed. The stale v1.0.0 test import correction is therefore validated. `master` remains at `0c27f6e8e1251a635fe316680c375b8e22bde19a` and was not modified.
