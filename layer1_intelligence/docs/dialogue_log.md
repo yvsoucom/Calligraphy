@@ -5234,3 +5234,12 @@ Committed instance:
 - All work remains on `research/three-layer-agi`; `master` is not modified.
 - PR #4 remains open and unmerged.
 - After CI passes, compile and inspect the PDF for this actual instance. Then continue with a larger excerpt only after text transcription and Traditional-character sequence coverage remain fully source-backed. Human/domain review is still needed before promoting provisional taxonomy concepts or treating the excerpt as a definitive historical calligraphy transcription.
+
+
+### Source-text fidelity clarification — 2026-12-23
+
+Inspection of the National Palace Museum P1996 collection page confirmed the exact opening transcription and the rights statement. The page's text field includes full stops after `祭酒` and `序`; the score's stroke-character sequence omits those punctuation marks because this CWSR instance requires a stroke plan for every character node. To avoid silently altering the source transcription, the exact punctuated two-sentence source excerpt is now retained in `work.information.attributes.original_transcription_with_punctuation`, with `transcription_editorial_punctuation_omitted` and an explicit explanation of the editorial two-line split. The source text and the score's stroke-bearing text are therefore both recoverable.
+
+The NPM page states that its text and medium-resolution images are available under CC BY 4.0 with attribution; the score uses the NPM text attribution string in its source registry. The Met object remains a separate 20th-century rubbing witness and is marked Public Domain/Open Access. No image-to-text witness identity is implied.
+
+The generic `AuthoringRequest.work_attributes` field was added so source-specific editorial transformations can be recorded at work scope without hard-coding this work into the composer. The source-transcription regression test and generator both supply these attributes.
