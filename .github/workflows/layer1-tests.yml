@@ -33,8 +33,8 @@ jobs:
           PYTHONPATH=. python -m layer1_intelligence.notation_authoring.examples.generate_yan_family_temple_stele_excerpt
       - name: Compile Yan Family Temple Stele excerpt PDF
         run: |
-          PYTHONPATH=. python tools/render_cwsr_score.py \\
-            --score layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.json \\
+          PYTHONPATH=. python tools/render_cwsr_score.py \
+            --score layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.json \
             --output layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.pdf
       - name: Generate three Li Bai CWSR v1.2.1 scenarios
         run: |
