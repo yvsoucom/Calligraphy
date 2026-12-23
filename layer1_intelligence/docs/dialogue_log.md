@@ -1668,3 +1668,26 @@ The user observed that Japanese and Korean both use Chinese characters and asked
 - No Chinese stroke/component registry was changed. No historical Hangul, artist-specific brush execution or Japanese historical allograph claim is made. No expert review or runtime test is claimed. `master` remains untouched.
 - The evidence supports per-script/per-grapheme or per-Jamo occurrence records, while avoiding duplicate language-level stroke identities.
 
+## 2026-12-24 — Text-only public interface and unified composer regression test
+
+**Record type:** General CWSR composer interface and test architecture decision  
+**Branch:** `research/three-layer-agi`
+
+### User direction
+The user proposed that the general composer should accept paragraphs of text only, and that a unified test should read text files and call the composer. The reason is that the same composer must also support users typing or pasting their requests directly, without requiring a file.
+
+### Decision
+1. **Text-only public input contract:** The public composer entry point accepts one plain-text authoring request (a string containing paragraphs). It must not require callers to construct a JSON request object or pass scenario/style/script fields as separate positional or keyword arguments.
+2. **Scenario belongs inside the request text:** The user's intended authoring scenario and relevant instructions are expressed in the text request itself. The composer must not require a separate `scenario` argument. The parser may identify scenario intent from the authored request and must preserve ambiguity rather than silently guessing; when required intent cannot be determined reliably, return a clear clarification/validation error.
+3. **Internal model remains permitted:** A validated internal request model (including the existing `AuthoringRequest` dataclass or a successor) may be used after parsing. It is an implementation detail of the pipeline, not the public input contract.
+4. **One composition path:** Directly typed/pasted text and text read from a file must enter the same public text-input function and then use the same parse → knowledge retrieval/resolution → CWSR composition → schema/semantic validation pipeline. File I/O belongs in the CLI/test adapter, not in the core composer.
+5. **Unified regression test:** Use one parameterized/looping test to read the three separate scenario request text files, pass each file's contents to the same public text-input function, and validate each generated score and analysis report. Each invocation must produce one score/report. Do not call scenario-specific builders or supply a separate scenario parameter.
+6. **Direct-input parity:** Add a direct-string test that passes an in-memory paragraph string to the same function and verifies behavior equivalent to file-supplied text. The file is a test fixture/transport, not a distinct composer input type.
+7. **Genericity and evidence:** The test validates general behavior and CWSR structure, hierarchy, provenance, uncertainty and schema/semantic conformance. It must not hard-code Li Bai-specific output expectations or treat successful composition as proof that all calligraphic claims are source-verified.
+
+### Important distinction from the current implementation
+The current active implementation exposes `AuthoringRequest` and `load_text_request(path)`; the text-file parser currently requires structured header fields including `script_profile` and `scenario`. This is not yet the text-only public contract recorded above. Refactoring should separate a pure string parser from file reading, retain an internal normalized request, and route both direct input and file input through one composer entry point.
+
+### Implementation boundary
+This entry records the agreed design direction only. No composer code, test files, request fixtures, score instances or schemas were changed in this step. Implementation and validation remain separate work. Keep changes on `research/three-layer-agi`; leave `master` untouched.
+
