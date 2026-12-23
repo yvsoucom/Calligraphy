@@ -4782,3 +4782,79 @@ The refactor should add tests proving that:
 - no hard-coded domain list, taxonomy concept IDs, taxonomy file list, or global knowledge filename list remains in the analysis module.
 
 The earlier 197-passed / 2-skipped CI result applies to the preceding composer and test changes only; it is not validation of this planned refactor. All subsequent implementation remains on `research/three-layer-agi`; `master` is to remain untouched.
+
+
+## 2026-12-23 — Define the Role of Hierarchical Knowledge Analysis in Composer-Driven Authoring
+
+**Record type:** Architecture clarification and authoring-pipeline decision  
+**Branch:** `research/three-layer-agi`
+
+### User questions
+
+The user asked what `hierarchical_knowledge_analysis.py` is for, whether the general composer should call knowledge analysis to generate a notation instance, and requested that the discussion be saved.
+
+### Purpose of hierarchical knowledge analysis
+
+`hierarchical_knowledge_analysis.py` is a Layer-1 knowledge-reasoning and orchestration component for notation authoring. Its purpose is to determine, for each actual node in a score hierarchy, which knowledge is relevant, what evidence should be retrieved or checked, what parent context applies, and which properties remain unknown or unsupported.
+
+Its analysis hierarchy follows the active CWSR score structure:
+
+`whole_work → page → line → character → optional stroke`
+
+At each applicable scope it considers the semantic domains declared by the canonical notation system (WORK, RHYTHM and PERFORMANCE). It must distinguish:
+- score structure and notation-system constraints;
+- knowledge/evidence candidates and verified findings;
+- authored intention, sourced facts, observation, inference and unknowns;
+- properties that are applicable, not applicable, or currently unsupported.
+
+It is not a second composer, a score renderer, a taxonomy, or a store of independently hard-coded calligraphy rules.
+
+### Decision: the general composer must use knowledge analysis to author the instance
+
+The general CWSR composer **must invoke hierarchical knowledge analysis as an active stage of the authoring pipeline**. It is not sufficient to attach an unexecuted analysis plan to a coverage report and then generate the score independently.
+
+The intended end-to-end flow is:
+
+1. **Parse request:** accept the user's text/work, script profile, optional style/exemplar, layout/composition preferences, optional authored RHYTHM/PERFORMANCE intentions, and evidence constraints.
+2. **Build initial hierarchy:** preserve the user's source text and explicit structure, creating the initial work/page/line/character tree.
+3. **Load canonical contracts:** load the CWSR v1.2.1 schema and complete manifest-declared WORK/RHYTHM/PERFORMANCE taxonomies using the existing loaders. Use the shared scope definitions; do not reproduce these contracts as local Python constants.
+4. **Analyze each hierarchy node:** determine the applicable knowledge questions and required evidence for its scope and parent context.
+5. **Retrieve and assess knowledge:** search the Layer-1 knowledge corpus first. If relevant local evidence is insufficient, initiate external research where enabled/available. Assess source authority, scope, script/style applicability, provenance, rights, corroboration and uncertainty. A text/glyph match or search result is only a candidate, not a verified claim.
+6. **Resolve findings into notation:** use supported findings to author the relevant WORK, RHYTHM and PERFORMANCE fields/annotations/relations at their proper scopes. Taxonomy concept IDs must be resolved dynamically from the canonical loaded taxonomy. Do not duplicate concept IDs in composer dictionaries.
+7. **Preserve gaps honestly:** record unknown, not-applicable, incomplete or unsupported properties explicitly as permitted by the schema. Do not fabricate stroke order, component structure, timing, pressure, brush angle, gesture or geometry. Optional stroke nodes are created only when justified by the request and evidence.
+8. **Validate and serialize:** validate the completed score against the CWSR v1.2.1 JSON Schema and semantic validator, preserve taxonomy version pins and source provenance, then serialize the canonical Layer-2 notation instance. Produce a coverage/analysis report as a companion audit record, not as a substitute for using the findings.
+
+### Current implementation review
+
+The current code already has partial integration:
+- `general_cwsr_composer.py` imports and calls `build_hierarchical_analysis_plan()`.
+- It calls `resolve_character_knowledge()` and conditionally calls `run_notation_agent_for_character_gaps()` when a research agent is supplied.
+- It stores the analysis plan and knowledge coverage in the returned coverage report.
+- The hierarchical analysis module currently creates scope-specific tasks and candidate source references, but its tasks remain pending; it does not yet execute complete evidence assessment and feed completed findings back into every applicable score scope.
+- The composer still contains local `RHYTHM_CONCEPTS` and `PERFORMANCE_CONCEPTS` dictionaries. These duplicate taxonomy identifiers and must be replaced with taxonomy-driven concept resolution.
+- The analysis module itself contains hard-coded domain guidance and global knowledge-file lists, which should not be authoritative.
+
+Therefore the current code demonstrates an integration point, but it does not yet satisfy the full knowledge-driven composition architecture.
+
+### Responsibility boundaries
+
+- **General composer:** orchestrates the request-to-instance pipeline, owns deterministic score construction and applies assessed knowledge findings to the score.
+- **Hierarchical knowledge analysis:** determines scope-specific questions, dependencies, evidence needs and analysis results; it does not independently define the CWSR contract.
+- **Knowledge retrieval/research services:** locate local and external candidate sources, preserve provenance and support evidence assessment.
+- **Canonical schema and taxonomy:** define valid score structure, domains, scopes, concepts and version pins.
+- **Layer 2:** stores the resulting canonical notation instance.
+- **Layer 3:** interprets/executes the score and supplies implementation-specific realization such as detailed geometry; it must not be conflated with Layer-1 knowledge analysis.
+
+### Required implementation and regression tests
+
+The next refactor should:
+1. Make hierarchical analysis return structured, scope-specific findings and evidence assessments, not only pending task descriptions.
+2. Ensure the composer consumes those findings before final score validation and serialization.
+3. Replace duplicated domain, scope, taxonomy-file and concept-ID constants with the canonical schema, taxonomy manifests and loaders.
+4. Make missing/invalid taxonomy or schema contracts explicit failures; do not fall back to local constants.
+5. Test that changing manifest-declared concepts changes composer resolution without editing Python source.
+6. Test evidence gaps, external research candidates, provenance/rights, epistemic status and no-fabrication behavior.
+7. Test that supported findings appear at the correct work/page/line/character/optional-stroke scopes in the resulting v1.2.1 instance.
+8. Test that the final instance passes both JSON Schema and semantic validation.
+
+This is an architecture decision and implementation target. No code refactor or CI result is claimed by this discussion-log update. The earlier 197-passed / 2-skipped run validates the preceding composer changes only, not this expanded knowledge-driven workflow. Keep all work on `research/three-layer-agi`; do not modify `master`.
