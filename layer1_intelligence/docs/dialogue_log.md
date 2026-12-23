@@ -962,3 +962,65 @@ The user confirmed the proposed first step: create the dedicated Kaishu stroke-t
 This is the initial taxonomy structure, not a completed or authoritative exhaustive Kaishu taxonomy. Before migrating Layer-2 score instances, add automated validation for unique IDs, broader-family references, compound segment references, symbol-object shape/codepoints, script scope and evidence metadata. Then review each type and segment pattern against applicable standards and named Kaishu exemplars. Only after that should the generic composer, score schema/semantic validator and tests be migrated to canonical IDs. The coverage report remains a separate QA/evidence sidecar.
 
 All changes are confined to `research/three-layer-agi`; `master` is untouched.
+
+
+### 2026-12-24 — Correct the Kaishu catalogue to the 32-name reference inventory
+
+**Record type:** Taxonomy inventory correction and symbol-field preservation  
+**Branch:** `research/three-layer-agi`
+
+#### User correction
+The user specified that the Kaishu taxonomy must expose exactly `stroke_type_count: 32` and the following `feature_names_present` inventory:
+1. 卧钩
+2. 弯钩
+3. 捺
+4. 提
+5. 撇
+6. 撇折
+7. 撇点
+8. 斜钩
+9. 横
+10. 横折
+11. 横折弯
+12. 横折弯钩
+13. 横折折
+14. 横折折折
+15. 横折折折钩
+16. 横折折撇
+17. 横折提
+18. 横折钩
+19. 横撇
+20. 横撇弯钩
+21. 横斜钩
+22. 横钩
+23. 点
+24. 竖
+25. 竖弯
+26. 竖弯钩
+27. 竖折
+28. 竖折折
+29. 竖折折钩
+30. 竖折撇
+31. 竖提
+32. 竖钩
+
+#### Findings
+The repository already contained an earlier 32-entry Kaishu reference catalogue at `layer2_notation/notation_system/taxonomy/kaishu_stroke_type_registry_v1.1.json`. Its 32 names match the user's inventory exactly, although the record order differs. The earlier 14-entry file was therefore an incomplete starter list and must not define the expected inventory.
+
+#### Decisions
+1. The canonical script-specific catalogue now contains exactly these 32 named entries, in the user's requested order. The count is 32 unique Chinese feature names.
+2. All 32 entries retain a `symbol` object. The glyphs are carried forward from the prior reference catalogue as provisional display/mnemonic symbols; they are not treated as stable concept IDs, exact calligraphic contours or brush-performance instructions. Codepoint/font rendering and name-to-glyph correspondence still require review.
+3. The six foundational types 点、横、竖、撇、捺、提 link to the corresponding shared CWSR stroke-family concepts. The remaining 26 named forms are classified as compound types under the shared compound family.
+4. For the 26 compound types, the catalogue records the shared `cwsr.work.stroke.segment_sequence` structure but leaves exact ordered constituent segmentation unresolved pending applicable-standard or exemplar review. The taxonomy does not guess constituent segment IDs from names alone.
+5. The canonical CWSR IDs use `cwsr.work.stroke.type.kaishu.<slug>`; legacy IDs are retained only as evidence metadata for traceability, not as runtime aliases.
+6. The count and names describe a practical modern Kaishu stroke-name reference inventory, not an exhaustive catalogue of all historical, school-specific or calligrapher-specific brush forms.
+7. GF 0023-2020's five primary-feature codes remain distinct from these 32 detailed names. The official standard supports primary-feature coding within its scope; it does not automatically validate every subordinate stroke name, compound segmentation or calligraphic realization.
+
+#### Files updated
+- Replaced the 14-entry contents of `taxonomy/work/stroke_types/kaishu.json` with the 32-entry catalogue.
+- Updated the manifest catalogue count and aggregate concept count.
+- Kept the qualitative `script_profiles/kaishu.json` link to the dedicated catalogue; it does not duplicate the inventory.
+- Appended this correction and the exact expected inventory to the dialogue log.
+
+#### Verification boundary
+The file must report 32 unique concepts, 32 symbol fields and a `feature_names_present` list equal to the user's exact 32-name inventory. All entries remain `PROPOSED`; this inventory correction is not expert validation. The Li Bai score, composer and score schema are not migrated by this change. All work remains on `research/three-layer-agi`; `master` remains untouched.
