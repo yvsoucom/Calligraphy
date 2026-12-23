@@ -1619,4 +1619,29 @@ Created `layer2_notation/notation_system/taxonomy/korean_hangul_stroke_type_regi
 - Static glyphs and encoding data do not establish brush trajectory, pressure, speed, ink behavior or historical calligraphic realization.
 - Both registries are initial reference catalogues with explicit pending-review status. No tests or expert validation are claimed.
 - Existing Chinese stroke registries and component registries were not modified. `master` remains untouched.
+## 2026-12-24 — Avoid duplicating shared Han stroke types in Japanese and Korean registries
+
+**Record type:** Cross-script stroke taxonomy scope correction  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user observed that Japanese and Korean both use Chinese characters and asked whether their registries should list only language-/script-specific stroke types. The distinction was clarified: Japanese uses Kanji alongside Kana; Korean uses Hangul, its own alphabet, and also uses Hanja in some contexts. Hangul itself is not Chinese-derived and does not contain Chinese characters as its writing-system basis.
+
+### Decision
+1. Do not create separate Japanese or Korean canonical stroke IDs for generic Han stroke identities already represented in the shared Chinese/Han reference inventory.
+2. Japanese Kanji and Korean Hanja should reference shared Han stroke concepts through explicit, evidence-reviewed crosswalks. Script-/jurisdiction-specific forms, stroke order and calligraphic realizations remain separate evidence claims.
+3. Kana and Hangul require script-specific grapheme/Jamo occurrence models. Their actual stroke segmentation and order must be recorded per grapheme/Jamo exemplar; generic geometry descriptors do not become new language-specific identities merely because they occur in those scripts.
+4. Create a Japanese- or Korean-specific canonical stroke identity only when comparative evidence demonstrates a genuine semantic or structural distinction not represented by the shared Han vocabulary.
+5. Keep terminal behaviors and calligraphic execution attributes separate from stroke identity.
+
+### Registry revisions
+- Updated `japanese_stroke_type_registry_v1.0.json` content to schema 1.1.0. Its canonical `stroke_types` list is now empty (zero Japanese-only identities asserted). Retained Japanese curriculum terms 点, 横画, 縦画, 左払い, 右払い, 折れ, 曲がり and そり as localized labels/crosswalk candidates. Added candidate links for the broad correspondences 点→KAI.STROKE.DIAN, 横画→KAI.STROKE.HENG, 縦画→KAI.STROKE.SHU, 左払い→KAI.STROKE.PIE and 右払い→KAI.STROKE.NA; these are candidates, not verified equivalences. とめ, はね and はらい remain terminal-behavior labels, not stroke identities.
+- Updated `korean_hangul_stroke_type_registry_v1.0.json` content to schema 1.1.0. Its canonical `stroke_types` list is now empty (zero Korean-only primitive identities asserted). Retained eight Korean terms as generic geometry descriptors and listed Hangul-specific modeling concerns: Jamo identity/position, Jamo stroke segmentation and sequence, syllable-block composition, and Jamo allographs.
+- Hanja is explicitly treated as Han-character scope and should reference shared Han stroke concepts. Hangul is explicitly not treated as Chinese-character writing.
+
+### Evidence and validation boundaries
+- The existing Japanese educational categories and Korean beginner-writing descriptors are useful localized labels/examples, but their existence does not prove unique national stroke identities.
+- The five Japanese crosswalks are candidates only; detailed exemplar comparison is required before acceptance.
+- No stroke identity was invented to preserve a nonzero count. No shared Chinese registry was changed.
+- No tests or expert review are claimed. `master` remains untouched.
 
