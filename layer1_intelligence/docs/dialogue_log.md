@@ -436,3 +436,22 @@ Implementation follow-up:
 - `AuthoringRequest` now accepts `external_character_evidence`, so a JSON authoring request can carry reviewed structured external claims; `compose_score()` also accepts the explicit API argument.
 - External evidence is applied after local knowledge enrichment and user-authored stroke plans, ensuring local and human-authored plans take precedence. The coverage report states how many external records were applied or rejected.
 - The external provenance object uses only fields allowed by CWSR v1.2.1; provisional state is recorded in the description, plan rationale and stroke attributes.
+
+
+## 2026-12-23 — Public web research as the final character-knowledge fallback
+
+Decision:
+- Resolve character knowledge through existing local Layer-1 records and applicable compositional/rule-based methods first.
+- Invoke the Layer-1 NotationSystemAgent for remaining exact-character gaps.
+- Within that research agent, try the local script-reference catalogue first. Use public web research only if the local provider returns no sources or no readable source text (including source-read failures).
+- Do not treat a search hit or successfully downloaded page as proof that the character question has been answered. Retrieved text remains review-required; synthesis without a configured reasoning backend explicitly returns NEEDS_REVIEW and asks for human review.
+- If local and web retrieval both fail, retain provider errors, source-read errors, and an explicit `all_providers_failed_or_returned_no_readable_sources` status in the coverage report. The character remains unresolved for human correction; do not invent a stroke sequence or silently substitute a candidate.
+- The explicit `--no-agent-research` option remains an opt-out. Otherwise the CLI enables the web provider as the last fallback. If `BRAVE_SEARCH_API_KEY` is missing or web search fails, that failure is surfaced in the report rather than hidden.
+- The generic web-discovery route for other hierarchical gaps remains separate and retains its existing `--web-search` control.
+
+Implementation:
+- `NotationResearchAgent` now supports ordered fallback: it advances to the next provider only when the current provider cannot provide readable source text.
+- `NotationSystemAgent` enables this local-first fallback for research tasks and returns the selected provider, fallback status, and limitations in its structured result.
+- The general composer enables web research for unresolved character gaps by default when the research agent is enabled; local catalogue search remains first.
+- Added regression tests for empty local results, unreadable local sources, successful local retrieval (no unnecessary web request), and failures from all providers.
+- Retrieved source text and claims remain unverified/review-required; this change does not auto-apply web findings as accepted Layer-1 knowledge or as a verified stroke plan.
