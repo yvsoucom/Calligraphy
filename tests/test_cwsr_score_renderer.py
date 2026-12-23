@@ -17,7 +17,7 @@ from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer im
 
 ROOT = Path(__file__).resolve().parents[1]
 SCORE_PATH = (
-    ROOT / "tests/fixtures/notation_instances/"
+    ROOT / "legacy/test_fixtures/notation_instances/"
     "libai_jingyesi_kaishu_symbolic_score_v0.5.json"
 )
 
