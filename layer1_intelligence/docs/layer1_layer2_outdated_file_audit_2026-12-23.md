@@ -138,7 +138,7 @@ No source evidence, active v1.2.1 score, taxonomy, schema or compatibility shim 
 7. Remove compatibility re-exports only after confirming no supported caller depends on them.
 8. Re-run schema, semantic, authoring, renderer, complete unit and PDF artifact checks after each migration batch.
 
-**Validation boundary:** CI run #1285 passed for the earlier v1.2.1 implementation baseline. The migration commit `303b525e92132e924accc1da770b20c3be4b05bf` triggered workflow run #1330 (`51210523072`); its final status is pending verification. Do not claim this migration passed CI until that run completes.
+**Validation boundary:** CI run #1285 passed for the earlier v1.2.1 implementation baseline. The final migration/test-import correction commit `ae19baa213e58bcb49b3d0537ea1d939eeb10a9b` passed GitHub Actions run #1336 (`51210761954`): schema/semantic conformance, scenario generation, both PDF compilation steps, artifact upload and the complete unittest suite all succeeded.
 
 **Branch boundary:** all changes remain on `research/three-layer-agi`; `master` is unchanged.
 
