@@ -101,4 +101,6 @@ if __name__ == "__main__":
         ),
         "stroke_count": report.get("stroke_instances_composed"),
         "score_level": report.get("score_level"),
+        "text_source": "National Palace Museum P1996",
+        "visual_reference": "The Metropolitan Museum of Art object 64029 (separate witness)",
     }, ensure_ascii=False, indent=2))
