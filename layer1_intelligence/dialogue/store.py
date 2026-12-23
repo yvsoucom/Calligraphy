@@ -1,4 +1,7 @@
 """SQLite-backed dialogue and knowledge persistence (Python standard library only)."""
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 import json, sqlite3, uuid
 from contextlib import contextmanager
