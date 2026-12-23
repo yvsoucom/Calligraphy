@@ -296,3 +296,46 @@ Implement the resolution stages as explicit, testable functions and decision rec
 
 This entry records the accepted design decision and the audit finding. It does not claim that component-rule fallback or exception handling has already been implemented. `master` remains untouched.
 
+
+
+## 2026-12-23 — Composer stroke-order resolution: exact knowledge, component rules and structural exceptions
+
+**Record type:** Composer resolution algorithm and regression-test update  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+The user confirmed this order for determining a character's stroke sequence:
+
+1. Search Layer-1 knowledge for an applicable exact-character sequence.
+2. If no applicable exact sequence exists, use the character's evidenced component decomposition and the general component-ordering rules.
+3. Before applying an exceptional ordering rule, verify that the actual character decomposition satisfies the exception's structural conditions.
+4. If the structure does not match, reject that exception and use the normal component-ordering rules.
+5. If the structure matches, apply the documented exception, including only the explicitly named overrides.
+6. Preserve ambiguity and missing evidence; do not invent a total order or component-internal stroke sequence.
+
+### Composer review findings
+- The general composer already invokes exact-glyph Layer-1 knowledge resolution before its hierarchical analysis.
+- Exact, source-backed primary-feature sequences are preferred. Conflicting or invalid exact records remain unresolved; a reusable component catalogue is not proof of a character's decomposition.
+- The resolver previously identified exact-glyph decomposition records as candidates but did not pass their structure and ordering evidence to the compositional resolver.
+- The compositional resolver previously accepted an exception based on script/form/jurisdiction applicability and named overrides, without requiring that the actual character's component structure matched the exception.
+
+### Code changes on the research branch
+1. `character_knowledge_resolver.py` now passes exact-glyph component decomposition records, when they contain their own component list and component-order evidence, to the reusable evidence-aware compositional resolver.
+2. Missing decomposition, missing ordering evidence, missing character-form scope, invalid records, ambiguity, and unaccepted results remain explicit. The general component registry alone is never used to infer a character's actual components.
+3. `compositional_resolver.py` now requires an exception's `applies_when` structural selector to match the actual components. Supported selectors include component IDs, component count, positions, roles and component names. Every supplied selector must match. An exception without a structural selector is rejected.
+4. A structurally inapplicable exception is excluded from precedence edges and override processing and is reported under `rejected_exceptions`. Applicable exceptions still override only the explicitly named general rule IDs.
+5. Regression tests cover a matching exception, a mismatched exception, an exception without a structural selector, and the composer handing exact decomposition evidence to the component resolver.
+
+### Important completeness boundary
+The current reusable Kaishu component registry is marked as a candidate inventory pending review; it is not a source-backed decomposition for each character. The active exact-character sequence corpus does not currently provide a reviewed decomposition and complete component-internal stroke sequences for every glyph in `静夜思`. Therefore this change does **not** fabricate missing stroke plans. A complete component-derived stroke sequence is usable only when:
+- the exact character decomposition is evidenced;
+- the component ordering resolves uniquely under applicable rules (including a structurally matched exception, if any);
+- each component's internal stroke sequence has its own applicable evidence; and
+- the result has passed audit and explicit acceptance.
+
+The current integration analyzes and reports component-order candidates; it does not claim to have generated a complete fallback stroke plan for characters lacking the required evidence. The next evidence task is to establish character-specific decompositions and internal sequences for the unresolved Li Bai exemplar glyphs, then verify the composer can consume accepted results.
+
+### Validation boundary
+- Regression tests were added/updated, but no local test execution was available through the GitHub file-edit operation. A fresh GitHub Actions run must confirm syntax and test results before claiming success.
+- No Li Bai-specific logic was added to the general composer.
+- `master` remains untouched; changes are confined to `research/three-layer-agi`.
