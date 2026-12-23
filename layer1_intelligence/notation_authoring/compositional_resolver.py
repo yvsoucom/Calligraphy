@@ -137,9 +137,16 @@ def build_precedence_graph(
     ]
     if not decomposition_refs:
         errors.append("decomposition has no cited evidence")
+    rejected_by_id = {item["evidence_id"]: item["reasons"] for item in rejected}
     for ref in decomposition_refs:
-        if ref not in applicable or applicable[ref]["claim_type"] != "decomposition":
-            errors.append(f"decomposition evidence {ref!r} is absent, inapplicable, or wrong claim type")
+        if ref not in applicable:
+            reasons = rejected_by_id.get(ref)
+            if reasons:
+                errors.extend(f"decomposition evidence {ref!r}: {reason}" for reason in reasons)
+            else:
+                errors.append(f"decomposition evidence {ref!r} is absent")
+        elif applicable[ref]["claim_type"] != "decomposition":
+            errors.append(f"decomposition evidence {ref!r} has wrong claim type")
 
     nodes = [str(value) for value in ids if value]
     edges: list[dict[str, Any]] = []
@@ -153,7 +160,7 @@ def build_precedence_graph(
             return
         source = applicable[evidence_ref]
         if source["claim_type"] not in {"cross_component_order", "exception_rule"}:
-            errors.append(f"edge {rule_id} evidence must claim cross_component_order or exception_rule")
+            errors.append(f"edge {rule_id} evidence has wrong claim type; expected cross_component_order or exception_rule")
             return
         edges.append({
             "before": before, "after": after, "rule_id": rule_id,
