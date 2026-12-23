@@ -260,8 +260,7 @@
             "record_id",
             "constituent_kind",
             "canonical_label"
-          ],
-          "additionalProperties": false
+          ]
         },
         {
           "if": {
@@ -330,7 +329,8 @@
             }
           }
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     "form": {
       "allOf": [
@@ -425,10 +425,10 @@
             "glyph_or_form",
             "form_kind",
             "script_profile_id"
-          ],
-          "additionalProperties": false
+          ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     },
     "occurrence": {
       "allOf": [
@@ -592,10 +592,10 @@
             "record_id",
             "host_unit",
             "identity_ref"
-          ],
-          "additionalProperties": false
+          ]
         }
-      ]
+      ],
+      "unevaluatedProperties": false
     }
   }
 }
