@@ -63,7 +63,8 @@ def build_taxonomy_candidate_packet(
         })
     candidates.sort(key=lambda item: (-item["lexical_relevance"], item["concept_id"]))
     source_ranking = rank_source_evidence(
-        finding.get("source_refs", []), finding.get("source_assessments", [])
+        finding.get("source_refs", []), finding.get("source_assessments", []),
+        domain=domain, scope=scope,
     )
     return {
         "finding_id": finding.get("finding_id"), "node_id": finding.get("node_id"),
@@ -124,7 +125,8 @@ def assess_taxonomy_candidates(
             evidence_status, cited = "insufficient", []
         if evidence_status == "supports" and not cited:
             evidence_status = "insufficient"
-        audit_result = normalize_mapping_audit(audit, finding)
+        audit_finding = {**finding, "source_refs": list(dict.fromkeys(cited))}
+        audit_result = normalize_mapping_audit(audit, audit_finding)
         validated.append({
             "concept_id": concept_id,
             "semantic": {
@@ -169,7 +171,10 @@ AUDIT_STAGES = (
 TRUST_ORDER = {"high": 3, "medium": 2, "low": 1, "unverified": 0}
 
 
-def rank_source_evidence(source_refs: list[str], assessments: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def rank_source_evidence(
+    source_refs: list[str], assessments: list[dict[str, Any]],
+    *, domain: str = "", scope: str = "",
+) -> list[dict[str, Any]]:
     """Rank source evidence for this claim, never as a universal reputation score.
 
     Authority scope and verified identity are claim-specific gates. Unassessed
@@ -182,8 +187,24 @@ def rank_source_evidence(source_refs: list[str], assessments: list[dict[str, Any
         trust = item.get("trust_level", "unverified")
         registry = item.get("registry_status", "not_configured")
         authority = str(item.get("authority_scope", "")).casefold()
-        scope_match = bool(authority) and any(
-            token in authority for token in ("all", "calligraphy", "stroke", "work", "rhythm", "performance")
+        domain_terms = {
+            "WORK": ("work", "composition", "structure", "object", "inscription"),
+            "RHYTHM": ("rhythm", "tempo", "flow", "cadence", "timing"),
+            "PERFORMANCE": ("performance", "gesture", "brush", "pressure", "execution"),
+        }.get(str(domain).upper(), ())
+        scope_terms = {
+            "whole_artwork": ("work", "artwork", "object", "inscription"),
+            "whole_work": ("work", "artwork", "object", "inscription"),
+            "page": ("page", "layout", "format"),
+            "line": ("line", "line-level", "composition", "flow"),
+            "character": ("character", "glyph", "script"),
+            "stroke": ("stroke", "stroke-feature", "brushstroke"),
+        }.get(str(scope).casefold(), ())
+        relevant_terms = domain_terms + scope_terms
+        scope_match = bool(authority) and (
+            "all scopes" in authority
+            or ("calligraphy" in authority and not relevant_terms)
+            or any(token in authority for token in relevant_terms)
         )
         verified = item.get("verified_identity") is True and registry in {"verified", "not_configured"}
         ranked.append({
@@ -231,7 +252,8 @@ def normalize_mapping_audit(audit: dict[str, Any], finding: dict[str, Any]) -> d
             "source_refs": list(raw.get("source_refs", [])),
         })
     ranked = rank_source_evidence(
-        finding.get("source_refs", []), finding.get("source_assessments", [])
+        finding.get("source_refs", []), finding.get("source_assessments", []),
+        domain=str(finding.get("domain", "")), scope=str(finding.get("scope", "")),
     )
     ranked_by_id = {item["source_id"]: item for item in ranked}
     allowed_refs = set(ranked_by_id)
@@ -279,7 +301,8 @@ def select_ranked_applicable_findings(findings: list[dict[str, Any]]) -> dict[st
     for key, candidates in groups.items():
         def rank(finding):
             ranked = rank_source_evidence(
-                finding.get("source_refs", []), finding.get("source_assessments", [])
+                finding.get("source_refs", []), finding.get("source_assessments", []),
+                domain=str(finding.get("domain", "")), scope=str(finding.get("scope", "")),
             )
             return (
                 max((item["trust_rank"] for item in ranked), default=0),
