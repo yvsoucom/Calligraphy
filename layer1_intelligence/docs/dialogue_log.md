@@ -1568,3 +1568,18 @@ This exceeds 600 as a count of registry records. It must **not** be described as
 
 ### Verification and boundaries
 The two newly created files were fetched back from the target branch and parsed as JSON. Verify exact entry counts, unique IDs and codepoint coverage before treating the inventory as complete for its stated scope. No claim is made that Japanese calligraphic variants, archaic Hangul, Hanja, Kana, or practitioner-specific execution have been exhaustively catalogued. No shared `component_model` directory was recreated. `master` remains untouched.
+
+
+## 2026-12-24 — Archive superseded Kaishu component registry
+
+**User request:** Move the old version to the legacy directory and save this discussion.
+
+### Change
+- Moved the superseded starter registry from `layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.0.json` to `layer2_notation/notation_system/taxonomy/legacy/kaishu_component_registry_v1.0.json`.
+- Preserved the original file contents; this is an archive move, not a schema rewrite.
+- The active Kaishu registry remains `taxonomy/kaishu_component_registry_v1.1.json`.
+- The Japanese and Korean registries remain active in the taxonomy root.
+- No other script registry versions were moved because the request referred to the superseded Kaishu v1.0 starter file, which had been excluded from the active count.
+
+### Verification
+The archived file and active registry paths are to be fetched after the move to confirm the archive exists, the old root path is absent, and the active v1.1 file remains. `master` remains untouched.
