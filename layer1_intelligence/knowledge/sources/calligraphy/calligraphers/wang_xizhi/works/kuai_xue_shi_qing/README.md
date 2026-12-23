@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # 快雪時晴帖 — Wang Xizhi Style Exemplar
 
 This folder is reserved for the uploaded manuscript reference image and its source metadata.
