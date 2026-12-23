@@ -542,3 +542,27 @@ The active v1.2.1 schema requires a character `stroke_plan` with `plan_status: c
 ### Validation boundary
 This entry records the user's policy decision and source/rights assessment. No code, schema, tests, or CI were changed or run in this commit. CWSR v1.2.1 remains active; `master` remains untouched.
 
+
+
+## 2026-12-23 — Mandatory per-character stroke sequences and character-level uncertainty notes
+
+**Record type:** General-composer completeness requirement and uncertainty representation decision  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+The user clarified that every calligraphic character in a Layer-2 score instance must have a stroke sequence. StrokeOrder.com may be used as a fallback when local knowledge and other methods do not produce a usable sequence. When confidence is insufficient, uncertainty should be recorded at the character level (a character-level field/note), rather than omitting the sequence.
+
+### Decisions
+1. **Complete character coverage:** Every calligraphic character represented in a Layer-2 score instance must carry a non-empty working stroke sequence. The composer must not leave a character without a sequence merely because confidence is low.
+2. **Evidence priority:** Use trusted local Layer-1 knowledge and applicable local compositional methods first; then search suitable external sources. StrokeOrder.com is an available fallback when the other methods do not work. It is not automatically authoritative; retain the exact character-page URL, retrieval date, glyph/form/script applicability and diagram/animation locator where available.
+3. **Character-level uncertainty:** When a sequence is tentative, attach an explicit note to that character indicating that the sequence is provisional/unverified and human review is recommended. Record the reason for uncertainty, confidence/limitations, evidence and provenance, source conflicts, and whether the sequence is source-derived or inferred. Do not rely only on a score-wide generic warning.
+4. **Best-effort fallback:** If no usable source-derived candidate can be found after reasonable attempts, generate a best-effort working sequence from available character/component knowledge and applicable ordering constraints. Mark it clearly at the character level as machine-guessed, unverified, low-confidence/tentative and requiring human review. Record that no direct sequence source was found and summarize the inference basis/limitations. Never invent a source or describe a guess as source-derived or human-authored.
+5. **Conflict and script-form handling:** Preserve conflicting candidates and the basis for choosing any working sequence. Prefer the target glyph/form. Traditional-form evidence used for a Simplified target must carry an explicit form-mismatch warning; do not imply automatic equivalence.
+6. **Schema constraint:** Keep CWSR v1.2.1 unchanged. Before implementation, inspect its existing character-level fields and permitted extension/attribute conventions to determine where the uncertainty note, confidence, provenance and review recommendation can be truthfully stored. Do not add unsupported schema properties, misstate authorship/origin, or weaken validators simply to force acceptance.
+7. **Layer-3 behavior:** Layer-3 renderers/executors must preserve or surface the character-level provisional/guessed status and must not present an unreviewed sequence as verified. Human corrections are recorded in the Layer-2 instance with reviewer/author and rationale.
+
+### Relationship to earlier decisions
+This decision refines the earlier candidate/guess policy: candidate sequences and best-effort guesses are retained as working sequences, and every calligraphic character must have one in the score instance. Punctuation and other non-character tokens remain outside character stroke-plan resolution and do not require stroke sequences.
+
+### Implementation and validation boundary
+This is a policy/design record only. No schema or code was changed and no tests or CI were run in this commit. The next implementation step is to inspect the exact v1.2.1 character-level schema and validator conventions, then add the uncertainty note without changing the schema. If v1.2.1 has no truthful supported place for a machine-guessed origin or character-level review note, report that precise incompatibility rather than misrepresenting the data. `master` remains untouched.
