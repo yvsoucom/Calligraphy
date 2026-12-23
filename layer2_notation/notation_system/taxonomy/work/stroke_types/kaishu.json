@@ -1,0 +1,593 @@
+{
+  "format": "CWSR script-specific WORK stroke-type taxonomy",
+  "format_version": "1.0.0",
+  "taxonomy_system": "CWSR",
+  "domain": "WORK",
+  "script": "kaishu",
+  "script_name": {
+    "zh": "楷书",
+    "en": "Regular script"
+  },
+  "catalogue_version": "0.1.0-draft",
+  "status": "PROPOSED",
+  "description": "Initial, non-exhaustive Kaishu stroke-type catalogue. Entries identify visible stroke forms as WORK concepts; they do not prescribe brush execution or establish one universal form across all exemplars.",
+  "id_namespace": "cwsr.work.stroke.type.kaishu.",
+  "symbol_policy": {
+    "field": "symbol",
+    "purpose": "Optional notation/rendering mnemonic attached to the concept record; it is not the concept identity, a stroke-order code, or a brush-performance instruction.",
+    "allowed_values": "A structured symbol object or null. Use null where no stable, reviewed notation symbol is assigned.",
+    "unicode_note": "Unicode CJK Stroke glyphs are provisional abstract mnemonics only. They do not encode the exact calligraphic contour of a particular Kaishu exemplar.",
+    "required_symbol_object_fields": [
+      "glyph",
+      "scheme",
+      "codepoint",
+      "status",
+      "note"
+    ]
+  },
+  "compound_policy": {
+    "whole_stroke_identity": "A recognized compound form receives its own whole-stroke taxonomy ID.",
+    "internal_structure": "Ordered constituent forms are recorded separately under cwsr.work.stroke.segment_sequence.",
+    "caution": "Do not infer compound identity merely from a curved or multi-directional path. Confirm conventional segmentation in the applicable script/form/exemplar."
+  },
+  "evidence_policy": {
+    "statuses": [
+      "PROPOSED",
+      "SOURCE_SUPPORTED",
+      "EXPERT_REVIEWED",
+      "VALIDATED",
+      "REJECTED"
+    ],
+    "current_status": "All entries are PROPOSED and require expert/source review.",
+    "source_ids": [
+      "met_chinese_calligraphy",
+      "aam_five_scripts_pdf",
+      "smithsonian_understanding_characters",
+      "moe_tw_stroke_order_2025",
+      "motalova_matouskova_written_chinese_2014"
+    ],
+    "caution": "Registered sources provide context and may support only claims within their actual scope; they do not automatically validate every catalogue entry."
+  },
+  "concepts": [
+    {
+      "id": "cwsr.work.stroke.type.kaishu.dian",
+      "script": "kaishu",
+      "name": {
+        "zh": "点",
+        "en": "Dot"
+      },
+      "definition": {
+        "zh": "楷书点形态；具体外观须结合字形、字例与范本判断。",
+        "en": "A compact dot-like Kaishu stroke form. Its contour and entry/terminal appearance remain exemplar-dependent."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.dot",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": {
+        "glyph": "㇔",
+        "scheme": "Unicode CJK Strokes",
+        "codepoint": "U+31D4",
+        "status": "PROVISIONAL",
+        "note": "Abstract stroke-form mnemonic; not a calligrapher-specific model or execution instruction."
+      }
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng",
+      "script": "kaishu",
+      "name": {
+        "zh": "横",
+        "en": "Horizontal"
+      },
+      "definition": {
+        "zh": "楷书横形态；具体外观须结合字形、字例与范本判断。",
+        "en": "A predominantly horizontal Kaishu stroke form; local curvature, width and terminal form are recorded at exemplar or occurrence level."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.horizontal",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": {
+        "glyph": "㇐",
+        "scheme": "Unicode CJK Strokes",
+        "codepoint": "U+31D0",
+        "status": "PROVISIONAL",
+        "note": "Abstract stroke-form mnemonic; not a calligrapher-specific model or execution instruction."
+      }
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu",
+      "script": "kaishu",
+      "name": {
+        "zh": "竖",
+        "en": "Vertical"
+      },
+      "definition": {
+        "zh": "楷书竖形态；具体外观须结合字形、字例与范本判断。",
+        "en": "A predominantly vertical Kaishu stroke form; straightness, curvature and terminal form remain context-dependent."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.vertical",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": {
+        "glyph": "㇑",
+        "scheme": "Unicode CJK Strokes",
+        "codepoint": "U+31D1",
+        "status": "PROVISIONAL",
+        "note": "Abstract stroke-form mnemonic; not a calligrapher-specific model or execution instruction."
+      }
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.pie",
+      "script": "kaishu",
+      "name": {
+        "zh": "撇",
+        "en": "Left-falling"
+      },
+      "definition": {
+        "zh": "楷书撇形态；具体外观须结合字形、字例与范本判断。",
+        "en": "A stroke form whose visible path generally falls or sweeps toward the left; exact shape depends on character and exemplar."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.left_falling",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": {
+        "glyph": "㇒",
+        "scheme": "Unicode CJK Strokes",
+        "codepoint": "U+31D2",
+        "status": "PROVISIONAL",
+        "note": "Abstract stroke-form mnemonic; not a calligrapher-specific model or execution instruction."
+      }
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.na",
+      "script": "kaishu",
+      "name": {
+        "zh": "捺",
+        "en": "Right-falling"
+      },
+      "definition": {
+        "zh": "楷书捺形态；具体外观须结合字形、字例与范本判断。",
+        "en": "A stroke form whose visible path generally falls or sweeps toward the right; exact shape and terminal spread depend on character and exemplar."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.right_falling",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": {
+        "glyph": "㇏",
+        "scheme": "Unicode CJK Strokes",
+        "codepoint": "U+31CF",
+        "status": "PROVISIONAL",
+        "note": "Abstract stroke-form mnemonic; not a calligrapher-specific model or execution instruction."
+      }
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.ti",
+      "script": "kaishu",
+      "name": {
+        "zh": "提",
+        "en": "Rising"
+      },
+      "definition": {
+        "zh": "楷书提形态；具体外观须结合字形、字例与范本判断。",
+        "en": "A stroke form with a predominantly rising visible path. This names the written form, not the PERFORMANCE action of lifting the brush."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.rising",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": {
+        "glyph": "㇀",
+        "scheme": "Unicode CJK Strokes",
+        "codepoint": "U+31C0",
+        "status": "PROVISIONAL",
+        "note": "Abstract stroke-form mnemonic; not a calligrapher-specific model or execution instruction."
+      }
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.zhe",
+      "script": "kaishu",
+      "name": {
+        "zh": "折",
+        "en": "Turning"
+      },
+      "definition": {
+        "zh": "楷书折形态；具体外观须结合字形、字例与范本判断。",
+        "en": "A stroke form with a visible change of direction. The corner geometry is WORK data; the physical brush-turning action belongs to PERFORMANCE."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.turning",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": null
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "钩",
+        "en": "Hook"
+      },
+      "definition": {
+        "zh": "楷书钩形态；具体外观须结合字形、字例与范本判断。",
+        "en": "A stroke form with a hook-like terminal contour. The visible contour does not by itself specify the physical finishing action."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.hook",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": null
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe",
+      "script": "kaishu",
+      "name": {
+        "zh": "横折",
+        "en": "Horizontal-turning"
+      },
+      "definition": {
+        "zh": "楷书复合笔画“横折”；段序为暂定的结构描述，须由适用规范或具体范本核验。",
+        "en": "A conventional Kaishu stroke unit consisting of a horizontal portion followed by a directional turn."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": null,
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "ordered_segment_type_ids": [
+          "cwsr.work.stroke.type.kaishu.heng",
+          "cwsr.work.stroke.type.kaishu.zhe"
+        ],
+        "order_status": "PROPOSED",
+        "note": "This is an internal segment description of one conventional stroke unit, not the order of separate strokes in a character. Confirm segmentation against the applicable standard or exemplar."
+      }
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "横钩",
+        "en": "Horizontal-hook"
+      },
+      "definition": {
+        "zh": "楷书复合笔画“横钩”；段序为暂定的结构描述，须由适用规范或具体范本核验。",
+        "en": "A conventional Kaishu stroke unit consisting of a horizontal portion and a hook-like terminal portion."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": null,
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "ordered_segment_type_ids": [
+          "cwsr.work.stroke.type.kaishu.heng",
+          "cwsr.work.stroke.type.kaishu.gou"
+        ],
+        "order_status": "PROPOSED",
+        "note": "This is an internal segment description of one conventional stroke unit, not the order of separate strokes in a character. Confirm segmentation against the applicable standard or exemplar."
+      }
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "竖钩",
+        "en": "Vertical-hook"
+      },
+      "definition": {
+        "zh": "楷书复合笔画“竖钩”；段序为暂定的结构描述，须由适用规范或具体范本核验。",
+        "en": "A conventional Kaishu stroke unit consisting of a vertical portion and a hook-like terminal portion."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": null,
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "ordered_segment_type_ids": [
+          "cwsr.work.stroke.type.kaishu.shu",
+          "cwsr.work.stroke.type.kaishu.gou"
+        ],
+        "order_status": "PROPOSED",
+        "note": "This is an internal segment description of one conventional stroke unit, not the order of separate strokes in a character. Confirm segmentation against the applicable standard or exemplar."
+      }
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.pie_zhe",
+      "script": "kaishu",
+      "name": {
+        "zh": "撇折",
+        "en": "Left-falling-turning"
+      },
+      "definition": {
+        "zh": "楷书复合笔画“撇折”；段序为暂定的结构描述，须由适用规范或具体范本核验。",
+        "en": "A conventional Kaishu stroke unit consisting of a left-falling portion followed by a turn."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": null,
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "ordered_segment_type_ids": [
+          "cwsr.work.stroke.type.kaishu.pie",
+          "cwsr.work.stroke.type.kaishu.zhe"
+        ],
+        "order_status": "PROPOSED",
+        "note": "This is an internal segment description of one conventional stroke unit, not the order of separate strokes in a character. Confirm segmentation against the applicable standard or exemplar."
+      }
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "横折钩",
+        "en": "Horizontal-turning-hook"
+      },
+      "definition": {
+        "zh": "楷书复合笔画“横折钩”；段序为暂定的结构描述，须由适用规范或具体范本核验。",
+        "en": "A conventional Kaishu stroke unit with horizontal, turning and hook-like portions in that order."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": null,
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "ordered_segment_type_ids": [
+          "cwsr.work.stroke.type.kaishu.heng",
+          "cwsr.work.stroke.type.kaishu.zhe",
+          "cwsr.work.stroke.type.kaishu.gou"
+        ],
+        "order_status": "PROPOSED",
+        "note": "This is an internal segment description of one conventional stroke unit, not the order of separate strokes in a character. Confirm segmentation against the applicable standard or exemplar."
+      }
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_wan_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "竖弯钩",
+        "en": "Vertical-curving-hook"
+      },
+      "definition": {
+        "zh": "楷书复合笔画“竖弯钩”；段序为暂定的结构描述，须由适用规范或具体范本核验。",
+        "en": "A conventional Kaishu stroke unit with a vertical portion, a curved directional transition and a hook-like terminal portion."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters",
+          "moe_tw_stroke_order_2025",
+          "motalova_matouskova_written_chinese_2014"
+        ],
+        "basis": "Initial taxonomy proposal informed by the existing Kaishu script profile and registered general calligraphy/stroke-order references. The listed sources are discovery/context evidence, not proof that every proposed subtype is universal or exemplar-independent.",
+        "applicability": "Use only where the source's script, character form, jurisdiction, period and exemplar scope match the claim.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_REVIEW",
+      "symbol": null,
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "ordered_segment_type_ids": [
+          "cwsr.work.stroke.type.kaishu.shu",
+          "cwsr.work.stroke.type.kaishu.zhe",
+          "cwsr.work.stroke.type.kaishu.gou"
+        ],
+        "order_status": "PROPOSED",
+        "note": "This is an internal segment description of one conventional stroke unit, not the order of separate strokes in a character. Confirm segmentation against the applicable standard or exemplar."
+      }
+    }
+  ]
+}
