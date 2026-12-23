@@ -27,62 +27,34 @@ jobs:
         run: |
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
-          PYTHONPATH=. python -m unittest discover -s tests -p "test_cwsr_v1_2_1_scenarios.py" -v
-      - name: Generate source-grounded Yan Family Temple Stele CWSR instance
+          PYTHONPATH=. python -m unittest tests.test_libai_jingyesi_composer_instance -v
+      - name: Generate canonical Li Bai poem score with the general composer
         run: |
-          PYTHONPATH=. python -m layer1_intelligence.notation_authoring.examples.generate_yan_family_temple_stele_excerpt
-      - name: Compile Yan Family Temple Stele excerpt PDF
-        run: |
-          PYTHONPATH=. python tools/render_cwsr_score.py \
-            --score layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.json \
-            --output layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.pdf
-      - name: Generate three Li Bai CWSR v1.2.1 scenarios
-        run: |
-          PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v1_2_1_scenarios
-      - name: Compile Li Bai human-readable score PDF
+          PYTHONPATH=. python -m layer1_intelligence.notation_authoring.general_cwsr_composer \
+            --request layer1_intelligence/notation_authoring/examples/requests/libai_jingyesi_kaishu_v1_2_1.json \
+            --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json \
+            --approved-only --no-agent-research
+      - name: Compile canonical Li Bai poem score PDF
         run: |
           PYTHONPATH=. python tools/render_cwsr_score.py \
-            --score layer2_notation/notation_instance/legacy/obsolete_score_drafts/libai_jingyesi_kaishu_machine_score_v0.8.0.json \
-            --output layer2_notation/notation_instance/legacy/obsolete_score_drafts/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
-      - name: Compile Li Bai CWSR v1.2.1 human-readable score PDF
+            --score layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json \
+            --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.pdf
+      - name: Persist regenerated canonical score on the research branch
         run: |
-          PYTHONPATH=. python tools/render_cwsr_score.py \
-            --score layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/01_quiet_studio.json \
-            --output layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/01_quiet_studio.pdf
-      - name: Validate Li Bai CWSR v1.0.0 migration candidate
-        run: |
-          PYTHONPATH=. python -m layer1_intelligence.notation_authoring.legacy.cwsr_instance_authoring \
-            --score layer2_notation/notation_instance/legacy/obsolete_score_drafts/libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json
-      - name: Compile Li Bai CWSR v1.0.0 migration-draft PDF
-        run: |
-          PYTHONPATH=. python tools/render_cwsr_score.py \
-            --score layer2_notation/notation_instance/legacy/obsolete_score_drafts/libai_jingyesi_kaishu_machine_score_v1.0.0_migration_draft.json \
-            --output layer2_notation/notation_instance/legacy/obsolete_score_drafts/libai_jingyesi_kaishu_human_score_v1.0.0_migration_draft.pdf
-      - name: Compile legacy Shu Dao human-readable score PDF
-        run: |
-          PYTHONPATH=. python tools/render_cwsr_score.py \
-            --score layer2_notation/notation_instance/legacy/shu_dao_score/shu_dao_score1/shu_dao_score.json \
-            --output layer2_notation/notation_instance/legacy/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf
-      - name: Upload human-readable score PDFs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Regenerate Li Bai Jingyesi CWSR v1.2.1 instance"
+            git push
+          fi
+      - name: Upload canonical Li Bai score and human-readable PDF
         uses: actions/upload-artifact@v4
         with:
-          name: cwsr-human-score-pdfs
+          name: libai-jingyesi-cwsr-v1.2.1
           path: |
-            layer2_notation/notation_instance/legacy/obsolete_score_drafts/libai_jingyesi_kaishu_human_score_v0.8.0.pdf
-            layer2_notation/notation_instance/legacy/obsolete_score_drafts/libai_jingyesi_kaishu_human_score_v1.0.0_migration_draft.pdf
-            layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/01_quiet_studio.pdf
-            layer2_notation/notation_instance/legacy/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf
+            layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json
+            layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.pdf
           if-no-files-found: error
-      - name: Upload source-grounded Yan Family Stele instance and PDF
-        uses: actions/upload-artifact@v4
-        with:
-          name: yan-family-temple-stele-source-score
-          path: |
-            layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.json
-            layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.pdf
-          if-no-files-found: error
-      - name: Keep generated PDFs as workflow artifacts
-        run: echo "Human-readable score PDFs are retained in the cwsr-human-score-pdfs workflow artifact."
-
       - name: Run complete unittest suite
         run: python -m unittest discover -s tests -v
