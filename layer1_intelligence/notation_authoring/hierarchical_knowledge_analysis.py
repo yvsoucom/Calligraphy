@@ -274,6 +274,7 @@ def complete_hierarchical_analysis(analysis_plan: dict[str, Any], reviewed_knowl
                     "limitations": record.get("limitations"), "rights": record.get("rights", {}),
                     "review_status": record.get("review_status"),
                     "taxonomy_annotation": record.get("taxonomy_annotation") if isinstance(record.get("taxonomy_annotation"), dict) else None,
+                    "taxonomy_mapping_review": record.get("taxonomy_mapping_review") if isinstance(record.get("taxonomy_mapping_review"), dict) else None,
                 })
             task_findings.extend(matches)
             domain_status[domain] = "complete" if matches else "gap"
