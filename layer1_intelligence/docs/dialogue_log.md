@@ -5409,3 +5409,19 @@ Implemented the first coding milestone against the approved taxonomy-mapping/evi
 - `02d9cdd` — compare high-trust and lower-trust competing records in the composer integration test.
 
 CI runs triggered during the sequence were cancelled by subsequent pushes. The latest implementation commit is `02d9cdd`; a green full-suite result has not yet been confirmed. Continue by checking the latest workflow run, correcting any failures, and only then report completion. `master` remains untouched.
+
+
+### Replace Li Bai scenario fixtures with one generic-composer score instance — 2026-12-23
+
+**Record type:** Approved correction; regeneration delegated to branch CI  
+**Branch:** `research/three-layer-agi`
+
+The three files under `layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/` were rejected as the poem's canonical Layer-2 instances. They encoded three pre-authored scenarios (quiet studio, rhythm-authored and full performance), introducing scenario-specific rhythm/performance choices instead of representing one source-grounded poem score. The poem-specific generator and its synthetic scenario tests were removed as well.
+
+The replacement is a single authoring request, `layer1_intelligence/notation_authoring/examples/requests/libai_jingyesi_kaishu_v1_2_1.json`, passed to the general `general_cwsr_composer.py`. It requests CWSR schema v1.2.1, Kaishu as a script constraint, and the four editorial poem lines. It uses the neutral `source_transcription` mode so the composer does not inject scenario-authored rhythm or performance annotations. It does not select a particular calligrapher or exemplar.
+
+The request explicitly forbids synthetic stroke plans and unsupported brush geometry, pressure, speed, trajectories or performance claims. Exact-glyph stroke plans must be resolved from Layer-1 source-backed knowledge; unresolved or conflicting character sequences must block generation rather than be fabricated. The composer is invoked with `--approved-only --no-agent-research`, so this regeneration uses only the accepted local corpus and does not depend on unreviewed agent/web additions.
+
+A new regression test, `tests/test_libai_jingyesi_composer_instance.py`, checks the canonical schema and semantic validator, exact four-line/20-character text structure, source-backed complete stroke plans, absence of scenario-injected rhythm/performance content, and the hierarchical analysis report. CI now generates one canonical JSON score, compiles its human-readable PDF, persists the validated JSON score to this research branch, uploads both artifacts, and then runs the complete unittest suite.
+
+The obsolete scenario directory, poem-specific scenario generator and scenario test module have been deleted. The earlier Layer-1 knowledge corpus and legacy score drafts are retained as historical/reference material; they are not silently promoted into the new canonical instance. Generation is not considered complete until the new CI run succeeds and the generated score is committed. `master` remains untouched.
