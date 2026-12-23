@@ -304,23 +304,27 @@ def select_ranked_applicable_findings(findings: list[dict[str, Any]]) -> dict[st
                 finding.get("source_refs", []), finding.get("source_assessments", []),
                 domain=str(finding.get("domain", "")), scope=str(finding.get("scope", "")),
             )
+            applicable = [item for item in ranked
+                          if item["authority_scope_applicability"] == "declared_relevant"]
             return (
-                max((item["trust_rank"] for item in ranked), default=0),
-                sum(item["trust_rank"] for item in ranked),
-                sum(item["verified_identity"] for item in ranked),
+                max((item["trust_rank"] for item in applicable), default=0),
+                sum(item["trust_rank"] for item in applicable),
+                sum(item["verified_identity"] for item in applicable),
             )
         ordered = sorted(candidates, key=lambda x: rank(x), reverse=True)
         explicit_conflict = any(
             str(item.get("contradiction_status", "")).casefold() in {"unresolved", "conflicting"}
             for item in ordered
         )
+        no_applicable_authority = rank(ordered[0]) == (0, 0, 0)
         equal_rank = len(ordered) > 1 and rank(ordered[0]) == rank(ordered[1])
-        if explicit_conflict or equal_rank:
+        if explicit_conflict or no_applicable_authority or equal_rank:
             unresolved.append({
                 "node_id": key[0], "domain": key[1],
                 "finding_ids": [x.get("finding_id") for x in ordered],
-                "reason": "unresolved_source_contradiction" if explicit_conflict
-                          else "equal_source_rank_requires_conflict_review",
+                "reason": ("unresolved_source_contradiction" if explicit_conflict
+                           else "no_applicable_source_authority" if no_applicable_authority
+                           else "equal_source_rank_requires_conflict_review"),
             })
             continue
         selected.append(ordered[0])
