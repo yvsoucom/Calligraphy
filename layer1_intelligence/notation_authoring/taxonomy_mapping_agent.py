@@ -4,6 +4,9 @@ Candidate retrieval is a suggestion mechanism only. Semantic and evidence
 assessments are supplied by an injected agent; acceptance is a separate,
 explicit operation performed by a reviewer.
 """
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 
 import re
