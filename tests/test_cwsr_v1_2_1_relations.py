@@ -12,6 +12,23 @@ from layer2_notation.notation_system.validation.score_semantic_validator import 
 from layer1_intelligence.notation_authoring.general_cwsr_composer import AuthoringRequest, compose_score
 
 ROOT = Path(__file__).resolve().parents[1]
+
+def synthetic_stroke_plans(text: str) -> dict[str, dict]:
+    from layer2_notation.notation_system.validation.taxonomy_loader import load_all_domain_taxonomies
+    concepts = load_all_domain_taxonomies()["WORK"]["concepts"]
+    stroke_type = next(item["id"] for item in concepts if "stroke" in item.get("scope", []))
+    return {
+        glyph: {
+            "plan_status": "complete",
+            "authoring": {"origin": "human_authored", "author": "synthetic relation test"},
+            "strokes": [{
+                "stroke_id": "template-stroke", "stroke_index": 1,
+                "stroke_type_concept_id": stroke_type, "rhythm": {}, "performance": {},
+            }],
+        }
+        for glyph in dict.fromkeys(ch for ch in text if not ch.isspace())
+    }
+
 SCHEMA = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
 FIXTURE = (
     ROOT / "layer2_notation" / "notation_instance" / "instances"
@@ -103,7 +120,7 @@ class TestCWSRRelationsV121(unittest.TestCase):
             "epistemic_status": "authored"
         }
         score, _coverage = compose_score(
-            AuthoringRequest(text="甲乙", script_profile="kaishu", scenario="quiet_studio", line_work_relations={1: [relation]}),
+            AuthoringRequest(text="甲乙", script_profile="kaishu", scenario="quiet_studio", line_work_relations={1: [relation]}, stroke_plans=synthetic_stroke_plans("甲乙")),
             allow_proposed=True,
             knowledge_root=Path("/__cwsr_test_no_knowledge_scan__"),
         )
