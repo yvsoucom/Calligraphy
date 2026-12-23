@@ -5,7 +5,8 @@
   "created_on": "2026-12-22",
   "branch": "research/three-layer-agi",
   "source_registry": {
-    "path": "layer2_notation/notation_system/taxonomy/symbols.json",
+    "path": "layer2_notation/notation_system/taxonomy/legacy/cwsr-symbol-registry-v0.4.0.json",
+    "original_path": "layer2_notation/notation_system/taxonomy/symbols.json",
     "version": "0.4.0",
     "entry_count": 59
   },
