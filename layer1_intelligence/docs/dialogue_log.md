@@ -1255,3 +1255,64 @@ The earlier 81/95 result remains a literal-label membership comparison against t
 
 ### Scope and status
 This entry records the scope clarification and source basis. It does not alter the component catalogue, `components.json`, script profiles, score instances, composer or schema. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-24 — Expand Calligraphy scope from Chinese to East Asian writing systems
+
+**Record type:** Project scope clarification and cross-script research architecture  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user clarified that the project is intended to develop East Asian calligraphy, not Chinese calligraphy alone, and asked whether Japanese and Korean writing systems should also be included and to save the discussion.
+
+### Research basis
+The Unicode Standard's East Asia chapter treats Chinese, Japanese and Korean as major East Asian writing-system contexts and distinguishes their constituent scripts:
+- Han ideographs are used in Chinese, Japanese and Korean. They are called hanzi in Chinese, kanji in Japanese, and hanja in Korean.
+- Modern Japanese uses kanji together with Hiragana and Katakana. The Kana syllabaries developed from simplified/stylized forms of ideographs, but are distinct writing systems and need their own notation/letterform model.
+- Korean uses Hangul, an alphabetic system whose Jamo are assembled into syllabic blocks. Hangul Jamo and syllable blocks are not derived from Han components and must not be forced into the Han component taxonomy. Hanja remain relevant to historical/traditional Korean materials and some modern contexts.
+- Unicode explicitly catalogs Hiragana/Katakana, Hangul Jamo and Hangul syllables in distinct sections, separate from Han ideographs.
+- Unicode also recognizes regional Han glyph conventions, including Traditional Chinese, Simplified Chinese, Japanese and Korean. A shared encoded Han identity does not mean the visible glyph form is identical across regions.
+
+Sources:
+1. Unicode Standard 18.0, Chapter 18, "East Asia": https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-18/
+2. Unicode FAQ, "Chinese and Japanese" (CJK terminology, Hangul distinction, regional glyph conventions and Han unification): https://unicode.org/faq/han_cjk.html
+3. Unicode Standard 17.0, Chapter 18, "East Asia": https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-18/
+
+### Decision: project scope
+**Calligraphy is an East Asian calligraphy research and implementation project, not a Chinese-only project.** Chinese, Japanese and Korean must be represented in the long-term architecture. The first active implementation/example may remain Chinese Kaishu and Yan Zhenqing's 多宝塔碑; this is a staged development choice, not a restriction on the project's eventual scope.
+
+### Recommended taxonomy and data architecture
+
+1. **Shared Han-character layer**
+   - Maintain shared Han character/component concepts where identity is supported across Chinese hanzi, Japanese kanji and Korean hanja.
+   - Keep regional and historical glyph realizations distinct and source-backed: Simplified Chinese, Traditional Chinese, Japanese, Korean, and relevant historical traditions.
+   - Record region, orthography, script/style, period, exemplar, position, and source-specific glyph evidence.
+   - Do not infer that a shared Unicode code point proves identical calligraphic shape, stroke execution, component segmentation, reading, meaning or historical use.
+   - Use GF 3001—1997 as one useful component source for its GB 13000.1 scope, not as the universal East Asian component ontology. Its inventory does not replace Japanese-specific and Korean-specific evidence or script taxonomies.
+
+2. **Japanese script modules**
+   - Kanji: link to the shared Han layer, while preserving Japanese glyph conventions, Japanese character forms (including kokuji where relevant), historical variants and Japanese calligraphic traditions.
+   - Hiragana and Katakana: create separate script profiles and character/form inventories, including historical kana such as hentaigana where project scope requires them.
+   - Do not treat Kana as ordinary Han components simply because their historical shapes derive from ideographs.
+
+3. **Korean script modules**
+   - Hanja: link to the shared Han layer with Korean-specific glyph, historical, orthographic and calligraphic evidence.
+   - Hangul: create a separate script taxonomy for Jamo, syllable-block composition, positional/allographic forms, and writing/calligraphic conventions.
+   - Distinguish underlying Jamo identity, positional shape, composed syllable-block occurrence and actual calligraphic realization. Do not model Hangul blocks as Han-character component decompositions.
+
+4. **Layer responsibilities**
+   - Layer 1 continues to engineer notation systems and author notation instances.
+   - Layer 2 holds shared script-independent concepts where valid, script profiles, script-specific taxonomies, regional/historical forms and individual notation instances.
+   - Layer 3 realizes script-specific stroke geometry, trajectories, brush behavior, layout and rendering using the relevant Layer-2 records.
+   - Reuse the three-layer architecture, but do not force all scripts into one identical component or stroke model. Shared infrastructure can coexist with script-specific notation modules.
+
+### Development and evidence policy
+- Keep the current Chinese Kaishu/多寶塔碑 work as the first staged exemplar unless the user changes that priority.
+- Add Japanese and Korean research modules incrementally; do not claim they are implemented merely because the architecture now includes them.
+- Use primary or authoritative sources appropriate to each language, script, period and claim. Chinese standards are not automatically normative evidence for Japanese or Korean practice.
+- Keep component decomposition, stroke order, glyph shape, calligraphic execution, pronunciation and semantic function as separate evidence claims.
+- Preserve source provenance, regional scope, historical period, uncertainty and alternative analyses. Static images may support shape/decomposition hypotheses but do not establish temporal stroke order.
+- Treat Unicode as a script/character encoding and reference framework, not as a complete component decomposition or calligraphy standard.
+
+### Scope and status
+This entry records the East Asian project scope and recommended architecture. It does not yet add Japanese/Korean catalogues, profiles, exemplars or code, and it does not alter the current component catalogue, CWSR schema, composer or renderer. Work remains on `research/three-layer-agi`; `master` remains untouched.
