@@ -55,7 +55,7 @@ class ExternalInstanceEvidenceTests(unittest.TestCase):
         self.assertEqual(report["applied_count"], 1)
         self.assertEqual(character["stroke_plan"]["detail_level"], "primary_feature")
         self.assertEqual(character["stroke_plan"]["authoring"]["origin"],
-                         "external_source_derived_provisional")
+                         "source_derived")
         self.assertEqual(character["stroke_plan"]["strokes"][0]["information"]["attributes"]
                          ["external_evidence_status"], "reviewed_unpromoted")
         self.assertIn("not been promoted", score["provenance"][0]["description"])
