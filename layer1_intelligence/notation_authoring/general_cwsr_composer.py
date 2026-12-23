@@ -21,6 +21,7 @@ try:
         build_hierarchical_analysis_plan, complete_hierarchical_analysis,
     )
     from layer1_intelligence.notation_authoring.taxonomy_annotation_mapper import apply_explicit_taxonomy_annotations
+    from layer1_intelligence.notation_authoring.taxonomy_mapping_agent import assess_taxonomy_candidates
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
@@ -28,6 +29,7 @@ try:
 except ImportError:
     from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan, complete_hierarchical_analysis
     from taxonomy_annotation_mapper import apply_explicit_taxonomy_annotations
+    from taxonomy_mapping_agent import assess_taxonomy_candidates
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
@@ -506,6 +508,7 @@ def compose_score(
     research_agent: Any = None,
     use_web_research: bool = False,
     research_read_limit: int = 5,
+    taxonomy_mapping_agent: Any = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
     _validate_request(request)
@@ -626,6 +629,21 @@ def compose_score(
         analysis_plan, reviewed_records
     )
     coverage["analysis_plan"] = complete_hierarchical_analysis(analysis_plan, reviewed_records)
+    mapping_reviews = []
+    if taxonomy_mapping_agent is not None:
+        for finding in coverage["analysis_plan"].get("findings", []):
+            if isinstance(finding.get("taxonomy_annotation"), dict):
+                continue
+            mapping_reviews.append(assess_taxonomy_candidates(
+                finding, taxonomy_mapping_agent,
+            ))
+    coverage["taxonomy_mapping_reviews"] = mapping_reviews
+    coverage["taxonomy_mapping_policy"] = (
+        "Candidate ranking is retrieval-only. The injected agent separately assesses semantic "
+        "fit and evidence support. The composer records recommendations but never accepts them. "
+        "An explicit reviewer must call accept_taxonomy_mapping, persist the accepted mapping "
+        "in the reviewed knowledge record, and rerun composition before formal annotation."
+    )
     coverage["knowledge_findings_application"] = _apply_hierarchical_findings(
         score, coverage["analysis_plan"]
     )
