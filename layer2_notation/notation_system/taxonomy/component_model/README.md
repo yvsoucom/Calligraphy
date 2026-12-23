@@ -16,7 +16,7 @@ The same JSON Schema envelope is used across the three families, but conditional
 
 ## Files
 
-- `../schemas/component-records.schema.json` — Draft 2020-12 schema; top-level accepts one identity, form or occurrence record and exposes each definition under `$defs`.
+- `../../schemas/component-records.schema.json` — Draft 2020-12 schema; top-level accepts one identity, form or occurrence record and exposes each definition under `$defs`.
 - `family_profiles.json` — family-specific model boundaries and implementation status.
 - `han/kaishu_pilot.json` — first staged pilot profile.
 - Existing `../work/components.json` remains the CWSR WORK *concept partition* (10 abstract taxonomy concepts). It is not a canonical inventory of component identities and is not replaced by this record model.
