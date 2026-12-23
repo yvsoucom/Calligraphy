@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "korean_hangul_stroke_type_registry",
+  "language": "Korean",
+  "scripts_in_scope": [
+    "Hangul"
+  ],
+  "scripts_out_of_scope_or_separate": [
+    "Hanja",
+    "Historical Hangul forms unless explicitly added with period-specific evidence"
+  ],
+  "status": "initial_structural_reference_catalogue_pending_korean_calligraphy_and_exemplar_review",
+  "scope": {
+    "purpose": "A Korean-scoped vocabulary for describing visible stroke primitives used in modern Hangul Jamo writing.",
+    "coverage_claim": "Initial structural inventory of common directional and contour primitives observed in modern Hangul writing instruction; not an official exhaustive list of Korean calligraphic stroke names.",
+    "unit": "A stroke primitive or contour class used in the construction of a Jamo written form; a Jamo may contain multiple separately ordered strokes.",
+    "separation": "Stroke primitive, Jamo identity, positional role (Choseong/Jungseong/Jongseong), syllable-block composition, stroke order and calligraphic execution are distinct.",
+    "orthography_policy": "Modern Hangul Jamo and precomposed syllable blocks are distinct levels. The 11,172 modern syllable blocks are compositions, not extra stroke-type identities.",
+    "hanja_policy": "Hanja is outside this registry and requires a separate Han-character scope."
+  },
+  "stroke_types": [
+    {
+      "id": "KOR.HANGUL.STROKE.GAROHWEEK",
+      "name_ko": "가로획",
+      "name_en": "horizontal",
+      "definition": "A principally horizontal stroke, ordinarily drawn from left to right in modern Hangul writing examples.",
+      "kind": "linear",
+      "language_scope": "Korean",
+      "script_scope": "Hangul",
+      "evidence": "KOR_MOJ_HANGUL_WRITING_GUIDE",
+      "status": "candidate_pending_jamo_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "KOR.HANGUL.STROKE.SEROHWEEK",
+      "name_ko": "세로획",
+      "name_en": "vertical",
+      "definition": "A principally vertical stroke, ordinarily drawn from top to bottom.",
+      "kind": "linear",
+      "language_scope": "Korean",
+      "script_scope": "Hangul",
+      "evidence": "KOR_MOJ_HANGUL_WRITING_GUIDE",
+      "status": "candidate_pending_jamo_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "KOR.HANGUL.STROKE.JJALBEUNGAROHWEEK",
+      "name_ko": "짧은 가로획",
+      "name_en": "short-horizontal",
+      "definition": "A short horizontal stroke used as a distinct visible segment in Jamo forms.",
+      "kind": "linear",
+      "language_scope": "Korean",
+      "script_scope": "Hangul",
+      "evidence": "KOR_MOJ_HANGUL_WRITING_GUIDE",
+      "status": "candidate_pending_jamo_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "KOR.HANGUL.STROKE.JJALBEUNSEROHWEEK",
+      "name_ko": "짧은 세로획",
+      "name_en": "short-vertical",
+      "definition": "A short vertical stroke used as a distinct visible segment in Jamo forms.",
+      "kind": "linear",
+      "language_scope": "Korean",
+      "script_scope": "Hangul",
+      "evidence": "KOR_MOJ_HANGUL_WRITING_GUIDE",
+      "status": "candidate_pending_jamo_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "KOR.HANGUL.STROKE.JWASASEON",
+      "name_ko": "왼쪽 사선획",
+      "name_en": "left-diagonal",
+      "definition": "A diagonal stroke slanting toward the lower-left or upper-left according to the specific Jamo form; direction must be recorded per occurrence.",
+      "kind": "diagonal",
+      "language_scope": "Korean",
+      "script_scope": "Hangul",
+      "evidence": "KOR_MOJ_HANGUL_WRITING_GUIDE",
+      "status": "candidate_pending_jamo_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "KOR.HANGUL.STROKE.OWNSASEON",
+      "name_ko": "오른쪽 사선획",
+      "name_en": "right-diagonal",
+      "definition": "A diagonal stroke slanting toward the lower-right or upper-right according to the specific Jamo form; direction must be recorded per occurrence.",
+      "kind": "diagonal",
+      "language_scope": "Korean",
+      "script_scope": "Hangul",
+      "evidence": "KOR_MOJ_HANGUL_WRITING_GUIDE",
+      "status": "candidate_pending_jamo_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "KOR.HANGUL.STROKE.DUNGGEUNHWEEK",
+      "name_ko": "둥근획",
+      "name_en": "curved/circular",
+      "definition": "A curved or circular stroke contour, as seen in circular Jamo forms such as ㅇ; direction and closure are occurrence-specific.",
+      "kind": "curved",
+      "language_scope": "Korean",
+      "script_scope": "Hangul",
+      "evidence": "KOR_MOJ_HANGUL_WRITING_GUIDE",
+      "status": "candidate_pending_jamo_exemplar_and_practitioner_review"
+    },
+    {
+      "id": "KOR.HANGUL.STROKE.KKOKKIMHWEEK",
+      "name_ko": "꺾임획",
+      "name_en": "turned/angled",
+      "definition": "A continuous or joined stroke with a directional turn, as in angular Jamo forms; turning geometry is occurrence-specific.",
+      "kind": "compound",
+      "language_scope": "Korean",
+      "script_scope": "Hangul",
+      "evidence": "KOR_MOJ_HANGUL_WRITING_GUIDE",
+      "status": "candidate_pending_jamo_exemplar_and_practitioner_review"
+    }
+  ],
+  "evidence_policy": {
+    "unknown_policy": "Use unknown/unverified when the source does not establish the primitive for the particular Jamo form or writing tradition.",
+    "stroke_order_policy": "Stroke order belongs to the specific Jamo instance and must not be inferred from stroke type.",
+    "compound_policy": "Do not split a continuous stroke into multiple stroke events merely because its contour changes direction; follow the source's stroke segmentation.",
+    "brush_policy": "This inventory does not define calligraphic brush movement, pressure, speed, ink or historical Hangul brush styles."
+  },
+  "sources": [
+    {
+      "source_id": "KOR_MOJ_HANGUL_WRITING_GUIDE",
+      "title": "대한민국 법무부, 사회통합프로그램 한국어 교재 (Hangul writing instruction)",
+      "url": "https://www.moj.go.kr/bbs/moj/164/205156/download.do",
+      "authority": "Republic of Korea Ministry of Justice",
+      "use": "Shows modern basic consonant stroke construction and writing order, including horizontal and vertical segments and their combinations.",
+      "limitations": "Beginner writing instruction, not an exhaustive Korean calligraphic stroke taxonomy."
+    },
+    {
+      "source_id": "KOR_NCIC_UNICODE",
+      "title": "Unicode Standard, Chapter 18, Hangul",
+      "url": "https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-18/",
+      "authority": "Unicode Consortium",
+      "use": "Defines modern Hangul Jamo and syllable-block encoding/composition context.",
+      "limitations": "Encoding and orthographic structure do not by themselves define calligraphic stroke categories or brush execution."
+    }
+  ],
+  "cautions": [
+    "These are structural descriptors for Hangul writing, not a borrowed Chinese Eight Principles taxonomy.",
+    "Do not treat the Hangul ㅇ circular contour as a generic Han dot or component.",
+    "A stroke's direction, segmentation and order must be attached to a specific Jamo exemplar and source.",
+    "Do not infer historical Hangul, Hanja or Korean calligraphic allographs from modern printed Jamo examples."
+  ]
+}
