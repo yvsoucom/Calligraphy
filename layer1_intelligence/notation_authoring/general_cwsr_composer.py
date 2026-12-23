@@ -57,7 +57,7 @@ except ImportError:
 REPO_ROOT = Path(__file__).resolve().parents[2]
 KNOWLEDGE_ROOT = REPO_ROOT / "layer1_intelligence" / "knowledge"
 SCRIPT_PROFILES = {"kaishu", "xingshu", "caoshu", "lishu", "zhuanshu", "other"}
-SCENARIO_PROFILES = {"quiet_studio", "rhythm_authored", "full_performance"}
+SCENARIO_PROFILES = {"quiet_studio", "rhythm_authored", "full_performance", "source_transcription"}
 RHYTHM_CONCEPTS = {
     "macro_tempo_arc": "cwsr.rhythm.whole_work.rhythm.macro_tempo_arc",
     "line_pause_grouping": "cwsr.rhythm.line.rhythm.pause_grouping",
@@ -98,6 +98,9 @@ class AuthoringRequest:
     line_work_relations: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
     line_rhythm_relations: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
     source_refs: list[str] = field(default_factory=list)
+    text_source_refs: list[str] = field(default_factory=list)
+    text_provenance: dict[str, Any] | None = None
+    additional_provenance: list[dict[str, Any]] = field(default_factory=list)
     knowledge_roots: list[str] = field(default_factory=list)
     # Layer-2 instance-specific plans keyed by character_id or glyph.
     stroke_plans: dict[str, dict[str, Any]] = field(default_factory=dict)
@@ -213,6 +216,23 @@ def _trace_score_hierarchy(
     return events
 
 
+def _text_information(request: AuthoringRequest, notes: str) -> dict[str, Any]:
+    """Build evidence-aware information for text copied from a source or authored by a user."""
+    info: dict[str, Any] = {
+        "epistemic_status": "sourced" if request.text_source_refs else "authored",
+        "notes": notes,
+    }
+    if request.text_source_refs:
+        info["source_refs"] = list(request.text_source_refs)
+        provenance_id = (
+            request.text_provenance.get("provenance_id")
+            if isinstance(request.text_provenance, dict) else None
+        )
+        if provenance_id:
+            info["provenance_refs"] = [provenance_id]
+    return info
+
+
 def _build_recursive_work_tree(
     request: AuthoringRequest,
     lines: list[str],
@@ -262,10 +282,12 @@ def _build_recursive_work_tree(
                         "character_id": f"{line_id}-char-{char_index}",
                         "character_index": char_index,
                         "glyph": glyph,
-                        "information": {
-                            "epistemic_status": "authored",
-                            "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
-                        },
+                        "information": _text_information(
+                            request,
+                            "Text unit copied from the declared transcription source; glyph identity is not a visual segmentation claim."
+                            if request.text_source_refs else
+                            "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
+                        ),
                     },
                 }
                 for char_index, glyph in enumerate(line_text, start=1)
@@ -275,6 +297,12 @@ def _build_recursive_work_tree(
                 "payload": {
                     "line_id": line_id, "line_index": global_line_index,
                     "text": line_text,
+                    "information": _text_information(
+                        request,
+                        "Editorial transcription line; not a claim about the source witness's physical column or line layout."
+                        if request.text_source_refs else
+                        "Line text preserves the explicit authoring request.",
+                    ),
                 },
                 "children_key": "characters", "children": character_specs,
             }
@@ -283,8 +311,14 @@ def _build_recursive_work_tree(
         page_payload: dict[str, Any] = {
             "page_id": page_id, "page_index": page_index,
         }
-        if page_attributes:
-            page_payload["information"] = {"attributes": dict(page_attributes)}
+        if page_attributes or request.text_source_refs:
+            page_payload["information"] = _text_information(
+                request,
+                "Editorial transcription page; not a claim about the source witness's physical page or leaf layout."
+                if request.text_source_refs else "Page attributes are authored constraints.",
+            )
+            if page_attributes:
+                page_payload["information"]["attributes"] = dict(page_attributes)
         page_specs.append({
             "node_type": "page", "id_field": "page_id",
             "payload": page_payload, "children_key": "lines",
@@ -296,8 +330,12 @@ def _build_recursive_work_tree(
         "title": request.title or work_slug,
         "text": request.text,
         "information": {
-            "epistemic_status": "authored",
-            "notes": "Text structure preserves user-provided line breaks and punctuation.",
+            **_text_information(
+                request,
+                "Text structure preserves the declared transcription's editorial line breaks; these do not encode physical source layout."
+                if request.text_source_refs else
+                "Text structure preserves user-provided line breaks and punctuation.",
+            ),
             "attributes": {
                 key: value for key, value in (
                     ("requested_style", request.style),
@@ -721,12 +759,15 @@ def compose_score(
         "taxonomy_versions": _taxonomy_pins(),
         "metadata": metadata,
         "work": work,
-        "provenance": [{
-            "provenance_id": "prov-user-authored-text",
-            "epistemic_status": "authored",
-            "source": "user-supplied authoring request",
-            "description": "Text and selected authoring constraints supplied explicitly for this score.",
-        }],
+        "provenance": [
+            deepcopy(request.text_provenance) if isinstance(request.text_provenance, dict) else {
+                "provenance_id": "prov-user-authored-text",
+                "epistemic_status": "authored",
+                "source": "user-supplied authoring request",
+                "description": "Text and selected authoring constraints supplied explicitly for this score.",
+            },
+            *deepcopy(request.additional_provenance),
+        ],
     }
     if request.rhythm is not None:
         score["rhythm"] = request.rhythm
@@ -992,6 +1033,11 @@ def _apply_scenario_profile(score: dict[str, Any], request: AuthoringRequest) ->
                         "An explicitly authored relative accent, not a measured duration or stroke instruction.",
                     )
                 ]
+    elif request.scenario == "source_transcription":
+        # A historical/source transcription carries no inferred historical rhythm
+        # or performance events. Empty stroke-level domain carriers are supplied
+        # by the character resolver, and source evidence remains separately scoped.
+        pass
     elif request.scenario == "full_performance":
         work["performance"] = {"events": [
             _scenario_event(
