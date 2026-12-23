@@ -134,8 +134,12 @@ def apply_provisional_external_evidence(
                     "for this score instance only. It has not been promoted to trusted Layer-1 "
                     "knowledge and requires separate source/scope review for promotion."
                 ),
-                "uri": source["url"],
-                "locator": source["locator"],
+                "retrieved_at": source.get("accessed_at") or claim["reviewed_at"],
+                "description": (
+                    "Externally retrieved, claim-level reviewed evidence used provisionally "
+                    "for this score instance only. It has not been promoted to trusted Layer-1 "
+                    "knowledge. Source URL: " + source["url"] + "; locator: " + source["locator"]
+                ),
             })
         applied_here = False
         for page in score.get("work", {}).get("pages", []):
