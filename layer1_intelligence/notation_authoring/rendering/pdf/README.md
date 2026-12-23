@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Layer-1 CWSR PDF Renderer
 
 **Copyright (c) 2025-2026 Lican Huang**  
