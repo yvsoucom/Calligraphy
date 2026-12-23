@@ -1,4 +1,7 @@
 """Fail-closed regression for the Li Bai poem request through the generic composer."""
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 
 import unittest
