@@ -90,7 +90,7 @@ The request JSON uses AuthoringRequest fields. For example:
 
 Knowledge retrieval is conservative: the selected script's institutional reference-catalog entries and matching style/exemplar references are reported as contextual evidence; matching character records are reported as review candidates, not automatically treated as verified facts. The first implementation deliberately emits character-level scores and does not synthesize stroke sequences or geometry from ambiguous records. A human-reviewed knowledge resolver is still required before stroke plans can be emitted. Script and style are separate inputs; style/exemplar intent is preserved in work information attributes. RHYTHM/PERFORMANCE can be supplied as explicit canonical v1.2.1 objects and are not inferred from text. Example-specific requests are not part of the general composer's regression contract.
 
-Tests are in tests/test_general_cwsr_composer.py. Superseded authoring utilities are preserved under [legacy/](legacy/README.md), outside the active authoring path. See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for design, boundaries and remaining work.
+General composer tests are in layer1_intelligence/notation_authoring/tests/test_general_cwsr_composer.py. Superseded authoring utilities are preserved under [legacy/](legacy/README.md), outside the active authoring path. See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for design, boundaries and remaining work.
 
 
 ## Request-driven authoring
