@@ -3,7 +3,7 @@
 **Copyright (c) 2025-2026 Lican Huang**  
 **License:** MIT
 
-The hierarchical CWSR PDF compiler is a Layer-1 notation-authoring renderer. It supports legacy formats, CWSR v1.0.0 and canonical CWSR v1.2.1. The v1.2.1 compiler validates the score against the semantic contract and manifest-loaded WORK/RHYTHM/PERFORMANCE taxonomies, then compiles one integrated recursive view from the same machine-readable instance. Within each line, every character occurrence has exactly one column; CHARACTER, RHYTHM, PERFORMANCE and one or more STRUCTURE rows align beneath those columns. It does not infer calligraphic execution or generate actual brushwork.
+The hierarchical CWSR PDF entry point is a Layer-1 notation-authoring renderer. The public dispatcher supports canonical CWSR v1.2.1, archived CWSR v1.0.0, and pre-v1.0.0 compatibility inputs. Only v1.2.1 is the active authoring/rendering contract. The v1.2.1 compiler validates the score against the semantic contract and manifest-loaded WORK/RHYTHM/PERFORMANCE taxonomies, then compiles one integrated recursive view from the same machine-readable instance. Within each line, every character occurrence has exactly one column; CHARACTER, RHYTHM, PERFORMANCE and one or more STRUCTURE rows align beneath those columns. It does not infer calligraphic execution or generate actual brushwork.
 
 ## Responsibilities
 
@@ -13,7 +13,7 @@ The hierarchical CWSR PDF compiler is a Layer-1 notation-authoring renderer. It 
 
 ## Supported hierarchy
 
-Whole work → page → line → character → stroke, including explicit begin/end and gap events. The v1.0.0 renderer accepts the schema-governed `systems[]` hierarchy and reads canonical stroke records only from `character.stroke_plan.stroke_events[]`. Concept glyphs are resolved from each referenced concept's optional embedded `symbol` field. No standalone symbol registry, legacy aliases or legacy-ID resolution are used for v1.0.0. Missing details remain visibly unspecified; untranscribed strokes remain placeholders. The old renderer path is retained only for archived pre-v1.0.0 material.
+Whole work → page → line → character → stroke, including explicit begin/end and gap events. The archived v1.0.0 renderer is isolated under `legacy/cwsr_score_renderer_v1.py`; it accepts the schema-governed `systems[]` hierarchy and reads canonical stroke records only from `character.stroke_plan.stroke_events[]`. It is reachable only through the dispatcher's historical schema-version branch. Missing details remain visibly unspecified; untranscribed strokes remain placeholders. Pre-v1.0.0 rendering remains in the dispatcher pending a separate extraction because it shares legacy normalization and registry helpers.
 
 ## Usage
 
@@ -37,4 +37,4 @@ python -m unittest discover -s tests -p "test_cwsr_score_renderer.py" -v
 python -m unittest discover -s tests -p "test_cwsr_v1_2_1_pdf_renderer.py" -v
 ```
 
-The `tools.render_cwsr_score` module remains a compatibility wrapper. New authoring uses `layer1_intelligence.notation_authoring.general_cwsr_composer`; the retired v1.0.0 builder is under `notation_authoring/legacy/` and must not be used for new scores.
+The `tools.render_cwsr_score` module remains a compatibility wrapper. New authoring uses `layer1_intelligence.notation_authoring.general_cwsr_composer`; the retired v1.0.0 builder is under `notation_authoring/legacy/`, and the v1.0.0 PDF renderer is under `rendering/pdf/legacy/`; neither may be used for new scores.
