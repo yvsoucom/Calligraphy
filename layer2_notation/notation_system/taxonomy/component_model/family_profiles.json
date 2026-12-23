@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0.0",
+  "model_id": "cwsr.east_asian_constituent_model",
+  "status": "PROPOSED",
+  "principle": "Shared record envelopes; family-specific constituent semantics. Do not infer cross-family identity from visual resemblance.",
+  "families": [
+    {
+      "family_id": "han",
+      "name_en": "Han-character family",
+      "covers": [
+        "Chinese Hanzi",
+        "Japanese Kanji",
+        "Korean Hanja"
+      ],
+      "constituent_kinds": [
+        "han_component"
+      ],
+      "composition_model": "Evidence-qualified graphic component decomposition with nested components, regional/historical forms and character-specific occurrences.",
+      "implementation_status": "architecture_defined_catalogue_not_started"
+    },
+    {
+      "family_id": "kana",
+      "name_en": "Japanese Kana family",
+      "covers": [
+        "Hiragana",
+        "Katakana",
+        "historical Kana including Hentaigana when in scope"
+      ],
+      "constituent_kinds": [
+        "kana_grapheme"
+      ],
+      "composition_model": "Grapheme identity, small Kana, diacritic modifiers, combined sequences, historical variants and connected calligraphic realization; not Han component decomposition.",
+      "implementation_status": "architecture_defined_catalogue_not_started"
+    },
+    {
+      "family_id": "hangul",
+      "name_en": "Korean Hangul family",
+      "covers": [
+        "Modern and historical Hangul Jamo and syllable blocks"
+      ],
+      "constituent_kinds": [
+        "hangul_jamo",
+        "hangul_compound_jamo"
+      ],
+      "composition_model": "Jamo identity, positional slots, compound Jamo and syllable-block composition; spatial block composition is distinct from temporal writing order.",
+      "implementation_status": "architecture_defined_catalogue_not_started"
+    }
+  ],
+  "shared_relations": [
+    "same_identity_as",
+    "has_form",
+    "positional_form_of",
+    "historical_form_of",
+    "orthographic_correspondence",
+    "component_of",
+    "subcomponent_of",
+    "composed_from",
+    "derived_from",
+    "used_as_radical_index",
+    "functionally_related_to"
+  ],
+  "evidence_policy": "Each claim must identify its type and applicability to script family, profile, region, orthography, period and exemplar. Encoding identity does not prove identical glyph shape, decomposition, stroke order or calligraphic execution."
+}
