@@ -5646,3 +5646,28 @@ The detailed log confirms the same outstanding issues from run 1525:
 The full CI workflow has **not passed**. Do not begin the requested external research or implement generalized two-part/three-part/adjacency ordering rules yet. The next implementation work remains to migrate stale Li Bai-specific tests to generic CWSR fixtures/architecture without restoring scenario-specific production code, handle punctuation consistently as non-Hanzi content rather than glyph stroke-plan keys, and align taxonomy audit status with the intended incomplete-vs-failed semantics. Then rerun the entire workflow and verify a successful conclusion.
 
 No canonical score/PDF was generated. Work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-23 — Remove obsolete Li Bai fixture dependencies from generic regression tests
+
+**User request:** Review the latest project dialogs and latest GitHub submission; remove tests that depend on outdated Li Bai-specific authoring code/fixtures; save this discussion.
+
+### Repository state reviewed
+- Active branch: `research/three-layer-agi`.
+- Latest branch commit before this change: `4583e78b89a4bfefac06a32d8b65dc8b47860117` (`Record CI run 1526 failure and maintain research gate`).
+- The latest recorded full-suite CI result (run 1526) was failure: schema/semantic conformance passed, but the full suite reported 190 tests, 1 failure, 8 errors and 2 skips.
+- The failure record identified stale references to the removed Li Bai scenario JSON and removed `libai_jingyesi_v1_2_1_scenarios` module. It also listed punctuation handling and taxonomy audit-status failures for follow-up.
+
+### Changes made
+1. Replaced the Li Bai JSON fixture dependency in `tests/test_cwsr_v1_2_1_relations.py`. Relation tests now construct a small generic two-character CWSR v1.2.1 score through `general_cwsr_composer`, with synthetic test-only stroke plans.
+2. Removed the import of `libai_jingyesi_v1_2_1_scenarios.build_quiet_studio` from `tests/test_hierarchical_knowledge_analysis.py`. The hierarchy tests now construct a generic 20-character, four-line score through the general composer and assert generic parent/child context.
+3. Preserved the regression purpose: schema/semantic validity, spatial and temporal relation behavior, hierarchy enumeration, three-domain task requirements, optional stroke tasks, multipage coverage and pending-analysis semantics remain tested.
+4. Did not restore, copy, or invoke any Li Bai-specific production generator. Li Bai remains a possible historical/example input, not a dependency of general architecture tests.
+
+### CI and remaining verification
+- These edits have been committed to `research/three-layer-agi`; the new GitHub Actions run must be inspected before claiming the suite passes.
+- The punctuation and taxonomy audit-status failures from run 1526 are not declared fixed solely from the earlier log. The current branch source should be checked against the next CI diagnostics; do not infer a green suite.
+- No canonical score or PDF was generated. `master` remains untouched.
+
+### Architectural decision
+General composer tests must generate their own neutral fixtures through the public composer API. Tests may retain Li Bai as a clearly labelled historical example or end-to-end sample only where the test is explicitly about that sample; they must not import Li Bai-specific scenario builders or require Li Bai-specific files to validate general CWSR behavior.
