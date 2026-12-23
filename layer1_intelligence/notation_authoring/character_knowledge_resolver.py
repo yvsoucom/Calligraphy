@@ -5,6 +5,9 @@ partial stroke plan only when a source provides a count and a complete ordered
 primary-feature sequence. It never upgrades primary feature codes into detailed
 stroke subtypes or invents component decomposition.
 """
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
 from __future__ import annotations
 
 from dataclasses import asdict
