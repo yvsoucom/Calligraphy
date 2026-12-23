@@ -424,6 +424,15 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
     y -= 16
     draw(margin, y, f"Schema: {score.get('schema_version')} | Score version: {score.get('score_version')} | Renderer: {RENDERER_VERSION}", 6, "Helvetica")
     y -= 12
+    work_info = _obj(work.get("information"))
+    work_attrs = _obj(work_info.get("attributes"))
+    source_transcription = work_attrs.get("original_transcription_with_punctuation")
+    omitted_punctuation = work_attrs.get("transcription_editorial_punctuation_omitted")
+    if source_transcription:
+        draw(margin, y, f"Source transcription (punctuated): {source_transcription}", 6)
+        y -= 10
+        draw(margin, y, f"Editorial punctuation omitted from stroke-bearing text: {_plain(omitted_punctuation)}", 6)
+        y -= 12
     for record in score.get("provenance", []):
         record = _obj(record)
         draw(margin, y, f"Provenance {record.get('provenance_id', 'unspecified')} | {record.get('epistemic_status', 'unknown')} | {record.get('source', 'source unspecified')} | {record.get('description', '')}", 5.5)
