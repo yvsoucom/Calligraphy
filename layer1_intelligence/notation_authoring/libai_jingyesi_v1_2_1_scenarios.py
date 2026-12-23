@@ -62,6 +62,32 @@ def _character_id(line_index: int, char_index: int) -> str:
     return f"line-{line_index}-char-{char_index}"
 
 
+
+def _synthetic_fixture_stroke_plans(text: str) -> dict[str, dict[str, Any]]:
+    """Synthetic one-row plans used only by software scenario fixtures, not as calligraphy facts."""
+    concepts = load_all_domain_taxonomies()["WORK"]["concepts"]
+    stroke_type = next(item["id"] for item in concepts if "stroke" in item.get("scope", []))
+    return {
+        glyph: {
+            "plan_status": "complete",
+            "authoring": {
+                "origin": "human_authored",
+                "author": "CWSR synthetic scenario fixture",
+                "revision": "fixture-1",
+                "rationale": "Synthetic stroke row for schema, scenario and PDF regression tests; not a calligraphic transcription.",
+            },
+            "strokes": [{
+                "stroke_id": "fixture-template-stroke",
+                "stroke_index": 1,
+                "stroke_type_concept_id": stroke_type,
+                "rhythm": {},
+                "performance": {},
+            }],
+        }
+        for glyph in dict.fromkeys(character for character in text if not character.isspace())
+    }
+
+
 def _base_score(score_id: str, scenario_title: str, scenario_description: str) -> dict[str, Any]:
     # The common composer owns parsing, stable hierarchy IDs, taxonomy pins,
     # metadata and provenance. This fixture adds only scenario-specific details.
@@ -73,6 +99,7 @@ def _base_score(score_id: str, scenario_title: str, scenario_description: str) -
             title="静夜思",
             language="zh-Hans",
             score_id=score_id,
+            stroke_plans=_synthetic_fixture_stroke_plans("\\n".join(POEM_LINES)),
         ),
         allow_proposed=True,
         knowledge_root=Path("/__cwsr_fixture_no_knowledge_scan__"),
@@ -81,7 +108,7 @@ def _base_score(score_id: str, scenario_title: str, scenario_description: str) -
     score["metadata"]["description"] = (
         f"Synthetic authored scenario fixture. {scenario_description} "
         "It is a notation example, not a historical record of Li Bai's "
-        "calligraphy or a reconstruction of a specific performance."
+        "calligraphy or a reconstruction of a specific performance. The one-stroke rows exist only for schema and renderer testing."
     )
     score["work"]["work_id"] = "work-jingyesi"
     score["work"]["title"] = "静夜思"
