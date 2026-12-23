@@ -251,7 +251,13 @@ class GeneralComposerTests(unittest.TestCase):
             exemplar="Met object 64029 (visual reference only; distinct from NPM P1996 text witness)",
             score_id="cwsr-yan-family-temple-stele-opening-excerpt-kaishu-source-transcription-v1-2-1",
             authoring_intent="Create a source-grounded transcription excerpt without inventing historical performance, rhythm, geometry, or brush execution.",
-            evidence_constraints="Text from NPM P1996; visual reference from Met 1977.375.14a-d is a separate witness. Line breaks are editorial. Stroke order is conventional CNS11643/GF 0023 data, not Yan Zhenqing's historical brush-event sequence.",
+            evidence_constraints="Text from NPM P1996; visual reference from Met 1977.375.14a-d is a separate witness. Line breaks are editorial. The NPM transcription's full stops after 祭酒 and 序 are omitted from stroke-character nodes and retained in work attributes. Stroke order is conventional CNS11643/GF 0023 data, not Yan Zhenqing's historical brush-event sequence.",
+            work_attributes={
+                "original_transcription_with_punctuation": "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒。太子少保顏君廟碑銘并序。",
+                "transcription_editorial_punctuation_omitted": ["。"],
+                "transcription_layout_note": "Two editorial transcription lines; not a reproduction of the physical columns or page layout of either witness.",
+                "stroke_sequence_evidence_note": "CNS11643 and GF 0023 provide conventional primary-feature stroke order, not the historical brush-event sequence of this rubbing or of Yan Zhenqing.",
+            },
             source_refs=[
                 "npm_yan_family_temple_stele_p1996_transcription",
                 "met_yan_family_temple_stele_64029",
@@ -275,6 +281,10 @@ class GeneralComposerTests(unittest.TestCase):
         )
         score, report = compose_score(request, allow_proposed=True)
         self.assertEqual(score["work"]["text"], text)
+        self.assertEqual(
+            score["work"]["information"]["attributes"]["original_transcription_with_punctuation"],
+            "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒。太子少保顏君廟碑銘并序。",
+        )
         self.assertEqual(report["scenario"], "source_transcription")
         self.assertNotIn("rhythm", score["work"])
         self.assertNotIn("performance", score["work"])
