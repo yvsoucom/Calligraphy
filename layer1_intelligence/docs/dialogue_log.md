@@ -791,3 +791,39 @@ The full repository unittest run still fails on pre-existing unrelated tests: 20
 - Coverage file: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`.
 - All changes are on `research/three-layer-agi`; `master` remains untouched.
 - CWSR v1.2.1 schema and semantic contract remain unchanged.
+
+
+## 2026-12-24 — Regenerate the Li Bai poem score from a plain-text request
+
+**Record type:** Input-format migration and reproducible score regeneration workflow  
+**Branch:** `research/three-layer-agi`
+
+### User request
+After merging the research branch into `master`, the user asked to regenerate the Li Bai 《静夜思》 score instance from a text file, save this discussion, and continue all work on the research branch.
+
+### Decisions
+1. Use the existing generic CWSR v1.2.1 composer. 《静夜思》 is ordinary input text, not a special composer mode, scenario builder, or source of calligraphic stroke-order evidence.
+2. Make a human-readable UTF-8 `.txt` authoring request the active workflow input. The request contains explicit metadata (`script_profile=kaishu`, `scenario=source_transcription`, title, creator, score identity, style description, authoring intent and evidence constraints) followed by the poem's four editorial lines:
+   - 床前明月光
+   - 疑是地上霜
+   - 举头望明月
+   - 低头思故乡
+3. Extend the generic `tools/generate_cwsr_score.py` CLI to dispatch `.txt` inputs to the existing strict `load_text_request()` parser and retain JSON request compatibility through `load_request()`.
+4. Update the dedicated generation workflow to trigger from and consume the text request. The workflow continues to run the focused geometry-fallback tests, general-composer tests, and CWSR schema/semantic validation before regenerating the score and coverage report.
+5. Keep the output paths and stable score identity:
+   - `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`
+   - `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`
+   - Score ID: `cwsr-libai-jingyesi-kaishu-v1-2-1`
+6. Preserve CWSR schema v1.2.1 unchanged. Keep source provenance, confidence and limitations. Exact GF 0023-2020 primary-feature sequences remain preferred; licensed Hanzi Writer Data 2.0.1 is used only as source-ordered vector geometry where applicable. Do not infer stroke subtypes, calligrapher-specific brush execution, or historical style from the poem text.
+7. The prior JSON request is retained as a compatibility/reference artifact for now; the new workflow's active input is the plain-text request.
+
+### Implementation changes
+- Updated `tools/generate_cwsr_score.py` so the generic CLI selects the existing text-request parser for `.txt` files.
+- Updated `.github/workflows/generate-libai-score.yml` so the workflow watches and passes the plain-text request path.
+- Added the canonical plain-text request at `layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt`.
+- The generated JSON and coverage report are expected to be committed by the workflow only after generation and validation succeed.
+
+### Validation boundary
+The source request, CLI and workflow changes are on `research/three-layer-agi`. The text-triggered GitHub Actions run must complete before claiming that the regenerated score is valid or CI passes. Compare the resulting score and coverage with the previous v1.2.1 instance, especially the 20 character occurrences, 153 stroke instances, the 14/17/11 geometry-fallback sequences for 疑/霜/望, and the distinction between sourced geometry and unsupplied brush-performance details. Do not silently accept changed counts or altered evidence status.
+  
+`master` is not modified by this follow-up work; all changes remain on `research/three-layer-agi`.
