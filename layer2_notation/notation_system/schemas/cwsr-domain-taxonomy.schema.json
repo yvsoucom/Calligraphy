@@ -216,6 +216,7 @@
           }
         },
         "symbol": {
+          "description": "Optional human-readable glyph for this concept. Include only when a stable, semantically useful notation mark is defined; concepts do not require glyphs.",
           "type": "object",
           "required": [
             "glyph"
