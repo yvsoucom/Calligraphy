@@ -5098,3 +5098,75 @@ A determinate, editable score is an explicit execution contract. Layer 3 receive
 ### Status boundary
 
 This record captures the user's confirmed design decisions. It does not claim that the schema, composer, score editor, Layer-3 execution path, or tests have yet been modified for this contract. Implement and verify these changes on the research branch; do not modify master.
+
+## 2026-12-23 — CWSR v1.2.1 Stroke-Minimum Contract, Human-Editable Instances, and Stroke-Row PDF
+
+**Record type:** User-approved schema/composer/renderer implementation; CI verification pending  
+**Repository:** yvsoucom/Calligraphy  
+**Branch:** research/three-layer-agi  
+**Active schema:** CWSR v1.2.1
+
+### User-confirmed decisions
+
+- Stroke is the minimum/atomic notation element. The hierarchy is whole work → page → line → character → stroke.
+- Every character occurrence must have a determinate, non-empty, ordered stroke plan. If stroke count, type, or order cannot be established from reviewed Layer-1 knowledge or explicit human authoring, generation fails. The composer must not emit an unresolved character as a successfully generated instance.
+- Every stroke has a canonical WORK stroke type and explicit RHYTHM and PERFORMANCE objects. An empty domain object means no annotation was authored; it is not a measured zero and does not authorize invented values.
+- Humans may edit stroke types and order in an individual Layer-2 score instance. Different calligraphers can save distinct score variants. Instance edits preserve author, calligrapher when known, revision and rationale and do not silently modify reusable Layer-1 knowledge.
+- Layer 3 executes the selected saved Layer-2 sequence and its domain instructions; it must not independently substitute stroke order or calligrapher variants.
+- The detailed human PDF has exactly one data row per stroke. Structure/WORK, RHYTHM and PERFORMANCE are separate columns. Whole-work, page, line and character context is shown with explicit scope labels across descendant stroke rows.
+
+### Implementation changes
+
+1. **CWSR v1.2.1 JSON Schema**
+   - character.stroke_plan is now required.
+   - stroke_plan.plan_status must be complete; strokes must be non-empty.
+   - Each stroke requires stroke_type_concept_id, rhythm, and performance in addition to its unique ID and sequence index.
+   - Added plan-level authoring metadata for source-derived, human-authored and human-edited plans.
+
+2. **Semantic validator**
+   - Rejects missing/empty/incomplete plans, non-contiguous stroke indexes, missing WORK stroke types, and missing RHYTHM/PERFORMANCE carriers.
+   - Human-authored and human-edited plans require an identified author.
+   - Canonical taxonomy domain/scope/status checks remain authoritative.
+
+3. **Layer-1 character knowledge resolver**
+   - Exact, internally consistent primary-feature sequences are represented as complete ordered plans at the declared primary-feature granularity.
+   - Each stroke receives its taxonomy-backed WORK family ID and explicit RHYTHM/PERFORMANCE containers.
+   - Unresolved subordinate subtype detail remains disclosed in detail_level and the knowledge gap report; it is not fabricated.
+
+4. **General composer and Layer-2 instance authoring**
+   - AuthoringRequest.stroke_plans accepts plans keyed by character occurrence ID or glyph.
+   - Added apply_human_stroke_plan for occurrence-specific edits. It assigns occurrence-local stroke IDs, records authorship/calligrapher/revision/rationale, and links provenance.
+   - Added save_score_instance, which writes JSON only after schema and semantic validation.
+   - Composer runs available research fallback, then fails closed if any character still lacks a determinate sequence with all three domain carriers.
+   - Coverage now reports stroke-level composition and stroke-instance counts.
+
+5. **Human-readable PDF**
+   - Replaced the one-character-per-row detailed table with exactly one row per stroke.
+   - Separate columns: hierarchy/occurrence, glyph/stroke order, Structure/WORK, RHYTHM, PERFORMANCE, and evidence/authorship.
+   - Work/page/line/character annotations are included with scope labels, alongside stroke-level data. Score-level context is also included.
+
+6. **Tests and examples**
+   - Added semantic-validator cases for missing plans, empty sequences, missing domain carriers and invalid stroke order.
+   - Added composer failure tests and a human-edited, calligrapher-specific two-stroke variant persistence test.
+   - Added a PDF row-count/column test.
+   - Updated recursive composer, relation, character-knowledge and scenario tests for the new contract.
+   - The three Li Bai scenario files use explicitly labelled synthetic one-stroke test rows only to exercise schema/scenario/PDF code. They are not claimed to be authentic stroke transcriptions or calligrapher-specific examples. Real score instances must use reviewed source-backed or explicitly human-authored stroke plans.
+
+### Files changed
+
+- layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json
+- layer2_notation/notation_system/validation/score_semantic_validator.py
+- layer1_intelligence/notation_authoring/character_knowledge_resolver.py
+- layer1_intelligence/notation_authoring/general_cwsr_composer.py
+- layer1_intelligence/notation_authoring/rendering/pdf/cwsr_score_renderer_v1_2_1.py
+- layer1_intelligence/notation_authoring/rendering/pdf/HUMAN_SCORE_LAYOUT_SPEC.md
+- Semantic-validator, composer, resolver, relation, scenario and PDF renderer tests
+- layer1_intelligence/notation_authoring/libai_jingyesi_v1_2_1_scenarios.py
+- Three libai_jingyesi_v1.2.1_scenarios/*.json software-test fixtures
+
+### Verification status and next steps
+
+- Implementation is committed on research/three-layer-agi; latest observed push workflow run is pending and must be checked before claiming CI success.
+- Inspect failures, update fixtures/tests as necessary, and verify that the generated v1.2.1 PDF contains one row per stroke and the three separate domain columns.
+- Keep the previously approved follow-on milestone after this patch: durable persistence of explicit taxonomy acceptance and an end-to-end reviewed finding → accepted mapping → formal CWSR annotation → schema/semantic validation test.
+- Do not modify master as part of this work.
