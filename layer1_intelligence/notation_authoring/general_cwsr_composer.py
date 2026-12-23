@@ -520,7 +520,7 @@ def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_propo
         raise ValueError("Cannot save semantically invalid CWSR score instance: " + "; ".join(semantic_errors))
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output_path.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return output_path
 
 
@@ -741,7 +741,6 @@ def compose_score(
         repo_root=REPO_ROOT,
     )
     _apply_request_stroke_plans(score, request)
-    _require_determinate_stroke_plans(score)
     coverage = retrieve_knowledge(request, knowledge_root)
     coverage["character_knowledge"] = character_knowledge
     recursive_traversal = _trace_score_hierarchy(score["work"])
@@ -819,6 +818,7 @@ def compose_score(
             read_limit=research_read_limit,
             agent=research_agent,
         )
+    _require_determinate_stroke_plans(score)
     stroke_plan_count = sum(
         1
         for page in score.get("work", {}).get("pages", [])
