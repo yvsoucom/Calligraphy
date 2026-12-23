@@ -827,3 +827,15 @@ After merging the research branch into `master`, the user asked to regenerate th
 The source request, CLI and workflow changes are on `research/three-layer-agi`. The text-triggered GitHub Actions run must complete before claiming that the regenerated score is valid or CI passes. Compare the resulting score and coverage with the previous v1.2.1 instance, especially the 20 character occurrences, 153 stroke instances, the 14/17/11 geometry-fallback sequences for 疑/霜/望, and the distinction between sourced geometry and unsupplied brush-performance details. Do not silently accept changed counts or altered evidence status.
   
 `master` is not modified by this follow-up work; all changes remain on `research/three-layer-agi`.
+
+
+### Regeneration result and verification
+The text-request workflow completed successfully on 2026-12-24:
+- Dedicated generation workflow run #5: [success](https://github.com/yvsoucom/Calligraphy/actions/runs/51401629669).
+- Repository CI run #1779: [success](https://github.com/yvsoucom/Calligraphy/actions/runs/51401629573), including CWSR v1.2.1 schema/semantic conformance and the complete unittest suite.
+- The generated score is byte-for-byte identical to the previously validated v1.2.1 instance: score blob SHA `9a24e23c89987f90f1e3d8fa1cb58298860db466`. The coverage report is also byte-for-byte identical: blob SHA `ed60dfd78f61ed9e0ba61eb41b4a0a3e14cd936e`.
+- Verified score ID `cwsr-libai-jingyesi-kaishu-v1-2-1`, schema `cwsr.calligraphy_score` v`1.2.1`, 20 character occurrences, 20 complete stroke plans and 153 stroke instances.
+- The 17 distinct glyphs retain the existing evidence split: 14 use local GF 0023-2020 primary-feature sequences; 疑、霜、望 use the licensed Hanzi Writer geometry fallback with 14, 17 and 11 source-ordered strokes respectively. Their geometry remains explicitly distinguished from stroke-name subtype and calligrapher-specific brush execution.
+- The text-based regeneration therefore reproduces the validated prior instance without changing its data, provenance, coverage, schema, or score identity.
+
+All work remains on `research/three-layer-agi`; `master` was not modified by this regeneration.
