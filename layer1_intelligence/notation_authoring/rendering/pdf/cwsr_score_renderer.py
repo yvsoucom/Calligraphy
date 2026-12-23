@@ -22,7 +22,7 @@ SYMBOL_FONT = "CWSR-FreeSerif"
 LATIN_FALLBACK_FONT = "CWSR-DejaVuSans"
 SYMBOL_FONT_PATH = Path("/usr/share/fonts/truetype/freefont/FreeSerif.ttf")
 LATIN_FALLBACK_FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
-SYMBOL_REGISTRY = Path(__file__).resolve().parents[4] / "layer2_notation/notation_system/taxonomy/symbols.json"
+SYMBOL_REGISTRY = Path(__file__).resolve().parents[4] / "layer2_notation/notation_system/taxonomy/legacy/cwsr-symbol-registry-v0.4.0.json"
 
 
 def _mapping(value: Any) -> dict[str, Any]:
@@ -142,7 +142,7 @@ def _event(kind: str, level: str, label: str, *, unit: str = "", rhythm: Any = N
 
 
 def _symbol_registry() -> dict[str, dict[str, Any]]:
-    """Load the canonical glyph registry; stable IDs remain authoritative."""
+    """Load the archived registry only for pre-v1.2.1 compatibility scores."""
     if not SYMBOL_REGISTRY.exists():
         return {}
     payload = json.loads(SYMBOL_REGISTRY.read_text(encoding="utf-8"))
