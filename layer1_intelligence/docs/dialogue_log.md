@@ -5296,3 +5296,10 @@ The failure was traced to `hierarchical_knowledge_analysis.py`: the analysis-onl
 The first attempted fix targeted an inline path that does not exist in this schema version. Inspection of the actual schema confirmed that `work` references `$defs.work`, whose hierarchy references `$defs.character`. The correct analysis-only change is therefore to update `$defs.character`: remove `stroke_plan` from its required list and retain the property with an unconstrained schema (`{}`). Removing the property entirely is incorrect because `additionalProperties: false` would reject a supplied partial plan.
 
 A regression test was added for a partial stroke-plan carrier. The final composer/save gate still validates against the unmodified canonical schema and semantic validator. The corrected patch is committed; its CI run must complete before PDF generation can be claimed.
+
+
+### CI result and PDF renderer correction — 2026-12-23
+
+The corrected analysis-only schema patch passed the workflow's CWSR schema/semantic conformance stage and all composer/notation-authoring tests. The source-grounded score generator also completed successfully and regenerated the 32-character, 300-stroke instance.
+
+PDF compilation then exposed a pre-existing Python syntax typo in the v1.2.1 renderer (`plan.get("authoring")` had a missing quote). This was corrected on the research branch. The PDF has not yet been compiled or visually inspected; a fresh workflow run is required to verify rendering and create the downloadable artifact.
