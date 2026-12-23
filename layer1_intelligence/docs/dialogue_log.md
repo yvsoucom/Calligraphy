@@ -5671,3 +5671,45 @@ No canonical score/PDF was generated. Work remains on `research/three-layer-agi`
 
 ### Architectural decision
 General composer tests must generate their own neutral fixtures through the public composer API. Tests may retain Li Bai as a clearly labelled historical example or end-to-end sample only where the test is explicitly about that sample; they must not import Li Bai-specific scenario builders or require Li Bai-specific files to validate general CWSR behavior.
+
+
+## 2026-12-23 — Reclassify Li Bai 《静夜思》 work as legacy, not an active historical reference
+
+**User correction:** The previous statement that Li Bai examples may remain as historical examples was too permissive. The user does not want Li Bai 《静夜思》 treated as an active or authoritative Calligraphy reference. Preserve the old work only as legacy research history.
+
+### Decision
+- Li Bai 《静夜思》 material is superseded, unverified as a calligraphy reference, and not authoritative for stroke order, calligrapher style, rhythm, or performance.
+- Preserve files for traceability, but segregate them under explicit legacy locations.
+- Do not make any Li Bai artifact a required dependency of the general composer, active regression tests, CI, or current reference-learning workflow.
+- Do not delete historical research decisions; dated records remain in the documentation history, with active READMEs clarifying their superseded status.
+- Active source-grounded exemplar direction remains the reviewed Yan Zhenqing 顏氏家廟碑 opening excerpt and the separately approved 多宝塔碑 research direction. This does not assert that every existing Yan-related artifact is already fully verified.
+
+### Repository changes
+Moved the following Li Bai-specific material into legacy:
+- Four authoring request files: layer1_intelligence/notation_authoring/legacy/examples/requests/.
+- Li Bai self-study markdown and machine-readable character output: layer1_intelligence/knowledge/legacy/studies/.
+- Li Bai learning curriculum and progress example: layer1_intelligence/learning/legacy/curricula/.
+- Li Bai RSL candidate batch and reference manifest: layer3_implementation/rsl/legacy/.
+- Two Li Bai symbolic score fixtures: legacy/test_fixtures/notation_instances/.
+- Li Bai-specific composer regression test: legacy/tests/; it is no longer discovered by the active tests/ suite.
+- Existing obsolete Li Bai machine-score/PDF drafts were already under Layer-2 legacy/obsolete_score_drafts/ and remain there.
+
+### Active test/CI policy
+- Removed the dedicated Li Bai-specific composer test invocation from .github/workflows/layer1-tests.yml.
+- General composer behavior remains covered by tests/test_general_cwsr_composer.py and other neutral regression tests.
+- No Li Bai-specific request, fixture, scenario generator, or score is to be restored as a required active regression dependency.
+- legacy/tests/test_libai_jingyesi_composer_instance.py is archival only and may be run manually only if its archived request path is intentionally maintained.
+
+### Documentation updated
+- layer1_intelligence/notation_authoring/README.md
+- layer1_intelligence/notation_authoring/legacy/README.md
+- layer1_intelligence/knowledge/foundations/kaishu/README.md
+- layer2_notation/README.md
+- layer2_notation/notation_instance/README.md
+- layer3_implementation/rsl/README.md
+
+### Validation boundary
+- Files were moved without rewriting their contents, preserving their historical blobs.
+- CI workflow was updated to stop requiring the Li Bai-specific test.
+- A fresh workflow run is required to establish whether the active suite passes. Do not claim a passing result until GitHub Actions reports it.
+- All changes are confined to research/three-layer-agi; master remains untouched.
