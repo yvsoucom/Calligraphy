@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # Calligraphy: three-layer prototype
 
 This repository is the first domain-specific experimental implementation in the broader UNH-AGI direction. Calligraphy is the current test domain; this does not imply that a future general Layer 1 must be calligraphy-specific.
