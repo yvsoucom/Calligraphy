@@ -5582,3 +5582,20 @@ The previous GitHub Actions run (run 1520, job 158435748822) was confirmed faile
 - A precedence edge backed by an evidence record of the wrong claim type now includes the diagnostic phrase `wrong claim type`, while retaining the fail-closed behavior.
 
 The change is diagnostic only: it does not relax evidence applicability, accept an invalid decomposition, or permit an unsupported ordering edge. No two-part, three-part or adjacency rule research has been started; the user's CI-pass condition remains in force. The next step is to inspect the new Actions run and confirm the full workflow passes before doing that research. No canonical score/PDF was generated. `master` remains untouched.
+
+
+## 2026-12-23 — CI rerun diagnosis and exact applicability diagnostic fix
+
+**User request:** Check whether CI passed; if it passed, continue the broader trusted-source research on two-part/three-part layouts and neighbouring components, and save this discussion.
+
+### CI run 1523
+- Run ID: `51291204066`; job ID: `158442651904`.
+- Overall result: **failure**. The schema/semantic conformance step failed, so the full unittest step was skipped.
+- The detailed test output shows 25 of 26 authoring tests passed; the remaining failure is a diagnostic-format assertion in `test_jurisdiction_script_and_form_mismatch_are_rejected`. The resolver now reports the correct reason, but prefixes it with evidence context, while the test expects the exact string `jurisdiction mismatch` as a list item.
+- The wrong-claim-type regression now passes, as do the other resolver and general-composer tests shown in the log.
+
+### Follow-up code correction
+Commit `718de4bbc134de0cb22d250d51c495d5deafee8b` on `research/three-layer-agi` changes the resolver to preserve applicability reason strings verbatim in the errors list. The rejected-evidence structure still carries the evidence ID and reasons, so diagnostic context remains available without breaking callers/tests that match the reason itself.
+
+### Gate status and next step
+CI has **not passed**. The expanded research on two-part, three-part and adjacency rules has therefore **not** been started. The next step is to inspect the Actions run triggered by this correction. Only after the full workflow passes should the resolver be extended and authoritative standards researched. No canonical score/PDF was generated; `master` remains untouched.
