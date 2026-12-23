@@ -82,11 +82,11 @@ Some legacy Shu Dao SVG paths point to identical Git blobs. This suggests duplic
 
 ### 3.3 Historical 0.3.0 performance scenario family; location needs future cleanup
 
-`notation_instance/performance_scenarios/` contains three synthetic examples with a separate `notation_domains` root and `cwsr_example_version: 0.3.0-draft`. Their schema is already under `notation_system/schemas/legacy/cwsr-performance-example-0.3.0.schema.json`; the complete unittest suite retains `tests/test_cwsr_performance_scenarios.py` as a historical regression test.
+`notation_instance/legacy/performance_scenarios_v0.3.0_draft/` now contains three archived synthetic examples with a separate `notation_domains` root and `cwsr_example_version: 0.3.0-draft`. Their schema is already under `notation_system/schemas/legacy/cwsr-performance-example-0.3.0.schema.json`; the complete unittest suite retains `tests/test_cwsr_performance_scenarios.py` as a historical regression test.
 
 These are not current CWSR v1.2.1 score instances. The README now labels them historical and documents the archived schema path.
 
-**Recommendation:** in a separate controlled change, move the directory under `notation_instance/legacy/performance_scenarios_v0.3.0_draft/`, update the regression test path and README, then run the complete suite. This move was not performed in this audit.
+**Completed in follow-up:** moved the directory to `notation_instance/legacy/performance_scenarios_v0.3.0_draft/`, updated the focused regression test and all active directory guides, and preserved all three JSON fixture contents unchanged.
 
 ### 3.4 Legacy production resources still in active-looking paths; do not move yet
 
@@ -98,7 +98,7 @@ These are not current CWSR v1.2.1 score instances. The README now labels them hi
 
 The old `cwsr_score_renderer.py` fallback still reads `taxonomy/symbols.json` for pre-v1.2.1 inputs, and legacy regression tests cover older score fixtures. The v1.2.1 compiler dispatches to its dedicated path and does not use that registry.
 
-**Recommendation:** first isolate the historical renderer and its tests into an explicit legacy package. Then scan all Python imports, JSON manifest paths, tests, CI, scripts and documentation. Only after that can the old flat manifest/taxonomy/grammar/legend and migration worksheet be moved into a documented `notation_system/legacy/` archive. The script-specific catalogues may instead belong in Layer-1 knowledge if their role is evidence/character knowledge rather than notation-system definitions; decide file by file.
+**Remaining recommendation:** extract the pre-v1.0.0 rendering fallback and its registry helpers from the public dispatcher into a separate legacy module, then scan all Python imports, JSON manifest paths, tests, CI, scripts and documentation. Only after that can the old flat manifest/taxonomy/grammar/legend and migration worksheet be moved into a documented `notation_system/legacy/` archive. The script-specific catalogues may instead belong in Layer-1 knowledge if their role is evidence/character knowledge rather than notation-system definitions; decide file by file.
 
 ### 3.5 Historical ontology and schema documents
 
@@ -130,8 +130,8 @@ No file was deleted, renamed, or moved by this audit. This is intentional:
 
 ## 6. Follow-up work
 
-1. Move the historical 0.3.0 performance scenario family under the Layer-2 legacy archive and keep its test as an explicitly legacy regression.
-2. Isolate pre-v1.2.1 PDF renderer code and legacy renderer tests from the current v1.2.1 renderer path.
+1. **Completed:** move the 0.3.0 performance scenario family under the Layer-2 legacy archive and update its regression test path.
+2. **Partially completed:** move the v1.0.0 PDF renderer into an explicit Layer-1 legacy package; the pre-v1.0.0 compatibility renderer remains in the dispatcher and needs extraction.
 3. Run a repository-wide import/path scan for old flat registry, manifest, grammar, legend and schema references.
 4. Move old notation manifests and flat taxonomy resources into `notation_system/legacy/` only after that scan passes.
 5. Classify each script-specific component/realization/exemplar catalogue as Layer-1 evidence or Layer-2 notation-system vocabulary.
@@ -142,3 +142,13 @@ No file was deleted, renamed, or moved by this audit. This is intentional:
 **Validation boundary:** CI run #1285 passed for commit `f0a1fe1bae42dca0a625ddcb732d973b7f43ad33`, including CWSR v1.2.1 schema/semantic conformance, scenario generation, both PDF compilation steps, artifact upload and complete unittest suite. The documentation-only audit commits do not change schema/runtime behavior; their own push-triggered CI status should be checked separately before any subsequent code migration.
 
 **Branch boundary:** all changes remain on `research/three-layer-agi`; `master` is unchanged.
+
+
+## Follow-up implementation — 2026-12-23
+
+- Archived the three CWSR 0.3.0-draft performance scenario JSON files and their README under `layer2_notation/notation_instance/legacy/performance_scenarios_v0.3.0_draft/`. The JSON contents were copied unchanged; the original paths are being removed after the archived copies and test path are updated.
+- Updated `tests/test_cwsr_performance_scenarios.py` to read the archived fixtures. The focused test remains in the main test suite so its historical schema/reference/time-model regression coverage continues to run.
+- Updated Layer-2 root, notation-instance and legacy archive documentation. The 0.3.0-draft family is no longer presented as an active instance directory.
+- Moved the CWSR v1.0.0 renderer module to `layer1_intelligence/notation_authoring/rendering/pdf/legacy/cwsr_score_renderer_v1.py`, added a legacy package README, and updated the public dispatcher to import the archived renderer from that package.
+- The pre-v1.0.0 renderer is still embedded in `cwsr_score_renderer.py` and still reads the historical standalone symbol registry. It was deliberately not split in this change because its normalization, font and registry helpers are coupled to that path. This is a remaining extraction task, not a completed isolation.
+- `tests/test_cwsr_score_renderer.py` remains as regression coverage for the public dispatcher and legacy inputs; `tests/test_cwsr_v1_2_1_pdf_renderer.py` remains the dedicated current v1.2.1 renderer suite.
