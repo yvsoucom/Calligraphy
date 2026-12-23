@@ -1,3 +1,5 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
 # CWSR Symbol Identifier Inventory and Domain Ownership Audit
 
 **Status:** Initial repository inventory; semantic classification and practitioner review pending  
