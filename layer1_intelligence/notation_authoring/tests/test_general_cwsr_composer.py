@@ -239,7 +239,7 @@ class GeneralComposerTests(unittest.TestCase):
             )
 
     def test_source_transcription_composes_real_yan_family_temple_excerpt(self):
-        text = "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒\\n太子少保顏君廟碑銘并序"
+        text = "唐故通議大夫行薛王友柱國贈秘書少監國子祭酒\n太子少保顏君廟碑銘并序"
         request = AuthoringRequest(
             text=text,
             title="顏家廟碑 — opening transcription excerpt",
@@ -284,7 +284,7 @@ class GeneralComposerTests(unittest.TestCase):
             for line in page["lines"]
             for character in line["characters"]
         ]
-        self.assertEqual(len(characters), len(text.replace("\\n", "")))
+        self.assertEqual(len(characters), len(text.replace("\n", "")))
         self.assertTrue(all(character["stroke_plan"]["plan_status"] == "complete" for character in characters))
         self.assertTrue(all(character["stroke_plan"]["strokes"] for character in characters))
         self.assertTrue(all(
