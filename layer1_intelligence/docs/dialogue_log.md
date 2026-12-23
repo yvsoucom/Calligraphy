@@ -483,3 +483,35 @@ The user requested that the score retain a stroke sequence even when confidence 
 
 ### Status boundary
 This entry records the user's requested policy and design decisions. It does not claim that these behaviors have been implemented or that any image-derived or Traditional Chinese candidate has been verified. `master` remains untouched.
+
+## 2026-12-23 — Implementation gate for unresolved stroke-sequence candidates
+
+**Record type:** CWSR schema compatibility finding and implementation decision  
+**Branch:** `research/three-layer-agi`
+
+### User authorization
+The user approved proceeding with implementation and saving the discussion about retaining uncertain stroke-sequence candidates, Traditional Chinese fallback, and character-image evidence.
+
+### Repository inspection
+Inspection of the active branch confirmed that CWSR v1.2.1 cannot currently represent a character with a candidate sequence but no accepted stroke plan:
+- The v1.2.1 character schema requires `stroke_plan`.
+- The v1.2.1 `strokePlan` definition requires `plan_status: complete` and a non-empty stroke array.
+- The semantic validator independently rejects a missing/incomplete plan and requires a determinate ordered sequence before instance generation.
+- The general composer also calls `_require_determinate_stroke_plans` and fails if any character has no complete plan.
+
+### Implementation decision
+Do not work around these gates by fabricating a complete plan, marking an uncertain candidate as accepted, hiding the candidate in an unrelated field, or weakening v1.2.1 validation.
+
+A schema-versioned extension is required before unresolved candidates can be valid score content. The proposed CWSR v1.2.2 change should:
+1. Permit a character to have no accepted `stroke_plan` while carrying one or more structured `stroke_sequence_candidates`.
+2. Keep candidate sequence records distinct from accepted `stroke_plan` data.
+3. Store candidate status (for example `unreviewed`, `low_confidence`, `conflicting`, `reviewed_provisional`), confidence/limitations, exact source excerpt, title, URL, locator, retrieval date, script, character form, jurisdiction, evidence type and provenance.
+4. Preserve Simplified and Traditional forms as distinct. A Traditional-form candidate may be retained for comparison against a Simplified target but must be marked non-applicable to the target unless an explicit, reviewed form-equivalence claim supports transfer.
+5. Distinguish `visual_form_evidence`, `stroke_order_evidence`, and `brush_execution_evidence`. A static character image may support visual-form observations but cannot establish temporal stroke order. Numbered diagrams or stepwise/animated sources may support stroke-order candidates when their sequence convention and provenance are documented.
+6. Keep image-derived and cross-form-derived sequences provisional until claim-level review and explicit acceptance.
+7. Update the general composer and semantic validator so a score with unresolved candidate-only characters is valid as a candidate-level Layer-2 instance, while Layer-3 execution/rendering still requires an accepted determinate plan.
+8. Add regression tests for candidate retention, low-confidence status, Traditional/Simplified mismatch, conflicting candidates, static images not proving order, and properly sourced numbered/animated stroke-order evidence.
+
+### Validation boundary
+This entry records the inspection result and the required schema-versioned implementation. No code or schema version has been changed in this commit, and no tests or CI are claimed to pass. CWSR v1.2.1 validation gates remain unchanged. `master` remains untouched.
+
