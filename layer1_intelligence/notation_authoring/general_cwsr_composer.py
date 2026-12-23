@@ -842,6 +842,7 @@ def compose_score(
     coverage["accepted_finding_selection"] = {
         "selected_count": len(finding_selection["selected_findings"]),
         "selected_finding_ids": [x.get("finding_id") for x in finding_selection["selected_findings"]],
+        "selected_evidence_rankings": finding_selection["selected_evidence_rankings"],
         "unresolved_groups": finding_selection["unresolved_groups"],
         "policy": finding_selection["selection_policy"],
     }
