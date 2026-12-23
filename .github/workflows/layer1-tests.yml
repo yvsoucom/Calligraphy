@@ -28,6 +28,14 @@ jobs:
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
           PYTHONPATH=. python -m unittest discover -s tests -p "test_cwsr_v1_2_1_scenarios.py" -v
+      - name: Generate source-grounded Yan Family Temple Stele CWSR instance
+        run: |
+          PYTHONPATH=. python -m layer1_intelligence.notation_authoring.examples.generate_yan_family_temple_stele_excerpt
+      - name: Compile Yan Family Temple Stele excerpt PDF
+        run: |
+          PYTHONPATH=. python tools/render_cwsr_score.py \\
+            --score layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.json \\
+            --output layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.pdf
       - name: Generate three Li Bai CWSR v1.2.1 scenarios
         run: |
           PYTHONPATH=. python -m layer1_intelligence.notation_authoring.libai_jingyesi_v1_2_1_scenarios
@@ -64,6 +72,14 @@ jobs:
             layer2_notation/notation_instance/legacy/obsolete_score_drafts/libai_jingyesi_kaishu_human_score_v1.0.0_migration_draft.pdf
             layer2_notation/notation_instance/instances/libai_jingyesi_v1.2.1_scenarios/01_quiet_studio.pdf
             layer2_notation/notation_instance/legacy/shu_dao_score/shu_dao_score1/shu_dao_score_human_score_v1.0.pdf
+          if-no-files-found: error
+      - name: Upload source-grounded Yan Family Stele instance and PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: yan-family-temple-stele-source-score
+          path: |
+            layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.json
+            layer2_notation/notation_instance/instances/yan_zhenqing_yan_family_temple_stele_opening_excerpt_v1.2.1.pdf
           if-no-files-found: error
       - name: Keep generated PDFs as workflow artifacts
         run: echo "Human-readable score PDFs are retained in the cwsr-human-score-pdfs workflow artifact."
