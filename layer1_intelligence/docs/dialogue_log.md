@@ -4858,3 +4858,50 @@ The next refactor should:
 8. Test that the final instance passes both JSON Schema and semantic validation.
 
 This is an architecture decision and implementation target. No code refactor or CI result is claimed by this discussion-log update. The earlier 197-passed / 2-skipped run validates the preceding composer changes only, not this expanded knowledge-driven workflow. Keep all work on `research/three-layer-agi`; do not modify `master`.
+
+## 2026-12-23 — Integrate Completed Hierarchical Findings into Composer; Retain the Analysis Service
+
+**Record type:** Implementation directive and component-lifecycle decision  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+
+The user approved the next implementation step: integrate completed hierarchical knowledge findings into the general composer so that findings actively inform the generated Layer-2 notation instance. The user also asked whether `hierarchical_knowledge_analysis.py` should be removed.
+
+### Decision: retain `hierarchical_knowledge_analysis.py`
+
+**Do not delete this module.** It has a distinct Layer-1 responsibility and should remain a reusable knowledge-analysis service. The general composer orchestrates the end-to-end authoring workflow; the analysis service determines scope-specific questions, evaluates evidence, and returns structured findings. Removing the service or copying its responsibilities into the composer would weaken the separation of concerns.
+
+The module may be refactored, renamed, or have obsolete functions removed only after its responsibilities and callers have been migrated and regression-tested. Its existence is not itself technical debt.
+
+### Required implementation: findings must affect the score
+
+The next code implementation must close the current gap between analysis and score construction:
+
+1. Build the actual work/page/line/character/optional-stroke hierarchy first, preserving source text and parent context.
+2. Load and validate the active CWSR v1.2.1 schema and complete manifest-declared taxonomy through the canonical loaders. Do not retain independent hard-coded domain, taxonomy-file, scope, or concept-ID lists in the analysis module or composer.
+3. For each actual hierarchy node, assess applicable WORK, RHYTHM, and PERFORMANCE knowledge using the canonical domain/scope definitions.
+4. Distinguish reviewed evidence from search candidates, framework-only context, partial task evidence, conflicting claims, rights-restricted material, and unknowns. A search result, glyph string match, or source snippet is never a completed finding.
+5. Return structured findings linked to the exact node, domain, claim, source locator/reference, review and verification status, applicability, rights/limitations, and coverage decision.
+6. Have the composer consume those findings **before** final validation and serialization. Attach supported source-backed information to the correct score scope using only fields permitted by CWSR v1.2.1. Where a finding justifies a canonical WORK/RHYTHM/PERFORMANCE annotation or relation, resolve its concept ID dynamically from the loaded taxonomy and validate its scope and domain.
+7. Do not convert framework-only knowledge into work-specific or character-specific claims. Do not infer historical brush execution, character stroke order, components, geometry, pressure, timing, angle, or gesture without appropriate evidence. Keep unresolved fields explicitly unknown or absent as the schema requires.
+8. Keep analysis and coverage reports as companion audit records, but ensure they describe what was actually applied to the score rather than merely reporting a pending plan.
+9. Validate the resulting instance against both the CWSR v1.2.1 JSON Schema and semantic validator after findings have been applied.
+
+### Required regression tests
+
+- A reviewed, scope-matched finding is attached to the exact intended work/page/line/character/stroke node in the composed score.
+- Parent context is inherited as context without being misrepresented as a child-specific finding.
+- Framework-only, partial, unreviewed, conflicting, or rights-blocked records do not become completed score claims.
+- Evidence source references, limitations, epistemic status, and provenance remain traceable.
+- Unknown or wrong-domain/wrong-scope taxonomy concepts are rejected.
+- Manifest-declared taxonomy changes alter concept resolution without editing Python constants.
+- Missing or invalid schema/taxonomy contracts fail explicitly.
+- Findings are applied before schema and semantic validation; the final instance passes both validators.
+- Existing text-only request-driver and three-scenario composer tests continue to pass.
+
+### Current implementation boundary
+
+The current composer already calls the analysis-plan builder and records knowledge-coverage reports, but analysis tasks remain pending and completed findings are not yet systematically applied to all appropriate score scopes. The character resolver's conservative partial stroke-plan path remains separate and must continue to enforce its own source and taxonomy checks.
+
+This commit records the approved implementation direction and the decision to retain the analysis module. It does **not** claim that findings integration, the taxonomy/schema refactor, or new regression tests have already been implemented or passed. The previous 197-passed / 2-skipped CI result does not validate this next change. All implementation remains on `research/three-layer-agi`; `master` remains untouched.
