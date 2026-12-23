@@ -5289,3 +5289,10 @@ The failure was traced to `hierarchical_knowledge_analysis.py`: the analysis-onl
 - Download and visually inspect the actual generated PDF for rendering correctness, one-row-per-stroke structure, separate WORK/RHYTHM/PERFORMANCE columns, legibility, and pagination.
 - Record the PDF inspection findings here. Do not report successful PDF inspection until the generated artifact has been opened and reviewed.
 - Keep all changes on `research/three-layer-agi`; do not modify `master`.
+
+
+### Follow-up correction to the analysis-only schema patch — 2026-12-23
+
+The first attempted fix targeted an inline path that does not exist in this schema version. Inspection of the actual schema confirmed that `work` references `$defs.work`, whose hierarchy references `$defs.character`. The correct analysis-only change is therefore to update `$defs.character`: remove `stroke_plan` from its required list and retain the property with an unconstrained schema (`{}`). Removing the property entirely is incorrect because `additionalProperties: false` would reject a supplied partial plan.
+
+A regression test was added for a partial stroke-plan carrier. The final composer/save gate still validates against the unmodified canonical schema and semantic validator. The corrected patch is committed; its CI run must complete before PDF generation can be claimed.
