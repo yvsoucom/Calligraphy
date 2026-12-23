@@ -1,0 +1,27 @@
+{
+  "model_id": "cwsr.east_asian_constituent_model",
+  "model_version": "1.0.0",
+  "status": "PROPOSED",
+  "scope": [
+    "han",
+    "kana",
+    "hangul"
+  ],
+  "record_schema": "../../schemas/component-records.schema.json",
+  "record_types": {
+    "identity": "#/$defs/identity",
+    "form": "#/$defs/form",
+    "occurrence": "#/$defs/occurrence"
+  },
+  "family_profiles": "family_profiles.json",
+  "pilots": {
+    "han_kaishu": "han/kaishu_pilot.json"
+  },
+  "governance": {
+    "catalogues_active": false,
+    "existing_component_concept_partition_unchanged": true,
+    "existing_cwsr_score_schema_unchanged": true,
+    "semantic_reference_validation_required": true,
+    "expert_acceptance_required": true
+  }
+}
