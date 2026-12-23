@@ -12,7 +12,7 @@ from layer1_intelligence.notation_authoring.legacy.cwsr_instance_authoring impor
     load_json,
     validate_score_instance,
 )
-from layer1_intelligence.notation_authoring.rendering.pdf.legacy.cwsr_score_renderer_v1 import (
+from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1 import (
     build_concept_index,
     concept_glyphs,
     render_pdf,

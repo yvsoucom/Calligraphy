@@ -1,13 +1,12 @@
 # Copyright (c) 2025-2026 Lican Huang
 # Licensed under the MIT License.
 # See the LICENSE file in the project root for details.
-"""Schema-version dispatcher for CWSR human-readable PDF rendering.
+"""Compile any CWSR JSON score into a hierarchical, stroke-row PDF score (Layer 1 notation authoring).
 
-CWSR v1.2.1 is rendered by the dedicated single-view recursive compiler:
-WORK -> PAGE -> LINE -> character-aligned multi-row table. Each character
-occurrence occupies one column; CHARACTER, RHYTHM, PERFORMANCE and STRUCTURE
-rows align beneath it. Older schema paths are retained for historical inputs.
-Missing score data is shown as unspecified, never silently invented.
+The compiler preserves the hierarchy:
+whole work -> page -> line -> character -> stroke,
+with explicit character/line gaps and begin/end events. Missing score data is
+shown as unspecified; it is never silently invented.
 """
 
 from __future__ import annotations
@@ -22,7 +21,7 @@ SYMBOL_FONT = "CWSR-FreeSerif"
 LATIN_FALLBACK_FONT = "CWSR-DejaVuSans"
 SYMBOL_FONT_PATH = Path("/usr/share/fonts/truetype/freefont/FreeSerif.ttf")
 LATIN_FALLBACK_FONT_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
-SYMBOL_REGISTRY = Path(__file__).resolve().parents[4] / "layer2_notation/notation_system/taxonomy/legacy/cwsr-symbol-registry-v0.4.0.json"
+SYMBOL_REGISTRY = Path(__file__).resolve().parents[4] / "layer2_notation/notation_system/taxonomy/symbols.json"
 
 
 def _mapping(value: Any) -> dict[str, Any]:
@@ -142,7 +141,7 @@ def _event(kind: str, level: str, label: str, *, unit: str = "", rhythm: Any = N
 
 
 def _symbol_registry() -> dict[str, dict[str, Any]]:
-    """Load the archived registry only for pre-v1.2.1 compatibility scores."""
+    """Load the canonical glyph registry; stable IDs remain authoritative."""
     if not SYMBOL_REGISTRY.exists():
         return {}
     payload = json.loads(SYMBOL_REGISTRY.read_text(encoding="utf-8"))
@@ -705,11 +704,7 @@ def _display(value: Any) -> str:
 
 
 def render_pdf(score_path: Path, output_path: Path) -> Path:
-    """Dispatch a CWSR score to its schema-specific PDF renderer.
-
-    v1.2.1 uses one recursive view with one character per column and multiple
-    aligned semantic rows. Pre-v1.2.1 inputs retain their historical layout.
-    """
+    """Compile page overview, multi-character line score and one-character-per-row detail views."""
     try:
         from reportlab.lib import colors
         from reportlab.lib.pagesizes import A4, landscape, portrait
@@ -730,7 +725,7 @@ def render_pdf(score_path: Path, output_path: Path) -> Path:
     if score.get("schema_version") == "1.0.0":
         # Forward-only v1 instances use concept-owned symbols and never load
         # the legacy standalone registry below.
-        from layer1_intelligence.notation_authoring.rendering.pdf.legacy.cwsr_score_renderer_v1 import (
+        from layer1_intelligence.notation_authoring.rendering.pdf.cwsr_score_renderer_v1 import (
             render_score as render_v1_score,
         )
         return render_v1_score(score, output_path)

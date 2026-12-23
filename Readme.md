@@ -165,7 +165,7 @@ The SQLite database defaults to `data/layer1_intelligence/knowledge.sqlite3` and
 
 ## CWSR human score output
 
-CWSR machine-readable JSON is the authoritative score. The human PDF is compiled from that JSON as a symbol-first, music-score-like notation with separate structure, rhythm and performance lanes. For current CWSR v1.2.1, optional glyph metadata is owned by concepts in the WORK/RHYTHM/PERFORMANCE taxonomies. The pre-v1.2.1 registry is archived at `layer2_notation/notation_system/taxonomy/legacy/cwsr-symbol-registry-v0.4.0.json` for historical compatibility scores. Unknown, unspecified and unverified information remain distinct rather than being filled in by the renderer.
+CWSR machine-readable JSON is the authoritative score. The human PDF is compiled from that JSON as a symbol-first, music-score-like notation with separate structure, rhythm and performance lanes. Canonical glyph IDs live in `layer2_notation/notation_system/taxonomy/symbols.json`; the Draft 2020-12 score schema is `layer2_notation/notation_system/schemas/cwsr-score.schema.json`. Unknown, unspecified and unverified information remain distinct rather than being filled in by the renderer.
 
 
 A second generic example, `practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json`, exercises the same notation with a non-poem Lishu practice text, so the compiler is not tied to the initial Li Bai Kaishu example.

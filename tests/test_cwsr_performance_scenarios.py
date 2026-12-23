@@ -1,5 +1,3 @@
-"""Regression tests for archived CWSR 0.3.0-draft performance fixtures."""
-
 import copy
 import json
 import unittest
@@ -10,7 +8,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "layer2_notation/notation_system/schemas/legacy/cwsr-performance-example-0.3.0.schema.json"
-EXAMPLES_DIR = ROOT / "layer2_notation/notation_instance/legacy/performance_scenarios_v0.3.0_draft"
+EXAMPLES_DIR = ROOT / "layer2_notation/notation_instance/performance_scenarios"
 EXAMPLE_PATHS = (
     EXAMPLES_DIR / "01_quiet_studio.json",
     EXAMPLES_DIR / "02_large_format_live.json",

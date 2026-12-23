@@ -1,5 +1,3 @@
-> **Historical implementation record — superseded layout.** This document describes the earlier three-view and one-character-per-row design and the pre-v1.2.1 renderer path. The current v1.2.1 renderer uses one recursive view and a multi-row character-aligned table; see `layer1_intelligence/notation_authoring/rendering/pdf/HUMAN_SCORE_LAYOUT_SPEC.md`. Keep this file for implementation history only.
-
 # CWSR v1.2.0 Human-Readable PDF Renderer Implementation
 
 **Date:** 2026-12-22  

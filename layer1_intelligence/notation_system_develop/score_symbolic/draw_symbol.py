@@ -1,2 +1,2 @@
-"""Archived re-export of the legacy symbolic drawing helpers."""
+"""Compatibility re-export for the relocated legacy symbolic renderer."""
 from layer1_intelligence.notation_authoring.rendering.pdf.legacy_symbolic.draw_symbol import *

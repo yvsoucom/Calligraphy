@@ -1,5 +1,3 @@
-> **Historical audit — superseded layout proposal.** This document records the earlier three-presentation/three-view interpretation. The accepted v1.2.1 PDF layout is one integrated recursive view with one character per column and separate aligned CHARACTER, RHYTHM, PERFORMANCE and one-or-more STRUCTURE rows. See `layer1_intelligence/notation_authoring/rendering/pdf/HUMAN_SCORE_LAYOUT_SPEC.md` for the current specification.
-
 # Human-Readable CWSR Score Presentation Audit — 2026-12-22
 
 ## Purpose

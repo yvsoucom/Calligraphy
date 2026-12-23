@@ -14,8 +14,8 @@ Layer 2 contains notation-system definitions, authored notation instances, and f
 notation_instance/
 ├── instances/
 │   ├── libai_jingyesi_v1.2.1_scenarios/
+├── performance_scenarios/
 └── legacy/
-    ├── performance_scenarios_v0.3.0_draft/  # archived 0.3.0-draft regression fixtures
     ├── cwsr_v1_2_0_scenarios/
     ├── exemplar_scores_draft_v0.1.0/
     ├── obsolete_score_drafts/

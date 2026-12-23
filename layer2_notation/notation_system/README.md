@@ -25,7 +25,7 @@ The legacy directory contains the former `cwsr-score.schema.json`, score v1.0.0 
 
 ## Legacy taxonomy and production resources
 
-The older `notation.json` and `taxonomy/taxonomy.json` remain historical compatibility resources. The pre-v1.2.1 standalone registry is archived at `taxonomy/legacy/cwsr-symbol-registry-v0.4.0.json`; only legacy score rendering/authoring utilities use it. The active modular taxonomy and v1.2.1 renderer use concept-owned optional symbols.
+The older `notation.json`, `taxonomy/taxonomy.json` and `taxonomy/symbols.json` resources remain in the legacy production path pending coordinated migration of scores, authoring, renderers, validators and consumers. They are intentionally not deleted by the taxonomy packaging update.
 
 ## Character notation records
 

@@ -2,14 +2,14 @@
 
 **Copyright (c) 2025-2026 Lican Huang**  
 **License:** MIT  
-**Status:** One recursive hierarchical view; character-aligned multi-row table layout (design corrected 2026-12-23)  
+**Status:** Three-view layout implemented; v1.2.1 compiler added 2026-12-22 (runtime verification pending)  
 **Branch:** `research/three-layer-agi`
 
 ## 1. Purpose
 
 Define the human-readable presentation of a Layer-2 CWSR notation instance. The PDF is a compiled view of the canonical machine-readable JSON score. It is never an independently authored source of notation.
 
-The PDF presents one integrated recursive score view. It follows work → page → line → character table; it does not split the same score into separate page, line and character views.
+The PDF must support both spatial understanding of calligraphy and sequential reading of its rhythm/performance. It therefore combines a page-oriented overview with score-like line and character detail views.
 
 ## 2. Canonical semantic hierarchy
 
@@ -46,54 +46,45 @@ Their scope changes by level:
 
 Lower levels may inherit applicable parent constraints and refine them. An explicit lower-level value may override a parent value only according to documented inheritance/override semantics. Missing values remain unspecified; the compiler must not invent them.
 
-## 4. One recursive PDF view
+## 4. PDF views
 
-The PDF contains one integrated hierarchical presentation, in depth-first source order:
+The PDF compiler should emit the following views, all derived from the same JSON instance.
 
-WORK → PAGE 1 → LINE 1 → CHARACTER TABLE → LINE 2 → CHARACTER TABLE → … → PAGE 2 → …
+### View A — Page overview
 
-The work heading and work-level annotations appear first. Each page and its metadata follow. Within each page, each line is shown immediately followed by its character-aligned table. The next line begins only after the previous line's complete table; the next page begins only after the previous page's lines.
+Purpose: preserve calligraphic Zhangfa and spatial relationships.
 
-### 4.1 Work, page and line scopes
+- One overview per source page.
+- Display the page's line arrangement using its declared writing direction and line order.
+- Show character positions/order and available spacing/layout annotations.
+- Display page-level Zhangfa/composition, rhythm and performance annotations.
+- For a traditional vertical page, render each line top-to-bottom and arrange lines right-to-left when those directions are declared.
+- Do not fabricate calligraphic glyph artwork when the score contains only semantic character text. A neutral character placeholder is acceptable.
 
-- Work-level identity, script/style, evidence, source text, rhythm, performance and structural annotations may occupy multiple rows.
-- Page identity, layout/direction, composition, rhythm and performance may occupy multiple rows.
-- Each line has one principal line-summary row, followed immediately by its character table.
-- Inter-line rhythm relations appear between the corresponding line subtrees.
-- Physical PDF page breaks are continuations of the same logical recursive view, not new semantic views.
+### View B — Multi-character line score
 
-### 4.2 Character-aligned multi-row table
+Purpose: read the work as a continuous performance, analogous in sequence organization (not in visual staff notation) to a music score.
 
-Each line's character table has **one column per character occurrence**. A character must never be split across columns, and no two character occurrences may share a column. Character columns preserve the line's exact source order.
+- Show multiple characters in each line in their declared order.
+- Keep line identity, direction and line-level rhythm/performance visible.
+- Show character-level rhythm/performance where specified.
+- Represent inter-character gaps/rests explicitly between character occurrences.
+- Preserve cadence and continuity events.
+- Do not force calligraphy into a five-line musical staff. Use a CWSR-specific sequence/table/flow layout.
 
-The table has multiple semantic rows aligned to those same character columns:
+### View C — Character-detail score (default detailed view)
 
-1. **CHARACTER row:** glyph, occurrence index and stable character ID.
-2. **RHYTHM row (one or more):** character-scoped rhythm annotations, explicit timing/duration, temporal role and notes. Multiple authored rhythm items may use additional rhythm rows.
-3. **PERFORMANCE row (one or more):** character-scoped performance events, actor, time, expression and epistemic status. Multiple events may use additional performance rows.
-4. **STRUCTURE row (one or more):** component/structure annotations, supported character attributes, evidence notes and optional stroke-plan information. Each additional structural item may occupy its own row.
+Purpose: teaching, inspection and notation validation.
 
-The rhythm, performance and structure rows are vertically aligned beneath the character to which each value belongs. If a character has fewer entries than another character in the same table, the unused cell remains blank/unspecified; it must not be filled by copying a neighboring value or inferring an inheritance rule.
+- **One character occurrence per row.**
+- Each row displays at least: page/line/character position, character glyph, character identity/structure information, rhythm, performance and evidence/verification status.
+- Include component/structure hints and stroke count/order only when present in the JSON.
+- Optional stroke inventory may appear as a nested sub-row or expandable/detail block, but it must not replace the one-character-per-row primary organization.
+- Repeated occurrences of the same glyph remain separate rows because their position, rhythm or performance may differ.
 
-At minimum, each character table visibly includes CHARACTER, RHYTHM, PERFORMANCE and STRUCTURE rows. If the score does not provide a value for a domain, display an explicit unspecified marker rather than inventing one. A dash/unspecified marker is not a measured zero and does not mean that the concept is absent from the real-world practice.
+### Optional appendix — stroke/realization detail
 
-Inter-character rhythm relations connect character IDs and are rendered as explicit relation annotations associated with the table. They do not create extra character columns. Relations spanning continuation bands must remain visible.
-
-### 4.3 Continuation and pagination
-
-- A long line may be divided into horizontal continuation bands only when physical page width requires it.
-- Each band retains one column per character occurrence, stable order, and the same row-domain structure.
-- A continuation band repeats enough character identity to remain unambiguous.
-- If a table continues onto another physical PDF page, repeat its column identities and mark it as a continuation of the same line/table.
-- Never reorder characters to improve fit.
-
-### 4.4 Symbols and evidence
-
-- Resolve symbols only through the active taxonomy registry.
-- Display a readable label with every symbol.
-- Show only concepts explicitly present in the score.
-- Distinguish authored, prescribed, observed, sourced, inferred, realized and unknown information according to the score's epistemic fields.
-- Layer-3 geometry, trajectory, pressure, brush angle and other physical realization details must remain clearly identified as realization output, not silently added as Layer-2 notation.
+A stroke-by-stroke appendix may be included when the score explicitly provides stroke annotations or when a Layer-3 realization report is attached. It is supplementary and must not define the primary Layer-2 human score layout. Layer-3 geometry and trajectories must remain clearly identified as realization output, not Layer-2 semantic notation.
 
 ## 5. JSON/PDF consistency
 
@@ -119,19 +110,6 @@ The renderer refactor is complete when:
 8. Repeated glyph occurrences remain distinct.
 9. Existing legacy Shu Dao and current Li Bai score inputs remain readable through compatibility handling until migrated.
 10. Tests verify ordering, scope, gaps, missing values, and JSON-to-PDF consistency.
-
-## 6.1 Corrected layout acceptance criteria (2026-12-23)
-
-The earlier multi-view and one-character-per-row descriptions in this document are superseded by Section 4. The current renderer must satisfy:
-
-1. Exactly one integrated recursive work → page → line → character-table presentation.
-2. Every character occurrence has exactly one column in its line's character table.
-3. The table has separate aligned rows for CHARACTER, RHYTHM, PERFORMANCE and STRUCTURE.
-4. Multiple rhythm/performance/structure items create additional rows, not additional character columns.
-5. Missing data remains visibly unspecified; no timing, structure or performance is inferred.
-6. Inter-character and inter-line relations remain explicit and associated with their source/target IDs.
-7. Pagination preserves the same logical table and source order.
-8. The taxonomy/provenance key is supporting legend material, not a second score view.
 
 ## 7. Migration note
 
@@ -225,7 +203,7 @@ The actual glyphs and their semantics must be reviewed and fixed in a dedicated 
 
 ## 10. Initial registry and renderer implementation (2026-12-22)
 
-The historical standalone registry v0.4.0 (59 entries) is archived at `layer2_notation/notation_system/taxonomy/legacy/cwsr-symbol-registry-v0.4.0.json` and is used only by pre-v1.2.1 compatibility rendering. Current v1.2.1 glyph metadata is embedded optionally in the relevant WORK/RHYTHM/PERFORMANCE concept records. Each entry now includes an example and rendering hint in addition to glyph, category, bilingual meaning and scope. Glyph collisions in the initial set were removed so each registered semantic ID has a distinct glyph in this registry version.
+The initial registry is maintained at `layer2_notation/notation_system/taxonomy/symbols.json`, version **0.4.0** (draft for review), with 59 stable semantic IDs. Each entry now includes an example and rendering hint in addition to glyph, category, bilingual meaning and scope. Glyph collisions in the initial set were removed so each registered semantic ID has a distinct glyph in this registry version.
 
 The PDF renderer now:
 - Loads the registry as a required input and uses semantic IDs as the lookup key.
@@ -287,12 +265,3 @@ The design proposal is recorded in [CWSR Inter-Character and Inter-Line Gap Rela
 - PERFORMANCE events (actions associated with a transition, where authored or evidenced).
 
 Until that version is accepted and implemented, the v1.2.1 renderer must display only information explicitly represented by v1.2.1 annotations. It must not infer pairwise endpoints from adjacency or turn spatial spacing into temporal pause. This clarification supersedes any implication in earlier layout requirements that every canonical v1.2.1 score can already encode first-class gap events.
-
-
-## 10. User correction: multi-row character-aligned table (2026-12-23)
-
-The user clarified that the character sequence is **not one single row**. It is a table with one column per character occurrence and multiple aligned semantic rows: a character identity row, a rhythm row, a performance row, and one or more structure-information rows. Additional entries within a domain may create additional rows. Every value remains under its corresponding character column.
-
-This clarification supersedes the earlier wording in Sections 4 and 6 that described a single horizontal character row or one character per row. The single recursive traversal remains unchanged: WORK → PAGE → LINE → that line's multi-row CHARACTER TABLE → next LINE → its table → next PAGE.
-
-The renderer must not put rhythm or performance into a separate view, and must not collapse character-specific information into one unstructured text string. Inter-character relations remain explicit links between character IDs, not extra character columns. Unspecified cells remain unspecified; no inheritance, timing or structural facts are invented.

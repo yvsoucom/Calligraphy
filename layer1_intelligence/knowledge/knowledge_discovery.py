@@ -52,7 +52,7 @@ def assess_local_knowledge_coverage(
                 knowledge_id = record.get("knowledge_id") or record.get("record_id") or "unnamed"
                 if _norm(record.get("coverage_level")) == "framework_only":
                     context_only.append(knowledge_id)
-                elif record.get("coverage_complete") is True:
+                elif record.get("coverage_complete", True) is True:
                     matches.append(knowledge_id)
                 else:
                     partial_evidence.append(knowledge_id)

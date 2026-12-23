@@ -14,7 +14,7 @@ Each domain remains one logical taxonomy even when concepts are distributed acro
 
 ## Concept and symbol ownership
 
-Each concept record owns its semantic definition, canonical domain-qualified ID, evidence, relations, status and optional embedded symbol object. The `symbol` property is available uniformly to concepts in all three domains, but remains optional: add a glyph wherever it gives a clear, stable and useful notation cue; omit it for concepts that are better represented by typed values, relations, measurements, descriptive attributes or evidence records. Do not invent glyphs merely to maximize a count. There is no standalone canonical symbol registry, no per-domain symbol registry, no duplicated glyph inventory, no aliases and no runtime legacy-ID resolver.
+Each concept record owns its semantic definition, canonical domain-qualified ID, evidence, relations, status and optional embedded symbol object. Concepts without a glyph omit symbol. There is no standalone canonical symbol registry, no per-domain symbol registry, no duplicated glyph inventory, no aliases and no runtime legacy-ID resolver.
 
 Score instances reference concept IDs, not paths or copied symbol records. File organization can change without changing concept IDs.
 
@@ -38,4 +38,4 @@ Use layer2_notation.notation_system.validation.taxonomy_loader to load complete 
 
 ## Legacy production resources
 
-The older `taxonomy.json` and the v0.4.0 standalone symbol registry are retained under `legacy/` for pre-v1.2.1 score reproduction only. The compatibility renderer and legacy score-symbol utility point to the archived registry. Neither the modular taxonomy loader nor the active v1.2.1 renderer loads it; new concepts own their optional glyph metadata directly.
+The older taxonomy.json and symbols.json files remain legacy production resources until the coordinated score/schema/authoring/renderer migration is completed. They are not part of the modular draft taxonomy and are not loaded by the modular taxonomy loader.

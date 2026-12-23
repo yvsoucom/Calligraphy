@@ -805,8 +805,8 @@
     "description": "Initial source-backed qualitative profiles of script-specific stroke realization and execution tendencies. These are not exhaustive stroke dictionaries or universal rules."
   },
   "symbol_registry": {
-    "path": "legacy/cwsr-symbol-registry-v0.4.0.json",
-    "version": "0.4.0",
+    "path": "symbols.json",
+    "version": "0.2.0",
     "status": "PROVISIONAL"
   }
 }

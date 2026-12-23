@@ -1,11 +1,11 @@
 # Notation Instances
 
-This directory contains the active Layer-2 notation instances plus explicitly identified historical fixture collections.
+This directory is the active Layer-2 home for concrete notation instances and reusable scenario fixtures.
 
 ## Active structure
 
 - `instances/libai_jingyesi_v1.2.1_scenarios/` — three canonical CWSR v1.2.1 Li Bai 《静夜思》 scenario JSON instances. The scenarios share the same four-line, 20-character structure and differ only in explicitly authored RHYTHM/PERFORMANCE content. They contain no fabricated gap relations.
-- `legacy/performance_scenarios_v0.3.0_draft/` — archived synthetic 0.3.0-draft design fixtures. Their schema is archived under `notation_system/schemas/legacy/`; the complete unittest suite retains them only as legacy regression inputs. They are not consumed by the general composer and are not active CWSR v1.2.1 instances.
+- `performance_scenarios/` — reusable performance-context scenario fixtures used by the scenario tests and authoring workflow.
 
 ## Legacy archive
 
