@@ -2044,3 +2044,27 @@ Removed the remaining fixed allow-list of scenario/mode names. An optional `Mode
 ### Follow-up: migrate the existing plain-text request to the human brief format
 
 Updated the existing `libai_jingyesi_kaishu.txt` request to the same optional-prose format rather than leaving a second incompatible key/value parser format in the active CLI path. Added optional `Score ID:` and `Score Version:` labels so request-specific identifiers remain in the text file. The mode is now free descriptive text and remains metadata only. The existing generation workflow continues to call the generic CLI; the poem-specific content and evidence constraints stay in the request file, not in composer code.
+
+
+## 2026-12-24 — Add missing WORK domain metadata to Kaishu concepts
+
+**Record type:** User-authorized taxonomy conformance repair and validation follow-up  
+**Branch:** `research/three-layer-agi`
+
+### User authorization
+
+The user explicitly approved adding the missing per-concept `domain: "WORK"` metadata to the 32 Kaishu stroke-type records identified by the taxonomy loader, rerunning CI, and saving this discussion. This authorization applies only to the feature branch; `master` remains untouched.
+
+### Applied repair
+
+Updated `layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json`. All 32 concept records now declare `domain: "WORK"`, matching their CWSR WORK IDs and the containing taxonomy partition. This is a metadata-only correction: concept IDs, names, definitions, symbols, evidence, statuses, and composition data were not changed. No validator or validation rule was weakened.
+
+**Commit:** `fa1bf280f352ccb4e5ba885e1b1bc7ec60aa729d`
+
+### Validation status
+
+The metadata repair has been committed. GitHub Actions reruns are the next validation step; their results must be recorded separately and must not be described as passing until the relevant workflow jobs complete successfully. Any subsequent failure should be investigated at its actual source rather than bypassed by relaxing conformance checks.
+
+### Scope boundary
+
+Only the Kaishu taxonomy partition was changed in this repair. The general composer/request-format work and the separately pending candidate-versus-verified stroke-sequence schema/validator work remain distinct. No merge to `master` is authorized by this entry.
