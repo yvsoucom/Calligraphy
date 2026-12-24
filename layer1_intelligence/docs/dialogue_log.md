@@ -1926,3 +1926,48 @@ The user explicitly approved proceeding with the composer, schema/validator and 
 ### Current status at the end of this audit
 
 This entry records authorization and the verified source-code/data findings. It does **not** claim that the implementation has been completed. The composer, schema, validator, CLI, README, test suite and request fixtures still require coordinated edits and actual test execution. No score or rendered artifact has been generated in this step. No commit/push of implementation changes is claimed here.
+
+
+## 2026-12-24 — CL pass repair and general-composer parameter boundary
+
+**Record type:** User authorization, taxonomy CI repair, and composer design clarification  
+**Branch:** `research/three-layer-agi`
+
+### User instruction
+
+The user approved fixing the CL/CI failure, pushing the correction to this branch, and rerunning the checks. The user additionally clarified that the CWSR composer must remain general: choices and parameters that vary between example works or authoring requests belong in the external request text file, not as example-specific constants embedded in the composer. The user asked whether the composer is too constrained and asked to save this discussion.
+
+### Applied CI repair
+
+The WORK Kaishu stroke-type partition is listed in `taxonomy/work/manifest.json` with role `script_specific_stroke_types`. The partition file lacked its matching top-level `role` field, causing the manifest-driven loader to raise `Concept partition identity mismatch`. Added the matching field to:
+
+- `layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json`
+
+No validation rule was weakened and no taxonomy concept, glyph, status, or evidence record was changed.
+
+### Composer generality audit finding
+
+The active `general_cwsr_composer.py` is reusable across arbitrary text and script inputs, but it still embeds a number of variable authoring choices in code:
+
+- It requires one of four hard-coded scenario names.
+- `_apply_scenario_profile` contains fixed RHYTHM/PERFORMANCE concept selections, event ordering, relative values, and descriptive notes for each scenario.
+- The text-request parser accepts only a fixed list of scalar headers and a few composition fields; it cannot yet express arbitrary per-request RHYTHM/PERFORMANCE annotations, events, relations, or other supported instance-level choices.
+- The scenario validation function hard-codes the concept/scope expectations associated with those templates.
+- The strict determinate-stroke-plan gate is a deliberate content-integrity constraint, not a generality defect: unresolved required stroke sequences must still reject generation; verified or explicitly usable candidate plans may be treated according to the separately approved evidence-status policy.
+
+These findings mean the composer is not wholly example-specific, but its authoring interface is more rigid than the intended general-purpose composer. It is not appropriate to solve this by adding more example branches or by silently choosing defaults.
+
+### Required direction for the next composer revision
+
+1. Keep the composer engine generic and reusable. Do not encode a particular poem, text, calligrapher, exemplar, page layout, rhythm arc, performance sequence, or other example-specific authoring choice as a special case.
+2. Put request-varying content in the external UTF-8 text request file. The request format should support text/work content, title/creator/language, script and style/exemplar intent, scenario or authoring mode where relevant, page/layout preferences, evidence constraints, and explicit WORK/RHYTHM/PERFORMANCE instance-level annotations/events/relations.
+3. Separate generic mechanics (parsing, hierarchy construction, knowledge retrieval, taxonomy/scope checks, provenance, validation, serialization) from author-supplied instance data.
+4. Treat scenario profiles as reusable optional templates/configuration data, not hidden composer behavior. A request may reference a named template or supply explicit annotations/events; request-specific values must remain outside Python source.
+5. Avoid forcing an explicit scenario when the request is a source transcription or when no rhythm/performance scenario is asserted. Missing optional authoring choices must not be fabricated. Ask for clarification only when a required choice cannot be safely inferred or represented.
+6. Preserve strict epistemic rules: do not invent stroke sequences or physical brush execution; preserve candidate/verified distinctions and review notes; reject genuinely unresolved required stroke plans.
+7. Add tests proving two substantially different text request files can drive the same public composer path without editing composer code, including different optional RHYTHM/PERFORMANCE content and a source-transcription request with no invented performance.
+8. Review the request grammar and public API together; avoid building a second independent authoring path for prose versus file input.
+
+### Current status
+
+The taxonomy role correction has been committed to this branch. This log records the user's composer design clarification and the code-audit findings. The broader composer refactor has not yet been implemented or tested; no claim is made that the composer has become fully data-driven. CI rerun is pending. `master` remains protected and must not be modified or merged without separate review and explicit approval.
