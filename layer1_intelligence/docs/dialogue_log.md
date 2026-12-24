@@ -2068,3 +2068,8 @@ The metadata repair has been committed. GitHub Actions reruns are the next valid
 ### Scope boundary
 
 Only the Kaishu taxonomy partition was changed in this repair. The general composer/request-format work and the separately pending candidate-versus-verified stroke-sequence schema/validator work remain distinct. No merge to `master` is authorized by this entry.
+
+
+### Follow-up validation attempt
+
+The push-triggered workflow run `51483532796` was initially cancelled before executing test steps (the only job ended during setup). The cancelled job was successfully re-queued through GitHub Actions; attempt 2 was still queued/pending at the time this note was saved. Therefore, no passing test result is claimed yet. Track the run at https://github.com/yvsoucom/Calligraphy/actions/runs/51483532796 and update this record when it completes.
