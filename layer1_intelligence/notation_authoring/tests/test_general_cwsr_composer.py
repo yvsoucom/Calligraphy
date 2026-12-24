@@ -157,22 +157,24 @@ class GeneralComposerTests(unittest.TestCase):
         self.assertEqual(request.style, "Mi Fu")
         self.assertEqual(request.text, "山重水复疑无路。")
 
-    def test_compose_allows_omitted_scenario_but_rejects_unknown_scenario(self):
-        request = AuthoringRequest(
-            text="字", stroke_plans=synthetic_stroke_plans("字")
-        )
-        score, report = compose_score(
-            request, knowledge_root=Path("/__general_composer_test_empty_knowledge__")
-        )
-        self.assertIsNone(report["scenario"])
-        self.assertEqual(score["metadata"]["script_profile"], "kaishu")
-        self.assertNotIn("rhythm", score["work"])
-        self.assertNotIn("performance", score["work"])
-        with self.assertRaisesRegex(ValueError, "Unsupported scenario"):
-            compose_score(
-                AuthoringRequest(text="字", scenario="invented_scenario"),
-                knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+    def test_compose_allows_omitted_or_user_defined_mode_without_templates(self):
+        for scenario in (None, "a user-defined ceremony and writing process"):
+            request = AuthoringRequest(
+                text="字", scenario=scenario,
+                stroke_plans=synthetic_stroke_plans("字"),
             )
+            score, report = compose_score(
+                request, knowledge_root=Path("/__general_composer_test_empty_knowledge__")
+            )
+            self.assertEqual(report["scenario"], scenario)
+            self.assertEqual(score["metadata"]["script_profile"], "kaishu")
+            self.assertNotIn("rhythm", score["work"])
+            self.assertNotIn("performance", score["work"])
+            if scenario:
+                self.assertEqual(
+                    score["work"]["information"]["attributes"]["authoring_scenario"],
+                    scenario,
+                )
 
     def test_scenario_label_does_not_invent_rhythm_or_performance(self):
         request = AuthoringRequest(
