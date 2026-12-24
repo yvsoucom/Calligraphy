@@ -4,32 +4,61 @@
   "title": "CES Calligraphy Realization Profile",
   "description": "Calligraphy-specific profile composed with CES Core. Preserves the CWSR work/page/line/character/stroke hierarchy while attaching Layer-3 realization intentions and derived execution data.",
   "allOf": [
-    { "$ref": "../ces-core.schema.json" },
+    {
+      "$ref": "../ces-core.schema.json#/$defs/coreContract"
+    },
     {
       "type": "object",
-      "required": ["calligraphy_profile", "realization_hierarchy"],
+      "required": [
+        "profile_id",
+        "profile_version",
+        "calligraphy_profile",
+        "realization_hierarchy"
+      ],
       "properties": {
-        "profile_id": { "const": "ces.profile.calligraphy" },
-        "profile_version": { "type": "string", "minLength": 1 },
+        "profile_id": {
+          "const": "ces.profile.calligraphy"
+        },
+        "profile_version": {
+          "type": "string",
+          "minLength": 1
+        },
         "calligraphy_profile": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["performer_profile", "material_profile"],
+          "required": [
+            "performer_profile",
+            "material_profile"
+          ],
           "properties": {
-            "performer_profile": { "$ref": "#/$defs/profileReference" },
-            "material_profile": { "$ref": "#/$defs/materialProfile" },
+            "performer_profile": {
+              "$ref": "#/$defs/profileReference"
+            },
+            "material_profile": {
+              "$ref": "#/$defs/materialProfile"
+            },
             "spatial_frame": {
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "coordinate_system": { "type": "string", "minLength": 1 },
-                "units": { "type": "string", "minLength": 1 },
-                "description": { "type": "string" }
+                "coordinate_system": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "units": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": {
+                  "type": "string"
+                }
               }
             }
           }
         },
-        "realization_hierarchy": { "$ref": "#/$defs/workRealization" }
+        "realization_hierarchy": {
+          "$ref": "#/$defs/workRealization"
+        }
       }
     }
   ],
@@ -37,123 +66,250 @@
     "profileReference": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["profile_id", "version", "selection_provenance"],
+      "required": [
+        "profile_id",
+        "version",
+        "selection_provenance"
+      ],
       "properties": {
-        "profile_id": { "type": "string", "minLength": 1 },
-        "version": { "type": "string", "minLength": 1 },
-        "selection_provenance": { "$ref": "../ces-core.schema.json#/$defs/provenance" }
+        "profile_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selection_provenance": {
+          "$ref": "../ces-core.schema.json#/$defs/provenance"
+        }
       }
     },
     "materialProfile": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["brush", "ink", "paper"],
+      "required": [
+        "brush",
+        "ink",
+        "paper"
+      ],
       "properties": {
-        "brush": { "$ref": "#/$defs/materialReference" },
-        "ink": { "$ref": "#/$defs/materialReference" },
-        "paper": { "$ref": "#/$defs/materialReference" }
+        "brush": {
+          "$ref": "#/$defs/materialReference"
+        },
+        "ink": {
+          "$ref": "#/$defs/materialReference"
+        },
+        "paper": {
+          "$ref": "#/$defs/materialReference"
+        }
       }
     },
     "materialReference": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["profile_id", "version", "selection_provenance"],
+      "required": [
+        "profile_id",
+        "version",
+        "selection_provenance"
+      ],
       "properties": {
-        "profile_id": { "type": "string", "minLength": 1 },
-        "version": { "type": "string", "minLength": 1 },
-        "selection_provenance": { "$ref": "../ces-core.schema.json#/$defs/provenance" }
+        "profile_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selection_provenance": {
+          "$ref": "../ces-core.schema.json#/$defs/provenance"
+        }
       }
     },
     "workRealization": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_node_ref", "pages"],
+      "required": [
+        "source_node_ref",
+        "pages"
+      ],
       "properties": {
-        "source_node_ref": { "type": "string", "minLength": 1 },
-        "layout_context": { "type": "object" },
+        "source_node_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "layout_context": {
+          "type": "object"
+        },
         "pages": {
           "type": "array",
-          "items": { "$ref": "#/$defs/pageRealization" }
+          "items": {
+            "$ref": "#/$defs/pageRealization"
+          }
         }
       }
     },
     "pageRealization": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_node_ref", "lines"],
+      "required": [
+        "source_node_ref",
+        "lines"
+      ],
       "properties": {
-        "source_node_ref": { "type": "string", "minLength": 1 },
-        "composition_context": { "type": "object" },
+        "source_node_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "composition_context": {
+          "type": "object"
+        },
         "lines": {
           "type": "array",
-          "items": { "$ref": "#/$defs/lineRealization" }
+          "items": {
+            "$ref": "#/$defs/lineRealization"
+          }
         }
       }
     },
     "lineRealization": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_node_ref", "characters"],
+      "required": [
+        "source_node_ref",
+        "characters"
+      ],
       "properties": {
-        "source_node_ref": { "type": "string", "minLength": 1 },
-        "flow_context": { "type": "object" },
+        "source_node_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "flow_context": {
+          "type": "object"
+        },
         "characters": {
           "type": "array",
-          "items": { "$ref": "#/$defs/characterRealization" }
+          "items": {
+            "$ref": "#/$defs/characterRealization"
+          }
         }
       }
     },
     "characterRealization": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_node_ref", "glyph", "strokes"],
+      "required": [
+        "source_node_ref",
+        "glyph",
+        "strokes"
+      ],
       "properties": {
-        "source_node_ref": { "type": "string", "minLength": 1 },
-        "glyph": { "type": "string", "minLength": 1 },
-        "composition_context": { "type": "object" },
+        "source_node_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        },
+        "composition_context": {
+          "type": "object"
+        },
         "strokes": {
           "type": "array",
-          "items": { "$ref": "#/$defs/strokeRealization" }
+          "items": {
+            "$ref": "#/$defs/strokeRealization"
+          }
         }
       }
     },
     "strokeRealization": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_node_ref", "sequence_index", "action"],
+      "required": [
+        "source_node_ref",
+        "sequence_index",
+        "action"
+      ],
       "properties": {
-        "source_node_ref": { "type": "string", "minLength": 1 },
-        "sequence_index": { "type": "integer", "minimum": 1 },
-        "action": { "$ref": "#/$defs/gestureAction" },
-        "trajectory_ref": { "type": "string" },
+        "source_node_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "action": {
+          "$ref": "#/$defs/gestureAction"
+        },
+        "trajectory_ref": {
+          "type": "string"
+        },
         "geometry_status": {
-          "enum": ["available", "candidate", "unresolved", "unsupported"]
+          "enum": [
+            "available",
+            "candidate",
+            "unresolved",
+            "unsupported"
+          ]
         }
       }
     },
     "gestureAction": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["semantic_action", "provenance"],
+      "required": [
+        "semantic_action",
+        "provenance"
+      ],
       "properties": {
-        "semantic_action": { "type": "string", "minLength": 1 },
+        "semantic_action": {
+          "type": "string",
+          "minLength": 1
+        },
         "phases": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["phase_id", "phase_type"],
+            "required": [
+              "phase_id",
+              "phase_type"
+            ],
             "properties": {
-              "phase_id": { "type": "string", "minLength": 1 },
-              "phase_type": { "type": "string", "minLength": 1 },
-              "rhythm_refs": { "type": "array", "items": { "type": "string" } },
-              "performance_refs": { "type": "array", "items": { "type": "string" } },
-              "notes": { "type": "string" }
+              "phase_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "phase_type": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rhythm_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "performance_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "notes": {
+                "type": "string"
+              }
             }
           }
         },
-        "provenance": { "$ref": "../ces-core.schema.json#/$defs/provenance" }
+        "provenance": {
+          "$ref": "../ces-core.schema.json#/$defs/provenance"
+        }
       }
     }
-  }
+  },
+  "unevaluatedProperties": false
 }
