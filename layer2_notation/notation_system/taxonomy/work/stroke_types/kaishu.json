@@ -3,6 +3,7 @@
   "format_version": "1.0.0",
   "taxonomy_system": "CWSR",
   "domain": "WORK",
+  "role": "script_specific_stroke_types",
   "script": "kaishu",
   "script_name": {
     "zh": "楷书",
