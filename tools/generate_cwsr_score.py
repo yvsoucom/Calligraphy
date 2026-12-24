@@ -11,9 +11,9 @@ import json
 from pathlib import Path
 
 from layer1_intelligence.notation_authoring.general_cwsr_composer import (
+    compose,
     compose_score,
     load_request,
-    load_text_request,
     save_score_instance,
 )
 
@@ -28,17 +28,19 @@ def main() -> int:
     parser.add_argument("--reject-proposed", action="store_true")
     args = parser.parse_args()
 
-    request = (
-        load_text_request(args.request)
-        if args.request.suffix.lower() == ".txt"
-        else load_request(args.request)
-    )
     allow_proposed = not args.reject_proposed
-    score, coverage = compose_score(
-        request,
-        allow_proposed=allow_proposed,
-        use_web_research=False,
-    )
+    if args.request.suffix.lower() == ".txt":
+        score, coverage = compose(
+            args.request.read_text(encoding="utf-8"),
+            allow_proposed=allow_proposed,
+            use_web_research=False,
+        )
+    else:
+        score, coverage = compose_score(
+            load_request(args.request),
+            allow_proposed=allow_proposed,
+            use_web_research=False,
+        )
     output = save_score_instance(
         score, args.output, allow_proposed=allow_proposed
     )
