@@ -2027,3 +2027,10 @@ The refactor does not weaken schema or semantic validation, does not invent stro
 ### Validation and repository status
 
 The code and test changes are prepared for a fresh CI run; no passing result is claimed until GitHub Actions completes. Work is confined to `research/three-layer-agi`; `master` remains untouched.
+
+
+### Follow-up: preserve optional work-specific intent in human prose
+
+The request parser also accepts optional multiline `Composition:`, `Rhythm:`, and `Performance:` sections. Their prose is preserved as explicitly requested intent in the work's information attributes and reported in request normalization. These sections are optional and may be omitted. They are not silently converted into taxonomy annotations or treated as historical evidence; canonical WORK/RHYTHM/PERFORMANCE content still requires explicit authoring or reviewed evidence.
+
+The Yan Family Temple Stele text request now demonstrates these optional sections while the minimal text-only request remains unchanged. The first CI run for the refactor stopped in the pre-existing taxonomy conformance stage on a WORK concept ID/domain mismatch (`cwsr.work.stroke.type.kaishu.wo_gou`); the full unittest suite was skipped. This taxonomy issue is being kept separate from the composer/request-format changes.
