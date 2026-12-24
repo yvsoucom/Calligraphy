@@ -1,0 +1,1113 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "korean_hangul_jamo_component_registry",
+  "language": "Korean",
+  "scripts_in_scope": [
+    "Hangul"
+  ],
+  "scripts_out_of_scope_or_separate": [
+    "Hanja"
+  ],
+  "status": "initial_modern_jamo_inventory_pending_korean_review",
+  "scope": "Modern Hangul conjoining jamo inventory for syllable-block composition. This is a foundational alphabetic-component inventory, not an exhaustive catalogue of historical/archaic jamo, calligraphic variants, or Hanja components.",
+  "identity_policy": {
+    "unit": "modern conjoining jamo identity with role classification",
+    "composition": "Modern syllable blocks are represented by one choseong, one jungseong and optionally one jongseong; precomposed syllable blocks are compositions, not additional primitive jamo identities.",
+    "positional_forms": "Initial, medial and final roles must remain explicit. Compatibility jamo and archaic jamo require separate mappings/records and must not be silently conflated.",
+    "hanja_policy": "Hanja components must use a separate registry and must not be mixed into the Hangul Jamo inventory.",
+    "calligraphy_policy": "Unicode identity does not establish handwritten glyph form, calligraphic stroke sequence, brush trajectory or style-specific realization."
+  },
+  "sources": [
+    {
+      "source_id": "UNICODE_CORE_18_6",
+      "title": "The Unicode Standard, Chapter 18, Section 18.6: Hangul",
+      "url": "https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-18/",
+      "authority": "Unicode Consortium",
+      "use": "Defines Hangul Jamo classes and modern syllable-block composition; specifies 19 leading, 21 vowel and 27 trailing jamo.",
+      "limitations": "Does not establish Korean calligraphic allographs, pedagogical stroke order, or every historical/archaic form."
+    }
+  ],
+  "components": [
+    {
+      "id": "KOR.HANGUL.CHOSEONG.01",
+      "glyph": "ᄀ",
+      "unicode_codepoint": "U+1100",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.02",
+      "glyph": "ᄁ",
+      "unicode_codepoint": "U+1101",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.03",
+      "glyph": "ᄂ",
+      "unicode_codepoint": "U+1102",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.04",
+      "glyph": "ᄃ",
+      "unicode_codepoint": "U+1103",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.05",
+      "glyph": "ᄄ",
+      "unicode_codepoint": "U+1104",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.06",
+      "glyph": "ᄅ",
+      "unicode_codepoint": "U+1105",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.07",
+      "glyph": "ᄆ",
+      "unicode_codepoint": "U+1106",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.08",
+      "glyph": "ᄇ",
+      "unicode_codepoint": "U+1107",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.09",
+      "glyph": "ᄈ",
+      "unicode_codepoint": "U+1108",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.10",
+      "glyph": "ᄉ",
+      "unicode_codepoint": "U+1109",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.11",
+      "glyph": "ᄊ",
+      "unicode_codepoint": "U+110A",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.12",
+      "glyph": "ᄋ",
+      "unicode_codepoint": "U+110B",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.13",
+      "glyph": "ᄌ",
+      "unicode_codepoint": "U+110C",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.14",
+      "glyph": "ᄍ",
+      "unicode_codepoint": "U+110D",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.15",
+      "glyph": "ᄎ",
+      "unicode_codepoint": "U+110E",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.16",
+      "glyph": "ᄏ",
+      "unicode_codepoint": "U+110F",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.17",
+      "glyph": "ᄐ",
+      "unicode_codepoint": "U+1110",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.18",
+      "glyph": "ᄑ",
+      "unicode_codepoint": "U+1111",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.CHOSEONG.19",
+      "glyph": "ᄒ",
+      "unicode_codepoint": "U+1112",
+      "jamo_class": "choseong",
+      "component_kind": "leading_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.01",
+      "glyph": "ᅡ",
+      "unicode_codepoint": "U+1161",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.02",
+      "glyph": "ᅢ",
+      "unicode_codepoint": "U+1162",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.03",
+      "glyph": "ᅣ",
+      "unicode_codepoint": "U+1163",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.04",
+      "glyph": "ᅤ",
+      "unicode_codepoint": "U+1164",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.05",
+      "glyph": "ᅥ",
+      "unicode_codepoint": "U+1165",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.06",
+      "glyph": "ᅦ",
+      "unicode_codepoint": "U+1166",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.07",
+      "glyph": "ᅧ",
+      "unicode_codepoint": "U+1167",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.08",
+      "glyph": "ᅨ",
+      "unicode_codepoint": "U+1168",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.09",
+      "glyph": "ᅩ",
+      "unicode_codepoint": "U+1169",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.10",
+      "glyph": "ᅪ",
+      "unicode_codepoint": "U+116A",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.11",
+      "glyph": "ᅫ",
+      "unicode_codepoint": "U+116B",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.12",
+      "glyph": "ᅬ",
+      "unicode_codepoint": "U+116C",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.13",
+      "glyph": "ᅭ",
+      "unicode_codepoint": "U+116D",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.14",
+      "glyph": "ᅮ",
+      "unicode_codepoint": "U+116E",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.15",
+      "glyph": "ᅯ",
+      "unicode_codepoint": "U+116F",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.16",
+      "glyph": "ᅰ",
+      "unicode_codepoint": "U+1170",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.17",
+      "glyph": "ᅱ",
+      "unicode_codepoint": "U+1171",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.18",
+      "glyph": "ᅲ",
+      "unicode_codepoint": "U+1172",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.19",
+      "glyph": "ᅳ",
+      "unicode_codepoint": "U+1173",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.20",
+      "glyph": "ᅴ",
+      "unicode_codepoint": "U+1174",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JUNGSEONG.21",
+      "glyph": "ᅵ",
+      "unicode_codepoint": "U+1175",
+      "jamo_class": "jungseong",
+      "component_kind": "vowel",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.01",
+      "glyph": "ᆨ",
+      "unicode_codepoint": "U+11A8",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.02",
+      "glyph": "ᆩ",
+      "unicode_codepoint": "U+11A9",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.03",
+      "glyph": "ᆪ",
+      "unicode_codepoint": "U+11AA",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.04",
+      "glyph": "ᆫ",
+      "unicode_codepoint": "U+11AB",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.05",
+      "glyph": "ᆬ",
+      "unicode_codepoint": "U+11AC",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.06",
+      "glyph": "ᆭ",
+      "unicode_codepoint": "U+11AD",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.07",
+      "glyph": "ᆮ",
+      "unicode_codepoint": "U+11AE",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.08",
+      "glyph": "ᆯ",
+      "unicode_codepoint": "U+11AF",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.09",
+      "glyph": "ᆰ",
+      "unicode_codepoint": "U+11B0",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.10",
+      "glyph": "ᆱ",
+      "unicode_codepoint": "U+11B1",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.11",
+      "glyph": "ᆲ",
+      "unicode_codepoint": "U+11B2",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.12",
+      "glyph": "ᆳ",
+      "unicode_codepoint": "U+11B3",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.13",
+      "glyph": "ᆴ",
+      "unicode_codepoint": "U+11B4",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.14",
+      "glyph": "ᆵ",
+      "unicode_codepoint": "U+11B5",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.15",
+      "glyph": "ᆶ",
+      "unicode_codepoint": "U+11B6",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.16",
+      "glyph": "ᆷ",
+      "unicode_codepoint": "U+11B7",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.17",
+      "glyph": "ᆸ",
+      "unicode_codepoint": "U+11B8",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.18",
+      "glyph": "ᆹ",
+      "unicode_codepoint": "U+11B9",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.19",
+      "glyph": "ᆺ",
+      "unicode_codepoint": "U+11BA",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.20",
+      "glyph": "ᆻ",
+      "unicode_codepoint": "U+11BB",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.21",
+      "glyph": "ᆼ",
+      "unicode_codepoint": "U+11BC",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.22",
+      "glyph": "ᆽ",
+      "unicode_codepoint": "U+11BD",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.23",
+      "glyph": "ᆾ",
+      "unicode_codepoint": "U+11BE",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.24",
+      "glyph": "ᆿ",
+      "unicode_codepoint": "U+11BF",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.25",
+      "glyph": "ᇀ",
+      "unicode_codepoint": "U+11C0",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.26",
+      "glyph": "ᇁ",
+      "unicode_codepoint": "U+11C1",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    },
+    {
+      "id": "KOR.HANGUL.JONGSEONG.27",
+      "glyph": "ᇂ",
+      "unicode_codepoint": "U+11C2",
+      "jamo_class": "jongseong",
+      "component_kind": "trailing_consonant",
+      "identity_type": "modern_conjoining_jamo",
+      "status": "unicode_inventory_candidate_pending_korean_orthographic_and_calligraphic_review",
+      "evidence": [
+        {
+          "source_id": "UNICODE_CORE_18_6",
+          "claim_scope": "Unicode identifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo; modern inventory counts are 19, 21 and 27 respectively."
+        }
+      ],
+      "notes": "A conjoining jamo identity and its positional role are recorded separately. Compound jamo are encoded units and must not automatically be decomposed into stroke or phonetic subparts. Glyph shape, handwriting allograph and stroke execution need Korean-specific evidence."
+    }
+  ],
+  "inventory_summary": {
+    "choseong": 19,
+    "jungseong": 21,
+    "jongseong": 27,
+    "total_role_records": 67,
+    "modern_precomposed_syllable_blocks": 11172,
+    "precomposed_syllables_are_not_extra_primitive_components": true,
+    "verified_calligraphic_allographs": 0
+  }
+}

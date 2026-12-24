@@ -65,35 +65,56 @@ The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Whe
 
 Li Bai-specific request files and score-generation experiments have been moved under `legacy/`. They are retained only for historical inspection and reproducibility. They are not canonical examples, trusted calligraphy references, or active composer inputs. The old poem-specific test has been moved outside the active test suite. Do not restore Li Bai-specific paths to CI or use these artifacts to establish stroke order, style, rhythm, or performance.
 
-## General-purpose CWSR v1.2.1 composer — implemented
+## General-purpose CWSR v1.2.1 composer
 
-The required authoring system is a reusable notation composer, analogous to a musician composing a score from an idea and musical knowledge. Its inputs include user text/work content, script, optional style/calligrapher/exemplar, composition preferences, optional rhythm/performance intentions, and source/evidence constraints.
+The composer is a reusable authoring engine, not a collection of work-specific templates. Its public natural-language entry point is `compose(text: str)`. A UTF-8 request file is read as text and passed to the same entry point as an in-memory brief.
 
-The general pipeline must parse the user's text, resolve script and style independently, retrieve applicable Layer-1 knowledge, compose the most detailed knowledge-supported WORK/RHYTHM/PERFORMANCE notation, preserve provenance and uncertainty, validate against the manifest-pinned CWSR v1.2.1 contract, and serialize the canonical Layer-2 instance.
+### Human request format
 
-The same engine must handle different texts, scripts and styles without editing its source code. If character or stroke knowledge is missing, it must report the gap or leave that level unresolved rather than inventing a sequence or physical execution. Layer 3 remains responsible for implementation-specific geometry and realization.
+The shortest valid request file is simply the work text:
 
-**Implemented entry point:** general_cwsr_composer.py is the reusable CWSR v1.2.1 authoring pipeline. It accepts arbitrary user text, a script profile, optional style/exemplar, composition preferences, and optional explicitly authored RHYTHM/PERFORMANCE objects. It preserves supplied line breaks and punctuation, creates work/page/line/character nodes, pins loaded taxonomy versions, validates the result against both the JSON Schema and semantic contract, and writes canonical JSON plus an optional knowledge-coverage report.
+```text
+一
+二
+三
+```
+
+The composer applies the documented generic default script (Kaishu). No scenario is required. It does not invent RHYTHM or PERFORMANCE annotations.
+
+When a work needs additional direction, add a short prose brief followed by `---TEXT---` and the work text. Optional labelled details include `Title:`, `Creator:`, `Language:`, `Script:`, `Style:`, `Exemplar:`, `Mode:`, `Score ID:`, and `Score Version:`. Optional multiline sections include `Authoring intent:`, `Composition:`, `Rhythm:`, `Performance:`, and `Evidence limits:`. Omit every field that is not relevant. For example:
+
+```text
+Please prepare a source-transcription study. The line break is editorial,
+not a claim about the source object's physical layout.
+Title: Yan Family Temple Stele — opening excerpt
+Creator: Yan Zhenqing (traditional attribution; transmission caveats apply)
+Script: Kaishu
+Evidence limits: Do not infer historical brush events, rhythm, pressure,
+speed, trajectory, or calligrapher-specific stroke order from text alone.
+---TEXT---
+唐故通議大夫行薛王友柱國贈秘書少監國子祭酒
+太子少保顏君廟碑銘并序
+```
+
+The free prose is retained as authoring intent. Explicit script names may be inferred from the brief; if omitted, Kaishu is used and reported as a default. Scenario/mode is optional metadata only: it never triggers a hidden artistic template. Optional `Composition:`, `Rhythm:`, and `Performance:` sections accept ordinary human prose and are preserved as requested intent in the score. They are not misrepresented as canonical taxonomy annotations or verified historical facts; conversion into WORK/RHYTHM/PERFORMANCE notation requires explicit authoring or reviewed evidence.
+
+### Command line
 
 Run from the repository root:
 
-    PYTHONPATH=. python -m layer1_intelligence.notation_authoring.general_cwsr_composer --request request.json --output score.json --coverage-report coverage.json
+```bash
+PYTHONPATH=. python -m layer1_intelligence.notation_authoring.general_cwsr_composer \
+  --request layer1_intelligence/notation_authoring/requests/minimal_text_only.txt \
+  --output score.json
+```
 
-The request JSON uses AuthoringRequest fields. For example:
+The legacy structured JSON request loader remains available for compatibility, but new human-authored requests should use plain UTF-8 text. The parser records whether the script was explicit, inferred from the brief, or defaulted. Missing optional fields remain omitted rather than being populated with invented values.
 
-    {
-      "text": "春眠不觉晓，\n处处闻啼鸟。",
-      "script_profile": "kaishu",
-      "style": "颜体",
-      "exemplar": "颜真卿《多宝塔碑》",
-      "language": "zh-Hans",
-      "composition": {"orientation": "vertical", "density": "open"}
-    }
+### Evidence and validation
 
-Knowledge retrieval is conservative: the selected script's institutional reference-catalog entries and matching style/exemplar references are reported as contextual evidence; matching character records are reported as review candidates, not automatically treated as verified facts. The first implementation deliberately emits character-level scores and does not synthesize stroke sequences or geometry from ambiguous records. A human-reviewed knowledge resolver is still required before stroke plans can be emitted. Script and style are separate inputs; style/exemplar intent is preserved in work information attributes. RHYTHM/PERFORMANCE can be supplied as explicit canonical v1.2.1 objects and are not inferred from text. Example-specific requests are not part of the general composer's regression contract.
+The composer pins the loaded WORK/RHYTHM/PERFORMANCE taxonomy versions, preserves provenance and uncertainty, builds the whole-work/page/line/character/optional-stroke hierarchy, and validates the score against the JSON Schema and semantic contract. Knowledge candidates are not automatically promoted to verified facts. A genuinely unresolved required stroke sequence must not be fabricated or silently omitted. Candidate/verified sequence status remains subject to the explicit review policy and schema/validator support.
 
-General composer tests are in layer1_intelligence/notation_authoring/tests/test_general_cwsr_composer.py. Superseded authoring utilities are preserved under [legacy/](legacy/README.md), outside the active authoring path. See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for design, boundaries and remaining work.
-
+General composer tests are in `layer1_intelligence/notation_authoring/tests/test_general_cwsr_composer.py`. Superseded utilities remain under [legacy/](legacy/README.md). See [the general-purpose authoring architecture decision](../docs/research_decisions/2026-12-22-general-purpose-cwsr-authoring-composer-design.md) for the broader architecture.
 
 ## Request-driven authoring
 

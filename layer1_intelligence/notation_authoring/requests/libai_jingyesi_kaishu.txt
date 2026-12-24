@@ -1,0 +1,19 @@
+# General-composer request: the poem is ordinary input, not a special composer mode.
+
+Title: 静夜思
+Creator: Lican Huang
+Language: zh-Hans
+Script: Kaishu
+Mode: source transcription
+Style: Standard Kaishu glyph baseline; not a historical calligrapher-specific execution model.
+Score ID: cwsr-libai-jingyesi-kaishu-v1-2-1
+Score Version: 1.2.1-draft
+Authoring intent:
+Generate a general-composer Layer-2 CWSR notation instance from the supplied four-line poem text. Use exact local standard stroke-feature sequences first and licensed source-ordered glyph geometry only for unresolved Kaishu characters.
+Evidence limits:
+Keep CWSR v1.2.1 unchanged. Prefer exact GF 0023-2020 source-backed primary-feature sequences. For unresolved Kaishu glyphs, use the recorded Hanzi Writer Data 2.0.1 vector stroke paths as source-ordered geometry only. Do not infer stroke-name subtypes, brush execution, historical style, or Li Bai-specific calligraphy. Preserve provenance and limitations at character/stroke level. Reproducibility: retain exact upstream glyph record URLs and blob identifiers in the Layer-2 instance. Use the generic composer and preserve source-ordered geometry only where exact primary-feature rows are absent.
+---TEXT---
+床前明月光
+疑是地上霜
+举头望明月
+低头思故乡

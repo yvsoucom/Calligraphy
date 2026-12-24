@@ -791,3 +791,1356 @@ The full repository unittest run still fails on pre-existing unrelated tests: 20
 - Coverage file: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`.
 - All changes are on `research/three-layer-agi`; `master` remains untouched.
 - CWSR v1.2.1 schema and semantic contract remain unchanged.
+
+
+## 2026-12-24 — Regenerate the Li Bai poem score from a plain-text request
+
+**Record type:** Input-format migration and reproducible score regeneration workflow  
+**Branch:** `research/three-layer-agi`
+
+### User request
+After merging the research branch into `master`, the user asked to regenerate the Li Bai 《静夜思》 score instance from a text file, save this discussion, and continue all work on the research branch.
+
+### Decisions
+1. Use the existing generic CWSR v1.2.1 composer. 《静夜思》 is ordinary input text, not a special composer mode, scenario builder, or source of calligraphic stroke-order evidence.
+2. Make a human-readable UTF-8 `.txt` authoring request the active workflow input. The request contains explicit metadata (`script_profile=kaishu`, `scenario=source_transcription`, title, creator, score identity, style description, authoring intent and evidence constraints) followed by the poem's four editorial lines:
+   - 床前明月光
+   - 疑是地上霜
+   - 举头望明月
+   - 低头思故乡
+3. Extend the generic `tools/generate_cwsr_score.py` CLI to dispatch `.txt` inputs to the existing strict `load_text_request()` parser and retain JSON request compatibility through `load_request()`.
+4. Update the dedicated generation workflow to trigger from and consume the text request. The workflow continues to run the focused geometry-fallback tests, general-composer tests, and CWSR schema/semantic validation before regenerating the score and coverage report.
+5. Keep the output paths and stable score identity:
+   - `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`
+   - `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`
+   - Score ID: `cwsr-libai-jingyesi-kaishu-v1-2-1`
+6. Preserve CWSR schema v1.2.1 unchanged. Keep source provenance, confidence and limitations. Exact GF 0023-2020 primary-feature sequences remain preferred; licensed Hanzi Writer Data 2.0.1 is used only as source-ordered vector geometry where applicable. Do not infer stroke subtypes, calligrapher-specific brush execution, or historical style from the poem text.
+7. The prior JSON request is retained as a compatibility/reference artifact for now; the new workflow's active input is the plain-text request.
+
+### Implementation changes
+- Updated `tools/generate_cwsr_score.py` so the generic CLI selects the existing text-request parser for `.txt` files.
+- Updated `.github/workflows/generate-libai-score.yml` so the workflow watches and passes the plain-text request path.
+- Added the canonical plain-text request at `layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt`.
+- The generated JSON and coverage report are expected to be committed by the workflow only after generation and validation succeed.
+
+### Validation boundary
+The source request, CLI and workflow changes are on `research/three-layer-agi`. The text-triggered GitHub Actions run must complete before claiming that the regenerated score is valid or CI passes. Compare the resulting score and coverage with the previous v1.2.1 instance, especially the 20 character occurrences, 153 stroke instances, the 14/17/11 geometry-fallback sequences for 疑/霜/望, and the distinction between sourced geometry and unsupplied brush-performance details. Do not silently accept changed counts or altered evidence status.
+  
+`master` is not modified by this follow-up work; all changes remain on `research/three-layer-agi`.
+
+
+### Regeneration result and verification
+The text-request workflow completed successfully on 2026-12-24:
+- Dedicated generation workflow run #5: [success](https://github.com/yvsoucom/Calligraphy/actions/runs/51401629669).
+- Repository CI run #1779: [success](https://github.com/yvsoucom/Calligraphy/actions/runs/51401629573), including CWSR v1.2.1 schema/semantic conformance and the complete unittest suite.
+- The generated score is byte-for-byte identical to the previously validated v1.2.1 instance: score blob SHA `9a24e23c89987f90f1e3d8fa1cb58298860db466`. The coverage report is also byte-for-byte identical: blob SHA `ed60dfd78f61ed9e0ba61eb41b4a0a3e14cd936e`.
+- Verified score ID `cwsr-libai-jingyesi-kaishu-v1-2-1`, schema `cwsr.calligraphy_score` v`1.2.1`, 20 character occurrences, 20 complete stroke plans and 153 stroke instances.
+- The 17 distinct glyphs retain the existing evidence split: 14 use local GF 0023-2020 primary-feature sequences; 疑、霜、望 use the licensed Hanzi Writer geometry fallback with 14, 17 and 11 source-ordered strokes respectively. Their geometry remains explicitly distinguished from stroke-name subtype and calligrapher-specific brush execution.
+- The text-based regeneration therefore reproduces the validated prior instance without changing its data, provenance, coverage, schema, or score identity.
+
+All work remains on `research/three-layer-agi`; `master` was not modified by this regeneration.
+
+
+### 2026-12-24 — Coverage sidecar and taxonomy-based stroke type identity
+
+**Record type:** Score-model clarification and authoring policy  
+**Branch:** `research/three-layer-agi`
+
+#### User questions
+The user asked why score generation produces a separate coverage report, whether stroke types should be taxonomy IDs, and whether a composition/compound stroke should use its compound type.
+
+#### Decisions and clarifications
+
+1. **Coverage is a generation/evidence audit sidecar, not score content.**
+   - The CWSR score remains the authoritative Layer-2 notation instance.
+   - The coverage report summarizes generation completeness and evidence coverage: character/glyph coverage, resolved versus unresolved plans, source routes/fallbacks, and counts.
+   - It must not duplicate or replace the score's actual stroke, rhythm, performance, provenance, or uncertainty records.
+   - Keep it separate because it is useful for QA, reproducibility, and detecting gaps, but is not itself part of the authored poem score. A consumer that only needs the score need not load the coverage report.
+
+2. **Stroke type is referenced by a taxonomy concept ID.**
+   - The score's `stroke_type_concept_id` must point to a canonical Layer-1/CWSR WORK taxonomy concept ID, not a free-text label or an ad-hoc name.
+   - Use the most specific concept that the evidence and adopted taxonomy legitimately support.
+   - Keep source terminology/codes (for example, GF 0023-2020 primary-feature codes) as separate evidence attributes with source references. A source label is not automatically interchangeable with a CWSR taxonomy concept.
+   - The current taxonomy file `layer2_notation/notation_system/taxonomy/work/stroke_forms.json` contains proposed IDs; its concept status and evidence status must be respected. An ID reference does not turn a proposed concept into a verified universal classification.
+
+3. **Recognized compound/composition stroke uses the compound-stroke concept.**
+   - When the complete stroke is conventionally identified and supported as a compound stroke, assign the whole stroke the taxonomy ID `cwsr.work.stroke.family.compound`.
+   - Represent its internal ordered parts/segments separately using the compound-stroke structure concept `cwsr.work.stroke.segment_sequence` and a structured segment sequence, with constituent segment types where they are known.
+   - Do not classify the whole compound stroke merely as one of its constituent families (for example, turning or hook) simply because it contains that feature.
+   - Conversely, a curved, bent, or multi-segment-looking geometry alone does not prove that the stroke is a conventionally recognized compound stroke. Require applicable script/form/exemplar evidence or a clearly marked project-defined classification.
+   - If only a broad primary feature is sourced (such as GF 0023-2020's 折), retain that source fact and its provenance; do not infer a more specific compound subtype. Leave the full subtype unresolved until supported.
+
+4. **Keep three representations distinct.**
+   - Taxonomy identity: the concept ID for the stroke as a whole.
+   - Internal composition: ordered constituent segments and their relations.
+   - Geometry/performance: visible path geometry belongs to WORK; actual brush execution belongs to PERFORMANCE. Neither geometry nor performance should be inferred merely from a taxonomy label.
+
+#### Current implementation status
+This entry records the design decision only. The existing v1.2.1 score has not been migrated or regenerated by this discussion entry. In particular, the current broad family IDs and primary-feature mappings must be audited against the canonical taxonomy before changing score data. Any migration should update the generic composer, schema/semantic validation and tests together, and should preserve the distinction between source-supported features and unresolved subtypes.
+
+All discussion and any follow-up implementation remain on `research/three-layer-agi`; do not modify `master` without a separate explicit request.
+
+
+### 2026-12-24 — Establishing a dedicated Kaishu stroke-type taxonomy
+
+**Record type:** Taxonomy architecture discussion and proposed next step  
+**Branch:** `research/three-layer-agi`
+
+#### User question
+Before modifying score instances or the composer, should the project first create Kaishu stroke-type taxonomies under `layer2_notation/notation_system/taxonomy/work/`? The user asked to see the reasoning and save this discussion.
+
+#### Repository inspection
+The WORK taxonomy already has:
+- Shared stroke concepts in `taxonomy/work/stroke_forms.json`, including broad families such as dot, horizontal, vertical, left-falling, right-falling, rising, turning, hook and compound, plus the compound segment-sequence concept.
+- A script-profile directory containing `script_profiles/kaishu.json` and the other four script profiles.
+- The current `kaishu.json` describes broad Kaishu tendencies and a small set of qualitative realization patterns. It is not yet a complete, normalized Kaishu stroke-type catalogue with canonical CWSR concept IDs.
+
+#### Proposed architecture
+
+1. **Keep shared concepts and script-specific types separate.**
+   - `stroke_forms.json` remains the shared cross-script concept layer: broad stroke families and generic structural concepts.
+   - Kaishu-specific named forms and subtypes should be defined in a dedicated script-specific stroke-type taxonomy, rather than overloading shared family definitions or treating all script forms as identical.
+   - The existing `script_profiles/kaishu.json` remains the qualitative Kaishu profile (overall tendencies, connections, broad realization guidance and cautions).
+
+2. **Preferred file location:**
+   - Proposed new file: `layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json`.
+   - Register it in `taxonomy/work/manifest.json`.
+   - This makes the distinction explicit: `script_profiles/` describes a script profile; `stroke_types/` enumerates canonical stroke-type concepts for that script.
+   - Do not create duplicate Kaishu type lists inside both files. The profile may reference the catalogue.
+
+3. **Canonical IDs and hierarchy.**
+   - Every Kaishu stroke type receives a stable canonical CWSR taxonomy ID, with a namespace such as `cwsr.work.stroke.type.kaishu.<type>` (final naming convention to be checked for consistency before implementation).
+   - Each type should link to its broader shared family concept, e.g. a Kaishu horizontal subtype points to `cwsr.work.stroke.family.horizontal`.
+   - IDs, not display labels, are used by Layer-2 score instances. Chinese/English names are labels and may be revised without changing identity.
+   - Records should include at least: ID, script scope, name, definition, broader concept/family ID, type kind (atomic or compound), evidence status, source references/provenance, and review status. Add variant/exemplar scope where needed.
+
+4. **Atomic and compound stroke types.**
+   - Catalogue a conventional compound stroke as a distinct whole-stroke type when its identity is supported by Kaishu conventions or a named exemplar.
+   - The whole stroke references its compound type ID; its ordered internal segments are represented separately using the compound segment-sequence structure and known constituent types.
+   - Do not label a stroke compound solely because its geometry bends or contains multiple visible directional segments.
+   - Keep uncertain or unsupported subtypes explicitly unresolved; do not fill gaps by guesswork.
+
+5. **Evidence and scope.**
+   - Distinguish source-supported standard-form stroke features from calligrapher-specific Kaishu realization.
+   - GF 0023-2020 may support standardized Mainland Chinese character forms and primary stroke features within its scope, but does not by itself establish a named calligrapher's Kaishu subtype, brush execution or historical style.
+   - Use source/exemplar-specific evidence for calligraphic variants. Record script, character form, period/tradition and named exemplar applicability.
+   - A proposed taxonomy concept remains proposed until its evidence and review requirements are satisfied.
+
+6. **Implementation order.**
+   - First design and populate the Kaishu stroke-type catalogue and register it in the manifest.
+   - Add validation for unique IDs, valid broader-family references, valid compound segment references, script scope and evidence metadata.
+   - Only after the catalogue is stable, migrate the Li Bai score's stroke type fields to taxonomy IDs and update the generic composer/schema/tests.
+   - Keep the coverage report as a separate QA/evidence sidecar; it is not the score's stroke taxonomy.
+
+#### Decision status
+This is an agreed architectural direction/proposal for the next implementation step. No taxonomy file, manifest, score, composer or schema was modified by this discussion entry. The existing `script_profiles/kaishu.json` is retained; do not create a duplicate catalogue there. All follow-up work remains on `research/three-layer-agi`; `master` is not to be modified without a separate explicit request.
+
+
+### 2026-12-24 — Create the Kaishu stroke-type catalogue with symbol fields
+
+**Record type:** Initial taxonomy implementation and notation-symbol policy  
+**Branch:** `research/three-layer-agi`
+
+#### User confirmation and added requirement
+The user confirmed the proposed first step: create the dedicated Kaishu stroke-type taxonomy under `layer2_notation/notation_system/taxonomy/work/`. The user added that the taxonomy records must also include a `symbol` field, and asked to save this discussion.
+
+#### Decisions
+1. Create `stroke_types/kaishu.json` as the canonical, script-specific WORK stroke-type catalogue. Keep `stroke_forms.json` as the shared cross-script family/structure layer and `script_profiles/kaishu.json` as the qualitative script profile.
+2. Use stable IDs in the namespace `cwsr.work.stroke.type.kaishu.<type>`. Each type points to its broader shared family concept. Names and symbols are descriptive/notation fields, not identities.
+3. Every type record contains a `symbol` field. The value is either a structured symbol object or `null` where no stable reviewed symbol is assigned. This follows the existing manifest governance rule that a concept owns its optional symbol; no standalone symbol registry is introduced.
+4. The symbol object records `glyph`, `scheme`, `codepoint`, `status` and `note`. Initial Unicode CJK Stroke glyphs are marked `PROVISIONAL` and described only as abstract mnemonics—not exact calligraphic contours, stroke-order codes or brush-performance instructions.
+5. The initial catalogue is explicitly non-exhaustive and all entries remain `PROPOSED`. The initial set includes eight atomic forms (点、横、竖、撇、捺、提、折、钩) and six conventional compound forms (横折、横钩、竖钩、撇折、横折钩、竖弯钩).
+6. Compound forms receive their own whole-stroke IDs. Their ordered internal segments are separately recorded using `cwsr.work.stroke.segment_sequence`; this segment sequence is not the ordering of separate character strokes. The proposed decompositions require source/exemplar review.
+7. Evidence references are contextual and scope-limited. No entry is promoted to SOURCE_SUPPORTED, EXPERT_REVIEWED or VALIDATED by this initial implementation. Geometry does not establish brush execution, and a bent path alone does not establish conventional compound identity.
+
+#### Files changed
+- Added `layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json` with 14 proposed Kaishu stroke-type concepts and a `symbol` field on every record.
+- Registered the catalogue in `taxonomy/work/manifest.json` and updated the aggregate concept count.
+- Added a catalogue reference to `taxonomy/work/script_profiles/kaishu.json`; the qualitative profile does not duplicate the type list.
+
+#### Validation boundary and next step
+This is the initial taxonomy structure, not a completed or authoritative exhaustive Kaishu taxonomy. Before migrating Layer-2 score instances, add automated validation for unique IDs, broader-family references, compound segment references, symbol-object shape/codepoints, script scope and evidence metadata. Then review each type and segment pattern against applicable standards and named Kaishu exemplars. Only after that should the generic composer, score schema/semantic validator and tests be migrated to canonical IDs. The coverage report remains a separate QA/evidence sidecar.
+
+All changes are confined to `research/three-layer-agi`; `master` is untouched.
+
+
+### 2026-12-24 — Correct the Kaishu catalogue to the 32-name reference inventory
+
+**Record type:** Taxonomy inventory correction and symbol-field preservation  
+**Branch:** `research/three-layer-agi`
+
+#### User correction
+The user specified that the Kaishu taxonomy must expose exactly `stroke_type_count: 32` and the following `feature_names_present` inventory:
+1. 卧钩
+2. 弯钩
+3. 捺
+4. 提
+5. 撇
+6. 撇折
+7. 撇点
+8. 斜钩
+9. 横
+10. 横折
+11. 横折弯
+12. 横折弯钩
+13. 横折折
+14. 横折折折
+15. 横折折折钩
+16. 横折折撇
+17. 横折提
+18. 横折钩
+19. 横撇
+20. 横撇弯钩
+21. 横斜钩
+22. 横钩
+23. 点
+24. 竖
+25. 竖弯
+26. 竖弯钩
+27. 竖折
+28. 竖折折
+29. 竖折折钩
+30. 竖折撇
+31. 竖提
+32. 竖钩
+
+#### Findings
+The repository already contained an earlier 32-entry Kaishu reference catalogue at `layer2_notation/notation_system/taxonomy/kaishu_stroke_type_registry_v1.1.json`. Its 32 names match the user's inventory exactly, although the record order differs. The earlier 14-entry file was therefore an incomplete starter list and must not define the expected inventory.
+
+#### Decisions
+1. The canonical script-specific catalogue now contains exactly these 32 named entries, in the user's requested order. The count is 32 unique Chinese feature names.
+2. All 32 entries retain a `symbol` object. The glyphs are carried forward from the prior reference catalogue as provisional display/mnemonic symbols; they are not treated as stable concept IDs, exact calligraphic contours or brush-performance instructions. Codepoint/font rendering and name-to-glyph correspondence still require review.
+3. The six foundational types 点、横、竖、撇、捺、提 link to the corresponding shared CWSR stroke-family concepts. The remaining 26 named forms are classified as compound types under the shared compound family.
+4. For the 26 compound types, the catalogue records the shared `cwsr.work.stroke.segment_sequence` structure but leaves exact ordered constituent segmentation unresolved pending applicable-standard or exemplar review. The taxonomy does not guess constituent segment IDs from names alone.
+5. The canonical CWSR IDs use `cwsr.work.stroke.type.kaishu.<slug>`; legacy IDs are retained only as evidence metadata for traceability, not as runtime aliases.
+6. The count and names describe a practical modern Kaishu stroke-name reference inventory, not an exhaustive catalogue of all historical, school-specific or calligrapher-specific brush forms.
+7. GF 0023-2020's five primary-feature codes remain distinct from these 32 detailed names. The official standard supports primary-feature coding within its scope; it does not automatically validate every subordinate stroke name, compound segmentation or calligraphic realization.
+
+#### Files updated
+- Replaced the 14-entry contents of `taxonomy/work/stroke_types/kaishu.json` with the 32-entry catalogue.
+- Updated the manifest catalogue count and aggregate concept count.
+- Kept the qualitative `script_profiles/kaishu.json` link to the dedicated catalogue; it does not duplicate the inventory.
+- Appended this correction and the exact expected inventory to the dialogue log.
+
+#### Verification boundary
+The file must report 32 unique concepts, 32 symbol fields and a `feature_names_present` list equal to the user's exact 32-name inventory. All entries remain `PROPOSED`; this inventory correction is not expert validation. The Li Bai score, composer and score schema are not migrated by this change. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+### 2026-12-24 — Component identities belong in the Layer-2 notation system
+
+**Record type:** Layer-2 taxonomy architecture decision and component-inventory discussion  
+**Branch:** `research/three-layer-agi`
+
+#### User question and proposed inventory
+The user asked whether character component parts should also be represented in the Layer-2 notation system, and supplied a proposed inventory of 100 component names/labels. The inventory includes standalone-looking forms (for example 人、口、木、水), positional forms (for example 亻、氵、扌、讠、钅、衤), and labels explicitly marked as component identities (for example “丨 component identity”, “石 component identity”, “龍 component identity”). It also mixes Simplified and Traditional forms.
+
+#### Decision
+**Yes. Reusable component identities and their classification belong in the Layer-2 WORK notation system.** They are part of the vocabulary used to describe the visible organization of character forms. They should not be confined to individual character score instances or embedded in Layer-3 rendering code.
+
+#### Architectural separation
+
+1. **Layer 2 — notation system / taxonomy**
+   - Defines reusable component concepts and stable canonical component IDs.
+   - Records canonical names, display forms/glyphs, aliases, script and orthographic scope, component family/type, and evidence/provenance.
+   - Models relationships such as broader/narrower concepts, parent/subcomponent relations, positional allographs, historical allographs, and Simplified–Traditional form mappings where supported.
+   - Distinguishes a component identity from a particular visible glyph or positional form. For example, a shared identity may have a form used on the left side of a character; the relationship must be explicit rather than inferred from visual similarity.
+   - Keeps radical/indexing role, semantic function and phonetic function as separately sourced annotations. These roles are not interchangeable with graphic component identity.
+
+2. **Layer 2 — notation instances / character scores**
+   - Records which component identities and forms occur in a specific character occurrence.
+   - Stores the actual decomposition hierarchy, parent-child relations, spatial/structural roles, ordering constraints, and source/exemplar references for that occurrence.
+   - Allows alternative or uncertain decompositions to coexist with confidence and review status. A proposed taxonomy entry does not prove that a particular character contains that component.
+   - Preserves the distinction between component order and stroke order.
+
+3. **Layer 3 — implementation**
+   - Uses the Layer-2 decomposition as input when deriving or realizing geometry, trajectories, layout and rendered output.
+   - May resolve coordinates and implementation-specific details, but must not become the authoritative store of component identity or orthographic taxonomy.
+
+#### Interpretation of the supplied 100 labels
+- Treat the list as a **candidate inventory**, not as 100 already validated canonical concepts.
+- Do not assume every listed string denotes a distinct component identity. Some entries may be positional forms/allographs, alternate orthographic forms, aliases, subcomponents, or labels for a visual identity that is not itself a standalone character.
+- Preserve distinctions between identity and form. For example, 人 and 亻, 水 and 氵, 心 and 忄, 手 and 扌, 火 and 灬, 言 and 讠, 金 and 钅, 衣 and 衤, and 馬/马 or 魚/鱼 require explicit relationship types and script/form scope; do not collapse them into unrelated entries or silently treat them as identical glyphs.
+- Entries marked “component identity” should be stored as identity labels/records where justified, not blindly interpreted as literal glyph strings or as ordinary standalone characters.
+- Simplified and Traditional forms may be linked where a reliable source establishes the mapping, but mappings must be explicit and scope-aware. A Traditional form is not automatic evidence for the exact structure or stroke sequence of its Simplified counterpart.
+- Static images may support visual-form and decomposition hypotheses, but cannot establish temporal stroke order.
+
+#### Relationship to the existing taxonomy
+The current `layer2_notation/notation_system/taxonomy/work/components.json` defines general component concepts and relations (such as component unit, subcomponent, positional allograph, historical allograph, semantic/phonetic roles, radical-indexing role, position and order). It is a **conceptual schema layer**, not yet a complete catalogue of the individual reusable component identities in the supplied inventory. The next taxonomy design should extend this cleanly—likely with a dedicated component-identity catalogue or catalogues—rather than adding 100 raw names as untyped concepts to the existing generic file.
+
+#### Recommended implementation sequence
+1. Audit the 100 labels and normalize them into candidate identity records, preserving the user's supplied labels and order as source metadata.
+2. Classify each candidate as identity, glyph/form, positional allograph, alias, subcomponent, or unresolved candidate; record Simplified/Traditional and script scope explicitly.
+3. Assign stable canonical CWSR IDs only after identity boundaries and relationships are clear. Keep glyphs/display symbols separate from IDs.
+4. Attach applicable evidence and provenance at the level of the claim being made; keep unsupported or ambiguous candidates proposed/unresolved.
+5. Register the resulting catalogue in the WORK taxonomy manifest and add validation for unique IDs, valid relations, form mappings, scope and evidence metadata.
+6. Only then use those IDs in Layer-2 character instances and update composer/schema/tests as a coordinated migration. Do not infer component decomposition or stroke order from the inventory alone.
+
+#### Scope and status
+This entry records the agreed architectural direction and interpretation of the supplied inventory. It does not create or validate the 100 component records, modify `components.json`, migrate character scores, or change the composer/schema. All follow-up work remains on `research/three-layer-agi`; `master` remains untouched unless separately requested.
+
+
+### 2026-12-24 — Component identity is cross-script; written forms are script-specific
+
+**Record type:** Component taxonomy scope clarification and cross-script architecture decision  
+**Branch:** `research/three-layer-agi`
+
+#### User question
+The user asked whether the supplied 100 component candidates are specific to Kaishu, noting that different scripts write the same component differently, and asked to save the discussion.
+
+#### Repository inspection
+The current WORK taxonomy has a shared `components.json` conceptual layer with general concepts for component units, subcomponents, positional allographs, historical allographs, semantic/phonetic roles, radical-indexing roles, position, order and reduction/transformation.
+
+The five script profiles are separate:
+- `script_profiles/kaishu.json`
+- `script_profiles/xingshu.json`
+- `script_profiles/caoshu.json`
+- `script_profiles/lishu.json`
+- `script_profiles/zhuanshu.json`
+
+These profiles describe different script tendencies and realization behavior. For example, the profiles distinguish Kaishu's articulated stroke units, Xingshu's possible connections and abbreviations, Caoshu's conventional transformations, Lishu's characteristic horizontal treatments, and Zhuanshu's rounded or curved paths. They do not imply that each script has an entirely unrelated inventory of component identities.
+
+#### Decision
+**The supplied 100-item list is not a Kaishu-only inventory. It should be treated as a cross-script candidate inventory.** Component identity is generally a reusable structural/orthographic concept, while the visible realization of that component is script-, period-, tradition-, position- and exemplar-dependent.
+
+A component can therefore have multiple written forms. The taxonomy must not equate a component identity with one fixed glyph.
+
+#### Three distinct data levels
+
+1. **Shared component identity (Layer-2 WORK notation system)**
+   - Assign a stable canonical identity where the orthographic/structural relationship is supported.
+   - This identity is shared across script profiles when the component is genuinely the same component.
+   - Record its scope and evidence; do not assume every visually similar shape across scripts or periods has the same identity.
+
+2. **Script-/period-/position-specific component form (Layer-2 WORK notation system)**
+   - Record one or more realizations linked to the shared identity.
+   - Each form can carry script, period/tradition, positional context, orthographic system, exemplar/source, glyph/image reference and review status.
+   - The same identity may have multiple forms within one script as well as across scripts.
+   - A positional form such as a left-side variant is not automatically a separate component identity. It should be modeled as a form/allograph relationship when evidence supports that analysis.
+   - A conventional cursive transformation may require a script-specific form or transformation record, and must not be generated by arbitrary deletion or simplification.
+
+3. **Character-specific component occurrence (Layer-2 notation instance)**
+   - Records which identity and which observed form occur in a particular character/exemplar.
+   - Stores decomposition hierarchy, parent-child relations, position, order, alternatives and uncertainty.
+   - A generic inventory does not prove that a particular character contains a proposed component.
+
+Layer 3 consumes these records to realize geometry, paths and rendered output. It does not own the component identities or the authoritative script/form classification.
+
+#### Interpretation of the supplied inventory
+- The list is mixed in scope and representation; it is not a clean list of 100 distinct Kaishu components or 100 distinct universal identities.
+- It contains candidate identities, glyph forms, positional variants, Simplified/Traditional forms, subcomponent candidates and editorial labels such as “component identity”.
+- Pairs/groups such as 人/亻, 水/氵, 心/忄, 手/扌, 火/灬, 言/讠, 金/钅 and 衣/衤 should be represented with explicit identity/form/position relationships where supported, not treated as unrelated identities by default.
+- Simplified/Traditional pairs or mappings (including forms such as 车/車, 马/馬, 鱼/魚 and 门/門) require explicit orthographic mapping metadata. A mapping does not prove that all component segmentation or stroke details transfer between forms.
+- The list includes some forms that may be used across more than one script, but that does not mean the glyph's exact shape or stroke sequence is invariant.
+- The presence of a form in a modern component inventory does not establish its historical form in Seal or Clerical scripts. Historical forms require period- and exemplar-appropriate evidence.
+- Some labels such as “丨 component identity” or “龍 component identity” should be treated as candidate identity annotations, not automatically as proof that the literal character glyph is a reusable component in every context.
+
+#### Proposed taxonomy organization
+Keep `components.json` as the shared conceptual model. Add a shared component-identity catalogue (or logically partitioned catalogues if scale requires), and link it to script-/period-specific form records. Do not create five independent component identity lists for the five scripts. Script profiles should reference applicable realization/form data rather than duplicate the identity inventory.
+
+A candidate record should distinguish at least:
+- stable component identity ID;
+- canonical identity label and aliases;
+- form/allograph ID and glyph/display form;
+- relationship type (positional, historical, orthographic mapping, abbreviation/transformation, or other reviewed relation);
+- script, period/tradition, orthographic system and positional scope;
+- source/exemplar provenance and claim-specific applicability;
+- confidence/review status and unresolved alternatives.
+
+#### Next-step policy
+Before assigning final canonical IDs to the 100 candidates, classify each supplied label as identity, form/allograph, positional form, historical form, orthographic mapping, subcomponent, alias, or unresolved candidate. Then identify which forms are shared across scripts and which require script-specific records. Do not assume one-to-one equivalence across all scripts or historical periods.
+
+#### Scope and status
+This record establishes the cross-script architecture and the interpretation of the 100 candidates. It does not yet validate or normalize each of the 100 entries, create component records, change script profiles, or migrate character scores. All follow-up work remains on `research/three-layer-agi`; `master` remains untouched unless separately requested.
+
+
+### 2026-12-24 — Evidence audit of the 100 candidate component labels
+
+**Record type:** Source-based component inventory audit and evidence-count discussion  
+**Branch:** `research/three-layer-agi`
+
+#### User request
+The user asked, for the supplied inventory of 100 component labels, how many can be supported by trustworthy evidence, which they are, and asked to save the discussion.
+
+#### Sources examined and scope
+
+1. **GF 0014—2009, 《现代常用字部件及部件名称规范》**
+   - Ministry of Education / State Language Commission standard for component analysis and explanation in education, dictionary compilation and related modern-character applications.
+   - The Ministry of Education's release states that it decomposes 3,500 modern commonly used Chinese characters, yielding 514 components grouped into 441 groups.
+   - Official announcement: `https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/tnull_45766.html`
+   - Official standard attachment page: `https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html`
+
+2. **GF 3001—1997, 《信息处理用 GB 13000.1 字符集汉字部件规范》**
+   - State Language Commission standard for the GB 13000.1 character set, primarily intended for Chinese information processing.
+   - It defines 560 basic components grouped into 393 groups, based on decomposition and analysis of the 20,902-character repertoire.
+   - It explicitly distinguishes basic components and their related forms; it also explains when positional shape changes are recognized with a corresponding component.
+   - Public standard copy: `https://www.unicode.org/irg/docs/n2740-GF3001-1997.pdf`
+
+3. **Li Xiaotong and Zhang Xiaoheng, 2013, “现代汉字的部件笔顺与部件序”**
+   - Academic comparison of the two standards. It transcribes the shared inventory (364 components), the GF 3001-only inventory (197), and the GF 0014-only inventory (150), and discusses differences in segmentation and variant handling.
+   - Source: `https://www.amcle.org/files/file/19-04-%E7%8E%B0%E4%BB%A3%E6%B1%89%E5%AD%97%E7%9A%84%E9%83%A8%E4%BB%B6%E7%AC%94%E9%A1%BA%E4%B8%8E%E9%83%A8%E4%BB%B6%E5%BA%8F/?csrfKey=c941b7c21d91da93ecc8d0d6207f48c0&do=download`
+
+#### Counting method and result
+
+- The user's supplied inventory contains **100 entries**.
+- Five entries repeat an already-listed glyph but add the annotation “component identity”; therefore the inventory contains **95 distinct literal glyph labels**.
+- Comparing those labels against the two standards' transcribed component inventories gives:
+  - **78 distinct labels** present in the GF 0014—2009 514-component inventory.
+  - **3 additional distinct labels** present in GF 3001—1997 but not in the GF 0014 inventory: **貝、走、門**.
+  - **81 of 95 distinct labels** therefore have direct component-inventory support in at least one of the two standards.
+  - At the original 100-row level, 86 rows refer to one of those supported labels because five rows are repeated identity annotations.
+- This is a literal form/inventory match count, not a count of 81 distinct underlying component identities. Some supported forms are grouped as related forms or positional variants in the standards. Identity deduplication must use the source's group/variant relationships and orthographic scope, not simple string matching.
+- The count is an initial source-transcription audit. Before production acceptance, preserve exact standard table identifiers, group numbers, entry labels and variant notes in per-record provenance, and independently verify any OCR/transcription-sensitive glyphs against the official PDF.
+
+#### The 81 supported labels, in the user's original order with duplicate annotations collapsed
+
+**GF 0014—2009 inventory (78 labels):**
+
+三、丨、丶、丿、人、亻、刀、刂、力、十、又、口、囗、土、士、大、女、子、宀、小、山、川、工、广、弓、彳、心、忄、手、扌、攴、攵、文、方、日、月、木、欠、止、水、氵、火、灬、牛、犬、王、田、目、石、示、礻、禾、竹、米、糸、羊、耳、肉、舟、艹、虫、衣、衤、言、讠、车、辶、酉、金、钅、长、阝、雨、革、食、马、鱼、鸟。
+
+**Additional GF 3001—1997 labels (3):**
+
+貝、走、門。
+
+#### The 14 labels not found as exact component entries in either of these two inventories
+
+⺗、⺩、⺮、⻊、乀、亅、古、林、牜、足、頁、風、魚、龍。
+
+Important interpretation:
+- “Not found in these two inventories” does **not** mean “not a real component” or “cannot have trustworthy evidence.” It means this audit has not established direct membership in either of these two particular component lists.
+- Some entries may be CJK radical glyphs or alternate radical forms (⺗、⺩、⺮、⻊), stroke symbols (乀、亅), compound components rather than basic components (for example 古、林), or script-/tradition-/orthography-specific forms (for example 魚、龍、頁、風). They need a different evidence route and explicit classification; do not silently promote them as basic component identities.
+- “古” occurs as an example character in the GF 3001 table's examples for 口, and “林” occurs as an example for 木; these example occurrences do not establish that 古 or 林 is itself an entry in that basic-component inventory. “足” likewise occurs as an example under 止, not as a separate entry there. Avoid false-positive matching against example-character columns or unrelated page text.
+- “貝” is listed as a related form in the GF 3001 table's group for 贝; it should be represented with that source relationship rather than automatically treated as an unrelated identity.
+- “走” and “門” occur as component entries in GF 3001. Their presence in that wider repertoire does not imply they are included in the modern common-character GF 0014 list.
+
+#### Evidence policy and next steps
+
+1. Use GF 0014 as direct evidence for the modern commonly used character-component scope it defines, and GF 3001 for its GB 13000.1 repertoire and information-processing scope. Neither standard alone is a universal component ontology for every historical script, calligraphic tradition or individual exemplar.
+2. Do not treat GF 0023—2020 stroke-order records or Unihan radical assignments as equivalent to a complete component inventory. They can support other claim types, but their scope differs.
+3. For the 14 unmatched labels, investigate appropriate additional sources, including Unicode CJK Radical data, the Ministry of Education Dictionary of Chinese Character Variants, CHISE/IDS decomposition data, and script-/period-specific primary exemplars. Distinguish direct normative evidence, research-database corroboration, and exemplar-specific visual evidence.
+4. Keep component identity, written form/allograph, positional variant, orthographic mapping, compound component, and character-specific occurrence as separate data concepts.
+5. Preserve the original 100 user-supplied entries and their order as source input. Do not delete or merge candidates merely because they are absent from these two standards.
+6. Do not create or promote final canonical records until the 81 supported forms are mapped to source groups/variant relations and the 14 unmatched labels receive a documented disposition.
+
+#### Scope and status
+This entry records the source-based initial count and the evidence boundary. It does not create the 100 component records, alter `components.json`, migrate score instances, or change the composer/schema. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-24 — GF 3001 coverage of Simplified and Traditional Chinese forms
+
+**Record type:** Scope clarification for the 560-basic-component inventory  
+**Branch:** `research/three-layer-agi`
+
+### User question
+The user asked whether the 560 fundamental/basic components in GF 3001—1997 include both Simplified and Traditional Chinese, and asked to save the discussion.
+
+### Finding
+**Yes. GF 3001—1997 is based on the GB 13000.1 character repertoire, which includes both Simplified and non-Simplified (including Traditional Chinese) characters.** Its 560 basic components are therefore drawn from a mixed character repertoire; they are not a Simplified-only inventory, and they are not two separate inventories of 560 each.
+
+The standard's explanatory scope states that the 20,902-character GB 13000.1 repertoire contains not only standardized general-use characters but also Traditional characters, characters used in Hong Kong and Taiwan, and Japanese/Korean characters. It also describes how the component/stroke treatment is adapted to the different source sets. This supports the conclusion that the component analysis is not restricted to Simplified Chinese.
+
+Sources:
+1. GF 3001—1997 official/public standard text, especially its discussion of the GB 13000.1 repertoire and its 20,902 characters: https://www.unicode.org/irg/docs/n2740-GF3001-1997.pdf
+2. Academia Sinica overview comparing CNS 11643-2 with GF 3001: it explicitly notes that GF 3001's GB 13000.1 repertoire contains both Traditional and Simplified characters, unlike the cited CNS subset, which is Traditional-only; it also identifies 87 basic components specific to the wider GF 3001 repertoire: https://cdp.sinica.edu.tw/service/documents/T090904.pdf
+3. Ministry of Education explanation of the distinct application scopes of GF 0014—2009 and GF 3001—1997: https://www.moe.gov.cn/moe_879/moe_1252/s8447/201412/t20141204_179191.html
+
+### Important interpretation
+1. **560 is one unified inventory**, grouped into 393 groups according to the standard's own organization. Do not interpret it as 560 Simplified components plus another 560 Traditional components.
+2. The inventory includes forms/components needed by the mixed GB 13000.1 repertoire. Some entries or related forms are associated with Simplified characters, some with Traditional/non-Simplified characters, and some are shared.
+3. The standard's groupings and related-form/positional-variant rules matter. A glyph-level list of 560 entries must not be treated as 560 unrelated canonical identities. Nor should visually corresponding Simplified and Traditional forms automatically be collapsed without preserving the standard's group/form relationship.
+4. GF 3001's coverage of a character form does not by itself establish the exact component decomposition, historical calligraphic realization, or stroke sequence of that form in every script or exemplar. Those remain separate claims requiring appropriately scoped evidence.
+5. For the Calligraphy candidate catalogue, record orthographic scope and form mappings explicitly. Use the GF 3001 entry/group and its related-form notes as evidence; keep Simplified and Traditional forms distinguishable where the standard does so. Do not transfer stroke order or historical allographs from one form to another merely because they are related.
+
+### Consequence for the previous 100-label audit
+The earlier 81/95 result remains a literal-label membership comparison against the GF 0014 and GF 3001 inventories. This clarification means GF 3001 matches should be interpreted against its **mixed Simplified/Traditional GB 13000.1 scope**, not as evidence limited to Simplified Chinese. The previous count is not a canonical identity count and should not be recalculated by simply doubling entries for two orthographies.
+
+### Scope and status
+This entry records the scope clarification and source basis. It does not alter the component catalogue, `components.json`, script profiles, score instances, composer or schema. All work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-24 — Expand Calligraphy scope from Chinese to East Asian writing systems
+
+**Record type:** Project scope clarification and cross-script research architecture  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user clarified that the project is intended to develop East Asian calligraphy, not Chinese calligraphy alone, and asked whether Japanese and Korean writing systems should also be included and to save the discussion.
+
+### Research basis
+The Unicode Standard's East Asia chapter treats Chinese, Japanese and Korean as major East Asian writing-system contexts and distinguishes their constituent scripts:
+- Han ideographs are used in Chinese, Japanese and Korean. They are called hanzi in Chinese, kanji in Japanese, and hanja in Korean.
+- Modern Japanese uses kanji together with Hiragana and Katakana. The Kana syllabaries developed from simplified/stylized forms of ideographs, but are distinct writing systems and need their own notation/letterform model.
+- Korean uses Hangul, an alphabetic system whose Jamo are assembled into syllabic blocks. Hangul Jamo and syllable blocks are not derived from Han components and must not be forced into the Han component taxonomy. Hanja remain relevant to historical/traditional Korean materials and some modern contexts.
+- Unicode explicitly catalogs Hiragana/Katakana, Hangul Jamo and Hangul syllables in distinct sections, separate from Han ideographs.
+- Unicode also recognizes regional Han glyph conventions, including Traditional Chinese, Simplified Chinese, Japanese and Korean. A shared encoded Han identity does not mean the visible glyph form is identical across regions.
+
+Sources:
+1. Unicode Standard 18.0, Chapter 18, "East Asia": https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-18/
+2. Unicode FAQ, "Chinese and Japanese" (CJK terminology, Hangul distinction, regional glyph conventions and Han unification): https://unicode.org/faq/han_cjk.html
+3. Unicode Standard 17.0, Chapter 18, "East Asia": https://unicode.org/versions/Unicode17.0.0/core-spec/chapter-18/
+
+### Decision: project scope
+**Calligraphy is an East Asian calligraphy research and implementation project, not a Chinese-only project.** Chinese, Japanese and Korean must be represented in the long-term architecture. The first active implementation/example may remain Chinese Kaishu and Yan Zhenqing's 多宝塔碑; this is a staged development choice, not a restriction on the project's eventual scope.
+
+### Recommended taxonomy and data architecture
+
+1. **Shared Han-character layer**
+   - Maintain shared Han character/component concepts where identity is supported across Chinese hanzi, Japanese kanji and Korean hanja.
+   - Keep regional and historical glyph realizations distinct and source-backed: Simplified Chinese, Traditional Chinese, Japanese, Korean, and relevant historical traditions.
+   - Record region, orthography, script/style, period, exemplar, position, and source-specific glyph evidence.
+   - Do not infer that a shared Unicode code point proves identical calligraphic shape, stroke execution, component segmentation, reading, meaning or historical use.
+   - Use GF 3001—1997 as one useful component source for its GB 13000.1 scope, not as the universal East Asian component ontology. Its inventory does not replace Japanese-specific and Korean-specific evidence or script taxonomies.
+
+2. **Japanese script modules**
+   - Kanji: link to the shared Han layer, while preserving Japanese glyph conventions, Japanese character forms (including kokuji where relevant), historical variants and Japanese calligraphic traditions.
+   - Hiragana and Katakana: create separate script profiles and character/form inventories, including historical kana such as hentaigana where project scope requires them.
+   - Do not treat Kana as ordinary Han components simply because their historical shapes derive from ideographs.
+
+3. **Korean script modules**
+   - Hanja: link to the shared Han layer with Korean-specific glyph, historical, orthographic and calligraphic evidence.
+   - Hangul: create a separate script taxonomy for Jamo, syllable-block composition, positional/allographic forms, and writing/calligraphic conventions.
+   - Distinguish underlying Jamo identity, positional shape, composed syllable-block occurrence and actual calligraphic realization. Do not model Hangul blocks as Han-character component decompositions.
+
+4. **Layer responsibilities**
+   - Layer 1 continues to engineer notation systems and author notation instances.
+   - Layer 2 holds shared script-independent concepts where valid, script profiles, script-specific taxonomies, regional/historical forms and individual notation instances.
+   - Layer 3 realizes script-specific stroke geometry, trajectories, brush behavior, layout and rendering using the relevant Layer-2 records.
+   - Reuse the three-layer architecture, but do not force all scripts into one identical component or stroke model. Shared infrastructure can coexist with script-specific notation modules.
+
+### Development and evidence policy
+- Keep the current Chinese Kaishu/多寶塔碑 work as the first staged exemplar unless the user changes that priority.
+- Add Japanese and Korean research modules incrementally; do not claim they are implemented merely because the architecture now includes them.
+- Use primary or authoritative sources appropriate to each language, script, period and claim. Chinese standards are not automatically normative evidence for Japanese or Korean practice.
+- Keep component decomposition, stroke order, glyph shape, calligraphic execution, pronunciation and semantic function as separate evidence claims.
+- Preserve source provenance, regional scope, historical period, uncertainty and alternative analyses. Static images may support shape/decomposition hypotheses but do not establish temporal stroke order.
+- Treat Unicode as a script/character encoding and reference framework, not as a complete component decomposition or calligraphy standard.
+
+### Scope and status
+This entry records the East Asian project scope and recommended architecture. It does not yet add Japanese/Korean catalogues, profiles, exemplars or code, and it does not alter the current component catalogue, CWSR schema, composer or renderer. Work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-24 — Create East Asian calligraphy component-parts taxonomy
+
+**Record type:** Cross-script component/constituent taxonomy proposal and repository documentation  \
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user agreed to create an East Asian calligraphy component-parts taxonomy and asked to save this discussion.
+
+### Scope and governing decision
+Calligraphy is an East Asian calligraphy research and implementation project, not a Chinese-only project. Its long-term architecture covers Chinese, Japanese and Korean writing systems. The current Chinese Kaishu / Yan Zhenqing 《多寶塔碑》 work remains a staged first implementation, not a limit on project scope.
+
+The taxonomy must not force all scripts into one universal component inventory. It uses shared metadata and relationship concepts while retaining family-specific constituent models:
+
+1. **Han-character family:** Chinese Hanzi, Japanese Kanji and Korean Hanja. Share Han identity concepts only where supported, while preserving Simplified Chinese, Traditional Chinese, Japanese and Korean regional glyph conventions, historical forms, and exemplar-specific realizations.
+2. **Japanese Kana family:** Hiragana, Katakana and historical Kana (including Hentaigana when in scope). Distinguish base graphemes, small Kana, dakuten/handakuten modifiers, combined Kana sequences, historical variants and connected calligraphic execution. Do not model Kana as ordinary Han components merely because of their historical derivation.
+3. **Korean Hangul family:** consonant/vowel Jamo, compound or historical Jamo, positional forms (choseong/jungseong/jongseong), syllable-block composition and actual calligraphic realization. A Hangul syllable block is not a Han-character component decomposition.
+
+### Core entity distinctions
+The model separates:
+- writing-system/script profile;
+- encoded character or grapheme identity;
+- reusable component/constituent identity;
+- component form/allograph;
+- composition rule;
+- character-/grapheme-/Jamo-specific occurrence;
+- calligraphic realization (stroke/gesture sequence, geometry, trajectory, tool behavior, timing and layout).
+
+It also defines typed relations such as `has_form`, `positional_form_of`, `historical_form_of`, `orthographic_correspondence`, `component_of`, `subcomponent_of`, `composed_from`, `derived_from`, and `used_as_radical_index`. Visual resemblance or shared encoding alone must not create identity equivalence.
+
+### Evidence and acceptance policy
+- Match each source to the exact claim type, script, language/tradition, region, orthography and period.
+- Keep decomposition, glyph form, stroke order, functional role and calligraphic execution as separate evidence claims.
+- GF 0014—2009 and GF 3001—1997 remain useful within their defined Chinese component-analysis scopes; neither is a universal normative ontology for Japanese or Korean calligraphy. GF 3001's mixed GB 13000.1 repertoire does not remove the need for Japanese-/Korean-specific evidence.
+- Unicode is a character/script encoding reference, not a complete component decomposition or calligraphy standard.
+- Static images may support form/decomposition hypotheses but cannot establish temporal stroke order or brush trajectory.
+- Preserve low-confidence candidates, competing analyses, provenance, uncertainty and review status. Do not automatically transfer Traditional Chinese stroke sequences to Simplified forms or infer that related forms have identical calligraphic execution.
+- Keep candidate availability distinct from verified acceptance; derived rules require IDs, audit trails and review gates.
+
+### Layer allocation
+- **Layer 1:** notation-system engineering, taxonomy concepts, script profiles, evidence policy and composition-rule authoring.
+- **Layer 2:** shared metadata, family-specific taxonomies, regional/historical forms, occurrences, notation instances, evidence and uncertainty/review states.
+- **Layer 3:** script-specific geometry, trajectories, brush behavior, layout and rendering, with feedback to the notation layers.
+
+Shared infrastructure is encouraged, but validators and models must not force Kana or Hangul through Han component rules.
+
+### Repository documentation created
+Created `layer1_intelligence/docs/east_asian_component_parts_taxonomy.md` with:
+- purpose and taxonomy entity levels;
+- cross-script metadata and typed relationship vocabulary;
+- Han, Kana and Hangul family-specific constituent classifications;
+- layer allocation;
+- evidence and acceptance rules;
+- staged development plan and explicit non-goals.
+
+The taxonomy document is an architecture proposal. It does not create or normalize the component catalogue, assign final canonical IDs to the 100 candidate labels, change CWSR schemas/resolvers/composers/renderers, migrate score instances, or claim Japanese/Korean modules are implemented.
+
+### Commit and scope
+The taxonomy document was created on `research/three-layer-agi` in commit `3144bc2bb8a8e1c804da3fecfe3d635791e24220`. The dialogue-log update is recorded separately below after its commit is verified. `master` remains untouched.
+
+
+## 2026-12-24 — Implement shared East Asian constituent identity/form/occurrence data model
+
+**Record type:** Cross-script Layer-2 data contract and initial Han/Kaishu pilot scaffold  \
+**Branch:** `research/three-layer-agi`
+
+### User request
+Following the East Asian component-parts taxonomy proposal, the user approved proceeding with the shared identity/form/occurrence data schema, using Chinese Kaishu as the first implementation while keeping Japanese Kana and Korean Hangul compatible, and asked to save the discussion.
+
+### Repository inspection and compatibility boundary
+- Reviewed the existing WORK `components.json`, which contains ten abstract CWSR taxonomy concepts. It is a concept partition, not a populated catalogue of reusable component identities. It was left unchanged.
+- Reviewed the active CWSR domain taxonomy schema, the five existing Chinese script profiles, and the separate character notation-record schema.
+- Kept the existing CWSR score schema v1.2.1 and character notation-record schema v1.1.0 unchanged. The new constituent record model is a separate Layer-2 knowledge/registry contract; it does not silently alter current score records or the composer.
+- Preserved the existing five Chinese script profiles as WORK profiles. Han/Kana/Hangul are writing-system families for the broader component/constituent model, not replacements for those five Chinese calligraphy profiles.
+
+### Shared record model created
+Created `layer2_notation/notation_system/schemas/component-records.schema.json` (Draft 2020-12, model version 1.0.0). It defines three distinct record types under one schema:
+1. **Identity:** reusable Han component, Kana grapheme, or Hangul Jamo/compound Jamo identity.
+2. **Form:** a written form/allograph tied to an identity and qualified by script profile and, where applicable, region, orthography, period, position, style/tradition and exemplar.
+3. **Occurrence:** the use of an identity/form in a specific host unit, with parent/child structure, position/slot, typed composition relations and pairwise ordering constraints.
+
+Stable ID namespaces are distinct:
+- `cwsr.constituent.<id>`
+- `cwsr.form.<id>`
+- `cwsr.occurrence.<id>`
+
+The schema uses one shared envelope but conditional family rules:
+- Han identities use Han component kinds and occurrences are hosted by Han characters.
+- Kana identities use Kana grapheme kinds and occurrences are hosted by Kana grapheme sequences or other written units.
+- Hangul identities use Jamo/compound-Jamo kinds and occurrences can be hosted by Hangul syllable blocks or other written units.
+
+The occurrence model preserves partial ordering as pairwise constraints rather than requiring an unsupported total order. Geometry, coordinates, bounding boxes, paths and physical brush trajectories are excluded and remain Layer 3 responsibilities.
+
+### Family profiles and manifest
+Created `layer2_notation/notation_system/taxonomy/component_model/family_profiles.json` and `manifest.json`.
+- Han profile covers Chinese Hanzi, Japanese Kanji and Korean Hanja while preserving regional and historical forms.
+- Kana profile covers Hiragana, Katakana and historical Kana (including Hentaigana when in scope), with modifiers and combinations kept distinct from Han components.
+- Hangul profile covers Jamo, compound/historical Jamo, positional slots and syllable-block composition; spatial block composition is distinct from temporal writing order.
+- Cross-family identity is not inferred from visual resemblance. Encoding equivalence alone does not prove equal glyph shape, decomposition, stroke order or calligraphic execution.
+
+### Initial Chinese Kaishu pilot
+Created:
+- `layer2_notation/notation_system/taxonomy/component_model/han/kaishu_pilot.json`
+- `layer2_notation/notation_system/taxonomy/component_model/han/kaishu_registry.json`
+
+The pilot selects the existing `kaishu` script profile and Yan Zhenqing's 《多寶塔碑》 as the first staged exemplar. The registry is an **empty scaffold** with separate identity, form and occurrence collections; no component records have been invented or promoted. The exact witness, object/image rendition, rights, attribution and character-level locators must be checked before annotation. Each decomposition, form, stroke-order and execution claim requires evidence of its own applicable type.
+
+The family profile status records that the Han/Kaishu pilot scaffold exists but its catalogue has not started. Kana and Hangul remain schema-compatible architectural profiles, not implemented catalogues.
+
+### Documentation
+Created `layer2_notation/notation_system/taxonomy/component_model/README.md` describing the model, namespaces, family semantics, evidence boundaries, Layer responsibilities and migration boundary.
+
+The new model manifest declares the schema, family profiles, Kaishu pilot and empty registry. Existing `components.json`, existing five script profiles, CWSR taxonomy manifests/loaders, score schemas, character records, composer, resolver and renderer were not modified.
+
+### Validation boundary
+- The new schema JSON and manifest JSON were fetched from the branch and parsed successfully as JSON after the final schema edits.
+- This is a syntax check, **not** a full JSON Schema meta-validation or instance-validation run. No test suite or CI success is claimed for this schema-only addition.
+- A semantic validator is still required to resolve cross-record references, ensure identity/form/occurrence family and profile compatibility, check composition consistency and ordering graphs, and distinguish source-backed claims from derived claims. JSON Schema alone cannot validate those cross-record invariants.
+- The next implementation gate is to add focused schema/semantic tests and only then populate the Kaishu registry from a rights-cleared, exact source witness. Kana and Hangul need their own script-appropriate evidence and validators.
+
+### Commits
+- Schema and initial model files were created/updated in a sequence of commits on `research/three-layer-agi`, ending with:
+  - README update: `f5a78ce2af70a128bd3d1e67bb66b3f73fe0a70d`
+  - Han family profile status: `fe38b1ab3c7994595adf4b44b5dbe98b3a01ae2f`
+  - Model manifest/registry and pilot updates are included in the preceding branch history.
+- `master` remains untouched.
+
+
+### Follow-up path correction and final verification
+- Corrected the schema-reference paths in `han/kaishu_pilot.json` and the component-model README so they resolve from their actual repository directories.
+- Pilot path correction commit: `d4b27954e304c8513fba1d2cfd0d5ef2e32cbd6c`.
+- README path correction commit: `d1e0aa2b594cb34b655421d76fa66e0cb5c80365`.
+- Re-fetched the schema, model manifest, family profiles, pilot, registry and dialogue log from `research/three-layer-agi`. All newly added/updated JSON files parsed successfully; the dialogue entry was present.
+- The push-triggered GitHub Actions run associated with the dialogue-log commit was observed as pending (run 1811, ID `51413208436`). No CI pass is claimed.
+- Final scope remains documentation and data-contract scaffolding only; `master` and existing production schemas/code remain unchanged.
+
+
+## 2026-12-24 — Use existing script-specific component registries; remove component_model scaffold
+
+**Record type:** Registry architecture correction and repository cleanup  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user rejected the newly introduced `component_model` directory and requested that the existing `kaishu_component_registry_v1.1.json` be expanded instead. Japanese and Korean data are to use separate, clearly named registry files rather than being placed in the Kaishu registry or a shared `component_model` directory.
+
+### Repository inspection
+- Confirmed the existing active file at `layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.1.json`.
+- Its current metadata identifies it as schema version 1.1.0, registry ID `kaishu_component_registry`, script profile `kaishu`, and status `expanded_candidate_inventory_pending_review`.
+- The file is an existing substantial candidate inventory (60,194 bytes), with component identities, positional variants, evidence/status fields and explicit cautions. It is the starting point for further Kaishu expansion; it must not be replaced by an empty scaffold.
+- The separate `component_model` directory and the associated `schemas/component-records.schema.json` were introduced in the immediately preceding implementation and are not to remain as a parallel registry architecture.
+
+### Decisions
+1. **Chinese Kaishu:** Keep `taxonomy/kaishu_component_registry_v1.1.json` as the authoritative working registry and expand it in place or through a deliberate versioned successor when the user approves that versioning. Preserve existing IDs, records, evidence, uncertainty and review states.
+2. **Japanese:** Use a separate Japanese-specific registry filename under the existing taxonomy directory. It must model Japanese writing-system scope explicitly: Kanji forms/usage must not be assumed identical to Mainland Chinese or other Han forms, and Kana graphemes and their historical/variant forms must not be forced into Han-component semantics.
+3. **Korean:** Use a separate Korean-specific registry filename under the same taxonomy directory. Hangul Jamo, compound Jamo, positional forms and syllable-block composition must be represented according to Korean orthographic/structural rules; Hanja, where included, must remain distinguishable from Hangul.
+4. **No parallel shared directory:** Do not recreate `component_model` or a generic shared component registry. Cross-registry consistency should come from compatible field meanings and evidence/provenance conventions, while each registry remains script-/language-specific.
+5. **Evidence boundaries:** Identity, written form/allograph, character-specific occurrence/decomposition, temporal stroke order and calligraphic execution remain distinct claims. Unicode equivalence or a static image alone does not establish identical glyph form, decomposition, stroke order or brush execution.
+6. **Expansion discipline:** Add records only with applicable evidence, provenance, source scope and explicit candidate/review/acceptance status. Do not promote unverified candidates to validated facts.
+
+### Repository cleanup performed
+Removed the newly introduced files:
+- `layer2_notation/notation_system/taxonomy/component_model/README.md`
+- `layer2_notation/notation_system/taxonomy/component_model/family_profiles.json`
+- `layer2_notation/notation_system/taxonomy/component_model/manifest.json`
+- `layer2_notation/notation_system/taxonomy/component_model/han/kaishu_pilot.json`
+- `layer2_notation/notation_system/taxonomy/component_model/han/kaishu_registry.json`
+- `layer2_notation/notation_system/schemas/component-records.schema.json`
+
+The existing Kaishu v1.1 registry was inspected and left unchanged during this cleanup. No Japanese or Korean registry has been created yet. The next implementation step is to audit the v1.1 field structure and planned additions, then expand that registry without losing its existing data; Japanese and Korean registries should be created separately when their initial scopes and evidence sources are ready. `master` remains untouched.
+
+
+## 2026-12-24 — Kaishu v1.1 registry structural audit and expansion
+
+**Record type:** Existing-registry audit and metadata extension  
+**Branch:** `research/three-layer-agi`
+
+### User instruction
+Proceed with the existing-registry approach: expand the existing `kaishu_component_registry_v1.1.json`, keep Japanese and Korean registries separate by language/script, and save this discussion. Do not recreate the removed `component_model` directory.
+
+### Audit findings
+- Existing file: `layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.1.json`.
+- The registry contains 100 component records and 95 distinct displayed labels.
+- Five displayed labels occur twice under different stable IDs: 力 (`KAI.COMP.LI_DAO`, `KAI.COMP.LI`), 雨 (`KAI.COMP.YU`, `KAI.COMP.YU_RAIN`), 衣 (`KAI.COMP.YI`, `KAI.COMP.YI_CLOTHES`), 石 (`KAI.COMP.STONE`, `KAI.COMP.SHI_STONE`), 示 (`KAI.COMP.ALTAR`, `KAI.COMP.SHI_RITUAL`). These are possible duplicate identities, not automatically proven duplicates. Both records and IDs are retained pending evidence/provenance reconciliation.
+- The 14 labels previously listed as unmatched against the GF 0014/GF 3001 inventories—`⺗、⺩、⺮、⻊、乀、亅、古、林、牜、足、頁、風、魚、龍`—are all already present in the current registry. No duplicate entries were added.
+- The registry contains two record shapes: 67 legacy-shape records and 33 extended-shape records. Bulk normalization is deferred until field semantics and evidence/provenance are audited.
+- `乀` and `亅` are currently represented as basic stroke-form elements inside the component inventory; their classification/scope should be reviewed, not silently deleted or reclassified.
+- Positional forms such as `⺗、⺩、⺮、⻊、牜` require care: keep positional glyph forms distinct from broader component identity and do not infer calligraphic allograph equivalence from Unicode glyphs.
+
+### Change made
+Added a `registry_audit` metadata section to the existing v1.1 JSON file. It records the counts, possible duplicate groups, classification review items, the reconciliation of all 14 prior unmatched labels, the mixed record-shape observation and a staged follow-up review list. Existing component records and stable IDs were not removed or rewritten.
+
+### Boundaries and next steps
+1. Expand this same Kaishu registry only with genuinely missing, source-supported candidates after comparison with the existing records; do not inflate it with duplicates.
+2. Reconcile the five duplicate-label groups using source/provenance and identity semantics; preserve IDs and evidence even if aliases or cross-references are later introduced.
+3. Audit the 67/33 record-shape split before any migration or normalization.
+4. Review the classification of basic stroke-form elements and positional forms.
+5. Create separate Japanese and Korean registry files only when their scopes and evidence sources are ready. Japanese Kanji and Kana must remain distinguishable; Korean Hangul Jamo/compound Jamo/syllable-block structure must remain distinct from Hanja.
+6. Preserve the separation among identity, written form/allograph, character-specific occurrence/decomposition, temporal stroke order and calligraphic execution.
+7. The removed `component_model` directory and shared schema are not to be recreated. `master` remains untouched.
+
+### Verification
+The updated Kaishu JSON was serialized as valid JSON by the update workflow. A post-write fetch and structural verification is required before claiming final repository verification; no schema-level or semantic validator has been run as part of this audit.
+
+
+## 2026-12-24 — Cross-script component inventory count and Japanese/Korean registries
+
+**Record type:** Inventory audit and creation of language-specific candidate registries  
+**Branch:** `research/three-layer-agi`
+
+### User request
+Check whether the component identity inventory exceeds 600, create Japanese and Korean component-part inventories, and save this discussion.
+
+### Count audit
+The five existing Chinese script registries contain the following current record counts (the obsolete Kaishu v1.0 starter registry is excluded because Kaishu v1.1 is the current registry):
+- Caoshu: 73
+- Kaishu v1.1: 100
+- Lishu: 72
+- Xingshu: 73
+- Zhuanshu: 76
+- **Chinese-script subtotal: 394 registry records**
+
+The count is a count of script-scoped candidate records, not a verified global count of unique component shapes. In particular, some entries across script registries may represent corresponding identities or allographs; they must not be blindly summed as globally unique shapes.
+
+### New Japanese registry
+Created `layer2_notation/notation_system/taxonomy/japanese_kanji_radical_index_registry_v1.0.json` with 214 entries, one for each Kangxi radical index position represented in the Unicode Kangxi Radicals block (U+2F00–U+2FD5).
+
+**Scope limitation:** This is a Japanese-scoped Kanji radical-index inventory, not a complete Japanese component-part catalogue. Unicode/Unihan documents the 214-radical Kangxi radical-stroke indexing basis, but that does not prove that each index glyph is the Japanese written allograph, a Japanese calligraphic component form, or a universal character decomposition. Japanese form/allograph and character-context review remain pending. Hiragana, Katakana and Hentaigana are explicitly outside this Kanji registry and must not be forced into Han radical semantics.
+
+### New Korean registry
+Created `layer2_notation/notation_system/taxonomy/korean_hangul_jamo_component_registry_v1.0.json` with 67 modern conjoining-jamo role records:
+- Choseong (leading): 19
+- Jungseong (vowel): 21
+- Jongseong (trailing): 27
+
+Unicode specifies modern Hangul syllable composition as one leading jamo, one vowel jamo and an optional trailing jamo, with 11,172 modern precomposed syllable blocks. The 11,172 syllable blocks are compositions, not additional primitive component identities. Compound jamo remain encoded jamo units unless a separate evidence-backed decomposition model is introduced. Hanja is explicitly outside this Hangul registry and requires a separate scope.
+
+### Combined inventory count
+- Existing Chinese-script candidate records: 394
+- Japanese Kanji radical-index records: 214
+- Korean modern Hangul Jamo role records: 67
+- **Combined script-scoped registry records: 675**
+
+This exceeds 600 as a count of registry records. It must **not** be described as 675 globally unique component shapes or 675 fully validated calligraphic components. The Japanese 214 are radical-index entries whose Japanese forms remain unverified; the Korean 67 are modern Jamo identities in positional roles, not brush-stroke or calligraphic allograph claims. The 394 Chinese entries also remain candidate inventories with cross-script and within-registry reconciliation still needed.
+
+### Evidence sources
+- Unicode Consortium, UAX #38, *Unicode Han Database (Unihan)*: https://www.unicode.org/reports/tr38/ — radical-stroke data is based on the 214-radical Kangxi system; scope is indexing, not a complete Japanese component ontology.
+- Unicode Consortium, *The Unicode Standard*, Chapter 18, Section 18.6, *Hangul*: https://www.unicode.org/versions/Unicode18.0.0/core-spec/chapter-18/ — modern Hangul Jamo classes and 19/21/27 leading/vowel/trailing counts; syllable-block composition.
+- Unicode Consortium, UAX #29, *Unicode Text Segmentation*: https://www.unicode.org/reports/tr29/ — standard Korean syllable-block structure and conjoining-jamo representation.
+
+### Verification and boundaries
+The two newly created files were fetched back from the target branch and parsed as JSON. Verify exact entry counts, unique IDs and codepoint coverage before treating the inventory as complete for its stated scope. No claim is made that Japanese calligraphic variants, archaic Hangul, Hanja, Kana, or practitioner-specific execution have been exhaustively catalogued. No shared `component_model` directory was recreated. `master` remains untouched.
+
+
+## 2026-12-24 — Archive superseded Kaishu component registry
+
+**User request:** Move the old version to the legacy directory and save this discussion.
+
+### Change
+- Moved the superseded starter registry from `layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.0.json` to `layer2_notation/notation_system/taxonomy/legacy/kaishu_component_registry_v1.0.json`.
+- Preserved the original file contents; this is an archive move, not a schema rewrite.
+- The active Kaishu registry remains `taxonomy/kaishu_component_registry_v1.1.json`.
+- The Japanese and Korean registries remain active in the taxonomy root.
+- No other script registry versions were moved because the request referred to the superseded Kaishu v1.0 starter file, which had been excluded from the active count.
+
+### Verification
+The archived file and active registry paths are to be fetched after the move to confirm the archive exists, the old root path is absent, and the active v1.1 file remains. `master` remains untouched.
+## 2026-12-24 — Japanese and Korean stroke-type registries
+
+**Record type:** Language-specific stroke-type reference catalogues  
+**Branch:** `research/three-layer-agi`
+
+### User request
+Add Japanese and Korean stroke types, in addition to the existing component registries, and save this discussion.
+
+### Architecture decisions
+- Stroke type is distinct from component identity, written form/allograph, character/Jamo occurrence, stroke order and calligraphic execution.
+- Japanese and Korean stroke-type inventories are separate language-/script-scoped catalogues. They are not merged into the Chinese Kaishu stroke registry and do not reuse Chinese stroke IDs.
+- A stroke-type catalogue does not determine the order or brush trajectory of a particular character. Those claims require character/Jamo-specific evidence.
+- No shared component or stroke registry directory is introduced.
+
+### Japanese registry
+Created `layer2_notation/notation_system/taxonomy/japanese_stroke_type_registry_v1.0.json`.
+- Initial eight 点画 categories: 点, 横画, 縦画, 左払い, 右払い, 折れ, 曲がり and そり.
+- Records cover Kanji and Kana as a shared Japanese writing-instruction vocabulary, while explicitly avoiding Han-component decomposition semantics for Kana.
+- Terminal behaviors とめ, はね and はらい are represented separately from stroke identity.
+- Source basis: Japanese MEXT elementary curriculum guidance, which defines 点画 using these categories and states that instruction also applies to lines composing Kana; Yokohama City education material provides supplementary teaching examples.
+- Status remains pending Japanese practitioner and exemplar review; this is not an exhaustive calligraphic catalogue.
+
+### Korean registry
+Created `layer2_notation/notation_system/taxonomy/korean_hangul_stroke_type_registry_v1.0.json`.
+- Initial eight structural descriptors: 가로획, 세로획, 짧은 가로획, 짧은 세로획, 왼쪽 사선획, 오른쪽 사선획, 둥근획 and 꺾임획.
+- Scope is modern Hangul Jamo writing. A Jamo may comprise multiple ordered strokes; direction, segmentation and stroke order must be attached to a specific Jamo exemplar.
+- The inventory is explicitly a candidate structural vocabulary, not an official exhaustive list of Korean calligraphic stroke names.
+- Hanja and historical Hangul forms are outside the initial scope.
+- Sources: Republic of Korea Ministry of Justice Hangul writing instruction for examples of modern consonant stroke construction and order; Unicode Chapter 18 for Jamo and syllable-block encoding context. Unicode is not treated as a calligraphic stroke taxonomy.
+
+### Evidence and review boundaries
+- Do not transfer Chinese brush-method terms, stroke identities or Eight Principles labels to Japanese or Korean without language-/tradition-specific evidence.
+- Do not infer stroke order from a stroke-type label.
+- Static glyphs and encoding data do not establish brush trajectory, pressure, speed, ink behavior or historical calligraphic realization.
+- Both registries are initial reference catalogues with explicit pending-review status. No tests or expert validation are claimed.
+- Existing Chinese stroke registries and component registries were not modified. `master` remains untouched.
+## 2026-12-24 — Avoid duplicating shared Han stroke types in Japanese and Korean registries
+
+**Record type:** Cross-script stroke taxonomy scope correction  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user observed that Japanese and Korean both use Chinese characters and asked whether their registries should list only language-/script-specific stroke types. The distinction was clarified: Japanese uses Kanji alongside Kana; Korean uses Hangul, its own alphabet, and also uses Hanja in some contexts. Hangul itself is not Chinese-derived and does not contain Chinese characters as its writing-system basis.
+
+### Decision
+1. Do not create separate Japanese or Korean canonical stroke IDs for generic Han stroke identities already represented in the shared Chinese/Han reference inventory.
+2. Japanese Kanji and Korean Hanja should reference shared Han stroke concepts through explicit, evidence-reviewed crosswalks. Script-/jurisdiction-specific forms, stroke order and calligraphic realizations remain separate evidence claims.
+3. Kana and Hangul require script-specific grapheme/Jamo occurrence models. Their actual stroke segmentation and order must be recorded per grapheme/Jamo exemplar; generic geometry descriptors do not become new language-specific identities merely because they occur in those scripts.
+4. Create a Japanese- or Korean-specific canonical stroke identity only when comparative evidence demonstrates a genuine semantic or structural distinction not represented by the shared Han vocabulary.
+5. Keep terminal behaviors and calligraphic execution attributes separate from stroke identity.
+
+### Registry revisions
+- Updated `japanese_stroke_type_registry_v1.0.json` content to schema 1.1.0. Its canonical `stroke_types` list is now empty (zero Japanese-only identities asserted). Retained Japanese curriculum terms 点, 横画, 縦画, 左払い, 右払い, 折れ, 曲がり and そり as localized labels/crosswalk candidates. Added candidate links for the broad correspondences 点→KAI.STROKE.DIAN, 横画→KAI.STROKE.HENG, 縦画→KAI.STROKE.SHU, 左払い→KAI.STROKE.PIE and 右払い→KAI.STROKE.NA; these are candidates, not verified equivalences. とめ, はね and はらい remain terminal-behavior labels, not stroke identities.
+- Updated `korean_hangul_stroke_type_registry_v1.0.json` content to schema 1.1.0. Its canonical `stroke_types` list is now empty (zero Korean-only primitive identities asserted). Retained eight Korean terms as generic geometry descriptors and listed Hangul-specific modeling concerns: Jamo identity/position, Jamo stroke segmentation and sequence, syllable-block composition, and Jamo allographs.
+- Hanja is explicitly treated as Han-character scope and should reference shared Han stroke concepts. Hangul is explicitly not treated as Chinese-character writing.
+
+### Evidence and validation boundaries
+- The existing Japanese educational categories and Korean beginner-writing descriptors are useful localized labels/examples, but their existence does not prove unique national stroke identities.
+- The five Japanese crosswalks are candidates only; detailed exemplar comparison is required before acceptance.
+- No stroke identity was invented to preserve a nonzero count. No shared Chinese registry was changed.
+- No tests or expert review are claimed. `master` remains untouched.
+
+## 2026-12-24 — Evidence review of Japanese stroke crosswalks and Korean Hangul Jamo examples
+
+**Record type:** Source-qualified cross-script taxonomy review  
+**Branch:** `research/three-layer-agi`
+
+### Japanese review
+- Reviewed the Japanese Ministry of Education's `小学校学習指導要領（平成29年告示）解説 国語編`, especially the elementary writing guidance (PDF p. 59) and the brush-pressure discussion (PDF p. 96).
+- The source lists 点, 横画, 縦画, 左払い, 右払い, 折れ, 曲がり and そり as 点画 categories, and explicitly says instruction also covers lines composing Kana.
+- The same source distinguishes stroke category from the writing process 始筆・送筆・終筆, identifies terminal forms とめ・はね・はらい, and discusses pressure/brush-tip movement differences across stroke categories.
+- Therefore, the eight labels remain Japanese curriculum terminology, not proof of eight unique Japanese stroke identities. The five candidate links to KAI.STROKE.* remain provisional conceptual correspondences, not accepted identity equivalences.
+- 折れ, 曲がり and そり must remain distinct localized categories until Japanese Kanji/Kana exemplars and the shared-Han definitions are compared. No new Japanese-only canonical ID is justified by the curriculum source alone.
+
+### Korean Hangul evidence review
+- Added the 2024 Human Resources Development Service of Korea (한국산업인력공단) `EPS-TOPIK NEW 한국어 표준교재 1` as a source. Its consonant table (printed p. 30) gives Jamo-specific stroke counts and numbered order/direction diagrams; the vowel table (printed p. 31) gives ordered horizontal/vertical construction.
+- Recorded sourced examples: ㄱ 1 stroke, ㄴ 1, ㄷ 2, ㄹ 3, ㅁ 3, ㅂ 4, ㅅ 2, ㅇ 1, ㅈ 2 and ㅎ 3. For vowels, the text explicitly gives ㅣ = vertical; ㅏ = vertical then horizontal; ㅑ = vertical then upper/lower horizontals; ㅓ = horizontal then vertical; ㅡ = horizontal.
+- This supports attaching segmentation/order to individual Jamo exemplars. Horizontal and vertical remain generic geometry descriptors, not Korean-only canonical identities. Exact consonant paths are not transcribed from the count alone.
+
+### Result and boundaries
+- Japanese registry: retained zero Japanese-only canonical stroke IDs; strengthened the MEXT evidence locator and made every Han crosswalk explicitly provisional.
+- Korean registry: retained zero Korean-only primitive stroke IDs; added source-attested Jamo examples and an HRD Korea reference.
+- No Chinese stroke/component registry was changed. No historical Hangul, artist-specific brush execution or Japanese historical allograph claim is made. No expert review or runtime test is claimed. `master` remains untouched.
+- The evidence supports per-script/per-grapheme or per-Jamo occurrence records, while avoiding duplicate language-level stroke identities.
+
+## 2026-12-24 — Text-only public interface and unified composer regression test
+
+**Record type:** General CWSR composer interface and test architecture decision  
+**Branch:** `research/three-layer-agi`
+
+### User direction
+The user proposed that the general composer should accept paragraphs of text only, and that a unified test should read text files and call the composer. The reason is that the same composer must also support users typing or pasting their requests directly, without requiring a file.
+
+### Decision
+1. **Text-only public input contract:** The public composer entry point accepts one plain-text authoring request (a string containing paragraphs). It must not require callers to construct a JSON request object or pass scenario/style/script fields as separate positional or keyword arguments.
+2. **Scenario belongs inside the request text:** The user's intended authoring scenario and relevant instructions are expressed in the text request itself. The composer must not require a separate `scenario` argument. The parser may identify scenario intent from the authored request and must preserve ambiguity rather than silently guessing; when required intent cannot be determined reliably, return a clear clarification/validation error.
+3. **Internal model remains permitted:** A validated internal request model (including the existing `AuthoringRequest` dataclass or a successor) may be used after parsing. It is an implementation detail of the pipeline, not the public input contract.
+4. **One composition path:** Directly typed/pasted text and text read from a file must enter the same public text-input function and then use the same parse → knowledge retrieval/resolution → CWSR composition → schema/semantic validation pipeline. File I/O belongs in the CLI/test adapter, not in the core composer.
+5. **Unified regression test:** Use one parameterized/looping test to read the three separate scenario request text files, pass each file's contents to the same public text-input function, and validate each generated score and analysis report. Each invocation must produce one score/report. Do not call scenario-specific builders or supply a separate scenario parameter.
+6. **Direct-input parity:** Add a direct-string test that passes an in-memory paragraph string to the same function and verifies behavior equivalent to file-supplied text. The file is a test fixture/transport, not a distinct composer input type.
+7. **Genericity and evidence:** The test validates general behavior and CWSR structure, hierarchy, provenance, uncertainty and schema/semantic conformance. It must not hard-code Li Bai-specific output expectations or treat successful composition as proof that all calligraphic claims are source-verified.
+
+### Important distinction from the current implementation
+The current active implementation exposes `AuthoringRequest` and `load_text_request(path)`; the text-file parser currently requires structured header fields including `script_profile` and `scenario`. This is not yet the text-only public contract recorded above. Refactoring should separate a pure string parser from file reading, retain an internal normalized request, and route both direct input and file input through one composer entry point.
+
+### Implementation boundary
+This entry records the agreed design direction only. No composer code, test files, request fixtures, score instances or schemas were changed in this step. Implementation and validation remain separate work. Keep changes on `research/three-layer-agi`; leave `master` untouched.
+
+## 2026-12-24 — Clarify the composer as a prose-in, general-purpose function
+
+**Record type:** Correction and clarification of the public composer API  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+
+The user corrected the previous wording: the composer is a function called by other programs or users with paragraphs of ordinary text. Those paragraphs naturally describe the requested work and may mention its script, style, scenario, performance, constraints and other requirements. The composer must not require structured headers or an explicit scenario field.
+
+### Final interface decision
+
+1. **One public argument:** The public composer is a function conceptually equivalent to `compose(text: str)`. Its only required argument is a plain-text string, which may contain one paragraph or multiple paragraphs.
+2. **Natural prose, not a mini-language:** The text is not required to follow a fixed header layout, key-value syntax, JSON structure, tagged template or mandatory field order. Users may describe the intended calligraphy request naturally.
+3. **All request dimensions are expressed in prose:** Work/content, script, style, scenario, desired detail, performance/rhythm instructions and constraints may be stated wherever natural in the text. None is exposed as a separate required function parameter.
+4. **Scenario is not a required field:** The composer may infer the scenario or authoring mode from the described intent as part of interpretation. It must not reject an otherwise meaningful request merely because there is no literal `scenario:` header. If the text genuinely leaves an essential choice unresolved, the composer should report the ambiguity or ask for clarification rather than silently inventing an answer.
+5. **Internal structure is private:** Parsing may produce an internal normalized request/model (including an `AuthoringRequest`-like object), but callers never need to construct or know that structure. Internal structured representation does not justify imposing structured input syntax on users.
+6. **Direct and file-based calls are identical:** A user interface can pass typed/pasted text directly. A CLI or test may read a text file and pass its contents to the same function. File reading is caller/adapter responsibility; it must not create a second composition API or parsing path.
+7. **Unified tests:** A unified test may iterate over three separate prose request files representing different authoring scenarios. For each file, it reads the complete text and calls the same `compose(text)` function. Also test direct in-memory prose input. No test supplies a separate scenario argument or requires structured headers.
+8. **Generic composition and validation:** Each call produces one composition result/score and its associated report. Tests check general CWSR hierarchy, WORK/RHYTHM/PERFORMANCE content, evidence/provenance, uncertainty and schema/semantic validity. They must not encode Li Bai-specific composer behavior or equate successful generation with source verification.
+
+### Correction to the previous entry
+
+The earlier phrase “the parser may identify scenario intent” should not be read as requiring scenario extraction into a mandatory field or as requiring the user to label a scenario explicitly. The user supplies prose; interpretation is the composer's responsibility. The earlier reference to three scenario text files remains a test arrangement only, not a public input format.
+
+### Implementation boundary
+
+This entry clarifies the intended public contract. It does not claim that the composer code or tests have been refactored. Implementation should be reviewed against this corrected contract before changes are made. `master` remains untouched.
+
+## 2026-12-24 — Regenerate Li Bai and Yan Zhenqing score instances through prose requests
+
+**Record type:** Score-generation plan, source-witness selection and taxonomy-ID policy  
+**Branch:** `research/three-layer-agi`
+
+### User request
+
+The user asked to regenerate score instances for Li Bai's 《静夜思》 using plain-text request files, and also create a score instance for Yan Zhenqing's 《多宝塔碑》, using taxonomy IDs and saving this discussion.
+
+### Agreed generation arrangement
+
+1. **Li Bai 《静夜思》:** create three independent ordinary-prose request files for the three reusable authoring scenarios already used by the project:
+   - quiet-studio composition;
+   - authored-rhythm composition;
+   - full-performance composition.
+   
+   Each file contains natural paragraphs describing the poem, script/style, intended scenario, desired score detail and evidence constraints. No mandatory key-value headers or explicit `scenario:` field. Each file is passed as text to the same public composer function, and each invocation produces one newly generated score instance and one analysis/coverage report. These are new generated artifacts, not migrations or copies of the archived Li Bai scores.
+
+2. **Yan Zhenqing 《多宝塔碑》:** create a separate natural-prose request for a source-transcription study. Use the National Palace Museum's record for **明拓唐顏真卿多寶塔墨拓本 冊**, collection record 33063 / object number 贈拓00036500000, as the selected textual witness. Its collection page supplies an inscription transcription beginning 大唐西京千福寺多寶佛塔感應碑文 and identifies the work as Kaishu. Preserve that this is a Ming-dynasty rubbing witness, not the original Tang stele and not the Smithsonian's separate 20th-century rubbing.
+   
+   Smithsonian Freer object F1976.26 separately identifies a 20th-century rubbing of the 752 inscription, but its current record states “Usage Conditions Apply.” Do not download, redistribute, embed or use its image pixels in the score without rights clarification. The score request may identify it as a related catalogue witness, but must not conflate it with the NPM textual witness.
+
+### Taxonomy-ID policy
+
+- All three domain versions (WORK, RHYTHM and PERFORMANCE) and the top-level taxonomy manifest version must be pinned in every generated score using the repository's taxonomy loader.
+- Use exact concept IDs that actually exist in the loaded domain taxonomies and whose declared scope applies to the target node. Do not manufacture IDs from labels or use free-text substitutes where a controlled concept is available.
+- Use WORK IDs for supported visible/structural concepts and stroke-form identities; RHYTHM IDs for authored or source-supported temporal organization; PERFORMANCE IDs only for supported performance actions or clearly labelled authored intentions.
+- A taxonomy ID's existence—especially in a PROPOSED taxonomy—does not prove that the associated claim is historically verified. Preserve concept status, evidence, source applicability and uncertainty in the instance/analysis report.
+- For Li Bai, do not treat the poem text as evidence of calligraphic stroke order, Yan-style appearance, rhythm or brush execution. Character-specific sequence must come from applicable knowledge/evidence and be qualified as conventional, candidate, reviewed or verified as appropriate.
+- For 《多宝塔碑》, distinguish textual transcription, conventional character stroke order, visible rubbing observations, and historical brush-event/performance claims. Do not infer brush pressure, speed, trajectory or the historical calligrapher's exact movements from textual transcription alone. Any source-image analysis must identify the exact rubbing witness and rights-cleared asset.
+
+### Required prerequisite: fix the composer before generating
+
+Repository inspection on this branch shows that the current public implementation does **not yet satisfy** the prose-only API decision:
+- `compose_score` still takes an internal `AuthoringRequest` object rather than one plain-text string.
+- `load_text_request(path)` still parses a fixed key/value header format and requires explicit `script_profile` and `scenario` fields.
+- `_validate_request` still rejects a missing explicit scenario.
+
+Therefore, do not claim that prose-only requests have already been composed, and do not work around the agreed interface by writing structured headers or calling the internal dataclass directly. First refactor the public function to accept ordinary text and keep normalized structured data private. A file-reading adapter and direct typed/pasted input must call that same function. Then add the four prose request files, run the unified file-driven regression test plus direct-string parity tests, and generate the four score/report pairs through that API.
+
+### Validation and artifact gates
+
+- Audit the current CWSR v1.2.1 schema and semantic validator before generation, particularly how unresolved/low-confidence stroke-sequence candidates are represented. Preserve candidate availability and confidence limitations; do not falsely mark incomplete knowledge as a complete verified stroke plan.
+- Verify exact text, punctuation, source witness, provenance, taxonomy pins and concept scope for every score.
+- Validate every generated JSON against the CWSR v1.2.1 JSON Schema and semantic validator; retain each analysis/coverage report.
+- Render PDF/SVG only after the canonical JSON passes validation. Rendering is a derived presentation, not evidence of historical correctness.
+- Keep prior Li Bai artifacts in the legacy archive. Do not overwrite them or reactivate poem-specific builders.
+- Keep all work on `research/three-layer-agi`; `master` remains untouched.
+
+### Sources reviewed
+
+- National Palace Museum, **明拓唐顏真卿多寶塔墨拓本 冊**, collection record 33063: https://digitalarchive.npm.gov.tw/Collection/Detail/33063?dep=P
+- Smithsonian National Museum of Asian Art, **The Duobao Pagoda Stele in standard script**, object F1976.26: https://asia-archive.si.edu/object/F1976.26/
+- Smithsonian current collection record and media-rights statement: https://asia.si.edu/explore-art-culture/collections/search/edanmdm%3Afsg_F1976.26/
+- Palace Museum, **多宝塔碑**, object 新00045721: https://www.dpm.org.cn/collection/impres/234169.html
+- Palace Museum, **宋拓多宝塔感应碑册**, object 新00107837: https://www.dpm.org.cn/collection/impres/259373.html
+- Palace Museum, **宋拓唐颜真卿书多宝塔感应碑册**, object 故00004674: https://www.dpm.org.cn/collection/impres/261924.html
+
+### Implementation boundary
+
+This entry records the requested generation plan and the evidence/API constraints found during inspection. In this step, no composer code, request files, score instances, reports, PDFs or SVGs were generated or modified. The next implementation step is the prose-only composer refactor and its tests, followed by the four new request-driven generations. `master` remains untouched.
+
+
+
+## 2026-12-24 — Composer refactor and Duobao Pagoda prose request: implementation audit
+
+**Record type:** Implementation request, API audit and schema dependency finding  
+**Branch:** `research/three-layer-agi`
+
+### User request
+
+The user asked to update the general CWSR composer, create natural-prose request text files for Yan Zhenqing's 《多宝塔碑》, load those files in a unified test that calls the composer, and save this discussion.
+
+### Current implementation findings
+
+The active branch was inspected before changes:
+
+- `general_cwsr_composer.py` still exposes `compose_score(request: AuthoringRequest)`; it does not yet expose the agreed prose-only `compose(text: str)` public entry point.
+- `load_text_request(path)` still parses a fixed key/value header mini-language and requires both `script_profile` and `scenario`.
+- `_validate_request` still requires an explicit scenario.
+- Both the module CLI and `tools/generate_cwsr_score.py` currently load a structured internal request before calling `compose_score`.
+- The notation-authoring README currently describes the structured request API as implemented; it must be corrected when the public API is actually refactored.
+- The active tests still assert that a text request without an explicit scenario is invalid. Those tests must be replaced by prose-input and file/direct-input parity tests.
+
+### Additional blocking dependency: incomplete stroke plans
+
+The schema and semantic validator were inspected because the previously recorded policy requires uncertain candidates and unresolved knowledge to remain visible rather than being discarded or falsely marked complete.
+
+- The active CWSR v1.2.1 JSON Schema currently constrains a present `stroke_plan.plan_status` to `complete`.
+- The active semantic validator requires every character node to have a non-empty, determinate, contiguous stroke sequence with a WORK stroke type and RHYTHM/PERFORMANCE carriers.
+- The composer independently enforces the same all-characters-complete condition through `_require_determinate_stroke_plans`.
+- Therefore, merely changing the composer parser/API will not permit a truthful Duobao transcription score when one or more glyphs have only candidate or unresolved stroke-order evidence. The schema and semantic validator currently prevent that representation.
+
+This is a material scope dependency, not a test-fixture issue. The score model must be extended in a versioned, schema-valid way to distinguish at least: (a) verified/accepted complete sequence, (b) available but unaccepted candidate sequence(s), and (c) no determinate sequence currently available. A candidate must not be treated as an accepted sequence, and the instance/report must preserve why confidence is limited. Whether this is a compatible optional extension or requires a new schema version must be decided by inspecting the complete schema/validator and existing instances before implementation.
+
+### Duobao request/source boundary
+
+- Use the National Palace Museum record 33063 / object 贈拓00036500000 as the selected Ming-dynasty rubbing witness for the transcription request.
+- Do not conflate that textual witness with the Smithsonian's separate 20th-century rubbing F1976.26.
+- The request text must identify the requested text as an excerpt/transcription study and must not imply that editorial line breaks reproduce the rubbing's physical layout.
+- Textual transcription alone does not prove conventional stroke order, visible stroke construction, historical brush-event order, rhythm, pressure, speed or trajectory.
+- The request and resulting score must pin the exact loaded WORK/RHYTHM/PERFORMANCE taxonomy versions and use only exact IDs whose domain and scope are valid. Taxonomy membership does not itself verify a historical claim.
+
+### Proposed implementation scope for approval
+
+1. Refactor the composer to expose one public prose entry point, conceptually `compose(text: str)`. Direct input and file-loaded input must call this same function. Keep any normalized request object private.
+2. Replace the strict header parser with a plain-text reader/adapter; do not require key/value headers or an explicit scenario field. If the prose leaves an essential authoring choice genuinely ambiguous, return a clear clarification result rather than guessing.
+3. Update both CLI entry points and README to use the prose API.
+4. Add one Duobao Pagoda prose request fixture, with its excerpt, witness identity, attribution caveat, transcription/layout limits, evidence constraints and no unsupported historical-performance assumptions.
+5. Add one unified test that reads the prose fixture(s), calls the same public composer function for each file, and checks the generated score/report; also add direct in-memory text parity.
+6. Extend schema/semantic validation and composer coverage reporting to preserve candidate/unresolved stroke knowledge truthfully. Decide whether this requires a new CWSR schema version before editing.
+7. Validate taxonomy IDs and scope, provenance, JSON Schema and semantic conformance. Do not generate a score or claim a successful composer run until these gates pass.
+
+### Files identified for the implementation review
+
+- `layer1_intelligence/notation_authoring/general_cwsr_composer.py`
+- `layer1_intelligence/notation_authoring/tests/test_general_cwsr_composer.py`
+- `layer1_intelligence/notation_authoring/README.md`
+- `tools/generate_cwsr_score.py`
+- `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json` (or a newly versioned successor)
+- `layer2_notation/notation_system/validation/score_semantic_validator.py`
+- `layer1_intelligence/notation_authoring/requests/` (new Duobao prose request fixture; exact filename to be selected)
+- `layer1_intelligence/docs/dialogue_log.md`
+
+### Status and approval boundary
+
+This audit and discussion entry is saved. No composer code, schema, validator, test, README, CLI, request fixture, score instance, coverage report or rendered artifact was changed in this step. No test was run, and no generation success is claimed. `master` remains untouched.
+
+Before implementation commits, the user must approve the schema/semantic-validator scope expansion needed to represent candidate and unresolved stroke sequences. The affected files, risk and validation plan are now explicit above.
+
+
+## 2026-12-24 — Clarify candidate stroke-sequence acceptance versus unresolved rejection
+
+**Record type:** User decision refining composer validation and human-review policy  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+
+The user clarified the stroke-sequence gate for composer generation:
+
+- A character whose required stroke sequence remains genuinely unresolved must be rejected; the composer must not generate a score by inventing or omitting the required sequence.
+- A character with an available candidate sequence may be accepted for composition.
+- Candidate sequences must carry an explicit note indicating that human review is needed. They must not be presented as verified or authoritative merely because the composer can use them.
+
+### Agreed policy
+
+1. **No usable sequence (unresolved): reject.** If a required character has neither a verified sequence nor a usable candidate sequence, composition fails with a clear diagnostic identifying the character and unresolved requirement. The composer must not guess a sequence.
+2. **Candidate sequence available: accept with review warning.** The candidate may be included in the generated score, but its epistemic/verification status must remain candidate/provisional. Add an explicit human-readable note, for example: “Needs human review; this stroke sequence is provisional and has not been verified.” Preserve the candidate source, rationale, confidence/limitations and any alternative ordering where available.
+3. **Verified sequence: accept as verified.** A sequence may be treated as verified only when the applicable evidence and review/acceptance requirements have actually been satisfied. Preserve its provenance and verification status.
+4. **Do not conflate availability with verification.** “Usable for generating a draft score” and “verified as authoritative” are different states. A candidate can satisfy the first without satisfying the second.
+5. **Human review is a gate for promotion, not necessarily for draft generation.** Candidate-based scores may be generated as reviewable drafts; candidate claims must not be promoted to verified knowledge until the required human review and acceptance are recorded.
+
+### Schema and validator implications
+
+The existing v1.2.1 schema and semantic validator currently require `stroke_plan.plan_status = complete` and a determinate stroke sequence. The implementation must be revised so that:
+- unresolved required sequences still fail;
+- candidate sequences with sufficient structure to instantiate a provisional sequence can pass draft-generation validation;
+- candidate status and the human-review note are explicit, machine-readable and visible in the score/report;
+- verified status remains distinct from candidate status.
+
+The exact representation and whether this requires a new schema version must be determined by auditing the complete schema, validator, taxonomy/provenance conventions and existing instances before implementation. Do not label a candidate `complete` or verified merely to bypass the current validator. If candidate alternatives do not determine a single sequence, preserve the alternatives/partial order and do not fabricate a total order; composition should only proceed where the score schema can represent that uncertainty honestly.
+
+### Effect on the pending composer task
+
+The prose-only public composer refactor, Duobao Pagoda prose request file(s), and unified file-driven test remain the next implementation work. The unified test should include at least:
+- a verified-sequence case that composes;
+- a candidate-sequence case that composes and carries the human-review note/status;
+- an unresolved-sequence case that is rejected;
+- direct in-memory prose and file-loaded prose using the same public composer function.
+
+This decision supersedes the earlier assumption that all non-verified sequences must be rejected. It does not relax the rejection rule for genuinely unresolved characters.
+
+### Status and approval boundary
+
+This entry records the user's clarification and the resulting implementation policy. No composer, schema, semantic validator, tests, prose request files, score instances or reports were modified in this step; no tests were run. Implementation remains on `research/three-layer-agi`, and `master` remains untouched.
+
+
+## 2026-12-24 — Implementation authorization and resolver/schema audit
+
+**Record type:** User authorization, implementation acceptance policy and current code audit  
+**Branch:** `research/three-layer-agi`
+
+### User authorization
+
+The user explicitly approved proceeding with the composer, schema/validator and test changes described in the preceding audit, and asked that this discussion be saved. Work is restricted to this branch; `master` remains untouched.
+
+### Confirmed implementation requirements
+
+- Expose one public natural-prose composer entry point, `compose(text: str)`; file loading must read UTF-8 text and pass the resulting string to that same entry point.
+- Keep normalized authoring structures internal. Do not require a YAML-like/key-value header or explicit `scenario:` field in user prose.
+- Infer the script and authoring intent only when the prose supports them. If a required choice is genuinely ambiguous, return a clear clarification error/result rather than silently guessing.
+- Add a natural-prose request fixture for Yan Zhenqing's 《多宝塔碑》, identifying the National Palace Museum Ming-rubbing textual witness (collection record 33063 / 贈拓00036500000) and preserving transcription/layout and historical-performance limitations.
+- Add unified file-driven and direct-string tests through the same public API.
+- Verified sequences may compose as verified; usable candidate sequences may compose only as candidate/provisional and must carry a clear human-review note; a required sequence with no usable verified or candidate sequence must reject composition.
+- Candidate status is not a synonym for completion or verification. Preserve source, rationale, confidence, limitations and alternatives/partial order where present. Do not fabricate a total order from unresolved alternatives.
+
+### Additional evidence from the active resolver and source records
+
+- The GF 0023-2020 local dataset explicitly scopes itself to Mainland China standardized Simplified Chinese forms and primary stroke features. Its records use `sequence_status: primary_feature_transcribed` and `full_stroke_subtype_status: pending_subtype_mapping`; this is an authoritative primary-feature sequence within the stated scope, while subordinate script-specific subtype detail remains unresolved.
+- The resolver currently selects syntactically valid exact-glyph sequences without making `sequence_status` determine verified-versus-candidate acceptance. It currently writes `stroke_plan.plan_status: complete` for the selected GF records even when subordinate subtype mapping is pending. That field currently means a determinate primary-feature sequence exists, but its name can be misread as complete verified calligraphic knowledge; score notes/detail-level must continue to disclose the narrower scope.
+- The separate Li Bai research-candidate dossier is deliberately outside active exact-character search roots and explicitly prohibits promotion of its candidates into composer stroke plans. It must not be silently ingested merely to make candidate tests pass. Candidate acceptance should be tested with a clearly controlled candidate fixture or an explicitly approved candidate source path, not by bypassing the dossier's restrictions.
+- The active schema requires `plan_status: complete`; the semantic validator independently requires the same. A candidate status therefore needs an explicit schema/semantic representation, with a required review note and a machine-readable status.
+- The existing geometry fallback is font-derived ordered vector data, not historical brush execution; its provenance and limitations must remain explicit.
+
+### Current status at the end of this audit
+
+This entry records authorization and the verified source-code/data findings. It does **not** claim that the implementation has been completed. The composer, schema, validator, CLI, README, test suite and request fixtures still require coordinated edits and actual test execution. No score or rendered artifact has been generated in this step. No commit/push of implementation changes is claimed here.
+
+
+## 2026-12-24 — CL pass repair and general-composer parameter boundary
+
+**Record type:** User authorization, taxonomy CI repair, and composer design clarification  
+**Branch:** `research/three-layer-agi`
+
+### User instruction
+
+The user approved fixing the CL/CI failure, pushing the correction to this branch, and rerunning the checks. The user additionally clarified that the CWSR composer must remain general: choices and parameters that vary between example works or authoring requests belong in the external request text file, not as example-specific constants embedded in the composer. The user asked whether the composer is too constrained and asked to save this discussion.
+
+### Applied CI repair
+
+The WORK Kaishu stroke-type partition is listed in `taxonomy/work/manifest.json` with role `script_specific_stroke_types`. The partition file lacked its matching top-level `role` field, causing the manifest-driven loader to raise `Concept partition identity mismatch`. Added the matching field to:
+
+- `layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json`
+
+No validation rule was weakened and no taxonomy concept, glyph, status, or evidence record was changed.
+
+### Composer generality audit finding
+
+The active `general_cwsr_composer.py` is reusable across arbitrary text and script inputs, but it still embeds a number of variable authoring choices in code:
+
+- It requires one of four hard-coded scenario names.
+- `_apply_scenario_profile` contains fixed RHYTHM/PERFORMANCE concept selections, event ordering, relative values, and descriptive notes for each scenario.
+- The text-request parser accepts only a fixed list of scalar headers and a few composition fields; it cannot yet express arbitrary per-request RHYTHM/PERFORMANCE annotations, events, relations, or other supported instance-level choices.
+- The scenario validation function hard-codes the concept/scope expectations associated with those templates.
+- The strict determinate-stroke-plan gate is a deliberate content-integrity constraint, not a generality defect: unresolved required stroke sequences must still reject generation; verified or explicitly usable candidate plans may be treated according to the separately approved evidence-status policy.
+
+These findings mean the composer is not wholly example-specific, but its authoring interface is more rigid than the intended general-purpose composer. It is not appropriate to solve this by adding more example branches or by silently choosing defaults.
+
+### Required direction for the next composer revision
+
+1. Keep the composer engine generic and reusable. Do not encode a particular poem, text, calligrapher, exemplar, page layout, rhythm arc, performance sequence, or other example-specific authoring choice as a special case.
+2. Put request-varying content in the external UTF-8 text request file. The request format should support text/work content, title/creator/language, script and style/exemplar intent, scenario or authoring mode where relevant, page/layout preferences, evidence constraints, and explicit WORK/RHYTHM/PERFORMANCE instance-level annotations/events/relations.
+3. Separate generic mechanics (parsing, hierarchy construction, knowledge retrieval, taxonomy/scope checks, provenance, validation, serialization) from author-supplied instance data.
+4. Treat scenario profiles as reusable optional templates/configuration data, not hidden composer behavior. A request may reference a named template or supply explicit annotations/events; request-specific values must remain outside Python source.
+5. Avoid forcing an explicit scenario when the request is a source transcription or when no rhythm/performance scenario is asserted. Missing optional authoring choices must not be fabricated. Ask for clarification only when a required choice cannot be safely inferred or represented.
+6. Preserve strict epistemic rules: do not invent stroke sequences or physical brush execution; preserve candidate/verified distinctions and review notes; reject genuinely unresolved required stroke plans.
+7. Add tests proving two substantially different text request files can drive the same public composer path without editing composer code, including different optional RHYTHM/PERFORMANCE content and a source-transcription request with no invented performance.
+8. Review the request grammar and public API together; avoid building a second independent authoring path for prose versus file input.
+
+### Current status
+
+The taxonomy role correction has been committed to this branch. This log records the user's composer design clarification and the code-audit findings. The broader composer refactor has not yet been implemented or tested; no claim is made that the composer has become fully data-driven. CI rerun is pending. `master` remains protected and must not be modified or merged without separate review and explicit approval.
+
+
+## 2026-12-24 — Keep human-authored composer requests minimal
+
+**Record type:** User clarification of the natural-language request format and default handling  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+
+The user emphasized that the composer request text file is written by a human, so it must be kept as easy and concise as possible. Fields with sensible defaults should be omittable; the composer should apply those defaults internally.
+
+### Decisions
+
+1. **Human-first input:** Treat the UTF-8 request file as a short natural-language brief, not a technical configuration form or a mandatory list of key/value fields.
+2. **Omit defaultable fields:** Do not require the user to specify fields for which the generic composer has a safe, documented default. Missing optional fields are normal and must not make the request invalid.
+3. **Defaults live in the composer:** Define generic defaults centrally in the composer (or its generic configuration), not repeated in every request file. Defaults must not encode a particular poem, calligrapher, exemplar, or example-specific artistic decision.
+4. **Keep variable choices in the request:** When a work-specific choice matters—such as the requested script/style, source witness, layout preference, or an intended RHYTHM/PERFORMANCE treatment—the human may state it naturally in the request. Do not hide such example-specific decisions in composer code.
+5. **No fabricated intent:** Apply defaults only where they are genuinely safe and semantically neutral. If an omitted value is essential and cannot be inferred without inventing authorial intent or unsupported historical/artistic facts, ask for clarification or return a clear diagnostic.
+6. **Transparent normalization:** The composer should retain or report which values were explicitly supplied, which were inferred, and which came from defaults, so the resulting score's provenance and assumptions remain auditable.
+7. **Simple input, rigorous output:** Keep the human request minimal while preserving detailed Layer-2 output, taxonomy/scope checks, provenance, evidence status, candidate-review notes, and strict rejection of genuinely unresolved required stroke sequences.
+
+### Practical rule
+
+A user should be able to provide the work text and only the additional instructions that matter for that particular work. They should not need to fill in every supported field or repeat standard defaults. The same general composer must handle all such requests; no example-specific branches or hard-coded artistic profiles are permitted.
+
+### Status and implementation boundary
+
+This entry records the design decision. It does not claim that the request parser, composer defaults, tests, or documentation have yet been refactored. Implementation and CI validation remain follow-up work on `research/three-layer-agi`. `master` remains untouched.
+
+
+## 2026-12-24 — Refactor human composer requests and remove hidden scenario profiles
+
+**Record type:** Composer/API implementation and request-format revision  
+**Branch:** `research/three-layer-agi`
+
+### User authorization and design intent
+
+The user asked to update the general composer and its human-authored request text files, and to save this discussion. The request file must remain easy for a person to write: work text is the only required content; safe defaults are internal; optional work-specific details stay in the request; no example-specific choices are hidden in composer code.
+
+### Implemented changes
+
+- Made `kaishu` the documented default script when a human request omits script selection; the normalization report records whether the script was explicit, inferred from the brief, or defaulted.
+- Made scenario/mode optional. An omitted mode is not an error.
+- Removed the composer's built-in scenario-to-RHYTHM/PERFORMANCE templates. A mode label is metadata only; it no longer silently invents tempo arcs, gestures, or performance events. Request-specific domain content must be explicitly authored or supported by reviewed evidence.
+- Added a natural-language request parser with an optional `---TEXT---` boundary. A file containing only work text is valid. A short prose preamble and optional labels (Title, Creator, Language, Script, Style, Exemplar, Mode, Evidence limits) may be supplied when relevant.
+- Added the public `compose(text: str)` entry point. Text loaded from a file and text supplied directly use the same parser and composer API. Updated both composer CLIs accordingly; the legacy structured JSON loader remains for compatibility.
+- Added two human-readable request examples: a minimal text-only request and a Yan Family Temple Stele opening-excerpt brief with transcription/layout and historical-performance limitations.
+- Updated composer tests and the notation-authoring README to reflect optional fields, defaults, file/direct API parity, and the prohibition on hidden artistic profiles.
+
+### Epistemic and validation boundaries
+
+The refactor does not weaken schema or semantic validation, does not invent stroke sequences, and does not treat a mode label or text transcription as evidence of historical brush execution. A genuinely unresolved required stroke sequence remains a generation failure. This change does not yet implement the separately recorded candidate-sequence schema/validator extension; candidate acceptance must not be claimed until that explicit status and review-note representation is implemented and tested.
+
+### Validation and repository status
+
+The code and test changes are prepared for a fresh CI run; no passing result is claimed until GitHub Actions completes. Work is confined to `research/three-layer-agi`; `master` remains untouched.
+
+
+### Follow-up: preserve optional work-specific intent in human prose
+
+The request parser also accepts optional multiline `Composition:`, `Rhythm:`, and `Performance:` sections. Their prose is preserved as explicitly requested intent in the work's information attributes and reported in request normalization. These sections are optional and may be omitted. They are not silently converted into taxonomy annotations or treated as historical evidence; canonical WORK/RHYTHM/PERFORMANCE content still requires explicit authoring or reviewed evidence.
+
+The Yan Family Temple Stele text request now demonstrates these optional sections while the minimal text-only request remains unchanged. The first CI run for the refactor stopped in the pre-existing taxonomy conformance stage on a WORK concept ID/domain mismatch (`cwsr.work.stroke.type.kaishu.wo_gou`); the full unittest suite was skipped. This taxonomy issue is being kept separate from the composer/request-format changes.
+
+
+### Follow-up: allow request-defined mode labels
+
+Removed the remaining fixed allow-list of scenario/mode names. An optional `Mode:` value is now a free descriptive label from the human request and is stored as metadata only. It does not select a built-in template or force any RHYTHM/PERFORMANCE output. The only required request content remains the work text; mode labels are optional and may vary without composer source changes.
+
+
+### Follow-up: migrate the existing plain-text request to the human brief format
+
+Updated the existing `libai_jingyesi_kaishu.txt` request to the same optional-prose format rather than leaving a second incompatible key/value parser format in the active CLI path. Added optional `Score ID:` and `Score Version:` labels so request-specific identifiers remain in the text file. The mode is now free descriptive text and remains metadata only. The existing generation workflow continues to call the generic CLI; the poem-specific content and evidence constraints stay in the request file, not in composer code.
+
+
+## 2026-12-24 — Add missing WORK domain metadata to Kaishu concepts
+
+**Record type:** User-authorized taxonomy conformance repair and validation follow-up  
+**Branch:** `research/three-layer-agi`
+
+### User authorization
+
+The user explicitly approved adding the missing per-concept `domain: "WORK"` metadata to the 32 Kaishu stroke-type records identified by the taxonomy loader, rerunning CI, and saving this discussion. This authorization applies only to the feature branch; `master` remains untouched.
+
+### Applied repair
+
+Updated `layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json`. All 32 concept records now declare `domain: "WORK"`, matching their CWSR WORK IDs and the containing taxonomy partition. This is a metadata-only correction: concept IDs, names, definitions, symbols, evidence, statuses, and composition data were not changed. No validator or validation rule was weakened.
+
+**Commit:** `fa1bf280f352ccb4e5ba885e1b1bc7ec60aa729d`
+
+### Validation status
+
+The metadata repair has been committed. GitHub Actions reruns are the next validation step; their results must be recorded separately and must not be described as passing until the relevant workflow jobs complete successfully. Any subsequent failure should be investigated at its actual source rather than bypassed by relaxing conformance checks.
+
+### Scope boundary
+
+Only the Kaishu taxonomy partition was changed in this repair. The general composer/request-format work and the separately pending candidate-versus-verified stroke-sequence schema/validator work remain distinct. No merge to `master` is authorized by this entry.
+
+
+### Follow-up validation attempt
+
+The push-triggered workflow run `51483532796` was initially cancelled before executing test steps (the only job ended during setup). The cancelled job was successfully re-queued through GitHub Actions; attempt 2 was still queued/pending at the time this note was saved. Therefore, no passing test result is claimed yet. Track the run at https://github.com/yvsoucom/Calligraphy/actions/runs/51483532796 and update this record when it completes.
+
+
+## 2026-12-24 — Correct stale WORK taxonomy count assertions after Kaishu partition repair
+
+**Record type:** User-authorized test maintenance, CI follow-up, and discussion record  
+**Branch:** `research/three-layer-agi`
+
+### User authorization
+
+After reviewing the failed CI run, the user explicitly approved investigating the two failing WORK-count assertions, correcting them if the manifest confirmed the new count, rerunning validation, and saving this discussion.
+
+### Audit finding
+
+The WORK domain manifest declares eight concept partitions with counts 16 + 27 + 10 + 26 + 17 + 18 + 5 + 32 = **151**. The final 32 concepts are the Kaishu-specific stroke-type partition (`stroke_types/kaishu.json`), explicitly registered with role `script_specific_stroke_types`. Its domain manifest declares `concept_count: 151`. The earlier test expectation of 119 omitted this registered 32-concept partition.
+
+The manifest-driven loader independently checks each partition's declared role, per-file count, domain metadata, canonical ID prefix, uniqueness, and the aggregate domain count. The earlier taxonomy metadata repair made those 32 records valid members of WORK; the resulting 151 count is therefore the intended manifest-defined total, not an unexplained runtime increase.
+
+### Applied test corrections
+
+Updated only the two stale assertions:
+
+- `tests/test_cwsr_domain_taxonomies.py`: expected WORK concept count changed from 119 to 151; RHYTHM remains 37 and PERFORMANCE remains 31.
+- `tests/test_cwsr_v1_authoring_renderer.py`: expected migration validation report count changed from 119 to 151; RHYTHM and PERFORMANCE remain unchanged.
+
+No taxonomy content, loader, schema, semantic validator, or validation rule was weakened or modified in this step.
+
+**Test assertion commits:**
+- `540b97b2916c59113f215c206a690b0ecf4ea2d8`
+- `d68e2d6d8ce26fe41d4fdbc10b040cfe94c64d49`
+
+### Validation status
+
+The updated test assertions have been pushed to `research/three-layer-agi`. A fresh CI run must complete before any pass is claimed. Record the exact workflow result and test totals in a follow-up entry. No merge to `master` is authorized; `master` remains untouched.
+
+
+
+## 2026-12-24 — Review requested before merging research branch into master
+
+**Record type:** Merge-scope audit and user discussion record  
+**Repository:** `yvsoucom/Calligraphy`  
+**Development branch:** `research/three-layer-agi`  
+**Target branch:** `master`
+
+### User request
+
+The user requested merging `research/three-layer-agi` into `master` and saving this discussion. The established repository safeguard remains in force: review the exact changes, risks, and validation status, present that review, and obtain the user's approval of the specific merge scope before performing the merge.
+
+### Branch comparison
+
+At the time of this audit, GitHub's compare endpoint reported:
+
+- Base `master`: `483991c71fadb425e0e15a1e76d5a3849ac4a1cb`.
+- Development branch: `research/three-layer-agi`.
+- Branch relationship: 102 commits ahead, 0 behind.
+- Changed paths: 20 files.
+- Aggregate diff: 8,973 additions and 370 deletions.
+- No open pull request was found for this repository.
+
+The comparison included the general CWSR composer and tests, WORK taxonomy and Kaishu additions, Japanese and Korean inventory files, a generation workflow, request examples, and the expanded dialogue log.
+
+### Material review observations and risks
+
+1. The Japanese Kanji radical-index registry describes itself as an initial inventory pending Japanese-form and exemplar review. It explicitly distinguishes Unicode radical-index identity from verified Japanese forms, allographs, decomposition, and calligraphic stroke order.
+2. The Korean Hangul Jamo registry describes itself as a modern Jamo inventory pending Korean review; Unicode identity is not presented as proof of handwritten glyph form, calligraphic sequence, or brush execution.
+3. The WORK taxonomy manifest is marked `PROPOSED`; it states that the catalogue is not exhaustive and that proposed concepts/glyphs are not approved production semantics until reviewed.
+4. The branch adds a GitHub Actions workflow that has `contents: write` permission and can generate and commit a Li Bai score when its request file changes on the development branch. This automation should remain scoped and its credential/write behavior understood.
+5. The last fully confirmed CI pass available in the discussion was workflow run #1873, attempt 2, on commit `d68e2d6d8ce26fe41d4fdbc10b040cfe94c64d49`. The exact current branch-tip SHA and its corresponding CI status had not yet been independently confirmed during this review; therefore the run is not represented as proof that the exact branch tip passed.
+
+### Decision and status
+
+This entry records the review and the user's merge request. It does not record a completed merge or authorize bypassing the established review gate. `master` remains unchanged. The next step is to present the reviewed scope and obtain explicit approval for merging this specific 102-commit / 20-file branch state. After approval, refresh the branch comparison and CI status before merging, and record the merge commit and post-merge verification separately.

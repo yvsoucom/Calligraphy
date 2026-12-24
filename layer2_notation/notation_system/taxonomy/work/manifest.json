@@ -54,9 +54,14 @@
       "path": "whole_work.json",
       "role": "whole_work",
       "concept_count": 5
+    },
+    {
+      "path": "stroke_types/kaishu.json",
+      "role": "script_specific_stroke_types",
+      "concept_count": 32
     }
   ],
-  "concept_count": 119,
+  "concept_count": 151,
   "governance": {
     "concept_owns_optional_symbol": true,
     "standalone_symbol_registry": false,
@@ -82,5 +87,13 @@
       "rule": "Do not promote an editorial or inferred category to a historical or authoritative fact without supporting evidence and review."
     },
     "note": "This domain taxonomy is a draft target structure. PROPOSED concepts and embedded glyphs are not approved production semantics until reviewed."
+  },
+  "stroke_types": {
+    "directory": "stroke_types/",
+    "status": "PROPOSED",
+    "catalogue_files": {
+      "kaishu": "stroke_types/kaishu.json"
+    },
+    "description": "Script-specific canonical stroke-type concepts. Keep these distinct from qualitative script profiles and shared cross-script stroke families."
   }
 }

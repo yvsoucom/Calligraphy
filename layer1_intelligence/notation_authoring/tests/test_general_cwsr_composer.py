@@ -14,6 +14,8 @@ from jsonschema import Draft202012Validator
 from layer1_intelligence.notation_authoring.general_cwsr_composer import (
     AuthoringRequest,
     compose_score,
+    compose,
+    parse_request_text,
     apply_human_stroke_plan,
     save_score_instance,
     load_text_request,
@@ -129,52 +131,61 @@ class GeneralComposerTests(unittest.TestCase):
         self.assertEqual(report["candidate_count"], 0)
 
 
-    def test_text_request_extracts_scenario_and_multiline_text(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "request.txt"
-            path.write_text(
-                "title: Test Work\n"
-                "script_profile: kaishu\n"
-                "scenario: rhythm_authored\n"
-                "composition.orientation: vertical\n"
-                "authoring_intent: Relative pacing only\n"
-                "evidence_constraints: No inferred brush geometry\n"
-                "text: |\n"
-                "  春眠不觉晓，\n"
-                "  处处闻啼鸟。\n",
-                encoding="utf-8",
-            )
-            request = load_text_request(path)
-        self.assertEqual(request.scenario, "rhythm_authored")
-        self.assertEqual(request.text, "春眠不觉晓，\n处处闻啼鸟。")
-        self.assertEqual(request.composition["orientation"], "vertical")
-        self.assertEqual(request.authoring_intent, "Relative pacing only")
+    def test_text_request_accepts_optional_brief_and_omitted_defaults(self):
+        request = parse_request_text(
+            "Please make a source transcription study.\n"
+            "Title: Minimal example\n"
+            "---TEXT---\n"
+            "一\n二"
+        )
+        self.assertEqual(request.text, "一\n二")
+        self.assertEqual(request.script_profile, "kaishu")
+        self.assertIsNone(request.scenario)
+        self.assertEqual(request.title, "Minimal example")
+        self.assertEqual(request.request_normalization["script_profile"], "default:kaishu")
+        self.assertEqual(request.request_normalization["scenario"], "omitted")
 
-    def test_text_request_requires_explicit_scenario(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "missing-scenario.txt"
-            path.write_text(
-                "script_profile: kaishu\ntext: |\n  永\n",
-                encoding="utf-8",
-            )
-            with self.assertRaisesRegex(ValueError, "scenario"):
-                load_text_request(path)
+    def test_text_request_extracts_explicit_script_and_optional_style(self):
+        request = parse_request_text(
+            "A short authored example.\n"
+            "Script: Xingshu\n"
+            "Style: Mi Fu\n"
+            "Mode: experimental calligraphy workshop\n"
+            "Score ID: custom-score-id\n"
+            "Score Version: 2.0-draft\n"
+            "---TEXT---\n"
+            "山重水复疑无路。"
+        )
+        self.assertEqual(request.script_profile, "xingshu")
+        self.assertEqual(request.style, "Mi Fu")
+        self.assertEqual(request.scenario, "experimental calligraphy workshop")
+        self.assertEqual(request.score_id, "custom-score-id")
+        self.assertEqual(request.score_version, "2.0-draft")
+        self.assertEqual(request.text, "山重水复疑无路。")
 
-    def test_compose_rejects_missing_or_unsupported_scenario(self):
-        for scenario in (None, "invented_scenario"):
-            with self.subTest(scenario=scenario):
-                request = AuthoringRequest(
-                    text="字", script_profile="kaishu", scenario=scenario
+    def test_compose_allows_omitted_or_user_defined_mode_without_templates(self):
+        for scenario in (None, "a user-defined ceremony and writing process"):
+            request = AuthoringRequest(
+                text="字", scenario=scenario,
+                stroke_plans=synthetic_stroke_plans("字"),
+            )
+            score, report = compose_score(
+                request, knowledge_root=Path("/__general_composer_test_empty_knowledge__")
+            )
+            self.assertEqual(report["scenario"], scenario)
+            self.assertEqual(score["metadata"]["script_profile"], "kaishu")
+            self.assertNotIn("rhythm", score["work"])
+            self.assertNotIn("performance", score["work"])
+            if scenario:
+                self.assertEqual(
+                    score["work"]["information"]["attributes"]["authoring_scenario"],
+                    scenario,
                 )
-                with self.assertRaisesRegex(ValueError, "scenario"):
-                    compose_score(
-                        request,
-                        knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
-                    )
 
-    def test_scenario_profile_is_applied_to_the_work_hierarchy(self):
+    def test_scenario_label_does_not_invent_rhythm_or_performance(self):
         request = AuthoringRequest(
-            text="甲乙\n丙丁", script_profile="kaishu", scenario="rhythm_authored",
+            text="甲乙\n丙丁", script_profile="kaishu",
+            scenario="rhythm_authored",
             stroke_plans=synthetic_stroke_plans("甲乙\n丙丁"),
         )
         score, report = compose_score(
@@ -184,13 +195,56 @@ class GeneralComposerTests(unittest.TestCase):
             score["work"]["information"]["attributes"]["authoring_scenario"],
             "rhythm_authored",
         )
-        self.assertIn("rhythm", score["work"])
-        self.assertIn("rhythm", score["work"]["pages"][0]["lines"][0])
-        self.assertIn("rhythm", score["work"]["pages"][0]["lines"][0]["characters"][0])
+        self.assertNotIn("rhythm", score["work"])
+        self.assertNotIn("performance", score["work"])
         self.assertEqual(report["scenario"], "rhythm_authored")
-        serialized = json.dumps(score, ensure_ascii=False).lower()
-        self.assertNotIn("stroke_geometry", serialized)
-        self.assertNotIn("trajectory_points", serialized)
+
+    def test_optional_composition_rhythm_performance_sections_are_preserved(self):
+        request = parse_request_text(
+            "Composition:\nKeep the two editorial lines as supplied.\n"
+            "Rhythm:\nDo not infer historical rhythm.\n"
+            "Performance:\nDo not infer historical brush execution.\n"
+            "---TEXT---\n甲\n乙"
+        )
+        score, report = compose_score(
+            AuthoringRequest(
+                text=request.text,
+                script_profile=request.script_profile,
+                composition_intent=request.composition_intent,
+                rhythm_intent=request.rhythm_intent,
+                performance_intent=request.performance_intent,
+                stroke_plans=synthetic_stroke_plans(request.text),
+            ),
+            knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+        )
+        attributes = score["work"]["information"]["attributes"]
+        self.assertEqual(attributes["requested_composition_intent"], "Keep the two editorial lines as supplied.")
+        self.assertEqual(attributes["requested_rhythm_intent"], "Do not infer historical rhythm.")
+        self.assertEqual(attributes["requested_performance_intent"], "Do not infer historical brush execution.")
+        self.assertTrue(report["request_normalization"]["authored_intent_sections"]["rhythm"])
+
+    def test_file_and_in_memory_briefs_share_the_public_compose_entry_point(self):
+        from unittest.mock import patch
+
+        request_dir = (
+            ROOT / "layer1_intelligence" / "notation_authoring" / "requests"
+        )
+        examples = [
+            request_dir / "minimal_text_only.txt",
+            request_dir / "yan_family_temple_opening_excerpt.txt",
+        ]
+        for path in examples:
+            raw = path.read_text(encoding="utf-8")
+            with self.subTest(path=path.name):
+                with patch(
+                    "layer1_intelligence.notation_authoring.general_cwsr_composer.compose_score",
+                    return_value=({"ok": True}, {"ok": True}),
+                ) as compose_score_mock:
+                    result = compose(raw)
+                self.assertEqual(result, ({"ok": True}, {"ok": True}))
+                normalized = compose_score_mock.call_args.args[0]
+                self.assertTrue(normalized.text)
+                self.assertIn(normalized.script_profile, {"kaishu", "xingshu", "caoshu", "lishu", "zhuanshu", "other"})
 
     def test_human_can_edit_and_persist_a_calligrapher_specific_stroke_variant(self):
         request = AuthoringRequest(

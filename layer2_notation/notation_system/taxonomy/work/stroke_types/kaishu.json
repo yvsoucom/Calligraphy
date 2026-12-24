@@ -1,0 +1,1433 @@
+{
+  "format": "CWSR script-specific WORK stroke-type taxonomy",
+  "format_version": "1.0.0",
+  "taxonomy_system": "CWSR",
+  "domain": "WORK",
+  "role": "script_specific_stroke_types",
+  "script": "kaishu",
+  "script_name": {
+    "zh": "楷书",
+    "en": "Regular script"
+  },
+  "catalogue_version": "0.2.0-draft",
+  "status": "PROPOSED",
+  "description": "A 32-entry, non-exhaustive Kaishu stroke-name reference catalogue. Entries identify conventional named stroke forms for indexing; they do not prescribe brush execution or establish one universal form across all exemplars.",
+  "id_namespace": "cwsr.work.stroke.type.kaishu.",
+  "symbol_policy": {
+    "field": "symbol",
+    "purpose": "Optional notation/rendering mnemonic attached to the concept record; it is not the concept identity, a stroke-order code, or a brush-performance instruction.",
+    "allowed_values": "Every concept has a structured symbol object. Symbol glyphs remain provisional until codepoint, font rendering and semantic correspondence are reviewed.",
+    "unicode_note": "Glyphs are provisional mnemonic/display symbols retained from the project's earlier 32-entry reference catalogue. Verify codepoint and rendering before canonical use; a glyph is not the concept identity, stroke order, exact calligraphic contour or brush instruction.",
+    "required_symbol_object_fields": [
+      "glyph",
+      "scheme",
+      "status",
+      "note"
+    ]
+  },
+  "compound_policy": {
+    "whole_stroke_identity": "A recognized compound form receives its own whole-stroke taxonomy ID.",
+    "internal_structure": "Ordered constituent forms are recorded separately under cwsr.work.stroke.segment_sequence.",
+    "caution": "Do not infer compound identity merely from a curved or multi-directional path. Confirm conventional segmentation in the applicable script/form/exemplar."
+  },
+  "evidence_policy": {
+    "statuses": [
+      "PROPOSED",
+      "SOURCE_SUPPORTED",
+      "EXPERT_REVIEWED",
+      "VALIDATED",
+      "REJECTED"
+    ],
+    "current_status": "All 32 entries are PROPOSED and require expert/source and glyph review.",
+    "source_ids": [
+      "moe_gf0023_2020",
+      "met_chinese_calligraphy",
+      "aam_five_scripts_pdf",
+      "smithsonian_understanding_characters"
+    ],
+    "caution": "Registered sources provide context and may support only claims within their actual scope; they do not automatically validate every catalogue entry."
+  },
+  "concepts": [
+    {
+      "id": "cwsr.work.stroke.type.kaishu.wo_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "卧钩",
+        "en": "lying hook"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“卧钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Low curved hook form."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.WO_GOU",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇃",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.wan_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "弯钩",
+        "en": "curved hook"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“弯钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Curved stroke ending in a hook."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.WAN_GOU",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇁",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.na",
+      "script": "kaishu",
+      "name": {
+        "zh": "捺",
+        "en": "right-falling"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“捺”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "A right-falling stroke."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.right_falling",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.NA",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇏",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.ti",
+      "script": "kaishu",
+      "name": {
+        "zh": "提",
+        "en": "rising"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“提”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "A rising stroke; distinct from the brush action 提笔."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.rising",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.TI",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇀",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.pie",
+      "script": "kaishu",
+      "name": {
+        "zh": "撇",
+        "en": "left-falling"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“撇”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "A left-falling stroke."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.left_falling",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.PIE",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "丿",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.pie_zhe",
+      "script": "kaishu",
+      "name": {
+        "zh": "撇折",
+        "en": "left-falling turn"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“撇折”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Left-falling stroke followed by a turn."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.PIE_ZHE",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "𠃋",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.pie_dian",
+      "script": "kaishu",
+      "name": {
+        "zh": "撇点",
+        "en": "left-falling dot"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“撇点”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Left-falling stroke followed by dot-like finish."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.PIE_DIAN",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "𡿨",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.xie_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "斜钩",
+        "en": "slant hook"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“斜钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Slanting stroke ending in a hook."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.XIE_GOU",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇂",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng",
+      "script": "kaishu",
+      "name": {
+        "zh": "横",
+        "en": "horizontal"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "A horizontal-family stroke."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.horizontal",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "一",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe",
+      "script": "kaishu",
+      "name": {
+        "zh": "横折",
+        "en": "horizontal turn"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横折”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal followed by a turn."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG_ZHE",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "𠃍",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_wan",
+      "script": "kaishu",
+      "name": {
+        "zh": "横折弯",
+        "en": "horizontal turn bend"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横折弯”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal followed by a turn and bend."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG_ZHE_WAN",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇍",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_wan_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "横折弯钩",
+        "en": "horizontal turn bend hook"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横折弯钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal, turn, bend and hook."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG_ZHE_WAN_GOU",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇈",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe",
+      "script": "kaishu",
+      "name": {
+        "zh": "横折折",
+        "en": "horizontal double turn"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横折折”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal followed by two turns."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG_ZHE_ZHE",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇅",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_zhe",
+      "script": "kaishu",
+      "name": {
+        "zh": "横折折折",
+        "en": "horizontal triple turn"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横折折折”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal with repeated turns; rare form."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG_ZHE_ZHE_ZHE",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇎",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_zhe_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "横折折折钩",
+        "en": "horizontal triple-turn hook"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横折折折钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal with repeated turns ending in hook."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG_ZHE_ZHE_ZHE_GOU",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "𠄎",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_pie",
+      "script": "kaishu",
+      "name": {
+        "zh": "横折折撇",
+        "en": "horizontal double-turn left-falling"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横折折撇”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal, two turns and left-falling finish; glyph rendering requires review."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG_ZHE_ZHE_PIE",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇋",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_ti",
+      "script": "kaishu",
+      "name": {
+        "zh": "横折提",
+        "en": "horizontal turn rising"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横折提”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal, turn and rising finish."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG_ZHE_TI",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇊",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_zhe_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "横折钩",
+        "en": "horizontal turn hook"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横折钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal, turn and hook."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG_ZHE_GOU",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "𠃌",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_pie",
+      "script": "kaishu",
+      "name": {
+        "zh": "横撇",
+        "en": "horizontal left-falling"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横撇”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal followed by a left-falling segment."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG_PIE",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇇",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_pie_wan_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "横撇弯钩",
+        "en": "horizontal left-falling bend hook"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横撇弯钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal, left-fall, bend and hook."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG_PIE_WAN_GOU",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇌",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_xie_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "横斜钩",
+        "en": "horizontal slant hook"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横斜钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal/slanting form ending in a hook."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG_XIE_GOU",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "⺄",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.heng_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "横钩",
+        "en": "horizontal hook"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“横钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal ending in a hook."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.HENG_GOU",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "乛",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.dian",
+      "script": "kaishu",
+      "name": {
+        "zh": "点",
+        "en": "dot"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“点”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "A compact dot-family stroke; its brush form is model-dependent."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.dot",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.DIAN",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "丶",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu",
+      "script": "kaishu",
+      "name": {
+        "zh": "竖",
+        "en": "vertical"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“竖”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "A vertical-family stroke."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.vertical",
+      "type_kind": "ATOMIC",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.SHU",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "丨",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_wan",
+      "script": "kaishu",
+      "name": {
+        "zh": "竖弯",
+        "en": "vertical bend"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“竖弯”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Vertical followed by a bend."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.SHU_WAN",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇄",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_wan_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "竖弯钩",
+        "en": "vertical bend hook"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“竖弯钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Vertical, bend and hook."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.SHU_WAN_GOU",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "乚",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_zhe",
+      "script": "kaishu",
+      "name": {
+        "zh": "竖折",
+        "en": "vertical turn"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“竖折”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Vertical followed by a turn."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.SHU_ZHE",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "𠃊",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_zhe_zhe",
+      "script": "kaishu",
+      "name": {
+        "zh": "竖折折",
+        "en": "vertical double turn"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“竖折折”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Vertical followed by repeated turns."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.SHU_ZHE_ZHE",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "𠃑",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_zhe_zhe_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "竖折折钩",
+        "en": "vertical double-turn hook"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“竖折折钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Vertical, repeated turns and hook."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.SHU_ZHE_ZHE_GOU",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "㇉",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_zhe_pie",
+      "script": "kaishu",
+      "name": {
+        "zh": "竖折撇",
+        "en": "vertical turn left-falling"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“竖折撇”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Vertical, turn and left-falling finish."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.SHU_ZHE_PIE",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "ㄣ",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_ti",
+      "script": "kaishu",
+      "name": {
+        "zh": "竖提",
+        "en": "vertical rising"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“竖提”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Vertical followed by rising finish."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.SHU_TI",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "𠄌",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    },
+    {
+      "id": "cwsr.work.stroke.type.kaishu.shu_gou",
+      "script": "kaishu",
+      "name": {
+        "zh": "竖钩",
+        "en": "vertical hook"
+      },
+      "definition": {
+        "zh": "楷书笔画类型“竖钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Vertical ending in a hook."
+      },
+      "broader_concept_id": "cwsr.work.stroke.family.compound",
+      "type_kind": "COMPOUND",
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "source_ids": [
+          "moe_gf0023_2020",
+          "met_chinese_calligraphy",
+          "aam_five_scripts_pdf",
+          "smithsonian_understanding_characters"
+        ],
+        "legacy_catalogue_id": "KAI.STROKE.SHU_GOU",
+        "basis": "Retained from the project's earlier 32-entry Kaishu reference catalogue and reorganized under the canonical CWSR WORK taxonomy namespace.",
+        "applicability": "General modern stroke-name vocabulary only; confirm each name, segmentation and glyph against the applicable standard, character form and exemplar.",
+        "review_required": true
+      },
+      "review_status": "PENDING_EXPERT_AND_GLYPH_REVIEW",
+      "symbol": {
+        "glyph": "亅",
+        "scheme": "legacy_kaishu_reference_catalogue_glyph",
+        "status": "PROVISIONAL",
+        "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
+      },
+      "composition": {
+        "structure_concept_id": "cwsr.work.stroke.segment_sequence",
+        "status": "UNRESOLVED_PENDING_REVIEW",
+        "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
+      },
+      "domain": "WORK"
+    }
+  ],
+  "feature_names_present": [
+    "卧钩",
+    "弯钩",
+    "捺",
+    "提",
+    "撇",
+    "撇折",
+    "撇点",
+    "斜钩",
+    "横",
+    "横折",
+    "横折弯",
+    "横折弯钩",
+    "横折折",
+    "横折折折",
+    "横折折折钩",
+    "横折折撇",
+    "横折提",
+    "横折钩",
+    "横撇",
+    "横撇弯钩",
+    "横斜钩",
+    "横钩",
+    "点",
+    "竖",
+    "竖弯",
+    "竖弯钩",
+    "竖折",
+    "竖折折",
+    "竖折折钩",
+    "竖折撇",
+    "竖提",
+    "竖钩"
+  ],
+  "stroke_type_count": 32
+}

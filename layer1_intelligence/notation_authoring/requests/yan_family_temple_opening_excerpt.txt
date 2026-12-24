@@ -1,0 +1,16 @@
+Please prepare a source-transcription study. The line break is editorial and does not reproduce the physical layout of the source witness. Do not infer historical brush events, rhythm, speed, pressure, trajectory, or calligrapher-specific stroke order from the text alone.
+
+Title: Yan Family Temple Stele — opening excerpt
+Creator: Yan Zhenqing (traditional attribution; transmission caveats apply)
+Script: Kaishu
+Composition:
+Keep the two supplied editorial lines. Do not infer the rubbing's physical columns or page layout.
+Rhythm:
+Do not assign historical rhythm from the transcription. Leave it unasserted unless separate applicable evidence supports it.
+Performance:
+Do not infer historical brush actions, grip, force, speed, pressure, or trajectory from the text alone.
+Evidence limits:
+Use applicable, source-backed conventional stroke-sequence evidence only. Preserve limitations and uncertainty; do not invent missing stroke details.
+---TEXT---
+唐故通議大夫行薛王友柱國贈秘書少監國子祭酒
+太子少保顏君廟碑銘并序

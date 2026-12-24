@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.1.0",
+  "registry_id": "japanese_stroke_terminology_and_specificity_registry",
+  "language": "Japanese",
+  "scripts_in_scope": [
+    "Kanji",
+    "Hiragana",
+    "Katakana"
+  ],
+  "scripts_out_of_scope_or_separate": [
+    "Hentaigana (requires historical/variant-specific extension)",
+    "Hanja",
+    "Chinese calligraphic script profiles"
+  ],
+  "status": "localized_terminology_catalogue_no_independent_japanese_stroke_identities_yet",
+  "scope": {
+    "purpose": "Record Japanese educational terminology and identify only distinctions that may warrant Japanese-specific stroke concepts after crosswalk review; do not duplicate shared Han stroke identities.",
+    "coverage_claim": "No independent Japanese-only canonical stroke-type identities are asserted in this revision. The Japanese curriculum terms are retained as localized descriptors/crosswalk candidates.",
+    "source_basis": "Japanese Ministry of Education curriculum guidance defines 点画 with examples including 横画, 縦画, 左払い, 右払い, 折れ, 曲がり, そり and 点, and states that instruction also applies to lines composing Kana. MEXT further distinguishes the stroke category (点画) from the writing process (始筆・送筆・終筆), and describes different brush-pressure/brush-tip behaviors for categories such as 折れ, 曲がり and そり; this supports recording those as localized construction/realization descriptors pending crosswalk, not automatically as unique IDs.",
+    "separation": "Localized label is not automatically a distinct stroke identity. Kanji stroke identities use the shared Han stroke vocabulary where applicable; Kana stroke sequences are recorded per grapheme without assuming Han decomposition.",
+    "terminal_behaviors": [
+      "とめ",
+      "はね",
+      "はらい"
+    ],
+    "kana_policy": "The shared category vocabulary may be used to annotate Kana only where the category is applicable to the actual grapheme exemplar; do not impose Han decomposition semantics on Kana."
+  },
+  "stroke_types": [],
+  "terminal_behaviors": [
+    {
+      "id": "JPN.TERMINAL.TOME",
+      "name_ja": "とめ",
+      "name_en": "stop",
+      "definition": "A terminal behavior in which the writing instrument stops without a flick or sweeping release.",
+      "status": "localized_terminal_behavior_not_independent_stroke_identity",
+      "note": "Record as a terminal/realization attribute on an applicable shared stroke concept or a specific Japanese grapheme occurrence."
+    },
+    {
+      "id": "JPN.TERMINAL.HANE",
+      "name_ja": "はね",
+      "name_en": "flick/hook",
+      "definition": "A terminal behavior in which the stroke ends with a flicking or hooked release.",
+      "status": "localized_terminal_behavior_not_independent_stroke_identity",
+      "note": "Record as a terminal/realization attribute on an applicable shared stroke concept or a specific Japanese grapheme occurrence."
+    },
+    {
+      "id": "JPN.TERMINAL.HARAI",
+      "name_ja": "はらい",
+      "name_en": "sweeping release",
+      "definition": "A terminal behavior in which the stroke tapers or sweeps away.",
+      "status": "localized_terminal_behavior_not_independent_stroke_identity",
+      "note": "Record as a terminal/realization attribute on an applicable shared stroke concept or a specific Japanese grapheme occurrence."
+    }
+  ],
+  "evidence_policy": {
+    "unknown_policy": "Use unknown/unverified where a source does not establish the category for the specific script, grapheme, period or exemplar.",
+    "stroke_order_policy": "Do not infer stroke order from the category inventory; record order per character/grapheme instance with applicable evidence.",
+    "brush_policy": "This registry does not define brush trajectory, pressure, speed, ink behavior or a particular calligrapher's execution.",
+    "jp_unique_identity_gate": "Create a Japanese-specific canonical stroke ID only when comparative evidence demonstrates a semantic or structural distinction not represented by the shared Han vocabulary; record exemplar, source, script and period."
+  },
+  "sources": [
+    {
+      "source_id": "JPN_MEXT_2017_CURRICULUM",
+      "title": "文部科学省, 小学校学習指導要領（平成29年告示）解説 国語編",
+      "url": "https://www.mext.go.jp/content/20220606-mxt_kyoiku02-100002607_002.pdf",
+      "authority": "Japanese Ministry of Education, Culture, Sports, Science and Technology",
+      "use": "Defines the eight localized 点画 categories; explicitly includes Kana composing lines in instruction; separately explains start/middle/end execution and how pressure/brush-tip movement and terminal forms vary by category.",
+      "limitations": "Curriculum guidance, not a complete calligraphic taxonomy or a source for historical allographs or practitioner-specific brush execution.",
+      "evidence_locator": {
+        "section": "第3章 各学年の内容, 第1節 第1学年及び第2学年",
+        "pdf_page": 59,
+        "claims": [
+          "点画 categories listed as 横画, 縦画, 左払い, 右払い, 折れ, 曲がり, そり and 点",
+          "the same instruction also applies to lines composing Kana",
+          "始筆・送筆・終筆 are the writing process; とめ・はね・はらい are terminal forms"
+        ],
+        "additional_locator": "第3章 第2節, 毛筆 and 筆圧 discussion, PDF page 96"
+      }
+    },
+    {
+      "source_id": "YOKOHAMA_SHOSHA_GUIDE",
+      "title": "横浜市教育委員会, 読みやすく、整った正しい文字を指導しましょう",
+      "url": "https://www.edu.city.yokohama.jp/tr/ky/hamaup/theme04/docs/syosya/20230801syosya.pdf",
+      "authority": "Yokohama City education resource",
+      "use": "Illustrates basic point-stroke categories and distinguishes terminal forms such as とめ, はね and はらい.",
+      "limitations": "Educational teaching resource; not a universal historical or calligraphic inventory."
+    }
+  ],
+  "cautions": [
+    "This file intentionally defines zero new canonical Japanese-only stroke-type IDs at present.",
+    "Japanese Kanji uses Han characters; shared Han stroke identities should be referenced through a reviewed crosswalk rather than duplicated.",
+    "The curriculum labels 折れ, 曲がり and そり are retained as localized descriptors; do not promote them to independent identities until their semantic difference from shared compound/curve concepts is evidenced.",
+    "Kana are not Han characters. Their stroke sequences and allographs are recorded at grapheme-occurrence level; shared geometric primitives may be reused without importing Han decomposition.",
+    "Hentaigana and historical calligraphic variants require separate period- and exemplar-specific evidence.",
+    "MEXT distinguishes 点画 category from 始筆・送筆・終筆 execution and discusses pressure/brush-tip movement; do not encode these dimensions as interchangeable stroke identities.",
+    "The candidate KAI links are not accepted mappings. They require Japanese Kanji exemplar comparison and a definition-level match to the referenced Kaishu concept.",
+    "The curriculum's inclusion of Kana lines in instruction does not make Kana strokes Han components; annotate Kana at grapheme-occurrence level."
+  ],
+  "shared_han_concept_links": [
+    {
+      "localized_term": "点",
+      "candidate_shared_concept_id": "KAI.STROKE.DIAN",
+      "relation": "provisional conceptual correspondence only; not an identity equivalence; verify against Japanese Kanji exemplars and the target shared-Han definition",
+      "status": "candidate_crosswalk"
+    },
+    {
+      "localized_term": "横画",
+      "candidate_shared_concept_id": "KAI.STROKE.HENG",
+      "relation": "provisional conceptual correspondence only; not an identity equivalence; verify against Japanese Kanji exemplars and the target shared-Han definition",
+      "status": "candidate_crosswalk"
+    },
+    {
+      "localized_term": "縦画",
+      "candidate_shared_concept_id": "KAI.STROKE.SHU",
+      "relation": "provisional conceptual correspondence only; not an identity equivalence; verify against Japanese Kanji exemplars and the target shared-Han definition",
+      "status": "candidate_crosswalk"
+    },
+    {
+      "localized_term": "左払い",
+      "candidate_shared_concept_id": "KAI.STROKE.PIE",
+      "relation": "provisional conceptual correspondence only; not an identity equivalence; verify against Japanese Kanji exemplars and the target shared-Han definition",
+      "status": "candidate_crosswalk"
+    },
+    {
+      "localized_term": "右払い",
+      "candidate_shared_concept_id": "KAI.STROKE.NA",
+      "relation": "provisional conceptual correspondence only; not an identity equivalence; verify against Japanese Kanji exemplars and the target shared-Han definition",
+      "status": "candidate_crosswalk"
+    }
+  ],
+  "localized_terms": [
+    {
+      "term": "点",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_curriculum_label_candidate_shared_geometry_not_verified_identity"
+    },
+    {
+      "term": "横画",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_curriculum_label_candidate_shared_geometry_not_verified_identity"
+    },
+    {
+      "term": "縦画",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_curriculum_label_candidate_shared_geometry_not_verified_identity"
+    },
+    {
+      "term": "左払い",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_curriculum_label_candidate_shared_geometry_not_verified_identity"
+    },
+    {
+      "term": "右払い",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_curriculum_label_candidate_shared_geometry_not_verified_identity"
+    },
+    {
+      "term": "折れ",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_curriculum_category_requires_exemplar_level_crosswalk"
+    },
+    {
+      "term": "曲がり",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_curriculum_category_requires_exemplar_level_crosswalk"
+    },
+    {
+      "term": "そり",
+      "term_type": "educational_stroke_label",
+      "script_scope": [
+        "Kanji",
+        "Kana"
+      ],
+      "status": "localized_curriculum_category_requires_exemplar_level_crosswalk"
+    }
+  ],
+  "comparative_review": {
+    "review_status": "source_reviewed_crosswalks_still_provisional",
+    "reviewed_on": "2026-12-24",
+    "findings": [
+      "MEXT supports the Japanese educational category vocabulary and its application to Kana instruction, but does not establish that each label is identical to a Chinese Kaishu canonical stroke identity.",
+      "The source treats 折れ, 曲がり and そり as named 点画 categories and also discusses brush-tip movement/pressure and terminal behavior; these must not be collapsed into a static geometric label without exemplar-level analysis.",
+      "The five Han links below remain conceptual candidate crosswalks only. Kanji exemplar comparison and Japanese form review are required before acceptance.",
+      "No Japanese-only canonical stroke identity is justified by this source alone."
+    ],
+    "evidence_boundary": "Curriculum guidance supports terminology and elementary writing instruction, not a complete Japanese calligraphic ontology, historical allographs, or artist-specific brush execution."
+  }
+}

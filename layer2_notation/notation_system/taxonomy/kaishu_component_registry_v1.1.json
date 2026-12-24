@@ -1481,5 +1481,137 @@
     "Populate script_allograph only from a named, directly inspected exemplar; preserve multiple historical or model-specific allographs as separate records.",
     "Do not equate a dictionary radical, semantic component, phonetic component and visual graphic unit.",
     "Candidate inventory coverage is progressive and open-ended; no entry count constitutes a claim of completeness."
-  ]
+  ],
+  "registry_audit": {
+    "audit_date": "2026-12-24",
+    "audit_status": "initial_structural_audit_completed_followup_review_required",
+    "counts": {
+      "component_records": 100,
+      "distinct_display_labels": 95,
+      "duplicate_display_label_groups": 5,
+      "records_in_legacy_shape": 67,
+      "records_in_extended_shape": 33
+    },
+    "duplicate_identity_review": [
+      {
+        "display_label": "力",
+        "record_ids": [
+          "KAI.COMP.LI_DAO",
+          "KAI.COMP.LI"
+        ],
+        "status": "possible_duplicate_identity_pending_reconciliation",
+        "instruction": "Preserve both stable IDs and all record-level evidence until identity and record provenance are reconciled."
+      },
+      {
+        "display_label": "雨",
+        "record_ids": [
+          "KAI.COMP.YU",
+          "KAI.COMP.YU_RAIN"
+        ],
+        "status": "possible_duplicate_identity_pending_reconciliation",
+        "instruction": "Preserve both stable IDs and all record-level evidence until identity and record provenance are reconciled."
+      },
+      {
+        "display_label": "衣",
+        "record_ids": [
+          "KAI.COMP.YI",
+          "KAI.COMP.YI_CLOTHES"
+        ],
+        "status": "possible_duplicate_identity_pending_reconciliation",
+        "instruction": "Preserve both stable IDs and all record-level evidence until identity and record provenance are reconciled."
+      },
+      {
+        "display_label": "石",
+        "record_ids": [
+          "KAI.COMP.STONE",
+          "KAI.COMP.SHI_STONE"
+        ],
+        "status": "possible_duplicate_identity_pending_reconciliation",
+        "instruction": "Preserve both stable IDs and all record-level evidence until identity and record provenance are reconciled."
+      },
+      {
+        "display_label": "示",
+        "record_ids": [
+          "KAI.COMP.ALTAR",
+          "KAI.COMP.SHI_RITUAL"
+        ],
+        "status": "possible_duplicate_identity_pending_reconciliation",
+        "instruction": "Preserve both stable IDs and all record-level evidence until identity and record provenance are reconciled."
+      }
+    ],
+    "classification_review": [
+      {
+        "record_ids": [
+          "KAI.COMP.NA",
+          "KAI.COMP.GOU"
+        ],
+        "labels": [
+          "乀",
+          "亅"
+        ],
+        "status": "scope_classification_review_required",
+        "reason": "These entries are basic stroke-form elements rather than ordinary reusable multi-stroke components; retain them for now but review whether they belong in a dedicated basic-stroke/element classification within the existing registry."
+      },
+      {
+        "record_ids": [
+          "KAI.COMP.XIN_BOTTOM",
+          "KAI.COMP.ZU_ZI_PANG",
+          "KAI.COMP.NIU_BIAN",
+          "KAI.COMP.YU_BIAN",
+          "KAI.COMP.ZHU_ZI_TOU"
+        ],
+        "status": "positional_form_semantics_review_required",
+        "reason": "Keep positional glyph forms distinct from their broader component identities; do not treat Unicode compatibility/radical glyphs as proof of calligraphic allograph equivalence."
+      }
+    ],
+    "candidate_label_reconciliation": {
+      "prior_unmatched_labels": [
+        "⺗",
+        "⺩",
+        "⺮",
+        "⻊",
+        "乀",
+        "亅",
+        "古",
+        "林",
+        "牜",
+        "足",
+        "頁",
+        "風",
+        "魚",
+        "龍"
+      ],
+      "present_in_registry": [
+        "⺗",
+        "⺩",
+        "⺮",
+        "⻊",
+        "乀",
+        "亅",
+        "古",
+        "林",
+        "牜",
+        "足",
+        "頁",
+        "風",
+        "魚",
+        "龍"
+      ],
+      "absent_from_registry": [],
+      "conclusion": "All 14 labels from the earlier unmatched list are already represented. Do not add duplicate records for them."
+    },
+    "format_observation": {
+      "status": "mixed_record_shapes",
+      "legacy_shape_count": 67,
+      "extended_shape_count": 33,
+      "instruction": "Do not bulk-normalize records until field semantics, evidence references, provenance and migration rules have been audited. Any later normalization must preserve stable IDs and original evidence."
+    },
+    "next_review": [
+      "Audit the 67 legacy-shape records and 33 extended-shape records field by field.",
+      "Resolve the five possible duplicate-identity groups without deleting stable IDs.",
+      "Review whether basic stroke-form elements should be distinguished from structural components.",
+      "Add genuinely missing, source-supported Kaishu component candidates only after comparing against the existing 100 records and recording claim-level provenance.",
+      "Keep direct exemplar allograph observations separate from modern reference glyph identities."
+    ]
+  }
 }
