@@ -150,11 +150,17 @@ class GeneralComposerTests(unittest.TestCase):
             "A short authored example.\n"
             "Script: Xingshu\n"
             "Style: Mi Fu\n"
+            "Mode: experimental calligraphy workshop\n"
+            "Score ID: custom-score-id\n"
+            "Score Version: 2.0-draft\n"
             "---TEXT---\n"
             "山重水复疑无路。"
         )
         self.assertEqual(request.script_profile, "xingshu")
         self.assertEqual(request.style, "Mi Fu")
+        self.assertEqual(request.scenario, "experimental calligraphy workshop")
+        self.assertEqual(request.score_id, "custom-score-id")
+        self.assertEqual(request.score_version, "2.0-draft")
         self.assertEqual(request.text, "山重水复疑无路。")
 
     def test_compose_allows_omitted_or_user_defined_mode_without_templates(self):
