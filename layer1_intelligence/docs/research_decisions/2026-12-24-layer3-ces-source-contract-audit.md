@@ -135,3 +135,8 @@ Created:
 - `layer3_implementation/ces/schemas/profiles/calligraphy-realization.schema.json`
 
 Created this decision record and appended the dialogue entry. No CWSR files, existing RSL schema, simulator code, dependencies, font assets or master-branch files were changed.
+
+
+## Schema-composition implementation note
+
+The calligraphy profile composes against the reusable `$defs/coreContract` in CES Core. The standalone Core schema and the composed profile close evaluated properties with Draft 2020-12 `unevaluatedProperties: false`; this avoids the common extension problem where a base schema's `additionalProperties: false` rejects legitimate properties added by a profile. Both schema documents parse as JSON. Formal Draft 2020-12 meta-schema validation and valid/invalid fixture conformance tests remain outstanding.
