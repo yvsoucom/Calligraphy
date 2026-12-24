@@ -2144,3 +2144,40 @@ The comparison included the general CWSR composer and tests, WORK taxonomy and K
 ### Decision and status
 
 This entry records the review and the user's merge request. It does not record a completed merge or authorize bypassing the established review gate. `master` remains unchanged. The next step is to present the reviewed scope and obtain explicit approval for merging this specific 102-commit / 20-file branch state. After approval, refresh the branch comparison and CI status before merging, and record the merge commit and post-merge verification separately.
+
+
+
+## 2026-12-24 — Merge research/three-layer-agi into master
+
+**Record type:** User-approved merge completion and post-merge verification  
+**Repository:** `yvsoucom/Calligraphy`
+
+### User approval and merge
+
+After reviewing the exact branch scope and its material risks, the user explicitly approved merging all changes from `research/three-layer-agi` into `master`, preserving branch history with a merge commit.
+
+- Pull request: [#6 — Merge three-layer AGI research work into master](https://github.com/yvsoucom/Calligraphy/pull/6)
+- Source branch head: `ce49349ba8fccb9e97c010e8cdcecb17bb8705d8`
+- Target baseline before merge: `483991c71fadb425e0e15a1e76d5a3849ac4a1cb`
+- Source branch delta: 103 commits ahead, 0 behind.
+- Merge method: GitHub merge commit (no squash, rebase, force push, or protection bypass).
+- Merge commit: `6bc3765752373cf155f352a1dd5631aef66226b0`
+- PR #6 status: merged.
+
+### Validation
+
+GitHub Actions Calligraphy test suite run #1875 completed successfully on the exact source branch head `ce49349ba8fccb9e97c010e8cdcecb17bb8705d8` before merge:
+
+https://github.com/yvsoucom/Calligraphy/actions/runs/51485095859
+
+The run is recorded as successful; this entry does not invent or infer test totals.
+
+### Post-merge verification
+
+GitHub's compare endpoint confirms that `master` contains the entire source branch head and is one merge commit ahead of `research/three-layer-agi`, with no source-branch commits missing. The merge commit is `6bc3765752373cf155f352a1dd5631aef66226b0`.
+
+The review caveats remain part of the merged project's status: Japanese/Korean inventories retain their pending-review/candidate status, and the WORK concepts remain proposed. The merge does not promote those records to reviewed or approved knowledge. The workflow's existing write permission and score-generation behavior are also unchanged by this merge.
+
+### Outcome
+
+The user's requested merge is complete. The merge commit preserves the full development-branch history. This record is added on `master` so the final approval, exact commit, validation, and post-merge check remain documented with the merged project.
