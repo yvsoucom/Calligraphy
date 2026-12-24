@@ -2236,3 +2236,56 @@ Added `layer1_intelligence/docs/research_decisions/2026-12-24-layer3-ces-schema-
 The next task is a detailed Layer-3 inventory and call-graph/data-flow audit. Map current fields to CES Core, a calligraphy implementation profile, simulator-specific configuration, or obsolete/duplicated data. Then draft CES Core and the first calligraphy profile, add a CWSR v1.2.1-to-CES adapter, and test the same unchanged source score against at least two independent implementation profiles or simulator configurations.
 
 No CWSR v1.2.1 schema change, CES schema migration, adapter, registry, simulator rewrite, or multi-simulator conformance test is claimed as completed by this discussion record. This work is on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-24 — Web research: Python brush simulation and SVG/raster rendering packages
+
+**Record type:** External package research and Layer-3 technology recommendation  
+**Repository:** `yvsoucom/Calligraphy`  
+**Development branch:** `research/three-layer-agi`
+
+### User request
+
+The user asked for web research into the best Python packages for simulating brushes and calligraphy and producing SVG or JPEG output, and requested that this discussion be saved.
+
+### Conclusion
+
+No single Python package identified in this review is a complete, production-ready Chinese brush-calligraphy simulator with realistic bristle mechanics, ink/paper interaction and all desired output formats. The recommended approach is a modular Layer-3 backend:
+
+- **Taichi:** leading framework to prototype custom numerical brush/ink/paper simulation kernels; it is not a ready-made calligraphy engine.
+- **Open-Watercolor-Sim:** inspect as a Taichi-based watercolor/pigment research reference, not a drop-in Chinese ink simulator. Its documented effects include diffusion, evaporation, edge darkening and granulation; the project is Apache-2.0 and its PyPI release observed was 0.1.1.
+- **Skia (`skia-python`):** leading candidate for high-quality raster rendering and PNG/JPEG output. It has Python bindings for macOS arm64. Its SVG backend is experimental, so it should not be the only canonical vector writer.
+- **ElementTree:** retain the current direct SVG generation approach initially. Do not adopt `svgwrite` as a new dependency because its own project and PyPI pages mark it inactive/unmaintained.
+- **CairoSVG:** useful SVG-to-PNG/PDF converter, not a brush simulator.
+- **Pillow:** raster processing and JPEG/PNG utility, not a physics engine.
+- **Schift Calligraphy:** research reference for generated pen trajectories and pressure, but scoped to Japanese/Korean writing and licensed CC BY-NC-SA 4.0 (non-commercial/share-alike), so not a drop-in or unreviewed dependency.
+- **sho.js:** useful MIT-licensed design reference for bristle-level behavior, pressure, angle, speed, dry-brush streaks, ink depletion and pooling; it is JavaScript, not Python.
+
+### Repository audit observations
+
+The current Layer-3 implementation already has:
+- `real_calligraphy/stroke_physics.py`: deterministic point interpolation and heuristic pressure/width/ink behavior;
+- `real_calligraphy/draw_stroke.py`: stroke-family geometry and calls into the sampler;
+- `real_calligraphy/svg_renderer.py`: ElementTree SVG output using sampled circles;
+- generation and RSL code connecting realization input to output.
+
+This is a valuable baseline, but the current sampler is a heuristic parametric model, not a calibrated physical bristle/fluid/paper simulation. The circle-stamping SVG renderer is also a simple brush-footprint approximation. Preserve it as a baseline implementation and do not relabel visual plausibility as physical validity.
+
+### Recommended architecture
+
+Keep CES and the realization representation renderer-neutral:
+
+1. CWSR v1.2.1 remains immutable.
+2. CES compiler/adapter emits source-event-linked execution records, trajectories/timing, brush/tool state, material/paper parameters, provenance and unresolved fields.
+3. A pluggable simulator backend generates a renderer-neutral realization representation.
+4. Independent output adapters generate SVG, PNG and JPEG. SVG remains inspectable vector output; Skia is benchmarked for raster output; CairoSVG is a conversion fallback; Pillow handles raster utilities.
+
+### Validation before dependency adoption
+
+Build fixed CES benchmark cases for a pressure-ramped straight stroke, a turn/hook, a dry-brush stroke, a wet stroke with pooling/edge spread, and a multi-stroke character. Compare visual fidelity, determinism, CPU/GPU runtime, memory, macOS arm64 and CI compatibility, output correctness, provenance, dependency license and maintenance status. Do not claim physical accuracy without measured validation.
+
+### Documentation added
+
+Added `layer1_intelligence/docs/research_decisions/2026-12-24-layer3-python-brush-simulation-and-rendering-packages.md`, containing the candidate comparison, limitations, package-role recommendations, current repository audit, proposed pipeline, evaluation plan and direct source URLs.
+
+No package was installed, no dependency manifest was changed, and no simulator or renderer code was rewritten. This is a research recommendation only. Work remains on `research/three-layer-agi`; `master` remains untouched.
