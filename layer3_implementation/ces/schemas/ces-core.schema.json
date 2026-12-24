@@ -3,116 +3,247 @@
   "$id": "https://yvsoucom.github.io/Calligraphy/ces/schemas/ces-core.schema.json",
   "title": "CES Core",
   "description": "Implementation-neutral execution specification. A CES instance is compiled from an immutable source notation instance; this schema does not itself perform compilation or simulation.",
-  "type": "object",
-  "additionalProperties": false,
-  "required": [
-    "ces_schema_id",
-    "ces_schema_version",
-    "instance_id",
-    "instance_version",
-    "source_score",
-    "compiler",
-    "source_hierarchy",
-    "execution_graph"
-  ],
-  "properties": {
-    "ces_schema_id": { "const": "ces.execution_specification" },
-    "ces_schema_version": { "const": "0.1.0" },
-    "instance_id": { "$ref": "#/$defs/nonEmptyString" },
-    "instance_version": { "type": "string", "minLength": 1 },
-    "profile_id": { "$ref": "#/$defs/nonEmptyString" },
-    "profile_version": { "type": "string", "minLength": 1 },
-    "source_score": { "$ref": "#/$defs/sourceScore" },
-    "compiler": { "$ref": "#/$defs/compiler" },
-    "source_hierarchy": { "$ref": "#/$defs/sourceNode" },
-    "execution_graph": { "$ref": "#/$defs/executionGraph" },
-    "capability_assessment": { "$ref": "#/$defs/capabilityAssessment" },
-    "provenance_policy": { "$ref": "#/$defs/provenancePolicy" },
-    "metadata": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "title": { "type": "string" },
-        "created_at": { "type": "string" },
-        "description": { "type": "string" },
-        "labels": { "type": "object", "additionalProperties": { "type": "string" } }
-      }
-    }
-  },
   "$defs": {
-    "nonEmptyString": { "type": "string", "minLength": 1 },
-    "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+    "coreContract": {
+      "type": "object",
+      "required": [
+        "ces_schema_id",
+        "ces_schema_version",
+        "instance_id",
+        "instance_version",
+        "source_score",
+        "compiler",
+        "source_hierarchy",
+        "execution_graph"
+      ],
+      "properties": {
+        "ces_schema_id": {
+          "const": "ces.execution_specification"
+        },
+        "ces_schema_version": {
+          "const": "0.1.0"
+        },
+        "instance_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "instance_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "profile_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "profile_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_score": {
+          "$ref": "#/$defs/sourceScore"
+        },
+        "compiler": {
+          "$ref": "#/$defs/compiler"
+        },
+        "source_hierarchy": {
+          "$ref": "#/$defs/sourceNode"
+        },
+        "execution_graph": {
+          "$ref": "#/$defs/executionGraph"
+        },
+        "capability_assessment": {
+          "$ref": "#/$defs/capabilityAssessment"
+        },
+        "provenance_policy": {
+          "$ref": "#/$defs/provenancePolicy"
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "created_at": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "labels": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-fA-F0-9]{64}$"
+    },
     "sourceScore": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["score_id", "score_version", "schema_id", "schema_version", "sha256", "canonicalization"],
+      "required": [
+        "score_id",
+        "score_version",
+        "schema_id",
+        "schema_version",
+        "sha256",
+        "canonicalization"
+      ],
       "properties": {
-        "score_id": { "$ref": "#/$defs/nonEmptyString" },
-        "score_version": { "$ref": "#/$defs/nonEmptyString" },
-        "schema_id": { "$ref": "#/$defs/nonEmptyString" },
-        "schema_version": { "$ref": "#/$defs/nonEmptyString" },
-        "sha256": { "$ref": "#/$defs/sha256" },
+        "score_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "score_version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "schema_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "schema_version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
         "canonicalization": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["algorithm", "specification"],
+          "required": [
+            "algorithm",
+            "specification"
+          ],
           "properties": {
-            "algorithm": { "const": "sha-256" },
-            "specification": { "$ref": "#/$defs/nonEmptyString" }
+            "algorithm": {
+              "const": "sha-256"
+            },
+            "specification": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
           }
         },
-        "locator": { "type": "string", "minLength": 1 },
-        "snapshot_uri": { "type": "string", "minLength": 1 },
-        "taxonomy_versions": { "type": "object", "additionalProperties": { "type": "string" } }
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "snapshot_uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "taxonomy_versions": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
       }
     },
     "compiler": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "version", "mapping_ruleset"],
+      "required": [
+        "name",
+        "version",
+        "mapping_ruleset"
+      ],
       "properties": {
-        "name": { "$ref": "#/$defs/nonEmptyString" },
-        "version": { "$ref": "#/$defs/nonEmptyString" },
-        "mapping_ruleset": { "$ref": "#/$defs/nonEmptyString" },
-        "configuration_sha256": { "$ref": "#/$defs/sha256" }
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "mapping_ruleset": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "configuration_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
       }
     },
     "sourceNode": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["node_id", "node_type", "source_id", "source_pointer"],
+      "required": [
+        "node_id",
+        "node_type",
+        "source_id",
+        "source_pointer"
+      ],
       "properties": {
-        "node_id": { "$ref": "#/$defs/nonEmptyString" },
-        "node_type": { "$ref": "#/$defs/nonEmptyString" },
-        "source_id": { "$ref": "#/$defs/nonEmptyString" },
-        "source_pointer": { "type": "string", "pattern": "^/" },
-        "parent_node_id": { "type": "string", "minLength": 1 },
-        "sequence_index": { "type": "integer", "minimum": 1 },
+        "node_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "node_type": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source_pointer": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "parent_node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sequence_index": {
+          "type": "integer",
+          "minimum": 1
+        },
         "children": {
           "type": "array",
-          "items": { "$ref": "#/$defs/sourceNode" }
+          "items": {
+            "$ref": "#/$defs/sourceNode"
+          }
         }
       }
     },
     "executionGraph": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["tasks"],
+      "required": [
+        "tasks"
+      ],
       "properties": {
         "tasks": {
           "type": "array",
-          "items": { "$ref": "#/$defs/executionTask" }
+          "items": {
+            "$ref": "#/$defs/executionTask"
+          }
         },
         "dependency_edges": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["from_task_id", "to_task_id", "relation"],
+            "required": [
+              "from_task_id",
+              "to_task_id",
+              "relation"
+            ],
             "properties": {
-              "from_task_id": { "$ref": "#/$defs/nonEmptyString" },
-              "to_task_id": { "$ref": "#/$defs/nonEmptyString" },
-              "relation": { "enum": ["precedes", "requires", "synchronizes_with"] }
+              "from_task_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "to_task_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "relation": {
+                "enum": [
+                  "precedes",
+                  "requires",
+                  "synchronizes_with"
+                ]
+              }
             }
           }
         }
@@ -121,73 +252,176 @@
     "executionTask": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["task_id", "task_type", "source_node_refs", "status", "provenance"],
+      "required": [
+        "task_id",
+        "task_type",
+        "source_node_refs",
+        "status",
+        "provenance"
+      ],
       "properties": {
-        "task_id": { "$ref": "#/$defs/nonEmptyString" },
-        "task_type": { "$ref": "#/$defs/nonEmptyString" },
+        "task_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "task_type": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
         "source_node_refs": {
           "type": "array",
           "minItems": 1,
-          "items": { "$ref": "#/$defs/nonEmptyString" }
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
         },
         "depends_on": {
           "type": "array",
-          "items": { "$ref": "#/$defs/nonEmptyString" }
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
         },
         "status": {
-          "enum": ["ready", "candidate", "partially_resolved", "unresolved", "unsupported", "skipped_with_reason"]
+          "enum": [
+            "ready",
+            "candidate",
+            "partially_resolved",
+            "unresolved",
+            "unsupported",
+            "skipped_with_reason"
+          ]
         },
-        "provenance": { "$ref": "#/$defs/provenance" },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
         "unresolved_features": {
           "type": "array",
-          "items": { "$ref": "#/$defs/unresolvedFeature" }
+          "items": {
+            "$ref": "#/$defs/unresolvedFeature"
+          }
         },
-        "profile_payload": { "type": "object" }
+        "profile_payload": {
+          "type": "object"
+        }
       }
     },
     "provenance": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["origin"],
+      "required": [
+        "origin"
+      ],
       "properties": {
-        "origin": { "enum": ["explicit", "inferred", "configured", "generated", "unknown"] },
-        "source_refs": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-        "derivation_rule": { "type": "string" },
-        "derivation_version": { "type": "string" },
-        "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
-        "notes": { "type": "string" }
+        "origin": {
+          "enum": [
+            "explicit",
+            "inferred",
+            "configured",
+            "generated",
+            "unknown"
+          ]
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "derivation_rule": {
+          "type": "string"
+        },
+        "derivation_version": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
     "unresolvedFeature": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["feature_id", "reason"],
+      "required": [
+        "feature_id",
+        "reason"
+      ],
       "properties": {
-        "feature_id": { "$ref": "#/$defs/nonEmptyString" },
-        "reason": { "$ref": "#/$defs/nonEmptyString" },
-        "candidate_values": { "type": "array" },
-        "required_capability": { "type": "string" }
+        "feature_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "candidate_values": {
+          "type": "array"
+        },
+        "required_capability": {
+          "type": "string"
+        }
       }
     },
     "capabilityAssessment": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "requested_capabilities": { "type": "array", "items": { "type": "string" } },
-        "supported_capabilities": { "type": "array", "items": { "type": "string" } },
-        "unsupported_capabilities": { "type": "array", "items": { "type": "string" } },
-        "assessment_notes": { "type": "array", "items": { "type": "string" } }
+        "requested_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "supported_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unsupported_capabilities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "assessment_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
       }
     },
     "provenancePolicy": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_score_is_immutable", "generated_values_are_not_source_evidence", "unresolved_features_are_preserved"],
+      "required": [
+        "source_score_is_immutable",
+        "generated_values_are_not_source_evidence",
+        "unresolved_features_are_preserved"
+      ],
       "properties": {
-        "source_score_is_immutable": { "const": true },
-        "generated_values_are_not_source_evidence": { "const": true },
-        "unresolved_features_are_preserved": { "const": true }
+        "source_score_is_immutable": {
+          "const": true
+        },
+        "generated_values_are_not_source_evidence": {
+          "const": true
+        },
+        "unresolved_features_are_preserved": {
+          "const": true
+        }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "$ref": "#/$defs/coreContract"
+    }
+  ],
+  "unevaluatedProperties": false
 }
