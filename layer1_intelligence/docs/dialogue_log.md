@@ -2034,3 +2034,8 @@ The code and test changes are prepared for a fresh CI run; no passing result is 
 The request parser also accepts optional multiline `Composition:`, `Rhythm:`, and `Performance:` sections. Their prose is preserved as explicitly requested intent in the work's information attributes and reported in request normalization. These sections are optional and may be omitted. They are not silently converted into taxonomy annotations or treated as historical evidence; canonical WORK/RHYTHM/PERFORMANCE content still requires explicit authoring or reviewed evidence.
 
 The Yan Family Temple Stele text request now demonstrates these optional sections while the minimal text-only request remains unchanged. The first CI run for the refactor stopped in the pre-existing taxonomy conformance stage on a WORK concept ID/domain mismatch (`cwsr.work.stroke.type.kaishu.wo_gou`); the full unittest suite was skipped. This taxonomy issue is being kept separate from the composer/request-format changes.
+
+
+### Follow-up: allow request-defined mode labels
+
+Removed the remaining fixed allow-list of scenario/mode names. An optional `Mode:` value is now a free descriptive label from the human request and is stored as metadata only. It does not select a built-in template or force any RHYTHM/PERFORMANCE output. The only required request content remains the work text; mode labels are optional and may vary without composer source changes.
