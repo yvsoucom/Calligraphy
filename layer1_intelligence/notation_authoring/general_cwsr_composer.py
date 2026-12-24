@@ -1046,6 +1046,8 @@ def parse_request_text(raw: str) -> AuthoringRequest:
         "title": "title", "creator": "creator", "language": "language",
         "script": "script_profile", "script_profile": "script_profile",
         "style": "style", "exemplar": "exemplar", "mode": "scenario",
+        "score id": "score_id", "score_id": "score_id",
+        "score version": "score_version", "score_version": "score_version",
     }
     active_section: str | None = None
     for line in preamble.splitlines():
@@ -1112,6 +1114,8 @@ def parse_request_text(raw: str) -> AuthoringRequest:
         script_profile=script_profile,
         title=values.get("title"),
         creator=values.get("creator"),
+        score_id=values.get("score_id"),
+        score_version=values.get("score_version", "1.2.1-draft"),
         language=values.get("language"),
         style=values.get("style"),
         exemplar=values.get("exemplar"),
