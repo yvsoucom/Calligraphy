@@ -81,7 +81,7 @@ The shortest valid request file is simply the work text:
 
 The composer applies the documented generic default script (Kaishu). No scenario is required. It does not invent RHYTHM or PERFORMANCE annotations.
 
-When a work needs additional direction, add a short prose brief followed by `---TEXT---` and the work text. Optional labelled details include `Title:`, `Creator:`, `Language:`, `Script:`, `Style:`, `Exemplar:`, `Mode:`, and `Evidence limits:`. Omit every field that is not relevant. For example:
+When a work needs additional direction, add a short prose brief followed by `---TEXT---` and the work text. Optional labelled details include `Title:`, `Creator:`, `Language:`, `Script:`, `Style:`, `Exemplar:`, `Mode:`, `Score ID:`, and `Score Version:`. Optional multiline sections include `Authoring intent:`, `Composition:`, `Rhythm:`, `Performance:`, and `Evidence limits:`. Omit every field that is not relevant. For example:
 
 ```text
 Please prepare a source-transcription study. The line break is editorial,
