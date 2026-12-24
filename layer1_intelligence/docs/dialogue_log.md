@@ -2567,3 +2567,56 @@ No existing CWSR schema or score instance, RSL schema, `cwsr_simulator.py`, rend
 After drafting, the schemas were adjusted so the calligraphy profile references the reusable CES Core contract definition and adds its own profile properties in a separate composition branch. Both standalone Core and composed profile use Draft 2020-12 `unevaluatedProperties: false` at the outer schema level, preserving strict unknown-property rejection without blocking legitimate profile extension. The two schema documents were parsed successfully as JSON after this correction. This is not yet a formal JSON Schema meta-schema validation or fixture conformance result.
 
 The simulator decision remains unchanged: the canonical CES and execution representation retain work/page/line/character/stroke hierarchy; stroke-level numerical execution may be optimized internally but must preserve source parent context and traceability. A temporary legacy adapter is permitted only as a migration boundary.
+
+
+## 2026-12-24 — Hierarchical CES fixture derived from the Layer-2 Li Bai score
+
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`
+
+### User clarification and decision
+
+The user clarified that hierarchical CES fixtures should be based on an actual Layer-2 CWSR score instance, rather than invented standalone hierarchical examples. The selected source is:
+
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`
+- Score ID: `cwsr-libai-jingyesi-kaishu-v1-2-1`
+- Score version: `1.2.1-draft`
+- Schema: `cwsr.calligraphy_score` v`1.2.1`
+
+The Layer-2 source score and CWSR schema are inputs only; neither was modified.
+
+### Fixture created
+
+- `layer3_implementation/ces/fixtures/libai_jingyesi_kaishu_v1.2.1.ces.json`
+
+The fixture is a CES Calligraphy Realization Profile instance composed with CES Core. It records the source score identity, version, taxonomy versions, repository locator and SHA-256 of the exact source-file UTF-8 bytes. Its source hierarchy preserves the original source IDs and JSON Pointers.
+
+### Hierarchy and task mapping
+
+The fixture contains:
+- 1 work
+- 1 page
+- 4 lines
+- 20 characters
+- 153 strokes
+- 153 stroke execution tasks
+- 152 sequential dependency edges
+
+Every stroke task links to its work, page, line, character and stroke source nodes. The calligraphy realization hierarchy mirrors the source hierarchy and links every realized stroke to its source node.
+
+### Epistemic and execution boundaries
+
+- Stroke family/primary-feature data are carried through the source-linked task payload; the source record's evidence and provenance fields are preserved.
+- Detailed Kaishu stroke subtype remains unresolved where the source says subtype mapping is pending.
+- No stroke trajectory is invented; geometry status is unresolved.
+- Performer, brush, ink and paper are marked as unselected/unknown placeholders because the Layer-2 source does not specify them.
+- The generic `execute_source_stroke` action label is explicitly marked as generated adapter semantics, not a source-authored action or historical performance claim.
+- The linear dependency chain follows source stroke order as a fixture-level sequencing assumption; it is not yet asserted as the universal execution policy for all scores.
+
+### Validation status
+
+The fixture and both CES schema documents were parsed as JSON. Structural integrity checks confirmed unique source-node IDs and source IDs, parent-child consistency, resolvable task source references, resolvable dependency-edge task references, and resolvable realization-to-source references. Counts were checked against the selected source score.
+
+This is not a formal Draft 2020-12 JSON Schema validation, nor a semantic CWSR-to-CES compiler test or simulator test. Those remain separate next steps.
+
+No CWSR schema/instance, simulator implementation, renderer, dependency or master-branch content was changed. No simulation output was generated. Development remains on `research/three-layer-agi`.
