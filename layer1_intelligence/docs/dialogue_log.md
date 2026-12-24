@@ -2446,3 +2446,60 @@ Renderer-neutral realization
 The recommended direction is score-first and semantics-driven, with geometry derived in Layer 3. The old Shu Dao score provides useful concepts for a human-readable score, while the existing simulator and renderer provide a baseline that can be preserved and incrementally adapted.
 
 This review did not modify implementation code, move packages, change CWSR v1.2.1, install dependencies, or run tests. It records an architecture recommendation only. Development remains on `research/three-layer-agi`; no change to `master` is authorized by this discussion.
+
+
+## 2026-12-24 — Layer-3 directory audit and conservative legacy reorganization
+
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Audited base:** `fd0ac9925ed53610070cdc8c9876235922a02b36`
+
+### User request
+
+Review Layer-3 directories, reorganize them, move unused files into a legacy directory, and save this discussion.
+
+### Audit method
+
+Inspected the recursive Git tree for `layer3_implementation/`, source modules, RSL documentation and repository-wide code-search results for import/use references. The audit is conservative: a historical-looking file is not considered unused if it is imported, documented as a compatibility path, or covered by tests.
+
+### Findings
+
+The Layer-3 tree contains:
+- top-level modules for interpretation, knowledge, performance, machine-instance compilation, CLI, font registration and gesture normalization;
+- `performers/profiles.json`;
+- a mixed `real_calligraphy/` package containing stroke-family path construction, stroke physics, character/component orchestration, registry/plugin/engine integration and SVG rendering;
+- `rsl/` with the CWSR simulator bridge, recursive self-loop controller, implementation schema and reference comparison;
+- existing RSL legacy archives;
+- bundled font assets.
+
+Important use findings:
+- `draw_strokes_nouse.py`: repository search found no import or test reference. It is an older duplicate of stroke drawing, normalization, simulation and rendering behavior. It is the only source file moved in this pass.
+- `legacy_ai_artist.py`: despite its name, it is still imported by root `cwsr.py` and the legacy raw-score workflow, and a compatibility test imports it. It is not unused; do not move it until compatibility migration is complete.
+- `instance.py` and `cli.py`: retained; `compile_instance` is covered by `tests/test_calligraphy_machine_notation.py` and the CLI imports the module.
+- `interpretation.py`, `knowledge.py`, `performance.py`, and `performers/profiles.json`: form an active symbolic interpretation/performance path.
+- `gesture_utils.py`, `draw_stroke.py`, `stroke_physics.py`, and `svg_renderer.py`: active dependencies of the current drawing/simulation path and the CWSR bridge.
+- `generate_real_calligraphy.py`, `draw_character.py`, `draw_component.py`, `stroke.py`, `stroke_engine.py`, `stroke_plugins.py`, `stroke_registry.py`, and `stroke_render_system.py`: part of the existing legacy Shu Dao rendering orchestration; retain until callers and APIs are migrated.
+- `fonts.py` is imported by legacy PDF workflows and uses DejaVuSans. Two other bundled TTFs had no code references in repository search. Their licensing and asset disposition were not changed here.
+- `rsl/generated/` contains committed generated artifacts, not unused source modules; retain pending a separate reproducibility/artifact policy review. `rsl/legacy/` already archives earlier RSL experiments.
+
+### Reorganization performed
+
+- Moved `layer3_implementation/real_calligraphy/draw_strokes_nouse.py` to `layer3_implementation/real_calligraphy/legacy/draw_strokes_nouse.py`, preserving the original Git blob.
+- Added `layer3_implementation/real_calligraphy/legacy/README.md` to explain why the file is archived and prohibit treating it as an active implementation.
+- Added `layer3_implementation/README.md` with the audited current responsibilities, active/compatibility status, recommended target package layout, and migration safeguards.
+- No other active modules or binary assets were moved or deleted.
+
+### Target architecture recommendation
+
+Move toward cohesive packages, but only through incremental adapters:
+- `ces/core`, `ces/compiler`, `ces/realization`;
+- `calligraphy/composition`, `performer`, `gesture`, `brush`, `ink`, `paper`;
+- `simulation/protocols`, `simulation/heuristic`, future optional backends;
+- `rendering/svg`, `rendering/raster`, `rendering/conversion`;
+- retain `rsl/` as the recursive evaluation/refinement subsystem.
+
+The current `real_calligraphy/` path should remain as a compatibility baseline while the score-first CES executor is built. Avoid moving active code into these proposed packages before defining interfaces, auditing imports, and adding regression tests. Do not create one package per stroke family or per simulator.
+
+### Validation and safety status
+
+This was a Git tree/documentation reorganization only. No runtime tests were run and no behavior change is claimed. No dependencies, CWSR v1.2.1 schemas, simulator code, font files or master-branch content were changed. Development remains on `research/three-layer-agi`.

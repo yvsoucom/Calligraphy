@@ -1,0 +1,71 @@
+Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
+
+# Layer 3 — Implementation
+
+Layer 3 interprets immutable Layer-2 score instances and realizes them through performer, gesture, brush, ink, paper, simulation, and rendering models. The score is the semantic input; dense execution geometry is derived at this layer and must retain provenance and uncertainty.
+
+## Current audited layout
+
+| Current path | Responsibility / status |
+|---|---|
+| `interpretation.py` | Active symbolic score interpretation, performer variation, and inference provenance. It is not yet the complete CWSR v1.2.1-to-CES compiler. |
+| `knowledge.py` | Active knowledge adapter used by score interpretation. |
+| `performance.py` | Active semantic performance vocabulary and timeline compilation. |
+| `performers/profiles.json` | Active performer profiles loaded by `interpretation.py`. |
+| `instance.py`, `cli.py` | Active, tested machine-notation compiler path with explicit coordinate-bearing input. Keep as a separate compatibility/tooling path until a CES adapter replaces it. |
+| `gesture_utils.py` | Active normalization helper imported by `real_calligraphy/draw_stroke.py`. |
+| `real_calligraphy/draw_stroke.py`, `stroke_physics.py`, `svg_renderer.py` | Active legacy geometry-first realization baseline. Retain while the score-first executor is developed. |
+| `real_calligraphy/draw_character.py`, `draw_component.py`, `stroke.py`, `stroke_engine.py`, `stroke_plugins.py`, `stroke_registry.py`, `stroke_render_system.py`, `generate_real_calligraphy.py` | Active or compatibility-linked orchestration and rendering path. Do not move until import and API migration is implemented. |
+| `real_calligraphy/legacy_ai_artist.py` | Historical performer adapter, but still imported by `cwsr.py` and the legacy raw-score workflow and covered by a compatibility test. Not unused; retain at its current path for now. |
+| `real_calligraphy/legacy/draw_strokes_nouse.py` | Unreferenced historical duplicate implementation moved from `draw_strokes_nouse.py`. No repository import or test reference was found. |
+| `rsl/` | Active recursive self-loop controller, CWSR simulator bridge, schema and reference comparison. Existing `rsl/legacy/` archives old experiments. |
+| `assets/fonts/` and `fonts.py` | `fonts.py` is imported by legacy PDF workflows and references DejaVuSans. Two other bundled TTFs have no code references in the repository; their licensing and asset disposition need a separate explicit review. No font files were changed in this audit. |
+
+## Recommended target organization
+
+This is a staged target, not a bulk-move instruction. Introduce package boundaries with adapters and tests before moving active modules.
+
+```text
+layer3_implementation/
+  ces/
+    core/                 # CES envelope, schemas, validation, source-score linkage
+    compiler/             # CWSR v1.2.1 -> semantic execution plan / CES
+    realization/          # renderer-neutral realized events and artifacts
+  calligraphy/
+    composition/           # spatial constraints and score-level composition
+    performer/             # performer profiles and style constraints
+    gesture/               # stroke actions, phases, timing, trajectory derivation
+    brush/                 # brush profile, tip, orientation, contact and bristles
+    ink/                   # loading, transfer, pooling, depletion and drying
+    paper/                 # absorbency, texture and spreading
+  simulation/
+    protocols/             # backend interface and capability declarations
+    heuristic/             # current geometry-driven baseline adapter
+    taichi_backend/        # future experimental backend, only after benchmark
+  rendering/
+    svg/                   # SVG writer
+    raster/                # PNG/JPEG renderer adapters
+    conversion/            # format conversion utilities
+  rsl/                     # recursive refinement and reference comparison
+  legacy/                  # only genuinely retired modules/artifacts
+```
+
+Avoid a package per stroke family or per simulator implementation. Keep stable domain interfaces and plug different performers/backends/renderers into them.
+
+## Audit rules
+
+1. Do not move active code merely because it is old or contains the word `legacy`.
+2. Check imports, CLI entry points, tests, documentation examples, and external compatibility shims before every move.
+3. Keep CWSR v1.2.1 unchanged. Simulator-specific brush physics and dense trajectories belong in Layer 3.
+4. Keep geometry-driven rendering as a baseline until the score-first path passes regression tests.
+5. Keep source-score IDs, source-event IDs, provenance, confidence, unresolved status and alternative realizations in derived CES records.
+6. Do not confuse pressure intention with physical pressure, or pressure with rendered width/opacity.
+7. Do not move or delete binary font assets without a licensing and dependency decision.
+
+## Scope of the 2026-12-24 directory audit
+
+- Moved only the unreferenced `real_calligraphy/draw_strokes_nouse.py` into `real_calligraphy/legacy/draw_strokes_nouse.py`.
+- Added a README explaining the historical archive.
+- Kept active modules in their current locations to avoid breaking imports and behavior before package adapters exist.
+- Did not modify CWSR, simulator logic, schemas, dependencies, or fonts.
+- No tests were run as part of this remote tree-only structural change. Run the Layer-3 and repository test suites after checking out this commit locally.
