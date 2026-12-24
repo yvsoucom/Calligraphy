@@ -1971,3 +1971,31 @@ These findings mean the composer is not wholly example-specific, but its authori
 ### Current status
 
 The taxonomy role correction has been committed to this branch. This log records the user's composer design clarification and the code-audit findings. The broader composer refactor has not yet been implemented or tested; no claim is made that the composer has become fully data-driven. CI rerun is pending. `master` remains protected and must not be modified or merged without separate review and explicit approval.
+
+
+## 2026-12-24 — Keep human-authored composer requests minimal
+
+**Record type:** User clarification of the natural-language request format and default handling  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+
+The user emphasized that the composer request text file is written by a human, so it must be kept as easy and concise as possible. Fields with sensible defaults should be omittable; the composer should apply those defaults internally.
+
+### Decisions
+
+1. **Human-first input:** Treat the UTF-8 request file as a short natural-language brief, not a technical configuration form or a mandatory list of key/value fields.
+2. **Omit defaultable fields:** Do not require the user to specify fields for which the generic composer has a safe, documented default. Missing optional fields are normal and must not make the request invalid.
+3. **Defaults live in the composer:** Define generic defaults centrally in the composer (or its generic configuration), not repeated in every request file. Defaults must not encode a particular poem, calligrapher, exemplar, or example-specific artistic decision.
+4. **Keep variable choices in the request:** When a work-specific choice matters—such as the requested script/style, source witness, layout preference, or an intended RHYTHM/PERFORMANCE treatment—the human may state it naturally in the request. Do not hide such example-specific decisions in composer code.
+5. **No fabricated intent:** Apply defaults only where they are genuinely safe and semantically neutral. If an omitted value is essential and cannot be inferred without inventing authorial intent or unsupported historical/artistic facts, ask for clarification or return a clear diagnostic.
+6. **Transparent normalization:** The composer should retain or report which values were explicitly supplied, which were inferred, and which came from defaults, so the resulting score's provenance and assumptions remain auditable.
+7. **Simple input, rigorous output:** Keep the human request minimal while preserving detailed Layer-2 output, taxonomy/scope checks, provenance, evidence status, candidate-review notes, and strict rejection of genuinely unresolved required stroke sequences.
+
+### Practical rule
+
+A user should be able to provide the work text and only the additional instructions that matter for that particular work. They should not need to fill in every supported field or repeat standard defaults. The same general composer must handle all such requests; no example-specific branches or hard-coded artistic profiles are permitted.
+
+### Status and implementation boundary
+
+This entry records the design decision. It does not claim that the request parser, composer defaults, tests, or documentation have yet been refactored. Implementation and CI validation remain follow-up work on `research/three-layer-agi`. `master` remains untouched.
