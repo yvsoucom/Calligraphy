@@ -2181,3 +2181,58 @@ The review caveats remain part of the merged project's status: Japanese/Korean i
 ### Outcome
 
 The user's requested merge is complete. The merge commit preserves the full development-branch history. This record is added on `master` so the final approval, exact commit, validation, and post-merge check remain documented with the merged project.
+
+
+## 2026-12-24 — Move development focus to Layer 3 and establish CES schema inheritance
+
+**Record type:** User-directed architecture decision and next-stage implementation plan  
+**Repository:** `yvsoucom/Calligraphy`  
+**Development branch:** `research/three-layer-agi`
+
+### User request
+
+The user directed development to continue on `research/three-layer-agi` and move the focus to Layer 3. The requested responsibility is for Layer 3 to interpret a Layer-2 score instance and expand it with the details required for concrete implementation. The user raised two alternatives: expand CWSR v1.2.1 itself, or create a separate Layer-3 schema inheriting from v1.2.1 so different implementers can use different schemas and simulators. The user also requested that this discussion be saved.
+
+### Branch preparation
+
+After the prior merge, `research/three-layer-agi` was two commits behind `master`, with `master` ahead by the merge commit and the final merge-discussion log commit only. The development branch was fast-forwarded to `76a2e6903aeb2ac9edb8d440dc6e74e85aa55121` using a non-force update with the expected old head `ce49349ba8fccb9e97c010e8cdcecb17bb8705d8`. This brings the research branch up to the merged baseline without rewriting history. New work remains on `research/three-layer-agi`; `master` is not being modified.
+
+### Architecture decision
+
+Adopt a separate Layer-3 **Calligraphy Execution Score (CES)** schema architecture. Do not expand CWSR v1.2.1 with simulator-specific geometry, brush/tool physics, coordinate frames, renderer settings, hardware parameters, or backend commands.
+
+The intended inheritance model has three levels:
+
+1. **CES Core:** implementation-neutral Layer-3 envelope and common execution concepts, linked to an exact immutable CWSR source score.
+2. **Implementation-profile schemas:** domain- or backend-specific extensions composed with CES Core, for example a calligraphy realization profile.
+3. **Simulator/renderer contracts:** concrete engine input/output and capability contracts, which may be more specialized than a CES profile but must declare their versions and supported capabilities.
+
+This is not a proposal for unrelated full schema forks per simulator. Implementations share the core contract and extend it where necessary. JSON Schema composition alone does not prove semantic compatibility; validators and conformance tests are required.
+
+### Layer responsibilities
+
+- **Layer 2 / CWSR v1.2.1:** remains the authoritative description of WORK, RHYTHM and PERFORMANCE semantics, score hierarchy, events, relations, constraints, authored intentions, and source provenance. It describes what is notated or intended.
+- **Layer 3 / CES:** interprets the exact score instance and expands implementation-required details such as execution actions, event-to-action mappings, geometry, trajectories, brush/tool state, physical/material models, timing/interpolation, simulator parameters, and output artifact metadata.
+- **Implementations and simulators:** may differ in their internal models and realization outputs. They must identify supported CWSR features, CES Core/profile versions, capabilities, limitations, and their own engine/configuration versions.
+
+A CES record must identify the source score ID/version, CWSR schema version, canonical content hash, and immutable source locator or snapshot policy. Execution records must trace to source score element/event IDs. Unsupported or unresolved source events must be represented explicitly rather than silently dropped. The source score is never rewritten to fit a simulator.
+
+### Provenance and uncertainty
+
+Every CES value uses the established origin classes: `explicit`, `inferred`, `configured`, `generated`, or `unknown`. Derived values require field-level provenance: source field, named/versioned rule or algorithm, profile/configuration identity, source references, confidence where meaningful, and transformation record. Unknown values remain unknown. Procedural geometry is not historical evidence. Multiple plausible realizations remain separate variants rather than being silently collapsed.
+
+### Audit finding
+
+The existing `layer3_implementation/rsl/schemas/implementation-instance.schema.json` is already a separate Layer-3 schema and is a useful starting point, but it is currently calligraphy/character/stroke-shaped. Its backend and artifact objects are weakly constrained, it broadly permits additional properties, and it does not yet define a general realization graph, consistent field-level provenance, or a multi-implementation capability contract. It should not be treated as a completed CES Core.
+
+The current `interpretation.py`, `performance.py`, `instance.py`, `rsl/cwsr_simulator.py`, and `real_calligraphy/` modules need a call-graph and data-flow audit before public APIs or directory structure are changed. Preserve existing working behavior and tests; use incremental adapters.
+
+### Documentation added
+
+Added `layer1_intelligence/docs/research_decisions/2026-12-24-layer3-ces-schema-inheritance-architecture.md`. It records the decision, conceptual CES Core sections, source-event traceability, implementation registry requirements, target package organization, audit findings, validation gates, and staged implementation plan.
+
+### Next implementation stage
+
+The next task is a detailed Layer-3 inventory and call-graph/data-flow audit. Map current fields to CES Core, a calligraphy implementation profile, simulator-specific configuration, or obsolete/duplicated data. Then draft CES Core and the first calligraphy profile, add a CWSR v1.2.1-to-CES adapter, and test the same unchanged source score against at least two independent implementation profiles or simulator configurations.
+
+No CWSR v1.2.1 schema change, CES schema migration, adapter, registry, simulator rewrite, or multi-simulator conformance test is claimed as completed by this discussion record. This work is on `research/three-layer-agi`; `master` remains untouched.
