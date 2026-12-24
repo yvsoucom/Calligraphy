@@ -191,6 +191,30 @@ class GeneralComposerTests(unittest.TestCase):
         self.assertNotIn("performance", score["work"])
         self.assertEqual(report["scenario"], "rhythm_authored")
 
+    def test_optional_composition_rhythm_performance_sections_are_preserved(self):
+        request = parse_request_text(
+            "Composition:\nKeep the two editorial lines as supplied.\n"
+            "Rhythm:\nDo not infer historical rhythm.\n"
+            "Performance:\nDo not infer historical brush execution.\n"
+            "---TEXT---\n甲\n乙"
+        )
+        score, report = compose_score(
+            AuthoringRequest(
+                text=request.text,
+                script_profile=request.script_profile,
+                composition_intent=request.composition_intent,
+                rhythm_intent=request.rhythm_intent,
+                performance_intent=request.performance_intent,
+                stroke_plans=synthetic_stroke_plans(request.text),
+            ),
+            knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+        )
+        attributes = score["work"]["information"]["attributes"]
+        self.assertEqual(attributes["requested_composition_intent"], "Keep the two editorial lines as supplied.")
+        self.assertEqual(attributes["requested_rhythm_intent"], "Do not infer historical rhythm.")
+        self.assertEqual(attributes["requested_performance_intent"], "Do not infer historical brush execution.")
+        self.assertTrue(report["request_normalization"]["authored_intent_sections"]["rhythm"])
+
     def test_file_and_in_memory_briefs_share_the_public_compose_entry_point(self):
         from unittest.mock import patch
 
