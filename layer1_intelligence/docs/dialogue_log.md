@@ -2039,3 +2039,8 @@ The Yan Family Temple Stele text request now demonstrates these optional section
 ### Follow-up: allow request-defined mode labels
 
 Removed the remaining fixed allow-list of scenario/mode names. An optional `Mode:` value is now a free descriptive label from the human request and is stored as metadata only. It does not select a built-in template or force any RHYTHM/PERFORMANCE output. The only required request content remains the work text; mode labels are optional and may vary without composer source changes.
+
+
+### Follow-up: migrate the existing plain-text request to the human brief format
+
+Updated the existing `libai_jingyesi_kaishu.txt` request to the same optional-prose format rather than leaving a second incompatible key/value parser format in the active CLI path. Added optional `Score ID:` and `Score Version:` labels so request-specific identifiers remain in the text file. The mode is now free descriptive text and remains metadata only. The existing generation workflow continues to call the generic CLI; the poem-specific content and evidence constraints stay in the request file, not in composer code.
