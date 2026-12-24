@@ -2289,3 +2289,160 @@ Build fixed CES benchmark cases for a pressure-ramped straight stroke, a turn/ho
 Added `layer1_intelligence/docs/research_decisions/2026-12-24-layer3-python-brush-simulation-and-rendering-packages.md`, containing the candidate comparison, limitations, package-role recommendations, current repository audit, proposed pipeline, evaluation plan and direct source URLs.
 
 No package was installed, no dependency manifest was changed, and no simulator or renderer code was rewritten. This is a research recommendation only. Work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-24 — Reorient the Shu Dao simulator around human-like score interpretation
+
+**Record type:** Layer-3 implementation review and architecture recommendation  
+**Repository:** `yvsoucom/Calligraphy`  
+**Development branch:** `research/three-layer-agi`  
+**Review baseline:** `9b82038c42f91108fa70e31314b70792741d6e38`
+
+### User request
+
+The user asked for a review of the old Shu Dao simulator and whether it should be reorganized into separate packages. The intended direction is to execute a human-oriented score instance containing calligraphic structure, stroke types, brush, pressure, ink and performance information, rather than making manually supplied geometric points the primary input. The user requested that this discussion be saved.
+
+### Files and historical material inspected
+
+- `layer3_implementation/rsl/cwsr_simulator.py`
+- `layer3_implementation/real_calligraphy/stroke_physics.py`
+- `layer3_implementation/real_calligraphy/draw_stroke.py`
+- `layer3_implementation/real_calligraphy/svg_renderer.py`
+- `layer3_implementation/rsl/README.md`
+- Archived score: `layer2_notation/notation_instance/legacy/shu_dao_score/shu_dao_score1/shu_dao_score.json`
+- Related architecture and directory-audit records.
+
+### Review findings
+
+The archived Shu Dao score is a valuable human-oriented design reference. It contains more than geometry:
+
+- Whole-work context: paper, brush, ink, page/line direction, rhythm and performance context.
+- Character-level composition: component regions, character size, structural relationships and connections.
+- Stroke semantics: ordered stroke records, stroke types and combined stroke forms.
+- Performance descriptions: gesture, pressure intention, rhythm, artist action, ink state and expressive qualities.
+- Broader performance context: body engagement, breathing and whole-work artistic expression.
+
+For example, the archived 永 record describes stroke types, sequence, rhythm, artist action, ink state and stroke relationships. Some spatial anchors and regions are also present. This material should be preserved as historical design evidence, not adopted as the canonical schema without migration and review.
+
+The current `cwsr_simulator.py` has a geometry-first execution boundary:
+1. It reads CWSR events from `systems[].characters[].stroke_plan.stroke_events[]`.
+2. It requires an external `geometry_provider` to return normalized control points.
+3. It passes those points to `StrokePhysics.simulate_gesture_v2`.
+4. It sends sampled output to `SVGRenderer.render_ink`.
+5. It records geometry, parameters and source-event links in a separate Layer-3 implementation instance.
+
+The explicit geometry provenance and unresolved-geometry behavior are good safeguards. However, the bridge does not yet infer a human-like execution from stroke semantics and performer state. Its procedural seed geometry is deliberately crude and must remain a bootstrap/testing aid, not a reconstruction.
+
+The older `draw_stroke.py` contains per-stroke-family methods that construct paths from coordinates or segment anchors. The existing `stroke_physics.py` interpolates these paths and applies heuristic pressure/width/ink behavior. The current SVG renderer approximates the brush footprint using many circles. This is a useful deterministic baseline, but it is not a full brush/bristle, ink-transfer or paper-interaction model, nor a calibrated physical simulator.
+
+### Architecture decision recommended
+
+Make the **human-oriented score instance the primary input** to Layer 3. Do not make sampled geometry points the primary score language.
+
+Keep the established layer responsibilities:
+
+- **Layer 2 / CWSR v1.2.1:** semantic score—WORK, RHYTHM and PERFORMANCE. It describes what is written, its composition and relationships, temporal organization, and authored performance intentions.
+- **Layer 3 / CES:** interprets the immutable source score and expands it into implementation-specific execution details.
+- **Simulator backends:** execute a performer/brush/material model and produce a renderer-neutral realization.
+- **Renderers:** turn the realization into SVG, PNG, JPEG or other output artifacts.
+
+Geometry is not forbidden. Distinguish:
+- **Score-level spatial composition:** coarse character/component regions, relative proportions, layout, and meaningful spatial relations. These can be notated where they express calligraphic structure.
+- **Execution-level trajectory:** derived by Layer 3 from the score, applicable knowledge/rules, and a selected performer profile. Dense control points and sampled paths belong here, not as the default semantic score representation.
+- **Rendered footprint:** the final visible mark, generated by the brush/ink model and renderer.
+
+When the score under-specifies a stroke's execution, Layer 3 must not silently invent historical facts. It should record the rule/profile used, provenance and confidence, or preserve multiple candidate realizations / unresolved fields.
+
+### Proposed Layer-3 package boundaries
+
+Prefer a small number of cohesive packages with explicit interfaces, rather than a package per stroke type or per simulator:
+
+```text
+layer3_implementation/
+  ces/
+    core/                 # CES records, schemas, validation, source linkage
+    compiler/             # CWSR-to-CES interpretation and adapters
+    realization/          # renderer-neutral execution/realization model
+  calligraphy/
+    performer/            # performer profiles and execution preferences
+    gesture/              # semantic stroke action and temporal execution
+    brush/                # brush types, tip shape, orientation, bristle/contact model
+    ink/                  # ink loading, water, transfer, pooling and drying
+    paper/                # absorbency, texture and spreading model
+    composition/           # spatial constraints and trajectory derivation
+  simulation/
+    protocols/            # backend interface and capability declarations
+    heuristic/            # current deterministic baseline, retained as baseline
+    taichi_backend/       # future experimental numerical backend
+  rendering/
+    svg/
+    raster/               # e.g. Skia adapter
+    conversion/            # e.g. CairoSVG/Pillow utilities
+  rsl/
+    ...
+```
+
+This is a proposed target organization, not an instruction to move files immediately. First define the interfaces and map the existing call graph. The current `real_calligraphy/` can remain in place during an incremental migration; adapters should preserve existing behavior while the semantic interpreter and new execution model are introduced.
+
+### Intended execution flow
+
+```text
+Immutable CWSR score instance
+        |
+        v
+CWSR-to-CES interpreter
+        |
+        v
+Semantic performance plan
+  - character and component structure
+  - stroke identity/type/order
+  - rhythm and pauses
+  - brush and ink intentions
+  - performer profile
+        |
+        v
+Execution planner
+  - resolve applicable knowledge/rules
+  - derive gesture phases and temporal behavior
+  - derive candidate trajectory and brush state
+  - preserve provenance/uncertainty
+        |
+        v
+Brush + ink + paper simulator backend
+        |
+        v
+Renderer-neutral realization
+        |
+        +----> SVG
+        +----> PNG/JPEG
+        +----> other renderers
+```
+
+### Important semantic and modeling rules
+
+1. Keep CWSR v1.2.1 unchanged; do not place simulator-specific geometry, bristle mechanics, physical material parameters or renderer settings into Layer 2.
+2. Do not reduce WORK/RHYTHM/PERFORMANCE to a single generic stroke parameter object. Preserve their different semantic roles and score hierarchy.
+3. Model a combined stroke as one semantically continuous action with internal phases (e.g. entry, travel, turn, pause/press, lift/exit), unless the source score explicitly describes separate strokes.
+4. Pressure is not identical to width. Width, contact footprint and ink density are outcomes affected by pressure, brush shape/orientation, speed, ink load and paper interaction.
+5. Brush type should identify a profile or material model, not be treated as a single scalar width.
+6. Ink state should evolve over the execution, not be a single fixed opacity. Distinguish ink loading, water content, transfer, pooling, depletion and drying where the model supports them.
+7. Rhythm should control execution timing and movement dynamics; it must not be inferred solely from geometric segment lengths.
+8. Use explicit performer profiles to model differences in technique and style. A score can be executed by multiple performers/backends without changing the source score.
+9. Distinguish observed/verified facts from inferred, configured and generated values. Preserve source-event traceability and unresolved/candidate status.
+10. Retain the old geometry-driven implementation as a baseline and compatibility backend, not as the desired semantic architecture.
+
+### Recommended staged implementation
+
+1. **Audit and freeze the baseline:** map imports, call graph, input/output contracts and tests for the old Shu Dao and CWSR paths. Capture deterministic example outputs and hashes.
+2. **Define the semantic execution model:** draft CES Core and a calligraphy execution profile. Specify performer, gesture phases, brush, ink, paper, temporal plan, realization and provenance contracts.
+3. **Build the score interpreter:** consume CWSR v1.2.1 without changing it. Translate score semantics into a semantic performance plan before generating any dense geometry.
+4. **Introduce trajectory derivation:** derive paths from score-level composition, stroke-family semantics, evidence-backed rules and performer profiles. Keep candidate alternatives and uncertainty explicit.
+5. **Add pluggable simulation backends:** retain the current heuristic backend; prototype more advanced brush/material simulation only behind a stable interface.
+6. **Separate output adapters:** generate SVG and raster formats from a renderer-neutral realization. Do not let an SVG renderer define the simulation data model.
+7. **Validate progressively:** compare a small set of reference-grounded characters and stroke cases, testing semantic fidelity, trajectory plausibility, brush/ink appearance, determinism, runtime and output correctness.
+
+### Review outcome and scope
+
+The recommended direction is score-first and semantics-driven, with geometry derived in Layer 3. The old Shu Dao score provides useful concepts for a human-readable score, while the existing simulator and renderer provide a baseline that can be preserved and incrementally adapted.
+
+This review did not modify implementation code, move packages, change CWSR v1.2.1, install dependencies, or run tests. It records an architecture recommendation only. Development remains on `research/three-layer-agi`; no change to `master` is authorized by this discussion.
