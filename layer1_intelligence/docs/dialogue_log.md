@@ -2073,3 +2073,36 @@ Only the Kaishu taxonomy partition was changed in this repair. The general compo
 ### Follow-up validation attempt
 
 The push-triggered workflow run `51483532796` was initially cancelled before executing test steps (the only job ended during setup). The cancelled job was successfully re-queued through GitHub Actions; attempt 2 was still queued/pending at the time this note was saved. Therefore, no passing test result is claimed yet. Track the run at https://github.com/yvsoucom/Calligraphy/actions/runs/51483532796 and update this record when it completes.
+
+
+## 2026-12-24 — Correct stale WORK taxonomy count assertions after Kaishu partition repair
+
+**Record type:** User-authorized test maintenance, CI follow-up, and discussion record  
+**Branch:** `research/three-layer-agi`
+
+### User authorization
+
+After reviewing the failed CI run, the user explicitly approved investigating the two failing WORK-count assertions, correcting them if the manifest confirmed the new count, rerunning validation, and saving this discussion.
+
+### Audit finding
+
+The WORK domain manifest declares eight concept partitions with counts 16 + 27 + 10 + 26 + 17 + 18 + 5 + 32 = **151**. The final 32 concepts are the Kaishu-specific stroke-type partition (`stroke_types/kaishu.json`), explicitly registered with role `script_specific_stroke_types`. Its domain manifest declares `concept_count: 151`. The earlier test expectation of 119 omitted this registered 32-concept partition.
+
+The manifest-driven loader independently checks each partition's declared role, per-file count, domain metadata, canonical ID prefix, uniqueness, and the aggregate domain count. The earlier taxonomy metadata repair made those 32 records valid members of WORK; the resulting 151 count is therefore the intended manifest-defined total, not an unexplained runtime increase.
+
+### Applied test corrections
+
+Updated only the two stale assertions:
+
+- `tests/test_cwsr_domain_taxonomies.py`: expected WORK concept count changed from 119 to 151; RHYTHM remains 37 and PERFORMANCE remains 31.
+- `tests/test_cwsr_v1_authoring_renderer.py`: expected migration validation report count changed from 119 to 151; RHYTHM and PERFORMANCE remain unchanged.
+
+No taxonomy content, loader, schema, semantic validator, or validation rule was weakened or modified in this step.
+
+**Test assertion commits:**
+- `540b97b2916c59113f215c206a690b0ecf4ea2d8`
+- `d68e2d6d8ce26fe41d4fdbc10b040cfe94c64d49`
+
+### Validation status
+
+The updated test assertions have been pushed to `research/three-layer-agi`. A fresh CI run must complete before any pass is claimed. Record the exact workflow result and test totals in a follow-up entry. No merge to `master` is authorized; `master` remains untouched.
