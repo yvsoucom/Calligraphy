@@ -2106,3 +2106,41 @@ No taxonomy content, loader, schema, semantic validator, or validation rule was 
 ### Validation status
 
 The updated test assertions have been pushed to `research/three-layer-agi`. A fresh CI run must complete before any pass is claimed. Record the exact workflow result and test totals in a follow-up entry. No merge to `master` is authorized; `master` remains untouched.
+
+
+
+## 2026-12-24 — Review requested before merging research branch into master
+
+**Record type:** Merge-scope audit and user discussion record  
+**Repository:** `yvsoucom/Calligraphy`  
+**Development branch:** `research/three-layer-agi`  
+**Target branch:** `master`
+
+### User request
+
+The user requested merging `research/three-layer-agi` into `master` and saving this discussion. The established repository safeguard remains in force: review the exact changes, risks, and validation status, present that review, and obtain the user's approval of the specific merge scope before performing the merge.
+
+### Branch comparison
+
+At the time of this audit, GitHub's compare endpoint reported:
+
+- Base `master`: `483991c71fadb425e0e15a1e76d5a3849ac4a1cb`.
+- Development branch: `research/three-layer-agi`.
+- Branch relationship: 102 commits ahead, 0 behind.
+- Changed paths: 20 files.
+- Aggregate diff: 8,973 additions and 370 deletions.
+- No open pull request was found for this repository.
+
+The comparison included the general CWSR composer and tests, WORK taxonomy and Kaishu additions, Japanese and Korean inventory files, a generation workflow, request examples, and the expanded dialogue log.
+
+### Material review observations and risks
+
+1. The Japanese Kanji radical-index registry describes itself as an initial inventory pending Japanese-form and exemplar review. It explicitly distinguishes Unicode radical-index identity from verified Japanese forms, allographs, decomposition, and calligraphic stroke order.
+2. The Korean Hangul Jamo registry describes itself as a modern Jamo inventory pending Korean review; Unicode identity is not presented as proof of handwritten glyph form, calligraphic sequence, or brush execution.
+3. The WORK taxonomy manifest is marked `PROPOSED`; it states that the catalogue is not exhaustive and that proposed concepts/glyphs are not approved production semantics until reviewed.
+4. The branch adds a GitHub Actions workflow that has `contents: write` permission and can generate and commit a Li Bai score when its request file changes on the development branch. This automation should remain scoped and its credential/write behavior understood.
+5. The last fully confirmed CI pass available in the discussion was workflow run #1873, attempt 2, on commit `d68e2d6d8ce26fe41d4fdbc10b040cfe94c64d49`. The exact current branch-tip SHA and its corresponding CI status had not yet been independently confirmed during this review; therefore the run is not represented as proof that the exact branch tip passed.
+
+### Decision and status
+
+This entry records the review and the user's merge request. It does not record a completed merge or authorize bypassing the established review gate. `master` remains unchanged. The next step is to present the reviewed scope and obtain explicit approval for merging this specific 102-commit / 20-file branch state. After approval, refresh the branch comparison and CI status before merging, and record the merge commit and post-merge verification separately.
