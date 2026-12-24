@@ -96,7 +96,7 @@ speed, trajectory, or calligrapher-specific stroke order from text alone.
 太子少保顏君廟碑銘并序
 ```
 
-The free prose is retained as authoring intent. Explicit script names may be inferred from the brief; if omitted, Kaishu is used and reported as a default. Scenario/mode is optional metadata only: it never triggers a hidden artistic template. RHYTHM/PERFORMANCE content must be explicitly supplied or supported by reviewed evidence; the composer does not synthesize a performance merely because a mode name is present.
+The free prose is retained as authoring intent. Explicit script names may be inferred from the brief; if omitted, Kaishu is used and reported as a default. Scenario/mode is optional metadata only: it never triggers a hidden artistic template. Optional `Composition:`, `Rhythm:`, and `Performance:` sections accept ordinary human prose and are preserved as requested intent in the score. They are not misrepresented as canonical taxonomy annotations or verified historical facts; conversion into WORK/RHYTHM/PERFORMANCE notation requires explicit authoring or reviewed evidence.
 
 ### Command line
 
