@@ -2503,3 +2503,60 @@ The current `real_calligraphy/` path should remain as a compatibility baseline w
 ### Validation and safety status
 
 This was a Git tree/documentation reorganization only. No runtime tests were run and no behavior change is claimed. No dependencies, CWSR v1.2.1 schemas, simulator code, font files or master-branch content were changed. Development remains on `research/three-layer-agi`.
+
+
+## 2026-12-24 — CES Core draft and hierarchical simulator execution
+
+**Record type:** Initial CES schema drafting and hierarchical execution architecture decision  
+**Branch:** `research/three-layer-agi`
+
+### User approval and clarification
+
+The user approved the proposed four-file scope and validation plan, then asked whether the existing `cwsr_simulator.py` can also use a hierarchical schema and requested that this discussion be saved.
+
+### Decision: retain hierarchy through the Layer-3 pipeline
+
+Yes. The current simulator's expectation of `systems[].characters[].stroke_plan.stroke_events[]` is a legacy implementation assumption, not a fundamental limitation of simulation.
+
+The canonical future pipeline is:
+
+```text
+CWSR v1.2.1: work → pages → lines → characters → stroke_plan.strokes
+        |
+        v
+CWSR-to-CES compiler
+        |
+        v
+CES source hierarchy + execution graph
+        |
+        v
+CES interpreter / planner
+        |
+        v
+hierarchy-aware simulator protocol
+        |
+        v
+renderer-neutral realization → SVG / PNG / JPEG
+```
+
+The CES source hierarchy must preserve source IDs and references at work, page, line, character and stroke levels. Stroke-level simulation tasks retain references to all relevant parent context. Work/page/line/character composition, rhythm, performance, layout and spacing information must not be lost when execution tasks are formed.
+
+A backend may batch or flatten numerical operations internally for efficiency, but that is an internal computational optimization. It must not flatten or erase the canonical CES hierarchy or source traceability.
+
+### Legacy adapter policy
+
+A temporary adapter may accept the older `systems[].characters[].stroke_events[]` structure while callers migrate. It must be isolated, explicitly marked legacy, preserve mappable identifiers/provenance, report unmappable information, and never become the canonical CES contract. The future simulator consumes validated CES instances; it does not directly consume raw CWSR.
+
+### Files created
+
+1. `layer3_implementation/ces/schemas/ces-core.schema.json` — initial implementation-neutral CES Core schema, including source-score hash and identity, compiler identity, recursive source hierarchy, execution tasks/dependencies, provenance, unresolved features and capability assessment.
+2. `layer3_implementation/ces/schemas/profiles/calligraphy-realization.schema.json` — initial calligraphy profile composed with CES Core, including performer/material profile references and a work/page/line/character/stroke realization hierarchy.
+3. `layer1_intelligence/docs/research_decisions/2026-12-24-layer3-ces-source-contract-audit.md` — source contract audit, hierarchy decision, compatibility policy and validation plan.
+
+This entry records the fourth approved file: the dialogue log.
+
+### Validation and implementation boundary
+
+Both new schema files were parsed as JSON successfully after creation. This is only a JSON syntax check; JSON Schema meta-validation, fixture validation, semantic cross-reference checks, compiler implementation, simulator adaptation and end-to-end tests remain pending.
+
+No existing CWSR schema or score instance, RSL schema, `cwsr_simulator.py`, renderer, dependency or font asset was changed. No simulation output was generated. `master` remains untouched.
