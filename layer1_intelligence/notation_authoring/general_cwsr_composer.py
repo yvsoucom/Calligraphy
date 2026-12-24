@@ -85,6 +85,9 @@ class AuthoringRequest:
     creator: str | None = None
     authoring_intent: str | None = None
     evidence_constraints: str | None = None
+    composition_intent: str | None = None
+    rhythm_intent: str | None = None
+    performance_intent: str | None = None
     score_id: str | None = None
     score_version: str = "1.2.1-draft"
     composition: dict[str, Any] = field(default_factory=dict)
@@ -377,6 +380,9 @@ def _build_recursive_work_tree(
                         ("authoring_scenario", request.scenario),
                         ("authoring_intent", request.authoring_intent),
                         ("evidence_constraints", request.evidence_constraints),
+                        ("requested_composition_intent", request.composition_intent),
+                        ("requested_rhythm_intent", request.rhythm_intent),
+                        ("requested_performance_intent", request.performance_intent),
                     ) if value is not None
                 },
             },
@@ -948,6 +954,11 @@ def compose_score(
                 "scenario", "explicit" if request.scenario else "omitted"
             ),
             "optional_fields": "omitted fields use generic defaults or remain unspecified; no RHYTHM/PERFORMANCE profile is inferred",
+            "authored_intent_sections": {
+                "composition": bool(request.composition_intent),
+                "rhythm": bool(request.rhythm_intent),
+                "performance": bool(request.performance_intent),
+            },
         },
         "script_profile": request.script_profile,
         "scenario": request.scenario,
@@ -1019,26 +1030,51 @@ def parse_request_text(raw: str) -> AuthoringRequest:
 
     values: dict[str, str] = {}
     prose_lines: list[str] = []
+    sections: dict[str, list[str]] = {
+        "authoring_intent": [], "composition_intent": [],
+        "rhythm_intent": [], "performance_intent": [],
+        "evidence_constraints": [],
+    }
+    section_labels = {
+        "authoring intent": "authoring_intent",
+        "composition": "composition_intent",
+        "layout": "composition_intent",
+        "rhythm": "rhythm_intent",
+        "performance": "performance_intent",
+        "evidence limits": "evidence_constraints",
+        "evidence constraints": "evidence_constraints",
+    }
     labels = {
         "title": "title", "creator": "creator", "language": "language",
         "script": "script_profile", "script_profile": "script_profile",
         "style": "style", "exemplar": "exemplar", "mode": "scenario",
-        "evidence limits": "evidence_constraints",
-        "evidence constraints": "evidence_constraints",
     }
+    active_section: str | None = None
     for line in preamble.splitlines():
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
             continue
         if ":" in stripped:
             key, value = stripped.split(":", 1)
-            target = labels.get(key.strip().casefold())
-            if target and value.strip():
+            normalized_key = key.strip().casefold()
+            section = section_labels.get(normalized_key)
+            if section:
+                active_section = section
+                if value.strip():
+                    sections[section].append(value.strip())
+                continue
+            target = labels.get(normalized_key)
+            if target:
+                active_section = None
                 if target in values:
                     raise ValueError(f"Duplicate request detail {key.strip()!r}")
-                values[target] = value.strip()
+                if value.strip():
+                    values[target] = value.strip()
                 continue
-        prose_lines.append(stripped)
+        if active_section:
+            sections[active_section].append(stripped)
+        else:
+            prose_lines.append(stripped)
 
     script_aliases = {
         alias: profile
@@ -1077,7 +1113,8 @@ def parse_request_text(raw: str) -> AuthoringRequest:
             raise ValueError(
                 f"Unrecognized Mode {values['scenario']!r}; omit Mode or use one of {sorted(SCENARIO_PROFILES)}"
             )
-    intent = "\n".join(prose_lines).strip() or None
+    intent_parts = prose_lines + sections["authoring_intent"]
+    intent = "\n".join(intent_parts).strip() or None
     request = AuthoringRequest(
         text=work_text,
         script_profile=script_profile,
@@ -1088,7 +1125,10 @@ def parse_request_text(raw: str) -> AuthoringRequest:
         exemplar=values.get("exemplar"),
         scenario=scenario,
         authoring_intent=intent,
-        evidence_constraints=values.get("evidence_constraints"),
+        evidence_constraints="\n".join(sections["evidence_constraints"]).strip() or None,
+        composition_intent="\n".join(sections["composition_intent"]).strip() or None,
+        rhythm_intent="\n".join(sections["rhythm_intent"]).strip() or None,
+        performance_intent="\n".join(sections["performance_intent"]).strip() or None,
         request_normalization={
             "script_profile": script_source,
             "scenario": "explicit" if scenario else "omitted",
