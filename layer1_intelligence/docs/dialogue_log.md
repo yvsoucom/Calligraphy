@@ -2560,3 +2560,10 @@ This entry records the fourth approved file: the dialogue log.
 Both new schema files were parsed as JSON successfully after creation. This is only a JSON syntax check; JSON Schema meta-validation, fixture validation, semantic cross-reference checks, compiler implementation, simulator adaptation and end-to-end tests remain pending.
 
 No existing CWSR schema or score instance, RSL schema, `cwsr_simulator.py`, renderer, dependency or font asset was changed. No simulation output was generated. `master` remains untouched.
+
+
+### Follow-up implementation note — strict Core/profile composition
+
+After drafting, the schemas were adjusted so the calligraphy profile references the reusable CES Core contract definition and adds its own profile properties in a separate composition branch. Both standalone Core and composed profile use Draft 2020-12 `unevaluatedProperties: false` at the outer schema level, preserving strict unknown-property rejection without blocking legitimate profile extension. The two schema documents were parsed successfully as JSON after this correction. This is not yet a formal JSON Schema meta-schema validation or fixture conformance result.
+
+The simulator decision remains unchanged: the canonical CES and execution representation retain work/page/line/character/stroke hierarchy; stroke-level numerical execution may be optimized internally but must preserve source parent context and traceability. A temporary legacy adapter is permitted only as a migration boundary.
