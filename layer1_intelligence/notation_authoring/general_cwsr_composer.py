@@ -66,7 +66,6 @@ except ImportError:
 REPO_ROOT = Path(__file__).resolve().parents[2]
 KNOWLEDGE_ROOT = REPO_ROOT / "layer1_intelligence" / "knowledge"
 SCRIPT_PROFILES = {"kaishu", "xingshu", "caoshu", "lishu", "zhuanshu", "other"}
-SCENARIO_PROFILES = {"quiet_studio", "rhythm_authored", "full_performance", "source_transcription"}
 SCRIPT_NAMES = {"kaishu": {"kaishu", "楷书", "楷書"}, "xingshu": {"xingshu", "行书", "行書"}, "caoshu": {"caoshu", "草书", "草書"}, "lishu": {"lishu", "隶书", "隸書"}, "zhuanshu": {"zhuanshu", "篆书", "篆書"}, "other": {"other"}}
 SCHEMA_ID = "cwsr.calligraphy_score"
 SCHEMA_VERSION = "1.2.1"
@@ -499,11 +498,10 @@ def _validate_request(request: AuthoringRequest) -> None:
             f"Unsupported script_profile {request.script_profile!r}; "
             f"choose one of {sorted(SCRIPT_PROFILES)}"
         )
-    if request.scenario is not None and request.scenario not in SCENARIO_PROFILES:
-        raise ValueError(
-            f"Unsupported scenario {request.scenario!r}; "
-            f"choose one of {sorted(SCENARIO_PROFILES)} or omit it"
-        )
+    if request.scenario is not None and (
+        not isinstance(request.scenario, str) or not request.scenario.strip()
+    ):
+        raise ValueError("scenario, when supplied, must be a non-empty descriptive string")
     if not isinstance(request.text, str) or not request.text.strip():
         raise ValueError("text must not be empty")
     if request.rhythm is not None and not isinstance(request.rhythm, dict):
@@ -809,7 +807,7 @@ def compose_score(
     score = {
         "schema_id": SCHEMA_ID,
         "schema_version": SCHEMA_VERSION,
-        "score_id": request.score_id or f"cwsr-{work_slug}-{request.script_profile}-{request.scenario or 'general'}-v1-2-1",
+        "score_id": request.score_id or f"cwsr-{work_slug}-{request.script_profile}-{_slug(request.scenario) if request.scenario else 'general'}-v1-2-1",
         "score_version": request.score_version,
         "taxonomy_versions": _taxonomy_pins(),
         "metadata": metadata,
@@ -1107,12 +1105,6 @@ def parse_request_text(raw: str) -> AuthoringRequest:
         script_source = "inferred_from_brief" if matches else "default:kaishu"
 
     scenario = values.get("scenario")
-    if scenario:
-        scenario = scenario.strip().casefold().replace("-", "_").replace(" ", "_")
-        if scenario not in SCENARIO_PROFILES:
-            raise ValueError(
-                f"Unrecognized Mode {values['scenario']!r}; omit Mode or use one of {sorted(SCENARIO_PROFILES)}"
-            )
     intent_parts = prose_lines + sections["authoring_intent"]
     intent = "\n".join(intent_parts).strip() or None
     request = AuthoringRequest(
