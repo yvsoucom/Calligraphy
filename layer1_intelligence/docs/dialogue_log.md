@@ -1999,3 +1999,31 @@ A user should be able to provide the work text and only the additional instructi
 ### Status and implementation boundary
 
 This entry records the design decision. It does not claim that the request parser, composer defaults, tests, or documentation have yet been refactored. Implementation and CI validation remain follow-up work on `research/three-layer-agi`. `master` remains untouched.
+
+
+## 2026-12-24 — Refactor human composer requests and remove hidden scenario profiles
+
+**Record type:** Composer/API implementation and request-format revision  
+**Branch:** `research/three-layer-agi`
+
+### User authorization and design intent
+
+The user asked to update the general composer and its human-authored request text files, and to save this discussion. The request file must remain easy for a person to write: work text is the only required content; safe defaults are internal; optional work-specific details stay in the request; no example-specific choices are hidden in composer code.
+
+### Implemented changes
+
+- Made `kaishu` the documented default script when a human request omits script selection; the normalization report records whether the script was explicit, inferred from the brief, or defaulted.
+- Made scenario/mode optional. An omitted mode is not an error.
+- Removed the composer's built-in scenario-to-RHYTHM/PERFORMANCE templates. A mode label is metadata only; it no longer silently invents tempo arcs, gestures, or performance events. Request-specific domain content must be explicitly authored or supported by reviewed evidence.
+- Added a natural-language request parser with an optional `---TEXT---` boundary. A file containing only work text is valid. A short prose preamble and optional labels (Title, Creator, Language, Script, Style, Exemplar, Mode, Evidence limits) may be supplied when relevant.
+- Added the public `compose(text: str)` entry point. Text loaded from a file and text supplied directly use the same parser and composer API. Updated both composer CLIs accordingly; the legacy structured JSON loader remains for compatibility.
+- Added two human-readable request examples: a minimal text-only request and a Yan Family Temple Stele opening-excerpt brief with transcription/layout and historical-performance limitations.
+- Updated composer tests and the notation-authoring README to reflect optional fields, defaults, file/direct API parity, and the prohibition on hidden artistic profiles.
+
+### Epistemic and validation boundaries
+
+The refactor does not weaken schema or semantic validation, does not invent stroke sequences, and does not treat a mode label or text transcription as evidence of historical brush execution. A genuinely unresolved required stroke sequence remains a generation failure. This change does not yet implement the separately recorded candidate-sequence schema/validator extension; candidate acceptance must not be claimed until that explicit status and review-note representation is implemented and tested.
+
+### Validation and repository status
+
+The code and test changes are prepared for a fresh CI run; no passing result is claimed until GitHub Actions completes. Work is confined to `research/three-layer-agi`; `master` remains untouched.
