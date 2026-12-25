@@ -1,11 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://yvsoucom.github.io/Calligraphy/ces/schemas/profiles/calligraphy-realization.schema.json",
-  "title": "CES Calligraphy Realization Profile",
-  "description": "Calligraphy-specific profile composed with CES Core. Preserves the CWSR work/page/line/character/stroke hierarchy while attaching Layer-3 realization intentions and derived execution data.",
+  "$id": "https://yvsoucom.github.io/Calligraphy/crs/schemas/profiles/calligraphy-realization.schema.json",
+  "title": "CRS Calligraphy Realization Profile",
+  "description": "Calligraphy-specific profile composed with CRS Core. Preserves the CWSR work/page/line/character/stroke hierarchy while attaching Layer-3 realization intentions and derived realization data.",
   "allOf": [
     {
-      "$ref": "../ces-core.schema.json#/$defs/coreContract"
+      "$ref": "../crs-core.schema.json#/$defs/coreContract"
     },
     {
       "type": "object",
@@ -17,7 +17,7 @@
       ],
       "properties": {
         "profile_id": {
-          "const": "ces.profile.calligraphy"
+          "const": "crs.profile.calligraphy"
         },
         "profile_version": {
           "type": "string",
@@ -81,7 +81,7 @@
           "minLength": 1
         },
         "selection_provenance": {
-          "$ref": "../ces-core.schema.json#/$defs/provenance"
+          "$ref": "../crs-core.schema.json#/$defs/provenance"
         }
       }
     },
@@ -123,7 +123,7 @@
           "minLength": 1
         },
         "selection_provenance": {
-          "$ref": "../ces-core.schema.json#/$defs/provenance"
+          "$ref": "../crs-core.schema.json#/$defs/provenance"
         }
       }
     },
@@ -306,7 +306,7 @@
           }
         },
         "provenance": {
-          "$ref": "../ces-core.schema.json#/$defs/provenance"
+          "$ref": "../crs-core.schema.json#/$defs/provenance"
         }
       }
     }

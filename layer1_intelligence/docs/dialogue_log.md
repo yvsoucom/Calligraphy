@@ -2620,3 +2620,18 @@ The fixture and both CES schema documents were parsed as JSON. Structural integr
 This is not a formal Draft 2020-12 JSON Schema validation, nor a semantic CWSR-to-CES compiler test or simulator test. Those remain separate next steps.
 
 No CWSR schema/instance, simulator implementation, renderer, dependency or master-branch content was changed. No simulation output was generated. Development remains on `research/three-layer-agi`.
+
+
+## 2026-12-25 — Approved CES-to-CRS terminology migration
+
+**Decision:** Replace the provisional name CES (previously expanded as “Calligraphy Execution Score”) with **CRS — Calligraphy Realization Specification**. Layer 3 is architecturally named the **Realization Layer**.
+
+**Rationale:** Layer 3 must not imply that realization is performed only by a computer. A CRS may be interpreted, planned, and realized by a human calligrapher, a robot, a computer-based engine, or a hybrid combination. A software realization engine may interpret, plan, simulate, or coordinate realization, but it is not the only possible performer.
+
+**Conceptual workflow:** `CWSR score → CRS compiler → CRS instance → realization agent (human / robot / computer / hybrid) → realized result`. Simulation and rendering are optional backends. The source CWSR v1.2.1 score remains immutable and authoritative.
+
+**Approved contract migration:** Rename the active `layer3_implementation/ces/` directory to `layer3_implementation/crs/`; rename the core schema and Li Bai fixture; update schema identifiers and root fields to `crs_schema_id`, `crs_schema_version`, and `realization_graph`; rename the core definition references to `realizationGraph` and `realizationTask`; use schema version `0.2.0` and profile ID `crs.profile.calligraphy`. The fixture's source-score linkage, source hierarchy, node identities, and provenance are preserved.
+
+**Implementation boundary:** The existing `layer3_implementation/` filesystem directory is retained for path stability; “Realization Layer” is the architecture term. The existing simulator is not claimed to be a CRS consumer until a separate adapter and conformance tests establish that.
+
+**Repository scope:** This migration was applied only to `research/three-layer-agi`. `master` remains untouched. Historical CES discussion is retained in this log and the decision records carry a superseding terminology note.

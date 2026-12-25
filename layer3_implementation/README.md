@@ -1,18 +1,18 @@
 Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
 
-# Layer 3 — Implementation
+# Layer 3 — Realization
 
-Layer 3 interprets immutable Layer-2 score instances and realizes them through performer, gesture, brush, ink, paper, simulation, and rendering models. The score is the semantic input; dense execution geometry is derived at this layer and must retain provenance and uncertainty.
+Layer 3 is the Realization Layer. It interprets immutable Layer-2 score instances and supports realization by human, robotic, computational, or hybrid agents through performer, gesture, material, simulation, and rendering models. The score is the semantic input; dense execution geometry is derived at this layer and must retain provenance and uncertainty.
 
 ## Current audited layout
 
 | Current path | Responsibility / status |
 |---|---|
-| `interpretation.py` | Active symbolic score interpretation, performer variation, and inference provenance. It is not yet the complete CWSR v1.2.1-to-CES compiler. |
+| `interpretation.py` | Active symbolic score interpretation, performer variation, and inference provenance. It is not yet the complete CWSR v1.2.1-to-CRS compiler. |
 | `knowledge.py` | Active knowledge adapter used by score interpretation. |
 | `performance.py` | Active semantic performance vocabulary and timeline compilation. |
 | `performers/profiles.json` | Active performer profiles loaded by `interpretation.py`. |
-| `instance.py`, `cli.py` | Active, tested machine-notation compiler path with explicit coordinate-bearing input. Keep as a separate compatibility/tooling path until a CES adapter replaces it. |
+| `instance.py`, `cli.py` | Active, tested machine-notation compiler path with explicit coordinate-bearing input. Keep as a separate compatibility/tooling path until a CRS adapter replaces it. |
 | `gesture_utils.py` | Active normalization helper imported by `real_calligraphy/draw_stroke.py`. |
 | `real_calligraphy/draw_stroke.py`, `stroke_physics.py`, `svg_renderer.py` | Active legacy geometry-first realization baseline. Retain while the score-first executor is developed. |
 | `real_calligraphy/draw_character.py`, `draw_component.py`, `stroke.py`, `stroke_engine.py`, `stroke_plugins.py`, `stroke_registry.py`, `stroke_render_system.py`, `generate_real_calligraphy.py` | Active or compatibility-linked orchestration and rendering path. Do not move until import and API migration is implemented. |
@@ -27,9 +27,9 @@ This is a staged target, not a bulk-move instruction. Introduce package boundari
 
 ```text
 layer3_implementation/
-  ces/
-    core/                 # CES envelope, schemas, validation, source-score linkage
-    compiler/             # CWSR v1.2.1 -> semantic execution plan / CES
+  crs/
+    core/                 # CRS envelope, schemas, validation, source-score linkage
+    compiler/             # CWSR v1.2.1 -> semantic realization plan / CRS
     realization/          # renderer-neutral realized events and artifacts
   calligraphy/
     composition/           # spatial constraints and score-level composition
@@ -58,7 +58,7 @@ Avoid a package per stroke family or per simulator implementation. Keep stable d
 2. Check imports, CLI entry points, tests, documentation examples, and external compatibility shims before every move.
 3. Keep CWSR v1.2.1 unchanged. Simulator-specific brush physics and dense trajectories belong in Layer 3.
 4. Keep geometry-driven rendering as a baseline until the score-first path passes regression tests.
-5. Keep source-score IDs, source-event IDs, provenance, confidence, unresolved status and alternative realizations in derived CES records.
+5. Keep source-score IDs, source-event IDs, provenance, confidence, unresolved status and alternative realizations in derived CRS records.
 6. Do not confuse pressure intention with physical pressure, or pressure with rendered width/opacity.
 7. Do not move or delete binary font assets without a licensing and dependency decision.
 
@@ -68,4 +68,7 @@ Avoid a package per stroke family or per simulator implementation. Keep stable d
 - Added a README explaining the historical archive.
 - Kept active modules in their current locations to avoid breaking imports and behavior before package adapters exist.
 - Did not modify CWSR, simulator logic, schemas, dependencies, or fonts.
-- No tests were run as part of this remote tree-only structural change. Run the Layer-3 and repository test suites after checking out this commit locally.
+- The CRS rename was validated structurally and with fixture-reference checks. Full Draft 2020-12 meta-schema validation and end-to-end human/robot/computer realization conformance remain outstanding.
+
+
+**Realization scope:** CRS is performer-neutral. A realization agent can be a human calligrapher, robot, computer-based engine, or hybrid. Simulation and rendering are optional backends, not requirements of the CRS contract. The existing `layer3_implementation/` directory name is retained for repository-path stability; the architectural name of Layer 3 is **Realization Layer**.

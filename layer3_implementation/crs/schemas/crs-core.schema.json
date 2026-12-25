@@ -1,27 +1,27 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://yvsoucom.github.io/Calligraphy/ces/schemas/ces-core.schema.json",
-  "title": "CES Core",
-  "description": "Implementation-neutral execution specification. A CES instance is compiled from an immutable source notation instance; this schema does not itself perform compilation or simulation.",
+  "$id": "https://yvsoucom.github.io/Calligraphy/crs/schemas/crs-core.schema.json",
+  "title": "CRS Core",
+  "description": "Implementation-neutral realization specification. A CRS instance is compiled from an immutable source notation instance and may be realized by a human, robot, computer-based engine, or hybrid agent. This schema defines the realization contract; it does not itself perform realization or simulation.",
   "$defs": {
     "coreContract": {
       "type": "object",
       "required": [
-        "ces_schema_id",
-        "ces_schema_version",
+        "crs_schema_id",
+        "crs_schema_version",
         "instance_id",
         "instance_version",
         "source_score",
         "compiler",
         "source_hierarchy",
-        "execution_graph"
+        "realization_graph"
       ],
       "properties": {
-        "ces_schema_id": {
-          "const": "ces.execution_specification"
+        "crs_schema_id": {
+          "const": "crs.realization_specification"
         },
-        "ces_schema_version": {
-          "const": "0.1.0"
+        "crs_schema_version": {
+          "const": "0.2.0"
         },
         "instance_id": {
           "$ref": "#/$defs/nonEmptyString"
@@ -46,8 +46,8 @@
         "source_hierarchy": {
           "$ref": "#/$defs/sourceNode"
         },
-        "execution_graph": {
-          "$ref": "#/$defs/executionGraph"
+        "realization_graph": {
+          "$ref": "#/$defs/realizationGraph"
         },
         "capability_assessment": {
           "$ref": "#/$defs/capabilityAssessment"
@@ -207,7 +207,7 @@
         }
       }
     },
-    "executionGraph": {
+    "realizationGraph": {
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -217,7 +217,7 @@
         "tasks": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/executionTask"
+            "$ref": "#/$defs/realizationTask"
           }
         },
         "dependency_edges": {
@@ -249,7 +249,7 @@
         }
       }
     },
-    "executionTask": {
+    "realizationTask": {
       "type": "object",
       "additionalProperties": false,
       "required": [
