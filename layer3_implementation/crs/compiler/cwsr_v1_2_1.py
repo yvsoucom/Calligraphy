@@ -1,0 +1,435 @@
+"""Deterministic, provenance-preserving CWSR v1.2.1 to CRS compiler.
+
+The compiler creates a structural source hierarchy and explicit realization
+work items. It never derives brush trajectories, geometry, timing, or physical
+capabilities from descriptive text or stroke-family labels.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from copy import deepcopy
+from typing import Any
+
+COMPILER_NAME = "cwsr-v1.2.1-to-crs"
+COMPILER_VERSION = "0.1.0"
+MAPPING_RULESET = "cwsr-v1.2.1-hierarchical-realization-mapping-v1"
+SUPPORTED_SCHEMA_ID = "cwsr.calligraphy_score"
+SUPPORTED_SCHEMA_VERSION = "1.2.1"
+
+
+class CWSRCompilationError(ValueError):
+    """Raised when a source score cannot be compiled without guessing."""
+
+
+def _canonical_bytes(value: Any) -> bytes:
+    return json.dumps(
+        value, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+        allow_nan=False,
+    ).encode("utf-8")
+
+
+def _digest(value: Any) -> str:
+    return hashlib.sha256(_canonical_bytes(value)).hexdigest()
+
+
+def _required_id(obj: dict, key: str, pointer: str) -> str:
+    value = obj.get(key)
+    if not isinstance(value, str) or not value.strip():
+        raise CWSRCompilationError(f"{pointer}/{key} must be a non-empty string")
+    return value
+
+
+def _pointer_join(parent: str, token: str | int) -> str:
+    escaped = str(token).replace("~", "~0").replace("/", "~1")
+    return f"{parent}/{escaped}"
+
+
+def _information_refs(node: dict) -> list[str]:
+    refs: list[str] = []
+    for key in ("source_refs", "provenance_refs"):
+        values = node.get(key)
+        if isinstance(values, list):
+            refs.extend(v for v in values if isinstance(v, str) and v)
+    info = node.get("information")
+    if isinstance(info, dict):
+        for key in ("source_refs", "provenance_refs"):
+            values = info.get(key)
+            if isinstance(values, list):
+                refs.extend(v for v in values if isinstance(v, str) and v)
+    return list(dict.fromkeys(refs))
+
+
+def _source_node(node_id: str, node_type: str, source_id: str,
+                 pointer: str, parent_id: str | None = None,
+                 sequence_index: int | None = None) -> dict:
+    result = {
+        "node_id": node_id,
+        "node_type": node_type,
+        "source_id": source_id,
+        "source_pointer": pointer,
+    }
+    if parent_id is not None:
+        result["parent_node_id"] = parent_id
+    if sequence_index is not None:
+        result["sequence_index"] = sequence_index
+    result["children"] = []
+    return result
+
+
+def _explicit_requirements(node: dict) -> dict | None:
+    """Return only structured, explicitly authored realization requirements."""
+    requirements = node.get("realization_requirements")
+    if isinstance(requirements, dict) and requirements:
+        return deepcopy(requirements)
+    found = {}
+    for key in ("rhythm", "performance"):
+        value = node.get(key)
+        if isinstance(value, (dict, list)) and value:
+            found[key] = deepcopy(value)
+    return found or None
+
+
+def _task_id(source_id: str) -> str:
+    safe = re.sub(r"[^A-Za-z0-9_.-]+", "-", source_id).strip("-")
+    return f"task-{safe or hashlib.sha256(source_id.encode()).hexdigest()[:12]}"
+
+
+def compile_cwsr_score(
+    score: dict,
+    *,
+    instance_id: str | None = None,
+    compiler_version: str = COMPILER_VERSION,
+    profile_version: str = "0.1.0",
+) -> dict:
+    """Compile a CWSR v1.2.1 score into a performer-neutral CRS instance.
+
+    Identical score data and configuration produce byte-for-byte equivalent
+    Python objects when serialized with canonical JSON. Source dictionaries are
+    read only; all copied payloads are detached from the caller's object.
+    """
+    if not isinstance(score, dict):
+        raise CWSRCompilationError("score must be a JSON object")
+    if score.get("schema_id") != SUPPORTED_SCHEMA_ID:
+        raise CWSRCompilationError(f"schema_id must be {SUPPORTED_SCHEMA_ID!r}")
+    if score.get("schema_version") != SUPPORTED_SCHEMA_VERSION:
+        raise CWSRCompilationError(
+            f"schema_version must be {SUPPORTED_SCHEMA_VERSION!r}; "
+            "this compiler does not silently adapt other CWSR versions"
+        )
+    work = score.get("work")
+    if not isinstance(work, dict):
+        raise CWSRCompilationError("score.work must be an object")
+    work_id = _required_id(work, "work_id", "/work")
+    pages = work.get("pages")
+    if not isinstance(pages, list):
+        raise CWSRCompilationError("/work/pages must be an array")
+
+    source_hash = _digest(score)
+    stable_instance_id = instance_id or (
+        f"crs-{score.get('score_id', 'score')}-{source_hash[:12]}"
+    )
+    used_node_ids: set[str] = set()
+    tasks: list[dict] = []
+    source_stroke_count = 0
+
+    def unique_node_id(value: str) -> str:
+        if value in used_node_ids:
+            raise CWSRCompilationError(f"duplicate source node identifier: {value}")
+        used_node_ids.add(value)
+        return value
+
+    def append_scope_task(node: dict, node_type: str, node_ref: str,
+                          ancestors: list[str], pointer: str,
+                          requirements: dict) -> None:
+        source_id = node.get({
+            "work": "work_id", "page": "page_id", "line": "line_id",
+            "character": "character_id",
+        }[node_type])
+        task = {
+            "task_id": _task_id(f"{source_id}-requirements"),
+            "task_type": f"calligraphy.{node_type}_realization_requirements",
+            "source_node_refs": list(ancestors) + [node_ref],
+            "status": "ready",
+            "provenance": {
+                "origin": "explicit",
+                "source_refs": _information_refs(node),
+                "derivation_rule": "cwsr-explicit-realization-requirements.v1",
+                "derivation_version": compiler_version,
+                "notes": "Structured realization requirements were explicitly present in the source node.",
+            },
+            "profile_payload": {
+                "source_pointer": pointer,
+                "requirements": deepcopy(requirements),
+            },
+        }
+        tasks.append(task)
+
+    def compile_stroke(stroke: dict, stroke_index: int, pointer: str,
+                       parent_id: str, ancestors: list[str]) -> tuple[dict, dict]:
+        nonlocal source_stroke_count
+        source_stroke_count += 1
+        source_id = _required_id(stroke, "stroke_id", pointer)
+        node_id = unique_node_id(f"src-{source_id}")
+        node = _source_node(node_id, "stroke", source_id, pointer,
+                            parent_id, stroke_index)
+        refs = _information_refs(stroke)
+        concept_id = stroke.get("stroke_type_concept_id")
+        if isinstance(concept_id, str) and concept_id:
+            refs.append(concept_id)
+        refs = list(dict.fromkeys(refs))
+        info = stroke.get("information")
+        attrs = info.get("attributes", {}) if isinstance(info, dict) else {}
+        unresolved = [{
+            "feature_id": f"{source_id}:trajectory",
+            "reason": "The CWSR source contains no realization trajectory; geometry must be derived by a capable realization agent and separately provenance-labelled.",
+        }]
+        subtype_status = attrs.get("full_stroke_subtype_status") if isinstance(attrs, dict) else None
+        if subtype_status in ("pending_subtype_mapping", "unresolved", "not_supplied_by_source"):
+            unresolved.append({
+                "feature_id": f"{source_id}:stroke-subtype",
+                "reason": "The source explicitly leaves the detailed stroke subtype unresolved or unsupplied.",
+            })
+        task = {
+            "task_id": _task_id(source_id),
+            "task_type": "calligraphy.stroke_realization",
+            "source_node_refs": list(ancestors) + [node_id],
+            "status": "partially_resolved",
+            "provenance": {
+                "origin": "generated",
+                "source_refs": refs,
+                "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
+                "derivation_version": compiler_version,
+                "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance.",
+            },
+            "unresolved_features": unresolved,
+            "profile_payload": {
+                "source_pointer": pointer,
+                "stroke_index": stroke.get("stroke_index", stroke_index),
+                "stroke_type_concept_id": concept_id,
+                "rhythm": deepcopy(stroke.get("rhythm", {})),
+                "performance": deepcopy(stroke.get("performance", {})),
+                "information": deepcopy(info) if isinstance(info, dict) else None,
+            },
+        }
+        tasks.append(task)
+        realization_stroke = {
+            "source_node_ref": node_id,
+            "sequence_index": stroke.get("stroke_index", stroke_index),
+            "action": {
+                "semantic_action": "realize_source_stroke",
+                "provenance": {
+                    "origin": "generated",
+                    "source_refs": [source_id],
+                    "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
+                    "derivation_version": compiler_version,
+                    "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke.",
+                },
+            },
+            "geometry_status": "unresolved",
+        }
+        return node, realization_stroke
+
+    def compile_character(character: dict, index: int, pointer: str,
+                          parent_id: str, ancestors: list[str]) -> tuple[dict, dict]:
+        char_id = _required_id(character, "character_id", pointer)
+        node_id = unique_node_id(f"src-{char_id}")
+        node = _source_node(node_id, "character", char_id, pointer,
+                            parent_id, index)
+        current_ancestors = ancestors + [node_id]
+        requirements = _explicit_requirements(character)
+        if requirements:
+            append_scope_task(character, "character", node_id, ancestors,
+                              pointer, requirements)
+        plan = character.get("stroke_plan", {})
+        if not isinstance(plan, dict):
+            raise CWSRCompilationError(f"{pointer}/stroke_plan must be an object")
+        strokes = plan.get("strokes", [])
+        if not isinstance(strokes, list):
+            raise CWSRCompilationError(f"{pointer}/stroke_plan/strokes must be an array")
+        realization_strokes = []
+        for stroke_index, stroke in enumerate(strokes, start=1):
+            if not isinstance(stroke, dict):
+                raise CWSRCompilationError(f"{pointer}/stroke_plan/strokes/{stroke_index-1} must be an object")
+            stroke_pointer = _pointer_join(_pointer_join(pointer, "stroke_plan"), "strokes")
+            stroke_pointer = _pointer_join(stroke_pointer, stroke_index - 1)
+            stroke_node, realized = compile_stroke(
+                stroke, stroke_index, stroke_pointer, node_id, current_ancestors
+            )
+            node["children"].append(stroke_node)
+            realization_strokes.append(realized)
+        info_pointer = _pointer_join(pointer, "information")
+        context = {
+            "character_index": character.get("character_index", index),
+            "source_pointer": pointer,
+        }
+        if "information" in character:
+            context["information_pointer"] = info_pointer
+        realization = {
+            "source_node_ref": node_id,
+            "glyph": character.get("glyph", "�"),
+            "composition_context": context,
+            "strokes": realization_strokes,
+        }
+        return node, realization
+
+    def compile_line(line: dict, index: int, pointer: str,
+                     parent_id: str, ancestors: list[str]) -> tuple[dict, dict]:
+        line_id = _required_id(line, "line_id", pointer)
+        node_id = unique_node_id(f"src-{line_id}")
+        node = _source_node(node_id, "line", line_id, pointer, parent_id, index)
+        current_ancestors = ancestors + [node_id]
+        requirements = _explicit_requirements(line)
+        if requirements:
+            append_scope_task(line, "line", node_id, ancestors, pointer, requirements)
+        characters = line.get("characters", [])
+        if not isinstance(characters, list):
+            raise CWSRCompilationError(f"{pointer}/characters must be an array")
+        realized_characters = []
+        for char_index, character in enumerate(characters, start=1):
+            if not isinstance(character, dict):
+                raise CWSRCompilationError(f"{pointer}/characters/{char_index-1} must be an object")
+            char_pointer = _pointer_join(_pointer_join(pointer, "characters"), char_index - 1)
+            child, realized = compile_character(
+                character, char_index, char_pointer, node_id, current_ancestors
+            )
+            node["children"].append(child)
+            realized_characters.append(realized)
+        context = {"line_index": line.get("line_index", index),
+                   "source_pointer": pointer}
+        if isinstance(line.get("text"), str):
+            context["text"] = line["text"]
+        return node, {
+            "source_node_ref": node_id,
+            "flow_context": context,
+            "characters": realized_characters,
+        }
+
+    root_id = unique_node_id(f"src-{work_id}")
+    source_root = _source_node(root_id, "work", work_id, "/work")
+    if _explicit_requirements(work):
+        append_scope_task(work, "work", root_id, [], "/work",
+                          _explicit_requirements(work))
+    realization_pages = []
+    for page_index, page in enumerate(pages, start=1):
+        if not isinstance(page, dict):
+            raise CWSRCompilationError(f"/work/pages/{page_index-1} must be an object")
+        page_id = _required_id(page, "page_id", f"/work/pages/{page_index-1}")
+        page_node_id = unique_node_id(f"src-{page_id}")
+        page_pointer = _pointer_join("/work/pages", page_index - 1)
+        page_node = _source_node(page_node_id, "page", page_id, page_pointer,
+                                 root_id, page.get("page_index", page_index))
+        source_root["children"].append(page_node)
+        page_ancestors = [root_id, page_node_id]
+        requirements = _explicit_requirements(page)
+        if requirements:
+            append_scope_task(page, "page", page_node_id, [root_id],
+                              page_pointer, requirements)
+        lines = page.get("lines", [])
+        if not isinstance(lines, list):
+            raise CWSRCompilationError(f"{page_pointer}/lines must be an array")
+        realized_lines = []
+        for line_index, line in enumerate(lines, start=1):
+            if not isinstance(line, dict):
+                raise CWSRCompilationError(f"{page_pointer}/lines/{line_index-1} must be an object")
+            line_pointer = _pointer_join(_pointer_join(page_pointer, "lines"), line_index - 1)
+            line_node, realized = compile_line(
+                line, line_index, line_pointer, page_node_id, page_ancestors
+            )
+            page_node["children"].append(line_node)
+            realized_lines.append(realized)
+        page_context = {"page_index": page.get("page_index", page_index),
+                        "source_pointer": page_pointer}
+        realization_pages.append({
+            "source_node_ref": page_node_id,
+            "composition_context": page_context,
+            "lines": realized_lines,
+        })
+
+    taxonomy_versions = deepcopy(score.get("taxonomy_versions", {}))
+    score_id = _required_id(score, "score_id", "")
+    score_version = _required_id(score, "score_version", "")
+    metadata = score.get("metadata", {})
+    title = metadata.get("title") if isinstance(metadata, dict) else None
+    source_provenance = score.get("provenance")
+    labels = {
+        "source_schema": SUPPORTED_SCHEMA_ID,
+        "source_provenance_sha256": _digest(source_provenance) if source_provenance is not None else "not-provided",
+    }
+    if isinstance(metadata, dict) and isinstance(metadata.get("script_profile"), str):
+        labels["script_profile"] = metadata["script_profile"]
+
+    unknown = {
+        "origin": "unknown",
+        "notes": "No performer or material selection is asserted by the source score.",
+    }
+    return {
+        "crs_schema_id": "crs.realization_specification",
+        "crs_schema_version": "0.2.0",
+        "instance_id": stable_instance_id,
+        "instance_version": "0.1.0",
+        "profile_id": "crs.profile.calligraphy",
+        "profile_version": profile_version,
+        "source_score": {
+            "score_id": score_id,
+            "score_version": score_version,
+            "schema_id": SUPPORTED_SCHEMA_ID,
+            "schema_version": SUPPORTED_SCHEMA_VERSION,
+            "sha256": source_hash,
+            "canonicalization": {
+                "algorithm": "sha-256",
+                "specification": "SHA-256 over UTF-8 canonical JSON: sorted object keys, compact separators, ensure_ascii=false, and no non-finite numbers.",
+            },
+            "taxonomy_versions": taxonomy_versions,
+        },
+        "compiler": {
+            "name": COMPILER_NAME,
+            "version": compiler_version,
+            "mapping_ruleset": MAPPING_RULESET,
+        },
+        "source_hierarchy": source_root,
+        "realization_graph": {"tasks": tasks, "dependency_edges": []},
+        "capability_assessment": {
+            "requested_capabilities": [],
+            "supported_capabilities": [],
+            "unsupported_capabilities": [],
+            "assessment_notes": ["Agent capability assessment is performed at dispatch time; compilation does not select a performer."],
+        },
+        "provenance_policy": {
+            "source_score_is_immutable": True,
+            "generated_values_are_not_source_evidence": True,
+            "unresolved_features_are_preserved": True,
+        },
+        "metadata": {
+            "title": str(title or work.get("title") or score_id),
+            "description": "Deterministic CRS compilation. Generated task labels are not source-authored physical instructions.",
+            "labels": labels,
+        },
+        "calligraphy_profile": {
+            "performer_profile": {
+                "profile_id": "unselected.performer",
+                "version": "0",
+                "selection_provenance": deepcopy(unknown),
+            },
+            "material_profile": {
+                "brush": {"profile_id": "unselected.brush", "version": "0", "selection_provenance": deepcopy(unknown)},
+                "ink": {"profile_id": "unselected.ink", "version": "0", "selection_provenance": deepcopy(unknown)},
+                "paper": {"profile_id": "unselected.paper", "version": "0", "selection_provenance": deepcopy(unknown)},
+            },
+            "spatial_frame": {
+                "coordinate_system": "unspecified",
+                "units": "unspecified",
+                "description": "No metric spatial frame or trajectory is asserted by the compiler.",
+            },
+        },
+        "realization_hierarchy": {
+            "source_node_ref": root_id,
+            "layout_context": {
+                "title": work.get("title", ""),
+                "text": work.get("text", ""),
+                "source_pointer": "/work",
+            },
+            "pages": realization_pages,
+        },
+    }
