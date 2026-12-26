@@ -4673,7 +4673,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -4701,7 +4701,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -4729,7 +4729,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -4757,7 +4757,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -4785,7 +4785,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -4837,7 +4837,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -4865,7 +4865,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -4893,7 +4893,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -4921,7 +4921,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -4949,7 +4949,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -5001,7 +5001,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -5029,7 +5029,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -5057,7 +5057,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -5085,7 +5085,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -5113,7 +5113,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -5165,7 +5165,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -5193,7 +5193,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -5221,7 +5221,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -5249,7 +5249,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
@@ -5277,7 +5277,7 @@
                     "writing_mode": "vertical",
                     "character_direction": "top-to-bottom",
                     "line_order": "right-to-left",
-                    "origin": "composer_default",
+                    "origin": "inherited",
                     "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
                     "page_format": "unspecified",
                     "margins": {
