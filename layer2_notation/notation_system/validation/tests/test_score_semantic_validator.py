@@ -140,3 +140,18 @@ class TestScoreSemanticValidator(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TypedLayoutSemanticTests(unittest.TestCase):
+    def test_missing_layout_origin_is_rejected(self):
+        score = candidate_score()
+        score["work"]["layout"] = {"writing_mode":"vertical"}
+        errors = validate_score(score, allow_proposed=True)
+        self.assertTrue(any("layout.origin" in item for item in errors))
+
+    def test_positive_character_scale_is_accepted(self):
+        score = candidate_score()
+        char = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        char["size"] = {"mode":"relative","relative_scale":1.2,"origin":"explicit"}
+        errors = validate_score(score, allow_proposed=True)
+        self.assertFalse(any("size.relative_scale" in item for item in errors))
