@@ -872,6 +872,8 @@ def compose_score(
         repo_root=REPO_ROOT,
     )
     _apply_request_stroke_plans(score, request)
+    if request.rhythm is None:
+        _materialize_default_rhythm_events(score)
     coverage_external_evidence = apply_provisional_external_evidence(
         score,
         external_character_evidence if external_character_evidence is not None
@@ -1063,10 +1065,10 @@ def _apply_neutral_rhythm_performance_defaults(
 ) -> None:
     """Materialize neutral whole-work defaults only for omitted RHYTHM/PERFORMANCE.
 
-    Empty default objects carry no annotations, events, timing, choreography, or
-    physical prescriptions. Explicit request objects, including {}, take priority.
-    Profile/origin metadata is kept in extensible WORK information attributes,
-    because the CWSR v1.2.1 section objects do not define such fields.
+    Typed neutral defaults are copied into the Layer-2 score. Relative stroke
+    units and structural gaps are materialized after explicit stroke plans exist.
+    Explicit request objects, including {}, take priority. Profile/origin metadata
+    remains in WORK information attributes.
     """
     try:
         profile = json.loads(
@@ -1117,6 +1119,99 @@ def _apply_neutral_rhythm_performance_defaults(
     attributes["rhythm_performance_authoring"] = section_origins
     request.request_normalization["rhythm"] = section_origins["rhythm"]["origin"]
     request.request_normalization["performance"] = section_origins["performance"]["origin"]
+
+
+
+def _materialize_default_rhythm_events(score: dict[str, Any]) -> None:
+    """Add relative stroke-unit and structural-gap events to the Layer-2 score.
+
+    Stroke classification is conservative: only canonical WORK stroke-family
+    concepts are treated as simple; compound units require explicit component IDs.
+    """
+    rhythm = score.setdefault("rhythm", {})
+    if not isinstance(rhythm, dict):
+        raise ValueError("Default RHYTHM section must be an object")
+    events = rhythm.setdefault("events", [])
+    if not isinstance(events, list):
+        raise ValueError("RHYTHM events must be a list")
+    taxonomies = load_all_domain_taxonomies()
+    work_concepts = {
+        item.get("id"): item
+        for item in taxonomies.get("WORK", {}).get("concepts", [])
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
+
+    pages = score.get("work", {}).get("pages", [])
+    for page in pages:
+        lines = page.get("lines", [])
+        for line in lines:
+            characters = line.get("characters", [])
+            for character in characters:
+                plan = character.get("stroke_plan", {})
+                for stroke in plan.get("strokes", []) if isinstance(plan, dict) else []:
+                    stroke_id = stroke.get("stroke_id")
+                    concept_id = stroke.get("stroke_type_concept_id")
+                    concept = work_concepts.get(concept_id, {})
+                    name = concept.get("name", {})
+                    english_name = name.get("en", "") if isinstance(name, dict) else ""
+                    is_compound = (
+                        isinstance(concept_id, str) and concept_id.endswith(".compound")
+                    ) or "compound" in str(english_name).lower()
+                    components = stroke.get("component_stroke_ids")
+                    if is_compound:
+                        if isinstance(components, list) and components:
+                            count = len(components)
+                            derivation = "explicit_compound_components"
+                        else:
+                            count = None
+                            derivation = "unresolved"
+                    elif concept.get("family") == "stroke_family":
+                        count = 1
+                        derivation = "simple_stroke"
+                    else:
+                        count = None
+                        derivation = "unresolved"
+                    event = {
+                        "event_id": f"rhythm-stroke-units-{stroke_id}",
+                        "event_type": "stroke_units",
+                        "scope": "stroke",
+                        "target_id": stroke_id,
+                        "unit_count": count,
+                        "derivation": derivation,
+                    }
+                    if isinstance(components, list) and components:
+                        event["component_stroke_ids"] = list(components)
+                    events.append(event)
+
+    for page_index, page in enumerate(pages):
+        lines = page.get("lines", [])
+        for line in lines:
+            characters = line.get("characters", [])
+            for left, right in zip(characters, characters[1:]):
+                events.append({
+                    "event_id": f"rhythm-gap-character-{left['character_id']}-{right['character_id']}",
+                    "event_type": "gap", "scope": "character_gap",
+                    "gap_type": "character", "from_id": left["character_id"],
+                    "to_id": right["character_id"], "unit_count": 1,
+                    "derivation": "structural_gap",
+                })
+        for left, right in zip(lines, lines[1:]):
+            events.append({
+                "event_id": f"rhythm-gap-line-{left['line_id']}-{right['line_id']}",
+                "event_type": "gap", "scope": "line_gap",
+                "gap_type": "line", "from_id": left["line_id"],
+                "to_id": right["line_id"], "unit_count": 2,
+                "derivation": "structural_gap",
+            })
+    for left, right in zip(pages, pages[1:]):
+        events.append({
+            "event_id": f"rhythm-gap-page-{left['page_id']}-{right['page_id']}",
+            "event_type": "gap", "scope": "page_gap",
+            "gap_type": "page", "from_id": left["page_id"],
+            "to_id": right["page_id"], "unit_count": 4,
+            "derivation": "structural_gap",
+        })
+
 
 
 def _apply_scenario_profile(score: dict[str, Any], request: AuthoringRequest) -> None:
