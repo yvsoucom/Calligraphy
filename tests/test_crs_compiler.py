@@ -1,6 +1,8 @@
 """Regression tests for deterministic CWSR v1.2.1 to CRS compilation."""
 from copy import deepcopy
+import json
 import unittest
+from pathlib import Path
 
 from layer3_implementation.crs.compiler import compile_cwsr_score
 from layer3_implementation.crs.validation import validate_crs_references
@@ -110,3 +112,15 @@ class LayoutAndComponentCompilerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LiBaiCRSFixtureParityTests(unittest.TestCase):
+    def test_fixture_matches_compiler_source_digest_and_resolutions(self):
+        root = Path(__file__).resolve().parents[1]
+        score = json.loads((root / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json").read_text(encoding="utf-8"))
+        fixture = json.loads((root / "layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json").read_text(encoding="utf-8"))
+        compiled = compile_cwsr_score(score)
+        self.assertEqual(compiled["source_score"]["sha256"], fixture["source_score"]["sha256"])
+        self.assertEqual(compiled["realization_hierarchy"]["resolved_layout"], fixture["realization_hierarchy"]["resolved_layout"])
+        self.assertEqual(compiled["realization_hierarchy"]["resolved_components"], fixture["realization_hierarchy"]["resolved_components"])
+
