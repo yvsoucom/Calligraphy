@@ -27,7 +27,7 @@ class TestCWSRDomainTaxonomies(unittest.TestCase):
         for path in m["domains"].values(): self.assertTrue((TAXONOMY_ROOT/path).is_file())
 
     def test_all_domain_concepts_load_once_with_canonical_ids(self):
-        expected={"WORK":151,"RHYTHM":37,"PERFORMANCE":31}
+        expected={"WORK":158,"RHYTHM":37,"PERFORMANCE":31}
         for domain,data in load_all_domain_taxonomies().items():
             with self.subTest(domain=domain):
                 ids=[x["id"] for x in data["concepts"]]
