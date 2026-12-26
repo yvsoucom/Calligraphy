@@ -13,7 +13,9 @@ def resolve_components(score: dict) -> list[dict]:
                     accepted = [deepcopy(p) for p in parts
                                 if isinstance(p, dict)
                                 and p.get("decomposition_status") == "verified_exact_glyph"
-                                and p.get("origin") in {"explicit", "sourced"}]
+                                and p.get("origin") in {"explicit", "sourced"}
+                                and isinstance(p.get("source_refs"), list)
+                                and bool(p.get("source_refs"))]
                     status = "resolved" if accepted else "unresolved"
                 else:
                     accepted, status = [], "whole_character_fallback"
