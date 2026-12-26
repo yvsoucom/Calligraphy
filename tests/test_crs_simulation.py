@@ -40,7 +40,7 @@ class CRSCalligraphySimulationTests(unittest.TestCase):
   for concept in KAISHU_TYPE_IDS:
    handler=resolve_stroke_handler(concept)
    points,metadata=handler({"source_context":{}},context)
-   self.assertIsNone(points,concept); self.assertEqual(metadata,{},concept)
+   self.assertIsNone(points,concept); self.assertIn("source_refs",metadata,concept)
  def test_rejects_non_crs_input(self):
   with tempfile.TemporaryDirectory() as d:
    with self.assertRaises((ValueError,TypeError)): simulate_crs_instance({"systems":[]},d,render_png_output=False)
