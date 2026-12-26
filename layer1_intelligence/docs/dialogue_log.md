@@ -3790,3 +3790,48 @@ This is a modeling decision and design direction, not yet a schema patch. Before
 ### Status
 
 This discussion is recorded; no schema, taxonomy, score, Composer, compiler, validator, or CRS files were changed by this entry.
+
+## 2026-12-27 — Design comparison: RHYTHM/PERFORMANCE as notes versus typed schema entities
+
+The user asked whether RHYTHM and PERFORMANCE defaults should be stored as notes or as entities in the schema, and requested advantages/disadvantages.
+
+### Notes-only approach
+
+Advantages:
+- Very easy for humans to write, read, and revise.
+- Low schema complexity and minimal initial implementation effort.
+- Can accommodate details that are not yet understood or standardized.
+
+Disadvantages:
+- Machine interpretation requires fragile text parsing or model inference.
+- Values, units, scopes, actions, resources, and relations are not reliably distinguishable.
+- Weak validation; difficult to detect missing, malformed, contradictory, or out-of-range information.
+- Hard to reuse, compare, query, aggregate, or compile consistently.
+- CRS compilation would need interpretation and could introduce ambiguity or unsupported assumptions.
+
+### Typed-entity approach
+
+Advantages:
+- Explicit machine-readable semantics and stable field meanings.
+- Strong validation of types, values, units, scopes, references, and relations.
+- Reusable resource/action concepts and rhythm rules across works and scenarios.
+- Direct and reproducible use by the Composer, validators, and CRS compiler.
+- Supports provenance, versioning, optionality, unresolved values, and controlled extension.
+
+Disadvantages:
+- Greater schema and implementation complexity.
+- Requires careful design of identifiers, references, scope, cardinality, and validation.
+- Can become rigid or over-prescriptive if uncertain details are made mandatory too early.
+- Requires migration/versioning discipline when the semantic model evolves.
+
+### Recommendation: typed entities plus optional notes
+
+Use typed CWSR schema structures as the authoritative representation of RHYTHM and PERFORMANCE semantics. Allow optional human-readable descriptions/notes alongside those structures for explanation, ambiguity, source commentary, or authoring guidance. Notes supplement structured data; they do not replace it.
+
+For RHYTHM, represent relative units and scoped events explicitly, distinguishing stroke-internal rhythm from character, line, and page gaps. Keep the current proposed rules: simple stroke = 1 unit; compound stroke = sum of explicitly represented simple-stroke components; character gap = 1 unit; line gap = 2 units; page gap = 4 units. Do not guess a compound-stroke decomposition when it is unavailable.
+
+For PERFORMANCE, represent preparation actions and resources as distinct typed concepts/records (for example, action 'prepare' references resource 'paper', 'brush', 'ink', 'inkstone', or 'water'). Keep variable materials and steps optional/configurable; do not encode an unsupported universal ceremony, duration, performer identity, or style-specific technique.
+
+### Architectural boundary
+
+These are semantic entities/data structures in CWSR, not notation symbols. Keep domain ownership under RHYTHM and PERFORMANCE, and preserve their typed structure and relations through CRS compilation. The exact schema shape, identifiers, scope rules, and validation constraints still require a focused audit and design proposal before implementation. No schema, score, Composer, compiler, or validator changes are authorized or claimed by this discussion-log entry.
