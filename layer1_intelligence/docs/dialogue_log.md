@@ -4053,3 +4053,25 @@ The approved versioning approach is to advance the CRS Core schema contract from
 Approval is recorded. Repository files were re-read on the approved branch. The compiler source still has the audited issues: it places `stroke_type_concept_id` in `provenance.source_refs`, emits `unselected.*` performer/material identities, writes CRS schema version `0.2.0`, and currently initializes dependency edges as an empty array. The current validator checks endpoint existence and cycles but does not yet reject duplicate edges or validate relation vocabulary. The current compiler also does not preserve typed WORK/RHYTHM/PERFORMANCE source context uniformly at each source hierarchy scope.
 
 No implementation or fixture change is recorded in this entry. The available GitHub repository interface in this execution context exposes file/commit operations but no repository execution environment or workflow-dispatch operation; therefore Python tests, local compiler execution, and independent fixture regeneration cannot be truthfully claimed from this session. The next implementation step requires an execution-capable repository environment so the approved changes can be applied, tested, and compiled. The authoritative Layer-2 source and `master` remain untouched.
+
+
+## 2026-12-27 — User reaffirmed execution request for approved CRS compiler work
+
+The user confirmed “yes, do it” and again requested that this discussion be saved, referring to the already-approved CRS Core/Profile/compiler/validator/test corrections and Li Bai CRS fixture regeneration.
+
+### Work attempted in this session
+
+- Re-checked the available GitHub integration operations. Repository file read/write and Git object/commit operations are available, as are workflow-run/job/artifact read operations and retry operations for existing failed runs.
+- No operation is exposed in this session to dispatch a new GitHub Actions workflow, and no repository checkout or shell execution environment is mounted. A filesystem check found no local `Calligraphy` checkout.
+- Consequently, it is not possible in this session to run the Python compiler, schema/semantic tests, or full test suite, nor to verify a regenerated CRS fixture. Writing unexecuted changes directly to the branch would bypass the approved validation gates and could leave the repository in an unverified state, so no compiler/schema/validator/fixture implementation files were changed.
+
+### Current status and safeguards
+
+- The prior approval remains in force, including CRS Core schema version `0.3.0`, a consistently advanced Calligraphy Profile version, and unchanged CWSR `1.2.1`.
+- The authoritative Layer-2 Li Bai CWSR source remains unchanged.
+- `master` remains untouched; no merge was performed.
+- This entry records the renewed request and the execution limitation; it does not claim implementation, fixture regeneration, or passing tests.
+
+### Required next execution environment
+
+Continue on `research/three-layer-agi` in a checkout-enabled environment with Python dependencies and test execution available (for example, the user's local repository or a coding workspace with repository access). Apply the approved changes, run focused and full validation, regenerate the fixture from the authoritative Layer-2 source, verify deterministic output and hashes, then commit the implementation and append the actual results here.
