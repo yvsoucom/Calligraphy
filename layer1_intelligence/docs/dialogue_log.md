@@ -3091,3 +3091,117 @@ Classification:
 ### Scope of this review
 
 This is an architectural classification and recommended schema direction, not an implementation approval. The current CRS compiler/schema correction and Li Bai CRS fixture regeneration remain pending. The authoritative CWSR v1.2.1 source and `master` remain untouched. Any schema/compiler edits require a separate exact-file diff, risks, and validation plan before implementation.
+
+## 2026-12-26 — CRS schema/compiler readiness review and proposed correction plan
+
+**Record type:** Follow-up audit and implementation proposal  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Branch head verified before this log update:** `dc82a02eb96de8b679706591d742b48467b55864`  
+**Comparison with `master`:** 96 commits ahead, 0 behind. No changes to `master`.
+
+### User instruction
+
+The user approved continuing the CRS review and asked that this discussion be saved. This continuation covers the schema/compiler readiness review and an exact proposed correction plan. It is not authorization to implement schema/compiler changes or regenerate the Li Bai CRS fixture.
+
+### Confirmed current files and blob revisions
+
+- Compiler: `layer3_implementation/crs/compiler/cwsr_v1_2_1.py` — `1dfa842a1d0d5237f79db9c8245f605be4295323`
+- CRS Core schema: `layer3_implementation/crs/schemas/crs-core.schema.json` — `fc69b231cb3f5e41508766a00d75fe9c7fd5e234`
+- Calligraphy Realization Profile schema: `layer3_implementation/crs/schemas/profiles/calligraphy-realization.schema.json` — `d50f4c06935a3921b2014eced40271b4dba65f0c`
+- CRS validation: `layer3_implementation/crs/validation.py` — `9306b76ef3024a71e246b060d7d34fe857ed5a9a`
+- Compiler tests: `tests/test_crs_compiler.py`
+- Existing Li Bai CRS fixture: `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json` — `5a306830d37a8e7fbc01d4f7707e667c45491efd`
+- CWSR taxonomy manifest: `layer2_notation/notation_system/taxonomy/taxonomy_manifest.json` — `de988b7d0718e5b95fe3d0b3c3b9c1f920214ad2`
+- Dialogue log: `layer1_intelligence/docs/dialogue_log.md`
+
+### Findings confirmed by source inspection
+
+1. **Nested source taxonomy provenance is incompatible with the current Core schema.** The compiler copies `score.taxonomy_versions` without transformation. The Core schema currently permits only an object whose values are strings. The CWSR manifest/version structure is nested (manifest version, WORK/RHYTHM/PERFORMANCE domain versions, and shared-resource version/path information). The schema should model this as optional source-score provenance and preserve it faithfully; do not flatten it and do not reinterpret it as a CRS implementation taxonomy.
+
+2. **Taxonomy concept IDs are conflated with evidence/source references.** In `compile_stroke`, `stroke_type_concept_id` is appended to `provenance.source_refs`. This is semantically incorrect. A Layer-2 taxonomy concept reference must be typed separately (including its domain/namespace and concept ID, and optionally the source taxonomy version); `source_refs` should remain references to evidence, source records, or source documents. Validation should ensure that the referenced concept is a Layer-2 concept reference, not an evidence URI/record.
+
+3. **Calligraphy profile requirements force placeholder implementation selections.** The profile currently requires `calligraphy_profile.performer_profile` and `material_profile`, and `material_profile` requires brush, ink and paper references. The compiler fills these with `unselected.*` profile IDs. The general profile should allow these implementation selections to be absent. A more specific execution profile or agent contract may require selected performer/material/spatial details when its task actually needs them. Avoid fake placeholder selections and avoid a global implementation taxonomy registry in CRS Core.
+
+4. **Layer-2 context is not preserved uniformly across scopes.** The compiler extracts non-empty explicit requirements into selected scope tasks, but its source hierarchy is primarily structural (IDs, pointers, parent/child links), while the realization hierarchy only carries selected layout/composition context and stroke-level rhythm/performance payloads. The mapping should preserve authored WORK/RHYTHM/PERFORMANCE context at every applicable source scope in a typed, source-linked representation. This is a preservation of Layer-2 source semantics, not a new CRS semantic taxonomy and not a conversion into physical instructions.
+
+5. **Dependency edges are always empty.** The compiler currently emits `dependency_edges: []`. Do not manufacture dependencies from hierarchy order or from a presumed brush/temporal sequence. Add edges only when supported by explicit source relations or a clearly specified CRS execution rule. If the source contains no qualifying relations, an empty graph is correct. Validation should check edge endpoints, relation vocabulary, duplicate edges, and acyclicity.
+
+6. **The existing Li Bai fixture is from an older adapter.** Its compiler metadata identifies `cwsr-to-crs-fixture-adapter`, whereas the current compiler identifies itself as `cwsr-v1.2.1-to-crs`. It is not evidence that the current compiler has generated or validated the fixture. Regeneration must wait until the corrected schemas/compiler pass validation and the output is deterministic.
+
+7. **CRS Core task/protocol vocabulary is not CWSR notation taxonomy.** CRS task types, statuses, dependency relations, capability assessment and graph protocol remain part of the CRS realization contract. WORK/RHYTHM/PERFORMANCE concepts, script profiles, calligraphic stroke-type concepts, scope concepts and notation symbols remain Layer-2 taxonomy. CRS may carry typed references to those Layer-2 concepts and optional implementation-specific mappings, but must not redefine them.
+
+### Recommended target contract
+
+- Keep the canonical WORK/RHYTHM/PERFORMANCE taxonomies, shared scope axis, script profiles, stroke concepts, component concepts and notation symbols in Layer 2.
+- Keep CRS Core generic and realization-oriented. Do not add a mandatory global CRS taxonomy registry.
+- Represent source taxonomy manifest/version information as optional, typed metadata under the source-score provenance contract. Preserve nested domain and shared-resource structure.
+- Represent Layer-2 concept references separately from provenance evidence/source references.
+- If a selected implementation needs its own taxonomy or mapping vocabulary, represent it as an optional, explicitly namespaced/versioned CRS extension with definition/provenance and a mapping to the Layer-2 source concept where applicable. The selected implementation profile may require it; the general CRS contract should not.
+- Make performer, material, spatial-frame and other implementation profile selections optional in the general Calligraphy profile. Require them only in a more specific realization/execution contract.
+- Preserve source WORK/RHYTHM/PERFORMANCE payloads and source pointers across whole-work/page/line/character/stroke scopes. Do not invent absent data or coerce notation semantics into implementation parameters.
+- Keep unresolved trajectory, geometry, timing, pressure, speed, angle, material response and performer selection explicitly unresolved unless supplied by a source or a separately identified realization process.
+
+### Proposed exact implementation scope — pending separate approval
+
+1. `layer3_implementation/crs/schemas/crs-core.schema.json`
+   - Replace the flat-only `source_score.taxonomy_versions` shape with an optional schema for the nested CWSR source manifest/version record.
+   - Add a typed Layer-2 taxonomy-reference definition for use by CRS tasks/actions/source context.
+   - Keep CRS Core task/protocol enums separate from CWSR taxonomy.
+   - If implementation taxonomy/mapping extension metadata is introduced, make it optional, namespaced and versioned; do not add a global required registry.
+
+2. `layer3_implementation/crs/schemas/profiles/calligraphy-realization.schema.json`
+   - Make performer/material/spatial implementation selections optional in the general profile.
+   - Add typed source-context preservation points for WORK/RHYTHM/PERFORMANCE at applicable realization scopes, without redefining their semantics.
+   - Keep specific execution requirements available to more specific profiles rather than imposing them on all CRS instances.
+
+3. `layer3_implementation/crs/compiler/cwsr_v1_2_1.py`
+   - Preserve the full source taxonomy manifest/version structure.
+   - Emit typed Layer-2 taxonomy references separately from evidence/source references.
+   - Preserve scope-level authored source context with source pointers and provenance.
+   - Stop emitting fabricated `unselected.*` performer/material selections if optional absence is the agreed contract.
+   - Build dependency edges only from explicit, typed relations; otherwise preserve an empty edge list.
+   - Keep deterministic output and source immutability.
+
+4. `layer3_implementation/crs/validation.py`
+   - Validate typed taxonomy-reference shape and source-domain/version fields.
+   - Validate that evidence/source references are not used as taxonomy concept references and vice versa.
+   - Validate all source-context references against the preserved source hierarchy/source score.
+   - Strengthen dependency-edge validation (known task IDs, valid relation, duplicate handling, DAG).
+   - Continue Core + Calligraphy Profile Draft 2020-12 validation.
+
+5. `tests/test_crs_compiler.py` and a focused CRS validation test module (new only if existing coverage cannot be extended cleanly)
+   - Add nested taxonomy-manifest round-trip tests.
+   - Add typed taxonomy-reference vs evidence-reference tests.
+   - Add WORK/RHYTHM/PERFORMANCE preservation tests at all supported scopes.
+   - Add optional implementation-profile omission tests and selected-profile requirement tests.
+   - Add explicit-dependency, no-inferred-dependency, duplicate-edge and cycle tests.
+   - Retain deterministic, non-mutating compilation and unresolved-geometry tests.
+
+6. `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json`
+   - Regenerate only after implementation approval and after the corrected compiler/schema/tests pass. Keep the authoritative Layer-2 CWSR source unchanged.
+
+7. `layer1_intelligence/docs/dialogue_log.md`
+   - Record this review and its approval boundary.
+
+### Risks and safeguards
+
+- **Risk: semantic duplication.** A CRS field could accidentally create a second WORK/RHYTHM/PERFORMANCE vocabulary. Safeguard: use typed references to Layer-2 IDs; any implementation mapping is separately namespaced and provenance-labelled.
+- **Risk: loss of source information.** A simplified taxonomy-version map or partial scope mapping could discard manifest/context details. Safeguard: round-trip tests against the actual Li Bai CWSR structure and explicit source-pointer coverage.
+- **Risk: false implementation certainty.** Required placeholder profiles or generated dependencies could imply a selected performer, materials or physical sequence. Safeguard: optional absence, explicit provenance and no inferred physical/temporal data.
+- **Risk: incompatible CRS contract changes.** The current Core version is `0.2.0`. Any schema shape change should be accompanied by an explicit CRS schema-versioning decision and migration policy; do not silently change the meaning of an existing version.
+- **Risk: fixture/source drift.** Safeguard: verify the authoritative CWSR blob and canonical source hash before and after compilation; never overwrite the Layer-2 score.
+
+### Validation plan before fixture regeneration
+
+1. Validate the schema documents themselves with Draft 2020-12 meta-schema checks.
+2. Run focused unit tests for source taxonomy round-trip, typed references, all-scope context preservation, optional implementation profile fields, dependency graph rules, determinism and non-mutation.
+3. Validate the unchanged authoritative Li Bai CWSR v1.2.1 score using its existing CWSR schema and semantic validator.
+4. Compile the Li Bai score twice from the same exact source revision and compiler configuration; require byte-identical canonical output.
+5. Validate the candidate CRS against Core and Calligraphy Profile schemas and all cross-reference/graph checks.
+6. Confirm that no ungrounded trajectory, geometry, timing, pressure, speed, angle, material response, performer selection or historical execution facts have appeared.
+7. Compare the candidate fixture with the old fixture and report the changes; do not replace the old fixture until the user reviews the exact diff and explicitly approves fixture regeneration/replacement.
+
+### Approval boundary and status
+
+This entry records an audit and proposed plan only. No compiler, CRS schema, validation code, test, fixture, Layer-2 taxonomy or authoritative CWSR score was changed as part of this review. No implementation or fixture regeneration is authorized by this entry. Work remains on `research/three-layer-agi`; `master` remains untouched. Separate explicit approval is required before implementing the proposed code/schema changes, and a further explicit review is required before replacing/regenerating the Li Bai CRS fixture.
