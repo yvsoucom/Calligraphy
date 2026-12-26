@@ -130,8 +130,6 @@ class CWSRV12PDFRendererTests(unittest.TestCase):
                 render_score({"schema_version": "1.0.0"}, Path(directory) / "bad.pdf")
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class CharacterScaleSchemaTests(unittest.TestCase):
@@ -143,3 +141,6 @@ class CharacterScaleSchemaTests(unittest.TestCase):
         schema_path = Path(__file__).resolve().parents[1] / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         self.assertTrue(Draft202012Validator(schema).is_valid(score))
+
+if __name__ == "__main__":
+    unittest.main()
