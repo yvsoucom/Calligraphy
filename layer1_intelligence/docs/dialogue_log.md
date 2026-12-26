@@ -2837,3 +2837,34 @@ Composer defaults require changes/tests only if the source audit confirms the ef
 ### Execution and validation boundary
 
 This entry records the fresh audit and implementation requirements. It does **not** claim that the compiler/schema/adapter implementation or Li Bai CRS regeneration has been completed. No implementation files or Layer-2 source score were changed in this continuation. The next implementation commit must list its exact changed paths and be followed by a fresh Actions run; no tests may be described as passing unless that run reports success. `master` remains untouched.
+
+
+## 2026-12-26 — Neutral Composer defaults and implementation-specific CRS realization
+
+**Record type:** User-approved architecture decision  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+
+The user selected a **neutral Composer RHYTHM/PERFORMANCE default** for omitted author input and confirmed that Layer 3 should be specific to the selected implementation.
+
+### Architecture decision
+
+1. **Layer 1 — Composer defaults:** When RHYTHM/PERFORMANCE are omitted, the Composer may apply a neutral, implementation-independent baseline. It must not select a performer profile, simulator, renderer, brush model, or physical execution strategy. The baseline must be explicitly defined, versioned, documented and traceable. It should express only generic notation semantics and defaults; it must not invent events, timing values, pauses, pressure, speed, angle, or other physical measurements.
+2. **Layer 2 — CWSR notation:** Store the effective neutral default/profile reference and version, together with its origin/provenance. Preserve the distinction between explicit author input, Composer default, inherited value and unspecified information. Explicit author values take precedence. Omission must not be conflated with an explicit disable/null where the request/schema can distinguish them.
+3. **Layer 3 — CRS realization:** Make implementation-specific choices in the CRS instance and/or a referenced implementation profile. A performer, simulator, renderer or realization engine may select its own capabilities, parameters and realization strategy. These choices are specific to that implementation and must not be written back as generic Composer defaults or represented as authored Layer-2 facts.
+4. **Semantic boundary:** Layer 3 may decide *how* to realize the Layer-2 notation, but may not silently alter *what* the notation means. If CWSR leaves a physical or temporal detail open, CRS may supply an implementation choice only when clearly marked as a realization/derived value, with implementation identity, version, provenance, derivation and uncertainty as applicable. It must not be presented as historically observed or author-authored.
+5. **Neutral does not mean forced inactivity:** A generic default may define the minimal semantics needed for a valid, usable score while leaving optional event content and physical detail unspecified. It must not force a ceremony, fixed phase sequence, tempo, pause, expressive style, or performance choreography.
+
+### Consequences for the approved implementation
+
+- Trace and define the Composer's neutral RHYTHM/PERFORMANCE default contract before editing.
+- Add tests for omitted fields, explicit overrides, inheritance/precedence, provenance/origin, and preservation of unspecified physical details.
+- Extend the CRS compiler to preserve effective Layer-2 default references and origin labels without confusing them with implementation-level choices.
+- Keep implementation profiles and capability selection on the Layer-3 side. Do not promote the illustrative `restrained`, `expressive`, or `free_flowing` profiles in `layer3_implementation/performers/profiles.json` into Composer defaults.
+- Regenerate the Li Bai CRS fixture deterministically from the unchanged CWSR source after the schema/compiler contract is implemented. Validate both CRS Core and Calligraphy Realization Profile as well as CWSR conformance, provenance, references, determinism and unresolved-detail safeguards.
+
+### Repository safety
+
+All work remains on `research/three-layer-agi`. `master` and the existing Layer-2 Li Bai source score remain untouched. This entry records the user's architecture decision; it does not claim implementation or validation is complete.
