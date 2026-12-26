@@ -158,7 +158,7 @@ def simulate_crs_instance(
         "role": "img",
         "aria-label": "Partial CRS-driven calligraphy simulation of Li Bai Jingyesi",
     })
-    SubElement(root, "title").text = "静夜思 — CRS-driven calligraphy simulation"
+    SubElement(root, "title").text = "Jingyesi — CRS-driven calligraphy simulation"
     SubElement(root, "desc").text = (
         "Partial realization using only source-linked Hanzi Writer median geometry. "
         "Faint character labels mark glyphs for which the CRS source contains no geometry; "
@@ -171,11 +171,11 @@ def simulate_crs_instance(
     SubElement(root, "text", {
         "x": str(width / 2), "y": "58", "text-anchor": "middle",
         "font-size": "30", "font-family": "serif", "fill": "#28231d",
-    }).text = "静夜思"
+    }).text = "Jingyesi"
     SubElement(root, "text", {
         "x": str(width / 2), "y": "94", "text-anchor": "middle",
         "font-size": "13", "font-family": "sans-serif", "fill": "#665f55",
-    }).text = "CRS-derived partial simulation · source geometry only · unresolved glyphs are placeholders"
+    }).text = "Partial simulation · source geometry only · unresolved glyphs are not simulated"
 
     physics = StrokePhysics()
     renderer = SVGRenderer()
@@ -269,11 +269,11 @@ def simulate_crs_instance(
                     # This is a typographic locator only, never counted as a
                     # simulated or reconstructed brush-written character.
                     SubElement(group, "text", {
-                        "x": str(cell / 2), "y": str(cell * 0.67),
-                        "text-anchor": "middle", "font-size": "88",
-                        "font-family": "serif", "fill": "#b8afa2",
+                        "x": str(cell / 2), "y": str(cell * 0.56),
+                        "text-anchor": "middle", "font-size": "14",
+                        "font-family": "sans-serif", "fill": "#8c8377",
                         "data-placeholder": "not-simulated",
-                    }).text = str(glyph)
+                    }).text = "NOT SIMULATED"
 
                 character_reports.append({
                     "glyph": glyph,
