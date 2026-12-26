@@ -13,7 +13,8 @@ from pathlib import Path
 from typing import Any, Iterable
 
 ROOT = Path(__file__).resolve().parents[3]
-STROKE_PATH = ROOT / "layer2_notation/notation_system/taxonomy/kaishu_stroke_type_registry_v1.1.json"
+STROKE_PATH = ROOT / "layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json"
+WORK_MANIFEST_PATH = ROOT / "layer2_notation/notation_system/taxonomy/work/manifest.json"
 COMPONENT_PATH = ROOT / "layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.1.json"
 LEGACY_COMPONENT_PATH = ROOT / "layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.0.json"
 SCHEMA_PATH = ROOT / "layer2_notation/notation_system/schemas/legacy/cwsr_character_composition_schema_v1.0.json"
@@ -42,28 +43,55 @@ def _unique_ids(items: Iterable[dict[str, Any]], label: str, errors: list[str]) 
 
 
 def validate_stroke_registry(registry: dict[str, Any]) -> list[str]:
+    """Validate the canonical manifest-declared CWSR Kaishu WORK catalogue."""
     errors: list[str] = []
-    entries = registry.get("stroke_types")
-    if not isinstance(entries, list) or not entries:
-        return ["stroke_types must be a non-empty array"]
-    ids = _unique_ids(entries, "stroke_types", errors)
-    for index, item in enumerate(entries):
-        for field in ("name_zh", "glyph", "name_en", "kind", "definition", "script", "evidence", "status"):
-            if not isinstance(item.get(field), str) or not item[field].strip():
-                errors.append(f"stroke_types[{index}] missing {field}")
-        if item.get("script") != registry.get("script"):
-            errors.append(f"stroke_types[{index}] script does not match registry")
-        if item.get("kind") not in {"basic", "compound", "variant"}:
-            errors.append(f"stroke_types[{index}] has unsupported kind")
-        parent = item.get("parent_family")
-        if parent not in ids and parent != "KAI.STROKE.COMPOUND":
-            errors.append(f"stroke_types[{index}] has unresolved parent_family: {parent}")
-    if len(registry.get("qualitative_pressure", [])) == 0:
-        errors.append("qualitative_pressure vocabulary is empty")
-    if len(registry.get("qualitative_ink", [])) == 0:
-        errors.append("qualitative_ink vocabulary is empty")
-    return errors
+    if registry.get("domain") != "WORK":
+        errors.append("domain must be WORK")
+    if registry.get("role") != "script_specific_stroke_types":
+        errors.append("role must be script_specific_stroke_types")
+    if registry.get("script") != "kaishu":
+        errors.append("script must be kaishu")
 
+    entries = registry.get("concepts")
+    if not isinstance(entries, list) or not entries:
+        return errors + ["concepts must be a non-empty array"]
+
+    _unique_ids(entries, "concepts", errors)
+    for index, item in enumerate(entries):
+        prefix = "cwsr.work.stroke.type.kaishu."
+        identifier = item.get("id")
+        if isinstance(identifier, str) and not identifier.startswith(prefix):
+            errors.append(f"concepts[{index}] id must use {prefix}")
+        if item.get("script") != "kaishu":
+            errors.append(f"concepts[{index}] script must be kaishu")
+        if item.get("domain") != "WORK":
+            errors.append(f"concepts[{index}] domain must be WORK")
+        for field in ("zh", "en"):
+            name = item.get("name")
+            definition = item.get("definition")
+            name_value = name.get(field) if isinstance(name, dict) else None
+            definition_value = definition.get(field) if isinstance(definition, dict) else None
+            if not isinstance(name_value, str) or not name_value.strip():
+                errors.append(f"concepts[{index}] name.{field} must be a non-empty string")
+            if not isinstance(definition_value, str) or not definition_value.strip():
+                errors.append(f"concepts[{index}] definition.{field} must be a non-empty string")
+        if item.get("type_kind") not in {"ATOMIC", "COMPOUND", "VARIANT"}:
+            errors.append(f"concepts[{index}] has unsupported type_kind")
+        broader = item.get("broader_concept_id")
+        if not isinstance(broader, str) or not broader.strip():
+            errors.append(f"concepts[{index}] missing broader_concept_id")
+        if item.get("status") not in {"PROPOSED", "SOURCE_SUPPORTED", "EXPERT_REVIEWED", "VALIDATED", "REJECTED"}:
+            errors.append(f"concepts[{index}] has unsupported status")
+        evidence = item.get("evidence")
+        if not isinstance(evidence, dict) or not isinstance(evidence.get("source_ids"), list):
+            errors.append(f"concepts[{index}] evidence.source_ids must be an array")
+        symbol = item.get("symbol")
+        if not isinstance(symbol, dict) or not isinstance(symbol.get("glyph"), str) or not symbol["glyph"].strip():
+            errors.append(f"concepts[{index}] requires a symbol.glyph")
+    declared_count = registry.get("stroke_type_count")
+    if declared_count != len(entries):
+        errors.append("stroke_type_count does not match concepts length")
+    return errors
 
 def validate_component_registry(registry: dict[str, Any]) -> list[str]:
     errors: list[str] = []
@@ -226,12 +254,23 @@ def validate_legacy_decomposition(
 
 def validate_all() -> dict[str, Any]:
     strokes = load_json(STROKE_PATH)
+    work_manifest = load_json(WORK_MANIFEST_PATH)
     components = load_json(COMPONENT_PATH)
     schema = load_json(SCHEMA_PATH)
 
     stroke_errors = validate_stroke_registry(strokes)
+    manifest_entries = [
+        item for item in work_manifest.get("concept_files", [])
+        if item.get("path") == "stroke_types/kaishu.json"
+    ]
+    if len(manifest_entries) != 1:
+        stroke_errors.append("WORK manifest must declare stroke_types/kaishu.json exactly once")
+    elif manifest_entries[0].get("concept_count") != len(strokes.get("concepts", [])):
+        stroke_errors.append("WORK manifest Kaishu stroke concept_count does not match catalogue")
+    if work_manifest.get("domain") != "WORK":
+        stroke_errors.append("WORK manifest domain must be WORK")
     component_errors = validate_component_registry(components)
-    stroke_ids = {item["id"] for item in strokes.get("stroke_types", []) if item.get("id")}
+    stroke_ids = {item["id"] for item in strokes.get("concepts", []) if item.get("id")}
     component_ids = {item["id"] for item in components.get("components", []) if item.get("id")}
 
     # Legacy poem/character datasets are optional historical inputs. The active
@@ -254,7 +293,7 @@ def validate_all() -> dict[str, Any]:
         "character_count": character_count,
         "legacy_dataset_status": legacy_status,
         "errors": {
-            "stroke_registry": stroke_errors,
+            "canonical_kaishu_work_taxonomy": stroke_errors,
             "component_registry": component_errors,
             "legacy_decomposition": legacy_errors,
         },
