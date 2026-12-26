@@ -4369,3 +4369,45 @@ Add tests for object/path inputs; schema, source-reference and task resolution; 
 ### Change-control status
 
 This log entry records the request and initial audit only. No simulator source, test, workflow or artifact files were changed by this request. Before implementing the refactor, present the exact affected-file plan, risks and validation commands/results for user approval. Keep all work on `research/three-layer-agi`; do not merge or update `master`.
+
+
+## 2026-12-27 — User approval of the full hierarchical CRS simulator refactor
+
+**Record type:** Explicit user approval and implementation authorization  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Approval:** The user approved the proposed full simulator update and requested that this approval discussion be saved.
+
+### Approved file-level implementation plan
+
+Existing files to update:
+- `layer3_implementation/crs/realization/__init__.py` — expose the stable public API.
+- `layer3_implementation/crs/realization/calligraphy_simulator.py` — retain a compatibility shim or remove monolithic logic after migrating callers.
+- `tests/test_crs_simulation.py` — replace the narrow end-to-end-only coverage with hierarchy, dispatch, integrity and regression tests.
+- `.github/workflows/crs-compile.yml` — invoke the refactored public API and preserve artifact generation.
+- `layer3_implementation/README.md` — document CRS-driven hierarchical simulation and its limits.
+- `layer1_intelligence/docs/dialogue_log.md` — preserve decisions, implementation record and validation evidence.
+
+New realization modules to add:
+- `simulator.py`, `context.py`, `work.py`, `page.py`, `line.py`, `character.py`, `stroke.py`
+- `geometry.py`, `physics.py`, `report.py`
+- `strokes/__init__.py`, `strokes/registry.py`, and one dedicated handler module/function per each of the 32 active Kaishu taxonomy concept IDs (generated from the actual taxonomy records, not from guessed English stroke-family names)
+- `rendering/__init__.py`, `rendering/svg.py`, `rendering/png.py`
+
+The taxonomy file `layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json`, CRS schema/fixture, authoritative CWSR source, and `master` are read-only inputs for this task. They are not to be modified by the refactor.
+
+### Principal risks and controls
+
+1. **CRS structure complexity:** validate source hierarchy, realization hierarchy and task graph before traversal; unresolved references must fail safely or be reported explicitly.
+2. **Taxonomy maturity:** the 32 Kaishu entries are currently PROPOSED/review-pending. Dedicated handlers implement explicit technical dispatch only; they must not imply that taxonomy concepts have been expert-approved or that their names encode brush mechanics.
+3. **Semantic overreach:** type-specific handlers may share geometry/physics primitives, but must not invent type-specific geometry or brush semantics absent from CRS/source evidence.
+4. **Output compatibility:** retain established artifact filenames, report summary keys and the Li Bai baseline where practical; document any unavoidable compatibility changes.
+5. **Integrity:** preserve CRS input immutability, authoritative CWSR source hash, no merge, and no changes to `master`.
+
+### Required validation
+
+Run focused simulation and compiler tests, then the complete repository suite. Validate both object and JSON-path input, all hierarchy modules, all 32 explicit dispatch entries, unknown taxonomy IDs, missing geometry, source/task resolution, context propagation, transform composition, deterministic hashes, SVG/PNG output, and exact Li Bai baseline (20 characters, 153 strokes, 42 simulated, 111 unresolved). Inspect final branch diff and confirm the protected source files and `master` are unchanged.
+
+### Execution status
+
+This entry records explicit approval and the implementation plan. Implementation is authorized on `research/three-layer-agi` only. No merge or changes to `master` are authorized.
