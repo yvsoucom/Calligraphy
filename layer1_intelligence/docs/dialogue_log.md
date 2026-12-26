@@ -3026,3 +3026,68 @@ The current compiler is not yet approved for final fixture regeneration. The aud
 - The current compiler audit is not a successful generation or validation. No CRS fixture or compiler/schema file was changed by this audit.
 - Proceed with the already scoped compiler/schema/validation corrections, then regenerate the Li Bai CRS fixture and run the full validation suite before claiming completion.
 
+
+
+## 2026-12-26 — Taxonomy boundary review: Layer 2 CWSR vs Layer 3 CRS
+
+**Record type:** User clarification and taxonomy architecture review  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Branch head before this log entry:** `2bd1498b64b35e1edfe88581e774ebb235cc71c7`
+
+### User clarification
+
+The user clarified that taxonomies should remain in Layer 2 as much as possible. Taxonomy fields in the CRS schema may be optional and should cover only taxonomies genuinely related to implementation/realization. The user requested a review of the CRS taxonomies to determine which taxonomies belong in Layer 2, and asked that this discussion be saved.
+
+### Architecture rule
+
+1. **Layer 2 owns the notation's semantic vocabulary.** If a concept is needed to author, interpret, compare, validate, or exchange a CWSR score independently of a particular renderer, simulator, robot, human performer, or realization engine, it belongs in the CWSR Layer-2 taxonomy.
+2. **Layer 3/CRS owns realization-specific vocabularies and profiles only.** A CRS taxonomy is justified only when its concepts describe implementation/realization choices, capabilities, physical resources, coordinate frames, trajectory/geometry representations, actuator/renderer/backend details, or implementation task protocols. Such CRS taxonomy references and profile extensions should be optional unless a selected realization profile explicitly requires them.
+3. **Do not duplicate Layer-2 concepts in CRS.** CRS may reference Layer-2 concept IDs and preserve their source provenance, but must not redefine their semantics as a second taxonomy. A CRS instance may add a separately typed implementation mapping/realization value with its own provenance; it must not silently replace the source notation concept.
+4. **Keep source taxonomy provenance distinct from implementation taxonomy.** Optional source taxonomy version/manifest metadata in CRS identifies the Layer-2 taxonomy versions used to author the source score. It is not a CRS implementation taxonomy and must not be flattened into, or confused with, realization vocabulary.
+
+### Review of the current repository taxonomy inventory
+
+The CWSR taxonomy README and manifests explicitly define three peer semantic domains and a shared scope resource. They belong in Layer 2:
+
+- **WORK:** observable written-work organization, visible form, components, character/stroke structure, stroke appearance, line/page/whole-work composition, and script profiles.
+- **RHYTHM:** temporal organization, sequence, pace, duration, pause, emphasis and cadence. Numeric time values remain instance data with units; the semantic categories remain Layer 2.
+- **PERFORMANCE:** notation-level embodied actions, gestures, pressure intention and expressive performance. These are authored semantic intentions/observations, not calibrated actuator values or proof of a specific physical execution.
+- **Shared scope axis:** stroke, character, line, page and whole work. It is notation structure and therefore Layer 2.
+
+The following supporting catalogues are also Layer-2 resources when they describe notation-level or source-observed calligraphic semantics, rather than a particular realization engine:
+
+- Five script profiles: 楷书、行书、草书、隶书、篆书.
+- Script-specific stroke-type and stroke-realization catalogues.
+- Character/component registries and exemplar-character studies.
+- Source-backed stroke labels/codes, annotations, and evidence records, kept distinct from canonical CWSR concept IDs.
+- Embedded notation symbols owned by their corresponding WORK/RHYTHM/PERFORMANCE concepts.
+
+These supporting catalogues must retain their current epistemic status (for example PROPOSED, SOURCE_SUPPORTED, or reviewed); their presence in Layer 2 does not make every entry canonical or verified. Research candidates and exemplar annotations are evidence/support resources, not automatically universal taxonomy concepts.
+
+The older root `taxonomy.json` and `symbols.json` are explicitly described by the Layer-2 taxonomy README as legacy production resources pending coordinated migration. They should remain legacy until that migration is completed; they are not CRS taxonomies and should not be copied into Layer 3.
+
+### CRS schema review
+
+The current CRS Core schema contains source-score taxonomy-version metadata, but does not define a separate general CRS taxonomy registry. The Calligraphy CRS profile contains implementation-profile references for performer and materials, an optional spatial frame, realization hierarchy, gesture actions/phases, and realization-specific details.
+
+Classification:
+
+- `source_score.taxonomy_versions`: Layer-2 source provenance only; optional. Its representation should preserve the source CWSR taxonomy manifest/domain versions faithfully. Do not use it to list CRS implementation vocabularies.
+- `performer_profile`, brush/ink/paper material profiles, spatial coordinate systems/units, trajectory and geometry references, backend/renderer/actuator capabilities: Layer-3 realization profile/configuration. These should be optional in the general CRS contract and required only by a more specific selected profile or execution contract.
+- CRS task types, task statuses, dependency relations, and realization graph protocol values: CRS Core contract vocabulary, not CWSR notation taxonomy. Keep these local to CRS Core schema and version them with CRS.
+- `semantic_action`, `rhythm_refs`, and `performance_refs`: must preserve/refer to Layer-2 notation concepts and source events where applicable. They must not create an ungoverned parallel CRS semantic taxonomy.
+- Implementation-specific mapping IDs or capability classes: may be optional CRS extensions, with namespace/version/definition/provenance and explicit mapping to Layer-2 source concepts where applicable.
+
+### Recommended target contract
+
+- Keep the complete canonical CWSR taxonomy in Layer 2 under `layer2_notation/notation_system/taxonomy/`.
+- Keep CRS Core generic and realization-oriented. It should not require a global implementation taxonomy registry.
+- In the Calligraphy CRS profile, make implementation-specific taxonomy/profile sections optional. A selected implementation profile may impose its own requirements.
+- Preserve Layer-2 taxonomy provenance as an optional, typed source-manifest/version record. Avoid the current flat-string-only assumption if the source CWSR manifest is nested by WORK/RHYTHM/PERFORMANCE/shared resources.
+- Reference Layer-2 concepts with typed source taxonomy references; keep implementation mappings in a separate optional field and never conflate taxonomy concept IDs with evidence/source references.
+- Do not move existing Layer-2 taxonomy files into CRS. No taxonomy, schema, compiler, or fixture files were changed by this review.
+
+### Scope of this review
+
+This is an architectural classification and recommended schema direction, not an implementation approval. The current CRS compiler/schema correction and Li Bai CRS fixture regeneration remain pending. The authoritative CWSR v1.2.1 source and `master` remain untouched. Any schema/compiler edits require a separate exact-file diff, risks, and validation plan before implementation.
