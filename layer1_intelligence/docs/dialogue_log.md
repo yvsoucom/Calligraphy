@@ -3205,3 +3205,112 @@ The user approved continuing the CRS review and asked that this discussion be sa
 ### Approval boundary and status
 
 This entry records an audit and proposed plan only. No compiler, CRS schema, validation code, test, fixture, Layer-2 taxonomy or authoritative CWSR score was changed as part of this review. No implementation or fixture regeneration is authorized by this entry. Work remains on `research/three-layer-agi`; `master` remains untouched. Separate explicit approval is required before implementing the proposed code/schema changes, and a further explicit review is required before replacing/regenerating the Li Bai CRS fixture.
+
+## 2026-12-26 — Cross-layer taxonomy inventory: Layer 2, Layer 3 and verse/text structure
+
+**Record type:** Read-only taxonomy placement audit and proposed Layer-2/Layer-3 reconciliation  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Branch head before this documentation update:** `be3a823deda74b95d83d3109cbb920cdfa8e4218`  
+**Working rule:** If a semantic notation taxonomy is already owned by Layer 2, Layer 3 must reference it rather than maintain a duplicate taxonomy. Layer 3 may define executable commands, implementation parameters, backend capabilities and realization workflow vocabularies, but those must not redefine the notation's meaning.
+
+### User request
+
+The user asked to check whether taxonomies are already in Layer 2 and therefore should not also exist in Layer 3; asked whether verse should be included; requested a review of taxonomy placement across both layers to determine the best layer for each taxonomy and whether any should be moved; and asked that this discussion be saved.
+
+### Repository inventory reviewed
+
+The audit inspected the recursive branch tree and the following representative resources:
+
+**Layer 2 canonical CWSR taxonomy**
+- `layer2_notation/notation_system/taxonomy/README.md`
+- `layer2_notation/notation_system/taxonomy/taxonomy_manifest.json`
+- `layer2_notation/notation_system/taxonomy/work/manifest.json`
+- WORK partitions: `core_concepts.json`, `stroke_forms.json`, `components.json`, `character_structure.json`, `line_composition.json`, `page_composition.json`, `whole_work.json`, and `stroke_types/kaishu.json`
+- Five WORK script profiles under `work/script_profiles/`
+- `layer2_notation/notation_system/taxonomy/rhythm/manifest.json` and `rhythm/concepts.json`
+- `layer2_notation/notation_system/taxonomy/performance/manifest.json` and `performance/concepts.json`
+- `layer2_notation/notation_system/taxonomy/shared/scopes.json`
+- Supporting script/component/stroke/exemplar catalogues, sources and legacy taxonomy/symbol files under the same taxonomy directory.
+- `layer2_notation/notation_system/schemas/cwsr-domain-taxonomy.schema.json`
+- `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json`
+- `layer2_notation/notation_system/ontology/CWSR_WORK_TAXONOMY_RESEARCH.md`
+
+**Layer 3 implementation/realization vocabulary and schemas**
+- `layer3_implementation/crs/schemas/crs-core.schema.json`
+- `layer3_implementation/crs/schemas/profiles/calligraphy-realization.schema.json`
+- `layer3_implementation/crs/compiler/cwsr_v1_2_1.py`
+- `layer3_implementation/rsl/schemas/implementation-instance.schema.json`
+- `layer3_implementation/performance.py`
+- `layer3_implementation/performers/profiles.json`
+- `layer3_implementation/real_calligraphy/stroke_registry.py`
+
+This was a focused source inventory, not a claim that every historical or experimental file in the repository has been exhaustively reconciled. No files were moved or edited during the audit.
+
+### Layer 2 already owns the canonical notation taxonomy
+
+The modular CWSR taxonomy declares three peer semantic domains:
+- **WORK** — visible written-work organization, stroke forms/types, components, character structure, line/page/whole-work composition and script profiles.
+- **RHYTHM** — temporal organization, pace, duration, pulse, pauses, accents, cadence and temporal relations.
+- **PERFORMANCE** — embodied or intended calligraphic actions/gestures, brush orientation, pressure intention, lift/turn/entry/finishing methods, expressive dynamics and ink-related performance characteristics.
+- **Shared scope axis** — stroke, character, line, page and whole work.
+
+The modular taxonomy README reports 119 WORK concepts, 37 RHYTHM concepts and 31 PERFORMANCE concepts, all draft/proposed. The WORK manifest instead declares eight concept files and a total of 158 concepts (including a 32-entry Kaishu stroke-type file); the README also describes seven WORK family partitions. The published counts/partition description are therefore inconsistent and require reconciliation before treating the README inventory as authoritative. The domain manifest is the declared file-set entry point, but its concept counts and the README summary must both be checked against the loader's actual assembled result.
+
+The current canonical taxonomy is explicitly **PROPOSED**, not yet fully expert/practitioner validated or production-final. Existing script-specific component, stroke-realization and exemplar registries are supporting research resources; they should not automatically be conflated with the canonical domain concept set. The older `taxonomy.json` and `symbols.json` are expressly marked legacy production resources pending coordinated migration.
+
+### Layer 3 items: keep as implementation contracts, or replace semantic labels with Layer-2 references
+
+| Layer 3 resource/item | Finding | Recommended placement |
+|---|---|---|
+| CRS dependency relation values `precedes`, `requires`, `synchronizes_with` | These describe realization-task workflow dependencies, not notation meaning. | Keep in CRS Core / Layer 3. |
+| CRS task statuses (`ready`, `candidate`, `partially_resolved`, `unresolved`, `unsupported`, `skipped_with_reason`) | These report execution/readiness state. | Keep in CRS Core / Layer 3. |
+| CRS task type | Currently an open string rather than a formal notation taxonomy. It should describe realization tasks, not duplicate WORK/RHYTHM/PERFORMANCE concepts. | Keep as a Layer-3 task vocabulary; constrain/define it as the execution contract matures. |
+| CRS geometry and component-resolution statuses | These indicate whether implementation data is available/resolved/fallback. | Keep in the realization profile / Layer 3. |
+| CRS `gestureAction.semantic_action` | Currently a free string, which risks becoming a second semantic action vocabulary. | Change to a typed reference to the corresponding Layer-2 PERFORMANCE and/or RHYTHM concept; any backend command mapping remains separate. |
+| `layer3_implementation/performance.py` `ACTIONS` set | Contains semantic labels such as enter, press, move, accelerate, decelerate, turn, pause, lift, connect and finish. Many overlap with Layer-2 PERFORMANCE/RHYTHM concepts. | Do not maintain this as an independent semantic taxonomy. Use Layer-2 concept IDs as source semantics and map them in Layer 3 to executable commands. Retain backend command names only where they are genuinely implementation API operations. |
+| `layer3_implementation/rsl/schemas/implementation-instance.schema.json` `stroke_family` | A generic string in an implementation event can duplicate the Layer-2 stroke-family/type identity and is not sufficiently typed. | Replace or supplement with a typed reference to the Layer-2 WORK stroke concept; keep implementation-specific stroke algorithm/geometry IDs separate. |
+| `layer3_implementation/performers/profiles.json` profile names and parameters | `restrained`, `expressive`, `free_flowing`, tempo factors, dynamics/gesture/ink settings are illustrative computational presets. | Keep in Layer 3 as implementation profiles/configuration, not as CWSR semantic taxonomy. Do not promote these profile labels to universal notation concepts. |
+| `layer3_implementation/real_calligraphy/stroke_registry.py` | Runtime registry mapping names to Python functions. | Keep in Layer 3; it is a code dispatch registry, not a notation taxonomy. |
+| CRS performer/material/spatial profiles and coordinate/geometry representations | Describe selected agents, materials, coordinate systems and realization data. | Keep in Layer 3; optional at the generic contract level and required only by the relevant execution profile. |
+
+### Specific semantic overlap to resolve
+
+1. **PERFORMANCE actions:** Layer 2 already has concepts for entry, movement, connection, finishing, brush turn, pressure intention, lift, brush orientation and related performance semantics. Layer 3's `performance.py` action list should not independently define these meanings. The interpreter should map stable Layer-2 concept IDs into implementation commands.
+
+2. **RHYTHM actions:** Layer 2 already has acceleration, deceleration, pause, duration, pulse, tempo/rate and temporal transition concepts. A Layer-3 interpreter may calculate concrete seconds or schedule backend operations from authored relative timing, but the temporal semantic vocabulary belongs to Layer 2. Actual timing resolution is realization.
+
+3. **WORK stroke identity:** Layer 2 owns script-specific visible stroke types/forms and stroke-family semantics. Layer 3 may generate trajectories, control points, raster/vector geometry and actuator-specific paths. The implementation event should preserve the Layer-2 source concept reference rather than invent another stroke-family taxonomy.
+
+4. **Visual versus physical meaning:** A visible stroke form/width/connection is WORK; its temporal sequence is RHYTHM; brush movement/pressure/turn/lift intent is PERFORMANCE; the concrete path/force/actuator command is Layer 3. Keep these typed and linked, not merged into one ambiguous label.
+
+### Verse / poem / textual structure — explicit finding
+
+The inspected Layer-2 WORK taxonomy already has broad whole-work concepts such as `textual_architecture` and `section_sequence`, and the score has a work-text/content structure. However, the current modular WORK taxonomy does not appear to provide a dedicated, explicit textual/poetic structure vocabulary for units such as poem/work, poetic line (verse line), couplet, stanza/section, refrain or other text-specific grouping.
+
+**Recommendation: verse and poetic/textual structure belong in Layer 2, not Layer 3.** They describe the semantic organization of the text being notated, not how a renderer, simulator or robot executes it. Add a proposed WORK taxonomy partition or concept family for textual structure, after a focused terminology review.
+
+Important distinction: CWSR's existing `line` scope is a **calligraphic/visual line**. A poetic line (句 / verse line) is a textual unit. They must be represented as distinct but linkable structures. A poetic line may span multiple visual calligraphic lines, or a visual line may contain text from more than one poetic unit. Do not assume a one-to-one mapping. For Chinese verse, the vocabulary should be reviewed against the actual genre and source text; do not force Western stanza/couplet terms onto every classical Chinese poem.
+
+Layer 1 may hold source literature/poem metadata, text editions, editorial segmentation decisions and evidence. Layer 2 should encode the selected textual-unit structure as part of the notation instance/taxonomy and link it to calligraphic layout. Layer 3 should only realize that structure spatially or computationally (layout, line breaks, pagination, rendering), while preserving source links.
+
+### Recommended taxonomy ownership rule
+
+- **Layer 1 — Knowledge/evidence:** sources, editions, textual criticism, historical terminology, citations, exemplar annotations, confidence and review decisions. Layer 1 may research and propose concepts but does not become the canonical runtime taxonomy owner.
+- **Layer 2 — Notation semantics:** canonical WORK/RHYTHM/PERFORMANCE vocabulary, textual/verse structure, notation symbols, shared scope and script-specific visible-form concepts. Notation instances reference these IDs.
+- **Layer 3 — Realization/implementation:** performer/backend profiles, actuator or software commands, geometry/trajectory formats, coordinate systems, material/physical parameter models, renderer/simulator capabilities, task states and execution dependencies. Layer 3 references Layer-2 concepts and may define explicitly namespaced mappings/extensions required by a specific implementation.
+
+### Proposed movement/reconciliation actions — not yet authorized
+
+1. Keep the existing CWSR WORK/RHYTHM/PERFORMANCE canonical domains in Layer 2; do not move them to Layer 3.
+2. Add a Layer-2 WORK textual/verse structure proposal, separating poetic line/couplet/stanza or other source-appropriate textual units from calligraphic visual line/page hierarchy.
+3. Refactor the Layer-3 `performance.py` semantic action list to consume Layer-2 concept IDs and map them to backend operations; retain only genuinely executable command names in Layer 3.
+4. Change RSL `stroke_family` to a typed Layer-2 stroke concept reference, preserving separate implementation geometry/algorithm identifiers.
+5. Change CRS `semantic_action` to a typed Layer-2 concept reference; do not create CRS duplicates for PERFORMANCE/RHYTHM.
+6. Retain performer presets, geometry/coordinate vocabularies, task statuses, dependency relations and function dispatch registries in Layer 3.
+7. Reconcile the WORK manifest and README concept/partition counts using the taxonomy loader; report exact actual counts before editing either.
+8. Audit supporting script-specific component/stroke/exemplar registries and legacy `taxonomy.json`/`symbols.json` separately for duplicates, gaps, provenance and migration status. Do not silently promote supporting catalogues or delete legacy resources.
+
+### Approval boundary and status
+
+This entry records a read-only inventory, placement recommendation and future review plan. No taxonomy files were moved, edited, renamed or deleted. No schema, compiler, interpreter, score, fixture or test code was changed. No migration or taxonomy promotion is authorized by this discussion. Before implementation, prepare an exact path-by-path proposal and validation plan, and obtain explicit user approval. Keep all work on `research/three-layer-agi`; do not modify `master` or merge.
