@@ -95,10 +95,14 @@ def _source_median_points(source_node: dict) -> tuple[list[tuple[float, float]] 
         x, y = point
         if not isinstance(x, (int, float)) or not isinstance(y, (int, float)):
             raise CRSCalligraphySimulationError("source median coordinates must be numeric")
-        if not (0 <= float(x) <= CANVAS["source_canvas_size"] and
-                0 <= float(y) <= CANVAS["source_canvas_size"]):
+        # Hanzi Writer medians may extend a little beyond the nominal
+        # 0..1024 glyph viewBox (for example, the 霜 source record has y=-34).
+        # Preserve those source coordinates rather than clipping or guessing.
+        source_min, source_max = -128.0, CANVAS["source_canvas_size"] + 128.0
+        if not (source_min <= float(x) <= source_max and
+                source_min <= float(y) <= source_max):
             raise CRSCalligraphySimulationError(
-                "source median points must lie within the declared 1024-unit Hanzi Writer canvas"
+                "source median points exceed the supported Hanzi Writer geometry bounds"
             )
         scale = CANVAS["cell_size"] / CANVAS["source_canvas_size"]
         normalized.append((float(x) * scale, float(y) * scale))
