@@ -4075,3 +4075,67 @@ The user confirmed “yes, do it” and again requested that this discussion be 
 ### Required next execution environment
 
 Continue on `research/three-layer-agi` in a checkout-enabled environment with Python dependencies and test execution available (for example, the user's local repository or a coding workspace with repository access). Apply the approved changes, run focused and full validation, regenerate the fixture from the authoritative Layer-2 source, verify deterministic output and hashes, then commit the implementation and append the actual results here.
+
+
+## 2026-12-27 — CRS compiler correction and Li Bai CRS v0.3.0 regeneration
+
+The user confirmed execution using GitHub Actions. The approved compiler/schema/validator corrections were implemented on `research/three-layer-agi`, and the Li Bai CRS fixture was regenerated from the unchanged authoritative Layer-2 CWSR v1.2.1 source.
+
+### Implemented changes
+
+1. `layer3_implementation/crs/compiler/cwsr_v1_2_1.py`
+   - Advanced compiler version to `0.2.0` and mapping ruleset to `cwsr-v1.2.1-hierarchical-realization-mapping-v2`.
+   - Preserves detached WORK identity/context, RHYTHM, PERFORMANCE, information, layout and size payloads on the applicable work/page/line/character/stroke source-hierarchy nodes.
+   - Emits typed `taxonomy_concept_refs` separately from evidence/provenance `source_refs`; the stroke-family concept is no longer misclassified as evidence.
+   - Keeps the realization graph's dependency list empty when the source contains no explicit dependency relation; no order- or hierarchy-based dependency edges are inferred.
+   - Removes fabricated `unselected.*` performer/material/spatial identities. The general calligraphy profile remains empty until a specific realization profile is selected.
+
+2. `layer3_implementation/crs/schemas/crs-core.schema.json`
+   - Advanced CRS Core contract from `0.2.0` to `0.3.0`.
+   - Supports nested JSON values in the source taxonomy manifest/version payload.
+   - Defines typed taxonomy concept references and source-scope context fields.
+
+3. `layer3_implementation/crs/schemas/profiles/calligraphy-realization.schema.json`
+   - Makes performer and material selections optional in the general calligraphy profile. More specific profiles can still require them.
+
+4. `layer3_implementation/crs/validation.py`
+   - Validates source context and typed taxonomy refs, rejects duplicate typed refs and taxonomy/evidence-reference conflation, and validates dependency endpoints, allowed relation vocabulary, duplicate edges and cycles.
+   - Uses a local JSON Schema registry so validation resolves the repository's schemas without attempting an external network fetch.
+
+5. `tests/test_crs_compiler.py`
+   - Adds regression coverage for nested taxonomy manifests, all-scope context, typed concept references, neutral profile output, deterministic/non-mutating compilation, explicit-only dependency behavior, duplicate/invalid/cyclic dependency edges, and fixture parity/validation.
+
+6. `.github/workflows/crs-compile.yml`
+   - Adds a branch-scoped GitHub Actions workflow that compiles the Li Bai CRS fixture from the authoritative Layer-2 score, validates the generated object, runs focused CRS tests, and commits the regenerated fixture only when it changes.
+
+### Regenerated Li Bai CRS instance
+
+- Output: `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json`
+- CRS Core schema version: `0.3.0`
+- Calligraphy profile version: `0.2.0`
+- Compiler: `cwsr-v1.2.1-to-crs` version `0.2.0`
+- Mapping ruleset: `cwsr-v1.2.1-hierarchical-realization-mapping-v2`
+- Source CWSR canonical SHA-256: `ad085185b287b5b2e53052027780e0aff9076af900745a60890688ebc1fc8e37`
+- Source file Git blob SHA: `9549f6f5ef5e07c74e26b440328033cba853f11a` (unchanged)
+- Generated fixture SHA-256 (UTF-8 file bytes): `e989485b28070f0ed026bcfe02953f652c73404bf12a514be2cd16001d0b0a06`
+- Generated fixture Git blob SHA: `9c1a33a09c81438c52dee70142b8485d45334746`
+- Hierarchy: 179 source nodes; 153 typed taxonomy concept refs; 153 realization tasks; zero dependency edges because no explicit dependency relations were authored.
+- The source score was not edited. The compiler does not add stroke geometry, trajectories, timing, pressure, speed, angle, material response, performer identity, or historical execution claims.
+
+### GitHub Actions validation
+
+- CRS compilation workflow run **#2**, run ID `51999695910`, commit `90040c3b3bdc50f85451e87b98a95745b0c00cfc`: **success**. Compilation, Core/Profile schema validation, fixture round-trip validation and focused CRS compiler tests all passed. Run: https://github.com/yvsoucom/Calligraphy/actions/runs/51999695910
+- Full Calligraphy test suite run **#2012**, run ID `51999695880`, commit `90040c3b3bdc50f85451e87b98a95745b0c00cfc`: **success**. This full-suite run was started before the generated fixture commit, so a further full-suite run on the fixture-bearing branch head is required and will be recorded separately.
+- The first CRS workflow attempt exposed a local-schema resolver issue (run ID `51999604432`, failure). The validator was corrected to use an in-memory `referencing.Registry`; the subsequent CRS workflow run above passed.
+
+### Commit and safety status
+
+- Implementation commit: `aa82a3e37495b71c5ae5fe99a8d8f8efc0fabe58`
+- Validator/schema-registry correction: `90040c3b3bdc50f85451e87b98a95745b0c00cfc`
+- Fixture-generation commit: `e1487679b60bb61322c174286ef72c0555ce92ba`
+- All work remains on `research/three-layer-agi`. No merge was performed. `master` was not modified.
+- The authoritative Layer-2 CWSR source remains at its original path and blob SHA. The regenerated CRS fixture is now a compiler-produced v0.3.0 instance, not the former adapter fixture.
+
+### Remaining verification
+
+Run the complete test suite again against the current branch head, including the regenerated fixture's exact compiler-parity and schema-validation test. Record that final result and the final branch head in a follow-up entry before declaring the task complete.
