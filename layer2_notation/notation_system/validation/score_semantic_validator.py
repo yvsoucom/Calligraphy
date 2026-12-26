@@ -93,6 +93,7 @@ def validate_score(
     # Collect all IDs that must be unique within the score.
     seen_ids: dict[str, str] = {}
     structural_ids: set[str] = set()
+    structural_kinds: dict[str, str] = {}
     provenance_ids: set[str] = set()
 
     def register(identifier: Any, path: str, structural: bool = False) -> None:
@@ -151,6 +152,8 @@ def validate_score(
         id_key = {"work": "work_id", "page": "page_id", "line": "line_id",
                   "character": "character_id", "stroke": "stroke_id"}[kind]
         register(node.get(id_key), f"{path}.{id_key}", structural=True)
+        if isinstance(node.get(id_key), str):
+            structural_kinds[node[id_key]] = kind
         information = node.get("information")
         if isinstance(information, dict):
             check_provenance_refs(information, f"{path}.information")
@@ -278,6 +281,8 @@ def validate_score(
         if event_type == "stroke_units":
             target = event.get("target_id")
             pending_rhythm_targets.append((target, f"{path}.target_id"))
+            if isinstance(target, str) and structural_kinds.get(target) not in (None, "stroke"):
+                errors.append(f"{path}.target_id: stroke_units must target a stroke occurrence")
             if event.get("scope") != "stroke":
                 errors.append(f"{path}.scope: stroke_units events must use stroke scope")
             if derivation == "simple_stroke" and count != 1:
@@ -305,6 +310,11 @@ def validate_score(
                 sibling_kind = {"character_gap": "character", "line_gap": "line", "page_gap": "page"}.get(event.get("scope"))
                 if sibling_kind and (start, finish) not in adjacent_structural_pairs[sibling_kind]:
                     errors.append(f"{path}: gap endpoints must be adjacent {sibling_kind} occurrences in declared order")
+                if sibling_kind and (
+                    structural_kinds.get(start) not in (None, sibling_kind)
+                    or structural_kinds.get(finish) not in (None, sibling_kind)
+                ):
+                    errors.append(f"{path}: gap endpoints must identify {sibling_kind} occurrences")
         else:
             errors.append(f"{path}.event_type: unsupported rhythm event type {event_type!r}")
         check_provenance_refs(event, path)
