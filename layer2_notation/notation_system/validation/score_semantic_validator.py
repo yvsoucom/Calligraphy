@@ -115,6 +115,7 @@ def validate_score(
                     pending_provenance.append((ref, path))
 
     pending_provenance: list[tuple[Any, str]] = []
+    adjacent_structural_pairs: dict[str, set[tuple[str, str]]] = {"page": set(), "line": set(), "character": set()}
     concept_uses: list[tuple[Any, str, str, str]] = []
 
     def add_annotation(annotation: dict[str, Any], domain: str, scope: str, path: str, id_key: str | None) -> None:
@@ -171,6 +172,14 @@ def validate_score(
         child_id_key = {"line": "line_id", "character": "character_id"}.get(child_kind)
         sibling_ids = [item.get(child_id_key) for item in child_nodes if isinstance(item, dict) and isinstance(item.get(child_id_key), str)]
         sibling_positions = {identifier: index for index, identifier in enumerate(sibling_ids)}
+        if child_kind in adjacent_structural_pairs:
+            adjacent_structural_pairs[child_kind].update(zip(sibling_ids, sibling_ids[1:]))
+        if kind == "work":
+            page_ids = [
+                item.get("page_id") for item in node.get("pages", [])
+                if isinstance(item, dict) and isinstance(item.get("page_id"), str)
+            ]
+            adjacent_structural_pairs["page"].update(zip(page_ids, page_ids[1:]))
         work_relations = node.get("work_relations", [])
         if work_relations and kind not in ("page", "line"): errors.append(f"{path}.work_relations: allowed only on page and line scopes")
         for i, relation in enumerate(work_relations if isinstance(work_relations, list) else []):
@@ -261,6 +270,8 @@ def validate_score(
             continue
         path = f"$.rhythm.events[{i}]"
         register(event.get("event_id"), f"{path}.event_id")
+        if event.get("sequence_index") != i + 1:
+            errors.append(f"{path}.sequence_index: expected {i + 1} to preserve deterministic event order")
         event_type = event.get("event_type")
         derivation = event.get("derivation")
         count = event.get("unit_count")
@@ -290,6 +301,10 @@ def validate_score(
             pending_rhythm_targets.extend([(start, f"{path}.from_id"), (finish, f"{path}.to_id")])
             if start == finish:
                 errors.append(f"{path}: gap endpoints must be distinct")
+            elif isinstance(start, str) and isinstance(finish, str):
+                sibling_kind = {"character_gap": "character", "line_gap": "line", "page_gap": "page"}.get(event.get("scope"))
+                if sibling_kind and (start, finish) not in adjacent_structural_pairs[sibling_kind]:
+                    errors.append(f"{path}: gap endpoints must be adjacent {sibling_kind} occurrences in declared order")
         else:
             errors.append(f"{path}.event_type: unsupported rhythm event type {event_type!r}")
         check_provenance_refs(event, path)
