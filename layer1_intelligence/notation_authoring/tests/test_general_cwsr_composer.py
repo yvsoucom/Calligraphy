@@ -173,8 +173,8 @@ class GeneralComposerTests(unittest.TestCase):
 
     def test_line_gap_uses_two_relative_units(self):
         request = AuthoringRequest(
-            text="甲乙\\n丙丁",
-            stroke_plans=synthetic_stroke_plans("甲乙\\n丙丁"),
+            text="甲乙\n丙丁",
+            stroke_plans=synthetic_stroke_plans("甲乙\n丙丁"),
         )
         score, _ = compose_score(
             request,
