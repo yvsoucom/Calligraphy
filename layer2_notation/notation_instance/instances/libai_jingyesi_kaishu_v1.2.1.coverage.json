@@ -44287,5 +44287,26 @@
   "score_level": "stroke",
   "stroke_plans_composed": 20,
   "stroke_instances_composed": 153,
-  "reason": "Every character occurrence has a determinate ordered stroke plan. Source-derived primary-feature plans may still disclose unresolved subordinate subtype detail; human-authored or human-edited plans remain instance-specific and provenance-backed."
+  "reason": "Every character occurrence has a determinate ordered stroke plan. Source-derived primary-feature plans may still disclose unresolved subordinate subtype detail; human-authored or human-edited plans remain instance-specific and provenance-backed.",
+  "composer_profile": "traditional_calligraphy_v1",
+  "composer_profile_version": "1.0.0",
+  "layout_refresh": {
+    "status": "applied",
+    "defaults": [
+      "work.layout",
+      "page.layout",
+      "line.layout",
+      "character.size"
+    ],
+    "character_size_mode": "uniform",
+    "character_count": 20,
+    "component_decompositions": "not_asserted",
+    "caveat": "Composer defaults describe the newly authored score, not Li Bai's historical physical writing layout; editorial line breaks are not historical page evidence."
+  },
+  "provenance_policy": {
+    "defaults_are_not_historical_evidence": true,
+    "explicit_author_values_override_defaults": true,
+    "layer3_resolution_does_not_mutate_source_score": true,
+    "component_registry_is_not_character_decomposition_evidence": true
+  }
 }
