@@ -147,6 +147,47 @@
           "items": {
             "$ref": "#/$defs/pageRealization"
           }
+        },
+        "resolved_layout": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Resolved hierarchy; values retain explicit/default/inherited origin."
+        },
+        "resolved_components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "character_id",
+              "status",
+              "components"
+            ],
+            "properties": {
+              "character_id": {
+                "type": "string"
+              },
+              "glyph": {
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "resolved",
+                  "unresolved",
+                  "whole_character_fallback"
+                ]
+              },
+              "components": {
+                "type": "array",
+                "items": {
+                  "type": "object"
+                }
+              },
+              "notes": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
         }
       }
     },
