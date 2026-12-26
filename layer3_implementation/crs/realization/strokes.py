@@ -244,5 +244,11 @@ STROKE_HANDLERS={
     "cwsr.work.stroke.family.turning":realize_family_turning,
     "cwsr.work.stroke.family.compound":realize_family_compound,
 }
+def realize_path_geometry(node,context):
+    """Explicit handler for the CRS path_geometry realization capability marker."""
+    return _geometry_only(node,context)
+
+STROKE_HANDLERS["cwsr.work.stroke.path_geometry"]=realize_path_geometry
+
 def resolve_stroke_handler(concept_id):
     return STROKE_HANDLERS.get(concept_id)
