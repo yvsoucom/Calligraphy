@@ -40,7 +40,7 @@ class CWSRV1AuthoringRendererTests(unittest.TestCase):
         report = validate_score_instance(self.score)
         self.assertEqual(report["schema_version"], "1.0.0")
         self.assertEqual(report["domain_concept_counts"], {
-            "WORK": 151, "RHYTHM": 37, "PERFORMANCE": 31
+            "WORK": 158, "RHYTHM": 37, "PERFORMANCE": 31
         })
         self.assertEqual(report["status"], "VALIDATED_STRUCTURALLY_NOT_HUMAN_APPROVED")
 
