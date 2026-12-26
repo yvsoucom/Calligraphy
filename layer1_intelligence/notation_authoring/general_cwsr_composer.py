@@ -594,6 +594,37 @@ def apply_human_stroke_plan(
 
 def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_proposed: bool = True) -> Path:
     """Persist a Layer-2 score only after schema and semantic validation."""
+    # Append Composer-default provenance after knowledge provenance so the
+    # established ordering of user-authored and reviewed knowledge records stays stable.
+    section_origins = (
+        score.get("work", {}).get("information", {}).get("attributes", {})
+        .get("rhythm_performance_authoring", {})
+    )
+    defaulted_sections = [
+        name for name, details in section_origins.items()
+        if isinstance(details, dict) and details.get("origin") == "composer_default"
+    ]
+    if defaulted_sections:
+        provenance_id = section_origins[defaulted_sections[0]]["provenance_id"]
+        provenance = score.setdefault("provenance", [])
+        if not any(
+            isinstance(item, dict) and item.get("provenance_id") == provenance_id
+            for item in provenance
+        ):
+            profile_id = section_origins[defaulted_sections[0]]["profile_id"]
+            profile_version = section_origins[defaulted_sections[0]]["profile_version"]
+            provenance.append({
+                "provenance_id": provenance_id,
+                "epistemic_status": "authored",
+                "source": str(NEUTRAL_RHYTHM_PERFORMANCE_PROFILE_PATH.relative_to(REPO_ROOT)),
+                "description": (
+                    f"Neutral Composer defaults profile {profile_id} version "
+                    f"{profile_version}; applied only to omitted whole-work sections: "
+                    + ", ".join(defaulted_sections)
+                    + ". Empty objects add no events, annotations, timing, choreography, "
+                    "or physical execution values."
+                ),
+            })
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     schema_errors = list(Draft202012Validator(schema).iter_errors(score))
     if schema_errors:
@@ -1076,32 +1107,14 @@ def _apply_neutral_rhythm_performance_defaults(
             origin = "explicit"
         section_origins[section] = {"origin": origin}
         if origin == "composer_default":
+            safe_version = re.sub(r"[^a-zA-Z0-9]+", "-", profile_version).strip("-")
             section_origins[section].update({
                 "profile_id": profile_id,
                 "profile_version": profile_version,
+                "provenance_id": f"prov-cwsr-neutral-rhythm-performance-{safe_version}",
             })
 
     attributes["rhythm_performance_authoring"] = section_origins
-    if defaulted_sections:
-        safe_version = re.sub(r"[^a-zA-Z0-9]+", "-", profile_version).strip("-")
-        provenance_id = f"prov-cwsr-neutral-rhythm-performance-{safe_version}"
-        provenance = score.setdefault("provenance", [])
-        if not any(
-            isinstance(item, dict) and item.get("provenance_id") == provenance_id
-            for item in provenance
-        ):
-            provenance.append({
-                "provenance_id": provenance_id,
-                "epistemic_status": "authored",
-                "source": str(NEUTRAL_RHYTHM_PERFORMANCE_PROFILE_PATH.relative_to(REPO_ROOT)),
-                "description": (
-                    f"Neutral Composer defaults profile {profile_id} version "
-                    f"{profile_version}; applied only to omitted whole-work sections: "
-                    + ", ".join(defaulted_sections)
-                    + ". Empty objects add no events, annotations, timing, choreography, "
-                    "or physical execution values."
-                ),
-            })
     request.request_normalization["rhythm"] = section_origins["rhythm"]["origin"]
     request.request_normalization["performance"] = section_origins["performance"]["origin"]
 
