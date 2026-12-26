@@ -2771,3 +2771,69 @@ The user approved proceeding with the proposed Layer-3 compiler/schema/knowledge
 **Implementation impact:** include Composer default discovery/contract and tests in the previously approved scope, adjusting the exact affected-file list before edits if additional Layer-1 Composer files/tests are needed. Add tests for omitted values, explicit overrides, inheritance/precedence, provenance, and no invented physical measurements. Do not silently broaden implementation scope beyond the approved work; report any additional files before changing them.
 
 This follow-up clarifies the approved implementation requirement; it does not claim that current Composer omission already emits effective RHYTHM/PERFORMANCE annotations.
+
+
+
+## 2026-12-26 — Implementation continuation: Composer defaults and CRS knowledge filling
+
+**Record type:** Approved implementation continuation, source audit, and scope clarification  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Audited head before this record:** `bc87f5265a434eb533ab35ad5e0bc8856cbad522`
+
+### User authorization
+
+The user confirmed: “yes, do it, and save this discussion,” authorizing continuation of the previously approved CRS compiler/schema/knowledge-adapter work and Li Bai CRS regeneration, including the Composer default requirement. This authorization remains limited to `research/three-layer-agi`; it does not authorize changes to or merging into `master`.
+
+### Latest branch validation before implementation
+
+GitHub Actions run **#1956** (run ID `51891503061`) on commit `bc87f5265a434eb533ab35ad5e0bc8856cbad522` completed successfully. This validates that commit only; it does not validate any subsequent implementation.
+
+### Fresh source audit
+
+The branch still contains the following relevant contracts:
+
+- `layer1_intelligence/notation_authoring/general_cwsr_composer.py`
+- `layer3_implementation/crs/compiler/cwsr_v1_2_1.py`
+- `layer3_implementation/crs/schemas/crs-core.schema.json`
+- `layer3_implementation/crs/schemas/profiles/calligraphy-realization.schema.json`
+- `layer3_implementation/crs/validation.py`
+- `tests/test_crs_compiler.py`
+
+The current Composer request model has `rhythm` and `performance` fields defaulting to `None`. The score builder emits the top-level CWSR `rhythm` and `performance` sections only when those request values are non-null. The active `_apply_scenario_profile()` function records an explicitly named scenario but deliberately does not generate RHYTHM/PERFORMANCE content. The coverage report says omitted values use generic defaults or remain unspecified, while also stating that no RHYTHM/PERFORMANCE profile is inferred. Therefore the current code path does **not** establish that a concrete default profile is materialized in the CWSR score. Any existing taxonomy-level defaults, profile data, or runtime defaults must be traced to their actual source and version before being treated as Composer defaults.
+
+The current CRS Core schema declares `source_score.taxonomy_versions` values as strings, while the compiler copies the CWSR taxonomy version object with nested `domains`; this is a contract mismatch. The compiler also mixes a stroke taxonomy concept ID into task `provenance.source_refs`, although a concept ID is not an evidence-source reference. Existing compiler tests do not yet prove that the generated fixture passes the full CRS Core/Profile validation path.
+
+The CRS directory currently has no `knowledge/` subdirectory or `knowledge/adapter.py`; the previously proposed adapter is therefore a new file, not an existing module to edit. The current resolver modules are under `layer3_implementation/crs/resolvers/`.
+
+### Implementation semantics reaffirmed
+
+1. Keep CWSR v1.2.1 and the existing Layer-2 Li Bai source score immutable.
+2. Trace the actual Composer default/profile source before implementation. A human omission should select a documented, versioned default when one is genuinely defined; it must not cause the system to invent a scenario-specific performance.
+3. Preserve explicit human values as overrides. Define and test precedence across explicit, Composer-default and inherited values. Distinguish explicit disable/null from omission where the input model supports it.
+4. Record the effective default profile ID, version, origin and provenance in CWSR in a schema-valid way so CRS can consume it deterministically. A generic policy reference is preferable to fabricated per-stroke events.
+5. Preserve WORK/RHYTHM/PERFORMANCE context at work, page, line, character and stroke scope where present. Preserve source-authored relations separately from compiler-generated dependencies.
+6. Keep taxonomy concept references typed separately from evidence/source references.
+7. CRS knowledge resolution must consume approved, versioned, scope-matched Layer-1 records through a defined adapter. Candidate or hypothesis knowledge must not be promoted to verified fact. Derived outputs retain source record/version/hash, applicability, derivation rule, epistemic status and uncertainty.
+8. Never invent stroke trajectories, calibrated pressure, brush angle, speed, duration, pauses, material response, or historical execution. Leave unsupported details unresolved.
+9. Regenerate the Li Bai CRS fixture deterministically from the unchanged CWSR source after the contracts and compiler are corrected, then validate CWSR schema/semantics, CRS Core and Profile Draft 2020-12 schemas, references, graph consistency, provenance, determinism and fixture parity.
+
+### Scope tracking
+
+The previously approved Layer-3 implementation scope remains:
+
+- `layer3_implementation/crs/schemas/crs-core.schema.json`
+- `layer3_implementation/crs/schemas/profiles/calligraphy-realization.schema.json`
+- `layer3_implementation/crs/compiler/cwsr_v1_2_1.py`
+- `layer3_implementation/crs/validation.py`
+- new `layer3_implementation/crs/knowledge/adapter.py`
+- `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json`
+- `tests/test_crs_compiler.py`
+- new `tests/test_crs_schema_conformance.py`
+- new `tests/test_crs_knowledge_resolution.py`
+
+Composer defaults require changes/tests only if the source audit confirms the effective default contract is absent or incomplete. Candidate Layer-1 scope to verify before editing is `layer1_intelligence/notation_authoring/general_cwsr_composer.py` plus the existing general-composer regression test file(s), likely `tests/test_recursive_general_cwsr_composer.py`. Any additional file beyond the already approved scope must be listed and approved before modification. Do not modify taxonomy content or unrelated Layer-1 knowledge records merely to create a default.
+
+### Execution and validation boundary
+
+This entry records the fresh audit and implementation requirements. It does **not** claim that the compiler/schema/adapter implementation or Li Bai CRS regeneration has been completed. No implementation files or Layer-2 source score were changed in this continuation. The next implementation commit must list its exact changed paths and be followed by a fresh Actions run; no tests may be described as passing unless that run reports success. `master` remains untouched.
