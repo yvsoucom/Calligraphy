@@ -3586,3 +3586,56 @@ The v1.1 registry also contains supporting material beyond its 32 duplicate stro
 - Cheng & Tsui, Basic Strokes: https://www.cheng-tsui.com/sites/default/files/ic_1_tb_simplified4th_edition.pdf
 
 These URLs are recorded here so that deleting the duplicate registry need not erase its source trail. The qualitative pressure and ink descriptors listed above are also recorded here pending a separate decision on whether they remain Layer-1 research vocabulary or become scoped Layer-2 attribute values.
+
+
+## 2026-12-26 — Approved Kaishu v1.1 registry retirement implemented
+
+The user explicitly approved the four-file implementation scope from the preceding audit. The approved changes have been applied to `research/three-layer-agi` only.
+
+### Implemented changes
+
+1. Deleted `layer2_notation/notation_system/taxonomy/kaishu_stroke_type_registry_v1.1.json`.
+2. Refactored `layer2_notation/notation_system/validation/kaishu_taxonomy.py`:
+   - `STROKE_PATH` now points to canonical `taxonomy/work/stroke_types/kaishu.json`.
+   - Loads the WORK manifest and verifies that it declares `stroke_types/kaishu.json` exactly once and that the declared concept count matches the canonical catalogue.
+   - Validates the canonical CWSR concept structure, WORK domain, Kaishu script, canonical ID namespace, bilingual names/definitions, type kind, broader concept reference, status, evidence source list and symbol glyph.
+   - Uses canonical concept IDs when validating stroke references.
+   - Retains the prior report key `stroke_registry`, component-registry validation and legacy decomposition validation.
+3. Updated `tests/test_kaishu_taxonomy_validation.py` to load the canonical `concepts` array, check duplicate canonical IDs and use `cwsr.work.stroke.type.kaishu.dian` in the stroke-reference test.
+4. Updated the five provisional Japanese candidate crosswalk targets to canonical Kaishu CWSR IDs:
+   - 点 → `cwsr.work.stroke.type.kaishu.dian`
+   - 横画 → `cwsr.work.stroke.type.kaishu.heng`
+   - 縦画 → `cwsr.work.stroke.type.kaishu.shu`
+   - 左払い → `cwsr.work.stroke.type.kaishu.pie`
+   - 右払い → `cwsr.work.stroke.type.kaishu.na`
+   Candidate status and the caution that these are not identity equivalences remain unchanged.
+
+### Preserved resources and provenance
+
+- The v1.0 Kaishu stroke registry and Kaishu component registries were not changed.
+- The canonical 32-entry CWSR Kaishu WORK taxonomy was not changed.
+- The Japanese crosswalks remain explicitly provisional.
+- Brush-method vocabulary, qualitative pressure/ink descriptor lists and the three source URLs were preserved in the preceding audit entry in this dialogue log.
+- Historical research notes were not rewritten.
+- The authoritative Li Bai v1.2.1 source score and CRS fixture were not changed by this implementation.
+- `master` was not modified; no merge was performed.
+
+### Implementation commits
+
+- Validator refactor: `3adbaa21af501a51f12a8f1ed5421907b594e54e`
+- Canonical-ID tests and test correction: `c88455aeef383ea1d235e5ef0671471540b4d33b`, `92c74130df3dbb6a18b99d8d1e7cf97015206671`
+- Japanese provisional crosswalk update: `2d9f592a1aab7cd5e45e93d875b151aeb35791e1`
+- Validator report-key compatibility adjustment: `fd1d04662ff650cba4cffd668a07ea49b98a7339`
+- Registry deletion: `4e59ba5838ed5013708121663d4e7f5480a38084`
+
+### Verification at the time of this log entry
+
+- GitHub confirms the deleted v1.1 path returns 404.
+- The canonical Kaishu taxonomy JSON and updated Japanese registry parse as valid JSON.
+- The validator no longer contains the retired v1.1 path or the old `stroke_types` data key.
+- Updated tests no longer refer to the old v1.1 record shape.
+- GitHub Actions `Calligraphy test suite` was triggered for the deletion commit and was still in progress when this entry was written. Do not claim the test suite has passed until its completed run is checked.
+- The branch comparison against `master` reported 108 commits ahead and 0 behind at this point. This is a branch-level comparison, not a claim that all 108 commits belong to this specific change.
+- No local Python test command or JSON Schema validation was run in this environment; report the final GitHub Actions result separately after it completes.
+
+This entry records the approved implementation and its current verification status. Keep all work on `research/three-layer-agi`; do not merge or modify `master`.
