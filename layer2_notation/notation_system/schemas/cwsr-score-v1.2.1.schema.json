@@ -1118,7 +1118,8 @@
         "event_type",
         "scope",
         "unit_count",
-        "derivation"
+        "derivation",
+        "sequence_index"
       ],
       "properties": {
         "event_id": {
@@ -1180,6 +1181,10 @@
         },
         "provenance_refs": {
           "$ref": "#/$defs/stringArray"
+        },
+        "sequence_index": {
+          "type": "integer",
+          "minimum": 1
         }
       }
     },
