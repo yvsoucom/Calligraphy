@@ -12,6 +12,8 @@ import re
 from copy import deepcopy
 from typing import Any
 
+from layer3_implementation.crs.resolvers import resolve_components, resolve_layout
+
 COMPILER_NAME = "cwsr-v1.2.1-to-crs"
 COMPILER_VERSION = "0.1.0"
 MAPPING_RULESET = "cwsr-v1.2.1-hierarchical-realization-mapping-v1"
@@ -431,5 +433,7 @@ def compile_cwsr_score(
                 "source_pointer": "/work",
             },
             "pages": realization_pages,
+            "resolved_layout": resolve_layout(score),
+            "resolved_components": resolve_components(score),
         },
     }
