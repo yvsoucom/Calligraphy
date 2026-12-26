@@ -3521,3 +3521,60 @@ Layer 1 may hold source literature/poem metadata, text editions, editorial segme
 ### Approval boundary and status
 
 This entry records a read-only inventory, placement recommendation and future review plan. No taxonomy files were moved, edited, renamed or deleted. No schema, compiler, interpreter, score, fixture or test code was changed. No migration or taxonomy promotion is authorized by this discussion. Before implementation, prepare an exact path-by-path proposal and validation plan, and obtain explicit user approval. Keep all work on `research/three-layer-agi`; do not modify `master` or merge.
+
+
+## 2026-12-26 — Kaishu v1.1 stroke registry removal-impact audit
+
+The user requested continuation of the taxonomy cleanup and specifically requested removal of `layer2_notation/notation_system/taxonomy/kaishu_stroke_type_registry_v1.1.json`. This entry records the read-only impact audit and proposed migration boundary. The registry has **not** been deleted and no implementation files have been changed in this step.
+
+### Audited branch and target
+
+- Branch: `research/three-layer-agi`
+- Audited baseline commit: `84a1d5521207e44beed89a53cac00a1339b02b0c`
+- Target file blob: `2c70626aabbde3b601e283d42b1d3dada9e75ac9`
+- Canonical replacement already exists: `layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json`
+- Canonical file contains 32 CWSR WORK concepts. Each preserves the former `KAI.STROKE.*` identifier as `evidence.legacy_catalogue_id`; the canonical concept IDs use the `cwsr.work.stroke.type.kaishu.*` namespace.
+- The old v1.1 catalogue's 32 Chinese stroke names correspond to those 32 canonical entries. The old catalogue is therefore a duplicate authority, not the only source of the stroke inventory.
+
+### Direct dependencies and references found
+
+1. `layer2_notation/notation_system/validation/kaishu_taxonomy.py` directly loads the target through `STROKE_PATH`. Its stroke validator assumes the old v1.1 record shape (`stroke_types`, flat names, glyph, kind, evidence and parent-family fields).
+2. `tests/test_kaishu_taxonomy_validation.py` imports that validator, checks a count of 32, constructs a set of old IDs and uses `KAI.STROKE.DIAN` in a validation case.
+3. `tools/validate_kaishu_taxonomy.py` invokes the validator's `validate_all()`; it is an indirect dependency and must continue to work.
+4. `layer2_notation/notation_system/taxonomy/japanese_stroke_type_registry_v1.0.json` contains five explicitly provisional candidate crosswalks to old Kaishu IDs. The canonical targets, resolved through `evidence.legacy_catalogue_id`, are:
+   - 点: `KAI.STROKE.DIAN` → `cwsr.work.stroke.type.kaishu.dian`
+   - 横画: `KAI.STROKE.HENG` → `cwsr.work.stroke.type.kaishu.heng`
+   - 縦画: `KAI.STROKE.SHU` → `cwsr.work.stroke.type.kaishu.shu`
+   - 左払い: `KAI.STROKE.PIE` → `cwsr.work.stroke.type.kaishu.pie`
+   - 右払い: `KAI.STROKE.NA` → `cwsr.work.stroke.type.kaishu.na`
+   These remain candidate crosswalks, not accepted identity equivalences.
+5. `layer2_notation/notation_system/taxonomy/kaishu_stroke_type_registry_v1.0.json` is a separate earlier catalogue. It also contains old `KAI.STROKE.*` IDs, but is not the current validator's `STROKE_PATH`. It is outside the user's requested deletion and is to remain untouched.
+6. `layer1_intelligence/docs/research_decisions/2026-12-12-kaishu-taxonomy-expansion-v1.1.md` contains a historical path reference to the v1.1 registry. Preserve historical research records; do not rewrite them as though the old catalogue had never existed.
+7. The canonical taxonomy manifest declares `work/stroke_types/kaishu.json`; the old v1.1 registry is not the manifest-declared canonical file.
+
+### Data that must not be silently lost
+
+The v1.1 registry also contains supporting material beyond its 32 duplicate stroke entries:
+
+- Eight brush-method vocabulary entries: 藏锋、露锋、中锋、侧锋、回锋、出锋、提按、转锋. Existing canonical PERFORMANCE concepts provide semantic homes: brush entry method, brush orientation, brush finishing method, pressure intention and brush turn. These are Layer-2 PERFORMANCE semantics, not WORK stroke types.
+- Qualitative pressure values (轻、中、重、提、按) and ink descriptors (浓、淡、润、燥、枯、飞白). These are descriptor lists, not 11 separately identified canonical concepts. Before deletion, document their disposition as attribute/value vocabulary or retained Layer-1 research material; do not promote them blindly to new concepts.
+- The old registry cites SF/Z JD0201002-2010 Appendix A and Unicode CJK Strokes proposal N2647, and also cites Cheng & Tsui Basic Strokes. The latter is already represented in the current source catalogue; the first two strings were not found in `taxonomy/sources.json` during this audit. Preserve their provenance in a Layer-1 research record or source catalogue if the user wants those references retained.
+
+### Proposed implementation scope — pending separate approval
+
+1. Delete only `layer2_notation/notation_system/taxonomy/kaishu_stroke_type_registry_v1.1.json`.
+2. Refactor `layer2_notation/notation_system/validation/kaishu_taxonomy.py` to read the manifest-declared canonical Kaishu CWSR file and validate its current concept shape, while retaining component and legacy-decomposition validation where still applicable.
+3. Update `tests/test_kaishu_taxonomy_validation.py` to use canonical CWSR concept IDs and fields; preserve the 32-entry integrity check without requiring old KAI IDs as active identifiers.
+4. Update the five provisional candidate targets in `layer2_notation/notation_system/taxonomy/japanese_stroke_type_registry_v1.0.json` to the canonical CWSR IDs listed above, retaining their candidate status and explanatory relation text.
+5. Keep `tools/validate_kaishu_taxonomy.py` unchanged unless the refactored validator interface requires a narrowly scoped adjustment.
+6. Keep the v1.0 Kaishu registry, component registry, historical research note, canonical taxonomy, authoritative Li Bai score, CRS fixture, and `master` untouched.
+7. Record the disposition of brush methods, pressure/ink descriptors and source references in the implementation/migration note so the deletion does not erase useful knowledge.
+
+### Risks and validation plan
+
+- Main risk: deleting the old file without refactoring the validator breaks the Kaishu validation command and tests.
+- Main semantic risk: leaving Japanese crosswalks pointed at retired KAI IDs creates dangling candidate references.
+- Main knowledge-loss risk: deleting the old file also removes brush-method examples, qualitative descriptor lists and two source references unless their disposition is recorded.
+- Validate JSON syntax for every changed JSON file; run the canonical taxonomy loader and Kaishu validator; run `tests/test_kaishu_taxonomy_validation.py` and the relevant taxonomy tests; run the full test suite/CI; inspect the final diff and confirm the authoritative Li Bai score and CRS fixture are unchanged.
+- No validation command was run as part of this read-only audit.
+- No deletion, taxonomy edit, schema edit, test edit or score/fixture regeneration is authorized by this audit entry. Obtain explicit approval of the exact implementation scope and validation plan before making those changes. Keep work on `research/three-layer-agi`; do not modify `master` or merge.
