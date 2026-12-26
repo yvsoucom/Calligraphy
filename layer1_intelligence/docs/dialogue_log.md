@@ -2910,3 +2910,31 @@ The user confirmed: “yes, now do it, and save this discussion,” referring to
 The user has authorized continuation of the previously approved nine-file Layer-3 scope and the necessary Composer default implementation/tests. Composer work is limited to the general Composer and its general regression tests plus a versioned neutral-default definition if required. No Layer-2 schema, Layer-2 source score, unrelated knowledge records, or `master` changes are authorized.
 
 This entry records the fresh audit and the implementation contract. It does **not** claim that the Composer defaults, CRS schema/compiler/adapter, or Li Bai fixture have been changed or regenerated. A new implementation commit and its own Actions run are required before reporting implementation validation as complete.
+
+
+## 2026-12-26 — Li Bai Layer-2 source score regeneration decision
+
+**Record type:** User clarification and workflow decision  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`
+
+### User question
+
+The user asked whether the Li Bai source score should be regenerated and requested that this discussion be saved.
+
+### Decision and clarification
+
+The Li Bai CWSR v1.2.1 source score is the authoritative Layer-2 input to CRS compilation. It must not be silently overwritten or regenerated merely because Layer-3 CRS schemas, compiler, knowledge adapter, or realization profiles change.
+
+The workflow is:
+
+1. Preserve the current Li Bai CWSR source score as the baseline and record its exact path, revision/hash and validation result.
+2. If the general Composer's neutral RHYTHM/PERFORMANCE default contract is implemented or changed, regenerate a candidate Layer-2 score from the same human-authored request and Composer version. The candidate must be validated against the unchanged CWSR v1.2.1 schema and semantic validator.
+3. Compare the candidate against the authoritative source score. Explain all differences, including default profile/version/origin metadata and any changed notation content. Do not accept unexplained or invented events, timings, choreography, pressure, speed, angle, or other physical measurements.
+4. Keep the existing authoritative source score intact until the user has reviewed and approved any proposed replacement. If no Layer-2 semantics or Composer output needs to change, retain the existing source score and proceed directly to CRS regeneration.
+5. Compile the selected, validated CWSR source into the regenerated CRS fixture. Validate CRS Core and Calligraphy Realization Profile, provenance, typed taxonomy references, graph consistency, determinism and unresolved-detail safeguards.
+6. Record both input and output hashes/revisions so the CRS result is reproducible and traceable to the exact Layer-2 source.
+
+### Scope boundary
+
+This decision does not authorize modifying the CWSR v1.2.1 schema, silently replacing the existing Li Bai source score, or changing `master`. Work remains on `research/three-layer-agi`. Any proposed source-score replacement requires a separate exact diff and explicit user approval after validation.
