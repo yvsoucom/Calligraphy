@@ -605,6 +605,52 @@
         "review_required": true
       },
       "relations": []
+    },
+    {
+      "id": "cwsr.work.character.size_mode",
+      "domain": "WORK",
+      "family": "character",
+      "name": {
+        "zh": "字径模式",
+        "en": "Character size mode"
+      },
+      "definition": {
+        "zh": "Declared character-frame sizing mode, distinct from ink footprint and stroke width.",
+        "en": "Character size mode"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR v1.2.1 layout and component schema extension",
+        "review_required": true,
+        "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component_position",
+      "domain": "WORK",
+      "family": "character",
+      "name": {
+        "zh": "部件位置",
+        "en": "Component position"
+      },
+      "definition": {
+        "zh": "Evidence-scoped relative placement of a character component.",
+        "en": "Component position"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR v1.2.1 layout and component schema extension",
+        "review_required": true,
+        "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
+      },
+      "relations": []
     }
   ]
 }
