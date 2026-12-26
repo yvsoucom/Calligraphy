@@ -1,0 +1,318 @@
+{
+  "execution_run_id": "crs-run-856795e2d4a259a6ac31",
+  "status": "partial",
+  "source_score": {
+    "score_id": "cwsr-libai-jingyesi-kaishu-v1-2-1",
+    "score_version": "1.2.1-draft",
+    "schema_version": "1.2.1",
+    "sha256": "ad085185b287b5b2e53052027780e0aff9076af900745a60890688ebc1fc8e37"
+  },
+  "crs_instance": {
+    "instance_id": "crs-cwsr-libai-jingyesi-kaishu-v1-2-1-ad085185b287",
+    "schema_version": "0.3.0",
+    "sha256": "6d7d20a8566fdb2cc2d3c84246c56283fafd06cc7593b7d8fe7738d4ff05d067"
+  },
+  "simulation_profile": {
+    "simulator": "CRSCalligraphySimulator",
+    "version": "0.1.0",
+    "profile": {
+      "profile_id": "crs.baseline.heuristic.calligraphy.v1",
+      "origin": "implementation_selected",
+      "stroke_width_cell_px": 6.0,
+      "pressure_curve": {
+        "start": 0.9,
+        "peak": 1.2,
+        "end": 0.7
+      },
+      "wetness": 0.82,
+      "feibai": 0.04,
+      "gesture": "press-lift",
+      "motion": "controlled",
+      "emphasis": "central",
+      "samples_per_segment": 16
+    },
+    "canvas": {
+      "cell_size": 160,
+      "margin_x": 110,
+      "margin_top": 150,
+      "line_gap": 70,
+      "character_gap": 34,
+      "width": 1120,
+      "height": 1120,
+      "source_canvas_size": 1024.0
+    },
+    "geometry_policy": "simulate only source-linked median_points; never synthesize missing glyph geometry"
+  },
+  "summary": {
+    "character_count": 20,
+    "characters_with_source_geometry": 3,
+    "strokes_in_crs": 153,
+    "simulated_strokes": 42,
+    "unresolved_strokes": 111
+  },
+  "epistemic_limits": [
+    "The source median points are dataset-derived geometric guides, not observed historical brush trajectories.",
+    "Brush width, pressure curve, wetness, dry-brush effect and motion profile are implementation-selected baseline parameters, not claims from CWSR or historical evidence.",
+    "Characters without source median geometry are shown only as faint typographic placeholders and are not simulated calligraphy.",
+    "This output is a partial digital realization, not a reconstruction of Li Bai's handwriting or a historical calligrapher's performance."
+  ],
+  "characters": [
+    {
+      "glyph": "床",
+      "character_ref": "src-line-1-char-1",
+      "source_stroke_count": 7,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 7,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "前",
+      "character_ref": "src-line-1-char-2",
+      "source_stroke_count": 9,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 9,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "明",
+      "character_ref": "src-line-1-char-3",
+      "source_stroke_count": 8,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 8,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "月",
+      "character_ref": "src-line-1-char-4",
+      "source_stroke_count": 4,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 4,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "光",
+      "character_ref": "src-line-1-char-5",
+      "source_stroke_count": 6,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 6,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "疑",
+      "character_ref": "src-line-2-char-1",
+      "source_stroke_count": 14,
+      "simulated_stroke_count": 14,
+      "unresolved_stroke_count": 0,
+      "status": "simulated_from_source_geometry"
+    },
+    {
+      "glyph": "是",
+      "character_ref": "src-line-2-char-2",
+      "source_stroke_count": 9,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 9,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "地",
+      "character_ref": "src-line-2-char-3",
+      "source_stroke_count": 6,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 6,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "上",
+      "character_ref": "src-line-2-char-4",
+      "source_stroke_count": 3,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 3,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "霜",
+      "character_ref": "src-line-2-char-5",
+      "source_stroke_count": 17,
+      "simulated_stroke_count": 17,
+      "unresolved_stroke_count": 0,
+      "status": "simulated_from_source_geometry"
+    },
+    {
+      "glyph": "举",
+      "character_ref": "src-line-3-char-1",
+      "source_stroke_count": 9,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 9,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "头",
+      "character_ref": "src-line-3-char-2",
+      "source_stroke_count": 5,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 5,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "望",
+      "character_ref": "src-line-3-char-3",
+      "source_stroke_count": 11,
+      "simulated_stroke_count": 11,
+      "unresolved_stroke_count": 0,
+      "status": "simulated_from_source_geometry"
+    },
+    {
+      "glyph": "明",
+      "character_ref": "src-line-3-char-4",
+      "source_stroke_count": 8,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 8,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "月",
+      "character_ref": "src-line-3-char-5",
+      "source_stroke_count": 4,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 4,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "低",
+      "character_ref": "src-line-4-char-1",
+      "source_stroke_count": 7,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 7,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "头",
+      "character_ref": "src-line-4-char-2",
+      "source_stroke_count": 5,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 5,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "思",
+      "character_ref": "src-line-4-char-3",
+      "source_stroke_count": 9,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 9,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "故",
+      "character_ref": "src-line-4-char-4",
+      "source_stroke_count": 9,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 9,
+      "status": "unresolved_no_source_geometry"
+    },
+    {
+      "glyph": "乡",
+      "character_ref": "src-line-4-char-5",
+      "source_stroke_count": 3,
+      "simulated_stroke_count": 0,
+      "unresolved_stroke_count": 3,
+      "status": "unresolved_no_source_geometry"
+    }
+  ],
+  "unresolved_characters": [
+    {
+      "glyph": "床",
+      "source_node_ref": "src-line-1-char-1",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "前",
+      "source_node_ref": "src-line-1-char-2",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "明",
+      "source_node_ref": "src-line-1-char-3",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "月",
+      "source_node_ref": "src-line-1-char-4",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "光",
+      "source_node_ref": "src-line-1-char-5",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "是",
+      "source_node_ref": "src-line-2-char-2",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "地",
+      "source_node_ref": "src-line-2-char-3",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "上",
+      "source_node_ref": "src-line-2-char-4",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "举",
+      "source_node_ref": "src-line-3-char-1",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "头",
+      "source_node_ref": "src-line-3-char-2",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "明",
+      "source_node_ref": "src-line-3-char-4",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "月",
+      "source_node_ref": "src-line-3-char-5",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "低",
+      "source_node_ref": "src-line-4-char-1",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "头",
+      "source_node_ref": "src-line-4-char-2",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "思",
+      "source_node_ref": "src-line-4-char-3",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "故",
+      "source_node_ref": "src-line-4-char-4",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    },
+    {
+      "glyph": "乡",
+      "source_node_ref": "src-line-4-char-5",
+      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+    }
+  ],
+  "artifacts": {
+    "svg": {
+      "path": "artifacts/calligraphy/libai_jingyesi/libai_jingyesi_crs_simulation.svg",
+      "sha256": "f056bfe073556d999dd5fde9ebe6c8c3d36cffa7cf4a6b6f2f707e867974ed75"
+    },
+    "png": {
+      "path": "artifacts/calligraphy/libai_jingyesi/libai_jingyesi_crs_simulation.png",
+      "sha256": "6a07de330283388b53acad189bd3ef01d9547cca3d9ac80f7ec77f0dbb618a1a"
+    }
+  }
+}
