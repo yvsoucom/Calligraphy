@@ -2868,3 +2868,45 @@ The user selected a **neutral Composer RHYTHM/PERFORMANCE default** for omitted 
 ### Repository safety
 
 All work remains on `research/three-layer-agi`. `master` and the existing Layer-2 Li Bai source score remain untouched. This entry records the user's architecture decision; it does not claim implementation or validation is complete.
+
+
+## 2026-12-26 — Implementation continuation audit and execution gate
+
+**Record type:** User-authorized implementation continuation; repository-state and source-contract audit  
+**Repository:** `yvsoucom/Calligraphy`  
+**Working branch:** `research/three-layer-agi`
+
+### User instruction
+
+The user confirmed: “yes, now do it, and save this discussion,” referring to implementation of the neutral, implementation-independent Composer RHYTHM/PERFORMANCE defaults and the Layer-3 CRS schema/compiler/knowledge-adapter work, followed by deterministic Li Bai CRS regeneration.
+
+### Repository state rechecked
+
+- GitHub compare reports `research/three-layer-agi` is 82 commits ahead of `master` and 0 behind.
+- The merge base is `76a2e6903aeb2ac9edb8d440dc6e74e85aa55121`; the research branch therefore contains work committed after the prior December 24 merge to `master`.
+- This continuation writes only to `research/three-layer-agi`; it does not update or merge `master`.
+- GitHub Actions run #1957 (run ID `51892711018`) for commit `fbd34904609a17a3ea448bf2358b8833bb0cafa6` completed successfully. This is the validation result for that commit only, not for the implementation requested here.
+
+### Source audit findings
+
+1. The active Composer still has `AuthoringRequest.rhythm` and `.performance` defaulting to `None`. `compose_score()` emits the top-level CWSR sections only when those values are non-null. `_apply_scenario_profile()` only records a scenario label. The coverage report explicitly says no RHYTHM/PERFORMANCE profile is inferred. Thus no concrete neutral profile is currently materialized.
+2. CWSR v1.2.1 permits neutral RHYTHM objects with optional annotations/relations/notes and PERFORMANCE objects with optional events/notes. An empty event/annotation list or an explanatory neutral note can represent absence of authored events without inventing timing, choreography, or physical values. The effective profile reference/version and origin still need an explicit, schema-valid provenance location.
+3. The CRS Core `source_score.taxonomy_versions` currently permits only string values, but the CWSR source uses a nested object containing `taxonomy_manifest_version` and a `domains` map. The current compiler copies this nested object unchanged, so the CRS schema contract must be corrected rather than flattening or discarding source version information.
+4. The compiler currently appends `stroke_type_concept_id` to `provenance.source_refs`. This conflates a taxonomy concept identifier with evidence-source references and must be corrected using a typed taxonomy reference.
+5. The active compiler currently emits an empty dependency-edge list and does not fully preserve all scope-level WORK/RHYTHM/PERFORMANCE context in its CRS representation. Only explicit source relations may become dependencies; no physical or temporal constraints may be inferred.
+6. The Layer-2 score schema and source score remain read-only for this task. The Li Bai CRS fixture must be regenerated from the unchanged source only after the CRS schema/compiler/adapter contract is implemented.
+
+### Implementation contract reaffirmed
+
+- Composer applies a versioned, neutral RHYTHM/PERFORMANCE baseline only when author input is omitted. Explicit author content wins. An explicit disable, where supported by the request interface, must remain distinct from omission.
+- Neutral defaults carry profile ID, version, origin and provenance; they do not imply forced inactivity, a ceremony, a phase sequence, tempo, pauses, or any physical measurements.
+- Layer 3 owns implementation-specific performer, engine, renderer, simulator, geometry and material choices. Such values must be typed as implementation realization/derived values, not rewritten as Layer-2 authored facts.
+- The compiler preserves source hierarchy, scope-level notation context, taxonomy references, source pointers, and explicit relations; generated realization values retain implementation identity/version, derivation, provenance and uncertainty.
+- Unresolved geometry and unsupported physical/temporal detail remain unresolved.
+- Required validation includes CWSR schema and semantic validation; CRS Core and Calligraphy Profile Draft 2020-12 validation; reference and dependency-graph integrity; typed taxonomy/evidence provenance; deterministic regeneration; and fixture parity.
+
+### Scope and status
+
+The user has authorized continuation of the previously approved nine-file Layer-3 scope and the necessary Composer default implementation/tests. Composer work is limited to the general Composer and its general regression tests plus a versioned neutral-default definition if required. No Layer-2 schema, Layer-2 source score, unrelated knowledge records, or `master` changes are authorized.
+
+This entry records the fresh audit and the implementation contract. It does **not** claim that the Composer defaults, CRS schema/compiler/adapter, or Li Bai fixture have been changed or regenerated. A new implementation commit and its own Actions run are required before reporting implementation validation as complete.
