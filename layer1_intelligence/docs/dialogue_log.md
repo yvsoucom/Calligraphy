@@ -2938,3 +2938,42 @@ The workflow is:
 ### Scope boundary
 
 This decision does not authorize modifying the CWSR v1.2.1 schema, silently replacing the existing Li Bai source score, or changing `master`. Work remains on `research/three-layer-agi`. Any proposed source-score replacement requires a separate exact diff and explicit user approval after validation.
+
+
+## 2026-12-26 — Neutral Composer defaults and Li Bai candidate regeneration
+
+**Record type:** User authorization and implementation decision  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`
+
+### User instruction
+
+The user approved continuing with a separate Li Bai candidate generated after updating the general Composer to expand omitted RHYTHM and PERFORMANCE fields into neutral defaults, and asked to save this discussion.
+
+### Decision
+
+- Update the generic `general_cwsr_composer.py`; do not add poem-specific behavior.
+- Apply a versioned, implementation-independent profile only when the corresponding whole-work request field is omitted (`None`). Preserve an explicitly supplied object, including an explicitly empty object.
+- Keep the defaults empty: no inferred rhythm annotations/relations, performance events, timing, tempo, pauses, choreography, performer, brush, pressure, speed, angle, geometry, material, or other Layer-3 execution values.
+- Store profile ID, version, per-section origin, and provenance in extensible WORK information attributes and score provenance. The CWSR v1.2.1 schema remains unchanged.
+- The default is a neutral authoring baseline, not a prescription of inactivity, silence, ceremony, or a fixed phase sequence. It applies at whole-work scope only; it does not overwrite child-scope omissions or stroke-level data.
+- Preserve the existing Li Bai source score as the authoritative baseline. Generate a separate candidate from the exact archived human-authored request and the updated Composer; validate with the unchanged CWSR schema and semantic validator; compare every difference; do not replace the source score without separate explicit approval.
+
+### Authorized implementation paths
+
+1. `layer1_intelligence/notation_authoring/general_cwsr_composer.py`
+2. `layer1_intelligence/notation_authoring/tests/test_general_cwsr_composer.py`
+3. `layer1_intelligence/notation_authoring/profiles/cwsr_neutral_rhythm_performance_v1.0.0.json` (new versioned profile)
+4. `layer1_intelligence/docs/dialogue_log.md`
+
+No CWSR schema, authoritative Li Bai source score, or `master` changes are authorized.
+
+### Candidate input and baseline
+
+- Human-authored request: `layer1_intelligence/notation_authoring/legacy/examples/requests/libai_jingyesi_kaishu_v1_2_1.json`
+- Authoritative baseline: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`
+- The request prohibits synthetic stroke plans and unsupported brush/performance inference. The candidate must use the same request and current reviewed Layer-1 knowledge; unresolved required stroke sequences must remain a hard failure.
+
+### Status at this entry
+
+The Composer implementation and regression tests are being updated on the research branch. The candidate score must not be represented as regenerated or validated until the updated Composer has actually run successfully and both CWSR validators have passed. The original source score remains untouched pending candidate review.
