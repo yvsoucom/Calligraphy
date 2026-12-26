@@ -3731,3 +3731,38 @@ The existing CRS fixture at `layer3_implementation/crs/fixtures/libai_jingyesi_k
 ### Status at this entry
 
 This entry records the user's repository-level instruction and the audit findings. It does not claim that a regenerated Layer-2 candidate or updated CRS compiler/fixture has yet been produced. At the time of this entry, no source, schema, compiler, validator, or CRS fixture files have been changed as part of this request. The only intended immediate repository change is this discussion-log entry. The Layer-2 source-selection discrepancy must be resolved before compilation; no stale CRS fixture is to be presented as the result of the requested updated compiler.
+
+## 2026-12-27 — Layer-2 default RHYTHM units and PERFORMANCE preparation
+
+The user clarified that the agreed defaults belong in the Layer-2 CWSR score itself. RHYTHM and PERFORMANCE are not merely compiler-added whole-work metadata.
+
+### RHYTHM — proposed default unit model
+
+Use a neutral, relative unit system:
+
+- One simple stroke is one rhythm unit.
+- A compound stroke occupies as many rhythm units as the number of simple-stroke units in its explicitly represented combination.
+- The gap between adjacent characters is one rhythm unit.
+- The gap between adjacent lines is two rhythm units.
+- The gap between adjacent pages is four rhythm units.
+
+These are notation-level relative units, not seconds, measured durations, brush-speed values, or claims about historical performance. Compound-stroke unit counts must follow the score's explicit simple-stroke composition; the compiler must not invent a decomposition. The model should distinguish a stroke's internal units from inter-character, inter-line, and inter-page gap events, preserving their scope and order.
+
+Open modeling detail for implementation: confirm how a compound stroke is represented when its simple-stroke composition is not explicitly available. It must remain unresolved rather than receive a guessed unit count.
+
+### PERFORMANCE — proposed neutral preparation defaults
+
+The user began defining the default performance context as preparation of the paper/sheet and brush, and asked what else should be included. The following is a proposed checklist for review, not yet an approved mandatory sequence:
+
+1. Prepare the paper or other writing surface.
+2. Prepare the brush.
+3. Prepare the ink (including inkstone and water where applicable).
+4. Arrange the writing surface and working space.
+5. Make the score/reference available and review the intended work.
+6. Confirm that the materials and workspace are ready before beginning.
+
+Do not encode unsupported ceremonial steps, fixed durations, named techniques, performer identity, or a specific historical practice as universal defaults. Material and preparation details should be optional or configurable where they vary by medium, tradition, or scenario. The exact list, granularity, and ordering remain open for user confirmation.
+
+### Scope and status
+
+This entry records the user's clarified Layer-2 semantics and a proposed completion of the PERFORMANCE preparation checklist. It does not authorize changing the authoritative CWSR schema, source score, Composer, compiler, or CRS artifacts by itself. Implementation must preserve the distinction between agreed RHYTHM unit rules and still-provisional PERFORMANCE checklist details. No score or code changes are claimed in this entry.
