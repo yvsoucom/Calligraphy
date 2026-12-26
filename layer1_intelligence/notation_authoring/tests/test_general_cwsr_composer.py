@@ -142,6 +142,27 @@ class GeneralComposerTests(unittest.TestCase):
             for item in score["provenance"]
         ))
 
+
+    def test_neutral_defaults_apply_per_section_without_overwriting_explicit_input(self):
+        rhythm = {"notes": "Explicit rhythm context only."}
+        request = AuthoringRequest(
+            text="甲乙",
+            rhythm=rhythm,
+            performance=None,
+            stroke_plans=synthetic_stroke_plans("甲乙"),
+        )
+        score, report = compose_score(
+            request,
+            knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+        )
+        self.assertEqual(score["rhythm"], rhythm)
+        self.assertEqual(score["performance"], {})
+        origins = score["work"]["information"]["attributes"]["rhythm_performance_authoring"]
+        self.assertEqual(origins["rhythm"], {"origin": "explicit"})
+        self.assertEqual(origins["performance"]["origin"], "composer_default")
+        self.assertEqual(report["request_normalization"]["rhythm"], "explicit")
+        self.assertEqual(report["request_normalization"]["performance"], "composer_default")
+
     def test_retrieval_reports_review_candidates_without_importing_strokes(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
