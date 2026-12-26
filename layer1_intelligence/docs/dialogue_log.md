@@ -3681,3 +3681,53 @@ Commit: `f58cc5517fccd9b18d200a38131f1382398e8647`.
 The user's approval covers this single additional integration file only. No tests, score fixtures, other consumers, taxonomy data, or unrelated files were changed as part of this correction. The dialogue log is updated separately to preserve the approval and implementation record. GitHub Actions verification for the resolver commit is pending; do not claim the full suite is green until the completed run is inspected.
 
 All work remains on `research/three-layer-agi`; `master` remains untouched and no merge was performed.
+
+
+## 2026-12-27 — Regenerated Li Bai Layer-2 score to CRS compilation request
+
+**Record type:** User workflow instruction, repository audit, and execution boundary  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Branch HEAD at audit:** `c7a90ebe300e3c4c57638fc19b6fbc8edae342d6`
+
+### User instruction
+
+The user directed that work remain on the research branch, use the regenerated Li Bai poem CWSR score instance in Layer 2 as input, update/use the CWSR-to-CRS compiler to generate the corresponding CRS score instance, save this discussion in the repository, and submit the work to GitHub.
+
+The user clarified that “save this discussion” means recording it in the repository, not merely retaining it in ChatGPT memory.
+
+### Current repository audit
+
+The latest audited branch tree contains the following Li Bai Layer-2 instance:
+
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`
+- Git blob at the audited HEAD: `9549f6f5ef5e07c74e26b440328033cba853f11a`
+- Score version: `1.2.1-draft`
+- Structure: one page, four lines, twenty characters, and 153 strokes.
+
+The audit did not find a separate regenerated candidate file in the Layer-2 instances directory. The existing file does not carry the agreed whole-work neutral RHYTHM/PERFORMANCE profile metadata. The general Composer and the versioned neutral profile are present in Layer 1, but their presence alone does not prove that this Layer-2 score was regenerated from them.
+
+The existing CRS fixture at `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json` identifies an older fixture-adapter compiler and is not evidence of generation by the current `cwsr_v1_2_1` compiler.
+
+### Compiler audit findings to resolve before CRS regeneration
+
+1. Preserve the nested source taxonomy manifest/version structure; the current CRS Core schema's string-only taxonomy-version map does not represent the nested CWSR structure.
+2. Keep typed Layer-2 taxonomy concept references separate from evidence/source references.
+3. Preserve WORK, RHYTHM, and PERFORMANCE source context and source pointers across supported hierarchy scopes.
+4. Preserve explicit source relations and create dependency edges only from supported explicit relations; do not infer edges from hierarchy order or assumed execution sequences.
+5. Make unselected performer/material and other implementation-specific profile choices optional in the general realization contract.
+6. Validate typed references, source pointers, graph endpoints/relations/duplicates/acyclicity, and provenance.
+7. Regenerate the Li Bai CRS fixture with the corrected current compiler, then validate determinism and confirm that the Layer-2 input remains unchanged.
+
+### Execution order and safeguards
+
+1. Identify or regenerate the intended Li Bai Layer-2 candidate using the generic Composer and the recorded human-authored request, if that is the intended source. Validate it with the unchanged CWSR v1.2.1 schema and semantic validator. Do not overwrite the existing authoritative Layer-2 score without a separate review and explicit approval.
+2. Complete the CRS schema/compiler/validator corrections and focused tests on `research/three-layer-agi`.
+3. Compile the selected, validated Layer-2 source into the CRS score instance.
+4. Validate CRS Core and Calligraphy Realization Profile, typed taxonomy/evidence separation, all preserved source context and pointers, graph integrity, deterministic regeneration, and unresolved-detail safeguards.
+5. Record the exact Layer-2 input revision/hash, compiler revision/configuration, CRS output hash, validation results, and affected paths.
+6. Submit the reviewed changes to GitHub on `research/three-layer-agi`. Do not merge or modify `master`.
+
+### Status at this entry
+
+This entry records the user's repository-level instruction and the audit findings. It does not claim that a regenerated Layer-2 candidate or updated CRS compiler/fixture has yet been produced. At the time of this entry, no source, schema, compiler, validator, or CRS fixture files have been changed as part of this request. The only intended immediate repository change is this discussion-log entry. The Layer-2 source-selection discrepancy must be resolved before compilation; no stale CRS fixture is to be presented as the result of the requested updated compiler.
