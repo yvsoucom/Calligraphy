@@ -3,7 +3,7 @@
 The handlers share a source-geometry-only primitive. They do not encode inferred
 brush mechanics; the taxonomy's proposed status is not changed by dispatch.
 """
-from ..geometry import source_median_points
+from .geometry import source_median_points
 
 def _geometry_only(node,context):
     return source_median_points(node,context.cell_size,context.source_canvas_size)
