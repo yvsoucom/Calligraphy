@@ -4336,3 +4336,36 @@ The current Li Bai fixture has 20 characters and 153 realization stroke entries.
 ### Change boundary
 
 This entry records the requested architecture and the design requirements only. No simulator source files were changed in response to this architecture request. The existing prototype and previously generated artifacts remain as they were. Implementation should proceed as a separately reviewed refactor on `research/three-layer-agi`, keeping `master` and the authoritative Layer-2 score unchanged.
+
+
+## 2026-12-27 — Request for full hierarchical CRS simulator update
+
+**Record type:** User request; implementation scope pending review/approval  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`
+
+The user asked whether the simulator should be fully updated and requested that this discussion be saved. The intended update is the complete modular refactor described in the preceding architecture record, not a cosmetic split of the existing monolithic function.
+
+### Initial audit findings
+
+- The current implementation remains concentrated in `layer3_implementation/crs/realization/calligraphy_simulator.py` (390 lines). It currently combines CRS validation, source-node indexing, realization traversal, page/line/character placement, stroke simulation, SVG assembly, PNG conversion and report generation.
+- The current public API is `simulate_crs_instance(crs_instance: dict, output_dir, ...)`; it accepts a parsed object, while the CLI separately loads a JSON file.
+- The active Kaishu WORK stroke-type taxonomy is `layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json`, with 32 concept records. Each record has a canonical concept ID and type metadata. The actual 32 concept IDs—not illustrative family names—must drive the explicit dispatch registry. All records currently carry proposed/review-pending status, which must remain visible as taxonomy metadata and must not be silently promoted to approved semantics.
+- Existing tests currently cover the Li Bai end-to-end fixture (20 characters, 153 stroke entries, 42 source-geometry strokes simulated, 111 unresolved) and rejection of invalid input. They do not yet cover each hierarchy module or each taxonomy-specific function independently.
+- The existing GitHub Actions workflow invokes the monolithic simulator and generates SVG/PNG/report artifacts.
+
+### Intended full-update scope
+
+Refactor the realization package into a public simulator/input layer, immutable run context, work/page/line/character/stroke hierarchy modules, explicit taxonomy-ID-to-function registry, dedicated functions for every active taxonomy-defined stroke type, geometry and coordinate-transform utilities, a physics adapter, separate SVG/PNG renderers, and hierarchical reporting.
+
+The canonical input is a complete CRS score instance. Support both an in-memory object and a JSON path through a clearly documented API. Execution must follow the CRS realization hierarchy; source references must resolve against the source hierarchy and realization tasks. WORK/RHYTHM/PERFORMANCE context must be propagated with explicit inheritance/override semantics. Score-authored values and implementation-selected settings must remain distinct.
+
+Preserve all existing epistemic and integrity constraints: source-linked geometry only; no guessed paths or silent stroke-type fallback; explicit unresolved/unsupported results with provenance; no mutation of the CRS input; no edits to the authoritative Layer-2 CWSR source; no merge and no changes to `master`. Retain existing simulation outputs and verify the Li Bai coverage baseline unless a separately reviewed change is proposed.
+
+### Required validation
+
+Add tests for object/path inputs; schema, source-reference and task resolution; traversal and composition at work/page/line/character/stroke levels; every taxonomy-specific function and registry entry; unknown types; missing geometry; WORK/RHYTHM/PERFORMANCE propagation; transforms; immutable input; deterministic reports and hashes; independent SVG/PNG rendering; and the Li Bai coverage baseline. Run focused CRS tests and the complete repository test suite, then verify the branch diff and generated artifacts.
+
+### Change-control status
+
+This log entry records the request and initial audit only. No simulator source, test, workflow or artifact files were changed by this request. Before implementing the refactor, present the exact affected-file plan, risks and validation commands/results for user approval. Keep all work on `research/three-layer-agi`; do not merge or update `master`.
