@@ -280,3 +280,14 @@ CWSR v1.2.1 now requires a determinate, non-empty, ordered `stroke_plan` on ever
 The composer accepts human-authored plans keyed by character occurrence ID or glyph, and `apply_human_stroke_plan` supports occurrence-specific edits. Human-authored/edited variants record author, calligrapher when known, revision and rationale. `save_score_instance` validates the schema and semantic contract before writing the JSON instance. Source-derived primary-feature sequences count as determinate at that declared granularity; unresolved subordinate subtype detail remains disclosed rather than silently fabricated.
 
 The default detailed PDF view is now a stroke-row table. Each stroke is one row; Structure/WORK, RHYTHM and PERFORMANCE are separate columns. Work/page/line/character annotations remain scope-labelled context across the multiple stroke rows belonging to their descendants. This replaces the former one-character-per-row primary layout.
+
+
+## 7. Typed layout and character-size presentation
+
+CWSR v1.2.1 may carry optional typed `layout` data at work, page, line, character and stroke scopes. A node-level `origin` distinguishes `explicit`, `composer_default`, `inherited` and `layer3_resolved` values. A default is a rendering/authoring convention, not evidence of a historical witness.
+
+Character `size` data describes the character frame and relative scale. It must not be conflated with the visible ink footprint or stroke width. The renderer applies `relative_scale` to glyph presentation with bounded scaling; missing or invalid values fall back to the neutral display size.
+
+The Composer's traditional-calligraphy profile is configurable. Explicit author values take precedence over inherited values and profile defaults. For source transcriptions, editorial line breaks must not be presented as the source object's physical line or column layout.
+
+Optional character `components` are displayed only when authored or sourced for the exact glyph. Candidate component registries are vocabularies, not decomposition evidence.
