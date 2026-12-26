@@ -1,5 +1,5 @@
 {
-  "execution_run_id": "crs-run-856795e2d4a259a6ac31",
+  "execution_run_id": "crs-run-16d5bb890f28c35c105d",
   "status": "partial",
   "source_score": {
     "score_id": "cwsr-libai-jingyesi-kaishu-v1-2-1",
@@ -13,8 +13,8 @@
     "sha256": "6d7d20a8566fdb2cc2d3c84246c56283fafd06cc7593b7d8fe7738d4ff05d067"
   },
   "simulation_profile": {
-    "simulator": "CRSCalligraphySimulator",
-    "version": "0.1.0",
+    "simulator": "HierarchicalCRSSimulator",
+    "version": "0.2.0",
     "profile": {
       "profile_id": "crs.baseline.heuristic.calligraphy.v1",
       "origin": "implementation_selected",
@@ -31,17 +31,7 @@
       "emphasis": "central",
       "samples_per_segment": 16
     },
-    "canvas": {
-      "cell_size": 160,
-      "margin_x": 110,
-      "margin_top": 150,
-      "line_gap": 70,
-      "character_gap": 34,
-      "width": 1120,
-      "height": 1120,
-      "source_canvas_size": 1024.0
-    },
-    "geometry_policy": "simulate only source-linked median_points; never synthesize missing glyph geometry"
+    "geometry_policy": "explicit WORK taxonomy dispatch; source median_points only; no synthesized geometry"
   },
   "summary": {
     "character_count": 20,
@@ -51,10 +41,10 @@
     "unresolved_strokes": 111
   },
   "epistemic_limits": [
-    "The source median points are dataset-derived geometric guides, not observed historical brush trajectories.",
-    "Brush width, pressure curve, wetness, dry-brush effect and motion profile are implementation-selected baseline parameters, not claims from CWSR or historical evidence.",
-    "Characters without source median geometry are shown only as faint typographic placeholders and are not simulated calligraphy.",
-    "This output is a partial digital realization, not a reconstruction of Li Bai's handwriting or a historical calligrapher's performance."
+    "Source median points are dataset-derived guides, not observed historical brush trajectories.",
+    "Brush width, pressure, wetness, dry-brush and motion are implementation-selected, not score-authored or historical evidence.",
+    "Missing geometry and unsupported taxonomy IDs remain unresolved; placeholders are not simulated calligraphy.",
+    "This is a partial digital realization, not a reconstruction of Li Bai's handwriting or a historical performance."
   ],
   "characters": [
     {
@@ -222,97 +212,94 @@
     {
       "glyph": "床",
       "source_node_ref": "src-line-1-char-1",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "前",
       "source_node_ref": "src-line-1-char-2",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "明",
       "source_node_ref": "src-line-1-char-3",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "月",
       "source_node_ref": "src-line-1-char-4",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "光",
       "source_node_ref": "src-line-1-char-5",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "是",
       "source_node_ref": "src-line-2-char-2",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "地",
       "source_node_ref": "src-line-2-char-3",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "上",
       "source_node_ref": "src-line-2-char-4",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "举",
       "source_node_ref": "src-line-3-char-1",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "头",
       "source_node_ref": "src-line-3-char-2",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "明",
       "source_node_ref": "src-line-3-char-4",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "月",
       "source_node_ref": "src-line-3-char-5",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "低",
       "source_node_ref": "src-line-4-char-1",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "头",
       "source_node_ref": "src-line-4-char-2",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "思",
       "source_node_ref": "src-line-4-char-3",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "故",
       "source_node_ref": "src-line-4-char-4",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     },
     {
       "glyph": "乡",
       "source_node_ref": "src-line-4-char-5",
-      "reason": "No source median_points geometry is present in the CRS source hierarchy."
+      "reason": "One or more strokes lack source geometry or supported taxonomy dispatch."
     }
   ],
   "artifacts": {
     "svg": {
       "path": "artifacts/calligraphy/libai_jingyesi/libai_jingyesi_crs_simulation.svg",
-      "sha256": "f056bfe073556d999dd5fde9ebe6c8c3d36cffa7cf4a6b6f2f707e867974ed75"
+      "sha256": "c836571e81e449b3f15b7b98391b42aa0afa0ffd8bfc427e5213f24b7b8d1817"
     },
-    "png": {
-      "path": "artifacts/calligraphy/libai_jingyesi/libai_jingyesi_crs_simulation.png",
-      "sha256": "6a07de330283388b53acad189bd3ef01d9547cca3d9ac80f7ec77f0dbb618a1a"
-    }
+    "png": null
   }
 }
