@@ -2752,3 +2752,22 @@ Review the Layer-3 compiler and filling implementation, inspect both Layer-2 and
 This is an implementation audit and proposed correction plan, not a claim that the CRS schemas currently validate the compiled fixture or that the Li Bai CRS instance has been regenerated. No compiler, schema, resolver, fixture, Layer-2 score, knowledge file, renderer or simulator was changed in this review. Only this dialogue-log entry is being added to preserve the discussion.
 
 Before implementation/regeneration, present the exact affected-file list and intended schema/compiler changes for review. Keep all work on `research/three-layer-agi`; do not modify or merge `master`. Preserve CWSR v1.2.1 and CRS terminology. Do not invent stroke geometry, physical performance, timing or historical claims.
+
+### Follow-up decision — optional RHYTHM/PERFORMANCE defaults in the Composer (2026-12-26)
+
+The user approved proceeding with the proposed Layer-3 compiler/schema/knowledge-adapter work and Li Bai CRS regeneration, and clarified that the Layer-1 general CWSR Composer has default RHYTHM and PERFORMANCE behavior. A human author should be able to omit these sections when accepting the Composer defaults.
+
+**Important audit distinction:** the current Composer request model has optional `rhythm` and `performance` fields defaulting to `None`; `compose_score()` only writes top-level `score["rhythm"]` and `score["performance"]` when those values are explicitly provided. Its coverage report currently states: "omitted fields use generic defaults or remain unspecified; no RHYTHM/PERFORMANCE profile is inferred." Thus, a generic Composer default may exist as authoring/runtime policy or scenario profile, but it is not currently materialized as explicit CWSR score annotations/events by the shown code path. This must be verified and made explicit during implementation rather than assuming omitted fields already become concrete score data.
+
+**Decision and intended semantics:**
+
+1. Human omission of RHYTHM/PERFORMANCE is valid and should not force the author to manually specify routine defaults.
+2. The Composer may supply documented, versioned generic defaults (or scenario/script-specific defaults only where explicitly configured and supported). Defaults must be distinguished from human-authored intent and from evidence-backed observations.
+3. The resulting CWSR score should record the effective default profile/reference and its version/provenance, so Layer 3 can consume the actual effective score semantics deterministically. Where a default is a general policy rather than a score-specific annotation, record its profile reference rather than fabricating per-stroke events or numeric time values.
+4. Explicit human-provided RHYTHM/PERFORMANCE values override applicable defaults at the relevant scope. Omitted values inherit only according to a documented precedence rule; explicit null/disable must be distinguishable from omission if the request format supports it.
+5. Defaults must not assert calibrated pressure, brush angle, speed, duration, pauses, or historical execution without evidence. Unspecified physical parameters remain unresolved in CRS.
+6. The CRS compiler must preserve the effective defaults/profile references and their provenance when compiling CWSR. Layer 3 may resolve them into realization requirements only where the profile defines an applicable rule; it must retain origin labels such as explicit, composer_default, inherited, knowledge_derived, or unresolved.
+
+**Implementation impact:** include Composer default discovery/contract and tests in the previously approved scope, adjusting the exact affected-file list before edits if additional Layer-1 Composer files/tests are needed. Add tests for omitted values, explicit overrides, inheritance/precedence, provenance, and no invented physical measurements. Do not silently broaden implementation scope beyond the approved work; report any additional files before changing them.
+
+This follow-up clarifies the approved implementation requirement; it does not claim that current Composer omission already emits effective RHYTHM/PERFORMANCE annotations.
