@@ -4021,3 +4021,35 @@ After approval and implementation, validate schema meta-conformance; typed sourc
 ### Approval boundary
 
 This entry records the user's request and the refreshed audit. It does not claim that the current compiler has regenerated the fixture, and no compiler/schema/validator/fixture files were changed in response to this request. The audited implementation scope and CRS schema-versioning decision require the user's explicit approval before code changes and fixture regeneration.
+
+
+## 2026-12-27 — User approval to correct CRS compiler contract and regenerate Li Bai CRS instance
+
+The user explicitly approved the previously audited CRS compiler/schema/validation correction scope, including the CRS schema-versioning decision, followed by regeneration and validation of the Li Bai CRS fixture. The user also requested that this approval and discussion be saved.
+
+### Approved scope
+
+- Update `layer3_implementation/crs/schemas/crs-core.schema.json` to preserve the complete nested CWSR taxonomy-version/manifest payload, distinguish typed Layer-2 taxonomy concept references from evidence/source references, and keep CRS task/protocol vocabulary separate from Layer-2 notation taxonomy.
+- Update `layer3_implementation/crs/schemas/profiles/calligraphy-realization.schema.json` so performer/material/spatial selections are optional in the general profile while preserving the ability for more specific profiles to require them.
+- Update `layer3_implementation/crs/compiler/cwsr_v1_2_1.py` to preserve source WORK/RHYTHM/PERFORMANCE context and source pointers across applicable scopes, avoid synthetic `unselected.*` identities, preserve taxonomy references as typed references, and create dependency edges only from explicit typed relations or documented execution rules.
+- Update `layer3_implementation/crs/validation.py` and `tests/test_crs_compiler.py` (plus a focused test module only if necessary) to validate typed references, source context, dependency endpoints/relation vocabulary/duplicates/acyclicity, deterministic output, and source immutability.
+- Regenerate `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json` only after compiler/schema/validator checks pass.
+- Record the exact source/compiler/output hashes and validation results in this log.
+
+### Versioning decision
+
+The approved versioning approach is to advance the CRS Core schema contract from `0.2.0` to `0.3.0` for this additive contract expansion and to have the compiler emit the new CRS schema version. Keep the CWSR source schema at `1.2.1`; this work does not change CWSR. The CRS Calligraphy Profile version must be advanced consistently with its schema contract update and recorded in the compiler output.
+
+### Safeguards
+
+- Work only on `research/three-layer-agi`; do not merge or modify `master`.
+- Keep the authoritative Layer-2 source `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json` unchanged.
+- Do not invent geometry, trajectory, timing, pressure, speed, angle, material response, performer identity, or historical execution details.
+- Keep CRS implementation/task vocabulary distinct from Layer-2 WORK/RHYTHM/PERFORMANCE taxonomy semantics.
+- Preserve the previous fixture as an input only until the current compiler produces and validates its replacement; do not claim successful regeneration until the generated output is independently checked.
+
+### Execution status at this log entry
+
+Approval is recorded. Repository files were re-read on the approved branch. The compiler source still has the audited issues: it places `stroke_type_concept_id` in `provenance.source_refs`, emits `unselected.*` performer/material identities, writes CRS schema version `0.2.0`, and currently initializes dependency edges as an empty array. The current validator checks endpoint existence and cycles but does not yet reject duplicate edges or validate relation vocabulary. The current compiler also does not preserve typed WORK/RHYTHM/PERFORMANCE source context uniformly at each source hierarchy scope.
+
+No implementation or fixture change is recorded in this entry. The available GitHub repository interface in this execution context exposes file/commit operations but no repository execution environment or workflow-dispatch operation; therefore Python tests, local compiler execution, and independent fixture regeneration cannot be truthfully claimed from this session. The next implementation step requires an execution-capable repository environment so the approved changes can be applied, tested, and compiled. The authoritative Layer-2 source and `master` remain untouched.
