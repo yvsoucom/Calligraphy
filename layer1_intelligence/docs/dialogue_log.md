@@ -3934,3 +3934,42 @@ The user explicitly approved the audited five-file patch and asked to save this 
 ### Commit scope
 
 The approved five implementation/test files above were modified, plus this dialogue log. All changes are confined to `research/three-layer-agi`; the branch remains separate from `master`. The final implementation commit and CI result will be recorded in a follow-up log entry after the latest workflow completes.
+
+
+## 2026-12-27 — CI confirmation and Li Bai score archival request
+
+The user asked to verify CI, move the old Li Bai score into a legacy directory, and save this discussion.
+
+### CI result
+
+- GitHub Actions workflow: **Calligraphy test suite**, run **#2005**.
+- Run ID: `51997246648`.
+- Tested branch: `research/three-layer-agi`.
+- Tested commit: `8127d0df67a99cac3e17fd3e8fed4a8cbb71a884`.
+- Final status: `completed`; conclusion: **success**.
+- The `unit-tests` job completed successfully, including CWSR v1.2.1 schema and semantic conformance tests and the complete unittest suite.
+- Run URL: https://github.com/yvsoucom/Calligraphy/actions/runs/51997246648
+
+### Li Bai score archival audit
+
+The current generated Layer-2 score and its paired coverage report are:
+
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`
+
+The score's current blob is `9549f6f5ef5e07c74e26b440328033cba853f11a`; the coverage report's current blob is `59b5071e4639779bab91d70ba06b31044c89afde`.
+
+The current branch also contains a Layer-3 CRS fixture generated from this Layer-2 score:
+`layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json`.
+The GitHub Actions workflow `.github/workflows/generate-libai-score.yml` regenerates the Layer-2 score and coverage report at the current `instances/` paths when the Li Bai request text changes.
+
+### Proposed archival change — awaiting explicit approval
+
+Proposed move, preserving file contents and names:
+
+- Move the score to `layer2_notation/notation_instance/legacy/libai_jingyesi_kaishu_v1.2.1.json`.
+- Move the paired coverage report to `layer2_notation/notation_instance/legacy/libai_jingyesi_kaishu_v1.2.1.coverage.json`.
+
+Keep the generation workflow's output paths under `instances/`, so a future regenerated/current score is written to the active directory. Keep the existing CRS fixture unchanged as a historical realization fixture unless a separate audit shows its path or test dependencies need updating. Do not modify the Li Bai request, Composer, CWSR schema, CRS compiler, or master branch as part of this move.
+
+Before executing the move, audit references and tests on this branch, then present the final affected-file list, exact move plan, reference updates (if any), risks, and validation plan for separate user approval. No score files were moved in this step.
