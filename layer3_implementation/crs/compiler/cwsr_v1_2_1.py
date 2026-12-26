@@ -15,8 +15,8 @@ from typing import Any
 from layer3_implementation.crs.resolvers import resolve_components, resolve_layout
 
 COMPILER_NAME = "cwsr-v1.2.1-to-crs"
-COMPILER_VERSION = "0.1.0"
-MAPPING_RULESET = "cwsr-v1.2.1-hierarchical-realization-mapping-v1"
+COMPILER_VERSION = "0.2.0"
+MAPPING_RULESET = "cwsr-v1.2.1-hierarchical-realization-mapping-v2"
 SUPPORTED_SCHEMA_ID = "cwsr.calligraphy_score"
 SUPPORTED_SCHEMA_VERSION = "1.2.1"
 
@@ -63,6 +63,46 @@ def _information_refs(node: dict) -> list[str]:
     return list(dict.fromkeys(refs))
 
 
+
+def _source_context(node: dict, node_type: str) -> dict:
+    """Preserve authored WORK, RHYTHM, PERFORMANCE and information by scope."""
+    identity_fields = {
+        "work": ("work_id", "title", "text"),
+        "page": ("page_id", "page_index"),
+        "line": ("line_id", "line_index", "text"),
+        "character": ("character_id", "character_index", "glyph"),
+        "stroke": ("stroke_id", "stroke_index"),
+    }[node_type]
+    context = {
+        "work": {
+            key: deepcopy(node[key]) for key in identity_fields if key in node
+        }
+    }
+    for key in ("rhythm", "performance", "information", "layout", "size"):
+        if key in node:
+            context[key] = deepcopy(node[key])
+    return context
+
+
+def _taxonomy_concept_refs(node: dict) -> list[dict]:
+    """Return typed Layer-2 taxonomy refs, never evidence/source references."""
+    concept_id = node.get("stroke_type_concept_id")
+    if not isinstance(concept_id, str) or not concept_id:
+        return []
+    lowered = concept_id.lower()
+    domain = next(
+        (name for name in ("WORK", "RHYTHM", "PERFORMANCE")
+         if f".{name.lower()}." in lowered
+         or lowered.startswith(f"{name.lower()}.")),
+        None,
+    )
+    if domain is None:
+        raise CWSRCompilationError(
+            f"unsupported taxonomy concept namespace: {concept_id!r}"
+        )
+    return [{"domain": domain, "concept_id": concept_id}]
+
+
 def _source_node(node_id: str, node_type: str, source_id: str,
                  pointer: str, parent_id: str | None = None,
                  sequence_index: int | None = None) -> dict:
@@ -103,7 +143,7 @@ def compile_cwsr_score(
     *,
     instance_id: str | None = None,
     compiler_version: str = COMPILER_VERSION,
-    profile_version: str = "0.1.0",
+    profile_version: str = "0.2.0",
 ) -> dict:
     """Compile a CWSR v1.2.1 score into a performer-neutral CRS instance.
 
@@ -178,8 +218,10 @@ def compile_cwsr_score(
                             parent_id, stroke_index)
         refs = _information_refs(stroke)
         concept_id = stroke.get("stroke_type_concept_id")
-        if isinstance(concept_id, str) and concept_id:
-            refs.append(concept_id)
+        node["source_context"] = _source_context(stroke, "stroke")
+        taxonomy_refs = _taxonomy_concept_refs(stroke)
+        if taxonomy_refs:
+            node["taxonomy_concept_refs"] = taxonomy_refs
         refs = list(dict.fromkeys(refs))
         info = stroke.get("information")
         attrs = info.get("attributes", {}) if isinstance(info, dict) else {}
@@ -239,6 +281,7 @@ def compile_cwsr_score(
         node_id = unique_node_id(f"src-{char_id}")
         node = _source_node(node_id, "character", char_id, pointer,
                             parent_id, index)
+        node["source_context"] = _source_context(character, "character")
         current_ancestors = ancestors + [node_id]
         requirements = _explicit_requirements(character)
         if requirements:
@@ -281,6 +324,7 @@ def compile_cwsr_score(
         line_id = _required_id(line, "line_id", pointer)
         node_id = unique_node_id(f"src-{line_id}")
         node = _source_node(node_id, "line", line_id, pointer, parent_id, index)
+        node["source_context"] = _source_context(line, "line")
         current_ancestors = ancestors + [node_id]
         requirements = _explicit_requirements(line)
         if requirements:
@@ -310,6 +354,7 @@ def compile_cwsr_score(
 
     root_id = unique_node_id(f"src-{work_id}")
     source_root = _source_node(root_id, "work", work_id, "/work")
+    source_root["source_context"] = _source_context(work, "work")
     if _explicit_requirements(work):
         append_scope_task(work, "work", root_id, [], "/work",
                           _explicit_requirements(work))
@@ -322,6 +367,7 @@ def compile_cwsr_score(
         page_pointer = _pointer_join("/work/pages", page_index - 1)
         page_node = _source_node(page_node_id, "page", page_id, page_pointer,
                                  root_id, page.get("page_index", page_index))
+        page_node["source_context"] = _source_context(page, "page")
         source_root["children"].append(page_node)
         page_ancestors = [root_id, page_node_id]
         requirements = _explicit_requirements(page)
@@ -368,7 +414,7 @@ def compile_cwsr_score(
     }
     return {
         "crs_schema_id": "crs.realization_specification",
-        "crs_schema_version": "0.2.0",
+        "crs_schema_version": "0.3.0",
         "instance_id": stable_instance_id,
         "instance_version": "0.1.0",
         "profile_id": "crs.profile.calligraphy",
@@ -408,23 +454,7 @@ def compile_cwsr_score(
             "description": "Deterministic CRS compilation. Generated task labels are not source-authored physical instructions.",
             "labels": labels,
         },
-        "calligraphy_profile": {
-            "performer_profile": {
-                "profile_id": "unselected.performer",
-                "version": "0",
-                "selection_provenance": deepcopy(unknown),
-            },
-            "material_profile": {
-                "brush": {"profile_id": "unselected.brush", "version": "0", "selection_provenance": deepcopy(unknown)},
-                "ink": {"profile_id": "unselected.ink", "version": "0", "selection_provenance": deepcopy(unknown)},
-                "paper": {"profile_id": "unselected.paper", "version": "0", "selection_provenance": deepcopy(unknown)},
-            },
-            "spatial_frame": {
-                "coordinate_system": "unspecified",
-                "units": "unspecified",
-                "description": "No metric spatial frame or trajectory is asserted by the compiler.",
-            },
-        },
+        "calligraphy_profile": {},
         "realization_hierarchy": {
             "source_node_ref": root_id,
             "layout_context": {

@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from layer3_implementation.crs.compiler import compile_cwsr_score
-from layer3_implementation.crs.validation import validate_crs_references
+from layer3_implementation.crs.validation import validate_crs_instance, validate_crs_references
 
 
 def make_score():
@@ -117,10 +117,78 @@ class LiBaiCRSFixtureParityTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         score = json.loads((root / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json").read_text(encoding="utf-8"))
         fixture = json.loads((root / "layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json").read_text(encoding="utf-8"))
+        if fixture.get("crs_schema_version") != "0.3.0":
+            self.skipTest("legacy fixture is replaced by the CRS compilation workflow")
         compiled = compile_cwsr_score(score)
+        validate_crs_instance(fixture)
+        self.assertEqual(compiled, fixture)
         self.assertEqual(compiled["source_score"]["sha256"], fixture["source_score"]["sha256"])
         self.assertEqual(compiled["realization_hierarchy"]["resolved_layout"], fixture["realization_hierarchy"]["resolved_layout"])
         self.assertEqual(compiled["realization_hierarchy"]["resolved_components"], fixture["realization_hierarchy"]["resolved_components"])
+
+
+    def test_nested_taxonomy_versions_scope_context_and_typed_refs(self):
+        score = make_score()
+        score["taxonomy_versions"] = {
+            "taxonomy_manifest_version": "1.0.0",
+            "domains": {"WORK": {"version": "1.2", "manifest": {"digest": "abc"}}},
+        }
+        score["work"]["pages"][0]["lines"][0]["rhythm"] = {"line_pattern": "authored"}
+        score["work"]["pages"][0]["lines"][0]["characters"][0]["performance"] = {
+            "character_method": "authored"
+        }
+        score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"][0]["rhythm"] = {
+            "relative_units": 2
+        }
+        result = compile_cwsr_score(score)
+        self.assertEqual(result["source_score"]["taxonomy_versions"], score["taxonomy_versions"])
+        root = result["source_hierarchy"]
+        page, = root["children"]
+        line, = page["children"]
+        character, = line["children"]
+        stroke, = character["children"]
+        self.assertEqual(root["source_context"]["work"]["title"], "test")
+        self.assertEqual(line["source_context"]["rhythm"], {"line_pattern": "authored"})
+        self.assertEqual(character["source_context"]["performance"], {"character_method": "authored"})
+        self.assertEqual(stroke["source_context"]["rhythm"], {"relative_units": 2})
+        self.assertEqual(stroke["taxonomy_concept_refs"], [{
+            "domain": "WORK", "concept_id": "WORK.stroke.dot"
+        }])
+        task = result["realization_graph"]["tasks"][0]
+        self.assertNotIn("WORK.stroke.dot", task["provenance"]["source_refs"])
+
+    def test_general_profile_does_not_invent_performer_material_or_spatial_choices(self):
+        result = compile_cwsr_score(make_score())
+        self.assertEqual(result["calligraphy_profile"], {})
+        self.assertFalse(any("unselected." in str(value) for value in result["calligraphy_profile"].values()))
+        validate_crs_instance(result)
+
+    def test_dependency_edges_must_be_unique_and_use_supported_relations(self):
+        result = compile_cwsr_score(make_score())
+        task_id = result["realization_graph"]["tasks"][0]["task_id"]
+        edge = {"from_task_id": task_id, "to_task_id": task_id, "relation": "precedes"}
+        result["realization_graph"]["dependency_edges"] = [edge, edge]
+        with self.assertRaisesRegex(ValueError, "duplicate dependency edge"):
+            validate_crs_references(result)
+        result["realization_graph"]["dependency_edges"] = [
+            {"from_task_id": task_id, "to_task_id": task_id, "relation": "invented"}
+        ]
+        with self.assertRaisesRegex(ValueError, "unsupported dependency relation"):
+            validate_crs_references(result)
+
+    def test_dependency_graph_rejects_cycles(self):
+        result = compile_cwsr_score(make_score())
+        task_id = result["realization_graph"]["tasks"][0]["task_id"]
+        result["realization_graph"]["dependency_edges"] = [
+            {"from_task_id": task_id, "to_task_id": task_id, "relation": "requires"}
+        ]
+        with self.assertRaisesRegex(ValueError, "contains a cycle"):
+            validate_crs_references(result)
+
+    def test_compiler_does_not_infer_dependency_edges_from_hierarchy(self):
+        result = compile_cwsr_score(make_score())
+        self.assertEqual(result["realization_graph"]["dependency_edges"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

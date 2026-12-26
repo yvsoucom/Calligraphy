@@ -21,7 +21,7 @@
           "const": "crs.realization_specification"
         },
         "crs_schema_version": {
-          "const": "0.2.0"
+          "const": "0.3.0"
         },
         "instance_id": {
           "$ref": "#/$defs/nonEmptyString"
@@ -140,7 +140,7 @@
         "taxonomy_versions": {
           "type": "object",
           "additionalProperties": {
-            "type": "string"
+            "$ref": "#/$defs/jsonValue"
           }
         }
       }
@@ -203,6 +203,17 @@
           "type": "array",
           "items": {
             "$ref": "#/$defs/sourceNode"
+          }
+        },
+        "source_context": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Detached source-authored WORK/RHYTHM/PERFORMANCE and information context for this exact hierarchy scope."
+        },
+        "taxonomy_concept_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/taxonomyConceptReference"
           }
         }
       }
@@ -414,6 +425,54 @@
         },
         "unresolved_features_are_preserved": {
           "const": true
+        }
+      }
+    },
+    "jsonValue": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/jsonValue"
+          }
+        }
+      ]
+    },
+    "taxonomyConceptReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "concept_id"
+      ],
+      "properties": {
+        "domain": {
+          "enum": [
+            "WORK",
+            "RHYTHM",
+            "PERFORMANCE"
+          ]
+        },
+        "concept_id": {
+          "$ref": "#/$defs/nonEmptyString"
         }
       }
     }

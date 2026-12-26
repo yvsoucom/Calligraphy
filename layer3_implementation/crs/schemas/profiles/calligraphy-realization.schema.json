@@ -26,10 +26,6 @@
         "calligraphy_profile": {
           "type": "object",
           "additionalProperties": false,
-          "required": [
-            "performer_profile",
-            "material_profile"
-          ],
           "properties": {
             "performer_profile": {
               "$ref": "#/$defs/profileReference"
