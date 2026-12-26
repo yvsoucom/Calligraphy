@@ -377,6 +377,29 @@
         "review_required": true
       },
       "relations": []
+    },
+    {
+      "id": "cwsr.work.line.feature.line_spacing",
+      "domain": "WORK",
+      "family": "line_structure",
+      "name": {
+        "zh": "行间距",
+        "en": "Line spacing"
+      },
+      "definition": {
+        "zh": "Relative or measured spacing between adjacent lines.",
+        "en": "Line spacing"
+      },
+      "scope": [
+        "line"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR v1.2.1 layout and component schema extension",
+        "review_required": true,
+        "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
+      },
+      "relations": []
     }
   ]
 }
