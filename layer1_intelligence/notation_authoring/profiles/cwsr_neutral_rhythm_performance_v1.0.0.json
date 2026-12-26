@@ -1,0 +1,16 @@
+{
+  "profile_id": "cwsr.neutral.rhythm-performance",
+  "profile_version": "1.0.0",
+  "description": "Implementation-independent neutral baseline for omitted whole-work RHYTHM and PERFORMANCE sections.",
+  "scope": "whole_work",
+  "defaults": {
+    "rhythm": {},
+    "performance": {}
+  },
+  "policy": {
+    "applies_when": "The corresponding AuthoringRequest field is omitted (None).",
+    "explicit_override": "A supplied object, including an explicitly empty object, is preserved as explicit author input.",
+    "meaning": "An empty object carries no annotations, relations, events, timing, choreography, or physical execution values. It does not prescribe inactivity, silence, ceremony, or a fixed phase sequence.",
+    "layer_boundary": "Layer 1 records notation-level defaults only. Performer, engine, renderer, simulator, geometry, material, and physical execution choices belong to Layer 3."
+  }
+}
