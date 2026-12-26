@@ -2977,3 +2977,8 @@ No CWSR schema, authoritative Li Bai source score, or `master` changes are autho
 ### Status at this entry
 
 The Composer implementation and regression tests are being updated on the research branch. The candidate score must not be represented as regenerated or validated until the updated Composer has actually run successfully and both CWSR validators have passed. The original source score remains untouched pending candidate review.
+
+
+### CI correction note — 2026-12-26
+
+The first push-triggered Actions run (#1958, run ID `51893735988`) passed the CWSR schema/semantic conformance suite and reached the Composer regression tests. One newly added assertion failed because the report's `request_normalization` object did not yet copy the Composer's new RHYTHM/PERFORMANCE origin values, even though the score output and origin metadata were created. The Composer coverage report is being corrected to expose both origin values. The run is therefore a failure, not a validation pass; a fresh Actions run is required after the correction.
