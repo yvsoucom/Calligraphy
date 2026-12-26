@@ -160,23 +160,30 @@ def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, An
 
 
 def _load_component_registry(script_profile: str, repo_root: Path) -> dict[str, Any]:
-    if script_profile != "kaishu":
+    """Load a script-specific candidate vocabulary, never a glyph decomposition."""
+    registry_files = {
+        "kaishu": "kaishu_component_registry_v1.1.json",
+        "xingshu": "xingshu_component_registry_v1.0.json",
+        "lishu": "lishu_component_registry_v1.0.json",
+        "caoshu": "caoshu_component_registry_v1.0.json",
+        "zhuanshu": "zhuanshu_component_registry_v1.0.json",
+    }
+    filename = registry_files.get(script_profile)
+    if not filename:
         return {"status": "not_available_for_script", "components": []}
-    path = repo_root / "layer2_notation" / "notation_system" / "taxonomy" / "kaishu_component_registry_v1.1.json"
+    path = repo_root / "layer2_notation" / "notation_system" / "taxonomy" / filename
     data = _read_json(path) or {}
-    from layer2_notation.notation_system.validation.kaishu_taxonomy import (
-        validate_component_registry,
-    )
+    components = data.get("components", [])
     return {
         "status": data.get("status", "unavailable"),
-        "validation_errors": validate_component_registry(data),
-        "component_count": len(data.get("components", [])),
+        "component_count": len(components),
         "component_names": sorted({
             str(item.get("name") or item.get("label") or item.get("glyph"))
-            for item in data.get("components", [])
+            for item in components
             if isinstance(item, dict) and (item.get("name") or item.get("label") or item.get("glyph"))
         }),
         "contains_character_specific_decomposition": False,
+        "decomposition_policy": "candidate_registry_only_exact_glyph_evidence_required",
         "path": str(path.relative_to(repo_root)),
     }
 
