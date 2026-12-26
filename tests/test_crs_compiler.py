@@ -117,8 +117,7 @@ class LiBaiCRSFixtureParityTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         score = json.loads((root / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json").read_text(encoding="utf-8"))
         fixture = json.loads((root / "layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json").read_text(encoding="utf-8"))
-        if fixture.get("crs_schema_version") != "0.3.0":
-            self.skipTest("legacy fixture is replaced by the CRS compilation workflow")
+        self.assertEqual(fixture.get("crs_schema_version"), "0.3.0")
         compiled = compile_cwsr_score(score)
         validate_crs_instance(fixture)
         self.assertEqual(compiled, fixture)
