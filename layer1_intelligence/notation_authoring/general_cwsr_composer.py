@@ -70,6 +70,11 @@ SCRIPT_NAMES = {"kaishu": {"kaishu", "楷书", "楷書"}, "xingshu": {"xingshu",
 SCHEMA_ID = "cwsr.calligraphy_score"
 SCHEMA_VERSION = "1.2.1"
 SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
+NEUTRAL_RHYTHM_PERFORMANCE_PROFILE_PATH = (
+    REPO_ROOT / "layer1_intelligence" / "notation_authoring" / "profiles"
+    / "cwsr_neutral_rhythm_performance_v1.0.0.json"
+)
+
 
 
 @dataclass
@@ -853,10 +858,7 @@ def compose_score(
             *deepcopy(request.additional_provenance),
         ],
     }
-    if request.rhythm is not None:
-        score["rhythm"] = request.rhythm
-    if request.performance is not None:
-        score["performance"] = request.performance
+    _apply_neutral_rhythm_performance_defaults(score, request)
     _apply_scenario_profile(score, request)
     _apply_layout_profile(score, request)
     effective_knowledge_root = knowledge_root or KNOWLEDGE_ROOT
@@ -983,7 +985,7 @@ def compose_score(
             "scenario": request.request_normalization.get(
                 "scenario", "explicit" if request.scenario else "omitted"
             ),
-            "optional_fields": "omitted fields use generic defaults or remain unspecified; no RHYTHM/PERFORMANCE profile is inferred",
+            "optional_fields": "omitted whole-work RHYTHM/PERFORMANCE sections use the versioned neutral profile; other omitted fields remain unspecified",
             "authored_intent_sections": {
                 "composition": bool(request.composition_intent),
                 "rhythm": bool(request.rhythm_intent),
@@ -1020,6 +1022,86 @@ def compose_score(
     if errors:
         raise ValueError("Composed score failed CWSR semantic validation:\n- " + "\n- ".join(errors))
     return score, coverage
+
+
+
+def _apply_neutral_rhythm_performance_defaults(
+    score: dict[str, Any], request: AuthoringRequest
+) -> None:
+    """Materialize neutral whole-work defaults only for omitted RHYTHM/PERFORMANCE.
+
+    Empty default objects carry no annotations, events, timing, choreography, or
+    physical prescriptions. Explicit request objects, including {}, take priority.
+    Profile/origin metadata is kept in extensible WORK information attributes,
+    because the CWSR v1.2.1 section objects do not define such fields.
+    """
+    try:
+        profile = json.loads(
+            NEUTRAL_RHYTHM_PERFORMANCE_PROFILE_PATH.read_text(encoding="utf-8")
+        )
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(
+            "Unable to load the versioned neutral RHYTHM/PERFORMANCE profile"
+        ) from exc
+
+    profile_id = profile.get("profile_id")
+    profile_version = profile.get("profile_version")
+    defaults = profile.get("defaults")
+    if (not isinstance(profile_id, str) or not profile_id
+            or not isinstance(profile_version, str) or not profile_version
+            or not isinstance(defaults, dict)):
+        raise ValueError("Neutral RHYTHM/PERFORMANCE profile is malformed")
+
+    work = score.setdefault("work", {})
+    information = work.setdefault("information", {})
+    attributes = information.setdefault("attributes", {})
+    section_origins: dict[str, dict[str, str]] = {}
+    defaulted_sections: list[str] = []
+
+    for section in ("rhythm", "performance"):
+        supplied = getattr(request, section)
+        if supplied is None:
+            value = defaults.get(section)
+            if not isinstance(value, dict):
+                raise ValueError(f"Neutral profile must define an object for {section}")
+            score[section] = deepcopy(value)
+            origin = "composer_default"
+            defaulted_sections.append(section)
+        else:
+            if not isinstance(supplied, dict):
+                raise ValueError(f"{section} must be an authored CWSR object")
+            score[section] = deepcopy(supplied)
+            origin = "explicit"
+        section_origins[section] = {"origin": origin}
+        if origin == "composer_default":
+            section_origins[section].update({
+                "profile_id": profile_id,
+                "profile_version": profile_version,
+            })
+
+    attributes["rhythm_performance_authoring"] = section_origins
+    if defaulted_sections:
+        safe_version = re.sub(r"[^a-zA-Z0-9]+", "-", profile_version).strip("-")
+        provenance_id = f"prov-cwsr-neutral-rhythm-performance-{safe_version}"
+        provenance = score.setdefault("provenance", [])
+        if not any(
+            isinstance(item, dict) and item.get("provenance_id") == provenance_id
+            for item in provenance
+        ):
+            provenance.append({
+                "provenance_id": provenance_id,
+                "epistemic_status": "authored",
+                "source": str(NEUTRAL_RHYTHM_PERFORMANCE_PROFILE_PATH.relative_to(REPO_ROOT)),
+                "description": (
+                    f"Neutral Composer defaults profile {profile_id} version "
+                    f"{profile_version}; applied only to omitted whole-work sections: "
+                    + ", ".join(defaulted_sections)
+                    + ". Empty objects add no events, annotations, timing, choreography, "
+                    "or physical execution values."
+                ),
+            })
+    request.request_normalization["rhythm"] = section_origins["rhythm"]["origin"]
+    request.request_normalization["performance"] = section_origins["performance"]["origin"]
 
 
 def _apply_scenario_profile(score: dict[str, Any], request: AuthoringRequest) -> None:
