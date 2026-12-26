@@ -1,0 +1,46 @@
+{
+  "profile_id": "cwsr.layout_profile.traditional_calligraphy.v1",
+  "profile_version": "1.0.0",
+  "description": "Configurable Composer defaults for a conventional vertical traditional-calligraphy score layout. These are authoring defaults, not historical evidence.",
+  "work_layout": {
+    "writing_mode": "vertical",
+    "character_direction": "top-to-bottom",
+    "line_order": "right-to-left",
+    "notes": "Profile default only; override with explicit authorial layout."
+  },
+  "page_layout": {
+    "page_format": "unspecified",
+    "margins": {
+      "top": 0.08,
+      "bottom": 0.08,
+      "left": 0.08,
+      "right": 0.08
+    },
+    "notes": "Relative normalized margins; profile default, not a historical page measurement."
+  },
+  "line_layout": {
+    "alignment": "center",
+    "spacing": {
+      "line_gap": 1,
+      "character_gap": 1
+    },
+    "notes": "Relative spacing values; not physical measurements."
+  },
+  "character_size": {
+    "mode": "uniform",
+    "relative_scale": 1,
+    "notes": "Neutral starting scale; author may specify role-based or deliberate variation."
+  },
+  "precedence": [
+    "explicit",
+    "inherited",
+    "composer_default",
+    "unspecified"
+  ],
+  "provenance_origins": [
+    "explicit",
+    "composer_default",
+    "inherited",
+    "layer3_resolved"
+  ]
+}
