@@ -463,3 +463,16 @@ class GeneralComposerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ComposerLayoutProfileTests(unittest.TestCase):
+    def test_layout_defaults_and_explicit_character_override(self):
+        from layer1_intelligence.notation_authoring.general_cwsr_composer import _apply_layout_profile
+        request = AuthoringRequest(text="明月", composition={"character_sizes":{"明":{"mode":"relative","relative_scale":1.25}}})
+        score = {"work":{"work_id":"w","pages":[{"page_id":"p","lines":[{"line_id":"l","characters":[{"character_id":"c1","glyph":"明"},{"character_id":"c2","glyph":"月"}]}]}]}}
+        _apply_layout_profile(score, request)
+        line = score["work"]["pages"][0]["lines"][0]
+        self.assertEqual(line["characters"][0]["size"]["origin"], "explicit")
+        self.assertEqual(line["characters"][0]["size"]["relative_scale"], 1.25)
+        self.assertEqual(line["characters"][1]["size"]["origin"], "composer_default")
+        self.assertIn("layout", score["work"]["pages"][0])
