@@ -293,7 +293,7 @@ def validate_all() -> dict[str, Any]:
         "character_count": character_count,
         "legacy_dataset_status": legacy_status,
         "errors": {
-            "canonical_kaishu_work_taxonomy": stroke_errors,
+            "stroke_registry": stroke_errors,
             "component_registry": component_errors,
             "legacy_decomposition": legacy_errors,
         },
