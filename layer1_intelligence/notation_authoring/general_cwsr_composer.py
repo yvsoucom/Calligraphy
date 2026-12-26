@@ -1211,6 +1211,8 @@ def _materialize_default_rhythm_events(score: dict[str, Any]) -> None:
             "to_id": right["page_id"], "unit_count": 4,
             "derivation": "structural_gap",
         })
+    for sequence_index, event in enumerate(events, start=1):
+        event["sequence_index"] = sequence_index
 
 
 
