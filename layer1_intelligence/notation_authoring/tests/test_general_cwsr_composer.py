@@ -461,8 +461,6 @@ class GeneralComposerTests(unittest.TestCase):
         self.assertEqual(validate_score(score, allow_proposed=True), [])
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class ComposerLayoutProfileTests(unittest.TestCase):
@@ -476,3 +474,6 @@ class ComposerLayoutProfileTests(unittest.TestCase):
         self.assertEqual(line["characters"][0]["size"]["relative_scale"], 1.25)
         self.assertEqual(line["characters"][1]["size"]["origin"], "composer_default")
         self.assertIn("layout", score["work"]["pages"][0])
+
+if __name__ == "__main__":
+    unittest.main()
