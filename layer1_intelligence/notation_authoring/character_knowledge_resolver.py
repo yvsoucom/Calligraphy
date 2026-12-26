@@ -174,8 +174,13 @@ def _load_component_registry(script_profile: str, repo_root: Path) -> dict[str, 
     path = repo_root / "layer2_notation" / "notation_system" / "taxonomy" / filename
     data = _read_json(path) or {}
     components = data.get("components", [])
+    validation_errors = None
+    if script_profile == "kaishu":
+        from layer2_notation.notation_system.validation.kaishu_taxonomy import validate_component_registry
+        validation_errors = validate_component_registry(data)
     return {
         "status": data.get("status", "unavailable"),
+        "validation_errors": validation_errors,
         "component_count": len(components),
         "component_names": sorted({
             str(item.get("name") or item.get("label") or item.get("glyph"))
