@@ -129,7 +129,8 @@ def validate_crs_instance(
     """
     validate_crs_references(instance)
     try:
-        from jsonschema import Draft202012Validator, RefResolver
+        from jsonschema import Draft202012Validator
+        from referencing import Registry, Resource
     except ImportError as exc:
         raise RuntimeError(
             "Draft 2020-12 validation requires the 'jsonschema' package"
@@ -143,9 +144,12 @@ def validate_crs_instance(
     if check_schema:
         Draft202012Validator.check_schema(core)
         Draft202012Validator.check_schema(profile)
-    store = {core["$id"]: core, profile["$id"]: profile}
-    resolver = RefResolver.from_schema(profile, store=store)
-    validator = Draft202012Validator(profile, resolver=resolver)
+    registry = (
+        Registry()
+        .with_resource(core["$id"], Resource.from_contents(core))
+        .with_resource(profile["$id"], Resource.from_contents(profile))
+    )
+    validator = Draft202012Validator(profile, registry=registry)
     errors = sorted(validator.iter_errors(instance), key=lambda error: list(error.absolute_path))
     hierarchy = instance.get("realization_hierarchy", {})
     for item in hierarchy.get("resolved_components", []):
