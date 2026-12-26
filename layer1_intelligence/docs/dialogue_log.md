@@ -1,3 +1,164 @@
+## 2026-12-26 — Manifest-driven taxonomy audit and Layer-2/Layer-3 overlap map
+
+**Record type:** Read-only cross-layer taxonomy audit; reconciliation recommendations pending approval  
+**Branch:** `research/three-layer-agi`  
+**Audited branch head:** `03e592b1e3bb09cd361050de6c1b94f1a88c342c`
+
+### Scope and method
+The user approved a detailed audit of the actual Layer-2 taxonomy and Layer-3 taxonomy-like resources, with the findings saved here. The audit inspected the manifest-driven taxonomy loader, all manifest-declared concept partitions, Layer-2 supporting catalogues, Layer-3 source/schema/profile/registry resources, and the relevant Layer-3 directory structure.
+
+The Python loader module was inspected and its manifest-driven checks were applied to the fetched branch files. This was a structural reproduction of the loader's checks, not an invocation of the Python module in a repository runtime. No claim is made that the JSON Schema validator or CI was executed by this audit.
+
+### Layer-2 canonical taxonomy: assembled counts and structural checks
+The top-level taxonomy manifest declares exactly three domains: WORK, RHYTHM and PERFORMANCE. The domain manifests declare the following concept files and counts:
+
+| Domain / partition | Manifest count |
+|---|---:|
+| WORK — core_concepts.json | 16 |
+| WORK — stroke_forms.json | 27 |
+| WORK — components.json | 11 |
+| WORK — character_structure.json | 28 |
+| WORK — line_composition.json | 18 |
+| WORK — page_composition.json | 20 |
+| WORK — whole_work.json | 6 |
+| WORK — stroke_types/kaishu.json | 32 |
+| **WORK total** | **158** |
+| RHYTHM — concepts.json | **37** |
+| PERFORMANCE — concepts.json | **31** |
+| **All canonical domains** | **226** |
+
+The seven general WORK partitions total 126; the eighth manifest-declared file contributes 32 Kaishu-specific stroke-type concepts. The five script profiles are profile resources, not additional concepts.
+
+Structural results from applying the loader's actual rules to the fetched manifest and partition content:
+- Every manifest-declared file exists and its declared concept count matches the number of records.
+- Partition domain and role match their manifest entries.
+- Domain manifests and the top-level manifest agree on the three domains.
+- All 226 concept IDs are unique; no duplicate IDs were found.
+- Every concept ID has the correct `cwsr.<domain>.` prefix.
+- Counts agree with the domain manifests: WORK 158, RHYTHM 37, PERFORMANCE 31.
+- All 226 canonical concepts currently have status `PROPOSED`.
+- All 226 concepts currently have empty `relations` arrays; no canonical cross-domain concept links are encoded yet.
+
+**Documentation defect:** `taxonomy/README.md` reports WORK as seven family partitions and 119 concepts. The manifest has eight concept files and 158 concepts; the seven non-script-specific files sum to 126, not 119. The README is stale/inconsistent and should be reconciled to the manifest after approval. Do not change the manifest counts to fit the README.
+
+**Loader/validator distinction:** `validation/taxonomy_loader.py` loads partitions and checks path containment, domain/role identity, declared counts, ID uniqueness and domain prefixes. It does not itself invoke the JSON Schema validator. The README describes schema validation as a separate step; a full validation claim therefore requires a separate schema-validation run.
+
+### Layer-2 domain ownership and semantic boundaries
+- **WORK:** observable written-work organization and visible form: stroke families and script-specific stroke forms, ink appearance, stroke connection/abbreviation, component identity/structure, character composition, line/page/whole-work visual composition.
+- **RHYTHM:** temporal meaning: acceleration/deceleration, beat/pulse, duration, pace, pauses, cadence, temporal grouping and rhythm across the supported scopes.
+- **PERFORMANCE:** embodied/intended calligraphic actions and expression: brush entry/finishing methods, turning, lifting, pressing/pressure intention, gesture, brush orientation and expressive development.
+- **Shared scope axis:** stroke, character, line, page and whole work. This is a shared resource, not a fourth semantic domain.
+
+Some distinctions are already correctly expressed in the canonical definitions:
+- WORK stroke turning geometry is separate from PERFORMANCE brush-turning action.
+- WORK rising-stroke appearance is explicitly not the PERFORMANCE action of lifting the brush.
+- WORK wet/dry/flying-white ink appearance is separate from the physical cause or material handling.
+- PERFORMANCE pressure intention is explicitly not calibrated physical force or WORK-side width variation.
+
+Preserve these boundaries during any reconciliation.
+
+### Layer-2 supporting catalogues: classification and overlap
+
+These files are outside the manifest-declared canonical taxonomy. They must not be counted as additional canonical concepts or silently treated as a second authoritative taxonomy.
+
+1. **Kaishu stroke-type catalogue duplication — confirmed.**
+   - Canonical file: `work/stroke_types/kaishu.json`, 32 concepts with IDs `cwsr.work.stroke.type.kaishu.*`.
+   - Supporting file: `kaishu_stroke_type_registry_v1.1.json`, 32 entries with IDs `KAI.STROKE.*`.
+   - All 32 Chinese stroke names match exactly, with no missing or additional names. This is a true duplicate stroke inventory with competing identifiers, not merely similar terminology.
+   - Recommended ownership: the manifest-declared `cwsr.work.stroke.type.kaishu.*` IDs are the canonical Layer-2 IDs. Preserve useful source/glyph/definition metadata from the supporting registry only through a reviewed merge or crosswalk; do not keep two independently authoritative ID systems.
+   - The supporting registry also contains eight brush-method vocabulary entries. These are PERFORMANCE semantics, not WORK stroke types; map them to the appropriate Layer-2 PERFORMANCE concepts after reviewing the exact meaning.
+
+2. **Script-specific stroke-realization registries — candidate Layer-2 notation vocabularies, not Layer-3 geometry.**
+   - `caoshu_stroke_realization_registry_v1.0.json`: 24 candidate descriptors.
+   - `lishu_stroke_realization_registry_v1.0.json`: 24 candidate descriptors.
+   - `xingshu_stroke_realization_registry_v1.0.json`: 24 candidate descriptors.
+   - Their scope explicitly describes Layer-2 notation vocabulary and their entries mark `geometry_status: not_applicable_to_layer2`. They mostly describe visible stroke forms, connections, abbreviations, character variants, composition and evidence limitations. Some entries also mix temporal or embodied-action meanings.
+   - Do not move these catalogues wholesale to Layer 3 merely because their filenames contain “realization”. They are not executable trajectories or geometry.
+   - Recommended treatment: retain as provisional Layer-2 supporting research/catalogues pending review; classify each entry by its single semantic owner (WORK, RHYTHM or PERFORMANCE), link it to an existing canonical concept where appropriate, and leave unsupported/new candidates unpromoted. A catalogue entry must not become a parallel concept definition.
+
+3. **Component registries — Layer-2 structural knowledge, not Layer-3 implementation taxonomies.**
+   - The Kaishu component registry contains 100 reusable candidate components; other script-specific component registries are similarly candidate structural inventories.
+   - These describe written-character component identity, positional/allographic variation and candidate decomposition. They are not geometry/trajectory algorithms.
+   - Keep their semantic ownership in Layer 2 as supporting knowledge, not as additional canonical WORK concept IDs. Link their records to the canonical WORK component concepts and preserve the candidate/evidence status. Do not infer exact-glyph decomposition or stroke order from inventory membership.
+
+4. **Exemplar studies and annotation batches — not taxonomies.**
+   - `*_exemplar_character_studies_*.json` and `five_script_exemplar_annotation_batch_01.json` contain source-/witness-specific candidate annotations, occurrence records, decomposition hypotheses and image-alignment/evidence status.
+   - They are research or notation-instance data, not general taxonomies and not Layer-3 execution profiles. Raw evidence/claim review belongs in Layer 1; accepted notation structures may be promoted to Layer-2 score/instance data. Keep their status and source links explicit.
+
+5. **Japanese and Korean localized stroke catalogues — crosswalk resources, not duplicate canonical taxonomies.**
+   - The Japanese registry explicitly defines zero new Japanese-only stroke IDs at present and asks for a reviewed crosswalk to shared Han concepts.
+   - The Korean Hangul registry explicitly defines zero new Korean-only primitive stroke IDs at present and distinguishes Hangul-specific composition from generic geometry.
+   - This is consistent with single ownership. However, the Japanese candidate crosswalk currently points to old `KAI.STROKE.*` identifiers; update those references to canonical Layer-2 CWSR IDs only after the crosswalk is reviewed.
+
+6. **Legacy resources.**
+   - `taxonomy.json` and `symbols.json` remain legacy production resources and are not loaded by the modular taxonomy loader.
+   - The older Kaishu component registry under `taxonomy/legacy/` remains archived. Do not treat any of these as current canonical taxonomy without an explicit migration decision.
+
+### Layer-3 audit: implementation resources and duplicated semantic vocabularies
+
+The inspected Layer-3 tree has no separate manifest-driven taxonomy directory. Its taxonomy-like content is embedded in Python sets, free-string schema fields, and implementation/profile resources.
+
+| Layer-3 resource | Finding | Recommended treatment |
+|---|---|---|
+| `layer3_implementation/performance.py` — `ACTIONS` | Contains `enter`, `press`, `move`, `accelerate`, `decelerate`, `turn`, `pause`, `lift`, `connect`, `finish`. These overlap directly with Layer-2 PERFORMANCE/RHYTHM semantics. | Do not maintain as a second semantic action taxonomy. Consume Layer-2 concept IDs and map them to Layer-3 operation names. Keep operation tokens only as implementation API commands. |
+| `layer3_implementation/interpretation.py` — `SYMBOL_ACTIONS` and profile adjustments | Maps symbols to the same action labels and transforms dynamics, pace and ink labels. | Symbol meaning should resolve through Layer-2 notation concepts. Layer 3 performs the selected interpretation and parameter conversion. |
+| `layer3_implementation/instance.py` — `STROKE_TYPES` | Contains generic labels `dian/heng/shu/pie/na/ti/zhe/gou/compound`, duplicating Layer-2 WORK stroke-family identity if treated as taxonomy. | Keep internal normalized command/dispatch keys if needed, but accept/reference a typed Layer-2 stroke concept ID and map it to the implementation key. |
+| `layer3_implementation/crs/schemas/profiles/calligraphy-realization.schema.json` — `gestureAction.semantic_action` | Free string despite representing semantic action. `rhythm_refs` and `performance_refs` are also untyped strings. | Make semantic action a typed Layer-2 concept reference; constrain rhythm/performance refs to the corresponding canonical ID namespaces. Keep execution phase types only where they describe Layer-3 stages. |
+| `layer3_implementation/rsl/schemas/implementation-instance.schema.json` — `stroke_family` | Free string can duplicate Layer-2 stroke identity. | Replace/supplement with a typed source Layer-2 WORK concept reference; retain geometry/algorithm/backend identifiers as Layer-3 fields. |
+| `layer3_implementation/rsl/cwsr_simulator.py` | Reads `stroke_family` for procedural seed geometry and writes it to implementation events. Geometry generation itself is implementation. | Resolve source stroke concept ID through an explicit mapping to the simulator's geometry strategy; do not use an untyped string as the semantic identity. |
+| `layer3_implementation/performers/profiles.json` | Restrained/expressive/free-flowing presets and tempo/dynamics/gesture/ink configuration. These are computational configuration presets, not universal notation concepts. | Keep in Layer 3 as implementation profiles; do not promote them to a universal taxonomy. Keep configuration parameters distinct from semantic score intentions. |
+| `layer3_implementation/real_calligraphy/stroke_registry.py` | Runtime name-to-function dispatch registry. | Keep in Layer 3; it is executable dispatch, not a semantic taxonomy. |
+| CRS task types, task statuses, geometry statuses, dependency relations, renderer/simulator/backend capabilities, material profiles, coordinate systems, trajectories and calibrated physical parameters | Describe realization workflow and implementation. | Keep in Layer 3. Do not move them to Layer 2. |
+
+### Specific semantic crosswalk identified
+
+The following is an overlap map, not a claim that each pair is semantically identical in every context. Resolve the exact Layer-2 concept at score-authorship time; avoid ambiguous generic labels.
+
+| Layer-3 label | Relevant Layer-2 owner / candidate concepts |
+|---|---|
+| `enter` | PERFORMANCE: `cwsr.performance.action.enter`, `cwsr.performance.brush.entry_method` |
+| `press` | PERFORMANCE: `cwsr.performance.press`, `cwsr.performance.character.performance.pressure_intention` |
+| `move` | PERFORMANCE: `cwsr.performance.action.move`, `cwsr.performance.brush_gesture` |
+| `connect` | PERFORMANCE: `cwsr.performance.action.connect`; distinguish from WORK visible/implied connection concepts |
+| `finish` | PERFORMANCE: `cwsr.performance.action.finish`, `cwsr.performance.brush.finishing_method` |
+| `lift` | PERFORMANCE: `cwsr.performance.lift` |
+| `turn` | PERFORMANCE: `cwsr.performance.brush_turn`; distinguish from WORK stroke turning geometry |
+| `accelerate` / `decelerate` | RHYTHM: `cwsr.rhythm.accelerate` / `cwsr.rhythm.decelerate` |
+| `pause` | RHYTHM: `cwsr.rhythm.short_pause`, `cwsr.rhythm.long_pause`, `cwsr.rhythm.character.rhythm.pause_and_release`; choose by actual scope/meaning |
+| Layer-3 `pace` values | RHYTHM concepts; Layer 3 may convert them to selected tempo/speed parameters |
+| Layer-3 `ink` labels | WORK visible-ink appearance concepts where describing appearance; numeric wetness/ink-load/material state remains Layer-3 physical configuration |
+| Layer-3 `expression` labels | PERFORMANCE concepts; performer preset names remain implementation configuration |
+| Layer-3 dynamics/pressure values | Distinguish Layer-2 dynamic/pressure intention from calibrated Layer-3 force, pressure curve, width and opacity parameters |
+
+The current Layer-2 taxonomy includes PERFORMANCE dynamics `dynamic_f`, `dynamic_mf`, `dynamic_mp`, `dynamic_p`; RHYTHM acceleration/deceleration; WORK visible ink appearance; and PERFORMANCE expression/pressure concepts. Layer 3 must not redefine these as competing semantic categories. Physical/calibrated parameters remain Layer 3 and must not be presented as if they were notation semantics.
+
+### Important quality gaps inside the canonical Layer-2 taxonomy
+- All 226 concepts are still `PROPOSED`; none is marked SOURCE_SUPPORTED, EXPERT_REVIEWED or VALIDATED.
+- All relation arrays are empty. Cross-domain links and links from supporting catalogues to canonical concepts therefore remain to be designed and reviewed.
+- Some WORK concepts repeat broad labels at different scopes (for example center-axis, alignment, density and white-space ideas). These may be legitimate scope-specific distinctions, but their definitions/relations should be reviewed for redundancy and a single-concept/multiple-scope representation before expanding the taxonomy.
+- The exact 32-name duplication between the Kaishu canonical stroke-type partition and the separate Kaishu registry must be reconciled.
+- The Japanese candidate crosswalk references the old KAI stroke IDs rather than the current canonical CWSR IDs.
+
+### Recommended ownership rule reaffirmed
+- **Layer 1:** sources, witness metadata, claim-level evidence, terminology research, confidence, contradictions and review decisions.
+- **Layer 2:** one canonical notation-semantic taxonomy (WORK/RHYTHM/PERFORMANCE), notation symbols, notation profiles, and accepted notation instances. Supporting catalogues remain non-canonical until reviewed and linked to one owning domain.
+- **Layer 3:** realization tasks, executable commands, operation mappings, backend/performer/material profiles, physical parameters, geometry/trajectories, coordinate systems, simulation/rendering and execution state. Layer 3 references Layer-2 concept IDs and never redefines their semantic meaning.
+
+### Proposed follow-up sequence (no changes authorized by this audit)
+1. Correct the WORK README count/partition description to match the manifest.
+2. Establish the canonical Kaishu stroke ID crosswalk and deprecate the duplicate KAI stroke identity as an authoritative identifier; preserve useful evidence and glyph metadata.
+3. Review the 72 script-specific stroke-realization candidate records and assign each to WORK, RHYTHM or PERFORMANCE, or leave it unpromoted; link to canonical IDs without copying definitions.
+4. Review all component registries and exemplar datasets, separating reusable structural candidates from witness-specific evidence and accepted notation instances.
+5. Refactor Layer-3 action/pace/ink/expression handling to accept typed Layer-2 references and map them to implementation commands/parameters.
+6. Type CRS `semantic_action` and RSL `stroke_family` source references; preserve implementation-specific geometry and command fields.
+7. Add explicit cross-domain relations and supporting-catalogue crosswalks only after semantic review.
+8. Validate with the loader, JSON Schema, semantic cross-reference checks, compiler/RSL tests and full CI.
+
+### Scope, approval and safety
+This record documents findings and recommendations only. No taxonomy files, manifests, README, schemas, code, tests, fixtures, scores or generated artifacts were changed. No file was moved or deleted. The proposed verse/poetic textual-structure taxonomy remains withdrawn. Any implementation requires a separate path-by-path diff, risks and validation plan and explicit user approval. `master` remains untouched.
+
+---
+
 ## 2026-12-26 — Single-owner rule for Layer-2 and Layer-3 taxonomies; withdraw verse proposal
 
 **Record type:** Cross-layer taxonomy ownership decision and audit record  
