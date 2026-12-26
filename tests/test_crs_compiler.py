@@ -95,8 +95,6 @@ class CompilerTests(unittest.TestCase):
         )
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 
@@ -109,3 +107,6 @@ class LayoutAndComponentCompilerTests(unittest.TestCase):
         self.assertEqual(result["realization_hierarchy"]["resolved_layout"]["layout"]["writing_mode"], "vertical")
         self.assertEqual(result["realization_hierarchy"]["resolved_components"][0]["status"], "whole_character_fallback")
         self.assertEqual(score, before)
+
+if __name__ == "__main__":
+    unittest.main()
