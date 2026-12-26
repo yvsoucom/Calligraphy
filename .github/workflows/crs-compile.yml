@@ -2,22 +2,27 @@
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
 
-name: Compile and validate Li Bai CRS instance
+name: Compile, simulate and validate Li Bai CRS realization
 
 on:
   push:
     branches: [research/three-layer-agi]
     paths:
+      - ".github/workflows/crs-compile.yml"
       - "layer3_implementation/crs/compiler/**"
+      - "layer3_implementation/crs/realization/**"
       - "layer3_implementation/crs/schemas/**"
       - "layer3_implementation/crs/validation.py"
+      - "layer3_implementation/real_calligraphy/stroke_physics.py"
+      - "layer3_implementation/real_calligraphy/svg_renderer.py"
       - "tests/test_crs_compiler.py"
+      - "tests/test_crs_simulation.py"
 
 permissions:
   contents: write
 
 jobs:
-  compile-crs:
+  compile-simulate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,9 +31,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.10"
-      - name: Install CRS validation dependency
-        run: python -m pip install jsonschema
-      - name: Compile and validate Li Bai CRS fixture
+      - name: Install CRS and raster-rendering dependencies
+        run: python -m pip install jsonschema cairosvg
+      - name: Compile and validate Li Bai CRS fixture from immutable CWSR source
         run: |
           PYTHONPATH=. python - <<'PY'
           import json
@@ -47,14 +52,22 @@ jobs:
           )
           validate_crs_instance(json.loads(output_path.read_text(encoding="utf-8")))
           PY
-      - name: Run focused CRS compiler tests
+      - name: Run CRS compiler regression tests
         run: PYTHONPATH=. python -m unittest discover -s tests -p 'test_crs_compiler.py' -v
-      - name: Commit regenerated fixture
+      - name: Run CRS realization and provenance tests
+        run: PYTHONPATH=. python -m unittest discover -s tests -p 'test_crs_simulation.py' -v
+      - name: Simulate the generated CRS instance and render SVG and PNG
+        run: |
+          PYTHONPATH=. python -m layer3_implementation.crs.realization.calligraphy_simulator \
+            --crs layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json \
+            --output-dir artifacts/calligraphy/libai_jingyesi
+      - name: Commit validated CRS fixture, simulation report and images
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json
+          git add artifacts/calligraphy/libai_jingyesi/
           if ! git diff --cached --quiet; then
-            git commit -m "data: regenerate Li Bai CRS v0.3.0 instance"
+            git commit -m "artifacts: render Li Bai CRS calligraphy simulation"
             git push
           fi
