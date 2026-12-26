@@ -36,7 +36,7 @@ class KaishuTaxonomyValidationTests(unittest.TestCase):
 
     def test_duplicate_stroke_ids_are_rejected(self):
         registry = copy.deepcopy(self.strokes)
-        registry["concepts"].append(copy.deepcopy(registry["stroke_types"][0]))
+        registry["concepts"].append(copy.deepcopy(registry["concepts"][0]))
         self.assertTrue(any("duplicate" in error for error in validate_stroke_registry(registry)))
 
     def test_duplicate_component_ids_are_rejected(self):
