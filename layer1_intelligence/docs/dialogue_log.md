@@ -3660,3 +3660,24 @@ Root cause is a second consumer not identified in the initial dependency audit: 
 The user approved the original four implementation paths (validator, test, Japanese candidate crosswalk, deletion), not this newly discovered fifth path. Therefore this integration correction has **not** been applied pending separate explicit approval. Do not work around it by accepting an empty registry, recreating the deleted file, or weakening validation.
 
 The targeted tests and schema/semantic conformance passed, but the full suite is not green until this integration correction is approved, applied and revalidated.
+
+
+### Approved resolver integration correction — 2026-12-26
+
+The user explicitly approved the additional one-file integration correction after the full-suite failure identified the missed consumer. Scope was limited to:
+
+- `layer1_intelligence/notation_authoring/character_knowledge_resolver.py`
+
+Implementation:
+- Replaced the retired `kaishu_stroke_type_registry_v1.1.json` path with the manifest-backed canonical `layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json` path.
+- Reads the canonical `concepts` array.
+- Derives `stroke_type_count` from the canonical concepts.
+- Derives Chinese feature names from each concept's `name.zh` field.
+- Passes the loaded canonical taxonomy document to `validate_stroke_registry`.
+- Preserves the resolver's existing report keys and conservative evidence policy; no fallback, inferred labels, or weakened validation was introduced.
+
+Commit: `f58cc5517fccd9b18d200a38131f1382398e8647`.
+
+The user's approval covers this single additional integration file only. No tests, score fixtures, other consumers, taxonomy data, or unrelated files were changed as part of this correction. The dialogue log is updated separately to preserve the approval and implementation record. GitHub Actions verification for the resolver commit is pending; do not claim the full suite is green until the completed run is inspected.
+
+All work remains on `research/three-layer-agi`; `master` remains untouched and no merge was performed.
