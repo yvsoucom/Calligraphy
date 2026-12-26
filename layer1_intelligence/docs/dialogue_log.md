@@ -1,3 +1,49 @@
+## 2026-12-26 — Single-owner rule for Layer-2 and Layer-3 taxonomies; withdraw verse proposal
+
+**Record type:** Cross-layer taxonomy ownership decision and audit record  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user asked to remove the proposed verse/poetic textual-structure taxonomy, check taxonomy placement between Layer 2 and Layer 3, prevent the same taxonomy from being maintained in both layers, and save this discussion.
+
+### Decisions
+1. **Withdraw the verse proposal.** Do not add verse lines, couplets, stanzas, refrains, poetic-unit hierarchies, or a separate poetic/textual-structure taxonomy to CWSR WORK as part of this project direction. This withdraws the proposal from the prior cross-layer audit; it does not authorize deletion or rewriting of existing score text/content fields.
+2. **One semantic concept, one owning layer.** A notation-semantic concept has one canonical owner and one canonical definition/ID. Do not create a second independently maintained copy of the same semantic taxonomy in another layer.
+3. **Layer 2 owns notation semantics.** The CWSR semantic domains WORK, RHYTHM and PERFORMANCE remain in Layer 2. Layer-2 score instances reference their concept IDs.
+4. **Layer 3 owns realization and implementation vocabulary.** Layer 3 may define executable command names, backend APIs, renderer/simulator capabilities, performer/device profiles, geometry/trajectory parameters, coordinate systems, task types, task statuses and dependency relations. These describe realization or implementation, not a second definition of Layer-2 notation semantics.
+5. **Layer 3 references rather than duplicates Layer 2.** Where a Layer-3 operation corresponds to a Layer-2 concept, represent the relationship as an explicit mapping from the Layer-2 concept ID to a namespaced implementation operation/profile. Do not maintain a parallel semantic label set with competing meanings or IDs.
+6. **Layer 1 remains the research/evidence layer.** It stores source records, terminology research, provenance, claim-level evidence, confidence, contradictions and review decisions. Research catalogues may propose concepts but do not silently become a second canonical runtime taxonomy.
+7. **Supporting catalogues are not automatically canonical taxonomies.** Keep the distinction explicit between a canonical Layer-2 concept, a source-backed or provisional supporting catalogue, a legacy production resource, and a Layer-3 implementation registry.
+
+### Audit findings reviewed
+- Layer 2 currently declares one CWSR taxonomy composed of three peer domains: WORK, RHYTHM and PERFORMANCE, plus a shared scope resource. The modular taxonomy README says the manifest is authoritative and that a complete domain requires loading every manifest-declared file.
+- WORK includes visible written-work organization, stroke forms/types, components, character structure and line/page/whole-work composition. Five script profiles are stored under WORK; script-specific supporting catalogues are not automatically canonical concepts.
+- RHYTHM owns temporal semantics such as pace, duration, pulse, pauses, accents, cadence and temporal relations.
+- PERFORMANCE owns calligraphic performance/gesture semantics such as entry, movement, connection, finishing, brush orientation, pressure intention, lift and turning.
+- The Layer-2 modular taxonomy is marked PROPOSED. Structural loading or schema validation does not by itself confer expert/practitioner approval.
+- Layer 3's CRS task statuses and dependency relations are realization workflow protocol and should remain in Layer 3.
+- Layer 3's performer profiles, geometry/coordinate data, trajectories, renderer/simulator/backend capabilities and runtime stroke dispatch registry are implementation resources, not duplicates of the Layer-2 semantic taxonomy.
+- The inspected Layer-3 `performance.py` has an `ACTIONS` set (`enter`, `press`, `move`, `accelerate`, `decelerate`, `turn`, `pause`, `lift`, `connect`, `finish`) and separate allowed-value sets for dynamics, pace, ink state and expression. Some of these terms overlap semantically with Layer-2 PERFORMANCE and RHYTHM. The file currently interprets symbolic scores into timed Layer-3 events. Its semantic action vocabulary should therefore be audited for conversion to explicit Layer-2 concept references plus Layer-3 executable mappings; implementation command names may remain where they are truly backend/API operations.
+- The RSL schema's `stroke_family` string risks carrying a second stroke-semantic identity. It should ultimately reference the appropriate Layer-2 WORK concept ID, while keeping geometry/algorithm identifiers in Layer 3.
+- CRS task `semantic_action` should likewise refer to a Layer-2 concept ID when it denotes notation semantics; CRS task type/status and executable operations remain Layer-3 realization vocabulary.
+
+### Taxonomy count/manifest issue to resolve before edits
+The inspected WORK manifest declares eight concept files and 158 concepts, including the script-specific `stroke_types/kaishu.json` file with 32 entries. The README reports seven WORK family partitions and 119 concepts. The seven general WORK partition counts in the manifest sum to 126, before the 32 script-specific stroke-type concepts. These published counts and descriptions are inconsistent. Run the repository taxonomy loader and reconcile the actual assembled counts, uniqueness and manifest/README descriptions before editing taxonomy content or documentation.
+
+### Reconciliation direction (not yet implemented)
+1. Keep canonical WORK/RHYTHM/PERFORMANCE semantics in Layer 2 only.
+2. Do not introduce verse/poetic textual-structure concepts.
+3. Audit every Layer-3 semantic-looking label against Layer-2 IDs. For genuine semantic overlap, replace duplicated definitions with typed Layer-2 references and explicit Layer-3 mapping records.
+4. Retain Layer-3-only implementation concepts and command/configuration vocabularies where they are genuinely about execution, not notation meaning.
+5. Audit supporting catalogues and legacy `taxonomy.json`/`symbols.json` separately; do not silently promote, delete or migrate them.
+6. Resolve the WORK manifest/README count discrepancy using the actual taxonomy loader before modifying counts.
+7. For any future implementation, present the exact path-by-path diff, risks and validation plan and obtain separate approval. Do not change schemas, compiler, score instances, fixtures or taxonomy data under this discussion-only decision.
+
+### Scope and repository safety
+This commit records the ownership decision and audit findings only. It does not move, delete, rename or rewrite taxonomy files; does not modify schemas, compiler, tests or fixtures; and does not change the authoritative CWSR score. The branch remains `research/three-layer-agi`; `master` remains untouched.
+
+---
+
 Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the repository-root `LICENSE` file.
 
 
