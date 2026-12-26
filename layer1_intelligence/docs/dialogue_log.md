@@ -4557,3 +4557,113 @@ The exact schema fields and default policy should be designed after inspecting t
 ### Design decision status and next step
 
 The recommended direction is a configurable page frame with A4 as one default profile, calculated page/line/character placement, and optional character-local Jiugongge/9×9 guides. This record captures the recommendation and trade-offs; it does **not** authorize implementation. Before coding, audit the current CRS schema, fixture and simulator layout behavior, then present the exact affected-file plan, schema proposal, migration/compatibility risks and validation plan for approval. Keep all work on `research/three-layer-agi`; do not merge or modify `master`.
+
+
+## 2026-12-27 — CRS page/line/character geometry audit and implementation proposal
+
+**Record type:** Read-only implementation audit and proposed design; code changes pending explicit approval
+**Repository:** `yvsoucom/Calligraphy`
+**Branch:** `research/three-layer-agi`
+**Audited branch head:** `3af2cd490f28e5a87d0ca8d15922bc9e00d2fe08`
+
+### User authorization and scope
+
+Following the prior recommendation to audit the current CRS schema, fixture and simulator before changing implementation, the user said: “yes, do it, and save this discussion”. This authorizes the audit and design proposal. This record does not treat that statement as approval to change implementation files; the exact implementation scope and risks are presented for review first.
+
+### Files and evidence inspected
+
+- `layer3_implementation/crs/schemas/crs-core.schema.json` — CRS Core contract.
+- `layer3_implementation/crs/schemas/profiles/calligraphy-realization.schema.json` — calligraphy realization profile and hierarchy schema.
+- `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json` — current Li Bai CRS fixture.
+- `layer3_implementation/crs/validation.py` — structural/reference and Draft 2020-12 validation.
+- `layer3_implementation/crs/compiler/cwsr_v1_2_1.py` and `layer3_implementation/crs/resolvers/layout.py` — compilation and layout inheritance.
+- `layer1_intelligence/notation_authoring/layout_profiles/traditional_calligraphy_v1.json` — current Composer layout defaults.
+- `layer3_implementation/crs/realization/work.py`, `page.py`, `line.py`, `character.py`, `geometry.py`, `context.py`, `rendering.py`, `simulator.py`, `report.py`.
+- `tests/test_crs_simulation.py`.
+
+### Audit findings
+
+1. **The renderer currently ignores the resolved layout.** `rendering.py` hard-codes a 1120×1120 square canvas, 160-pixel character cells, fixed margins (110/150 px), a 70-pixel line gap and a 34-pixel character gap. It places columns and characters from loop indices. It does not consume the fixture's `realization_hierarchy.resolved_layout`.
+2. **Hierarchy modules are currently pass-through orchestration.** `page.py`, `line.py` and `character.py` resolve source context and call their children, but do not calculate page bounds, line regions, character slots, or coordinate transforms.
+3. **Some useful layout semantics already exist.** The fixture's `resolved_layout` contains vertical writing, top-to-bottom character direction, right-to-left line order, centered line alignment, normalized margins of 0.08, relative line/character gaps of 1, and character `relative_scale=1). Their origins distinguish `composer_default` from `inherited`; notes explicitly say these are not historical physical-layout evidence.
+4. **Current Li Bai fixture structure:** one page, four lines, five characters per line (20 characters total). The text is `床前明月光`, `疑是地上霜`, `举头望明月`, `低头思故乡`.
+5. **Physical page geometry is not specified.** The fixture's page format is `unspecified`; the Composer profile likewise says `unspecified`. The calligraphy profile's `spatial_frame` is absent/empty. No explicit physical width/height, unit, orientation, content rectangle or page-level coordinate frame is currently present.
+6. **Schema gaps:** CRS Core has no page geometry contract. The calligraphy profile has a `spatial_frame` with only generic `coordinate_system`, `units` and `description`; `workRealization.layout_context` and `resolved_layout` are permissive generic objects. Page/line/character realization nodes expose contexts but no typed geometry. The validator only checks that any resolved character `relative_scale` is positive; it does not validate dimensions, margins, coordinate ranges, fit, transforms, ordering or overlap.
+7. **Current geometry utility is insufficient for hierarchy placement.** `geometry.py` scales source median points from a 1024-unit source canvas into a fixed 160-unit cell and supports translation only. It does not compose character scale/offset, line placement, page placement, or output-unit conversion.
+8. **Layer-1 Composer layout profile is a semantic/default source, not a renderer.** `traditional_calligraphy_v1.json` defines relative normalized margins, relative gaps and a neutral uniform character scale. It correctly says these are defaults, not historical measurements. The layout resolver applies explicit > inherited > Composer-default precedence but does not derive physical coordinates.
+
+### Recommended geometry architecture
+
+Adopt hierarchical local coordinate frames and composable transforms:
+
+- **Page frame:** physical or digital width/height, units, orientation, margins and content rectangle. Keep source-authored page format separate from output-selected page format.
+- **Page layout engine:** calculates page bounds and line/column regions using writing mode, direction/order, margins, line count, and layout constraints.
+- **Line frame:** each line/column has an anchor, extent, direction, alignment, and an ordered sequence of character slots. The layout engine accommodates unequal line lengths and non-uniform spacing.
+- **Character frame:** each character has a normalized local frame, nominal cell/box, anchor, scale, optional offset/rotation, and actual occupied bounds where evidence exists. Character size/placement may vary; a nominal cell is a placement scaffold, not a claim that ink fills the cell.
+- **Optional internal guide:** support a Jiugongge 3×3 guide and an optional 9×9 higher-resolution guide (including a Shu Dao-style profile). The guide is character-local and advisory by default. It describes relative regions/axes/proportions; it must not force stroke paths onto grid lines or imply false geometric precision.
+- **Stroke geometry:** retain source-linked median points in the character-local source frame. Apply character → line → page → output transforms. A grid/slot may position existing geometry but must never create missing stroke geometry.
+
+Use normalized coordinates in local frames, then convert to the chosen output units. Coordinate conventions (origin, positive axes, writing direction, transform order) must be explicit and tested. Store layout provenance/origin for authored, inherited, defaulted and Layer-3-derived values.
+
+### Page-size policy
+
+- Keep the Layer-1 Composer's source page format as `unspecified` when the author has not specified a physical page or historical witness format. Do not turn a rendering convenience into a historical claim.
+- Provide **A4 portrait (210 × 297 mm) as the default print/export profile**, not as a mandatory CRS source-page size. Also support landscape, square/custom canvases and future scroll/album formats.
+- When page format is unspecified, Layer 3 may select A4 for a print render and record that selection as implementation/output configuration (not source evidence). The simulator should not silently write that selection back into the Layer-2 score or claim it was the historical paper.
+- Use the existing relative margins (0.08 each side) only as a neutral initial layout profile unless an explicit authoring choice overrides them. The physical margin is calculated from the selected page dimensions.
+
+### Proposed layout calculation for the current fixture
+
+For A4 portrait, with 8% normalized margins, the content rectangle is 176.4 mm wide × 249.48 mm high. With four vertical columns and five characters per column, a regular initial layout can calculate column centers from the available width and character anchors from the available height. Nominal square character cells should fit both the column pitch and character pitch; the renderer should not blindly use a fixed 160-pixel square. The exact gap/fit algorithm should be deterministic and permit explicit per-line/per-character adjustments. It should report overflow rather than silently clipping or compressing beyond configured limits.
+
+Traditional vertical profile: characters flow top-to-bottom; columns flow right-to-left. This is a configurable profile, not a universal direction for all scripts or works.
+
+### Proposed file-level implementation scope (for approval)
+
+Existing files likely to update:
+- `layer3_implementation/crs/schemas/profiles/calligraphy-realization.schema.json` — define typed page geometry, line placement, character frames and optional guide-grid metadata, with bounded numeric values and explicit units/origins.
+- `layer3_implementation/crs/validation.py` — semantic checks for dimensions, margins, coordinate ranges, positive scales, frame references, fit/overflow and transform validity.
+- `layer3_implementation/crs/realization/context.py` — expose immutable layout configuration and distinguish source/authored context from resolved geometry.
+- `layer3_implementation/crs/realization/page.py`, `line.py`, `character.py` — calculate and attach their resolved geometric frames/placements while preserving hierarchy.
+- `layer3_implementation/crs/realization/geometry.py` — add normalized-frame and affine-transform composition utilities while preserving source geometry extraction.
+- `layer3_implementation/crs/realization/rendering.py` — render from calculated geometry rather than hard-coded loop-index placement; support A4 portrait output and configurable canvases.
+- `layer3_implementation/crs/realization/simulator.py` and `report.py` — accept/record output page profile, resolved layout, geometry coverage and warnings.
+- `tests/test_crs_simulation.py` — add layout, coordinate, transform, override, grid and output regression tests.
+- `layer3_implementation/crs/realization/README.md` and `layer3_implementation/README.md` — document layout behavior and epistemic limits.
+- `layer1_intelligence/docs/dialogue_log.md` — record approval, implementation and validation.
+
+Potential new file:
+- `layer3_implementation/crs/realization/layout.py` — deterministic page/line/character layout calculation, separated from rendering.
+
+Conditional scope:
+- `layer1_intelligence/notation_authoring/layout_profiles/traditional_calligraphy_v1.json` should change only if the user approves changing Composer authoring defaults. The preferred first implementation can preserve current source-neutral relative defaults and select A4 only at Layer-3 export time. This avoids mutating the authoritative CWSR score and avoids implying a historical page size.
+- CRS Core schema version should be changed only if the new fields require a core-contract change. Prefer keeping generic geometry additions in the calligraphy profile schema unless cross-profile CRS consumers genuinely need them. If the profile schema contract changes incompatibly, increment the profile version and document migration behavior; do not silently reinterpret existing v0.2.0 fixtures.
+
+### Risks and controls
+
+1. **False historical inference:** A4 is only an output default when source format is unspecified. Preserve provenance and explicit unknowns.
+2. **Layout rigidity:** equal cells/gaps are only a baseline. Permit evidence-backed or explicitly authored variation and avoid a fixed whole-page 9×9 grid.
+3. **Grid overreach:** Jiugongge/9×9 is an optional character-local guide; it must not constrain brush paths or substitute for geometry.
+4. **Coordinate mismatch:** source median points use their own 1024-unit frame and are scaled to a fixed cell today. Define axis/origin/unit conventions and test complete transform composition before switching rendering.
+5. **Overflow and aspect ratio:** variable line lengths, character counts, scale and offsets may exceed page bounds. Detect and report overflow; do not silently clip, distort, or rescale artistic proportions without an explicit policy.
+6. **Compatibility:** current SVG is square and uses fixed positions. An A4 portrait output changes SVG dimensions and visual placement. Preserve artifact filenames and report compatibility where possible; add deterministic visual/layout regression tests.
+7. **Evidence integrity:** layout-derived transforms are implementation results, not new source geometry. Keep all 42 currently simulatable strokes source-linked and 111 unresolved in the Li Bai regression; do not synthesize trajectories.
+8. **Cross-layer ownership:** WORK owns notation composition semantics in Layer 2; Layer 3 owns coordinate frames, transforms, layout algorithms and rendering. Do not create duplicate notation taxonomies.
+
+### Required validation plan
+
+- Validate both CRS schemas and the fixture under Draft 2020-12 after any schema change.
+- Test A4 portrait dimensions and unit conversion; landscape, square and custom page formats.
+- Test normalized margins/content bounds and all four writing-direction combinations supported by the implementation.
+- Test line/column order, top-to-bottom character anchors, variable line lengths, unequal character counts and deterministic spacing.
+- Test explicit > inherited > Composer-default precedence and record each resolved value's origin.
+- Test Jiugongge 3×3 and 9×9 guide coordinates, optional visibility, and the invariant that guide grids do not alter source stroke paths.
+- Test character scale/offset, transform composition, known point coordinates, transform order and bounds.
+- Test overflow/warnings and ensure no silent clipping, distortion or invented geometry.
+- Test that the CRS input, authoritative Layer-2 CWSR source and existing CRS fixture remain unchanged.
+- Preserve the Li Bai baseline: 20 characters, 153 CRS stroke entries, 42 source-geometry strokes simulated, 111 unresolved; compare source geometry hashes/provenance before and after.
+- Run focused CRS compiler/simulator tests and the full repository suite; inspect generated SVG/PNG and report artifacts.
+
+### Change-control status
+
+This is a read-only audit and proposal. No source code, schema, fixture, Layer-2 score, Composer profile, generated artifact or test file was changed. No implementation commit was made. The audited branch head remains `3af2cd490f28e5a87d0ca8d15922bc9e00d2fe08`; `master` remains untouched and no merge is performed. Implementation should begin only after review/approval of the file-level plan and schema contract above.
