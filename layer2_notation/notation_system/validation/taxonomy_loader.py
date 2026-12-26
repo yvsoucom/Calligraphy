@@ -1,4 +1,8 @@
-"""Manifest-driven loader for modular CWSR domain taxonomies."""
+"""Manifest-driven loader for modular CWSR taxonomies, including typed layout metadata.
+
+Concept extension fields remain domain data: the JSON Schema governs their known
+shape while the loader preserves evidence, review status and script applicability.
+"""
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
