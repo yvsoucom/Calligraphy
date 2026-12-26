@@ -4487,3 +4487,73 @@ The branch comparison against `master` reports **161 commits ahead, 0 behind**, 
 ### Outcome
 
 The full hierarchical CRS simulator refactor is implemented, the CRS and repository CI workflows passed, the Li Bai output coverage baseline is preserved, and the approval plus implementation discussion is recorded here. Future work may improve geometry coverage or introduce richer type-specific realization semantics only when the necessary evidence and score-authored information are available; this refactor does not infer them.
+
+
+## 2026-12-27 — CRS page, line and character layout geometry recommendation
+
+**Record type:** Architecture recommendation and design discussion; implementation not yet authorized
+**Repository:** `yvsoucom/Calligraphy`
+**Branch:** `research/three-layer-agi`
+
+### User question
+
+The user asked whether the page default should be A4, how page geometry should calculate line placement and character placement, and whether human-like writing should use grid-relative geometry such as Jiugongge (九宫格) or a Shu Dao 9×9 grid. The user requested advantages, disadvantages, a recommendation, and that this discussion be saved.
+
+### Recommendation
+
+Adopt a **hierarchical, grid-relative layout model**. Do not make A4 dimensions or a fixed 9×9 grid the universal geometry.
+
+1. **Page coordinate frame:** define physical/digital width, height, units, margins, content rectangle, orientation and writing direction. A4 portrait (210 × 297 mm) is a convenient default print profile, but page size must be configurable (including landscape, square, album/scroll formats and arbitrary digital canvases).
+2. **Page composition and line placement:** calculate line/column origins, direction, extent, spacing and ordering from the page content rectangle plus WORK composition semantics and selected layout profile. Support traditional Chinese vertical flow (top-to-bottom, columns right-to-left) as a profile, not as a hard-coded universal rule.
+3. **Line coordinate frame:** each line owns an ordered sequence of character slots/anchors, line extent, baseline or center axis where applicable, and inter-character spacing. Character placement is calculated from line direction, line bounds, count/sequence, spacing rules and score-authored composition. Do not assume every line has equal length or every gap is uniform.
+4. **Character coordinate frame:** each character has a local normalized frame and a nominal cell/bounding region. Store its anchor, scale, occupied bounds, alignment and permitted offsets/variation. The actual ink/character bounds may differ from the nominal cell; allow expressive variation, unequal character sizes, visual balance, and limited overlap where the score/source evidence supports it.
+5. **Character-internal guide grid:** Jiugongge / a 9×9 relative grid may be offered as an optional character-analysis and placement scaffold. It can describe relative regions, center axes, proportions and component placement. It must not force every stroke onto grid intersections or replace source-derived stroke geometry.
+6. **Stroke geometry:** preserve source-linked local geometry (e.g. median points) in the character-local frame, then compose character → line → page transforms. Grid coordinates establish reference frames and placement; they do not manufacture missing stroke trajectories. Missing geometry remains explicitly unresolved.
+
+### Alternatives and trade-offs
+
+| Approach | Advantages | Disadvantages | Decision |
+|---|---|---|---|
+| Fixed A4 page | Familiar print size; predictable margins and output | Cannot represent square, scroll, album, screen or other paper formats without distortion or exceptions | Use as a default output profile only |
+| Fixed 9×9 grid across the whole page | Simple indexing and regular coordinates | Does not naturally model variable line lengths, page margins, column flow, different character sizes or expressive composition | Reject as the universal page model |
+| Jiugongge / 9×9 guide inside each character | Useful for center, proportion, balance and component-relative placement; scale-independent | Can make calligraphy rigid if treated as mandatory stroke geometry; grid resolution may imply false precision | Support as an optional character-local guide |
+| Pure absolute coordinates | Maximum fidelity for measured source geometry | Harder to scale, compare, adapt to other page sizes and author reusable layouts | Retain for measured stroke geometry, but not as the only layout abstraction |
+| Hierarchical normalized coordinate frames | Separates page, line, character and stroke concerns; scales across formats; supports regular and expressive layouts; allows local testing and transforms | More metadata and layout logic; requires explicit coordinate conventions and inheritance | **Recommended architecture** |
+
+### Suggested calculation model
+
+Use normalized local coordinates (typically [0,1] in each frame) for layout and composition, with explicit transforms to physical units or output pixels.
+
+- Page frame: page width/height and margins define the content rectangle.
+- Page layout engine: derives line/column regions from writing direction, line count/order, spacing and composition constraints.
+- Line layout engine: derives character anchors/cells from sequence, line extent, character count, inter-character gaps and rhythm/composition information.
+- Character layout engine: maps its local frame to its page position and may expose a 9×9 guide, centerline, diagonals or other script-specific guides.
+- Stroke realization: transforms source-linked geometry through the character, line and page frames. Keep source geometry separate from layout-generated transforms.
+
+For a regular layout, the engine may calculate equal nominal slots as a starting point. For expressive calligraphy, it should permit score-authored or evidence-derived per-line/per-character adjustments. Rhythm and PERFORMANCE may influence temporal or gestural realization; they should not be silently converted into page positions unless an explicit layout/interpretation rule defines that relationship. WORK owns visible composition semantics.
+
+### Important distinction: grid versus geometry
+
+A grid is a **reference coordinate system**, not evidence that a stroke exists at a particular location. Jiugongge can help locate a character's center, components and relative proportions. A Shu Dao 9×9 guide can be a higher-resolution variant or profile. Neither should be treated as a universal constraint or a substitute for actual brush-path data. The system should record the guide type, resolution, coordinate convention and whether it is advisory or binding.
+
+### Proposed CRS data/implementation implications
+
+This is a design recommendation only; no CRS schema, fixture, simulator, score or renderer was changed.
+
+Potential future Layer-3 modules:
+- page geometry/layout: page dimensions, margins, content bounds, page transform and layout profile;
+- line layout: line/column bounds, writing direction, line sequence and character anchors;
+- character layout: local frame, nominal cell, actual bounds, anchor, scale and optional guide-grid metadata;
+- coordinate transforms: composable and testable character-to-line, line-to-page and page-to-output transforms.
+
+CRS should distinguish:
+- source-authored composition/placement constraints;
+- derived layout positions and calculated transforms;
+- source-measured stroke geometry;
+- implementation-selected rendering/output parameters.
+
+The exact schema fields and default policy should be designed after inspecting the current CRS schema and fixture. Do not add duplicate WORK semantics in Layer 3: Layer 2 remains the owner of notation semantics, while Layer 3 owns coordinate frames, transforms, layout algorithms and rendering.
+
+### Design decision status and next step
+
+The recommended direction is a configurable page frame with A4 as one default profile, calculated page/line/character placement, and optional character-local Jiugongge/9×9 guides. This record captures the recommendation and trade-offs; it does **not** authorize implementation. Before coding, audit the current CRS schema, fixture and simulator layout behavior, then present the exact affected-file plan, schema proposal, migration/compatibility risks and validation plan for approval. Keep all work on `research/three-layer-agi`; do not merge or modify `master`.
