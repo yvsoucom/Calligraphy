@@ -103,8 +103,23 @@ class GeneralComposerTests(unittest.TestCase):
             request,
             knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
         )
-        self.assertEqual(score["rhythm"], {})
-        self.assertEqual(score["performance"], {})
+        self.assertEqual(score["rhythm"]["unit_system"]["kind"], "relative")
+        self.assertFalse(score["rhythm"]["unit_system"]["clock_based"])
+        self.assertEqual(
+            [event["unit_count"] for event in score["rhythm"]["events"] if event["event_type"] == "gap"],
+            [1],
+        )
+        self.assertEqual(
+            [event["scope"] for event in score["rhythm"]["events"] if event["event_type"] == "gap"],
+            ["character_gap"],
+        )
+        preparation = score["performance"]["preparation"]
+        self.assertEqual(len(preparation["actions"]), 6)
+        resource_ids = {resource["resource_id"] for resource in preparation["resources"]}
+        self.assertTrue(all(
+            set(action["resource_ids"]).issubset(resource_ids)
+            for action in preparation["actions"]
+        ))
         origins = score["work"]["information"]["attributes"]["rhythm_performance_authoring"]
         self.assertEqual(origins["rhythm"]["origin"], "composer_default")
         self.assertEqual(origins["performance"]["origin"], "composer_default")
@@ -116,6 +131,62 @@ class GeneralComposerTests(unittest.TestCase):
             item.get("provenance_id") == "prov-cwsr-neutral-rhythm-performance-1-0-0"
             for item in score["provenance"]
         ))
+
+    def test_relative_stroke_units_and_compound_decomposition_are_explicit(self):
+        simple_plans = synthetic_stroke_plans("甲")
+        simple_plans["甲"]["strokes"][0]["stroke_type_concept_id"] = "cwsr.work.stroke.family.horizontal"
+        simple_score, _ = compose_score(
+            AuthoringRequest(text="甲", stroke_plans=simple_plans),
+            knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+        )
+        simple_event = next(
+            event for event in simple_score["rhythm"]["events"]
+            if event["event_type"] == "stroke_units"
+        )
+        self.assertEqual(simple_event["unit_count"], 1)
+        self.assertEqual(simple_event["derivation"], "simple_stroke")
+
+        compound_plans = synthetic_stroke_plans("乙")
+        compound_plans["乙"]["strokes"][0]["stroke_type_concept_id"] = "cwsr.work.stroke.family.compound"
+        unresolved_score, _ = compose_score(
+            AuthoringRequest(text="乙", stroke_plans=compound_plans),
+            knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+        )
+        unresolved = next(
+            event for event in unresolved_score["rhythm"]["events"]
+            if event["event_type"] == "stroke_units"
+        )
+        self.assertIsNone(unresolved["unit_count"])
+        self.assertEqual(unresolved["derivation"], "unresolved")
+
+        compound_plans["乙"]["strokes"][0]["component_stroke_ids"] = ["segment-a", "segment-b", "segment-c"]
+        compound_score, _ = compose_score(
+            AuthoringRequest(text="乙", stroke_plans=compound_plans),
+            knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+        )
+        compound = next(
+            event for event in compound_score["rhythm"]["events"]
+            if event["event_type"] == "stroke_units"
+        )
+        self.assertEqual(compound["unit_count"], 3)
+        self.assertEqual(compound["derivation"], "explicit_compound_components")
+
+    def test_line_gap_uses_two_relative_units(self):
+        request = AuthoringRequest(
+            text="甲乙\\n丙丁",
+            stroke_plans=synthetic_stroke_plans("甲乙\\n丙丁"),
+        )
+        score, _ = compose_score(
+            request,
+            knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+        )
+        line_gaps = [
+            event for event in score["rhythm"]["events"]
+            if event["scope"] == "line_gap"
+        ]
+        self.assertEqual(len(line_gaps), 1)
+        self.assertEqual(line_gaps[0]["unit_count"], 2)
+        self.assertEqual(line_gaps[0]["derivation"], "structural_gap")
 
     def test_explicit_rhythm_and_performance_objects_override_neutral_defaults(self):
         rhythm = {"notes": "Human-authored notation-level rhythm note."}
@@ -156,7 +227,7 @@ class GeneralComposerTests(unittest.TestCase):
             knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
         )
         self.assertEqual(score["rhythm"], rhythm)
-        self.assertEqual(score["performance"], {})
+        self.assertIn("preparation", score["performance"])
         origins = score["work"]["information"]["attributes"]["rhythm_performance_authoring"]
         self.assertEqual(origins["rhythm"], {"origin": "explicit"})
         self.assertEqual(origins["performance"]["origin"], "composer_default")
