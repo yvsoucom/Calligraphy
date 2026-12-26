@@ -72,3 +72,15 @@ Avoid a package per stroke family or per simulator implementation. Keep stable d
 
 
 **Realization scope:** CRS is performer-neutral. A realization agent can be a human calligrapher, robot, computer-based engine, or hybrid. Simulation and rendering are optional backends, not requirements of the CRS contract. The existing `layer3_implementation/` directory name is retained for repository-path stability; the architectural name of Layer 3 is **Realization Layer**.
+
+
+## CRS-driven calligraphy simulation baseline
+
+layer3_implementation/crs/realization/calligraphy_simulator.py is the first CRS-consuming computer-realization adapter. It validates a CRS instance, follows the realization hierarchy back to source stroke nodes, and passes source-linked median geometry through the existing StrokePhysics and SVGRenderer components.
+
+- The adapter simulates only strokes with source-linked median_points; it does not call the older CWSR-shaped simulator bridge or the generic procedural seed-geometry helper.
+- Median points are treated as dataset-derived geometric guides, not as observed historical brush trajectories. Brush width, pressure, wetness, dry-brush effect and motion are explicitly implementation-selected baseline settings.
+- Missing geometry remains unresolved. Placeholder labels in the output are not counted as simulated calligraphy.
+- The first Li Bai 《静夜思》 run covers 42 of 153 strokes across 3 of 20 characters. The other 111 strokes remain unresolved because this source score supplies no median geometry for them.
+- The workflow writes SVG, PNG and a machine-readable execution/provenance report under artifacts/calligraphy/libai_jingyesi/.
+- This is a partial digital realization of the supplied source geometry, not a reconstruction of Li Bai's handwriting or a historical calligrapher's performance.
