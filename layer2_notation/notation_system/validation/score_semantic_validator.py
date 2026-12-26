@@ -284,4 +284,32 @@ def validate_score(
         elif status not in (APPROVED_STATUSES | ({"PROPOSED"} if allow_proposed else set())):
             errors.append(f"{path}: unsupported/unapproved concept status {status!r} for {cid!r}")
 
+    # Typed layout and character-size values must retain their origin.
+    allowed_origins = {"explicit", "composer_default", "inherited", "layer3_resolved"}
+    def check_typed_layout(node: Any, path: str) -> None:
+        if not isinstance(node, dict):
+            return
+        for field in ("layout", "size"):
+            value = node.get(field)
+            if isinstance(value, dict):
+                origin = value.get("origin")
+                if origin not in allowed_origins:
+                    errors.append(f"{path}.{field}.origin: missing or unsupported provenance origin {origin!r}")
+                if field == "size" and "relative_scale" in value:
+                    scale = value.get("relative_scale")
+                    if not isinstance(scale, (int, float)) or isinstance(scale, bool) or scale <= 0:
+                        errors.append(f"{path}.size.relative_scale: must be a positive number")
+        for i, component in enumerate(node.get("components", [])):
+            if not isinstance(component, dict):
+                errors.append(f"{path}.components[{i}]: must be an object")
+                continue
+            if component.get("decomposition_status") == "verified_exact_glyph":
+                if component.get("origin") not in {"explicit", "sourced"} or not component.get("source_refs"):
+                    errors.append(f"{path}.components[{i}]: verified exact-glyph decomposition requires explicit/sourced origin and source_refs")
+        for key in ("pages", "lines", "characters"):
+            for i, child in enumerate(node.get(key, [])):
+                check_typed_layout(child, f"{path}.{key}[{i}]")
+    if isinstance(root, dict):
+        check_typed_layout(root, "$.work")
+
     return errors
