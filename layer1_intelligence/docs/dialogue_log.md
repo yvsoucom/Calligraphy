@@ -4152,3 +4152,72 @@ The regenerated fixture was verified by both the dedicated CRS workflow and the 
 - The test suite confirmed the regenerated fixture matches the current compiler output and schema contract. The Layer-2 source remained unchanged.
 
 This closes the approved CRS compiler correction and Li Bai fixture regeneration task. The work remains confined to `research/three-layer-agi`; no merge was performed and `master` was not modified.
+
+
+## 2026-12-27 — CRS-driven simulation and rendering of the Li Bai score
+
+**Record type:** User-approved Layer-3 CRS realization implementation, simulation, artifact generation and verification  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**User authorization:** The user explicitly approved implementing the CRS-to-simulation path, generating the image outputs, and saving this discussion.
+
+### Scope and preservation constraints
+
+The implementation consumes the generated CRS instance for Li Bai's 《静夜思》 and produces an SVG, PNG and machine-readable execution report. The work stays on `research/three-layer-agi`. The authoritative Layer-2 CWSR score was not edited, and no merge or write to `master` was performed.
+
+- Authoritative CWSR file: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`
+- CWSR Git blob SHA: `9549f6f5ef5e07c74e26b440328033cba853f11a`
+- CWSR canonical SHA-256 pinned in CRS: `ad085185b287b5b2e53052027780e0aff9076af900745a60890688ebc1fc8e37`
+- Generated CRS fixture: `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json`
+- CRS schema version: `0.3.0`; CRS fixture Git blob SHA: `9c1a33a09c81438c52dee70142b8485d45334746`
+
+### Implementation
+
+Added the CRS realization package:
+
+- `layer3_implementation/crs/realization/__init__.py`
+- `layer3_implementation/crs/realization/calligraphy_simulator.py`
+- `tests/test_crs_simulation.py`
+
+Updated `.github/workflows/crs-compile.yml` so the workflow now compiles and validates the CRS fixture, runs the compiler and simulation regression tests, invokes the CRS realization adapter, and commits the generated render artifacts. Updated `layer3_implementation/README.md` with the adapter's responsibility and evidence limits.
+
+The adapter:
+1. Validates the CRS instance using the existing CRS validator.
+2. Traverses the CRS realization hierarchy and resolves each stroke back to its source node in the CRS source hierarchy.
+3. Uses only source-linked `median_points` as geometric guides, then invokes the existing `StrokePhysics.simulate_gesture_v2` and `SVGRenderer.render_ink` components.
+4. Does not use generic procedural seed geometry and does not invent missing stroke paths.
+5. Records the selected baseline brush/ink/motion parameters as implementation-selected settings, not as CWSR-authored or historical performance evidence.
+6. Leaves missing source geometry unresolved and labels those character cells as not simulated.
+
+A first CI attempt (CRS workflow run #4, run ID `52002784864`) exposed that two source median points in the Hanzi Writer data extend above the nominal glyph viewBox (minimum y = -34). The adapter was corrected to preserve these modest out-of-viewBox coordinates within a bounded tolerance rather than clipping them. The subsequent CRS workflow passed.
+
+### Generated artifacts and coverage
+
+The workflow generated and committed:
+
+- `artifacts/calligraphy/libai_jingyesi/libai_jingyesi_crs_simulation.svg`
+  - SHA-256: `f056bfe073556d999dd5fde9ebe6c8c3d36cffa7cf4a6b6f2f707e867974ed75`
+- `artifacts/calligraphy/libai_jingyesi/libai_jingyesi_crs_simulation.png`
+  - SHA-256: `6a07de330283388b53acad189bd3ef01d9547cca3d9ac80f7ec77f0dbb618a1a`
+- `artifacts/calligraphy/libai_jingyesi/libai_jingyesi_crs_simulation.report.json`
+
+Execution run ID: `crs-run-856795e2d4a259a6ac31`
+
+The current source score provides median geometry for **42 of 153 strokes**, covering **3 of 20 characters**: 疑, 霜 and 望. The other **111 strokes** across **17 characters** remain unresolved because this CWSR/CRS source does not contain median geometry for them. Their cells are typographic placeholders marked “NOT SIMULATED”; they are not represented as completed calligraphy. The generated image is therefore a partial digital realization, not a complete poem rendering, not a reconstruction of Li Bai's handwriting, and not a claim about historical brush execution.
+
+### Validation
+
+- CRS compilation, fixture schema validation, compiler regression tests, CRS simulation tests and SVG/PNG generation all passed in GitHub Actions workflow #6, run ID `52002893428`:
+  https://github.com/yvsoucom/Calligraphy/actions/runs/52002893428
+- Focused CRS compiler tests: **13 passed**.
+- CRS simulation tests: **2 passed**, including source immutability and exact coverage checks (20 characters, 153 strokes, 42 simulated, 111 unresolved).
+- Full Calligraphy test suite #2021, run ID `52002893398`: **success**. CWSR schema/semantic conformance tests and the complete unittest suite passed:
+  https://github.com/yvsoucom/Calligraphy/actions/runs/52002893398
+
+### Branch and safety status
+
+The branch comparison against `master` showed the research branch ahead and zero commits behind; the merge base remained `76a2e6903aeb2ac9edb8d440dc6e74e85aa55121`. No merge was performed. The authoritative CWSR source file and its Git blob SHA remained unchanged. Only the new CRS realization adapter, its tests, the CRS workflow, documentation, and generated simulation artifacts were added or updated.
+
+### Outcome and next limitation
+
+The CRS-to-simulator-to-renderer path now executes successfully and persists reproducible SVG/PNG/report artifacts. The next work needed for a complete 20-character poem image is to add evidence-backed source geometry for the remaining 17 characters (or separately approve another explicitly labelled geometry source). The current simulator intentionally does not fill those gaps with invented paths.
