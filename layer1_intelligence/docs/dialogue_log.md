@@ -4139,3 +4139,16 @@ The user confirmed execution using GitHub Actions. The approved compiler/schema/
 ### Remaining verification
 
 Run the complete test suite again against the current branch head, including the regenerated fixture's exact compiler-parity and schema-validation test. Record that final result and the final branch head in a follow-up entry before declaring the task complete.
+
+
+## 2026-12-27 — Final verification of regenerated Li Bai CRS fixture
+
+The regenerated fixture was verified by both the dedicated CRS workflow and the complete repository test suite on the fixture-bearing branch head.
+
+- CRS compilation workflow **#3**, run ID `51999906612`, commit `d92aaa4dda93917bdf5603bec61dfc4ad806fb07`: **success**. The compiler regenerated the fixture deterministically, validated the CRS Core/Profile schemas and the written JSON fixture, and passed the focused CRS compiler tests. Run: https://github.com/yvsoucom/Calligraphy/actions/runs/51999906612
+- Full Calligraphy test suite **#2014**, run ID `51999906590`, same commit: **success**. Both CWSR schema/semantic conformance groups and the complete unittest suite passed. The fixture parity test now requires CRS schema version `0.3.0`, validates the fixture, and asserts exact equality with a fresh compiler result. Run: https://github.com/yvsoucom/Calligraphy/actions/runs/51999906590
+- Final verified source blob remains `9549f6f5ef5e07c74e26b440328033cba853f11a`; final fixture blob remains `9c1a33a09c81438c52dee70142b8485d45334746`.
+- Final generated fixture SHA-256 remains `e989485b28070f0ed026bcfe02953f652c73404bf12a514be2cd16001d0b0a06`.
+- The test suite confirmed the regenerated fixture matches the current compiler output and schema contract. The Layer-2 source remained unchanged.
+
+This closes the approved CRS compiler correction and Li Bai fixture regeneration task. The work remains confined to `research/three-layer-agi`; no merge was performed and `master` was not modified.
