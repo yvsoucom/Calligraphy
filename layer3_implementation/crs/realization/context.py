@@ -1,4 +1,4 @@
-"""Immutable CRS execution context and source/task indexes."""
+"""Immutable CRS execution context and scope-aware WORK/RHYTHM/PERFORMANCE inheritance."""
 from dataclasses import dataclass
 import hashlib,json
 
@@ -11,6 +11,32 @@ def _walk(node,index):
     if key in index: raise ValueError(f"duplicate source node: {key}")
     index[key]=node
     for child in node.get("children",[]): _walk(child,index)
+
+def merge_scope_context(parent,source_node=None,realization_context=None,task_payload=None):
+    """Merge ancestor < current source scope < realization scope < stroke task values.
+
+    Domain values remain separated under WORK/RHYTHM/PERFORMANCE and provenance
+    context is retained per hierarchy level so overrides are auditable.
+    """
+    local=dict(parent or {})
+    source=(source_node or {}).get("source_context",{})
+    level=(source_node or {}).get("node_type","unknown")
+    scopes=dict(local.get("source_context_by_level",{})); scopes[level]=source
+    local["source_context_by_level"]=scopes
+    realized=dict(local.get("realization_context_by_level",{}))
+    if realization_context is not None: realized[level]=realization_context
+    local["realization_context_by_level"]=realized
+    for domain in ("work","rhythm","performance","information","layout","size"):
+        value=source.get(domain) if isinstance(source,dict) else None
+        if isinstance(value,dict): local[domain]={**(local.get(domain,{}) if isinstance(local.get(domain),dict) else {}),**value}
+    if isinstance(realization_context,dict):
+        local["realization_scope"]={**(local.get("realization_scope",{}) if isinstance(local.get("realization_scope"),dict) else {}),**realization_context}
+    if isinstance(task_payload,dict):
+        local["task_scope"]=task_payload
+        for domain in ("work","rhythm","performance","information"):
+            value=task_payload.get(domain)
+            if isinstance(value,dict): local[domain]={**(local.get(domain,{}) if isinstance(local.get(domain),dict) else {}),**value}
+    return local
 
 @dataclass(frozen=True)
 class RunContext:
