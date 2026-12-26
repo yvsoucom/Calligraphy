@@ -99,9 +99,11 @@ if __name__ == "__main__":
     unittest.main()
 
 
+
+class LayoutAndComponentCompilerTests(unittest.TestCase):
     def test_layout_and_component_resolution_are_non_mutating(self):
         score = make_score()
-        score["work"]["layout"] = {"writing_mode":"vertical","origin":"composer_default"}
+        score["work"]["layout"] = {"writing_mode": "vertical", "origin": "composer_default"}
         before = deepcopy(score)
         result = compile_cwsr_score(score)
         self.assertEqual(result["realization_hierarchy"]["resolved_layout"]["layout"]["writing_mode"], "vertical")
