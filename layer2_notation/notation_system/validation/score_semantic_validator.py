@@ -252,6 +252,77 @@ def validate_score(
     add_rhythm(score.get("rhythm"), "whole_work", "$.rhythm")
     add_performance(score.get("performance"), "whole_work", "$.performance")
 
+    rhythm = score.get("rhythm", {})
+    rhythm_events = rhythm.get("events", []) if isinstance(rhythm, dict) else []
+    pending_rhythm_targets: list[tuple[Any, str]] = []
+    for i, event in enumerate(rhythm_events if isinstance(rhythm_events, list) else []):
+        if not isinstance(event, dict):
+            errors.append(f"$.rhythm.events[{i}]: must be an object")
+            continue
+        path = f"$.rhythm.events[{i}]"
+        register(event.get("event_id"), f"{path}.event_id")
+        event_type = event.get("event_type")
+        derivation = event.get("derivation")
+        count = event.get("unit_count")
+        if event_type == "stroke_units":
+            target = event.get("target_id")
+            pending_rhythm_targets.append((target, f"{path}.target_id"))
+            if event.get("scope") != "stroke":
+                errors.append(f"{path}.scope: stroke_units events must use stroke scope")
+            if derivation == "simple_stroke" and count != 1:
+                errors.append(f"{path}.unit_count: a simple stroke must equal one relative unit")
+            elif derivation == "explicit_compound_components":
+                components = event.get("component_stroke_ids")
+                if not isinstance(components, list) or not components or count != len(components):
+                    errors.append(f"{path}: compound unit_count must equal the number of explicit component_stroke_ids")
+            elif derivation == "unresolved" and count is not None:
+                errors.append(f"{path}.unit_count: unresolved stroke decomposition must remain null")
+        elif event_type == "gap":
+            expected = {"character_gap": ("character", 1), "line_gap": ("line", 2), "page_gap": ("page", 4)}
+            scope = event.get("scope")
+            if scope not in expected:
+                errors.append(f"{path}.scope: unsupported structural gap scope")
+            else:
+                gap_type, units = expected[scope]
+                if event.get("gap_type") != gap_type or count != units or derivation != "structural_gap":
+                    errors.append(f"{path}: {scope} must use gap_type={gap_type!r}, unit_count={units}, derivation='structural_gap'")
+            start, finish = event.get("from_id"), event.get("to_id")
+            pending_rhythm_targets.extend([(start, f"{path}.from_id"), (finish, f"{path}.to_id")])
+            if start == finish:
+                errors.append(f"{path}: gap endpoints must be distinct")
+        else:
+            errors.append(f"{path}.event_type: unsupported rhythm event type {event_type!r}")
+        check_provenance_refs(event, path)
+
+    preparation = score.get("performance", {}).get("preparation", {}) if isinstance(score.get("performance"), dict) else {}
+    resources = preparation.get("resources", []) if isinstance(preparation, dict) else []
+    resource_ids: set[str] = set()
+    for i, resource in enumerate(resources if isinstance(resources, list) else []):
+        if not isinstance(resource, dict):
+            errors.append(f"$.performance.preparation.resources[{i}]: must be an object")
+            continue
+        rpath = f"$.performance.preparation.resources[{i}]"
+        rid = resource.get("resource_id")
+        register(rid, f"{rpath}.resource_id")
+        if isinstance(rid, str):
+            resource_ids.add(rid)
+        check_provenance_refs(resource, rpath)
+    actions = preparation.get("actions", []) if isinstance(preparation, dict) else []
+    for i, action in enumerate(actions if isinstance(actions, list) else []):
+        if not isinstance(action, dict):
+            errors.append(f"$.performance.preparation.actions[{i}]: must be an object")
+            continue
+        apath = f"$.performance.preparation.actions[{i}]"
+        register(action.get("action_id"), f"{apath}.action_id")
+        for resource_id in action.get("resource_ids", []):
+            if resource_id not in resource_ids:
+                errors.append(f"{apath}.resource_ids: unresolved preparation resource {resource_id!r}")
+        check_provenance_refs(action, apath)
+
+    for target, path in pending_rhythm_targets:
+        if target not in structural_ids:
+            errors.append(f"{path}: unresolved structural endpoint {target!r}")
+
     for i, record in enumerate(score.get("provenance", [])):
         if isinstance(record, dict):
             pid = record.get("provenance_id")
