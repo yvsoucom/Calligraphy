@@ -1,5 +1,5 @@
 {
-  "instance_id": "crs-libai-jingyesi-kaishu-v1-2-1",
+  "instance_id": "crs-cwsr-libai-jingyesi-kaishu-v1-2-1-bbc034176f53",
   "instance_version": "0.2.0",
   "profile_id": "crs.profile.calligraphy",
   "profile_version": "0.1.0",
@@ -8,10 +8,10 @@
     "score_version": "1.2.1-draft",
     "schema_id": "cwsr.calligraphy_score",
     "schema_version": "1.2.1",
-    "sha256": "aa9ae82bed61383242e7fea446a4de2f6e66cf99191e7fb0d376410b4ac24469",
+    "sha256": "bbc034176f5334b901ade5345f2aeaa264eef4ec701c5468fcc8a1a7d81833a3",
     "canonicalization": {
       "algorithm": "sha-256",
-      "specification": "SHA-256 over the exact UTF-8 bytes of the source JSON file retrieved from the repository; no JSON reserialization or key normalization."
+      "specification": "SHA-256 over UTF-8 canonical JSON: recursively sorted object keys, compact separators, ensure_ascii=false, and no non-finite numbers."
     },
     "locator": "https://github.com/yvsoucom/Calligraphy/blob/research/three-layer-agi/layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json",
     "taxonomy_versions": {
@@ -4616,6 +4616,835 @@
             ]
           }
         ]
+      }
+    ],
+    "resolved_layout": {
+      "work_id": "work-authored-work",
+      "layout": {
+        "writing_mode": "vertical",
+        "character_direction": "top-to-bottom",
+        "line_order": "right-to-left",
+        "origin": "composer_default",
+        "notes": "Newly applied Composer profile default for this authored score; not a claim about Li Bai's historical writing layout."
+      },
+      "pages": [
+        {
+          "page_id": "page-1",
+          "layout": {
+            "writing_mode": "vertical",
+            "character_direction": "top-to-bottom",
+            "line_order": "right-to-left",
+            "origin": "composer_default",
+            "notes": "Newly applied Composer profile default for this authored score; not a claim about Li Bai's historical writing layout.",
+            "page_format": "unspecified",
+            "margins": {
+              "top": 0.08,
+              "bottom": 0.08,
+              "left": 0.08,
+              "right": 0.08
+            }
+          },
+          "lines": [
+            {
+              "line_id": "line-1",
+              "layout": {
+                "writing_mode": "vertical",
+                "character_direction": "top-to-bottom",
+                "line_order": "right-to-left",
+                "origin": "composer_default",
+                "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                "page_format": "unspecified",
+                "margins": {
+                  "top": 0.08,
+                  "bottom": 0.08,
+                  "left": 0.08,
+                  "right": 0.08
+                },
+                "alignment": "center",
+                "spacing": {
+                  "line_gap": 1,
+                  "character_gap": 1
+                }
+              },
+              "characters": [
+                {
+                  "character_id": "line-1-char-1",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-1-char-2",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-1-char-3",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-1-char-4",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-1-char-5",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                }
+              ]
+            },
+            {
+              "line_id": "line-2",
+              "layout": {
+                "writing_mode": "vertical",
+                "character_direction": "top-to-bottom",
+                "line_order": "right-to-left",
+                "origin": "composer_default",
+                "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                "page_format": "unspecified",
+                "margins": {
+                  "top": 0.08,
+                  "bottom": 0.08,
+                  "left": 0.08,
+                  "right": 0.08
+                },
+                "alignment": "center",
+                "spacing": {
+                  "line_gap": 1,
+                  "character_gap": 1
+                }
+              },
+              "characters": [
+                {
+                  "character_id": "line-2-char-1",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-2-char-2",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-2-char-3",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-2-char-4",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-2-char-5",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                }
+              ]
+            },
+            {
+              "line_id": "line-3",
+              "layout": {
+                "writing_mode": "vertical",
+                "character_direction": "top-to-bottom",
+                "line_order": "right-to-left",
+                "origin": "composer_default",
+                "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                "page_format": "unspecified",
+                "margins": {
+                  "top": 0.08,
+                  "bottom": 0.08,
+                  "left": 0.08,
+                  "right": 0.08
+                },
+                "alignment": "center",
+                "spacing": {
+                  "line_gap": 1,
+                  "character_gap": 1
+                }
+              },
+              "characters": [
+                {
+                  "character_id": "line-3-char-1",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-3-char-2",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-3-char-3",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-3-char-4",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-3-char-5",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                }
+              ]
+            },
+            {
+              "line_id": "line-4",
+              "layout": {
+                "writing_mode": "vertical",
+                "character_direction": "top-to-bottom",
+                "line_order": "right-to-left",
+                "origin": "composer_default",
+                "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                "page_format": "unspecified",
+                "margins": {
+                  "top": 0.08,
+                  "bottom": 0.08,
+                  "left": 0.08,
+                  "right": 0.08
+                },
+                "alignment": "center",
+                "spacing": {
+                  "line_gap": 1,
+                  "character_gap": 1
+                }
+              },
+              "characters": [
+                {
+                  "character_id": "line-4-char-1",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-4-char-2",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-4-char-3",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-4-char-4",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                },
+                {
+                  "character_id": "line-4-char-5",
+                  "layout": {
+                    "writing_mode": "vertical",
+                    "character_direction": "top-to-bottom",
+                    "line_order": "right-to-left",
+                    "origin": "composer_default",
+                    "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout.",
+                    "page_format": "unspecified",
+                    "margins": {
+                      "top": 0.08,
+                      "bottom": 0.08,
+                      "left": 0.08,
+                      "right": 0.08
+                    },
+                    "alignment": "center",
+                    "spacing": {
+                      "line_gap": 1,
+                      "character_gap": 1
+                    }
+                  },
+                  "size": {
+                    "mode": "uniform",
+                    "relative_scale": 1,
+                    "origin": "composer_default",
+                    "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "resolved_components": [
+      {
+        "character_id": "line-1-char-1",
+        "glyph": "床",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-1-char-2",
+        "glyph": "前",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-1-char-3",
+        "glyph": "明",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-1-char-4",
+        "glyph": "月",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-1-char-5",
+        "glyph": "光",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-2-char-1",
+        "glyph": "疑",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-2-char-2",
+        "glyph": "是",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-2-char-3",
+        "glyph": "地",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-2-char-4",
+        "glyph": "上",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-2-char-5",
+        "glyph": "霜",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-3-char-1",
+        "glyph": "举",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-3-char-2",
+        "glyph": "头",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-3-char-3",
+        "glyph": "望",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-3-char-4",
+        "glyph": "明",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-3-char-5",
+        "glyph": "月",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-4-char-1",
+        "glyph": "低",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-4-char-2",
+        "glyph": "头",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-4-char-3",
+        "glyph": "思",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-4-char-4",
+        "glyph": "故",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
+      },
+      {
+        "character_id": "line-4-char-5",
+        "glyph": "乡",
+        "status": "whole_character_fallback",
+        "components": [],
+        "notes": "Candidate registries alone do not establish a character-specific decomposition."
       }
     ]
   },
