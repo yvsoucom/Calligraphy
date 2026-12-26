@@ -3578,3 +3578,11 @@ The v1.1 registry also contains supporting material beyond its 32 duplicate stro
 - Validate JSON syntax for every changed JSON file; run the canonical taxonomy loader and Kaishu validator; run `tests/test_kaishu_taxonomy_validation.py` and the relevant taxonomy tests; run the full test suite/CI; inspect the final diff and confirm the authoritative Li Bai score and CRS fixture are unchanged.
 - No validation command was run as part of this read-only audit.
 - No deletion, taxonomy edit, schema edit, test edit or score/fixture regeneration is authorized by this audit entry. Obtain explicit approval of the exact implementation scope and validation plan before making those changes. Keep work on `research/three-layer-agi`; do not modify `master` or merge.
+
+
+**Source URL preservation for the removal review:** the v1.1 registry's references were:
+- SF/Z JD0201002-2010 Appendix A, 汉字笔画名称表: https://www.moj.gov.cn/pub/sfbgw/zwfw/zwfwbgxz/202101/P020210122423060808657.pdf
+- Unicode CJK Strokes proposal N2647: https://unicode.org/irg/docs/n2647-CJKStrokes.pdf
+- Cheng & Tsui, Basic Strokes: https://www.cheng-tsui.com/sites/default/files/ic_1_tb_simplified4th_edition.pdf
+
+These URLs are recorded here so that deleting the duplicate registry need not erase its source trail. The qualitative pressure and ink descriptors listed above are also recorded here pending a separate decision on whether they remain Layer-1 research vocabulary or become scoped Layer-2 attribute values.
