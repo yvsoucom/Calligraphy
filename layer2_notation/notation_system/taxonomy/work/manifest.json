@@ -33,27 +33,27 @@
     {
       "path": "components.json",
       "role": "components",
-      "concept_count": 10
+      "concept_count": 11
     },
     {
       "path": "character_structure.json",
       "role": "character_structure",
-      "concept_count": 26
+      "concept_count": 28
     },
     {
       "path": "line_composition.json",
       "role": "line_composition",
-      "concept_count": 17
+      "concept_count": 18
     },
     {
       "path": "page_composition.json",
       "role": "page_composition",
-      "concept_count": 18
+      "concept_count": 20
     },
     {
       "path": "whole_work.json",
       "role": "whole_work",
-      "concept_count": 5
+      "concept_count": 6
     },
     {
       "path": "stroke_types/kaishu.json",
@@ -61,7 +61,7 @@
       "concept_count": 32
     }
   ],
-  "concept_count": 151,
+  "concept_count": 158,
   "governance": {
     "concept_owns_optional_symbol": true,
     "standalone_symbol_registry": false,
@@ -84,7 +84,7 @@
         "provenance",
         "review_status"
       ],
-      "rule": "Do not promote an editorial or inferred category to a historical or authoritative fact without supporting evidence and review."
+      "rule": "Do not promote an editorial or inferred category to a historical or authoritative fact without supporting evidence and review. Typed layout and component fields record authored notation; Composer defaults are not historical evidence and candidate registries do not prove exact-glyph decomposition."
     },
     "note": "This domain taxonomy is a draft target structure. PROPOSED concepts and embedded glyphs are not approved production semantics until reviewed."
   },
