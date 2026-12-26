@@ -1,5 +1,5 @@
 {
-  "instance_id": "crs-cwsr-libai-jingyesi-kaishu-v1-2-1-bbc034176f53",
+  "instance_id": "crs-cwsr-libai-jingyesi-kaishu-v1-2-1-ad085185b287",
   "instance_version": "0.2.0",
   "profile_id": "crs.profile.calligraphy",
   "profile_version": "0.1.0",
@@ -8,7 +8,7 @@
     "score_version": "1.2.1-draft",
     "schema_id": "cwsr.calligraphy_score",
     "schema_version": "1.2.1",
-    "sha256": "bbc034176f5334b901ade5345f2aeaa264eef4ec701c5468fcc8a1a7d81833a3",
+    "sha256": "ad085185b287b5b2e53052027780e0aff9076af900745a60890688ebc1fc8e37",
     "canonicalization": {
       "algorithm": "sha-256",
       "specification": "SHA-256 over UTF-8 canonical JSON: recursively sorted object keys, compact separators, ensure_ascii=false, and no non-finite numbers."
