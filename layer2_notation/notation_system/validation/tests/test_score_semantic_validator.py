@@ -138,8 +138,6 @@ class TestScoreSemanticValidator(unittest.TestCase):
         self.assertTrue(any("unresolved provenance ID" in e for e in errors))
 
 
-if __name__ == "__main__":
-    unittest.main()
 
 
 class TypedLayoutSemanticTests(unittest.TestCase):
@@ -155,3 +153,6 @@ class TypedLayoutSemanticTests(unittest.TestCase):
         char["size"] = {"mode":"relative","relative_scale":1.2,"origin":"explicit"}
         errors = validate_score(score, allow_proposed=True)
         self.assertFalse(any("size.relative_scale" in item for item in errors))
+
+if __name__ == "__main__":
+    unittest.main()
