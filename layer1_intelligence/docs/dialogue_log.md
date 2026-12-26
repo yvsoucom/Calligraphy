@@ -2657,3 +2657,33 @@ The user approved the 35-file CWSR/Composer/CRS/renderer update and subsequently
 
 ### Repository safeguards
 Implementation commits are authorized only on `research/three-layer-agi`. `master` remains untouched. No merge is authorized. Runtime validation must be reported separately from implementation; no test suite may be described as passing unless actually executed.
+
+
+## 2026-12-26 — Repair latest CI failure: legacy migration count aligned with WORK taxonomy
+
+**Record type:** CI failure diagnosis, narrowly scoped regression-test correction and follow-up validation  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`
+
+### User request and scope
+The user asked to review the latest submission, correct failures/errors, and save this discussion. This continues the 2026-12-26 approval to correct the stale expected WORK concept count to **158**, extending the approved scope to include the single failing test file. The repository dialogue log is updated separately to preserve this decision and audit trail. No unrelated implementation scope is added.
+
+### Latest submission and failure
+- Latest submitted branch head before repair: `eb4e901bfe7990a3ac5bb4e04a538062a1d2e382` (`Keep compiler fixture parity test in unittest entry point`).
+- GitHub Actions run: **#1952**, run ID `51869521352`, on that exact head; conclusion: failure.
+- CWSR v1.2.1 schema and semantic conformance step passed.
+- Complete unittest suite ran 222 tests and failed one test (two skipped).
+- Failing test: `CWSRV1AuthoringRendererTests.test_migration_candidate_validates_against_forward_only_schema_and_manifests` in `tests/test_cwsr_v1_authoring_renderer.py`.
+- Root cause: the test hard-coded WORK=151 while the current authoritative WORK manifest and loaded taxonomy contain WORK=158; RHYTHM=37 and PERFORMANCE=31 were already correct. This is a stale test expectation, not a taxonomy-loader or schema defect.
+
+### Approved correction applied
+- Updated only the stale expected WORK count from 151 to **158** in `tests/test_cwsr_v1_authoring_renderer.py`.
+- Commit: `239154624253a1c648c2e9ab4ab393270f6546bc` (`test: align migration manifest count with WORK taxonomy`).
+- The unrelated compiler-fixture parity test added in the preceding submission remains intact.
+- No schema, taxonomy concepts, score instances, CRS compiler/resolvers, renderer behavior, dependencies, or font assets were changed.
+
+### Validation and safeguards
+- The correction has been committed to `research/three-layer-agi` only.
+- A fresh GitHub Actions run on the repair commit is required before claiming the full suite passes; validation remains pending until that run completes.
+- Keep CWSR v1.2.1 and CRS terminology unchanged.
+- Do not merge or modify `master`; no merge authorization is included in this correction.
