@@ -3766,3 +3766,27 @@ Do not encode unsupported ceremonial steps, fixed durations, named techniques, p
 ### Scope and status
 
 This entry records the user's clarified Layer-2 semantics and a proposed completion of the PERFORMANCE preparation checklist. It does not authorize changing the authoritative CWSR schema, source score, Composer, compiler, or CRS artifacts by itself. Implementation must preserve the distinction between agreed RHYTHM unit rules and still-provisional PERFORMANCE checklist details. No score or code changes are claimed in this entry.
+
+## 2026-12-27 — RHYTHM and PERFORMANCE defaults are semantic entities, not notation symbols
+
+The user accepted the proposed neutral PERFORMANCE preparation checklist (paper/writing surface, brush, ink with inkstone and water where applicable, workspace arrangement, score/reference availability and review, and readiness confirmation), subject to configurable details where materials or practices vary.
+
+The user also clarified the modeling question: these defaults are not notation symbols and should be represented as entities in the schema.
+
+### Modeling direction
+
+Treat the defaults as typed semantic data/entities in the CWSR schema, not as entries in the notation-symbol taxonomy and not as invented glyphs:
+
+- RHYTHM: represent rhythm units and scoped rhythm/gap events as typed semantic structures. A simple stroke contributes one unit; a compound stroke contributes the number of units in its explicitly represented simple-stroke composition; inter-character gaps contribute one unit, inter-line gaps two units, and inter-page gaps four units. Preserve the distinction between stroke-internal rhythm and structural gap events.
+- PERFORMANCE: represent preparation actions and the resources/materials they refer to as typed semantic entities/records. Candidate action concepts include preparing the writing surface, brush, ink/inkstone/water, arranging the workspace, making and reviewing the score/reference, and confirming readiness. Resource entities (such as paper, brush, ink, inkstone, and water) should be referenced by preparation records rather than encoded as notation symbols.
+- Keep these records implementation-independent and composable at the appropriate CWSR scope. Do not imply that the entities themselves are notation marks.
+- Keep optional or variable material details configurable. Do not impose a universal ceremony, performer identity, technique, fixed duration, or historical practice.
+- The Layer-3 compiler should preserve these typed semantic entities and their relations; it must not convert them into unsupported evidence references, notation symbols, or inferred execution dependencies.
+
+### Schema design boundary
+
+This is a modeling decision and design direction, not yet a schema patch. Before implementation, audit the current CWSR schema, taxonomy layout, validators, and Composer to determine the smallest compatible set of typed structures, required fields, IDs, references, and validation rules. Keep WORK/RHYTHM/PERFORMANCE domain ownership clear; do not create notation-symbol taxonomy entries for these defaults. Existing authoritative CWSR v1.2.1 artifacts remain unchanged until a reviewed migration/update plan is approved.
+
+### Status
+
+This discussion is recorded; no schema, taxonomy, score, Composer, compiler, validator, or CRS files were changed by this entry.
