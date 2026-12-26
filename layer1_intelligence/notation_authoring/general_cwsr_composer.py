@@ -594,37 +594,6 @@ def apply_human_stroke_plan(
 
 def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_proposed: bool = True) -> Path:
     """Persist a Layer-2 score only after schema and semantic validation."""
-    # Append Composer-default provenance after knowledge provenance so the
-    # established ordering of user-authored and reviewed knowledge records stays stable.
-    section_origins = (
-        score.get("work", {}).get("information", {}).get("attributes", {})
-        .get("rhythm_performance_authoring", {})
-    )
-    defaulted_sections = [
-        name for name, details in section_origins.items()
-        if isinstance(details, dict) and details.get("origin") == "composer_default"
-    ]
-    if defaulted_sections:
-        provenance_id = section_origins[defaulted_sections[0]]["provenance_id"]
-        provenance = score.setdefault("provenance", [])
-        if not any(
-            isinstance(item, dict) and item.get("provenance_id") == provenance_id
-            for item in provenance
-        ):
-            profile_id = section_origins[defaulted_sections[0]]["profile_id"]
-            profile_version = section_origins[defaulted_sections[0]]["profile_version"]
-            provenance.append({
-                "provenance_id": provenance_id,
-                "epistemic_status": "authored",
-                "source": str(NEUTRAL_RHYTHM_PERFORMANCE_PROFILE_PATH.relative_to(REPO_ROOT)),
-                "description": (
-                    f"Neutral Composer defaults profile {profile_id} version "
-                    f"{profile_version}; applied only to omitted whole-work sections: "
-                    + ", ".join(defaulted_sections)
-                    + ". Empty objects add no events, annotations, timing, choreography, "
-                    "or physical execution values."
-                ),
-            })
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     schema_errors = list(Draft202012Validator(schema).iter_errors(score))
     if schema_errors:
@@ -1043,6 +1012,37 @@ def compose_score(
             "human-authored or human-edited plans remain instance-specific and provenance-backed."
         ),
     })
+    # Append Composer-default provenance after knowledge provenance so the
+    # established ordering of user-authored and reviewed knowledge records stays stable.
+    section_origins = (
+        score.get("work", {}).get("information", {}).get("attributes", {})
+        .get("rhythm_performance_authoring", {})
+    )
+    defaulted_sections = [
+        name for name, details in section_origins.items()
+        if isinstance(details, dict) and details.get("origin") == "composer_default"
+    ]
+    if defaulted_sections:
+        provenance_id = section_origins[defaulted_sections[0]]["provenance_id"]
+        provenance = score.setdefault("provenance", [])
+        if not any(
+            isinstance(item, dict) and item.get("provenance_id") == provenance_id
+            for item in provenance
+        ):
+            profile_id = section_origins[defaulted_sections[0]]["profile_id"]
+            profile_version = section_origins[defaulted_sections[0]]["profile_version"]
+            provenance.append({
+                "provenance_id": provenance_id,
+                "epistemic_status": "authored",
+                "source": str(NEUTRAL_RHYTHM_PERFORMANCE_PROFILE_PATH.relative_to(REPO_ROOT)),
+                "description": (
+                    f"Neutral Composer defaults profile {profile_id} version "
+                    f"{profile_version}; applied only to omitted whole-work sections: "
+                    + ", ".join(defaulted_sections)
+                    + ". Empty objects add no events, annotations, timing, choreography, "
+                    "or physical execution values."
+                ),
+            })
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     schema_errors = sorted(
         Draft202012Validator(schema).iter_errors(score),
