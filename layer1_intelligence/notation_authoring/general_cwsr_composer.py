@@ -739,6 +739,37 @@ def _apply_hierarchical_findings(score: dict[str, Any], analysis: dict[str, Any]
         "taxonomy_annotations": taxonomy_application,
     }
 
+def _apply_layout_profile(score: dict[str, Any], request: AuthoringRequest) -> None:
+    """Apply configurable defaults without overwriting explicit author values."""
+    profile_path = REPO_ROOT / "layer1_intelligence" / "notation_authoring" / "layout_profiles" / "traditional_calligraphy_v1.json"
+    profile = {}
+    if profile_path.exists():
+        try:
+            profile = json.loads(profile_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            profile = {}
+    overrides = request.composition if isinstance(request.composition, dict) else {}
+
+    def assign(node: dict[str, Any], key: str, value: Any, origin: str) -> None:
+        if key not in node and value is not None:
+            node[key] = {**deepcopy(value), "origin": origin}
+
+    work = score.get("work", {})
+    assign(work, "layout", overrides.get("layout", profile.get("work_layout")), "explicit" if "layout" in overrides else "composer_default")
+    for page in work.get("pages", []):
+        page_value = overrides.get("page_layout", profile.get("page_layout"))
+        assign(page, "layout", page_value, "explicit" if "page_layout" in overrides else "composer_default")
+        for line in page.get("lines", []):
+            line_value = overrides.get("line_layout", profile.get("line_layout"))
+            assign(line, "layout", line_value, "explicit" if "line_layout" in overrides else "composer_default")
+            for character in line.get("characters", []):
+                by_glyph = overrides.get("character_sizes", {})
+                explicit_size = by_glyph.get(character.get("glyph")) if isinstance(by_glyph, dict) else None
+                default_size = profile.get("character_size", {"mode": "uniform", "relative_scale": 1.0})
+                value = explicit_size if isinstance(explicit_size, dict) else default_size
+                assign(character, "size", value, "explicit" if isinstance(explicit_size, dict) else "composer_default")
+
+
 def compose_score(
     request: AuthoringRequest,
     *,
@@ -827,6 +858,7 @@ def compose_score(
     if request.performance is not None:
         score["performance"] = request.performance
     _apply_scenario_profile(score, request)
+    _apply_layout_profile(score, request)
     effective_knowledge_root = knowledge_root or KNOWLEDGE_ROOT
     # Layer 1 resolves exact local character records first, then its licensed
     # source-ordered geometry fallback for unresolved Kaishu glyphs. The generic
