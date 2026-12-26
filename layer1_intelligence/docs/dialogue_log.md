@@ -2982,3 +2982,47 @@ The Composer implementation and regression tests are being updated on the resear
 ### CI correction note — 2026-12-26
 
 The first push-triggered Actions run (#1958, run ID `51893735988`) passed the CWSR schema/semantic conformance suite and reached the Composer regression tests. One newly added assertion failed because the report's `request_normalization` object did not yet copy the Composer's new RHYTHM/PERFORMANCE origin values, even though the score output and origin metadata were created. The Composer coverage report is being corrected to expose both origin values. The run is therefore a failure, not a validation pass; a fresh Actions run is required after the correction.
+
+
+## 2026-12-26 — Request to compile the Li Bai CRS instance
+
+**Record type:** User request and compiler-readiness audit  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Branch head at audit:** `8e11252f243c7603697a28a50dfc1c4614a90961`
+
+### User request
+
+The user asked to use the compiler to generate the Li Bai `CRS` instance score and to save this discussion.
+
+### Current source and compiler state
+
+- Authoritative CWSR input: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`
+- Its Git blob SHA at this audit: `9549f6f5ef5e07c74e26b440328033cba853f11a`
+- Compiler: `layer3_implementation/crs/compiler/cwsr_v1_2_1.py`
+- Compiler Git blob SHA: `1dfa842a1d0d5237f79db9c8245f605be4295323`
+- CRS Core schema: `layer3_implementation/crs/schemas/crs-core.schema.json`
+- Calligraphy Profile schema: `layer3_implementation/crs/schemas/profiles/calligraphy-realization.schema.json`
+- CRS validation module: `layer3_implementation/crs/validation.py`
+- Existing Li Bai CRS fixture: `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json`
+
+### Readiness findings
+
+The current compiler is not yet approved for final fixture regeneration. The audit reconfirmed these unresolved issues:
+
+1. The compiler copies the nested CWSR `taxonomy_versions` object into CRS; the CRS schema contract must be checked and corrected to preserve the complete manifest/domain version structure without flattening or discarding it.
+2. The compiler currently appends `stroke_type_concept_id` to `provenance.source_refs`. Taxonomy concept references must be typed separately from evidence/source references.
+3. The compiler currently emits no dependency edges and does not yet preserve all scope-level WORK/RHYTHM/PERFORMANCE context and explicit source relations in a complete, typed CRS representation.
+4. The existing fixture identifies an older fixture-adapter compiler rather than the current compiler identity, so it must be regenerated and checked for deterministic parity only after the compiler/schema contract is corrected.
+5. The full validation path must include CWSR schema and semantic conformance, CRS Core and Calligraphy Profile schema conformance, typed references, hierarchy/graph integrity, provenance, determinism, and unresolved-detail safeguards.
+
+### Safety and execution decision
+
+- Keep the authoritative Layer-2 CWSR score unchanged.
+- Generate the CRS result as a separate Layer-3 fixture from that exact source revision.
+- Do not invent geometry, brush trajectories, timing, pressure, speed, angle, material response, performer identity, or historical execution facts.
+- Do not write implementation-specific choices back into Layer 2.
+- Do not modify `master` or merge branches.
+- The current compiler audit is not a successful generation or validation. No CRS fixture or compiler/schema file was changed by this audit.
+- Proceed with the already scoped compiler/schema/validation corrections, then regenerate the Li Bai CRS fixture and run the full validation suite before claiming completion.
+
