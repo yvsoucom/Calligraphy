@@ -4,7 +4,7 @@ from pathlib import Path
 from layer3_implementation.crs.validation import validate_crs_instance
 from .context import RunContext
 from .work import realize_work
-from .rendering import render_svg,render_png
+from .rendering import render_svg,render_png as render_png_file
 from .report import build_report
 class CRSCalligraphySimulationError(ValueError): pass
 def load_crs_instance(value):
@@ -13,7 +13,7 @@ def load_crs_instance(value):
       except (OSError,json.JSONDecodeError) as exc: raise CRSCalligraphySimulationError(f"cannot load CRS JSON: {exc}") from exc
     if not isinstance(value,dict): raise CRSCalligraphySimulationError("CRS input must be an object or JSON path")
     return value
-def simulate_crs_instance(crs_instance,output_dir,*,render_png_output=True,profile=None):
+def simulate_crs_instance(crs_instance,output_dir,*,render_png=True,profile=None,render_png_output=None):
     crs=load_crs_instance(crs_instance)
     try:
       validate_crs_instance(crs); context=RunContext.build(crs,profile); hierarchy=crs.get("realization_hierarchy")
@@ -29,6 +29,6 @@ def simulate_crs_instance(crs_instance,output_dir,*,render_png_output=True,profi
     except Exception as exc: raise CRSCalligraphySimulationError(str(exc)) from exc
 def main():
     parser=argparse.ArgumentParser(description=__doc__); parser.add_argument("--crs",required=True); parser.add_argument("--output-dir",default="artifacts/calligraphy/libai_jingyesi"); parser.add_argument("--no-png",action="store_true")
-    args=parser.parse_args(); report=simulate_crs_instance(args.crs,args.output_dir,render_png_output=not args.no_png)
+    args=parser.parse_args(); report=simulate_crs_instance(args.crs,args.output_dir,render_png=not args.no_png)
     print(json.dumps(report["summary"],ensure_ascii=False,sort_keys=True)); print(f"Execution report: {Path(args.output_dir)/'libai_jingyesi_crs_simulation.report.json'}")
 if __name__=="__main__": main()
