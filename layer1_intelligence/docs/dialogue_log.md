@@ -2635,3 +2635,25 @@ No CWSR schema/instance, simulator implementation, renderer, dependency or maste
 **Implementation boundary:** The existing `layer3_implementation/` filesystem directory is retained for path stability; “Realization Layer” is the architecture term. The existing simulator is not claimed to be a CRS consumer until a separate adapter and conformance tests establish that.
 
 **Repository scope:** This migration was applied only to `research/three-layer-agi`. `master` remains untouched. Historical CES discussion is retained in this log and the decision records carry a superseding terminology note.
+
+
+## 2026-12-26 — CWSR v1.2.1 layout, component evidence and CRS resolution
+
+**Record type:** User-approved implementation scope and repository authorization  
+**Branch:** `research/three-layer-agi`
+
+### User approvals
+The user approved the 35-file CWSR/Composer/CRS/renderer update and subsequently authorized the necessary implementation commits directly on `research/three-layer-agi`. This authorization does not include merging or changing `master`.
+
+### Implementation decisions
+1. Retain CWSR v1.2.1 and add optional typed layout, character-size and component fields.
+2. Keep WORK / RHYTHM / PERFORMANCE and the work → page → line → character → optional component/stroke hierarchy.
+3. Apply configurable Composer defaults only to omitted fields. Preserve explicit, inherited, composer_default and layer3_resolved provenance.
+4. Keep character frame size distinct from ink footprint and stroke width.
+5. Treat script component registries as candidate vocabularies, not proof of exact-glyph decomposition.
+6. CRS may resolve layout and evidence-backed components, but must not mutate the source CWSR score.
+7. Refresh the Li Bai 《静夜思》 score as a Composer-profile example, without claiming it documents Li Bai's historical handwriting or physical page layout.
+8. Preserve the Yan Zhenqing excerpt's editorial-transcription caveat; do not infer historical layout from editorial line breaks.
+
+### Repository safeguards
+Implementation commits are authorized only on `research/three-layer-agi`. `master` remains untouched. No merge is authorized. Runtime validation must be reported separately from implementation; no test suite may be described as passing unless actually executed.
