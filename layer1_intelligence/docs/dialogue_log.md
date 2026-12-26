@@ -3973,3 +3973,51 @@ Proposed move, preserving file contents and names:
 Keep the generation workflow's output paths under `instances/`, so a future regenerated/current score is written to the active directory. Keep the existing CRS fixture unchanged as a historical realization fixture unless a separate audit shows its path or test dependencies need updating. Do not modify the Li Bai request, Composer, CWSR schema, CRS compiler, or master branch as part of this move.
 
 Before executing the move, audit references and tests on this branch, then present the final affected-file list, exact move plan, reference updates (if any), risks, and validation plan for separate user approval. No score files were moved in this step.
+
+
+## 2026-12-27 — Request to regenerate Li Bai CRS instance with the current compiler
+
+The user asked to use the CWSR-to-CRS compiler to regenerate the CRS instance from the Li Bai Layer-2 CWSR score and save this discussion.
+
+### Current branch and inputs rechecked
+
+- Branch: `research/three-layer-agi`.
+- Branch head before this log update: `cf3e61eab4da24009eac61064f5a825a5eee4266`.
+- Authoritative Layer-2 source: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`, blob `9549f6f5ef5e07c74e26b440328033cba853f11a`.
+- Current compiler: `layer3_implementation/crs/compiler/cwsr_v1_2_1.py`, blob `1dfa842a1d0d5237f79db9c8245f605be4295323`.
+- Existing CRS fixture: `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json`, blob `5a306830d37a8e7fbc01d4f7707e667c45491efd`.
+- Compiler regression tests include a Li Bai fixture parity test, but the existing fixture metadata still identifies the older `cwsr-to-crs-fixture-adapter`; it is not yet proof of a current-compiler regeneration.
+
+### Readiness status
+
+The prior CRS schema/compiler audit remains applicable and has been rechecked against the current branch. The current compiler can construct a deterministic structural CRS object, but final fixture regeneration is still blocked by the previously identified contract issues:
+
+1. Preserve the nested CWSR source taxonomy-version/manifest structure in CRS rather than relying on a flat string-only schema shape.
+2. Separate typed Layer-2 taxonomy concept references from evidence/source references.
+3. Preserve authored WORK/RHYTHM/PERFORMANCE context and source pointers across supported scopes.
+4. Make performer/material/spatial implementation selections optional in the general CRS profile; do not emit fake `unselected.*` profile identities.
+5. Validate dependency edges rigorously and create them only from explicit typed relations or specified execution rules; never infer them from hierarchy order.
+6. Make and document an explicit CRS schema-versioning decision before changing the existing Core/Profile contract.
+7. Regenerate the fixture only after the corrected compiler, schemas and validators pass.
+
+### Proposed implementation and regeneration scope
+
+Pending the user's explicit approval of the audited changes:
+
+- `layer3_implementation/crs/schemas/crs-core.schema.json`
+- `layer3_implementation/crs/schemas/profiles/calligraphy-realization.schema.json`
+- `layer3_implementation/crs/compiler/cwsr_v1_2_1.py`
+- `layer3_implementation/crs/validation.py`
+- `tests/test_crs_compiler.py` and, only if needed, a focused CRS validation test module
+- `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json` (regenerate only after all preceding checks pass)
+- `layer1_intelligence/docs/dialogue_log.md`
+
+### Safeguards and validation
+
+The Layer-2 Li Bai source remains authoritative and immutable. Do not modify it, the CWSR v1.2.1 schema, or `master`. Do not invent geometry, trajectories, timing, pressure, speed, angle, material response, performer identity, or historical execution details.
+
+After approval and implementation, validate schema meta-conformance; typed source/taxonomy references; full source context/pointer preservation; dependency graph endpoints, duplicates and acyclicity; CWSR source conformance; CRS Core/Profile conformance; deterministic byte-identical double compilation; and source immutability. Record exact source hash, compiler revision, output hash and test results.
+
+### Approval boundary
+
+This entry records the user's request and the refreshed audit. It does not claim that the current compiler has regenerated the fixture, and no compiler/schema/validator/fixture files were changed in response to this request. The audited implementation scope and CRS schema-versioning decision require the user's explicit approval before code changes and fixture regeneration.
