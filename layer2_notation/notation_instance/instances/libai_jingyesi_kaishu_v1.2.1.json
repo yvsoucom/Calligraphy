@@ -323,6 +323,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -632,6 +638,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -909,6 +921,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -1058,6 +1076,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -1271,9 +1295,24 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               }
-            ]
+            ],
+            "layout": {
+              "alignment": "center",
+              "spacing": {
+                "line_gap": 1,
+                "character_gap": 1
+              },
+              "origin": "composer_default",
+              "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout."
+            }
           },
           {
             "line_id": "line-2",
@@ -2112,6 +2151,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -2421,6 +2466,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -2634,6 +2685,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -2751,6 +2808,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -3606,9 +3669,24 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               }
-            ]
+            ],
+            "layout": {
+              "alignment": "center",
+              "spacing": {
+                "line_gap": 1,
+                "character_gap": 1
+              },
+              "origin": "composer_default",
+              "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout."
+            }
           },
           {
             "line_id": "line-3",
@@ -3960,6 +4038,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -4141,6 +4225,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -4738,6 +4828,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -5015,6 +5111,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -5164,9 +5266,24 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               }
-            ]
+            ],
+            "layout": {
+              "alignment": "center",
+              "spacing": {
+                "line_gap": 1,
+                "character_gap": 1
+              },
+              "origin": "composer_default",
+              "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout."
+            }
           },
           {
             "line_id": "line-4",
@@ -5454,6 +5571,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -5635,6 +5758,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -5944,6 +6073,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -6253,6 +6388,12 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               },
               {
@@ -6370,13 +6511,49 @@
                       ]
                     }
                   ]
+                },
+                "size": {
+                  "mode": "uniform",
+                  "relative_scale": 1,
+                  "origin": "composer_default",
+                  "notes": "Neutral character-frame default; ink footprint and stroke width remain unspecified."
                 }
               }
-            ]
+            ],
+            "layout": {
+              "alignment": "center",
+              "spacing": {
+                "line_gap": 1,
+                "character_gap": 1
+              },
+              "origin": "composer_default",
+              "notes": "Relative authoring defaults only; transcription line breaks do not document historical physical layout."
+            }
           }
-        ]
+        ],
+        "layout": {
+          "writing_mode": "vertical",
+          "character_direction": "top-to-bottom",
+          "line_order": "right-to-left",
+          "origin": "composer_default",
+          "notes": "Newly applied Composer profile default for this authored score; not a claim about Li Bai's historical writing layout.",
+          "page_format": "unspecified",
+          "margins": {
+            "top": 0.08,
+            "bottom": 0.08,
+            "left": 0.08,
+            "right": 0.08
+          }
+        }
       }
-    ]
+    ],
+    "layout": {
+      "writing_mode": "vertical",
+      "character_direction": "top-to-bottom",
+      "line_order": "right-to-left",
+      "origin": "composer_default",
+      "notes": "Newly applied Composer profile default for this authored score; not a claim about Li Bai's historical writing layout."
+    }
   },
   "provenance": [
     {
@@ -6398,6 +6575,12 @@
       "source": "Hanzi Writer Data (v2.0.1), derived from Make Me a Hanzi",
       "description": "Ordered vector stroke paths and median centerlines from Hanzi Writer Data 2.0.1, derived from Make Me a Hanzi and Arphic font data. The data provides stroke segmentation/order and geometry, not pedagogical stroke-name labels or calligrapher-specific brush execution.",
       "sha256": "707dec0fd493551b779608dd5c2c223a2a93cb83b63c6e1f52e92307cac03590"
+    },
+    {
+      "provenance_id": "prov-cwsr-layout-profile-2026-12",
+      "epistemic_status": "authored",
+      "source": "traditional_calligraphy_v1.json",
+      "description": "Composer defaults applied during score refresh. They describe the newly authored score layout, not a historical physical witness."
     }
   ]
 }
