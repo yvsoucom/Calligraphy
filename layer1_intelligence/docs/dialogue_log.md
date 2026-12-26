@@ -2687,3 +2687,68 @@ The user asked to review the latest submission, correct failures/errors, and sav
 - A fresh GitHub Actions run on the repair commit is required before claiming the full suite passes; validation remains pending until that run completes.
 - Keep CWSR v1.2.1 and CRS terminology unchanged.
 - Do not merge or modify `master`; no merge authorization is included in this correction.
+
+## 2026-12-26 — Layer-2/Layer-3 schema and compiler audit for Li Bai CRS regeneration
+
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Audited head:** `b1330aeba57fbc7f70efbdcdd934acc4d75944c6`
+
+### User request
+
+Review the Layer-3 compiler and filling implementation, inspect both Layer-2 and Layer-3 schemas, assess whether detailed notation and knowledge can inform Layer-3 realization, prepare to regenerate the Li Bai 《静夜思》 core instance, and save this discussion.
+
+### Files and contracts reviewed
+
+- Layer 2 schema: `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json`
+- Layer 2 source instance: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`
+- Layer 3 Core schema: `layer3_implementation/crs/schemas/crs-core.schema.json`
+- Layer 3 Calligraphy Profile schema: `layer3_implementation/crs/schemas/profiles/calligraphy-realization.schema.json`
+- Compiler: `layer3_implementation/crs/compiler/cwsr_v1_2_1.py`
+- Validation: `layer3_implementation/crs/validation.py`
+- Resolvers: `layer3_implementation/crs/resolvers/layout.py` and `components.py`
+- Agent protocol: `layer3_implementation/crs/agents/protocols.py`
+- Current Li Bai CRS fixture: `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json`
+- Tests: `tests/test_crs_compiler.py`, `tests/test_crs_component_resolution.py`, `tests/test_crs_layout_resolution.py`, `tests/test_crs_agents.py`
+
+### Current implementation findings
+
+1. CWSR v1.2.1 is the authoritative Layer-2 input. Its score hierarchy is work → page → line → character → optional stroke plan. It supports typed layout, character sizing, evidence-labelled components, WORK annotations/relations, RHYTHM annotations/relations and PERFORMANCE events.
+2. The current compiler preserves a source hierarchy with source IDs and JSON pointers and creates stroke realization tasks. It is deterministic and does not mutate the source score. It intentionally leaves trajectory geometry unresolved rather than inventing brush paths or timing.
+3. The current Li Bai fixture has 1 page, 4 lines, 20 character occurrences, 153 strokes and 153 stroke tasks. Its 153 stroke geometry statuses are unresolved. Layout has been resolved and component status is recorded for all 20 characters.
+4. Layout inheritance and component resolution are separated into non-mutating resolvers. The component resolver correctly refuses to promote candidate registry components to verified exact-glyph decompositions without explicit/sourced evidence.
+5. The agent protocol is performer-neutral and separates runtime capability selection from the immutable CRS instance.
+
+### Defects and gaps identified
+
+1. **Incomplete semantic filling:** the compiler's source hierarchy primarily preserves identity and source pointers. Stroke-level rhythm, performance and information are copied into task payloads, but work/page/line/character-level information, WORK annotations and relations, RHYTHM annotations and relations, PERFORMANCE events, and full source-linked context are not comprehensively represented in the CRS realization hierarchy/task model. The helper that identifies explicit requirements currently focuses on a limited `realization_requirements` field and rhythm/performance objects.
+2. **CRS taxonomy-version schema mismatch:** the compiler copies the CWSR `taxonomy_versions` object, including its nested `domains` object, into `source_score.taxonomy_versions`. CRS Core currently declares `source_score.taxonomy_versions` as an object whose additional property values must be strings. The nested CWSR object therefore does not match the current CRS Core contract. The CRS schema must preserve the Layer-2 taxonomy manifest and domain versions without flattening away their meaning.
+3. **Insufficient CRS schema test coverage:** compiler tests exercise deterministic compilation, hierarchy/source pointers, source references, layout/component parity and unresolved geometry. They do not currently establish that the generated Li Bai CRS fixture passes the full `validate_crs_instance()` path against both Draft 2020-12 CRS schemas. The CWSR schema/semantic CI result is not evidence of CRS Core/Profile conformance.
+4. **Relations and dependencies:** the compiler currently initializes `realization_graph.dependency_edges` as an empty list. Source-authored sequencing and temporal constraints should be mapped when explicit in CWSR; compiler-generated execution dependencies must be separately labelled and must not imply unsupported physical timing or brush behavior.
+5. **Provenance typing:** the compiler appends a stroke concept ID to the task provenance `source_refs` list. A taxonomy concept identifier is not itself an evidence source. It should remain in a typed concept field or taxonomy reference, separate from source evidence/provenance references.
+6. **Knowledge boundary:** the Layer-1 knowledge corpus should remain the maintained source of reusable calligraphy knowledge. Layer 3 may consume approved, versioned, scope-matched knowledge through explicit references/adapters and materialize derived realization parameters in CRS with source IDs, version/hash, evidence, applicability, derivation rule, epistemic status and uncertainty. Layer 3 should not silently duplicate the entire Layer-1 corpus or promote candidate knowledge to fact. Layer-2 authored/source evidence remains distinct from Layer-1 general knowledge and from Layer-3 generated realization data.
+
+### Li Bai-specific knowledge and epistemic boundaries
+
+- The current score describes a general Standard Kaishu baseline, not Li Bai's historical handwriting or a historically reconstructed page layout.
+- GF 0023-2020 primary-feature sequences may inform source-backed stroke identity/order only within their stated jurisdiction and standardized character-form scope.
+- Hanzi Writer Data 2.0.1 geometry may supply source-ordered font-derived vector paths/medians for the explicitly recorded unresolved characters, with upstream record/blob provenance. It is not a historical brush exemplar and does not supply Chinese pedagogical subtype labels or brush execution.
+- General stroke-family knowledge can constrain or classify candidate realization strategies, but it cannot alone determine exact character-specific geometry, pressure, brush angle, speed, timing or material response.
+- Layer-3 realization filling may derive trajectories only through declared, evidence-backed rules or a capable realization backend. Derived geometry must be separately labelled as generated/derived and retain its source knowledge references. Unsupported values remain unresolved.
+
+### Recommended regeneration sequence
+
+1. Keep the CWSR v1.2.1 schema and source Li Bai score immutable.
+2. Reconcile the CRS Core taxonomy-version contract with the nested CWSR manifest/domain structure.
+3. Extend compiler mapping to preserve source-linked semantic context at every hierarchy level, including WORK/RHYTHM/PERFORMANCE annotations and relations, layout, character size, components, stroke evidence and source provenance.
+4. Separate taxonomy concept references from evidence source references.
+5. Add a Layer-1 knowledge adapter contract for scoped, versioned, evidence-backed knowledge; keep candidates, hypotheses and unresolved items distinct from verified knowledge.
+6. Map explicit source relations into CRS dependency/temporal semantics and label any compiler-generated sequencing rule separately.
+7. Regenerate the Li Bai CRS core fixture deterministically from the unchanged CWSR source and approved knowledge references.
+8. Validate CWSR JSON Schema and semantic constraints first; then validate CRS Core and Calligraphy Profile Draft 2020-12 schemas, structural references, relation/task graph consistency, provenance, determinism, fixture parity and renderer/simulator compatibility.
+
+### Review status and authorization boundary
+
+This is an implementation audit and proposed correction plan, not a claim that the CRS schemas currently validate the compiled fixture or that the Li Bai CRS instance has been regenerated. No compiler, schema, resolver, fixture, Layer-2 score, knowledge file, renderer or simulator was changed in this review. Only this dialogue-log entry is being added to preserve the discussion.
+
+Before implementation/regeneration, present the exact affected-file list and intended schema/compiler changes for review. Keep all work on `research/three-layer-agi`; do not modify or merge `master`. Preserve CWSR v1.2.1 and CRS terminology. Do not invent stroke geometry, physical performance, timing or historical claims.
