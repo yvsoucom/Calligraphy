@@ -132,3 +132,14 @@ class CWSRV12PDFRendererTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CharacterScaleSchemaTests(unittest.TestCase):
+    def test_character_scale_is_part_of_typed_score_data(self):
+        score = minimal_score()
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        character["size"] = {"mode":"relative","relative_scale":1.3,"origin":"explicit"}
+        from jsonschema import Draft202012Validator
+        schema_path = Path(__file__).resolve().parents[1] / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        self.assertTrue(Draft202012Validator(schema).is_valid(score))
