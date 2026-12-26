@@ -319,6 +319,35 @@
           "items": {
             "$ref": "#/$defs/rhythmRelation"
           }
+        },
+        "unit_system": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "unit",
+            "clock_based"
+          ],
+          "properties": {
+            "kind": {
+              "const": "relative"
+            },
+            "unit": {
+              "const": "relative_unit"
+            },
+            "clock_based": {
+              "const": false
+            },
+            "description": {
+              "type": "string"
+            }
+          }
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rhythmEvent"
+          }
         }
       }
     },
@@ -406,6 +435,31 @@
         },
         "notes": {
           "type": "string"
+        },
+        "preparation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "resources",
+            "actions"
+          ],
+          "properties": {
+            "resources": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/performanceResource"
+              }
+            },
+            "actions": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/performancePreparationAction"
+              }
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
         }
       }
     },
@@ -739,6 +793,9 @@
         },
         "layout": {
           "$ref": "#/$defs/layout"
+        },
+        "component_stroke_ids": {
+          "$ref": "#/$defs/stringArray"
         }
       }
     },
@@ -1050,6 +1107,174 @@
         },
         "notes": {
           "type": "string"
+        }
+      }
+    },
+    "rhythmEvent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "event_type",
+        "scope",
+        "unit_count",
+        "derivation"
+      ],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/id"
+        },
+        "event_type": {
+          "enum": [
+            "stroke_units",
+            "gap"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "stroke",
+            "character_gap",
+            "line_gap",
+            "page_gap"
+          ]
+        },
+        "target_id": {
+          "$ref": "#/$defs/id"
+        },
+        "from_id": {
+          "$ref": "#/$defs/id"
+        },
+        "to_id": {
+          "$ref": "#/$defs/id"
+        },
+        "gap_type": {
+          "enum": [
+            "character",
+            "line",
+            "page"
+          ]
+        },
+        "unit_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "derivation": {
+          "enum": [
+            "simple_stroke",
+            "explicit_compound_components",
+            "structural_gap",
+            "unresolved"
+          ]
+        },
+        "component_stroke_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "performanceResource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_id",
+        "resource_type",
+        "applicability"
+      ],
+      "properties": {
+        "resource_id": {
+          "$ref": "#/$defs/id"
+        },
+        "resource_type": {
+          "enum": [
+            "paper",
+            "brush",
+            "ink",
+            "inkstone",
+            "water",
+            "workspace",
+            "score_reference",
+            "other"
+          ]
+        },
+        "applicability": {
+          "enum": [
+            "required",
+            "optional",
+            "where_applicable"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "performancePreparationAction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "action_id",
+        "action_type",
+        "sequence_index",
+        "resource_ids",
+        "applicability"
+      ],
+      "properties": {
+        "action_id": {
+          "$ref": "#/$defs/id"
+        },
+        "action_type": {
+          "enum": [
+            "prepare",
+            "arrange",
+            "review",
+            "confirm_ready"
+          ]
+        },
+        "sequence_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "resource_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "applicability": {
+          "enum": [
+            "required",
+            "optional",
+            "where_applicable"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/stringArray"
         }
       }
     }
