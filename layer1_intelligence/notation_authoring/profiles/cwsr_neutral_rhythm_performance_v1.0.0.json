@@ -1,16 +1,136 @@
 {
   "profile_id": "cwsr.neutral.rhythm-performance",
   "profile_version": "1.0.0",
-  "description": "Implementation-independent neutral baseline for omitted whole-work RHYTHM and PERFORMANCE sections.",
+  "description": "Implementation-independent neutral baseline for omitted whole-work RHYTHM and PERFORMANCE sections; includes relative rhythm units and a configurable preparation checklist.",
   "scope": "whole_work",
   "defaults": {
-    "rhythm": {},
-    "performance": {}
+    "rhythm": {
+      "unit_system": {
+        "kind": "relative",
+        "unit": "relative_unit",
+        "clock_based": false,
+        "description": "Relative notation-level units only; not seconds, elapsed duration, brush speed, or historical performance."
+      },
+      "events": []
+    },
+    "performance": {
+      "preparation": {
+        "resources": [
+          {
+            "resource_id": "resource-paper",
+            "resource_type": "paper",
+            "applicability": "where_applicable",
+            "description": "Writing surface, where the selected medium uses paper."
+          },
+          {
+            "resource_id": "resource-brush",
+            "resource_type": "brush",
+            "applicability": "where_applicable",
+            "description": "Writing brush, where applicable."
+          },
+          {
+            "resource_id": "resource-ink",
+            "resource_type": "ink",
+            "applicability": "where_applicable",
+            "description": "Ink, where applicable."
+          },
+          {
+            "resource_id": "resource-inkstone",
+            "resource_type": "inkstone",
+            "applicability": "optional",
+            "description": "Inkstone, where applicable."
+          },
+          {
+            "resource_id": "resource-water",
+            "resource_type": "water",
+            "applicability": "optional",
+            "description": "Water, where applicable."
+          },
+          {
+            "resource_id": "resource-workspace",
+            "resource_type": "workspace",
+            "applicability": "required",
+            "description": "Writing surface and workspace."
+          },
+          {
+            "resource_id": "resource-score-reference",
+            "resource_type": "score_reference",
+            "applicability": "optional",
+            "description": "Score or reference material, if used."
+          }
+        ],
+        "actions": [
+          {
+            "action_id": "prep-prepare-surface",
+            "action_type": "prepare",
+            "sequence_index": 1,
+            "resource_ids": [
+              "resource-paper"
+            ],
+            "applicability": "where_applicable",
+            "description": "Prepare the writing surface."
+          },
+          {
+            "action_id": "prep-prepare-brush",
+            "action_type": "prepare",
+            "sequence_index": 2,
+            "resource_ids": [
+              "resource-brush"
+            ],
+            "applicability": "where_applicable",
+            "description": "Prepare the brush."
+          },
+          {
+            "action_id": "prep-prepare-ink",
+            "action_type": "prepare",
+            "sequence_index": 3,
+            "resource_ids": [
+              "resource-ink",
+              "resource-inkstone",
+              "resource-water"
+            ],
+            "applicability": "where_applicable",
+            "description": "Prepare ink, inkstone and water where applicable."
+          },
+          {
+            "action_id": "prep-arrange-workspace",
+            "action_type": "arrange",
+            "sequence_index": 4,
+            "resource_ids": [
+              "resource-workspace"
+            ],
+            "applicability": "required",
+            "description": "Arrange the writing surface and workspace."
+          },
+          {
+            "action_id": "prep-review-score",
+            "action_type": "review",
+            "sequence_index": 5,
+            "resource_ids": [
+              "resource-score-reference"
+            ],
+            "applicability": "optional",
+            "description": "Make the score/reference available and review the intended work."
+          },
+          {
+            "action_id": "prep-confirm-readiness",
+            "action_type": "confirm_ready",
+            "sequence_index": 6,
+            "resource_ids": [
+              "resource-workspace"
+            ],
+            "applicability": "required",
+            "description": "Confirm materials and workspace readiness before beginning."
+          }
+        ]
+      }
+    }
   },
   "policy": {
     "applies_when": "The corresponding AuthoringRequest field is omitted (None).",
     "explicit_override": "A supplied object, including an explicitly empty object, is preserved as explicit author input.",
-    "meaning": "An empty object carries no annotations, relations, events, timing, choreography, or physical execution values. It does not prescribe inactivity, silence, ceremony, or a fixed phase sequence.",
-    "layer_boundary": "Layer 1 records notation-level defaults only. Performer, engine, renderer, simulator, geometry, material, and physical execution choices belong to Layer 3."
+    "meaning": "RHYTHM units are relative notation-level units, never clock time or physical speed. PERFORMANCE preparation is a configurable neutral checklist; optional resources do not assert universal practice. No ceremony, performer identity, historical practice, fixed duration, or style-specific technique is implied.",
+    "layer_boundary": "Layer 1 records notation-level semantics only. Performer, engine, renderer, simulator, geometry, and physical execution choices belong to Layer 3.",
+    "compound_strokes": "Count units only from explicit component_stroke_ids; never infer a compound decomposition."
   }
 }
