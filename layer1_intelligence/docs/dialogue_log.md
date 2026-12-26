@@ -4221,3 +4221,118 @@ The branch comparison against `master` showed the research branch ahead and zero
 ### Outcome and next limitation
 
 The CRS-to-simulator-to-renderer path now executes successfully and persists reproducible SVG/PNG/report artifacts. The next work needed for a complete 20-character poem image is to add evidence-backed source geometry for the remaining 17 characters (or separately approve another explicitly labelled geometry source). The current simulator intentionally does not fill those gaps with invented paths.
+
+
+## 2026-12-27 — Hierarchical CRS simulator architecture
+
+**Record type:** User-requested architecture direction and design requirement  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Status:** Design recorded; modular refactor not yet implemented.
+
+### User's requirement
+
+The simulator must accept a complete CRS score instance as its input. Its internal implementation must mirror the hierarchy represented by the CRS score instance, rather than treating the score as a flat list of strokes or placing all simulation logic in one large function.
+
+The user requested distinct simulator modules for the whole work, page, line, character and stroke. Stroke realization must be dispatched to a dedicated function for each stroke type.
+
+### Proposed architecture
+
+The public entry point accepts either a parsed CRS instance object or a path to a CRS JSON instance, validates it, and invokes the hierarchical interpreter. The CRS score instance remains the authoritative input and is not mutated.
+
+Proposed package layout:
+
+```text
+layer3_implementation/crs/realization/
+    __init__.py
+    simulator.py              # Public API, input loading, validation, run context
+    context.py                # Immutable run/profile/provenance context
+    work.py                   # Whole-work composition and page orchestration
+    page.py                   # Page layout and line orchestration
+    line.py                   # Line flow, ordering, spacing and character orchestration
+    character.py              # Character frame, component/stroke ordering and local transform
+    stroke.py                 # Stroke task/source resolution and type dispatch
+    strokes/
+        __init__.py
+        registry.py            # Explicit mapping from CRS stroke taxonomy to functions
+        point.py               # Point-family realization functions
+        horizontal.py          # Horizontal-family realization functions
+        vertical.py            # Vertical-family realization functions
+        left_falling.py        # Left-falling-family realization functions
+        right_falling.py       # Right-falling-family realization functions
+        turning.py             # Turning-family realization functions
+        lifting.py             # Lifting-family realization functions
+        hooks.py               # Hook-family functions where represented in taxonomy
+        compound.py            # Compound-stroke functions where represented in taxonomy
+    geometry.py                # Coordinate transforms and source-geometry handling
+    physics.py                 # Adapter to StrokePhysics / brush dynamics
+    rendering/
+        __init__.py
+        svg.py                  # SVG backend
+        png.py                  # Raster backend
+    report.py                   # Coverage, unresolved work, provenance and hashes
+```
+
+This is a proposed separation of responsibilities. The final stroke modules and function names must be reconciled with the actual WORK taxonomy and CRS stroke concepts; the implementation must not assume that the illustrative family list above exhausts the taxonomy.
+
+### Hierarchical execution contract
+
+1. **CRS Simulator / Work:** validate the full CRS instance, establish the run context, interpret work-level layout/profile, and orchestrate pages.
+2. **Page:** interpret page-level composition, page ordering, dimensions and layout context; orchestrate lines.
+3. **Line:** interpret line direction, flow, sequence, spacing and rhythm context; orchestrate characters.
+4. **Character:** establish the character-local coordinate frame, interpret character composition and stroke order, and orchestrate strokes.
+5. **Stroke:** resolve each realization stroke entry against its source-hierarchy node and associated realization task(s), then dispatch to a dedicated stroke-type function.
+6. **Stroke-type function:** realize that stroke using only available geometry and applicable CRS WORK/RHYTHM/PERFORMANCE information plus an explicitly selected implementation profile. It returns a structured realization result, not a side-effect-only drawing operation.
+
+Each module should receive a shared run context and a parent transform, and return a structured result containing its rendered group/artifact, bounds, status, provenance and unresolved items. Parent modules compose child results. This permits a stroke or character to be simulated independently for testing without bypassing the normal hierarchical path.
+
+### CRS interpretation requirements
+
+The CRS instance contains both a source hierarchy and a realization hierarchy, plus a realization task graph. The simulator must treat these as related but distinct structures:
+
+- Traverse `realization_hierarchy` as the execution/composition tree: work → pages → lines → characters → strokes.
+- Resolve each realization node's `source_node_ref` against `source_hierarchy` to obtain source information, taxonomy references and geometry provenance.
+- Resolve relevant realization tasks through `realization_graph.tasks` and their source-node references. Task labels alone must not be treated as detailed brush instructions.
+- Consume WORK, RHYTHM and PERFORMANCE information at the level where it is defined, with explicit inheritance/override rules. Do not silently invent missing semantic values.
+- Keep score-authored values distinct from simulator/backend-selected values in the run report.
+- Keep unresolved geometry and unsupported stroke types explicit. No silent fallback to generic procedural paths.
+- Do not modify the CRS input object or the authoritative Layer-2 CWSR source.
+
+### Stroke dispatch requirement
+
+Each stroke type represented by the active taxonomy should have a dedicated, independently testable realization function. The dispatcher maps the CRS taxonomy concept or normalized stroke-type identifier to that function. Compound stroke types must be represented by their own function or an explicitly defined composition of component functions, according to the taxonomy semantics.
+
+An unknown, unmapped or unsupported stroke type must return a structured `unsupported_stroke_type` / unresolved result with provenance. It must not be guessed into a superficially similar stroke function. Shared low-level geometry, brush physics and rendering helpers may be reused by type functions; the type-specific entry points and semantics remain distinct.
+
+### Separation of responsibilities
+
+- The work/page/line/character modules own hierarchy, composition, coordinate frames, ordering and layout.
+- Stroke-type modules own type-specific interpretation and stroke realization.
+- Geometry utilities own coordinate conversion and geometry validation.
+- Physics utilities adapt normalized stroke parameters to the existing `StrokePhysics` implementation.
+- Rendering backends convert realization samples to SVG/PNG; they do not interpret CRS semantics.
+- Reporting records the CRS hash, selected implementation profile, coverage, unresolved tasks, per-level outputs and artifact hashes.
+
+### Relation to the current implementation
+
+The current `calligraphy_simulator.py` is a first working prototype, but it combines CRS traversal, hierarchy layout, stroke processing, SVG assembly, raster conversion and reporting in one module. It should be refactored into the hierarchy above. Its current top-level function `simulate_crs_instance` should be retained as a compatibility wrapper only if useful; the canonical public entry point should clearly accept a CRS score instance.
+
+The current Li Bai fixture has 20 characters and 153 realization stroke entries. Source median geometry is available for 42 strokes across 疑、霜 and 望; the other 111 remain unresolved. This architecture must preserve that limitation and report it at stroke, character, line, page and whole-work levels. It must not turn missing geometry into invented completed calligraphy.
+
+### Validation requirements for the future refactor
+
+- Test direct input of a CRS dictionary and loading from a CRS JSON path.
+- Test schema/reference/task validation before execution.
+- Test traversal order and parent-child composition at work, page, line, character and stroke levels.
+- Test source-node and realization-task resolution.
+- Test every registered stroke-type function independently with representative inputs.
+- Test explicit unsupported-type and missing-geometry behavior.
+- Test propagation of WORK/RHYTHM/PERFORMANCE context and parent coordinate transforms.
+- Test that the CRS object and authoritative CWSR source remain byte-for-byte unchanged.
+- Test partial and complete execution reports, deterministic run IDs and output hashes.
+- Test SVG and PNG backends independently of CRS interpretation.
+- Retain end-to-end Li Bai coverage checks (20 characters, 153 strokes, 42 currently simulatable and 111 unresolved).
+
+### Change boundary
+
+This entry records the requested architecture and the design requirements only. No simulator source files were changed in response to this architecture request. The existing prototype and previously generated artifacts remain as they were. Implementation should proceed as a separately reviewed refactor on `research/three-layer-agi`, keeping `master` and the authoritative Layer-2 score unchanged.
