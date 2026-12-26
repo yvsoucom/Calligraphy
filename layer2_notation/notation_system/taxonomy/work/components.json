@@ -223,6 +223,29 @@
         "review_required": true
       },
       "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.evidence_status",
+      "domain": "WORK",
+      "family": "component_structure",
+      "name": {
+        "zh": "部件证据状态",
+        "en": "Component evidence status"
+      },
+      "definition": {
+        "zh": "Whether a component decomposition is explicit, sourced for the exact glyph, a candidate, or unresolved.",
+        "en": "Component evidence status"
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR v1.2.1 layout and component schema extension",
+        "review_required": true,
+        "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
+      },
+      "relations": []
     }
   ]
 }
