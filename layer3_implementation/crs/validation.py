@@ -105,6 +105,20 @@ def validate_crs_instance(
     resolver = RefResolver.from_schema(profile, store=store)
     validator = Draft202012Validator(profile, resolver=resolver)
     errors = sorted(validator.iter_errors(instance), key=lambda error: list(error.absolute_path))
+    hierarchy = instance.get("realization_hierarchy", {})
+    for item in hierarchy.get("resolved_components", []):
+        if item.get("status") == "resolved" and not item.get("components"):
+            raise CRSValidationError("resolved component record must contain evidence-backed components")
+        if item.get("status") not in {"resolved", "unresolved", "whole_character_fallback"}:
+            raise CRSValidationError("unsupported resolved component status")
+    resolved_layout = hierarchy.get("resolved_layout")
+    if isinstance(resolved_layout, dict):
+        for page in resolved_layout.get("pages", []):
+            for line in page.get("lines", []):
+                for char in line.get("characters", []):
+                    size = char.get("size", {})
+                    if size.get("relative_scale") is not None and size["relative_scale"] <= 0:
+                        raise CRSValidationError("resolved character relative_scale must be positive")
     if errors:
         details = [
             f"{'/'.join(map(str, error.absolute_path)) or '<root>'}: {error.message}"
