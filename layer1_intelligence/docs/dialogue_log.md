@@ -3890,3 +3890,47 @@ No taxonomy concept files are proposed for modification because these defaults a
 ### Current status
 
 Discussion saved to this log. No implementation patch has been applied yet. The audit found five likely implementation/test files listed above. The next action is to confirm the concrete typed field contract and obtain approval for this exact file-level plan before editing.
+
+
+## 2026-12-27 — User approval and implementation of typed CWSR v1.2.1 RHYTHM/PERFORMANCE defaults
+
+The user explicitly approved the audited five-file patch and asked to save this discussion. Implementation was applied to `research/three-layer-agi`; `master` was not modified and no existing authoritative Layer-2 score was overwritten.
+
+### Implemented files
+
+1. `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json`
+   - Added typed RHYTHM event records for stroke units and character/line/page gaps.
+   - Added a relative-only unit-system declaration that explicitly disallows clock-based interpretation.
+   - Added typed PERFORMANCE preparation resources and actions with applicability and resource references.
+   - Added optional `component_stroke_ids` on stroke records to carry explicit compound-stroke composition.
+   - Added deterministic event `sequence_index`.
+
+2. `layer1_intelligence/notation_authoring/profiles/cwsr_neutral_rhythm_performance_v1.0.0.json`
+   - Replaced empty RHYTHM/PERFORMANCE defaults with the relative unit system and six preparation actions.
+   - Resources include paper, brush, ink, inkstone, water, workspace and score/reference; variable resources are optional or where-applicable.
+   - Policy explicitly prohibits clock-time interpretation and guessed compound decomposition.
+
+3. `layer1_intelligence/notation_authoring/general_cwsr_composer.py`
+   - Materializes default RHYTHM/PERFORMANCE structures into the Layer-2 score itself.
+   - After stroke plans exist, emits stroke-unit events and structural gap events.
+   - Recognizes a simple stroke only through the canonical WORK stroke-family classification. Compound strokes are counted only when explicit component IDs exist; otherwise unit_count remains null with derivation unresolved.
+   - Emits character gaps = 1, line gaps = 2, page gaps = 4 relative units and assigns deterministic sequence indices.
+   - Explicitly supplied RHYTHM/PERFORMANCE objects remain authoritative overrides.
+
+4. `layer2_notation/notation_system/validation/score_semantic_validator.py`
+   - Validates stroke-unit derivations, unresolved compound counts, gap type/unit consistency, structural endpoints, sibling adjacency/order, event sequence indices, endpoint scope, preparation resource IDs and action resource references.
+
+5. `layer1_intelligence/notation_authoring/tests/test_general_cwsr_composer.py`
+   - Updated neutral-default expectations.
+   - Added coverage for relative simple-stroke units, unresolved and explicitly decomposed compound strokes, character/line gaps, and preparation resource references.
+
+### Validation and corrective iteration
+
+- GitHub Actions workflow `Calligraphy test suite` run #1999 exposed one test-fixture issue: the new line-gap test initially supplied a literal backslash-n instead of a line break. The fixture was corrected in a subsequent commit.
+- Additional hardening then added event sequence indices, adjacency validation and structural endpoint-type validation.
+- A new workflow run for the corrected latest branch head is pending/in progress at the time of this log entry. Its final result must be checked before declaring the patch fully validated.
+- No Li Bai candidate score was generated or changed in this patch. CRS compiler integration remains outside scope and requires its own audit.
+
+### Commit scope
+
+The approved five implementation/test files above were modified, plus this dialogue log. All changes are confined to `research/three-layer-agi`; the branch remains separate from `master`. The final implementation commit and CI result will be recorded in a follow-up log entry after the latest workflow completes.
