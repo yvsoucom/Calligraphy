@@ -3639,3 +3639,24 @@ The user explicitly approved the four-file implementation scope from the precedi
 - No local Python test command or JSON Schema validation was run in this environment; report the final GitHub Actions result separately after it completes.
 
 This entry records the approved implementation and its current verification status. Keep all work on `research/three-layer-agi`; do not merge or modify `master`.
+
+
+### Full-suite integration finding and approval boundary
+
+GitHub Actions run `51950487474` (Calligraphy test suite) completed with **failure**. The CWSR v1.2.1 schema and semantic conformance step passed. The full unittest suite ran 222 tests; the new/updated Kaishu taxonomy tests all passed, including:
+- canonical catalogue and poem-reference consistency,
+- duplicate canonical stroke IDs,
+- duplicate component IDs,
+- unresolved component references,
+- open-world registration of unseen characters,
+- verified stroke-order evidence requirements.
+
+One integration test failed: `tests/test_character_knowledge_resolver.py::CharacterKnowledgeResolverTests.test_ming_retrieves_exact_record_and_creates_determinate_primary_feature_plan`.
+
+Root cause is a second consumer not identified in the initial dependency audit: `layer1_intelligence/notation_authoring/character_knowledge_resolver.py` still hard-codes the deleted v1.1 path and reads the old `stroke_types` / `name_zh` record shape. It passes an empty object to the newly canonical validator, causing its `script_stroke_registry.validation_errors` assertion to fail. The rest of the resolver and its test are otherwise unchanged.
+
+**Required one-file integration correction, pending explicit approval:** update only `layer1_intelligence/notation_authoring/character_knowledge_resolver.py` so its Kaishu registry path is `layer2_notation/notation_system/taxonomy/work/stroke_types/kaishu.json`, read the canonical `concepts` array, derive `stroke_type_count` from it, derive feature names from `concept.name.zh`, and call the canonical validator on that loaded document. Preserve the resolver's output keys and all its current conservative evidence policy. No other files need to change for this correction; the existing resolver test should then exercise it.
+
+The user approved the original four implementation paths (validator, test, Japanese candidate crosswalk, deletion), not this newly discovered fifth path. Therefore this integration correction has **not** been applied pending separate explicit approval. Do not work around it by accepting an empty registry, recreating the deleted file, or weakening validation.
+
+The targeted tests and schema/semantic conformance passed, but the full suite is not green until this integration correction is approved, applied and revalidated.
