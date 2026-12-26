@@ -131,8 +131,12 @@ def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, An
 
     script_registry = {}
     if script_profile == "kaishu":
-        registry_path = repo_root / "layer2_notation" / "notation_system" / "taxonomy" / "kaishu_stroke_type_registry_v1.1.json"
+        registry_path = (
+            repo_root / "layer2_notation" / "notation_system" / "taxonomy"
+            / "work" / "stroke_types" / "kaishu.json"
+        )
         registry = _read_json(registry_path) or {}
+        concepts = registry.get("concepts", [])
         from layer2_notation.notation_system.validation.kaishu_taxonomy import (
             validate_stroke_registry,
         )
@@ -140,10 +144,13 @@ def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, An
             "path": str(registry_path.relative_to(repo_root)),
             "script": registry.get("script"),
             "status": registry.get("status"),
-            "stroke_type_count": len(registry.get("stroke_types", [])),
+            "stroke_type_count": len(concepts),
             "feature_names_present": sorted({
-                item.get("name_zh") for item in registry.get("stroke_types", [])
-                if isinstance(item, dict) and item.get("name_zh")
+                item.get("name", {}).get("zh")
+                for item in concepts
+                if isinstance(item, dict)
+                and isinstance(item.get("name"), dict)
+                and item.get("name", {}).get("zh")
             }),
             "validation_errors": validate_stroke_registry(registry),
         }
