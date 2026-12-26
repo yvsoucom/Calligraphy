@@ -93,6 +93,55 @@ class GeneralComposerTests(unittest.TestCase):
                          load_taxonomy_manifest()["taxonomy_manifest_version"])
         self.assertEqual(score["work"]["pages"][0]["information"]["attributes"]["orientation"], "vertical")
 
+
+    def test_omitted_rhythm_and_performance_expand_to_versioned_neutral_defaults(self):
+        request = AuthoringRequest(
+            text="甲乙",
+            stroke_plans=synthetic_stroke_plans("甲乙"),
+        )
+        score, report = compose_score(
+            request,
+            knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+        )
+        self.assertEqual(score["rhythm"], {})
+        self.assertEqual(score["performance"], {})
+        origins = score["work"]["information"]["attributes"]["rhythm_performance_authoring"]
+        self.assertEqual(origins["rhythm"]["origin"], "composer_default")
+        self.assertEqual(origins["performance"]["origin"], "composer_default")
+        self.assertEqual(origins["rhythm"]["profile_id"], "cwsr.neutral.rhythm-performance")
+        self.assertEqual(origins["rhythm"]["profile_version"], "1.0.0")
+        self.assertEqual(report["request_normalization"]["rhythm"], "composer_default")
+        self.assertEqual(report["request_normalization"]["performance"], "composer_default")
+        self.assertTrue(any(
+            item.get("provenance_id") == "prov-cwsr-neutral-rhythm-performance-1-0-0"
+            for item in score["provenance"]
+        ))
+
+    def test_explicit_rhythm_and_performance_objects_override_neutral_defaults(self):
+        rhythm = {"notes": "Human-authored notation-level rhythm note."}
+        performance = {"notes": "Human-authored artistic performance context."}
+        request = AuthoringRequest(
+            text="甲乙",
+            rhythm=rhythm,
+            performance=performance,
+            stroke_plans=synthetic_stroke_plans("甲乙"),
+        )
+        score, _ = compose_score(
+            request,
+            knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
+        )
+        self.assertEqual(score["rhythm"], rhythm)
+        self.assertEqual(score["performance"], performance)
+        origins = score["work"]["information"]["attributes"]["rhythm_performance_authoring"]
+        self.assertEqual(origins["rhythm"], {"origin": "explicit"})
+        self.assertEqual(origins["performance"], {"origin": "explicit"})
+        self.assertFalse(any(
+            item.get("provenance_id", "").startswith(
+                "prov-cwsr-neutral-rhythm-performance-"
+            )
+            for item in score["provenance"]
+        ))
+
     def test_retrieval_reports_review_candidates_without_importing_strokes(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
