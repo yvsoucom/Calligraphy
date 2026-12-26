@@ -4411,3 +4411,79 @@ Run focused simulation and compiler tests, then the complete repository suite. V
 ### Execution status
 
 This entry records explicit approval and the implementation plan. Implementation is authorized on `research/three-layer-agi` only. No merge or changes to `master` are authorized.
+
+
+## 2026-12-27 — Full hierarchical CRS simulator refactor implemented and validated
+
+**Record type:** User-approved implementation, regression validation and generated-artifact update  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**User authorization:** The user approved the complete refactor and explicitly asked that the approval and implementation discussion be saved.
+
+### Implementation
+
+The former monolithic `calligraphy_simulator.py` implementation has been decomposed into the following hierarchy and services:
+
+- `context.py`: immutable run context, source-node/task indexes, canonical hashing and scope-aware context inheritance.
+- `work.py`, `page.py`, `line.py`, `character.py`, `stroke.py`: explicit work → page → line → character → stroke execution modules.
+- `strokes.py`: explicit handler functions for all 32 Kaishu WORK stroke-type concept IDs, plus explicit handlers for the broad family IDs used by the current CRS fixture and the `cwsr.work.stroke.path_geometry` marker. The latter is a source-geometry capability marker, not a Kaishu subtype.
+- `geometry.py`: source-linked median-point extraction and coordinate transform utility.
+- `physics.py`: adapter to the existing `StrokePhysics` implementation, keeping its selected parameters labelled as implementation-selected.
+- `rendering.py`: independent SVG and PNG rendering functions.
+- `report.py`: deterministic execution, provenance, coverage and artifact-hash reporting.
+- `simulator.py`: public API accepting either an in-memory CRS dictionary or a JSON path.
+- `calligraphy_simulator.py`: compatibility import/CLI shim.
+- `README.md`: package usage and epistemic limitations.
+- `tests/test_crs_simulation.py`: object/path input, input immutability, 32 taxonomy handler registration and independent invocation, context inheritance, invalid input and Li Bai regression coverage.
+
+The original `simulate_crs_instance(..., render_png=...)` call signature and CLI command remain supported. The optional `render_png_output` alias is also accepted by the public function.
+
+### CRS hierarchy and semantic context
+
+Execution traverses the realization hierarchy and resolves each stroke against its source node and realization task. Context is merged from ancestor to current scope, then task payload, with per-level source and realization context retained for audit. WORK, RHYTHM, PERFORMANCE and information remain distinct context domains. Task labels are not treated as detailed brush instructions.
+
+The 32 taxonomy-specific functions share a source-geometry-only primitive. This provides explicit, independently testable taxonomy dispatch without inventing type-specific trajectories or brush mechanics. The taxonomy's PROPOSED/review-pending status is not changed by the simulator. Unknown IDs return an explicit unsupported result; missing geometry remains unresolved.
+
+### Validation and corrective iterations
+
+Two CI-discovered implementation/test issues were corrected before final validation:
+1. Corrected the stroke-handler module's relative import.
+2. Adjusted the independent-handler test to assert the structured provenance metadata returned for absent geometry, rather than expecting an empty dictionary.
+
+The CRS workflow completed successfully:
+- Workflow run: https://github.com/yvsoucom/Calligraphy/actions/runs/52005260472
+- CRS fixture compilation and schema validation passed.
+- 13 CRS compiler regression tests passed.
+- 6 CRS simulator tests passed, including object and JSON-path inputs, immutability, context inheritance, all 32 handler entry points, and Li Bai end-to-end coverage.
+- SVG and PNG rendering and report generation passed.
+- The workflow regenerated and committed the simulation report and SVG. The PNG artifact remained present.
+
+The complete repository workflow also passed:
+- Workflow run: https://github.com/yvsoucom/Calligraphy/actions/runs/52005260458
+- CWSR schema and semantic conformance passed.
+- Full unittest suite: **233 tests passed, 2 skipped**.
+
+### Li Bai regression result
+
+The generated report preserves the baseline:
+- 20 characters
+- 153 CRS stroke entries
+- 42 simulated strokes
+- 111 unresolved strokes
+- 3 characters with source geometry
+- 17 characters reported as unresolved/partial
+
+The 42 source-linked strokes continue to be simulated. The other 111 remain unresolved; no guessed geometry or silent type fallback is introduced.
+
+### Protected inputs and branch status
+
+The following Git blob SHAs were verified unchanged by this refactor:
+- Authoritative Layer-2 CWSR source: `9549f6f5ef5e07c74e26b440328033cba853f11a`
+- Kaishu WORK stroke-type taxonomy: `0f5212e8b923c0b8d4e2c8bf811dd76988a1e24c`
+- Li Bai CRS fixture: `9c1a33a09c81438c52dee70142b8485d45334746`
+
+The branch comparison against `master` reports **161 commits ahead, 0 behind**, with merge base `76a2e6903aeb2ac9edb8d440dc6e74e85aa55121`. No merge was performed and `master` was not modified.
+
+### Outcome
+
+The full hierarchical CRS simulator refactor is implemented, the CRS and repository CI workflows passed, the Li Bai output coverage baseline is preserved, and the approval plus implementation discussion is recorded here. Future work may improve geometry coverage or introduce richer type-specific realization semantics only when the necessary evidence and score-authored information are available; this refactor does not infer them.
