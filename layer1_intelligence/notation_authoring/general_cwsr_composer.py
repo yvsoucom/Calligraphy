@@ -986,6 +986,8 @@ def compose_score(
                 "scenario", "explicit" if request.scenario else "omitted"
             ),
             "optional_fields": "omitted whole-work RHYTHM/PERFORMANCE sections use the versioned neutral profile; other omitted fields remain unspecified",
+            "rhythm": request.request_normalization.get("rhythm", "omitted"),
+            "performance": request.request_normalization.get("performance", "omitted"),
             "authored_intent_sections": {
                 "composition": bool(request.composition_intent),
                 "rhythm": bool(request.rhythm_intent),
