@@ -1,7 +1,3 @@
-"""CRS realization adapters for calligraphy."""
-from .calligraphy_simulator import (
-    CRSCalligraphySimulationError,
-    simulate_crs_instance,
-)
-
-__all__ = ["CRSCalligraphySimulationError", "simulate_crs_instance"]
+"""Public hierarchical CRS realization API."""
+from .simulator import CRSCalligraphySimulationError,load_crs_instance,simulate_crs_instance
+__all__=["CRSCalligraphySimulationError","load_crs_instance","simulate_crs_instance"]
