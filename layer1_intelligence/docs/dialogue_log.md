@@ -6787,3 +6787,17 @@ Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-compone
 - No Li Bai score, reviewed evidence corpus, stroke membership, renderer, Layer 3 or CRS policy was changed. CRS remains fail-closed.
 
 - Runtime verification attempt: a shallow clone of `research/three-layer-agi` was attempted from the available container, but outbound DNS resolution for `github.com` failed (`Could not resolve host`). Therefore the new regression tests and existing related tests were not executed in this session. GitHub file re-fetch and structural checks confirmed the committed artifacts are present; this is not a substitute for running the Python test suite.
+
+
+## 2026-12-28 — Independent/compound character classification and recursive decomposition
+
+- Clarified that a character must be classified as 独体字 (independent/single-component) or 合体字 (compound), with compound characters represented as recursive, ordered component trees.
+- Confirmed the taxonomy/schema split: WORK taxonomy defines concepts such as independent, compound, left-right, top-bottom, multi-part, enclosure and nested structures; the JSON Schema constrains tree structure and IDS operators; each score instance records exact glyph form, script profile, child order and positional roles.
+- Added the WORK taxonomy concept `cwsr.work.character.structure.compound_character`.
+- Added `component_decomposition.py` with MIT license header. The general composer now automatically performs recursive lookup against reviewed exact-scope component records by default, while explicit user-supplied trees take precedence and `auto_decompose_components=False` disables automatic lookup.
+- For supported position sets, automatic composition maps left/right to ⿰, top/bottom to ⿱, left/middle/right to ⿲, and top/middle/bottom to ⿳. Unknown children remain unresolved leaves; candidate records are not promoted; unsupported positional layouts are reported without guessing.
+- Added schema fields `character_form_type` and child `position`, with semantic consistency checks. Added a MIT-licensed regression test module and a detailed research/implementation report.
+- GitHub Actions parent run showed the dedicated Layer-2 and Layer-1 suites passed, but the full suite failed on two stale WORK-count expectations (166 vs manifest 172). Updated those assertions to 173 to account for the added taxonomy concept.
+- No component stroke ownership, stroke partition, metric geometry, brush execution, Li Bai authoritative source score/candidate, Layer 3, or CRS gate was changed. CRS remains fail-closed.
+- Implementation commit: `1d1c8c1c11828aa5f486030f1842cf2bbee0008e`. GitHub Actions results are pending verification.
+- Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-recursive-character-decomposition-composer.md`.
