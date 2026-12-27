@@ -7423,3 +7423,45 @@ Updated `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json` 
 
 **Schema commit:** `6c398a1d287cb3890cf51404f12efe181e6d48ba`  
 **Schema blob:** `550947cb2af7c1866fd84b0d961135769e57eb0a`
+
+## 2026-12-28 — Registry-gated general composer and Li Bai regeneration attempt
+
+**Record type:** Composer implementation correction and regeneration status  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user confirmed regeneration of Li Bai 《静夜思》 using the general CWSR composer, following the preceding decision that script-specific Layer-2 component registries are the allowlists for typed component parts.
+
+### Validation finding
+The schema-only change exposed a real composer/schema mismatch. The workflow run for the schema/log update commit `29e9d6c3b780c76ea6aefa954f2fc145e5025de6` failed during the CWSR v1.2.1 conformance stage: 72 tests ran and 4 errored. The errors were caused by typed component records carrying locally generated or evidence-local IDs (for example, an occurrence-specific ID for 古, or SUN/MOON-derived IDs) that did not match the exact component ID/glyph pairs in the Kaishu Layer-2 registry. This was not a failure of the binary character-form rule.
+
+### Composer correction committed
+Updated `layer1_intelligence/notation_authoring/general_cwsr_composer.py` in commit `e9c3f6049cca972c4987099b8be3d3acd3d27487`.
+
+Added a general `_enforce_script_component_registry` stage, driven by the request's `script_profile`, with the five script-specific Layer-2 registry files:
+- Kaishu: `kaishu_component_registry_v1.1.json`
+- Xingshu: `xingshu_component_registry_v1.0.json`
+- Caoshu: `caoshu_component_registry_v1.0.json`
+- Lishu: `lishu_component_registry_v1.0.json`
+- Zhuanshu: `zhuanshu_component_registry_v1.0.json`
+
+The stage runs after character-form classification and before stroke-component membership materialization. It:
+1. Preserves an exact existing registry ID/glyph pair.
+2. Canonicalizes a non-registry local ID only when the glyph has exactly one registry identity.
+3. Rejects a glyph absent from the selected registry.
+4. Rejects ambiguous glyphs when the registry has multiple possible identities and the existing ID does not disambiguate them.
+5. Removes typed components from verified independent characters if any were present.
+6. Adds a coverage report with retained, canonicalized and rejected counts/reasons.
+
+Registry membership validates reusable component identity only; it does not prove that the component belongs to the particular character. Exact-glyph structural evidence remains a separate requirement. This stage is generic and contains no Li Bai-specific logic.
+
+### Regeneration status
+- The composer patch is committed to `research/three-layer-agi`.
+- The existing Li Bai request remains ordinary UTF-8 text input to `tools/generate_cwsr_score.py`; no poem-specific generator was added.
+- The new composer commit has not yet produced a confirmed Actions run or regenerated score in this session.
+- The prior CI failure is known; the new implementation has not yet been validated by the focused tests, full test suite, JSON Schema validation, and semantic validation.
+- Therefore the authoritative Li Bai score and coverage report have **not** yet been replaced. Do not treat the existing score as regenerated.
+
+### Next required validation
+Run the `Generate Li Bai score instance` workflow on this branch (or equivalent local validation) and require all focused tests, validation tests, schema validation and semantic validation to pass before accepting the generated score. Then inspect the new coverage report, especially character-form classifications, registry canonicalization/rejections, component membership, provenance and unresolved gaps. Keep `master` untouched.
+
