@@ -55,6 +55,7 @@ automatically promoted into Layer 2. The schema includes sources, source
 documents, characters, components, character-form assessments, decompositions,
 decomposition evidence, research runs/candidates, claims/evidence, review
 decisions and revision history. The tracked database is the shared project copy; commit reviewed updates to keep it synchronized.
+The Li Bai GitHub Actions regeneration workflow also checkpoints and validates this tracked database after research ingestion, then commits the database binary together with its generated score and coverage report. It stages only those declared outputs and fails closed if any unrelated workspace file is modified; SQLite WAL/SHM sidecars are never published.
 
 
 ## Composer retrieval order: shared SQLite first
