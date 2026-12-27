@@ -10,6 +10,7 @@ as unreviewed candidates. No search result is promoted to a verified claim.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -258,6 +259,27 @@ def execute_character_form_research(
             "candidates": [], "candidate_count": 0,
             "inspected_sources": [], "search_errors": [],
             "promotion": "blocked_until_claim_level_review",
+        }
+    # No credential is a normal optional-research condition, not a composer
+    # failure. Avoid one predictable failed HTTP-provider call per glyph.
+    # Injected providers remain usable in tests and offline integrations.
+    if provider is None and not os.environ.get("BRAVE_SEARCH_API_KEY", "").strip():
+        return {
+            **context,
+            "discovery_status": "search_unavailable",
+            "candidates": [],
+            "candidate_count": 0,
+            "inspected_sources": [],
+            "search_errors": [{
+                "stage": "provider_configuration",
+                "error": "BRAVE_SEARCH_API_KEY is not configured; optional web research was skipped.",
+            }],
+            "promotion": "blocked_until_claim_level_review",
+            "evidence_policy": (
+                "Web research was skipped because no search credential is configured. "
+                "The composer continues with local reviewed knowledge; no web candidate "
+                "or character-form claim was created or promoted."
+            ),
         }
     try:
         result = execute_web_discovery(
