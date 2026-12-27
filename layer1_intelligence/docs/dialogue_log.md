@@ -7885,6 +7885,6 @@ The user clarified that the first data-import target is **trusted data** and ask
 ### Files changed
 1. `layer1_intelligence/knowledge/knowledge_store.py`
 2. `layer1_intelligence/knowledge/trusted_data_import.py`
-3. `layer1_intelligence/knowledge/tests/test_trusted_data_import.py`
+3. `layer1_intelligence/notation_authoring/tests/test_trusted_data_import.py`
 4. `layer1_intelligence/knowledge/README.md`
 5. `layer1_intelligence/docs/dialogue_log.md`
