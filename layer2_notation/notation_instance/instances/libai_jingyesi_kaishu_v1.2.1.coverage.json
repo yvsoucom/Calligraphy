@@ -1429,6 +1429,144 @@
     "independent_provisional": 12,
     "occurrences": 20
   },
+  "script_component_registry": {
+    "script_profile": "kaishu",
+    "registry_path": "layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.1.json",
+    "registry_glyph_count": 95,
+    "components_examined": 32,
+    "components_retained": 14,
+    "components_canonicalized": 14,
+    "components_rejected": 18,
+    "rejected": [
+      {
+        "character_id": "line-1-char-2",
+        "character_glyph": "前",
+        "component_id": "line-1-char-2:component:1",
+        "component_glyph": "䒑",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-1-char-2",
+        "character_glyph": "前",
+        "component_id": "line-1-char-2:component:2",
+        "component_glyph": "刖",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-1-char-5",
+        "character_glyph": "光",
+        "component_id": "line-1-char-5:component:1",
+        "component_glyph": "⺌",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-1-char-5",
+        "character_glyph": "光",
+        "component_id": "line-1-char-5:component:2",
+        "component_glyph": "兀",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-2-char-1",
+        "character_glyph": "疑",
+        "component_id": "line-2-char-1:component:1",
+        "component_glyph": "𠤕",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-2-char-1",
+        "character_glyph": "疑",
+        "component_id": "line-2-char-1:component:2",
+        "component_glyph": "intermediate:39595",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-2-char-1",
+        "character_glyph": "疑",
+        "component_id": "line-2-char-1:component:2:1",
+        "component_glyph": "龴",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-2-char-1",
+        "character_glyph": "疑",
+        "component_id": "line-2-char-1:component:2:2",
+        "component_glyph": "疋",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-2-char-2",
+        "character_glyph": "是",
+        "component_id": "line-2-char-2:component:2",
+        "component_glyph": "𤴓",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-2-char-3",
+        "character_glyph": "地",
+        "component_id": "line-2-char-3:component:2",
+        "component_glyph": "也",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-2-char-5",
+        "character_glyph": "霜",
+        "component_id": "line-2-char-5:component:1",
+        "component_glyph": "雨",
+        "reason": "component_glyph_has_ambiguous_registry_identity"
+      },
+      {
+        "character_id": "line-2-char-5",
+        "character_glyph": "霜",
+        "component_id": "line-2-char-5:component:2",
+        "component_glyph": "相",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-3-char-1",
+        "character_glyph": "举",
+        "component_id": "line-3-char-1:component:1",
+        "component_glyph": "兴",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-3-char-1",
+        "character_glyph": "举",
+        "component_id": "line-3-char-1:component:2",
+        "component_glyph": "intermediate:37024",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-3-char-1",
+        "character_glyph": "举",
+        "component_id": "line-3-char-1:component:2:1",
+        "component_glyph": "二",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-3-char-1",
+        "character_glyph": "举",
+        "component_id": "line-3-char-1:component:2:2",
+        "component_glyph": "㇑",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-3-char-3",
+        "character_glyph": "望",
+        "component_id": "line-3-char-3:component:1",
+        "component_glyph": "肓",
+        "reason": "component_glyph_not_in_script_registry"
+      },
+      {
+        "character_id": "line-4-char-1",
+        "character_glyph": "低",
+        "component_id": "line-4-char-1:component:2",
+        "component_glyph": "氐",
+        "reason": "component_glyph_not_in_script_registry"
+      }
+    ],
+    "policy": "A typed component part must resolve to an exact ID/glyph pair in the selected script-specific Layer-2 registry. A unique registry identity may replace a provisional local ID; ambiguous or absent glyphs are rejected. Registry membership alone does not prove character-specific decomposition."
+  },
   "component_stroke_sequence_inference": {
     "examined": 0,
     "inferred": 0,
