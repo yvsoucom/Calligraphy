@@ -1,5 +1,6 @@
 # General-composer request: the poem is ordinary input, not a special composer mode.
 # Output is a separate geometry-free candidate; the protected source score is not overwritten.
+# Membership policy: keep component-local and character-global stroke sequence distinct; unresolved membership is valid in this Layer-2 candidate but blocks CRS realization.
 
 Title: 静夜思
 Creator: Lican Huang
