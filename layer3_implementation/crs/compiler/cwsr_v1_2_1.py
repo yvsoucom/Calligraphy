@@ -253,21 +253,37 @@ def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
 
     bindings: list[dict] = []
     scope_records: list[dict] = []
-    seen_scope_ids: set[tuple[str, str]] = set()
+    seen_scope_pointers: set[str] = set()
 
-    def add_scope(scope_type: str, scope_id: str, pointer: str) -> None:
-        key = (scope_type, scope_id)
-        if key in seen_scope_ids:
-            raise CWSRCompilationError(
-                f"duplicate source scope identity {scope_type}:{scope_id}"
-            )
-        seen_scope_ids.add(key)
-        scope_records.append({
+    def add_scope(
+        scope_type: str,
+        scope_id: str | None,
+        pointer: str,
+        owner_scope_type: str | None = None,
+        owner_scope_id: str | None = None,
+    ) -> None:
+        if pointer in seen_scope_pointers:
+            raise CWSRCompilationError(f"duplicate source scope pointer: {pointer}")
+        seen_scope_pointers.add(pointer)
+        record = {
             "scope_type": scope_type,
             "scope_id": scope_id,
             "source_pointer": pointer,
             "source_order": len(scope_records),
-        })
+        }
+        if owner_scope_type is not None:
+            record["owner_scope_type"] = owner_scope_type
+            record["owner_scope_id"] = owner_scope_id
+        scope_records.append(record)
+
+    def add_layout_scope(
+        node: dict, pointer: str, owner_scope_type: str, owner_scope_id: str
+    ) -> None:
+        if isinstance(node.get("layout"), dict):
+            add_scope(
+                "LAYOUT", None, _pointer_join(pointer, "layout"),
+                owner_scope_type, owner_scope_id,
+            )
 
     def add_binding(
         concept_id: str,
@@ -415,6 +431,7 @@ def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
     def visit_character(character: dict, pointer: str) -> None:
         character_id = _required_id(character, "character_id", pointer)
         add_scope("CHARACTER", character_id, pointer)
+        add_layout_scope(character, pointer, "CHARACTER", character_id)
         excluded = {"components", "stroke_plan"}
         scan_scope_content(character, pointer, "CHARACTER", character_id, excluded)
         components = character.get("components", [])
@@ -454,6 +471,7 @@ def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
     def visit_line(line: dict, pointer: str) -> None:
         line_id = _required_id(line, "line_id", pointer)
         add_scope("LINE", line_id, pointer)
+        add_layout_scope(line, pointer, "LINE", line_id)
         scan_scope_content(line, pointer, "LINE", line_id, {"characters"})
         characters = line.get("characters", [])
         if not isinstance(characters, list):
@@ -468,6 +486,7 @@ def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
     def visit_page(page: dict, pointer: str) -> None:
         page_id = _required_id(page, "page_id", pointer)
         add_scope("PAGE", page_id, pointer)
+        add_layout_scope(page, pointer, "PAGE", page_id)
         scan_scope_content(page, pointer, "PAGE", page_id, {"lines"})
         lines = page.get("lines", [])
         if not isinstance(lines, list):
@@ -480,6 +499,7 @@ def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
             visit_line(line, _pointer_join(_pointer_join(pointer, "lines"), index))
 
     add_scope("WORK", work_id, "/work")
+    add_layout_scope(work, "/work", "WORK", work_id)
     scan_scope_content(work, "/work", "WORK", work_id, {"pages"})
     # Score-level rhythm/performance declarations are scoped to the WORK event.
     for key in ("rhythm", "performance"):
