@@ -5795,3 +5795,31 @@ Added §9.5, “Phase 2 implementation proposal — for separate authorization�
 ### Next authorized step
 
 Phase A baseline lock is complete based on the successful exact-HEAD CI run and read-only source/fixture inspection. Proceed to the next approved implementation phase only within §9.5's file list and exclusions. If detailed implementation reveals a need for additional paths, a schema migration, changes to protected fixtures, or any expansion beyond §9.5, stop and request approval before making that change.
+
+
+## 2026-12-27 — Phase B authorization, v0.3.0 compatibility decision and source-geometry policy
+
+**User direction:** The user explicitly authorized Phase B (typed CRP contract primitives and the separately versioned CRS Core v0.4.0 schema), clarified that v0.3.0 compatibility is not required at this stage, asked whether the previous 42 source-geometry strokes should also be removed, and requested this discussion be saved.
+
+### Decisions applied
+
+1. **No v0.3.0 compatibility work:** Do not build a v0.3.0 compatibility layer, dual-version validator, migration adapter or compatibility tests for Phase B. The new CRP contract is v0.4.0. The existing v0.3.0 schema/fixture may remain untouched as historical repository artifacts; their presence does not imply that v0.3.0 is a supported target for the new planner. Wiring v0.4.0 as the active validation contract belongs to the later validation/integration phase.
+2. **42 source-geometry strokes:** Remove the use of copied/source `median_points` as target glyph geometry in the eventual target-realization path. Do not delete the original source evidence or erase the historical 42-stroke report. Preserve them as provenance and a comparison baseline. This makes the distinction explicit: source geometry may be retained as reference evidence, but it must not be silently promoted to generated target geometry.
+3. **Phase boundary:** Phase B changes only the new typed planning contract modules and the v0.4.0 schema, plus the specification and dialogue record. It does not yet alter the simulator, realization path, Li Bai CRS fixture, source score or generated report. The source-geometry removal is a later realization-policy task under the already approved Phase E scope, with tests and a candidate comparison.
+
+### Phase B implementation paths
+
+- Added `layer3_implementation/crs/planning/__init__.py`.
+- Added `frames.py`: typed frame kinds, explicit GRID anchoring, affine transforms, composition and frame-graph validation; no implicit identity transform.
+- Added `relations.py`: typed operands, intervals and a bounded relation vocabulary with explicit cardinality/value/unit checks.
+- Added `constraints.py`: epistemic status, optional exact Layer-2 semantic bindings and typed constraints.
+- Added `alternatives.py`: candidate lifecycle, single/multi-select semantics, review-event requirement and dependency-cycle validation.
+- Added `provenance.py`: revision-pinned identities, optional checksum (unavailable remains absent), and multi-parent derivation activities.
+- Added `models.py`: immutable plan, character/component/stroke plan, relation graph, uncertainty and diagnostics models.
+- Added `layer3_implementation/crs/schemas/crs-core-v0.4.0.schema.json` with the v0.4.0 typed contract.
+
+### Phase B verification boundary
+
+The implementation is limited to contract definitions. It does not claim that all cross-object invariants are enforced by JSON Schema alone; frame-graph, transform, dependency, provenance-reference and relation semantics also require executable validation in the later validation/integration phase. No source score or fixture was migrated. No simulation was rerun in this phase. The new modules require focused tests and CI validation before Phase B can be considered closed.
+
+**Branch:** `research/three-layer-agi`; `master` remains untouched.
