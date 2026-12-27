@@ -7821,3 +7821,28 @@ The user approved changing the general composer so it searches the shared Layer-
 - Implementation commits: `b540cd8886fbf12ca0bbfe58930109ab90303f49` (database-first retrieval) and `ff835ce74e6922897cfdd1bf0a259e2c91dda9ff` (defer external research until after gap analysis).
 - The path-triggered Li Bai regeneration run `52188700356` successfully generated and validated a runner-local score (20 character occurrences, 20 stroke plans, 153 stroke instances), but its publication step failed during rebase because the runner had unstaged workspace changes. No generated Layer-2 score, coverage report, or SQLite binary was pushed. The authoritative Layer-2 score and coverage files retain their prior Git blob hashes; the shared SQLite binary also remains unchanged. No Li Bai score update is included in these commits.
 - Latest branch HEAD at validation: `ff835ce74e6922897cfdd1bf0a259e2c91dda9ff`. `master` remains untouched.
+
+
+## 2026-12-28 — Repair generated-data publication for the Li Bai workflow
+
+**Record type:** User-approved CI/workspace publication repair  
+**Branch:** `research/three-layer-agi`
+
+### Root cause confirmed from the failed Actions log
+- The workflow generated the score and coverage report, but its publish step staged only those two Layer-2 files.
+- The composer also persists character-form research-run metadata to the tracked `data/layer1_intelligence/knowledge.sqlite3` database. This write occurs even when the Brave credential is absent: the workflow records an explicit `search_unavailable` research run rather than silently dropping the attempt.
+- The workflow committed the two score files while leaving the modified SQLite database unstaged. Its subsequent `git rebase FETCH_HEAD` therefore failed with `cannot rebase: You have unstaged changes`.
+- The earlier run was checked out at `ff835ce74e6922897cfdd1bf0a259e2c91dda9ff`; the failure was not a score-validation failure. It occurred only in publication.
+
+### Implemented repair
+- Updated `.github/workflows/generate-libai-score.yml` to validate the tracked SQLite file after generation: full integrity check, foreign-key check, schema-migration presence, WAL checkpoint/truncation, normalization to DELETE journal mode, read-only integrity recheck, and absence of WAL/SHM sidecars.
+- The publication step now stages exactly three declared artifacts: the shared SQLite database, the authoritative Li Bai score, and its coverage report.
+- Added a fail-closed workspace allowlist before staging. Any modified or untracked non-allowlisted file aborts with a diagnostic rather than being accidentally committed or left to break rebase.
+- The workflow verifies no unstaged tracked changes or untracked non-ignored files remain before attempting rebase/push.
+- Removed the workflow file itself from its push-path trigger. Editing CI publication logic therefore does not automatically launch a score regeneration and rewrite Layer 2; declared authoring/code/data inputs continue to trigger regeneration. This avoids an unrequested score replacement as a side effect of this repair.
+- Updated `layer1_intelligence/knowledge/README.md` to document that generated Layer-1 DB updates are checkpointed and committed alongside the generated outputs, while transient SQLite sidecars and unrelated workspace changes are excluded.
+
+### Publication boundary and validation status
+- The workflow's existing declared Layer-2 output behavior is retained for future authorized regeneration runs; this repair does not itself rerun the generator or publish a new Li Bai score/coverage report.
+- The workflow and README changes were committed to this branch. Static inspection confirmed the intended allowlist, DB checkpoint sequence, trigger behavior and exact staged paths. A GitHub Actions execution of the repaired workflow has **not** yet been run; end-to-end CI publication remains to be verified by a later explicitly initiated regeneration.
+- `master` remains untouched. No Layer-2 score or coverage artifact was changed by this repair.
