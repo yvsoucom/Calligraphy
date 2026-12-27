@@ -6122,3 +6122,46 @@ The existing v0.3.0 render artifacts are not valid evidence for this new gate an
 ### Execution status
 
 This turn completed the read-only implementation/workflow audit and recorded the user authorization and findings. No v0.3.0 archival move, active runtime migration, workflow edit, test execution, or new v0.4.0 image render is claimed complete. The existing branch head and protected files were not changed by this audit.
+
+
+## 2026-12-28 — CRS v0.4.0 first implementation slice and v0.3.0 archival
+
+**User authorization:** Proceed with direct v0.4.0 development, archive the v0.3.0 implementation, generate the geometry-free candidate preview, iterate against tests, and save this discussion. The protected authoritative Layer-2 score and `master` remain unchanged.
+
+### v0.3.0 archival completed
+
+Commit `3d4b04f4f80a731937adcb43589e0a208b8d3ce5` moved the former v0.3.0 compiler, simulator/realization modules, validator, old core/profile schemas, fixtures, agent/resolver modules and corresponding old tests into the legacy archive:
+
+- Runtime/schema/fixture archive: `layer3_implementation/crs/legacy/v0.3.0/`.
+- Historical v0.3.0 tests: `legacy/tests/crs-v0.3.0/`, outside active test discovery.
+- Historical workflow: `.github/workflows/legacy/crs-compile.yml`, outside active GitHub Actions workflow discovery.
+- Added `layer3_implementation/crs/README.md` to identify v0.4.0 as the active implementation path.
+
+The former active compiler, realization directory, validator, fixtures and v0.3.0 workflow were removed from their active paths. The archive retains their original blobs for audit. The previous workflow that compiled the geometry-bearing authoritative score is no longer an active workflow.
+
+### Active v0.4.0 implementation slice
+
+Added the isolated active package `layer3_implementation/crs/v0_4_0/`:
+
+- `compiler.py`: deterministic CWSR v1.2.1 to CRS v0.4.0 CRP compilation.
+- `validation.py`: v0.4.0 JSON Schema validation plus frame, transform, relation, constraint, character and provenance reference checks.
+- `render_preview.py`: deterministic SVG/PNG typographic/layout preview from the geometry-free candidate.
+- `__init__.py`: public v0.4.0 compiler and validator API.
+- `tests/test_crs_v0_4_0.py`: focused contract, determinism, geometry-exclusion, source traceability, taxonomy-pin and relative-spacing checks.
+- `.github/workflows/crs-v0.4.0-review.yml`: candidate-only validation, full test suite and preview artifact workflow.
+
+The compiler preserves the source score hash, source character/stroke IDs, top-level evidence/provenance identities and WORK/RHYTHM/PERFORMANCE taxonomy version pins. It converts authored relative character and line gaps into typed v0.4.0 `spacing` relations and constraints with `PROFILE_CONFIGURED` status where the candidate marks them as composer defaults. It does not synthesize stroke trajectories or copy source geometry.
+
+The first Li Bai CRP has 1 page, 4 lines, 20 character records and 153 source stroke units. All 153 stroke trajectories remain explicitly `UNRESOLVED`; the current renderer is a typographic/layout preview using font glyphs, not a brush-stroke simulator or historical handwriting reconstruction. The report records this limitation, assumptions, source/CRP hashes and output artifact hashes.
+
+### Iterative verification notes
+
+- Initial focused CI exposed an unregistered provenance reference; the compiler was amended to register source evidence.
+- The first correction attempt contained a literal escaped newline and failed import; this was corrected after inspecting the Actions log.
+- Focused v0.4.0 tests then passed on the subsequent run.
+- The repository-wide test step initially showed that the new workflow also needed the existing `reportlab` dependency for unrelated legacy tests; this dependency was added.
+- Relative-spacing constraints, taxonomy pins and cross-reference validation were then expanded. Latest focused/full CI runs for these final edits are pending; no successful final render artifact is claimed yet.
+
+### Current implementation boundary
+
+The v0.3.0 archival move is complete. The first v0.4.0 compiler/validator/preview slice and CI workflow are committed, but the v0.4.0 migration is not yet feature-complete. The preview image has not yet been verified visually, and the final post-archive test/render workflow must pass before the image is presented as a verified artifact. The next review iteration is to inspect the SVG/PNG and report, then refine typography/layout only where the candidate and profile provide support. Brush geometry remains unresolved unless new evidence-backed constraints are authored.
