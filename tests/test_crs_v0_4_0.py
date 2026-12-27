@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from layer3_implementation.crs.v0_4_0.compiler import compile_cwsr_to_crp
 from layer3_implementation.crs.v0_4_0.validation import validate_crp
+from layer3_implementation.crs.v0_4_0.render_preview import render_svg
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json"
@@ -38,6 +39,14 @@ class CRS040ContractTests(unittest.TestCase):
         self.assertEqual(taxonomies["taxonomy:WORK"], self.score["taxonomy_versions"]["domains"]["WORK"])
         self.assertEqual(taxonomies["taxonomy:RHYTHM"], self.score["taxonomy_versions"]["domains"]["RHYTHM"])
         self.assertEqual(taxonomies["taxonomy:PERFORMANCE"], self.score["taxonomy_versions"]["domains"]["PERFORMANCE"])
+
+    def test_svg_preserves_all_authored_glyphs_without_stroke_paths(self):
+        svg = render_svg(self.score, self.plan).decode("utf-8")
+        glyphs = [char["glyph"] for page in self.score["work"]["pages"]
+                  for line in page["lines"] for char in line["characters"]]
+        self.assertEqual(len(glyphs), 20)
+        self.assertTrue(all(glyph in svg for glyph in glyphs))
+        self.assertEqual(svg.count('data-target-geometry="unresolved"'), 20)
 
     def test_deterministic_compilation(self):
         self.assertEqual(self.plan, compile_cwsr_to_crp(self.score))
