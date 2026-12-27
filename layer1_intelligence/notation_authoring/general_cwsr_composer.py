@@ -792,9 +792,14 @@ def _apply_spatial_annotations(score: dict[str, Any], request: AuthoringRequest)
     for page in score.get("work", {}).get("pages", []):
         for line in page.get("lines", []):
             for character in line.get("characters", []):
-                layout = character.setdefault("layout", {})
-                if isinstance(grid, dict) and "grid" not in layout:
-                    layout["grid"] = deepcopy(grid)
+                if isinstance(grid, dict):
+                    layout = character.get("layout")
+                    if not isinstance(layout, dict):
+                        layout = {"origin": "explicit"}
+                        character["layout"] = layout
+                    if "grid" not in layout:
+                        layout["grid"] = deepcopy(grid)
+                        layout.setdefault("origin", "explicit")
                 if isinstance(character_geometry, dict):
                     geometry = character_geometry.get(character.get("character_id"))
                     if geometry is None:
