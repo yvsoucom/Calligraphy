@@ -309,6 +309,7 @@
             "DISTANCE",
             "RATIO",
             "AREA",
+            "PATH",
             "INTERVAL"
           ]
         },
@@ -372,8 +373,7 @@
             "crosses_under",
             "spacing",
             "proportion",
-            "negative_space",
-            "aligned"
+            "negative_space"
           ]
         },
         "operands": {
