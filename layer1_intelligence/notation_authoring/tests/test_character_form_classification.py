@@ -1,4 +1,7 @@
-"""Tests for GF 0013—2009 binary character-form classification."""
+"""Tests for GF 0013—2009 binary character-form classification.
+
+These tests exercise the full-list contract and evidence/class separation at occurrence scope.
+"""
 import json
 import tempfile
 import unittest
