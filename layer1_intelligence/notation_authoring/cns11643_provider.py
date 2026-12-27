@@ -297,7 +297,7 @@ def build_cns_component_tree(
     def expand_nested(spec: dict[str, Any], depth: int) -> dict[str, Any]:
         operator = spec["operator"]
         children = [expand_nested_or_visit(child, depth + 1) for child in spec["children"]]
-        node = {"node_id": f"cns-op-{operator}-{depth}", "glyph": "",
+        node = {"node_id": f"cns-op-{operator}-{depth}", "glyph": operator,
                 "decomposition_status": "candidate", "relation_operator": operator,
                 "operand_order": list(range(1, len(children) + 1)), "children": children}
         return node
