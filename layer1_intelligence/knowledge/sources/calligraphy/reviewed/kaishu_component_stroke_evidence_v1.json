@@ -178,6 +178,64 @@
         "reviewer": "Layer-1 web evidence audit, 2026-12-28",
         "promotion_effect": "none"
       }
+    },
+    {
+      "source_id": "gf3001_1997_component_standard",
+      "title": "GF 3001—1997 信息处理用 GB 13000.1 字符集汉字部件规范",
+      "publisher": "国家语言文字工作委员会",
+      "source_type": "national_standard",
+      "url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112165337190.pdf",
+      "canonical_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112165337190.pdf",
+      "publication_date": "1997-12-01",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Component identity, decomposition principles, and formal stroke-unit definitions for GB 13000.1 character set",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "Official State Language Commission standard with explicit component definitions, a 20,902-character source corpus, and rules for separable/touching/overlapping components. It explicitly lists 相 as a compound component in 霜-related characters and defines a stroke as the minimum continuous stroke unit. Its 1997 GB13000.1 information-processing scope is distinct from the 2009 common-component standard and must not be silently merged with it.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "tw_moe_variants_dictionary_shuang",
+      "title": "教育部《異體字字典》— A04487 霜",
+      "publisher": "Ministry of Education, Republic of China (Taiwan)",
+      "source_type": "official_orthographic_dictionary_entry",
+      "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=49483&powerMode=2",
+      "canonical_url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=49483&powerMode=2",
+      "publication_date": "2024 edition",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Exact standard-form component description and script-form details for the character 霜",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "Official Ministry of Education character-variant dictionary entry with explicit standard-form description. It identifies the upper part as 雨 and lower part as 相, and further describes 相 as left 木 and right 目, including shape-specific notes. The entry is for the Taiwan standard-form dictionary; the graph 霜 is shared, but the source should not be generalized to unrelated variant forms or calligrapher-specific execution.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
     }
   ],
   "component_records": [
@@ -486,7 +544,8 @@
     "component_mapping_must_cover_each_character_stroke_exactly_once": true,
     "compound_stroke_constituents_require_separate_evidence": true,
     "unlisted_or_conflicting_records_remain_unresolved": true,
-    "research_findings_are_not_component_mappings": true
+    "research_findings_are_not_component_mappings": true,
+    "component_tree_only_findings_do_not_assign_strokes": true
   },
   "research_findings": [
     {
@@ -533,6 +592,19 @@
       "locator": "Li & Zhang 2013, section 2.2, PDF p. 28; full article text and appendix",
       "scope": "Li Bai 静夜思 target glyphs",
       "promotion_effect": "none"
+    },
+    {
+      "finding_id": "shuang-exact-component-tree-supported",
+      "status": "reviewed_exact_glyph_structure_finding_stroke_partition_pending",
+      "source_refs": [
+        "tw_moe_variants_dictionary_shuang",
+        "gf3001_1997_component_standard",
+        "gf0014_2009"
+      ],
+      "finding": "For the standard-form glyph 霜, the Taiwan Ministry of Education character-variant dictionary explicitly describes the upper part as 雨 and the lower part as 相; it further describes 相 as left 木 and right 目. GF 3001—1997 independently lists 相 as a compound component in 霜-related examples, and GF 0014—2009 explicitly defines 相 = 木 + 目. The nested structural tree 雨 + (木 + 目) is therefore supported for the shared graph 霜. However, the exact target-script whole-character stroke sequence and total unique global-to-local stroke partition have not yet been verified against GF 0023—2020 in this audit. Do not promote stroke memberships or regenerate the Li Bai score from this tree-only finding.",
+      "locator": "Taiwan MOE Variants Dictionary A04487 霜, 字樣說明; GF 3001—1997 clause 3.8; GF 0014—2009 明/相 component examples",
+      "scope": "standard-form 霜, component tree only; exact stroke partition pending",
+      "promotion_effect": "component_tree_research_only_no_stroke_membership"
     }
   ]
 }
