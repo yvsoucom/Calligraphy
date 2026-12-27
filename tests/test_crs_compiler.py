@@ -4,7 +4,10 @@ import json
 import unittest
 from pathlib import Path
 
-from layer3_implementation.crs.compiler import compile_cwsr_score
+from layer3_implementation.crs.compiler import (
+    compile_cwsr_score,
+    compile_cwsr_score_to_crp_mapping,
+)
 from layer3_implementation.crs.validation import validate_crs_instance, validate_crs_references
 from layer1_intelligence.notation_authoring.general_cwsr_composer import AuthoringRequest, _apply_spatial_annotations
 
@@ -267,6 +270,152 @@ class SpatialNotationCompilerTests(unittest.TestCase):
         result = compile_cwsr_score(score, knowledge_resolver=resolver)
         geometry = result["realization_hierarchy"]["pages"][0]["lines"][0]["characters"][0]["strokes"][0]["relative_geometry"]
         self.assertEqual(geometry["normalized_geometry"]["start"], {"x": 0.7, "y": 0.6})
+
+
+
+class CWSRToCRPSemanticMappingTests(unittest.TestCase):
+    def _annotated_score(self):
+        score = make_score()
+        score["taxonomy_versions"]["taxonomy_manifest_version"] = "manifest-1"
+        work = score["work"]
+        work["work_concept_annotations"] = [{
+            "annotation_id": "work-annotation-1",
+            "concept_id": "cwsr.work.composition.balance",
+        }]
+        work["rhythm"] = {"annotations": [{
+            "annotation_id": "work-rhythm-1",
+            "concept_id": "cwsr.rhythm.work.pacing",
+        }]}
+        work["performance"] = {"events": [{
+            "event_id": "work-performance-1",
+            "concept_id": "cwsr.performance.calligrapher.preparation",
+        }]}
+        page = work["pages"][0]
+        page["composition"] = [{
+            "annotation_id": "page-composition-1",
+            "concept_id": "cwsr.work.composition.margin",
+        }]
+        page["work_relations"] = [{
+            "relation_id": "page-relation-1",
+            "from_id": "p1",
+            "to_id": "l1",
+            "concept_id": "cwsr.work.relation.contains",
+            "value": {"classification": "authored"},
+            "epistemic_status": "authored",
+        }]
+        line = page["lines"][0]
+        line["flow"] = [{
+            "annotation_id": "line-flow-1",
+            "concept_id": "cwsr.work.flow.continuity",
+        }]
+        character = line["characters"][0]
+        character["structure"] = [{
+            "annotation_id": "character-structure-1",
+            "concept_id": "cwsr.work.structure.left_right",
+        }]
+        character["components"] = [{
+            "component_id": "component-1",
+            "glyph": "亻",
+            "decomposition_status": "candidate",
+            "origin": "explicit",
+        }]
+        stroke = character["stroke_plan"]["strokes"][0]
+        stroke["stroke_type_concept_id"] = "cwsr.work.stroke.dot"
+        stroke["work_concept_annotations"] = [{
+            "annotation_id": "stroke-work-1",
+            "concept_id": "cwsr.work.stroke.start_appearance",
+        }]
+        stroke["rhythm"] = {"annotations": [{
+            "annotation_id": "stroke-rhythm-1",
+            "concept_id": "cwsr.rhythm.stroke.duration",
+        }]}
+        stroke["performance"] = {"events": [{
+            "event_id": "stroke-performance-1",
+            "concept_id": "cwsr.performance.brush.entry",
+        }]}
+        return score
+
+    def test_maps_all_supported_semantic_domains_with_exact_source_trace(self):
+        score = self._annotated_score()
+        before = deepcopy(score)
+        result = compile_cwsr_score_to_crp_mapping(score)
+        self.assertEqual(score, before)
+        self.assertEqual(result["source_score"]["taxonomy_versions"], score["taxonomy_versions"])
+        self.assertEqual(result["compiler"]["mapping_ruleset_version"], "1.0.0")
+        self.assertEqual(result["executable_constraints"], [])
+        self.assertEqual(len(result["semantic_bindings"]), 10)
+
+        by_pointer = {
+            item["source_field_pointer"]: item
+            for item in result["semantic_bindings"]
+        }
+        work_annotation = by_pointer[
+            "/work/work_concept_annotations/0/concept_id"
+        ]
+        self.assertEqual(work_annotation["taxonomy_domain"], "WORK")
+        self.assertEqual(work_annotation["taxonomy_version"], "1")
+        self.assertEqual(work_annotation["source_score_event_id"], "work-annotation-1")
+        self.assertEqual(work_annotation["source_scope_type"], "WORK")
+        self.assertEqual(work_annotation["source_scope_id"], "w1")
+        self.assertEqual(
+            work_annotation["mapping_rule_id"],
+            "cwsr-v1.2.1.work-semantic-binding",
+        )
+
+        performance = by_pointer[
+            "/work/performance/events/0/concept_id"
+        ]
+        self.assertEqual(performance["taxonomy_domain"], "PERFORMANCE")
+        self.assertEqual(performance["source_score_event_id"], "work-performance-1")
+
+        relation = by_pointer[
+            "/work/pages/0/work_relations/0/concept_id"
+        ]
+        self.assertEqual(relation["source_score_event_id"], "page-relation-1")
+        self.assertEqual(relation["source_record_kind"], "relation")
+
+        stroke_type = by_pointer[
+            "/work/pages/0/lines/0/characters/0/stroke_plan/strokes/0/stroke_type_concept_id"
+        ]
+        self.assertEqual(stroke_type["source_score_event_id"], "s1")
+        self.assertEqual(stroke_type["source_scope_type"], "STROKE")
+
+        scope_pairs = {
+            (item["scope_type"], item["scope_id"])
+            for item in result["source_scopes"]
+        }
+        self.assertEqual(scope_pairs, {
+            ("WORK", "w1"), ("PAGE", "p1"), ("LINE", "l1"),
+            ("CHARACTER", "c1"), ("COMPONENT", "component-1"),
+            ("STROKE", "s1"),
+        })
+        self.assertEqual(
+            [item["source_order"] for item in result["semantic_bindings"]],
+            list(range(10)),
+        )
+
+    def test_mapping_is_deterministic_and_does_not_create_constraints(self):
+        score = self._annotated_score()
+        first = compile_cwsr_score_to_crp_mapping(score)
+        second = compile_cwsr_score_to_crp_mapping(score)
+        self.assertEqual(first, second)
+        self.assertEqual(first["executable_constraints"], [])
+        self.assertIn("does not invent", compile_cwsr_score_to_crp_mapping.__doc__)
+
+    def test_rejects_missing_domain_taxonomy_version(self):
+        score = self._annotated_score()
+        del score["taxonomy_versions"]["domains"]["PERFORMANCE"]
+        with self.assertRaisesRegex(ValueError, "PERFORMANCE"):
+            compile_cwsr_score_to_crp_mapping(score)
+
+    def test_rejects_concept_domain_mismatch(self):
+        score = self._annotated_score()
+        score["work"]["work_concept_annotations"][0]["concept_id"] = (
+            "cwsr.rhythm.work.pacing"
+        )
+        with self.assertRaisesRegex(ValueError, "expected WORK"):
+            compile_cwsr_score_to_crp_mapping(score)
+
 
 
 
