@@ -10,7 +10,7 @@ Language: zh-Hans
 Script: Kaishu
 Mode: source transcription
 Style: Standard Kaishu glyph baseline; not a historical calligrapher-specific execution model.
-Score ID: cwsr-libai-jingyesi-kaishu-v1-2-1-component-membership-candidate
+Score ID: cwsr-libai-jingyesi-kaishu-v1-2-1
 Score Version: 1.2.1-draft
 Authoring intent:
 Generate a general-composer Layer-2 CWSR notation instance from the supplied four-line poem text. Use exact local standard stroke-feature sequences where supported. For unresolved Kaishu characters, retain only source-supported stroke-unit segmentation and order; do not copy execution geometry into Layer 2.
