@@ -5823,3 +5823,24 @@ Phase A baseline lock is complete based on the successful exact-HEAD CI run and 
 The implementation is limited to contract definitions. It does not claim that all cross-object invariants are enforced by JSON Schema alone; frame-graph, transform, dependency, provenance-reference and relation semantics also require executable validation in the later validation/integration phase. No source score or fixture was migrated. No simulation was rerun in this phase. The new modules require focused tests and CI validation before Phase B can be considered closed.
 
 **Branch:** `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-27 — Phase B contract refinement and CI result
+
+The Phase B commit `f74330896550679bd90377395c705ff9e3a01460` triggered both repository workflows. Both completed successfully:
+
+- “Calligraphy test suite” run `52100335186`: success, including CWSR v1.2.1 conformance and the complete existing `unittest` suite.
+- “Compile, simulate and validate Li Bai CRS realization” run `52100335124`: success, including compiler regression, realization/provenance tests and the existing Li Bai simulation/render workflow.
+
+The compile/simulate workflow's generated-artifact commit step completed successfully but did not advance the branch or produce a follow-up commit; the branch head remained the Phase B commit. The protected Li Bai fixture/source score were not changed by this workflow.
+
+A code review refinement was made before declaring Phase B complete:
+- Removed the underspecified `aligned` relation from the executable vocabulary because its axis/direction semantics were not sufficiently contracted.
+- Added an explicit PATH operand kind and required PATH operands for crossing relations.
+- Tightened geometric operand kinds and non-negative distance checks for near/spacing; required explicit units for quantified negative-space area.
+- Required every derivation algorithm to appear as a revision-pinned provenance identity.
+- Corrected the specification text to describe the committed v0.4.0 schema and the remaining test/validation closure work.
+
+The existing workflows validate the pre-existing repository suite and v0.3.0 simulation pipeline; they do **not** yet constitute focused tests of the new CRP primitives or prove that the old pipeline is v0.4.0-compatible. No v0.3.0 compatibility layer or migration adapter was added. Phase B remains pending focused tests of the new modules and schema; Phase C/D/E/F have not begun.
+
+The user-approved source-geometry policy remains unchanged: source `median_points` must not be used as target glyph geometry in the eventual realization path, but the original evidence and historical 42-stroke report remain preserved. No realization code or Li Bai artifact was changed in Phase B.

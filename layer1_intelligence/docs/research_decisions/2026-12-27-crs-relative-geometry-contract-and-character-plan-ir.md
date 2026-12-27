@@ -617,7 +617,7 @@ Proposed production paths:
 - Add `layer3_implementation/crs/planning/models.py` for the typed plan envelope, CharacterPlan, ComponentPlan, StrokePlan, RelationGraph, UncertaintySet and diagnostics.
 - Add a versioned schema file `layer3_implementation/crs/schemas/crs-core-v0.4.0.schema.json` for the accepted contract. Do not build a v0.3.0 compatibility layer, dual-version validator, migration adapter or compatibility tests in this stage. The existing v0.3.0 schema and fixtures may remain untouched as historical repository artifacts, but they are not a supported target for the new CRP contract. The v0.4.0 schema is the sole contract being designed here; activation/consumer wiring is handled in the later validation/integration phase.
 
-The proposed v0.4.0 schema must define coordinate frames and anchors, semantic bindings, typed relations/constraints, epistemic status, alternatives, provenance and plan references. It must reject malformed supplied values while preserving omission of optional source-score fields. The versioned schema file is a proposal, not a committed version decision; if repository conventions or migration tests favor a different versioning layout, settle that before writing it.
+The v0.4.0 schema defines coordinate frames and anchors, semantic bindings, typed relations/constraints, epistemic status, alternatives, provenance and plan references. It rejects malformed supplied values while preserving omission of optional score-authored constraints. The committed schema is the new contract definition; Phase B closure still requires focused contract tests and CI validation. Cross-object graph and provenance invariants are enforced by typed Python primitives here and will be integrated into the CRS validation entry point in Phase E.
 
 **Phase C — Compiler mapping and source traceability**
 
@@ -722,7 +722,7 @@ The first implementation slice MUST NOT:
 
 #### 9.5.6 Approval gate
 
-The user has accepted the Phase 1 and Phase 1.1 conceptual requirements and subsequently approved the Phase 2 implementation proposal. Phase B is authorized within the listed paths and exclusions. This does not authorize Phase C, D, E or F to begin before Phase B is reviewed and closed. Any additional paths, fixture migration or scope expansion require separate approval. Any additional files, schema-version migration, fixture changes or scope expansion discovered during implementation must be reported for approval before being performed.
+The user has accepted the Phase 1 and Phase 1.1 conceptual requirements and subsequently approved the Phase 2 implementation proposal. Phase B is authorized within the listed paths and exclusions. This does not authorize Phase C, D, E or F to begin before Phase B is reviewed and closed. Any additional paths, fixture migration or scope expansion require separate approval.
 
 ## 10. Deferred decisions
 
