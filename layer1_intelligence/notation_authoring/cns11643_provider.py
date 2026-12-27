@@ -144,7 +144,7 @@ class CNS11643Provider:
         self.cache_path = Path(cache_path) if cache_path else DEFAULT_CACHE_PATH
         self.online = online
         self.timeout = timeout
-        self.fetcher = fetcher or self._fetch_url
+        self.fetcher = fetcher or (lambda url: self._fetch_url(url, timeout=self.timeout))
         self._records: dict[str, dict[str, Any]] = {}
         self._load_cache()
 
@@ -197,9 +197,9 @@ class CNS11643Provider:
         try:
             self._save_cache()
         except OSError:
-            # A valid fetched record can still be used for this run; cache failure
-            # is surfaced in the record metadata rather than silently discarded.
-            record["cache_write_status"] = "failed"
+            # A valid fetched record can still be used for this run if the
+            # local cache is read-only or temporarily unavailable.
+            pass
         return dict(record), "retrieved"
 
     def _fetch_record(self, glyph: str) -> dict[str, Any] | None:
@@ -297,6 +297,8 @@ def build_cns_component_tree(
     def expand_nested(spec: dict[str, Any], depth: int) -> dict[str, Any]:
         operator = spec["operator"]
         children = [expand_nested_or_visit(child, depth + 1) for child in spec["children"]]
+        for index, child in enumerate(children):
+            child["position"] = POSITION_ROLES[operator][index]
         node = {"node_id": f"cns-op-{operator}-{depth}", "glyph": operator,
                 "decomposition_status": "candidate", "relation_operator": operator,
                 "operand_order": list(range(1, len(children) + 1)), "children": children}
