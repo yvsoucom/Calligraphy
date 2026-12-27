@@ -6,6 +6,7 @@ from pathlib import Path
 
 from layer3_implementation.crs.compiler import compile_cwsr_score
 from layer3_implementation.crs.validation import validate_crs_instance, validate_crs_references
+from layer1_intelligence.notation_authoring.general_cwsr_composer import AuthoringRequest, _apply_spatial_annotations
 
 
 def make_score():
@@ -191,6 +192,23 @@ class LiBaiCRSFixtureParityTests(unittest.TestCase):
 
 
 class SpatialNotationCompilerTests(unittest.TestCase):
+    def test_composer_applies_optional_grid_and_geometry_without_overwriting_explicit_values(self):
+        score = {"work": {"pages": [{"lines": [{"characters": [
+            {"character_id": "c1", "glyph": "永", "layout": {"grid": {"system": "mizige"}},
+             "geometry": {"start": {"x": 0.1, "y": 0.1}},
+             "stroke_plan": {"strokes": [{"stroke_id": "s1", "stroke_index": 1}]}}
+        ]}]}]}}
+        request = AuthoringRequest(text="永", composition={
+            "grid": {"system": "jiugongge", "rows": 3, "columns": 3},
+            "character_geometry": {"c1": {"start": {"x": 0.2, "y": 0.2}}},
+            "stroke_geometry": {"s1": {"start": {"x": 0.3, "y": 0.3}}},
+        })
+        _apply_spatial_annotations(score, request)
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        self.assertEqual(character["layout"]["grid"]["system"], "mizige")
+        self.assertEqual(character["geometry"]["start"]["x"], 0.1)
+        self.assertEqual(character["stroke_plan"]["strokes"][0]["geometry"]["start"]["x"], 0.3)
+
     def test_relative_points_scale_once_and_jiugong_refines_to_nine_by_nine(self):
         score = make_score()
         character = score["work"]["pages"][0]["lines"][0]["characters"][0]

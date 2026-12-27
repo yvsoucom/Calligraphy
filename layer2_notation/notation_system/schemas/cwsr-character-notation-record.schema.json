@@ -280,7 +280,49 @@
       "additionalProperties": false,
       "properties": {
         "grid": {
-          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-v1.2.1.schema.json#/$defs/grid"
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "system"
+          ],
+          "properties": {
+            "system": {
+              "enum": [
+                "jiugongge",
+                "mizige",
+                "tianzige",
+                "huizige",
+                "custom"
+              ]
+            },
+            "rows": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "columns": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            "origin": {
+              "enum": [
+                "explicit",
+                "sourced",
+                "inferred",
+                "composer_default"
+              ]
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
         },
         "coordinate_space": {
           "enum": [

@@ -64,7 +64,7 @@ jobs:
           PYTHONPATH=. python -m layer3_implementation.crs.realization.calligraphy_simulator \
             --crs layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json \
             --output-dir artifacts/calligraphy/libai_jingyesi
-      - name: Commit rendered artifacts only
+      - name: Commit regenerated CRS fixtures and rendered artifacts
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
