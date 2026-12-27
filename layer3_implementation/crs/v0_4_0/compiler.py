@@ -11,9 +11,10 @@ from __future__ import annotations
 import hashlib
 import json
 from typing import Any
+from .knowledge_adapter import load_repository_knowledge
 
 COMPILER_NAME = "cwsr-v1.2.1-to-crs-crp"
-COMPILER_VERSION = "0.4.0"
+COMPILER_VERSION = "0.4.1"
 
 def canonical_json(value: Any) -> bytes:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
@@ -26,8 +27,9 @@ def _id(value: Any, field: str) -> str:
         raise ValueError(f"{field} must be a non-empty string")
     return value
 
-def compile_cwsr_to_crp(score: dict) -> dict:
-    """Create a deterministic CRP without copying execution geometry from Layer 2."""
+def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> dict:
+    """Compile the score plus evidence-backed local knowledge into a deterministic CRP."""
+    knowledge = knowledge_bundle if knowledge_bundle is not None else load_repository_knowledge()
     if not isinstance(score, dict) or score.get("schema_id") != "cwsr.calligraphy_score":
         raise ValueError("expected a CWSR calligraphy score object")
     if score.get("schema_version") != "1.2.1":
@@ -43,6 +45,10 @@ def compile_cwsr_to_crp(score: dict) -> dict:
 
     frames, characters, constraints, relations = [], [], [], []
     unresolved_strokes = 0
+    primary_feature_strokes = 0
+    geometry_strokes = 0
+    compound_strokes = 0
+    decomposition_fallbacks = 0
     source_provenance = score.get("provenance", [])
     evidence_ids = {p.get("provenance_id") for p in source_provenance if isinstance(p, dict) and isinstance(p.get("provenance_id"), str)}
     evidence_ids.add("prov:cwsr-source")
@@ -76,19 +82,100 @@ def compile_cwsr_to_crp(score: dict) -> dict:
                 if not isinstance(source_strokes, list):
                     raise ValueError(f"{char_id}.stroke_plan.strokes must be an array")
                 strokes = []
+                glyph_geometry = knowledge.get("stroke_geometry", {}).get(glyph, {})
+                geometry_by_index = {item["stroke_index"]: item for item in glyph_geometry.get("strokes", [])}
+                compound_by_index = knowledge.get("compound_stroke_types", {}).get(glyph, {})
                 for stroke in source_strokes:
                     stroke_id = _id(stroke.get("stroke_id"), "stroke_id")
+                    stroke_index = int(stroke.get("stroke_index", len(strokes) + 1))
                     source_info = stroke.get("information") or {}
+                    attributes = source_info.get("attributes") or {}
                     source_refs = source_info.get("provenance_refs", [])
                     stroke_provenance = next((ref for ref in source_refs if ref in evidence_ids), "prov:cwsr-source")
-                    strokes.append({"stroke_id": stroke_id, "source_event_ref": stroke_id,
-                                    "status": "UNRESOLVED", "provenance_ref": stroke_provenance})
-                    unresolved_strokes += 1
+                    compound = compound_by_index.get(str(stroke_index), compound_by_index.get(stroke_index))
+                    primary_name = attributes.get("primary_feature_name_zh")
+                    primary_feature = attributes.get("primary_feature")
+                    geometry_item = geometry_by_index.get(stroke_index)
+                    classification = {"level": "UNCLASSIFIED", "status": "UNRESOLVED"}
+                    stroke_status = "UNRESOLVED"
+                    if isinstance(compound, dict) and compound.get("concept_id"):
+                        classification = {"level": "COMPOUND_TYPE", "status": compound.get("status", "REVIEWED"),
+                            "name_zh": compound.get("name_zh"), "name_en": compound.get("name_en"),
+                            "concept_id": compound["concept_id"], "source_id": compound.get("source_id"),
+                            "source_locator": compound.get("source_locator"), "confidence": compound.get("confidence")}
+                        classification = {k:v for k,v in classification.items() if v is not None}
+                        compound_strokes += 1
+                        stroke_status = "PARTIALLY_RESOLVED"
+                    elif primary_name:
+                        classification = {"level": "PRIMARY_FEATURE", "status": "SOURCED",
+                            "name_zh": primary_name, "concept_id": stroke.get("stroke_type_concept_id"),
+                            "source_id": "moe-gf0023-2020", "source_locator": attributes.get("source_locator"),
+                            "confidence": attributes.get("confidence", "high_for_primary_feature_sequence")}
+                        classification = {k:v for k,v in classification.items() if v is not None}
+                        primary_feature_strokes += 1
+                        stroke_status = "PARTIALLY_RESOLVED"
+                    elif geometry_item:
+                        classification = {"level": "GEOMETRY_ONLY", "status": "SOURCED",
+                            "source_id": glyph_geometry.get("source_id"),
+                            "source_locator": glyph_geometry.get("source_locator")}
+                        classification = {k:v for k,v in classification.items() if v is not None}
+                        stroke_status = "PARTIALLY_RESOLVED"
+                    geometry = None
+                    if geometry_item:
+                        geometry = {
+                            "source_kind": glyph_geometry.get("source_kind", "FONT_DERIVED_CENTERLINE"),
+                            "coordinate_frame": char_frame, "source_id": glyph_geometry.get("source_id"),
+                            "source_locator": glyph_geometry.get("source_locator"),
+                            "license": glyph_geometry.get("license"),
+                            "not_brush_execution": bool(glyph_geometry.get("not_brush_execution", True)),
+                            "grid_systems": glyph_geometry.get("grid_systems", ["JIUGONGGE", "MIZIGE"]),
+                            "start": geometry_item["start"], "middle": geometry_item["middle"], "end": geometry_item["end"]
+                        }
+                        geometry_strokes += 1
+                        stroke_status = "PARTIALLY_RESOLVED"
+                    if stroke_status == "UNRESOLVED":
+                        unresolved_strokes += 1
+                    stroke_record = {"stroke_id": stroke_id, "source_event_ref": stroke_id,
+                        "status": stroke_status, "provenance_ref": stroke_provenance,
+                        "classification": classification}
+                    if stroke.get("stroke_type_concept_id"):
+                        stroke_record["stroke_type_concept_id"] = stroke["stroke_type_concept_id"]
+                    if geometry:
+                        stroke_record["geometry"] = geometry
+                    strokes.append(stroke_record)
+
+                decomposition = knowledge.get("character_decompositions", {}).get(glyph)
+                component_records = []
+                if isinstance(decomposition, dict) and decomposition.get("components"):
+                    parent_id = f"{char_id}:component:root"
+                    child_ids = [f"{char_id}:component:{i}" for i, _ in enumerate(decomposition["components"], 1)]
+                    component_records.append({"component_id": parent_id, "source_event_ref": char_id,
+                        "status": "PARTIALLY_RESOLVED", "glyph": glyph, "role": "decomposition_root",
+                        "structure_operator": decomposition.get("operator", "IDS"),
+                        "structure_status": decomposition.get("structure_status", "EXACT_GLYPH_IDS"),
+                        "child_component_ids": child_ids, "source_id": decomposition.get("source_id"),
+                        "source_locator": decomposition.get("source_locator"), "license": decomposition.get("license"),
+                        "provenance_ref": decomposition.get("provenance_ref", "prov:cwsr-source")})
+                    for component_index, component in enumerate(decomposition["components"], 1):
+                        component_records.append({"component_id": child_ids[component_index-1],
+                            "source_event_ref": char_id, "status": "PARTIALLY_RESOLVED",
+                            "glyph": component.get("glyph"), "role": component.get("role", "structural_component"),
+                            "position": component.get("position"), "structure_status": decomposition.get("structure_status", "EXACT_GLYPH_IDS"),
+                            "source_id": decomposition.get("source_id"), "source_locator": decomposition.get("source_locator"),
+                            "license": decomposition.get("license"),
+                            "provenance_ref": decomposition.get("provenance_ref", "prov:cwsr-source")})
+                else:
+                    decomposition_fallbacks += 1
+                    component_records.append({"component_id": f"{char_id}:component:whole-glyph",
+                        "source_event_ref": char_id, "status": "PARTIALLY_RESOLVED", "glyph": glyph,
+                        "role": "whole_glyph_fallback", "structure_status": "WHOLE_GLYPH_FALLBACK",
+                        "provenance_ref": "prov:cwsr-source"})
                 characters.append({
                     "character_id": char_id, "source_event_ref": char_id, "target_frame_id": char_frame,
-                    "status": "PARTIALLY_RESOLVED", "strokes": strokes,
-                    "unresolved_reasons": ["No target stroke trajectories or brush geometry are authored in the geometry-free Layer-2 score."]
-                                   if strokes else ["No stroke plan is authored for this character."],
+                    "status": "PARTIALLY_RESOLVED", "components": component_records, "strokes": strokes,
+                    "unresolved_reasons": (["Exact-glyph component decomposition requires a reviewed IDS or character-study record."]
+                        if decomposition is None else []) + (["One or more stroke classifications or landmarks still require evidence."]
+                        if unresolved_strokes else []),
                     "provenance_ref": "prov-user-authored-text" if "prov-user-authored-text" in evidence_ids else "prov:cwsr-source"
                 })
 
@@ -137,7 +224,7 @@ def compile_cwsr_to_crp(score: dict) -> dict:
          "uri": "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json",
          "sha256": score_hash},
         {"kind": "ALGORITHM", "identity": COMPILER_NAME, "revision": COMPILER_VERSION},
-        {"kind": "PLAN", "identity": plan_id, "revision": "0.4.0-review-1"}
+        {"kind": "PLAN", "identity": plan_id, "revision": "0.4.1-review-1"}
     ]
     for item in source_provenance:
         if isinstance(item, dict) and isinstance(item.get("provenance_id"), str):
@@ -155,7 +242,7 @@ def compile_cwsr_to_crp(score: dict) -> dict:
         "crs_schema_id": "crs.realization_specification",
         "crs_schema_version": "0.4.0",
         "plan_id": plan_id,
-        "plan_version": "0.4.0-review-1",
+        "plan_version": "0.4.1-review-1",
         "source_score_ref": score_id,
         "status": "PARTIALLY_RESOLVED",
         "frames": frames,
@@ -179,8 +266,11 @@ def compile_cwsr_to_crp(score: dict) -> dict:
                 "diagnostic_id": "diag:stroke-geometry-unresolved",
                 "severity": "WARNING",
                 "code": "STROKE_GEOMETRY_NOT_AUTHORED",
-                "message": f"{unresolved_strokes} source stroke units have no target trajectory in the geometry-free score; no paths were synthesized.",
+                "message": f"{unresolved_strokes} strokes lack even a source-backed primary classification; {primary_feature_strokes} have primary features, {compound_strokes} compound types, and {geometry_strokes} source-geometry landmarks. {decomposition_fallbacks} character occurrences use whole-glyph fallback pending exact decomposition.",
                 "source_refs": [score_id]
-            }]
+            }, {"diagnostic_id": "diag:character-decomposition-pending", "severity": "WARNING",
+                "code": "EXACT_GLYPH_DECOMPOSITION_PENDING",
+                "message": f"{decomposition_fallbacks} character occurrences do not yet have an evidence-backed component tree.",
+                "source_refs": [score_id]}]
         }
     }
