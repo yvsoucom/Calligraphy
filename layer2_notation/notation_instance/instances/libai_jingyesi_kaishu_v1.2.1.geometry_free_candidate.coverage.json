@@ -1,5 +1,5 @@
 {
-  "candidate_count": 61,
+  "candidate_count": 50,
   "script_reference_count": 0,
   "script_references": [],
   "style_reference_count": 0,
@@ -519,116 +519,6 @@
       "glyph": "望",
       "record_path": "layer1_intelligence/knowledge/sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
       "record_pointer": "$.records[2]",
-      "script_match": true,
-      "style_match": false,
-      "epistemic_status": "unclassified",
-      "review_required": true,
-      "stroke_plan_imported": false
-    },
-    {
-      "glyph": "月",
-      "record_path": "layer1_intelligence/knowledge/sources/calligraphy/reviewed/kaishu_component_stroke_evidence_v1.json",
-      "record_pointer": "$.component_records[0]",
-      "script_match": true,
-      "style_match": false,
-      "epistemic_status": "unclassified",
-      "review_required": true,
-      "stroke_plan_imported": false
-    },
-    {
-      "glyph": "月",
-      "record_path": "layer1_intelligence/knowledge/sources/calligraphy/reviewed/kaishu_component_stroke_evidence_v1.json",
-      "record_pointer": "$.component_records[0].components[0]",
-      "script_match": null,
-      "style_match": false,
-      "epistemic_status": "unclassified",
-      "review_required": true,
-      "stroke_plan_imported": false
-    },
-    {
-      "glyph": "上",
-      "record_path": "layer1_intelligence/knowledge/sources/calligraphy/reviewed/kaishu_component_stroke_evidence_v1.json",
-      "record_pointer": "$.component_records[1]",
-      "script_match": true,
-      "style_match": false,
-      "epistemic_status": "unclassified",
-      "review_required": true,
-      "stroke_plan_imported": false
-    },
-    {
-      "glyph": "上",
-      "record_path": "layer1_intelligence/knowledge/sources/calligraphy/reviewed/kaishu_component_stroke_evidence_v1.json",
-      "record_pointer": "$.component_records[1].components[0]",
-      "script_match": null,
-      "style_match": false,
-      "epistemic_status": "unclassified",
-      "review_required": true,
-      "stroke_plan_imported": false
-    },
-    {
-      "glyph": "乡",
-      "record_path": "layer1_intelligence/knowledge/sources/calligraphy/reviewed/kaishu_component_stroke_evidence_v1.json",
-      "record_pointer": "$.component_records[2]",
-      "script_match": true,
-      "style_match": false,
-      "epistemic_status": "unclassified",
-      "review_required": true,
-      "stroke_plan_imported": false
-    },
-    {
-      "glyph": "乡",
-      "record_path": "layer1_intelligence/knowledge/sources/calligraphy/reviewed/kaishu_component_stroke_evidence_v1.json",
-      "record_pointer": "$.component_records[2].components[0]",
-      "script_match": null,
-      "style_match": false,
-      "epistemic_status": "unclassified",
-      "review_required": true,
-      "stroke_plan_imported": false
-    },
-    {
-      "glyph": "头",
-      "record_path": "layer1_intelligence/knowledge/sources/calligraphy/reviewed/kaishu_component_stroke_evidence_v1.json",
-      "record_pointer": "$.component_records[3]",
-      "script_match": true,
-      "style_match": false,
-      "epistemic_status": "unclassified",
-      "review_required": true,
-      "stroke_plan_imported": false
-    },
-    {
-      "glyph": "头",
-      "record_path": "layer1_intelligence/knowledge/sources/calligraphy/reviewed/kaishu_component_stroke_evidence_v1.json",
-      "record_pointer": "$.component_records[3].components[0]",
-      "script_match": null,
-      "style_match": false,
-      "epistemic_status": "unclassified",
-      "review_required": true,
-      "stroke_plan_imported": false
-    },
-    {
-      "glyph": "明",
-      "record_path": "layer1_intelligence/knowledge/sources/calligraphy/reviewed/kaishu_component_stroke_evidence_v1.json",
-      "record_pointer": "$.component_records[4]",
-      "script_match": true,
-      "style_match": false,
-      "epistemic_status": "unclassified",
-      "review_required": true,
-      "stroke_plan_imported": false
-    },
-    {
-      "glyph": "月",
-      "record_path": "layer1_intelligence/knowledge/sources/calligraphy/reviewed/kaishu_component_stroke_evidence_v1.json",
-      "record_pointer": "$.component_records[4].components[1]",
-      "script_match": null,
-      "style_match": false,
-      "epistemic_status": "unclassified",
-      "review_required": true,
-      "stroke_plan_imported": false
-    },
-    {
-      "glyph": "床",
-      "record_path": "layer1_intelligence/knowledge/sources/calligraphy/reviewed/kaishu_component_stroke_evidence_v1.json",
-      "record_pointer": "$.component_records[5]",
       "script_match": true,
       "style_match": false,
       "epistemic_status": "unclassified",
