@@ -350,6 +350,156 @@ def _apply_character_form_classification(
     return counts
 
 
+SCRIPT_COMPONENT_REGISTRY_FILES = {
+    "kaishu": "kaishu_component_registry_v1.1.json",
+    "xingshu": "xingshu_component_registry_v1.0.json",
+    "caoshu": "caoshu_component_registry_v1.0.json",
+    "lishu": "lishu_component_registry_v1.0.json",
+    "zhuanshu": "zhuanshu_component_registry_v1.0.json",
+}
+
+
+def _enforce_script_component_registry(
+    score: dict[str, Any], script_profile: str, repo_root: Path
+) -> dict[str, Any]:
+    """Canonicalize or reject typed component parts against the selected Layer-2 registry.
+
+    Registry membership establishes reusable component identity only. It does not
+    establish that a component belongs to a particular character; that still
+    requires the exact-glyph evidence carried by the component record.
+    """
+    filename = SCRIPT_COMPONENT_REGISTRY_FILES.get(script_profile)
+    if filename is None:
+        registry_path = None
+        allowed_by_glyph: dict[str, list[str]] = {}
+    else:
+        registry_path = (
+            Path(repo_root) / "layer2_notation" / "notation_system" / "taxonomy" / filename
+        )
+        try:
+            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise ValueError(
+                f"Cannot load required {script_profile} Layer-2 component registry: {registry_path}"
+            ) from exc
+        entries = registry.get("components")
+        if not isinstance(entries, list):
+            raise ValueError(f"Invalid components list in Layer-2 registry: {registry_path}")
+        allowed_by_glyph = {}
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            component_id = entry.get("id") or entry.get("component_id")
+            glyph = entry.get("name") or entry.get("glyph")
+            if isinstance(component_id, str) and component_id and isinstance(glyph, str) and glyph:
+                allowed_by_glyph.setdefault(glyph, []).append(component_id)
+        if not allowed_by_glyph:
+            raise ValueError(f"Layer-2 component registry has no usable ID/glyph pairs: {registry_path}")
+
+    report = {
+        "script_profile": script_profile,
+        "registry_path": str(registry_path.relative_to(repo_root)) if registry_path else None,
+        "registry_glyph_count": len(allowed_by_glyph),
+        "components_examined": 0,
+        "components_retained": 0,
+        "components_canonicalized": 0,
+        "components_rejected": 0,
+        "rejected": [],
+        "policy": (
+            "A typed component part must resolve to an exact ID/glyph pair in the "
+            "selected script-specific Layer-2 registry. A unique registry identity "
+            "may replace a provisional local ID; ambiguous or absent glyphs are rejected. "
+            "Registry membership alone does not prove character-specific decomposition."
+        ),
+    }
+
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                components = character.get("components", [])
+                if not isinstance(components, list) or not components:
+                    continue
+                form_evidence = character.get("character_form_evidence", {})
+                if (character.get("character_form_type") == "independent"
+                        and isinstance(form_evidence, dict)
+                        and form_evidence.get("evidence_status") == "verified"):
+                    report["components_rejected"] += len(components)
+                    report["rejected"].extend({
+                        "character_id": character.get("character_id"),
+                        "glyph": character.get("glyph"),
+                        "component_glyph": item.get("glyph") if isinstance(item, dict) else None,
+                        "reason": "verified_independent_character_has_no_compound_parts",
+                    } for item in components)
+                    character.pop("components", None)
+                    character.pop("component_tree", None)
+                    continue
+
+                retained = []
+                id_map: dict[str, str] = {}
+                for item in components:
+                    report["components_examined"] += 1
+                    if not isinstance(item, dict):
+                        report["components_rejected"] += 1
+                        report["rejected"].append({
+                            "character_id": character.get("character_id"),
+                            "reason": "component_entry_not_object",
+                        })
+                        continue
+                    old_id = item.get("component_id")
+                    glyph = item.get("glyph")
+                    candidate_ids = allowed_by_glyph.get(glyph, [])
+                    if isinstance(old_id, str) and old_id in candidate_ids:
+                        canonical_id = old_id
+                    elif len(candidate_ids) == 1:
+                        canonical_id = candidate_ids[0]
+                    else:
+                        report["components_rejected"] += 1
+                        report["rejected"].append({
+                            "character_id": character.get("character_id"),
+                            "character_glyph": character.get("glyph"),
+                            "component_id": old_id,
+                            "component_glyph": glyph,
+                            "reason": (
+                                "component_glyph_not_in_script_registry"
+                                if not candidate_ids else
+                                "component_glyph_has_ambiguous_registry_identity"
+                            ),
+                        })
+                        continue
+                    if isinstance(old_id, str):
+                        id_map[old_id] = canonical_id
+                    if old_id != canonical_id:
+                        report["components_canonicalized"] += 1
+                        note = (
+                            f"Component identity normalized to {canonical_id} from the "
+                            "selected script-specific Layer-2 registry."
+                        )
+                        item["notes"] = (str(item.get("notes", "")).strip() + " " + note).strip()
+                        item["component_id"] = canonical_id
+                    retained.append(item)
+                    report["components_retained"] += 1
+
+                for item in retained:
+                    parent = item.get("parent_component_id")
+                    if isinstance(parent, str):
+                        if parent in id_map:
+                            item["parent_component_id"] = id_map[parent]
+                        else:
+                            item.pop("parent_component_id", None)
+                    children = item.get("child_component_ids")
+                    if isinstance(children, list):
+                        item["child_component_ids"] = [
+                            id_map[child] for child in children if child in id_map
+                        ]
+                        if not item["child_component_ids"]:
+                            item.pop("child_component_ids", None)
+                if retained:
+                    character["components"] = retained
+                else:
+                    character.pop("components", None)
+    return report
+
+
 def _slug(value: str) -> str:
     value = re.sub(r"[^a-zA-Z0-9_-]+", "-", value.strip()).strip("-").lower()
     return value or "authored-work"
@@ -1625,6 +1775,12 @@ def compose_score(
     character_form_coverage = _apply_character_form_classification(
         score, request, effective_knowledge_root
     )
+    # Enforce script-specific Layer-2 component identity after character-form
+    # classification and before stroke membership is materialized. Verified
+    # independent characters therefore cannot regain compound parts.
+    component_registry_coverage = _enforce_script_component_registry(
+        score, request.script_profile, REPO_ROOT
+    )
     # External evidence may add or replace stroke plans; annotate membership
     # only after all plan-authoring stages have completed.
     component_membership_coverage = _annotate_stroke_component_membership(score)
@@ -1636,6 +1792,7 @@ def compose_score(
     coverage["reviewed_compound_stroke_evidence"] = reviewed_compound_coverage
     coverage["component_membership"] = component_membership_coverage
     coverage["character_form_classification"] = character_form_coverage
+    coverage["script_component_registry"] = component_registry_coverage
     coverage["component_stroke_sequence_inference"] = component_sequence_inference
     coverage["character_knowledge"] = character_knowledge
     coverage["external_instance_evidence"] = coverage_external_evidence
