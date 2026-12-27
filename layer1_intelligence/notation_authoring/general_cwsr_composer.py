@@ -18,6 +18,11 @@ import re
 import textwrap
 import unicodedata
 from dataclasses import dataclass, field
+
+try:
+    from layer1_intelligence.notation_authoring.component_stroke_sequence_inference import infer_component_stroke_sequence
+except ImportError:
+    from component_stroke_sequence_inference import infer_component_stroke_sequence
 from copy import deepcopy
 from pathlib import Path
 from typing import Any, Iterable
@@ -122,6 +127,10 @@ class AuthoringRequest:
     knowledge_roots: list[str] = field(default_factory=list)
     # Layer-2 instance-specific plans keyed by character_id or glyph.
     stroke_plans: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # Exact component-glyph local stroke sequences, keyed by component glyph.
+    component_stroke_sequences: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
+    # Sourced cross-component precedence edges; no spatial-order guess is implicit.
+    component_order_constraints: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     # Claim-level reviewed external evidence for provisional instance composition.
     external_character_evidence: list[dict[str, Any]] = field(default_factory=list)
     # Explicit IDS trees keyed by character_id (preferred) or glyph; never inferred from candidates.
@@ -1044,6 +1053,68 @@ def _apply_request_stroke_plans(score: dict[str, Any], request: AuthoringRequest
         raise ValueError(f"stroke_plans contains unknown glyph/character_id keys: {sorted(unknown)}")
 
 
+def _apply_component_stroke_sequence_inference(score: dict[str, Any], request: AuthoringRequest) -> dict[str, Any]:
+    """Infer only a unique whole-character order from verified component sequences."""
+    report = {"examined": 0, "inferred": 0, "ambiguous": [], "unresolved": []}
+    if not request.component_stroke_sequences:
+        return report
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                if isinstance(character.get("stroke_plan"), dict):
+                    continue
+                tree = character.get("component_tree")
+                if not isinstance(tree, dict):
+                    continue
+                report["examined"] += 1
+                result = infer_component_stroke_sequence(
+                    tree, request.component_stroke_sequences,
+                    request.component_order_constraints.get(character["character_id"],
+                        request.component_order_constraints.get(character["glyph"], [])),
+                )
+                if result.get("status") != "unique":
+                    target = report["ambiguous"] if result.get("status") == "ambiguous" else report["unresolved"]
+                    target.append({"character_id": character["character_id"],
+                                   "glyph": character["glyph"], **result})
+                    continue
+                provenance_id = "prov-component-sequence-" + re.sub(
+                    r"[^a-zA-Z0-9_-]+", "-", character["character_id"]
+                ).strip("-")
+                if not any(item.get("provenance_id") == provenance_id
+                           for item in score.setdefault("provenance", [])
+                           if isinstance(item, dict)):
+                    score["provenance"].append({
+                        "provenance_id": provenance_id, "epistemic_status": "sourced",
+                        "source": ", ".join(result.get("source_refs", [])) or "component-local sequence inputs",
+                        "description": "Whole-character sequence uniquely resolved by topological merge of verified component-local stroke chains and sourced cross-component precedence constraints.",
+                    })
+                strokes = []
+                for index, item in enumerate(result["ordered_strokes"], 1):
+                    stroke = deepcopy(item["stroke"])
+                    stroke["stroke_index"] = index
+                    stroke["stroke_id"] = f"{character['character_id']}-stroke-{index}"
+                    info = stroke.setdefault("information", {})
+                    info.setdefault("epistemic_status", "inferred")
+                    attrs = info.setdefault("attributes", {})
+                    attrs["component_sequence_source"] = {
+                        "component_glyph": item["component_glyph"],
+                        "component_sequence_index": item["component_sequence_index"],
+                        "ordering_method": result["ordering_method"],
+                    }
+                    refs = info.setdefault("provenance_refs", [])
+                    if provenance_id not in refs:
+                        refs.append(provenance_id)
+                    strokes.append(stroke)
+                character["stroke_plan"] = {
+                    "plan_status": "complete", "strokes": strokes,
+                    "authoring": {"origin": "component_sequence_inference",
+                                  "method": result["ordering_method"],
+                                  "provenance_refs": [provenance_id]},
+                }
+                report["inferred"] += 1
+    return report
+
+
 def _require_determinate_stroke_plans(score: dict[str, Any]) -> None:
     unresolved = []
     for page in score.get("work", {}).get("pages", []):
@@ -1360,6 +1431,7 @@ def compose_score(
         score, script_profile=request.script_profile, provider=cns_provider,
         enabled=request.auto_decompose_components and request.use_cns11643,
     )
+    component_sequence_inference = _apply_component_stroke_sequence_inference(score, request)
     _apply_spatial_annotations(score, request)
     if request.rhythm is None:
         _materialize_default_rhythm_events(score)
@@ -1387,6 +1459,7 @@ def compose_score(
     coverage["compound_stroke_structure"] = compound_structure_coverage
     coverage["reviewed_compound_stroke_evidence"] = reviewed_compound_coverage
     coverage["component_membership"] = component_membership_coverage
+    coverage["component_stroke_sequence_inference"] = component_sequence_inference
     coverage["character_knowledge"] = character_knowledge
     coverage["external_instance_evidence"] = coverage_external_evidence
     recursive_traversal = _trace_score_hierarchy(score["work"])
