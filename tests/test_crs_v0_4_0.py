@@ -4,7 +4,7 @@
 import json
 import unittest
 from pathlib import Path
-from layer3_implementation.crs.v0_4_0.compiler import compile_cwsr_to_crp
+from layer3_implementation.crs.v0_4_0.compiler import compile_cwsr_to_crp, assert_score_instance_ready
 from layer3_implementation.crs.v0_4_0.validation import validate_crp
 from layer3_implementation.crs.v0_4_0.render_preview import render_svg
 from layer3_implementation.crs.v0_4_0.knowledge_adapter import load_repository_knowledge
@@ -51,6 +51,16 @@ class CRS040ContractTests(unittest.TestCase):
         self.assertEqual(taxonomies["taxonomy:WORK"], self.score["taxonomy_versions"]["domains"]["WORK"])
         self.assertEqual(taxonomies["taxonomy:RHYTHM"], self.score["taxonomy_versions"]["domains"]["RHYTHM"])
         self.assertEqual(taxonomies["taxonomy:PERFORMANCE"], self.score["taxonomy_versions"]["domains"]["PERFORMANCE"])
+
+    def test_unresolved_strokes_block_crs_score_instance_generation(self):
+        diagnostic = next(
+            item for item in self.plan["uncertainty"]["diagnostics"]
+            if item["code"] == "CRS_SCORE_INSTANCE_BLOCKED_UNRESOLVED_STROKES"
+        )
+        self.assertEqual(diagnostic["severity"], "ERROR")
+        self.assertIn("153 stroke records", diagnostic["message"])
+        with self.assertRaisesRegex(ValueError, "153 unresolved stroke"):
+            assert_score_instance_ready(self.plan)
 
     def test_svg_preserves_all_authored_glyphs_without_stroke_paths(self):
         svg = render_svg(self.score, self.plan).decode("utf-8")
