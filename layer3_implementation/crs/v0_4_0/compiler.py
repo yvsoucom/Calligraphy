@@ -106,7 +106,8 @@ def compile_cwsr_to_crp(score: dict) -> dict:
                  "uri": "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json",
                  "sha256": score_hash},
                 {"kind": "ALGORITHM", "identity": COMPILER_NAME, "revision": COMPILER_VERSION},
-                {"kind": "PLAN", "identity": plan_id, "revision": "0.4.0-review-1"},\n                {"kind": "EVIDENCE", "identity": "prov:cwsr-source", "revision": "1"}
+                {"kind": "PLAN", "identity": plan_id, "revision": "0.4.0-review-1"},
+                {"kind": "EVIDENCE", "identity": "prov:cwsr-source", "revision": "1"}
             ],
             "activities": [{
                 "activity_id": f"activity:compile:{plan_id}",
