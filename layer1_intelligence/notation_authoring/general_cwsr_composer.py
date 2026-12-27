@@ -619,6 +619,138 @@ def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_propo
     return output_path
 
 
+
+def _attach_character_component_candidates(
+    score: dict[str, Any], knowledge_root: Path
+) -> dict[str, Any]:
+    """Attach sourced decomposition candidates without promoting them to fact."""
+    source_path = (
+        Path(knowledge_root) / "sources" / "calligraphy" / "foundations"
+        / "character_decomposition_cjk_decomp_mit_2026.json"
+    )
+    if not source_path.is_file():
+        return {"source_available": False, "candidate_occurrences": 0, "candidate_glyphs": []}
+    try:
+        dataset = json.loads(source_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read character decomposition knowledge: {source_path}") from exc
+    records = dataset.get("records")
+    if not isinstance(records, list):
+        raise ValueError("Character decomposition knowledge must contain a records list")
+    by_glyph = {
+        item.get("glyph"): item for item in records
+        if isinstance(item, dict) and isinstance(item.get("glyph"), str)
+    }
+    provenance_id = "prov-character-decomposition-cjk-decomp-mit-2026"
+    provenance = score.setdefault("provenance", [])
+    if not any(
+        isinstance(item, dict) and item.get("provenance_id") == provenance_id
+        for item in provenance
+    ):
+        source = dataset.get("source", {})
+        provenance.append({
+            "provenance_id": provenance_id,
+            "epistemic_status": "sourced_candidate",
+            "source": source.get("repository", "curated Layer-1 knowledge record"),
+            "description": (
+                f"{source.get('title', 'Character decomposition data')} by "
+                f"{source.get('original_compiler', 'the upstream compiler')}; revision "
+                f"{source.get('source_revision', 'unspecified')}; selected license "
+                f"{source.get('license', 'unspecified')}. Pictorial decomposition only; "
+                "upstream quality review remains required."
+            ),
+        })
+    occurrences = 0
+    glyphs = set()
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                record = by_glyph.get(character.get("glyph"))
+                if not record:
+                    continue
+                attributes = character.setdefault("information", {}).setdefault("attributes", {})
+                attributes["character_component_structure"] = {
+                    "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                    "epistemic_status": record.get("epistemic_status", "SOURCED_CANDIDATE"),
+                    "review_required": True,
+                    "operator": record.get("operator"),
+                    "components": deepcopy(record.get("components", [])),
+                    "source_line": record.get("source_line"),
+                    "source_record_id": dataset.get("record_id"),
+                    "source_revision": dataset.get("source", {}).get("source_revision"),
+                    "source_license": dataset.get("source", {}).get("license"),
+                    "provenance_refs": [provenance_id],
+                    "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition.",
+                    ],
+                }
+                occurrences += 1
+                glyphs.add(character["glyph"])
+    return {
+        "source_available": True,
+        "candidate_occurrences": occurrences,
+        "candidate_glyphs": sorted(glyphs),
+        "source_record_count": len(records),
+        "review_required": True,
+    }
+
+
+def _annotate_compound_stroke_structures(score: dict[str, Any]) -> dict[str, int]:
+    """Expose authored compound constituent grouping without guessing segments."""
+    concepts = {
+        item.get("id"): item
+        for item in load_all_domain_taxonomies().get("WORK", {}).get("concepts", [])
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
+    compound_count = 0
+    unresolved_count = 0
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                plan = character.get("stroke_plan", {})
+                for stroke in plan.get("strokes", []) if isinstance(plan, dict) else []:
+                    concept_id = stroke.get("stroke_type_concept_id")
+                    concept = concepts.get(concept_id, {})
+                    is_compound = (
+                        concept.get("type_kind") == "COMPOUND"
+                        or (isinstance(concept_id, str) and concept_id.endswith(".compound"))
+                        or concept.get("family") == "compound"
+                    )
+                    if not is_compound:
+                        continue
+                    compound_count += 1
+                    components = stroke.get("component_stroke_ids")
+                    authoring = plan.get("authoring", {}) if isinstance(plan, dict) else {}
+                    if isinstance(components, list) and components:
+                        structure = {
+                            "status": "CONSTITUENT_SEQUENCE_AUTHORED",
+                            "constituent_stroke_ids": list(components),
+                            "sequence_order": "explicit_order",
+                            "review_required": concept.get("status") != "VALIDATED"
+                                or concept.get("review_required") is True,
+                            "authoring_origin": authoring.get("origin", "unspecified"),
+                            "source_refs": stroke.get("information", {}).get("source_refs", []),
+                        }
+                    else:
+                        unresolved_count += 1
+                        structure = {
+                            "status": "UNRESOLVED_CONSTITUENT_SEQUENCE",
+                            "constituent_stroke_ids": [],
+                            "sequence_order": "unknown",
+                            "review_required": True,
+                            "reason": (
+                                "Compound taxonomy identity is present, but no explicit "
+                                "ordered constituent stroke IDs were supplied. The composer "
+                                "does not infer segmentation from the compound name."
+                            ),
+                        }
+                    stroke["compound_stroke_structure"] = structure
+    return {
+        "compound_stroke_records": compound_count,
+        "compound_stroke_records_without_constituent_sequence": unresolved_count,
+    }
+
 def _apply_request_stroke_plans(score: dict[str, Any], request: AuthoringRequest) -> None:
     known_keys = set()
     for page in score.get("work", {}).get("pages", []):
@@ -943,6 +1075,10 @@ def compose_score(
         repo_root=REPO_ROOT,
     )
     _apply_request_stroke_plans(score, request)
+    component_structure_coverage = _attach_character_component_candidates(
+        score, effective_knowledge_root
+    )
+    compound_structure_coverage = _annotate_compound_stroke_structures(score)
     _apply_spatial_annotations(score, request)
     if request.rhythm is None:
         _materialize_default_rhythm_events(score)
@@ -1074,6 +1210,8 @@ def compose_score(
         "exemplar": request.exemplar,
         "score_level": "stroke",
         "stroke_plans_composed": stroke_plan_count,
+        "character_component_structure": component_structure_coverage,
+        "compound_stroke_structure": compound_structure_coverage,
         "stroke_instances_composed": sum(
             len(character.get("stroke_plan", {}).get("strokes", []))
             for page in score["work"]["pages"]
