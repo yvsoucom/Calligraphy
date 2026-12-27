@@ -186,3 +186,50 @@ Suitability rating: **4.6/5** for exact CNS11643 glyph IDS descriptions, stroke 
 - 望: `丶一㇕丿㇕丶丶丿一丨一` (11).
 
 These are stored verbatim as CNS11643 sequence strings. They are not yet component-local assignments, and should not be silently substituted for GF 0023—2020 stroke-order strings.
+
+
+## 2026-12-28 — CNS11643 decomposition of 地 and component spatial placement
+
+**User question:** Can other characters such as 地 be decomposed using CNS11643, and how should relative component positions (left/right, above/below, etc.) be assigned? Save the discussion.
+
+### Exact CNS11643 example: 地
+
+Official CNS11643 record for 地 (U+5730; CNS 1-4762):
+- IDS: `⿰土也`
+- Ordered components: 土 (left) + 也 (right)
+- Stroke count: 6
+- Stroke-order string: `一丨一㇕丨㇕`
+- Source: https://www.cns11643.gov.tw/wordView.jsp?ID=83810&la=0
+
+This confirms that the same method used for 霜 can be applied to other exact glyphs. The tree and topological relation are supported for the CNS11643 form; no component-local/global stroke partition or quantitative geometry is asserted.
+
+### Formal spatial relation vocabulary
+
+Unicode 16.0.0 Chapter 18.2 defines Ideographic Description Sequences and their operators as encoding the relative graphic positions of operands. Core relations include:
+- `⿰`: left-to-right
+- `⿱`: above-to-below
+- `⿲`: left-middle-right
+- `⿳`: top-middle-bottom
+- `⿴`: full surround
+- `⿵`, `⿶`, `⿷`, `⿸`, `⿹`, `⿺`, `⿼`, `⿽`: directional enclosure/surround relations
+- `⿻`: overlay
+
+CNS11643 IDS search page: https://www.cns11643.gov.tw/searchI.jsp?MD=1&la=0
+
+### Layer-2 recommendation: separate topology from measured geometry
+
+IDS says **where components are in a qualitative structural sense**, not how large or precisely offset they are. It does not specify component width, height, baseline alignment, gap, or visual weight.
+
+Recommended representation has two linked levels:
+
+1. **Structural/topological tree (required when supported):** recursive components, exact IDS operator, ordered operands, source profile, exact glyph/script/form. Example: 地 = `⿰土也`; 霜 = `⿱雨相`, with 相 recursively decomposed as 木 + 目.
+2. **Measured component layout (optional, evidence-bound):** for each component occurrence, normalized bounding box in the character cell, e.g. x/y/width/height in [0,1], origin at top-left; optionally center/anchor, baseline, overlap/touch relations, and uncertainty. Measurements must refer to a named glyph exemplar/font or standard glyph, not be treated as universal across styles.
+
+The IDS operator is the source-grounded relation; numeric boxes are a proposed Layer-2 geometry extension and require measurement or authoritative exemplar evidence. Do not derive them from IDS alone. Do not infer stroke ownership from either the tree or boxes.
+
+### Evidence boundary
+
+- Added exact CNS11643 finding for 地 and a rated Unicode 16.0.0 source for IDC/IDS semantics.
+- New source suitability rating: 5/5 for Unicode IDS syntax and qualitative spatial relations, explicitly not for quantitative geometry.
+- No component stroke memberships or compound strokes promoted.
+- No composer, Li Bai source/candidate, or Layer 3 changed.
