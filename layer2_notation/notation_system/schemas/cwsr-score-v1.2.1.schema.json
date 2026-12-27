@@ -47,6 +47,10 @@
       "items": {
         "$ref": "#/$defs/provenance"
       }
+    },
+    "$comment": {
+      "type": "string",
+      "description": "Repository license notice for generated score artifacts."
     }
   },
   "$defs": {
