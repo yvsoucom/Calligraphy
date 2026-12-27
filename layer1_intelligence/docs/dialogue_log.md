@@ -5702,3 +5702,54 @@ The specification explicitly states that:
 - No code, JSON, schema, taxonomy, CWSR/CRS score, fixture, test, simulator, renderer or generated artifact was changed or run.
 - The authoritative Li Bai score was not modified.
 - Work remains on research/three-layer-agi; master remains untouched.
+
+
+## 2026-12-27 — User acceptance of Phase 1/1.1 and implementation proposal
+
+**User decision:** The user explicitly accepted the Phase 1 acceptance criteria and the seven Phase 1.1 contract resolutions, and instructed continuation and preservation of this discussion.
+
+### Acceptance recorded
+
+- All 11 items in the Phase 1 review checklist are marked accepted in the specification.
+- The seven Phase 1.1 resolutions in §9.4 are recorded as accepted normative conceptual requirements.
+- This acceptance authorizes preparation of the implementation proposal. It does not, by itself, authorize code/schema/taxonomy/score/fixture/test/generated-artifact changes.
+- Implementation remains pending separate user approval of the path-by-path proposal.
+
+### Repository audit performed for the proposal
+
+The existing branch already contains a CRS foundation:
+
+- Core schema at `layer3_implementation/crs/schemas/crs-core.schema.json`, currently declaring CRS Core version 0.3.0.
+- CWSR v1.2.1 compiler at `layer3_implementation/crs/compiler/cwsr_v1_2_1.py`.
+- Structural/reference/schema validation at `layer3_implementation/crs/validation.py`.
+- Layout and exact-glyph component resolvers at `layer3_implementation/crs/resolvers/layout.py` and `components.py`.
+- Geometry and output layout realization at `layer3_implementation/crs/realization/geometry.py` and `layout.py`, with character/page/line/work and simulator modules.
+- Existing tests include `tests/test_crs_compiler.py`, `tests/test_crs_layout_resolution.py`, `tests/test_crs_component_resolution.py`, `tests/test_crs_simulation.py` and `tests/test_crs_agents.py`.
+
+A concrete compatibility concern was identified: the current layout resolver applies a general origin-precedence merge across scopes. The accepted contract requires concept-specific, opt-in inheritance. The implementation proposal therefore treats this as a deliberate behavior change requiring explicit tests and regression review.
+
+### Implementation proposal saved in the specification
+
+Added §9.5, “Phase 2 implementation proposal — for separate authorization”, to the existing Phase 1 specification. It proposes:
+
+1. Baseline lock and focused test inventory before code changes.
+2. A CRP planning package with modules for frames, relations, constraints, alternatives, provenance and plan models.
+3. A separately versioned CRS Core v0.4.0 schema proposal while retaining v0.3.0 validation during the first slice.
+4. Compiler mapping updates to preserve exact Layer-2 concept/version, source event/field, scope and mapping-rule provenance.
+5. Concept-specific scope/inheritance and conservative component/WHOLE_CHARACTER resolution.
+6. Cross-object validation and later integration of validated CRP into realization.
+7. Dedicated tests for frames, relations, alternatives, provenance, whole-character sufficiency, schema and end-to-end plan integration.
+8. Candidate-only Li Bai end-to-end validation; no overwrite of the authoritative CWSR score or current CRS fixture.
+9. Explicit risks, mitigations, exclusions and an approval gate.
+
+### Scope and safety boundaries retained
+
+- Work remains on `research/three-layer-agi`; `master` remains untouched.
+- No production code, schema, taxonomy, score, fixture, tests or generated artifacts were changed or run in this step.
+- No test-pass claim is made; the repository audit was read-only.
+- The proposed new planning files and v0.4.0 schema are proposals only and have not been created.
+- The authoritative Li Bai source score and existing CRS fixture remain protected.
+- No font files are to be downloaded or bundled; reference geometry is not target geometry.
+- Implementation requires separate explicit approval of §9.5, including its path list and exclusions.
+
+**Next decision requested:** approve or amend the Phase 2 implementation proposal in §9.5. Do not start implementation until that decision is explicit.
