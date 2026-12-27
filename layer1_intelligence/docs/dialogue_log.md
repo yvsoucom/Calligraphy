@@ -5853,3 +5853,25 @@ The current Phase B implementation is on commit `9b910d6e40054e5b2ddcca079553b94
 A review correction clarifies that the Phase B Python primitives enforce local invariants only; full cross-object reference consistency, transform-chain validation and plan/source integrity remain Phase E validation work. This avoids overstating the current validation coverage.
 
 **Phase B is not yet closed:** focused tests that import and exercise the new CRP modules and validate representative v0.4.0 instances are still required. Existing CI success does not imply those new contract behaviors have been tested. No Phase C, D, E or F implementation has begun.
+
+
+## 2026-12-27 — Phase B focused contract tests and regression correction
+
+The user authorized the focused tests required to close Phase B and asked that this discussion be saved. Work is restricted to Phase B contract verification; no compiler mapping, consumer activation, realization integration, source-geometry removal, or Li Bai score/fixture changes are included.
+
+### Baseline audit finding
+
+At the start of this task, branch `research/three-layer-agi` pointed to `79389e2629cc64ce6ea005c5da33a57e637311bc`. The current `relations.py`, `provenance.py`, and v0.4.0 schema did not retain the refinements documented in commit `9b910d6e40054e5b2ddcca079553b94b79614d64`: the underspecified `aligned` relation had reappeared, the `PATH` operand and crossing-type checks had disappeared, and the requirement to pin the derivation algorithm identity had disappeared. The current branch versions were therefore inconsistent with the accepted refinement checkpoint.
+
+### Authorized correction and test scope
+
+The intended refinements from `9b910d6` have been restored:
+- `aligned` remains excluded until its axis/direction semantics are fully specified.
+- `PATH` is a typed operand and `crosses`, `crosses_over`, and `crosses_under` require PATH operands.
+- Geometric operand types are constrained for region relations, near/spacing, proportion and negative-space relations.
+- Near/spacing distances cannot be negative; interval units must agree with relation units; quantified negative-space area requires explicit units.
+- A derivation activity's algorithm must also occur in the provenance record as the exact revision-pinned ALGORITHM identity.
+
+A new focused unittest module exercises frame/transform invariants, typed relation semantics, optional semantic binding and default non-inheritance, alternative decision/dependency invariants, provenance pinning/reference checks, plan-model invariants, and JSON Schema Draft 2020-12 validity plus representative valid/invalid v0.4.0 instances. It also asserts parity between Python relation/operand enums and the JSON Schema enums.
+
+The repository's existing CI test workflow runs the new module as part of the complete `tests` unittest suite. Existing v0.3.0 CI behavior is not treated as evidence of v0.4.0 compatibility. Phase B closure remains contingent on the focused test result. Phase C/D/E/F remain unauthorized and untouched.
