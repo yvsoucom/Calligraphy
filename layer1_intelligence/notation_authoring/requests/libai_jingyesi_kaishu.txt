@@ -17,4 +17,3 @@ Keep CWSR v1.2.1 unchanged. Prefer exact GF 0023-2020 source-backed primary-feat
 疑是地上霜
 举头望明月
 低头思故乡
-# The workflow writes a separate candidate; the archived/source score remains untouched.
