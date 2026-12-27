@@ -6940,3 +6940,37 @@ For the current Li Bai run, a text brief can specify title, creator, language, s
 
 ### Status and boundaries
 This is an interface clarification and test-design decision, not a claim that the composer or tests were executed. No composer code, test file, score instance, coverage report, or schema was changed in this step. The earlier execution blocker remains: an executable repository checkout is needed to run the Python composer and tests. Work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-28 — Li Bai input file selected for general CWSR composer
+
+### User decision and input
+The user selected `layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt` as the input for a run of the general CWSR composer. The reviewed input file has blob SHA `28849020fa53a12357febd2482821a974ab27413` and contains a labelled authoring brief followed by the four lines of Li Bai's 《静夜思》 after `---TEXT---`.
+
+The brief identifies the title, creator, language (`zh-Hans`), script (`Kaishu`), source-transcription mode, score ID/version, and conservative evidence constraints. It explicitly requests a separate geometry-free Layer-2 candidate, preservation of component-local versus character-global stroke sequence, and unresolved component membership where exact-glyph reviewed evidence is unavailable.
+
+### Correct composer invocation path
+The general composer implementation at `layer1_intelligence/notation_authoring/general_cwsr_composer.py` exposes `compose(text: str)`. Its text parser recognizes the labelled preamble and `---TEXT---` separator. The CLI's `.txt` path reads the file as UTF-8 and passes the resulting string to `compose(...)`; this is the appropriate interface for this request. The composer is general-purpose: the poem is request content, not a special Li Bai mode.
+
+The intended CLI form is:
+
+```bash
+PYTHONPATH=. python -m layer1_intelligence.notation_authoring.general_cwsr_composer \
+  --request layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt \
+  --output layer2_notation/notation_instance/candidates/libai_jingyesi_kaishu_general_composer_candidate_v1.2.1.json \
+  --coverage-report layer2_notation/notation_instance/candidates/libai_jingyesi_kaishu_general_composer_candidate_v1.2.1.coverage.json
+```
+
+The output paths above are proposed candidate destinations; this entry does not assert that either file has been created.
+
+### Execution result and limitation
+An executable checkout was not available in the current runtime. A fresh attempt to clone branch `research/three-layer-agi` from GitHub failed because the runtime could not resolve `github.com` (DNS/network failure). The GitHub connector can inspect and edit repository text, but no available connected action dispatches an arbitrary Python command or workflow for this composer run.
+
+Therefore, **the composer was not executed**. No score instance or coverage report was generated, and no JSON Schema, semantic, or candidate-diff validation was run. Do not describe this request as completed until the CLI is run in a repository checkout and its outputs are inspected.
+
+### Preservation requirements
+- Keep `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json` unchanged.
+- Write any result only to the separate candidate destination.
+- Preserve the input's evidence restrictions; do not invent component membership, cross-component stroke order, stroke subtypes, brush execution, historical style, or geometry.
+- Report unresolved structures explicitly and retain provenance/review status.
+- Keep work on `research/three-layer-agi`; `master` remains untouched.
