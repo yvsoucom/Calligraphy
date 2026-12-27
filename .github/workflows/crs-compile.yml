@@ -33,7 +33,7 @@ jobs:
           python-version: "3.10"
       - name: Install CRS and raster-rendering dependencies
         run: python -m pip install jsonschema cairosvg
-      - name: Compile immutable CWSR source in memory (no fixture write-back)
+      - name: Compile and regenerate source-linked CRS fixtures
         run: |
           PYTHONPATH=. python - <<'PY'
           import json
@@ -48,11 +48,11 @@ jobs:
           source = json.loads(source_path.read_text(encoding="utf-8"))
           compiled = compile_cwsr_score(source)
           validate_crs_instance(compiled)
-          fixture_path.write_text(json.dumps(compiled, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          fixture_path.write_text(json.dumps(compiled, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           candidate_source = json.loads(candidate_source_path.read_text(encoding="utf-8"))
           candidate = compile_cwsr_score(candidate_source, grid_subdivisions_per_cell=3)
           validate_crs_instance(candidate)
-          candidate_fixture_path.write_text(json.dumps(candidate, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          candidate_fixture_path.write_text(json.dumps(candidate, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
           print("Authoritative-source CRS fixture and separate Jiugongge/9×9-refinement candidate compiled and validated.")
           PY
       - name: Run CRS compiler regression tests
