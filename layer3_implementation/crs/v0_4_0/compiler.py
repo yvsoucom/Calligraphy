@@ -46,6 +46,7 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
     frames, characters, constraints, relations = [], [], [], []
     unresolved_strokes = 0
     unresolved_target_strokes = 0
+    unresolved_component_memberships = 0
     primary_feature_strokes = 0
     geometry_strokes = 0
     compound_strokes = 0
@@ -161,6 +162,8 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                         and isinstance(membership.get("character_sequence_index"), int)
                         and membership.get("review_required") is False
                     )
+                    if not membership_ready:
+                        unresolved_component_memberships += 1
                     if not (
                         classification.get("level") == "COMPOUND_TYPE"
                         and classification.get("status") == "REVIEWED"
@@ -324,7 +327,7 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                 "diagnostic_id": "diag:stroke-geometry-unresolved",
                 "severity": "WARNING",
                 "code": "STROKE_GEOMETRY_NOT_AUTHORED",
-                "message": f"{unresolved_strokes} strokes lack any source classification; {unresolved_target_strokes} strokes remain unresolved for CRS score-instance generation. {primary_feature_strokes} have only primary-feature labels, {compound_strokes} have compound labels, and {geometry_strokes} have source geometry landmarks. Font-derived landmarks do not count as calligraphic realization geometry. {decomposition_fallbacks} character occurrences use whole-glyph fallback pending exact decomposition.",
+                "message": f"{unresolved_strokes} strokes lack any source classification; {unresolved_target_strokes} strokes remain unresolved for CRS score-instance generation, including {unresolved_component_memberships} with unresolved component membership. {primary_feature_strokes} have only primary-feature labels, {compound_strokes} have compound labels, and {geometry_strokes} have source geometry landmarks. Font-derived landmarks do not count as calligraphic realization geometry. {decomposition_fallbacks} character occurrences use whole-glyph fallback pending exact decomposition.",
                 "source_refs": [score_id]
             }, {"diagnostic_id": "diag:character-decomposition-pending", "severity": "WARNING",
                 "code": "EXACT_GLYPH_DECOMPOSITION_PENDING",
