@@ -6974,3 +6974,40 @@ Therefore, **the composer was not executed**. No score instance or coverage repo
 - Preserve the input's evidence restrictions; do not invent component membership, cross-component stroke order, stroke subtypes, brush execution, historical style, or geometry.
 - Report unresolved structures explicitly and retain provenance/review status.
 - Keep work on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-28 — GitHub Actions regeneration overwrote authoritative Li Bai CWSR score
+
+### User direction
+The user explicitly changed the output decision: regenerate from `layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt` and overwrite the existing authoritative file `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`. The user asked to locate and reuse the previously used Python test module, run through the GitHub environment, and save this discussion.
+
+### Existing test and GitHub Actions workflow reused
+- Reused test module: `layer1_intelligence/notation_authoring/tests/test_general_cwsr_composer.py`.
+- Existing workflow: `.github/workflows/generate-libai-score.yml`.
+- The workflow already ran the focused Hanzi Writer resolver test, the general composer test module, and the Layer-2 validation test suite. It was updated to target the authoritative score path instead of a candidate path, to retain a sibling coverage report, to support manual `workflow_dispatch`, and to trigger on changes to either the request or workflow file.
+- The workflow uses `tools/generate_cwsr_score.py`, whose `.txt` path reads UTF-8 text and calls the general composer's `compose(text)` entry point with web research disabled. It then calls `save_score_instance(...)`, which performs schema and semantic validation before writing the requested output.
+- The request's explicit Score ID was aligned from the candidate ID to the authoritative existing ID: `cwsr-libai-jingyesi-kaishu-v1-2-1`. The request also records that this regeneration targets the authoritative score file.
+
+### Execution history
+1. Initial run `52168117625` checked out the workflow-change commit before the request Score ID correction. Its focused tests and score generation succeeded, but it generated the candidate Score ID and the push was rejected because the branch had advanced. That run did **not** replace the remote authoritative file.
+2. Corrected run `52168128954` used the updated request and generated the authoritative Score ID. It passed all focused checks and pushed commit `c3a86a8da17061242a80a21050f757d659701ffc` (`data: regenerate authoritative Li Bai CWSR score`).
+3. A subsequent confirmation run `52168196603` on the later request commit also succeeded with the same authoritative Score ID and identical output; no additional score commit was needed because the generated files were already current.
+
+### Validation results
+- Hanzi Writer resolver tests: 3 passed.
+- `test_general_cwsr_composer.py`: 28 passed.
+- Layer-2 notation validation tests: 17 passed.
+- The generator reported schema and semantic validation success.
+- Generated score ID: `cwsr-libai-jingyesi-kaishu-v1-2-1`; schema `cwsr.calligraphy_score` v1.2.1.
+- Work text: the four lines of 《静夜思》; 1 page, 4 lines, 20 characters, 20 stroke plans, 153 stroke instances.
+- Component membership: 40 strokes `ASSIGNED`, 113 `UNRESOLVED`. Reviewed exact-glyph component evidence was applied to 8 occurrences covering 上、乡、头、明、月. 床 remained unresolved because the available record was not reviewed for exact scope.
+- The generated score contains no SVG, path, median, coordinate, trajectory, or points geometry keys. The Layer-2 score remains geometry-free.
+- Coverage report records all 17 distinct glyphs as matched and none unmatched.
+
+### Final repository outputs
+- Overwritten authoritative score: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`; blob SHA `61828803039c1a27dbf726ff03eebabb115bbaf2`.
+- Coverage report: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`; blob SHA `dc972cb5c896852171bf37aa4f1ca38844307279`.
+- Updated request: `layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt`; blob SHA `d6b8e2a101f44e596e2c3bb109cb86ba8830abb3`.
+- Workflow: `.github/workflows/generate-libai-score.yml`.
+- Successful score-generation commit: `c3a86a8da17061242a80a21050f757d659701ffc`.
+- All work remained on `research/three-layer-agi`; `master` was not modified.
