@@ -1,6 +1,7 @@
 # Retrieval report policy: the reviewed component evidence corpus is consumed by the dedicated exact-scope loader, not counted as unreviewed generic candidates.
 # Reviewed evidence policy: source ratings are claim-scoped only; exact component mappings require reviewed glyph + Kaishu + zh-Hans form and total ordered stroke coverage. Compound-stroke movement continuity is audited separately.
 # General-composer request: the poem is ordinary input, not a special composer mode.
+# Regeneration target: replace the existing authoritative v1.2.1 score instance.
 # Output is a separate geometry-free candidate; the protected source score is not overwritten.
 # Membership policy: keep component-local and character-global stroke sequence distinct; unresolved membership is valid in this Layer-2 candidate but blocks CRS realization.
 
