@@ -369,8 +369,30 @@
       "license": "Follow the Unicode data files and terms accompanying the downloaded release.",
       "review_status": "official_database_documentation_inspected",
       "accessed_date": "2026-12-28"
+    },
+    {
+      "id": "dong_chinese_character_wiki",
+      "title": "Chinese Character Wiki — Dong Chinese",
+      "publisher": "Dong Chinese; developed by Peter Olson; community-contributed and reviewed wiki",
+      "url": "https://www.dong-chinese.com/wiki",
+      "about_url": "https://blog.dong-chinese.com/2022/05/04/character-wiki.html",
+      "data_index_url": "https://www.dong-chinese.com/api/dictionary/dumps",
+      "source_type": "community_edited_character_encyclopedia_and_open_data",
+      "license": "CC BY-SA 4.0 for the downloadable JSONL dictionary dumps, as stated on the official Wiki. Attribute the source and comply with ShareAlike for adaptations. Do not assume that every third-party source cited within an entry has the same license; preserve per-entry source attribution and check upstream terms for extracted assets.",
+      "supports": [
+        "Chinese character origins and etymological explanations",
+        "Character component breakdowns and component roles, including meaning, sound, iconic, remnant, simplified, deleted, distinguishing and unknown",
+        "Character definitions, pronunciations and example sentences",
+        "Stroke-order data for characters where available",
+        "Historical character-form evolution and simplified/traditional display",
+        "Source references and per-character verification indicators"
+      ],
+      "coverage": "The Wiki states manually verified origin information for selected high-frequency and curriculum lists and components in those lists; its broader downloadable dictionary contains many more records. Verification status is entry-specific, not universal.",
+      "limitations": "A useful secondary research and discovery source, not an official government standard. Community editing and a verified page indicator do not by themselves establish that a decomposition is correct for a particular calligraphic script, historical exemplar or regional glyph. Distinguish historical etymology from modern graphic decomposition and from Layer-2 calligraphic component segmentation. Do not infer brush-stroke ownership, stroke order for a particular exemplar, or Layer-3 geometry solely from an entry. Check exact simplified/traditional glyph identity, entry verification status, cited primary sources and lineage.",
+      "review_status": "official_wiki_scope_and_download_license_inspected; not yet integrated as an accepted evidence corpus",
+      "accessed_date": "2026-12-28"
     }
   ],
-  "accessed_date": "2026-12-23",
+  "accessed_date": "2026-12-28",
   "license_notice": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License."
 }
