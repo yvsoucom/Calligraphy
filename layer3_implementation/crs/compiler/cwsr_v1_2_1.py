@@ -15,8 +15,8 @@ from typing import Any
 from layer3_implementation.crs.resolvers import resolve_components, resolve_layout
 
 COMPILER_NAME = "cwsr-v1.2.1-to-crs"
-COMPILER_VERSION = "0.2.0"
-MAPPING_RULESET = "cwsr-v1.2.1-hierarchical-realization-mapping-v2"
+COMPILER_VERSION = "0.3.0"
+MAPPING_RULESET = "cwsr-v1.2.1-hierarchical-spatial-realization-mapping-v3"
 SUPPORTED_SCHEMA_ID = "cwsr.calligraphy_score"
 SUPPORTED_SCHEMA_VERSION = "1.2.1"
 
@@ -78,7 +78,7 @@ def _source_context(node: dict, node_type: str) -> dict:
             key: deepcopy(node[key]) for key in identity_fields if key in node
         }
     }
-    for key in ("rhythm", "performance", "information", "layout", "size"):
+    for key in ("rhythm", "performance", "information", "layout", "size", "geometry"):
         if key in node:
             context[key] = deepcopy(node[key])
     return context
@@ -138,12 +138,85 @@ def _task_id(source_id: str) -> str:
     return f"task-{safe or hashlib.sha256(source_id.encode()).hexdigest()[:12]}"
 
 
+
+def _compile_spatial_frame(character: dict, grid_subdivisions_per_cell: int = 1) -> dict:
+    """Build a normalized, size-aware frame without inventing stroke geometry."""
+    if type(grid_subdivisions_per_cell) is not int or grid_subdivisions_per_cell < 1:
+        raise CWSRCompilationError("grid_subdivisions_per_cell must be a positive integer")
+    size = character.get("size") if isinstance(character.get("size"), dict) else {}
+    scale = size.get("relative_scale", 1.0)
+    if isinstance(scale, bool) or not isinstance(scale, (int, float)) or scale <= 0:
+        raise CWSRCompilationError("character size.relative_scale must be positive")
+    layout = character.get("layout") if isinstance(character.get("layout"), dict) else {}
+    grid = layout.get("grid") if isinstance(layout.get("grid"), dict) else None
+    frame = {
+        "coordinate_space": "character_local_normalized",
+        "origin": "top_left",
+        "x_axis": "right",
+        "y_axis": "down",
+        "normalized_extent": {"width": 1.0, "height": 1.0},
+        "relative_scale": float(scale),
+        "scale_origin": size.get("origin", "unscaled_default"),
+        "scale_applied_to_local_points": True,
+    }
+    if grid:
+        frame["grid"] = deepcopy(grid)
+        rows, columns = grid.get("rows"), grid.get("columns")
+        if grid_subdivisions_per_cell > 1 and isinstance(rows, int) and isinstance(columns, int):
+            frame["computational_refinement"] = {
+                "subdivisions_per_cell": grid_subdivisions_per_cell,
+                "effective_rows": rows * grid_subdivisions_per_cell,
+                "effective_columns": columns * grid_subdivisions_per_cell,
+                "origin": "layer3_computational_refinement",
+                "note": "Numerical realization aid only; not a new Layer-2 traditional grid taxonomy.",
+            }
+    return frame
+
+
+def _compile_relative_geometry(geometry: dict, relative_scale: float) -> dict:
+    """Preserve authored normalized points and scale them exactly once locally."""
+    if not isinstance(geometry, dict):
+        raise CWSRCompilationError("relative geometry must be an object")
+    result = {
+        "coordinate_space": geometry.get("coordinate_space", "character_normalized"),
+        "normalized_geometry": deepcopy(geometry),
+        "scaled_local_points": [],
+        "scale_applied_once": True,
+        "unresolved_relations": deepcopy(geometry.get("relations", [])),
+        "geometry_status": "unresolved",
+    }
+    source_points = []
+    for key in ("start", "end"):
+        point = geometry.get(key)
+        if point is not None:
+            source_points.append((key, point))
+    for index, point in enumerate(geometry.get("points", [])):
+        source_points.append((f"point_{index+1}", point))
+    for label, point in source_points:
+        if not isinstance(point, dict):
+            raise CWSRCompilationError(f"geometry {label} must be an object")
+        x, y = point.get("x"), point.get("y")
+        if (isinstance(x, bool) or isinstance(y, bool)
+                or not isinstance(x, (int, float)) or not isinstance(y, (int, float))
+                or not 0 <= x <= 1 or not 0 <= y <= 1):
+            raise CWSRCompilationError(f"geometry {label} coordinates must be normalized to [0,1]")
+        result["scaled_local_points"].append({
+            "label": label, "x": float(x) * relative_scale,
+            "y": float(y) * relative_scale,
+        })
+    if result["scaled_local_points"]:
+        result["geometry_status"] = "candidate"
+    return result
+
+
 def compile_cwsr_score(
     score: dict,
     *,
     instance_id: str | None = None,
     compiler_version: str = COMPILER_VERSION,
-    profile_version: str = "0.2.0",
+    profile_version: str = "0.3.0",
+    grid_subdivisions_per_cell: int = 1,
+    knowledge_resolver: Any = None,
 ) -> dict:
     """Compile a CWSR v1.2.1 score into a performer-neutral CRS instance.
 
@@ -209,7 +282,8 @@ def compile_cwsr_score(
         tasks.append(task)
 
     def compile_stroke(stroke: dict, stroke_index: int, pointer: str,
-                       parent_id: str, ancestors: list[str]) -> tuple[dict, dict]:
+                       parent_id: str, ancestors: list[str], relative_scale: float,
+                       reviewed_geometry: dict | None = None) -> tuple[dict, dict]:
         nonlocal source_stroke_count
         source_stroke_count += 1
         source_id = _required_id(stroke, "stroke_id", pointer)
@@ -258,6 +332,8 @@ def compile_cwsr_score(
             },
         }
         tasks.append(task)
+        geometry_source = stroke.get("geometry") if isinstance(stroke.get("geometry"), dict) else reviewed_geometry
+        compiled_geometry = _compile_relative_geometry(geometry_source, relative_scale) if isinstance(geometry_source, dict) else None
         realization_stroke = {
             "source_node_ref": node_id,
             "sequence_index": stroke.get("stroke_index", stroke_index),
@@ -271,8 +347,10 @@ def compile_cwsr_score(
                     "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke.",
                 },
             },
-            "geometry_status": "unresolved",
+            "geometry_status": compiled_geometry["geometry_status"] if compiled_geometry else "unresolved",
         }
+        if compiled_geometry is not None:
+            realization_stroke["relative_geometry"] = compiled_geometry
         return node, realization_stroke
 
     def compile_character(character: dict, index: int, pointer: str,
@@ -283,6 +361,20 @@ def compile_cwsr_score(
                             parent_id, index)
         node["source_context"] = _source_context(character, "character")
         current_ancestors = ancestors + [node_id]
+        spatial_frame = _compile_spatial_frame(character, grid_subdivisions_per_cell)
+        size = character.get("size") if isinstance(character.get("size"), dict) else {}
+        relative_scale = float(size.get("relative_scale", 1.0))
+        reviewed_stroke_geometry = {}
+        if knowledge_resolver is not None:
+            reviewed = knowledge_resolver(character=deepcopy(character), score=deepcopy(score))
+            if isinstance(reviewed, dict):
+                evidence = reviewed.get("evidence", {})
+                status = evidence.get("status") if isinstance(evidence, dict) else None
+                refs = evidence.get("source_refs", []) if isinstance(evidence, dict) else []
+                if status in {"SOURCE_SUPPORTED", "EXPERT_REVIEWED", "VALIDATED"} and isinstance(refs, list) and refs:
+                    candidate_geometry = reviewed.get("stroke_geometry", {})
+                    if isinstance(candidate_geometry, dict):
+                        reviewed_stroke_geometry = candidate_geometry
         requirements = _explicit_requirements(character)
         if requirements:
             append_scope_task(character, "character", node_id, ancestors,
@@ -300,7 +392,8 @@ def compile_cwsr_score(
             stroke_pointer = _pointer_join(_pointer_join(pointer, "stroke_plan"), "strokes")
             stroke_pointer = _pointer_join(stroke_pointer, stroke_index - 1)
             stroke_node, realized = compile_stroke(
-                stroke, stroke_index, stroke_pointer, node_id, current_ancestors
+                stroke, stroke_index, stroke_pointer, node_id, current_ancestors,
+                relative_scale, reviewed_stroke_geometry.get(stroke.get("stroke_id"))
             )
             node["children"].append(stroke_node)
             realization_strokes.append(realized)
@@ -315,6 +408,7 @@ def compile_cwsr_score(
             "source_node_ref": node_id,
             "glyph": character.get("glyph", "�"),
             "composition_context": context,
+            "spatial_frame": spatial_frame,
             "strokes": realization_strokes,
         }
         return node, realization

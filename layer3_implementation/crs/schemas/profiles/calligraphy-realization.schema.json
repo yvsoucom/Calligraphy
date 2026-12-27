@@ -258,6 +258,9 @@
           "items": {
             "$ref": "#/$defs/strokeRealization"
           }
+        },
+        "spatial_frame": {
+          "$ref": "#/$defs/spatialFrame"
         }
       }
     },
@@ -291,6 +294,9 @@
             "unresolved",
             "unsupported"
           ]
+        },
+        "relative_geometry": {
+          "$ref": "#/$defs/compiledRelativeGeometry"
         }
       }
     },
@@ -344,6 +350,151 @@
         },
         "provenance": {
           "$ref": "../crs-core.schema.json#/$defs/provenance"
+        }
+      }
+    },
+    "spatialFrame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_space",
+        "origin",
+        "x_axis",
+        "y_axis",
+        "normalized_extent",
+        "relative_scale",
+        "scale_applied_to_local_points"
+      ],
+      "properties": {
+        "coordinate_space": {
+          "const": "character_local_normalized"
+        },
+        "origin": {
+          "const": "top_left"
+        },
+        "x_axis": {
+          "const": "right"
+        },
+        "y_axis": {
+          "const": "down"
+        },
+        "normalized_extent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "width",
+            "height"
+          ],
+          "properties": {
+            "width": {
+              "const": 1
+            },
+            "height": {
+              "const": 1
+            }
+          }
+        },
+        "relative_scale": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "scale_origin": {
+          "type": "string"
+        },
+        "scale_applied_to_local_points": {
+          "const": true
+        },
+        "grid": {
+          "type": "object"
+        },
+        "computational_refinement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "subdivisions_per_cell",
+            "effective_rows",
+            "effective_columns",
+            "origin"
+          ],
+          "properties": {
+            "subdivisions_per_cell": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "effective_rows": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "effective_columns": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "origin": {
+              "const": "layer3_computational_refinement"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "compiledRelativeGeometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "coordinate_space",
+        "normalized_geometry",
+        "scaled_local_points",
+        "scale_applied_once",
+        "unresolved_relations",
+        "geometry_status"
+      ],
+      "properties": {
+        "coordinate_space": {
+          "enum": [
+            "character_normalized",
+            "component_normalized",
+            "grid_relative"
+          ]
+        },
+        "normalized_geometry": {
+          "type": "object"
+        },
+        "scaled_local_points": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "x",
+              "y"
+            ],
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "x": {
+                "type": "number"
+              },
+              "y": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "scale_applied_once": {
+          "const": true
+        },
+        "unresolved_relations": {
+          "type": "array"
+        },
+        "geometry_status": {
+          "enum": [
+            "candidate",
+            "unresolved"
+          ]
         }
       }
     }
