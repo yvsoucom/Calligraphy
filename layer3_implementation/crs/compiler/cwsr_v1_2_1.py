@@ -295,12 +295,16 @@ def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
         source_kind: str,
         expected_domain: str,
     ) -> None:
-        refs = _taxonomy_concept_refs({"stroke_type_concept_id": concept_id})
-        if not refs:
+        lowered_concept_id = concept_id.lower()
+        domain = next((
+            candidate for candidate in ("WORK", "RHYTHM", "PERFORMANCE")
+            if lowered_concept_id.startswith(f"cwsr.{candidate.lower()}.")
+            or lowered_concept_id.startswith(f"{candidate.lower()}.")
+        ), None)
+        if domain is None:
             raise CWSRCompilationError(
-                f"{concept_pointer} must contain a supported Layer-2 concept ID"
+                f"{concept_pointer} must use a canonical domain-qualified Layer-2 concept ID"
             )
-        domain = refs[0]["domain"]
         if domain != expected_domain:
             raise CWSRCompilationError(
                 f"{concept_pointer} belongs to {domain}, expected {expected_domain}"
