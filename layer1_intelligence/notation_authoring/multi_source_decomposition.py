@@ -130,7 +130,8 @@ def apply_multi_source_decomposition(
 ) -> dict[str, Any]:
     """Attach highest-trust exact-glyph IDS as a candidate; preserve all source conflicts."""
     report = {"enabled": enabled, "examined_occurrences": 0, "matched_occurrences": 0,
-              "trees_attached": 0, "atomic_or_unexpanded": 0, "unmatched_occurrences": 0,
+              "trees_attached": 0, "preexisting_trees_not_overwritten": 0,
+              "atomic_or_unexpanded": 0, "unmatched_occurrences": 0,
               "conflict_occurrences": [], "unparsed_source_occurrences": [],
               "source_snapshot": str(SNAPSHOT_RELATIVE_PATH),
               "selection_policy": "exact glyph and applicable region first; highest source-trust rating selects preferred IDS; all alternatives retained; source lineage is not counted as independent votes",
@@ -171,8 +172,7 @@ def apply_multi_source_decomposition(
         for line in page.get("lines", []):
             for character in line.get("characters", []):
                 report["examined_occurrences"] += 1
-                if isinstance(character.get("component_tree"), dict):
-                    continue
+                preexisting_tree = isinstance(character.get("component_tree"), dict)
                 glyph = character.get("glyph")
                 entry = index.get(glyph)
                 if not entry:
@@ -268,6 +268,9 @@ def apply_multi_source_decomposition(
                         "alternatives": source_assertions,
                         "resolution": "highest_rated_applicable_parseable_source_selected; all source assertions retained",
                     })
+                if preexisting_tree:
+                    report["preexisting_trees_not_overwritten"] += 1
+                    continue  # explicit or reviewed exact-scope trees outrank IDS candidates
                 occurrence_id = character.get("character_id", f"character-{ord(glyph):X}")
                 tree = _tree_node(winner["parsed"], occurrence_id)
                 # Root glyph identifies the exact character occurrence; the
