@@ -5661,3 +5661,44 @@ The specification recommends resolving the first five before schema/API design, 
 ### Change-control
 
 This is documentation-only work authorized by the user's request. The review does not mark any acceptance criterion as user-approved and does not authorize Phase 2 or any other implementation.
+
+
+## 2026-12-27 — Phase 1.1 CRS contract resolutions
+
+**Record type:** Proposed conceptual-contract resolutions; documentation only; user acceptance and implementation remain pending  
+**Branch:** research/three-layer-agi  
+**Specification:** layer1_intelligence/docs/research_decisions/2026-12-27-crs-relative-geometry-contract-and-character-plan-ir.md
+
+### User direction and scope
+
+The user asked to continue the Phase 1.1 review and save this discussion. The work was kept within the existing Phase 1 specification and this continuous dialogue log. It resolves the seven design gaps recorded in the prior review at the conceptual-contract level. These are documented as proposed normative clarifications for user review, not as user-approved acceptance criteria. No implementation authorization is inferred.
+
+### Resolutions recorded
+
+1. **Page/layout frame semantics:** distinguish WORK as a non-spatial semantic scope from coordinate frames. Add PAGE, LAYOUT and LINE to the conceptual frame types, retain CHARACTER/COMPONENT/STROKE, and treat GRID as an auxiliary frame anchored to exactly one declared character, line, layout or page frame. Define the ordinary spatial hierarchy and require explicit transforms; missing transforms are unresolved, not identity.
+2. **Layer-2 concept binding:** permit explicit semantic bindings from CRS constraints to exact Layer-2 taxonomy namespace, concept ID, taxonomy revision, authored source event/field and scope, plus a versioned mapping rule and provenance. Purely execution-level constraints may have no Layer-2 binding; no guessed binding is allowed.
+3. **Relation/value semantics:** require a contract definition for every relation selected for schema or execution, including operand cardinality/types, directionality, symmetry/inverse, frame and units, typed values, interval endpoints, tolerance and invalid combinations. Clarify distinctions among inside, overlap, near, crossing/over-under, spacing, proportion and negative-space constraints. Undefined relations are not available for implementation.
+4. **Scope/inheritance:** define WORK → PAGE → LINE → CHARACTER → COMPONENT → STROKE as the semantic applicability chain. No inheritance occurs by default. Each concept/mapping must opt in with explicit source/target scopes and merge/override behavior. Conflicts remain visible; absence is not a value.
+5. **Alternative lifecycle:** separate candidate lifecycle states (PROPOSED, SELECTED, REJECTED, SUPERSEDED) from epistemic statuses. Define stable group/candidate identity, single- versus multi-select behavior, dependencies, selection/review records, supersession and retained audit history. Unselected or conflicting groups remain unresolved.
+6. **WHOLE_CHARACTER sufficiency:** require exact source character identity, target frame/placement, a supported versioned method for the script/style/purpose, that method's minimum evidence/configuration inputs, sufficient required global form/order/topology constraints, and no blocking hard conflict. Character identity, generic decomposition, style label or target cell alone is insufficient. Unsupported or unresolved outcomes are explicit; no hidden guessing or font fallback.
+7. **Provenance identity:** require stable revision-pinned source, taxonomy, evidence, profile, algorithm and review identities. An authored constraint may directly cite its score event/field. Multi-input derivations must retain every parent and the derivation activity/version; missing checksums are recorded as unavailable, never fabricated.
+
+### Resulting boundary and remaining work
+
+The new specification subsection is titled “Phase 1.1 contract resolutions — proposed normative clarifications”. It makes the conceptual choices explicit while leaving serialization names/version, Python APIs, solver/objective, numeric tolerances, stroke constructors, physical brush/material models, artist-specific profiles and execution-artifact persistence deferred.
+
+The specification explicitly states that:
+- all existing Phase 1 acceptance checkboxes remain unchecked;
+- the new resolutions are proposals for user review, not user acceptance;
+- schema/API design may be prepared only after user disposition of the acceptance criteria;
+- relation definitions must be completed for the relations selected in any first implementation slice; and
+- implementation still requires a separate path-by-path proposal with risks, tests and validation.
+
+### Files and verification boundary
+
+- Updated the existing Phase 1 specification in place; no new file was created.
+- Appended this discussion record to the existing dialogue log.
+- Preserved the existing MIT Markdown attribution headers.
+- No code, JSON, schema, taxonomy, CWSR/CRS score, fixture, test, simulator, renderer or generated artifact was changed or run.
+- The authoritative Li Bai score was not modified.
+- Work remains on research/three-layer-agi; master remains untouched.
