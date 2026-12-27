@@ -543,16 +543,16 @@
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 床. No stroke ownership or character-form class is inferred."
                 },
-                "character_form_type": "independent",
+                "character_form_type": "compound",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
                   "review_required": true,
-                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
                   "exact_glyph": "床",
                   "language_scope": "zh-Hans",
                   "source_refs": [],
                   "provenance_refs": [],
-                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
+                  "rationale": "The project requires a binary 独体字/合体字 output. No applicable positive independent-character authority or reviewed exact-glyph compound decomposition was available. 'compound' is therefore a provisional routing label for further research, not a verified structural claim. Search candidates remain unreviewed and do not authorize attaching unsupported component parts."
                 }
               },
               {
@@ -1074,16 +1074,16 @@
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 前. Conflicting source expressions are retained in source_records; selection does not prove calligraphic component membership. No stroke ownership or character-form class is inferred."
                 },
-                "character_form_type": "independent",
+                "character_form_type": "compound",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
                   "review_required": true,
-                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
                   "exact_glyph": "前",
                   "language_scope": "zh-Hans",
                   "source_refs": [],
                   "provenance_refs": [],
-                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
+                  "rationale": "The project requires a binary 独体字/合体字 output. No applicable positive independent-character authority or reviewed exact-glyph compound decomposition was available. 'compound' is therefore a provisional routing label for further research, not a verified structural claim. Search candidates remain unreviewed and do not authorize attaching unsupported component parts."
                 }
               },
               {
@@ -2213,16 +2213,16 @@
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 光. No stroke ownership or character-form class is inferred."
                 },
-                "character_form_type": "independent",
+                "character_form_type": "compound",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
                   "review_required": true,
-                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
                   "exact_glyph": "光",
                   "language_scope": "zh-Hans",
                   "source_refs": [],
                   "provenance_refs": [],
-                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
+                  "rationale": "The project requires a binary 独体字/合体字 output. No applicable positive independent-character authority or reviewed exact-glyph compound decomposition was available. 'compound' is therefore a provisional routing label for further research, not a verified structural claim. Search candidates remain unreviewed and do not authorize attaching unsupported component parts."
                 }
               }
             ],
@@ -2917,16 +2917,16 @@
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 疑. No stroke ownership or character-form class is inferred."
                 },
-                "character_form_type": "independent",
+                "character_form_type": "compound",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
                   "review_required": true,
-                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
                   "exact_glyph": "疑",
                   "language_scope": "zh-Hans",
                   "source_refs": [],
                   "provenance_refs": [],
-                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
+                  "rationale": "The project requires a binary 独体字/合体字 output. No applicable positive independent-character authority or reviewed exact-glyph compound decomposition was available. 'compound' is therefore a provisional routing label for further research, not a verified structural claim. Search candidates remain unreviewed and do not authorize attaching unsupported component parts."
                 }
               },
               {
@@ -3445,16 +3445,16 @@
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 是. No stroke ownership or character-form class is inferred."
                 },
-                "character_form_type": "independent",
+                "character_form_type": "compound",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
                   "review_required": true,
-                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
                   "exact_glyph": "是",
                   "language_scope": "zh-Hans",
                   "source_refs": [],
                   "provenance_refs": [],
-                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
+                  "rationale": "The project requires a binary 独体字/合体字 output. No applicable positive independent-character authority or reviewed exact-glyph compound decomposition was available. 'compound' is therefore a provisional routing label for further research, not a verified structural claim. Search candidates remain unreviewed and do not authorize attaching unsupported component parts."
                 }
               },
               {
@@ -3850,16 +3850,16 @@
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 地. No stroke ownership or character-form class is inferred."
                 },
-                "character_form_type": "independent",
+                "character_form_type": "compound",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
                   "review_required": true,
-                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
                   "exact_glyph": "地",
                   "language_scope": "zh-Hans",
                   "source_refs": [],
                   "provenance_refs": [],
-                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
+                  "rationale": "The project requires a binary 独体字/合体字 output. No applicable positive independent-character authority or reviewed exact-glyph compound decomposition was available. 'compound' is therefore a provisional routing label for further research, not a verified structural claim. Search candidates remain unreviewed and do not authorize attaching unsupported component parts."
                 }
               },
               {
@@ -4738,16 +4738,16 @@
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 霜. No stroke ownership or character-form class is inferred."
                 },
-                "character_form_type": "independent",
+                "character_form_type": "compound",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
                   "review_required": true,
-                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
                   "exact_glyph": "霜",
                   "language_scope": "zh-Hans",
                   "source_refs": [],
                   "provenance_refs": [],
-                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
+                  "rationale": "The project requires a binary 独体字/合体字 output. No applicable positive independent-character authority or reviewed exact-glyph compound decomposition was available. 'compound' is therefore a provisional routing label for further research, not a verified structural claim. Search candidates remain unreviewed and do not authorize attaching unsupported component parts."
                 }
               }
             ],
@@ -5313,16 +5313,16 @@
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 举. Conflicting source expressions are retained in source_records; selection does not prove calligraphic component membership. No stroke ownership or character-form class is inferred."
                 },
-                "character_form_type": "independent",
+                "character_form_type": "compound",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
                   "review_required": true,
-                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
                   "exact_glyph": "举",
                   "language_scope": "zh-Hans",
                   "source_refs": [],
                   "provenance_refs": [],
-                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
+                  "rationale": "The project requires a binary 独体字/合体字 output. No applicable positive independent-character authority or reviewed exact-glyph compound decomposition was available. 'compound' is therefore a provisional routing label for further research, not a verified structural claim. Search candidates remain unreviewed and do not authorize attaching unsupported component parts."
                 }
               },
               {
@@ -6120,16 +6120,16 @@
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 望. No stroke ownership or character-form class is inferred."
                 },
-                "character_form_type": "independent",
+                "character_form_type": "compound",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
                   "review_required": true,
-                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
                   "exact_glyph": "望",
                   "language_scope": "zh-Hans",
                   "source_refs": [],
                   "provenance_refs": [],
-                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
+                  "rationale": "The project requires a binary 独体字/合体字 output. No applicable positive independent-character authority or reviewed exact-glyph compound decomposition was available. 'compound' is therefore a provisional routing label for further research, not a verified structural claim. Search candidates remain unreviewed and do not authorize attaching unsupported component parts."
                 }
               },
               {
@@ -7370,16 +7370,16 @@
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 低. No stroke ownership or character-form class is inferred."
                 },
-                "character_form_type": "independent",
+                "character_form_type": "compound",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
                   "review_required": true,
-                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
                   "exact_glyph": "低",
                   "language_scope": "zh-Hans",
                   "source_refs": [],
                   "provenance_refs": [],
-                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
+                  "rationale": "The project requires a binary 独体字/合体字 output. No applicable positive independent-character authority or reviewed exact-glyph compound decomposition was available. 'compound' is therefore a provisional routing label for further research, not a verified structural claim. Search candidates remain unreviewed and do not authorize attaching unsupported component parts."
                 }
               },
               {
@@ -8161,16 +8161,16 @@
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 思. No stroke ownership or character-form class is inferred."
                 },
-                "character_form_type": "independent",
+                "character_form_type": "compound",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
                   "review_required": true,
-                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
                   "exact_glyph": "思",
                   "language_scope": "zh-Hans",
                   "source_refs": [],
                   "provenance_refs": [],
-                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
+                  "rationale": "The project requires a binary 独体字/合体字 output. No applicable positive independent-character authority or reviewed exact-glyph compound decomposition was available. 'compound' is therefore a provisional routing label for further research, not a verified structural claim. Search candidates remain unreviewed and do not authorize attaching unsupported component parts."
                 }
               },
               {
@@ -8703,16 +8703,16 @@
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 故. No stroke ownership or character-form class is inferred."
                 },
-                "character_form_type": "independent",
+                "character_form_type": "compound",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
                   "review_required": true,
-                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
                   "exact_glyph": "故",
                   "language_scope": "zh-Hans",
                   "source_refs": [],
                   "provenance_refs": [],
-                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
+                  "rationale": "The project requires a binary 独体字/合体字 output. No applicable positive independent-character authority or reviewed exact-glyph compound decomposition was available. 'compound' is therefore a provisional routing label for further research, not a verified structural claim. Search candidates remain unreviewed and do not authorize attaching unsupported component parts."
                 }
               },
               {
