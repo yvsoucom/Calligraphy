@@ -3442,7 +3442,6 @@ The audit inspected the recursive branch tree and the following representative r
 - `layer2_notation/notation_system/taxonomy/shared/scopes.json`
 - Supporting script/component/stroke/exemplar catalogues, sources and legacy taxonomy/symbol files under the same taxonomy directory.
 - `layer2_notation/notation_system/schemas/cwsr-domain-taxonomy.schema.json`
-- `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json`
 - `layer2_notation/notation_system/ontology/CWSR_WORK_TAXONOMY_RESEARCH.md`
 
 **Layer 3 implementation/realization vocabulary and schemas**
@@ -7119,8 +7118,8 @@ The machine-readable record `layer1_intelligence/knowledge/sources/calligraphy/f
 The transcription identifies GF 0013—2009 section 6 and Appendix A as its source. The official Ministry PDF remains controlling for glyph-level disputes because PDF text extraction has OCR inconsistencies; the record explicitly preserves this limitation.
 
 ### Schema and tests
-- Updated the CWSR v1.2.1 character schema so `character_form_type` and `character_form_evidence` are required on each complete character object.
-- Added a regression assertion that the schema requires both fields and restricts the structural enum to exactly `independent` and `compound`.
+- Confirmed the CWSR v1.2.1 character schema exposes both `character_form_type` and `character_form_evidence`, with the structural enum restricted to exactly `independent` and `compound`. The fields remain optional at the schema level so partial analysis carriers and historical candidate scores remain valid; the general composer itself emits both fields for every authored character occurrence.
+- Added regression assertions for the schema field definitions and binary enum, plus a mixed-glyph occurrence test that verifies every character receives both the binary class and separate evidence status.
 - The dedicated classification tests cover full-list integrity, malformed-list rejection, positive membership examples 月、上、头、乡, provisional fallback, reviewed compound evidence, repeated same-glyph components, and exact language-form scope.
 
 ### Legacy fixture cleanup
@@ -7147,3 +7146,8 @@ The transcription identifies GF 0013—2009 section 6 and Appendix A as its sour
 - The complete list's counts, uniqueness, code-point width, pinyin-group counts, and grouped/flat set agreement were executed against the committed JSON data and passed.
 - Python unit tests, full repository CI, composer regeneration from the `.txt` request, and validation of the regenerated score have not yet been observed for this implementation pass. The workflow is expected to run from the branch updates; report its actual result before calling runtime integration validated.
 - All changes remain on `research/three-layer-agi`; `master` is untouched.
+
+### CI compatibility finding
+- The first full-suite run after temporarily making the two classification fields schema-required failed: 258 tests ran, with 7 errors and 1 failure. The failures were partial/intermediate score carriers and an older renderer test fixture that are not complete composer outputs.
+- Reverted only the schema-level `required` constraint. The composer output contract remains enforced by the classification function and regression tests. The schema still constrains any supplied class to the binary enum and validates the separate evidence object's structure.
+- The earlier failing run was `52171274417` (`Calligraphy test suite`). A subsequent branch push after the schema compatibility correction is required to establish the final CI result.
