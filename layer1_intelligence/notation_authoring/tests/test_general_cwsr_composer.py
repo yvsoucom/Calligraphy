@@ -624,7 +624,9 @@ if __name__ == "__main__":
 class StrokeComponentMembershipTests(unittest.TestCase):
     def test_membership_and_two_sequence_scopes_are_explicit(self):
         score = {"work": {"pages": [{"lines": [{"characters": [
-            {"character_id": "char-1", "glyph": "明", "stroke_plan": {"strokes": [
+            {"character_id": "char-1", "glyph": "明", "components": [
+                {"component_id": "comp-sun", "glyph": "日", "decomposition_status": "verified_exact_glyph"}
+            ], "stroke_plan": {"strokes": [
                 {"stroke_id": "s1", "stroke_index": 1, "component_id": "comp-sun",
                  "component_sequence_index": 1, "source_refs": ["src:1"]},
                 {"stroke_id": "s2", "stroke_index": 2},
