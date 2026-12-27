@@ -513,6 +513,8 @@ def _validate_request(request: AuthoringRequest) -> None:
         raise ValueError("rhythm must be an authored CWSR rhythm object")
     if request.performance is not None and not isinstance(request.performance, dict):
         raise ValueError("performance must be an authored CWSR performance object")
+    if not isinstance(request.composition, dict):
+        raise ValueError("composition must be an object containing optional layout/spatial annotations")
 
 
 def apply_human_stroke_plan(
@@ -775,6 +777,42 @@ def _apply_layout_profile(score: dict[str, Any], request: AuthoringRequest) -> N
                 assign(character, "size", value, "explicit" if isinstance(explicit_size, dict) else "composer_default")
 
 
+
+def _apply_spatial_annotations(score: dict[str, Any], request: AuthoringRequest) -> None:
+    """Apply optional human-authored grids and relative geometry from composition input.
+
+    Supported keys: grid, character_geometry (keyed by character_id or glyph),
+    and stroke_geometry (keyed by stroke_id or '<glyph>:<stroke_index>').
+    No spatial data is invented when these keys are omitted.
+    """
+    options = request.composition if isinstance(request.composition, dict) else {}
+    grid = options.get("grid")
+    character_geometry = options.get("character_geometry", {})
+    stroke_geometry = options.get("stroke_geometry", {})
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                layout = character.setdefault("layout", {})
+                if isinstance(grid, dict) and "grid" not in layout:
+                    layout["grid"] = deepcopy(grid)
+                if isinstance(character_geometry, dict):
+                    geometry = character_geometry.get(character.get("character_id"))
+                    if geometry is None:
+                        geometry = character_geometry.get(character.get("glyph"))
+                    if isinstance(geometry, dict) and "geometry" not in character:
+                        character["geometry"] = deepcopy(geometry)
+                plan = character.get("stroke_plan", {})
+                for stroke in plan.get("strokes", []) if isinstance(plan, dict) else []:
+                    if isinstance(stroke_geometry, dict):
+                        geometry = stroke_geometry.get(stroke.get("stroke_id"))
+                        if geometry is None:
+                            geometry = stroke_geometry.get(
+                                f"{character.get('glyph')}:{stroke.get('stroke_index')}"
+                            )
+                        if isinstance(geometry, dict) and "geometry" not in stroke:
+                            stroke["geometry"] = deepcopy(geometry)
+
+
 def compose_score(
     request: AuthoringRequest,
     *,
@@ -872,6 +910,7 @@ def compose_score(
         repo_root=REPO_ROOT,
     )
     _apply_request_stroke_plans(score, request)
+    _apply_spatial_annotations(score, request)
     if request.rhythm is None:
         _materialize_default_rhythm_events(score)
     coverage_external_evidence = apply_provisional_external_evidence(
