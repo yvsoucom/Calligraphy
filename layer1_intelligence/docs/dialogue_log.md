@@ -6083,3 +6083,42 @@ The detailed transition and acceptance specification was added at:
 Documentation commit: `e33aa358af2cbd7ffbb04db75da67eeedb775ec1`.
 
 This documentation commit records the user-approved direction only. At this point, the v0.3.0 archival move, active v0.4.0 runtime migration, tests and geometry-free image render are **not yet claimed complete**. The protected original and `master` remain unchanged.
+
+
+## 2026-12-28 — CRS v0.4.0 implementation audit and geometry-free render gate
+
+**User authorization:** The user confirmed proceeding with the direct CRS v0.4.0 transition, v0.3.0 archival, deterministic image production and iterative review, and requested that this discussion be saved. Work remains on `research/three-layer-agi`. The authoritative Li Bai CWSR v1.2.1 score and `master` remain protected.
+
+### Repository state rechecked
+
+- Branch head before this audit: `0eec5b32fa7d21b7b0d14c4f624f28d1f2e010f0`.
+- Existing v0.4.0 core schema: `layer3_implementation/crs/schemas/crs-core-v0.4.0.schema.json`, blob `916715896c7781d839adbabcb9fce527441f080f`.
+- Geometry-free Layer-2 candidate: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json`, blob `417578eade4b8981ec025731c45e344452690c5d`.
+- Protected original Layer-2 score remains a distinct file: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`.
+
+### Blocking migration findings
+
+1. The active `layer3_implementation/crs/validation.py` validates the v0.3.0 `source_hierarchy` / `realization_graph` object and loads `crs-core.schema.json` plus the v0.3 calligraphy profile. It does not validate the v0.4.0 Character Realization Plan contract.
+2. The active compiler `layer3_implementation/crs/compiler/cwsr_v1_2_1.py` still exposes the v0.3.0 compiler output API. The source-mapping helper is useful traceability work, but it is not a v0.4.0 CRP compiler.
+3. The active simulator/context/geometry pipeline still builds its run context from `source_hierarchy` and can read `median_points` through `realization/geometry.py`. This is not an acceptable geometry-free candidate realization path.
+4. The existing workflow `.github/workflows/crs-compile.yml` currently reads the protected geometry-bearing original score as its primary input, calls `compile_cwsr_score`, validates the v0.3 object, and simulates the resulting v0.3 fixture. Its current PNG/SVG artifacts therefore cannot be presented as a v0.4.0 render from the geometry-free candidate.
+5. The workflow also writes/commits generated artifacts automatically. It must be revised so the candidate input is explicit, the v0.4.0 plan and output report are validated, and no protected score or legacy fixture is regenerated as a side effect.
+
+### Rendering boundary
+
+The geometry-free candidate contains authored glyph identities, page/line/character hierarchy, primary-feature stroke concepts, relative layout defaults, source references and explicit uncertainty. It does not contain target stroke trajectories. A first review render may therefore be a clearly labelled **typographic/layout preview** using glyph text and Layer-2 relative layout, with stroke-level geometry reported unresolved. It must not draw invented brush paths or claim to simulate the source's 153 stroke units. A later brush-realization renderer requires evidence-backed geometry/constraints or explicit, separately labelled implementation-profile assumptions.
+
+The existing v0.3.0 render artifacts are not valid evidence for this new gate and must not be reused as the v0.4.0 candidate render.
+
+### Safe next implementation sequence
+
+1. Archive the v0.3.0 compiler, validator, simulator, schemas/profile, fixtures and associated tests under `layer3_implementation/crs/legacy/v0.3.0/`, retaining their history/content and removing them from active imports.
+2. Implement a v0.4.0 validator against the existing core schema, including cross-reference checks for frame/transform/constraint/character/relation/provenance IDs.
+3. Implement a dedicated CWSR-to-CRP compiler. Preserve exact source IDs/pointers, source score hash, taxonomy pins, semantic bindings and unresolved items; do not create unreviewed executable geometry constraints.
+4. Implement a deterministic typographic/layout preview from the geometry-free candidate, clearly distinguishing preview glyphs from brush-stroke realization.
+5. Revise the workflow to compile only the geometry-free candidate, validate v0.4.0, render SVG/PNG, produce a provenance report, run focused tests and the full suite, and publish artifacts only after successful checks.
+6. Iterate after inspecting the actual SVG/PNG and report. Do not replace the authoritative score or merge to `master`.
+
+### Execution status
+
+This turn completed the read-only implementation/workflow audit and recorded the user authorization and findings. No v0.3.0 archival move, active runtime migration, workflow edit, test execution, or new v0.4.0 image render is claimed complete. The existing branch head and protected files were not changed by this audit.
