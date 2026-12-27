@@ -1281,7 +1281,7 @@ def compose_score(
     # evidence and compound constituent evidence remain independent tracks.
     compound_structure_coverage = _annotate_compound_stroke_structures(score)
     reviewed_compound_coverage = apply_reviewed_compound_stroke_evidence(
-        score, reviewed_evidence["compound_stroke_records"],
+        score, reviewed_evidence["compound_stroke_records"], reviewed_evidence["sources"],
         script_profile=request.script_profile,
         character_form=target_character_form,
     )
