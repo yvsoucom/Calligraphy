@@ -996,8 +996,7 @@ The full repository unittest run still fails on pre-existing unrelated tests: 20
 - Final stable score-ID correction commit: `e81498e14583f93adeb7b2507f1a6a3fd3e518df`.
 - Score file: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`.
 - Coverage file: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`.
-- All changes are on `research/three-layer-agi`; `master` remains untouched.
-- CWSR v1.2.1 schema and semantic contract remain unchanged.
+- All changes are on `research/three-layer-agi`; `master` remains untouched.- CWSR v1.2.1 schema and semantic contract remain unchanged.
 
 
 ## 2026-12-24 — Regenerate the Li Bai poem score from a plain-text request
@@ -4999,59 +4998,57 @@ A first CRS run also caught an escaped-newline issue in the fixture-generation w
 
 **Question:** What geometry is currently available for 「望」 in the Li Bai poem CRS score, and where should additional geometry come from?
 
-### Exact current records
+## 2026-12-27 — Correct the Layer-2/CRS geometry boundary; use the Shu Dao simulator as the realization reference
 
-- Poem character: 「望」, source character ID `line-3-char-3`, third character of line 3.
-- Authoritative Layer-2 source: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`, blob SHA `9549f6f5ef5e07c74e26b440328033cba853f11a`.
-- Separate Jiugongge candidate source: `layer2_notation/notation_instance/instances/candidates/libai_jingyesi_kaishu_v1.2.1_jiugongge_candidate.json`, blob SHA `d7a4b20b6b2162880d2cd0d7dda49eeeab0df491`.
-- Original CRS fixture: `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json`, blob SHA `32429dd3fa181e484f4e61ad147fdc85c6b185d7`.
-- Candidate CRS fixture: `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1_jiugongge_candidate.crs.json`, blob SHA `40e9b17c24d108d7e8568e1f067791d43cae36ad`.
+**Record type:** User architecture correction and implementation direction; implementation not authorized in this discussion  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`
 
-### Geometry present in Layer 2
+### User correction
 
-The 「望」 CWSR record already contains 11 ordered stroke records. Every stroke carries:
-- `information.attributes.geometry_path`: an SVG path string describing the stroke outline;
-- `information.attributes.median_points`: ordered centreline/median samples;
-- `coordinate_space: "Hanzi Writer glyph canvas"`;
-- source stroke index and a note that the source does not provide Chinese pedagogical stroke-name/subtype classification or a calligrapher-specific brush trajectory.
+The user rejected the previous proposal to transfer Hanzi Writer / Make Me a Hanzi SVG outlines and median-point arrays into CRS as the geometry source for the Li Bai calligraphy score. The reason is fundamental: those vectors are copied font/glyph drawing data, not a representation of how a human writes calligraphy. The target is not to reproduce a font glyph or claim to reproduce a named artist merely by copying its paths.
 
-The character-level provenance says:
-- dataset: `hanzi-writer-data 2.0.1`;
-- glyph record: `https://github.com/chanind/hanzi-writer-data/blob/master/data/望.json`;
-- source blob SHA: `3650e8f31e6621d1997338e2d975e448662b1965`;
-- source stroke count: 11;
-- source lineage: Hanzi Writer Data / Make Me a Hanzi / Arphic font-derived graphics.
+### Decisions and clarified architecture
 
-The geometry is therefore real source-derived vector outline and median data, not geometry inferred by the CRS compiler. However, it is a standard font-derived glyph model (Arphic PL KaitiM GB / Arphic PL UKai lineage), not a scan or tracing of a named historical calligrapher's 「望」.
+1. **Layer 2 (CWSR) must not contain copied drawing geometry.**
+   - Remove the conceptual role previously assigned to `geometry_path`, `median_points`, source-font outlines and copied centreline samples as authored Layer-2 score content.
+   - A Layer-2 score describes the written work and its notation: character/component/stroke structure where applicable, WORK/RHYTHM/PERFORMANCE semantics, and authored relationships or intentions.
+   - Layer 2 may express structural relationships in notation terms, but it must not embed pre-drawn SVG outlines, sampled vector paths or font-derived glyph geometry as if a human had authored those paths.
+   - Hanzi Writer / Make Me a Hanzi data may remain an external reference or comparison resource if useful, but it is not the source geometry to be copied into the calligraphic score.
 
-Make Me a Hanzi documents that its graphics data comes from Arphic PL KaitiM GB and Arphic PL UKai, and that stroke outlines and medians use a 1024×1024 coordinate system with a y-up convention: top-left corresponds to (0,900), bottom-right to (1024,-124). Rendering uses a vertical-axis flip/translation. Preserve this source coordinate convention and its transform in provenance; do not silently reinterpret it as the Layer-3 normalized top-left/y-down frame.
+2. **Layer 3 CRS is the geometry-bearing realization score.**
+   - The CRS score should carry the relative geometry needed to realize the notation, expressed in a character/component/grid-relative frame.
+   - Prefer relative positions, directions, proportions, landmarks, endpoints, junctions and continuity constraints over copied absolute canvas coordinates.
+   - Keep the CRS representation renderer-neutral. It should not simply store a pre-rendered glyph path and ask the renderer to replay it.
+   - Absolute `(x, y)` coordinates, control points and complete trajectories are calculated during realization from the relative geometry and the selected frame/size/profile. They are outputs of realization, not copied Layer-2 content.
 
-### Geometry currently present in CRS
+3. **The Shu Dao simulator is the reference for the Layer-3 realization architecture.**
+   - Use the existing Shu Dao simulator as the implementation reference for how a simulator consumes a score/notation plan, resolves stroke functions and produces images.
+   - Adapt that model to the current CRS contract: CRS supplies relative geometry and realization constraints; the simulator constructs the character frame/grid, resolves the relations into numerical positions and trajectories, and renders the resulting image.
+   - Keep the four-anchor character plane and grid-relative/size-scalable approach from the prior Shu Dao discussion. Component-local frames, compound-stroke structure, stroke continuity and junction constraints should be resolved by simulator functions.
+   - Preserve a strict distinction between relative geometry in CRS and absolute geometry generated internally by the simulator. The latter should not be written back into the Layer-2 score.
 
-Both CRS fixtures have 11 realization stroke tasks for 「望」, but every stroke currently has `geometry_status: "unresolved"`; neither fixture contains `relative_geometry` for these strokes. The candidate character has a 3×3 Jiugongge Layer-2 grid and a 9×9 Layer-3 computational refinement, but the refinement does not create missing stroke coordinates. The character spatial frame has relative scale 1.0 from the composer default.
+4. **Do not confuse simulation with copying.**
+   - The simulator should calculate the rendered form from stroke primitives/functions, relative constraints, component structure and declared realization profiles.
+   - It must not treat a font-derived SVG path or median-point sequence as the authoritative calligraphic trajectory.
+   - If a relation or realization detail is unsupported or cannot be resolved, report it as unresolved rather than silently copying a generic glyph or inventing an artist-specific movement.
 
-### Compiler mapping diagnosis
+5. **Implications for the current Li Bai 「望」 audit.**
+   - The 11 Hanzi Writer SVG outline paths and median-point arrays are not suitable as Layer-2 calligraphy geometry and should not be promoted into CRS as the target geometry.
+   - The prior suggestion to add an imported-vector-geometry structure to CRS is withdrawn for this calligraphy-generation path.
+   - The existing source dataset can be retained as external evidence/reference metadata where justified, but it must not be mistaken for human-authored notation or simulator-generated calligraphy.
+   - A future CRS candidate should obtain relative geometry through notation compilation and reviewed calligraphic knowledge, then let the Shu Dao-style simulator derive absolute paths and render the image.
 
-In `layer3_implementation/crs/compiler/cwsr_v1_2_1.py`, `compile_stroke` currently obtains source geometry only from `stroke["geometry"]` (or the reviewed-knowledge resolver fallback). It preserves `information.attributes` in the source/task context, but does not recognize `information.attributes.geometry_path` and `median_points` as imported source geometry.
+### Required audit before implementation
 
-Moreover, `_compile_relative_geometry` currently accepts normalized point objects (`start`, `end`, `points`) in the [0,1] character-local coordinate frame. It is not a parser for SVG path commands and does not preserve a separate source outline path plus median polyline. Therefore, marking these paths as ordinary normalized relative points would be semantically wrong.
+- Inspect the current Shu Dao simulator entry points, stroke handlers, coordinate/grid transforms, renderer and input/output score contract.
+- Compare those contracts with the current CRS compiler, CRS schemas/profiles and renderer path.
+- Identify all Layer-2 schema, composer, generated-score and fixture fields that currently admit or populate copied SVG paths/median points; propose their removal or relocation from authored score content without deleting external source evidence unnecessarily.
+- Define the CRS relative-geometry schema and its provenance/evidence fields so authored relations, reviewed enrichment, calibrated defaults, hypotheses and unresolved constraints remain distinguishable.
+- Ensure the simulator consumes CRS directly (or a clearly defined CRS realization plan), resolves relative geometry at runtime and produces SVG/PNG/images without requiring pre-drawn glyph paths.
+- Add regression tests for scale invariance, grid/frame transforms, component-relative geometry, compound-stroke continuity, deterministic realization, unresolved constraints and generated image outputs.
+- Regenerate a separate Li Bai candidate only after the revised contract is validated. Keep the authoritative Layer-2 Li Bai source unchanged during the experiment.
 
-### Where geometry should come from
+### Change-control status
 
-1. **For a generic standard-glyph baseline:** use the exact pinned Hanzi Writer Data / Make Me a Hanzi record for 「望」. Keep the SVG outline, median, original coordinate system, source version/commit/blob SHA, stroke order, source license and transformation history. This is appropriate for baseline structure and simulation, not historical-style attribution.
-2. **For the poem's intended calligraphy style:** obtain an identified, rights-cleared scan/photo of the exact calligraphic exemplar or edition to be modeled (for example, the selected Yan Zhenqing or Tian Yingzhang reference, if that is the chosen style). Confirm that the exemplar actually contains 「望」. Record work, artist, edition/witness, repository/institution, image/IIIF identifier, folio/page/column, license, retrieval date and image checksum. Trace each stroke outline and centreline against the image; keep direct observations separate from inferred hidden/overlapping geometry.
-3. **For brush-performance claims:** a static scan cannot establish actual pressure, brush diameter, speed, lift or physical trajectory. Those require a reliable performance recording, instrumented capture, explicit artist annotation, or should remain unknown.
-
-### Recommended compiler/schema follow-up (not implemented in this entry)
-
-Introduce a typed imported-vector-geometry representation distinct from normalized relative point geometry. It should preserve:
-- source outline path (SVG path data) and source median polyline separately;
-- source coordinate-system definition and transform;
-- mapping from source stroke index to CWSR stroke ID;
-- source and license provenance;
-- normalized/character-local derived geometry only after an explicit, tested coordinate transform;
-- epistemic status distinguishing source-provided font geometry from exemplar-traced calligraphy and inferred completion.
-
-The compiler should transfer the 11 existing source stroke geometries into CRS without pretending that the font-derived glyph is a historical calligrapher's performance. The authoritative Li Bai source and existing CRS fixtures were not changed during this audit. This entry records the finding and proposed next step only.
-
-**Branch at audit:** `34881b6f28d166fe967559a6de2430629a654af8`. No implementation or score changes made in this discussion.
+This entry records the user's architecture correction and the intended direction only. No Layer-2 schema, taxonomy, composer, score instance, CRS schema/compiler, Shu Dao simulator, renderer, fixture or generated image was changed in this discussion. The previous imported-font-vector-to-CRS proposal is withdrawn. Implementation requires a separate scope/diff/risk/validation proposal and explicit user authorization. Work remains on `research/three-layer-agi`; `master` remains untouched.
