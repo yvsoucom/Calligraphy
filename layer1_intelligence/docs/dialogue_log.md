@@ -5924,6 +5924,22 @@ The mapping validates that a concept's domain agrees with its CWSR semantic fiel
 
 The existing `compile_cwsr_score` output remains separate and unchanged in shape, preserving the v0.3.0 fixture-parity path. No Layer-2 score, CRS fixture, realization code, simulator or generated artifact was modified.
 
-### Phase C tests and verification status
+### Phase C tests and verification result
 
-Four focused tests were added to the existing compiler test module for multi-domain source traceability, determinism/non-mutation, missing taxonomy pins and domain mismatch. The count and CI result remain pending at this log checkpoint; do not claim Phase C complete until the tests and repository CI pass and the protected Li Bai parity test is confirmed green.
+Four synthetic focused tests were added to the existing compiler test module for multi-domain source traceability, determinism/non-mutation, missing taxonomy pins, domain mismatch and opaque annotation values. A fifth test exercises the mapping against the authoritative Li Bai CWSR v1.2.1 score, checks all stroke-type bindings against the actual source stroke count, and verifies source immutability and stable ordering.
+
+The first compiler CI run exposed a namespace parsing defect: the older helper searched for domain tokens anywhere in a concept ID, so a RHYTHM concept containing the substring `work` later in its path was misclassified as WORK. The Phase-C mapper was corrected to recognize only canonical `cwsr.work.`, `cwsr.rhythm.`, `cwsr.performance.` (and the explicit legacy domain-prefixed form used by the compiler's synthetic regression helper). The mapper now treats a concept-bearing annotation/event as an atomic source record so arbitrary nested `value` or `expression` payloads are not reinterpreted as taxonomy references.
+
+Successful verification on commit `e206f424d549f5feff226cdd7c549bc07943d308`:
+
+- GitHub Actions run `52104218131`, “Compile, simulate and validate Li Bai CRS realization”: **success**. The compiler regression module ran **24 tests, all passed**; the realization/provenance test module ran **12 tests, all passed**; the simulator/render workflow completed. The existing baseline report remained 20 characters, 153 source strokes, 42 simulated strokes, 111 unresolved strokes and 3 characters with source geometry.
+- GitHub Actions run `52104218190`, “Calligraphy test suite”: **success**. CWSR v1.2.1 schema and semantic conformance steps passed; the complete repository suite ran **269 tests, 2 skipped**, with overall result OK.
+- The compile/simulate workflow regenerated the checked-in CRS outputs in its working tree but its staged-diff check found no changes; no artifact commit was created. A branch comparison confirmed `research/three-layer-agi` remained at the implementation commit after the workflow.
+
+### Phase C disposition and remaining boundary
+
+The approved Phase-C source-binding and traceability slice is implemented and verified. It provides a deterministic, non-mutating semantic source map with exact source pointers, source event IDs where authored, taxonomy pins, mapping-rule identities, scope records including LAYOUT, and separate source traversal order. The existing `compile_cwsr_score` output shape and v0.3.0 fixture parity remain unchanged.
+
+The broader task of converting selected semantic concepts into executable CRS constraints is **not claimed complete**. The current CWSR taxonomy does not yet supply reviewed mapping definitions for every concept to the CRS relation vocabulary. Until a mapping explicitly defines operand kinds/cardinality, direction, units, value semantics and relation behavior, the mapper correctly leaves `executable_constraints` empty rather than guessing. This is an explicit Phase-C open item, not an implementation failure. Phase D, E and F have not been started or authorized by this work.
+
+No authoritative Layer-2 source score, existing CRS fixture, realization module, simulator source, generated artifact or `master` branch was modified. The source-geometry removal policy remains a later Phase-E task; the historical 42-stroke baseline and source evidence remain preserved.
