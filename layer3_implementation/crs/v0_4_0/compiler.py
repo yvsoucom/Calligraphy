@@ -45,6 +45,7 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
 
     frames, characters, constraints, relations = [], [], [], []
     unresolved_strokes = 0
+    unresolved_target_strokes = 0
     primary_feature_strokes = 0
     geometry_strokes = 0
     compound_strokes = 0
@@ -136,6 +137,19 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                         stroke_status = "PARTIALLY_RESOLVED"
                     if stroke_status == "UNRESOLVED":
                         unresolved_strokes += 1
+                    # A source label or font-derived landmark is not a solved CRS
+                    # realization. Require reviewed compound type and non-font
+                    # calligraphic geometry before a stroke is score-instance-ready.
+                    if not (
+                        classification.get("level") == "COMPOUND_TYPE"
+                        and classification.get("status") == "REVIEWED"
+                        and geometry is not None
+                        and geometry.get("source_kind") in {
+                            "CALLIGRAPHIC_EXEMPLAR",
+                            "REVIEWED_RELATIVE_DESCRIPTION",
+                        }
+                    ):
+                        unresolved_target_strokes += 1
                     stroke_record = {"stroke_id": stroke_id, "source_event_ref": stroke_id,
                         "status": stroke_status, "provenance_ref": stroke_provenance,
                         "classification": classification}
@@ -285,11 +299,41 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                 "diagnostic_id": "diag:stroke-geometry-unresolved",
                 "severity": "WARNING",
                 "code": "STROKE_GEOMETRY_NOT_AUTHORED",
-                "message": f"{unresolved_strokes} strokes lack even a source-backed primary classification; {primary_feature_strokes} have primary features, {compound_strokes} compound types, and {geometry_strokes} source-geometry landmarks. {decomposition_fallbacks} character occurrences use whole-glyph fallback pending exact decomposition.",
+                "message": f"{unresolved_strokes} strokes lack any source classification; {unresolved_target_strokes} strokes remain unresolved for CRS score-instance generation. {primary_feature_strokes} have only primary-feature labels, {compound_strokes} have compound labels, and {geometry_strokes} have source geometry landmarks. Font-derived landmarks do not count as calligraphic realization geometry. {decomposition_fallbacks} character occurrences use whole-glyph fallback pending exact decomposition.",
                 "source_refs": [score_id]
             }, {"diagnostic_id": "diag:character-decomposition-pending", "severity": "WARNING",
                 "code": "EXACT_GLYPH_DECOMPOSITION_PENDING",
                 "message": f"{decomposition_fallbacks} character occurrences do not yet have an evidence-backed component tree.",
+                "source_refs": [score_id]},
+                {"diagnostic_id": "diag:score-instance-generation-blocked", "severity": "ERROR",
+                "code": "CRS_SCORE_INSTANCE_BLOCKED_UNRESOLVED_STROKES",
+                "message": f"CRS score-instance generation is blocked: {unresolved_target_strokes} stroke records do not yet have both reviewed compound classification and calligraphic (non-font-derived) relative geometry.",
                 "source_refs": [score_id]}]
         }
     }
+
+
+def assert_score_instance_ready(plan: dict) -> None:
+    """Fail closed unless every stroke has reviewed type and calligraphic geometry."""
+    unresolved = []
+    for character in plan.get("characters", []):
+        for stroke in character.get("strokes", []):
+            classification = stroke.get("classification") or {}
+            geometry = stroke.get("geometry") or {}
+            ready = (
+                stroke.get("status") == "RESOLVED"
+                and classification.get("level") == "COMPOUND_TYPE"
+                and classification.get("status") == "REVIEWED"
+                and geometry.get("source_kind") in {
+                    "CALLIGRAPHIC_EXEMPLAR",
+                    "REVIEWED_RELATIVE_DESCRIPTION",
+                }
+                and all(key in geometry for key in ("start", "middle", "end"))
+            )
+            if not ready:
+                unresolved.append(stroke.get("stroke_id", "<unknown>"))
+    if unresolved:
+        raise ValueError(
+            f"CRS score-instance generation blocked: {len(unresolved)} unresolved "
+            f"stroke(s); first unresolved IDs: {', '.join(unresolved[:10])}"
+        )
