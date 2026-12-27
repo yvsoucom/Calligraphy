@@ -7385,3 +7385,41 @@ Update the reusable general CWSR composer to check exact character component str
 ### Clarification still required
 
 The phrase “schema parts” is ambiguous in the current repository: the JSON Schema `$defs.component` defines a record shape but no allowed glyph inventory, while the Layer-2 `components.json` taxonomy defines semantic concepts rather than concrete glyph parts. Before implementing the allowlist check, confirm whether the intended authority is a script-specific Layer-2 component glyph registry (such as the Kaishu component registry), or a different explicit inventory. Do not silently treat the 12 semantic taxonomy concepts as glyph parts.
+
+## 2026-12-28 — Script-specific Layer-2 component registries as schema allowlists
+
+**User decision:** Use the script-specific Layer-2 component registry (for example, the Kaishu component registry) as the authoritative allowlist for component identity, patch `cwsr-score-v1.2.1.schema.json`, and save this discussion.
+
+### Schema patch committed
+
+Updated `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json` on `research/three-layer-agi`.
+
+- For each supported script profile, `character.components[].component_id` and `character.components[].glyph` must match an exact ID/glyph pair from that profile's Layer-2 registry. The schema uses paired alternatives, not independent ID and glyph enums, so an allowed ID cannot be combined with a different allowed glyph.
+- Registry allowlists mirrored into the schema:
+  - Kaishu: `kaishu_component_registry` v1.1.0, 100 ID/glyph records.
+  - Xingshu: `xingshu_component_candidate_registry` v1.0.0, 73 records.
+  - Caoshu: `caoshu_component_candidate_registry` v1.0.0, 73 records.
+  - Lishu: `lishu_component_candidate_registry` v1.0.0, 72 records.
+  - Zhuanshu: `zhuanshu_component_candidate_registry` v1.0.0, 76 records.
+- For `script_profile: other`, character component arrays are prohibited because no corresponding script-specific registry is currently defined.
+- A verified `character_form_type: independent` occurrence is prohibited from carrying either `components` or `component_tree`. The rule applies only when `character_form_evidence.evidence_status` is `verified`; provisional fallback classification does not trigger it.
+- The registry records are candidate inventories. Membership establishes that the component identity is present in the selected script's registry; it does **not** prove that the component actually belongs to a particular character, nor does it verify segmentation, component position, stroke ownership, or stroke order. Those remain separate character-specific evidence requirements.
+- Registry glyph aliases/labels are not treated as glyphs unless the registry stores them as the actual glyph field.
+
+### Architectural implications
+
+1. The general composer selects the registry using `request.script_profile`; no poem-specific or Kaishu-hardcoded allowlist belongs in composer logic.
+2. Character-form classification must precede attaching decomposition. Verified 独体字 occurrences are stroke-only and cannot receive component parts or IDS component trees.
+3. For non-independent characters, each proposed component must resolve to an exact (registry component ID, glyph) pair for the selected script. Unknown or mismatched parts must not enter the score; their source assertions can remain in coverage/evidence reports with rejection reasons.
+4. Registry membership is an identity gate, not a decomposition generator. A listed component's presence in a registry must never cause the composer to invent a character decomposition.
+5. Li Bai 《静夜思》 remains a regression input to the general composer, not a special-case composer implementation.
+
+### Validation status and follow-up
+
+- The patched JSON document was fetched back from the branch and parsed as JSON. Its five script conditions and the verified-independent restriction were inspected.
+- Full Draft 2020-12 meta-validation and the repository test suite have not yet been run after this schema patch. Existing score fixtures may need correction if they contain component ID/glyph pairs not represented in their selected script registry, or components on verified independent characters.
+- The schema is intentionally explicit and therefore larger; the current serialized file is approximately 339 KB.
+- Next implementation step: update composer validation/ordering and the Li Bai integration test to consume the same script-specific registry, then run schema validation and the full test suite.
+
+**Schema commit:** `6c398a1d287cb3890cf51404f12efe181e6d48ba`  
+**Schema blob:** `550947cb2af7c1866fd84b0d961135769e57eb0a`
