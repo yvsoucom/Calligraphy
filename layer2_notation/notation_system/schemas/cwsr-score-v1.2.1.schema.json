@@ -695,6 +695,9 @@
         },
         "geometry": {
           "$ref": "#/$defs/relativeGeometry"
+        },
+        "component_tree": {
+          "$ref": "#/$defs/componentTree"
         }
       }
     },
@@ -1575,8 +1578,124 @@
         },
         "notes": {
           "type": "string"
+        },
+        "bounding_box": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "x",
+            "y",
+            "width",
+            "height",
+            "coordinate_space"
+          ],
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "y": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "coordinate_space": {
+              "const": "character_normalized"
+            }
+          }
+        },
+        "measurement_context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "glyph_exemplar_ref",
+            "script_profile",
+            "coordinate_origin",
+            "measurement_method"
+          ],
+          "properties": {
+            "glyph_exemplar_ref": {
+              "type": "string",
+              "minLength": 1
+            },
+            "script_profile": {
+              "enum": [
+                "kaishu",
+                "xingshu",
+                "caoshu",
+                "lishu",
+                "zhuanshu",
+                "other"
+              ]
+            },
+            "font_or_witness_ref": {
+              "type": "string"
+            },
+            "coordinate_origin": {
+              "const": "top_left"
+            },
+            "measurement_method": {
+              "enum": [
+                "manual_annotation",
+                "raster_measurement",
+                "vector_measurement",
+                "other_documented_method"
+              ]
+            },
+            "uncertainty": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "source_refs": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "provenance_refs": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "bounding_box"
+            ]
+          },
+          "then": {
+            "required": [
+              "measurement_context"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "measurement_context"
+            ]
+          },
+          "then": {
+            "required": [
+              "bounding_box"
+            ]
+          }
+        }
+      ]
     },
     "componentMembership": {
       "type": "object",
@@ -1661,6 +1780,127 @@
           "$ref": "#/$defs/stringArray"
         },
         "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "componentTreeNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "node_id",
+        "glyph",
+        "decomposition_status"
+      ],
+      "properties": {
+        "node_id": {
+          "$ref": "#/$defs/id"
+        },
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        },
+        "component_id": {
+          "$ref": "#/$defs/id"
+        },
+        "relation_operator": {
+          "enum": [
+            "⿰",
+            "⿱",
+            "⿲",
+            "⿳",
+            "⿴",
+            "⿵",
+            "⿶",
+            "⿷",
+            "⿸",
+            "⿹",
+            "⿺",
+            "⿻",
+            "⿼",
+            "⿽"
+          ]
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/componentTreeNode"
+          },
+          "minItems": 2,
+          "maxItems": 3
+        },
+        "operand_order": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "minItems": 2,
+          "maxItems": 3
+        },
+        "decomposition_status": {
+          "enum": [
+            "verified_exact_glyph",
+            "candidate",
+            "unresolved"
+          ]
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "componentTree": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notation",
+        "analysis_kind",
+        "glyph_form_ref",
+        "script_profile",
+        "root"
+      ],
+      "properties": {
+        "notation": {
+          "const": "unicode_ids"
+        },
+        "analysis_kind": {
+          "const": "external_graphic_structure"
+        },
+        "glyph_form_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "script_profile": {
+          "enum": [
+            "kaishu",
+            "xingshu",
+            "caoshu",
+            "lishu",
+            "zhuanshu",
+            "other"
+          ]
+        },
+        "source_profile": {
+          "type": "string"
+        },
+        "root": {
+          "$ref": "#/$defs/componentTreeNode"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "notes": {
           "type": "string"
         }
       }
