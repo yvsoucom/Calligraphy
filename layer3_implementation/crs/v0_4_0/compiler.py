@@ -126,6 +126,7 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                             "source_kind": glyph_geometry.get("source_kind", "FONT_DERIVED_CENTERLINE"),
                             "coordinate_frame": char_frame, "source_id": glyph_geometry.get("source_id"),
                             "source_locator": glyph_geometry.get("source_locator"),
+                            "source_blob_sha": glyph_geometry.get("source_blob_sha"),
                             "license": glyph_geometry.get("license"),
                             "not_brush_execution": bool(glyph_geometry.get("not_brush_execution", True)),
                             "grid_systems": glyph_geometry.get("grid_systems", ["JIUGONGGE", "MIZIGE"]),
