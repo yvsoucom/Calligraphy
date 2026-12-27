@@ -195,7 +195,7 @@ GF0013_STANDARD_RELATIVE_PATH = (
     Path("sources") / "calligraphy" / "foundations"
     / "gf0013_2009_independent_character_standard.json"
 )
-GF0013_SOURCE_REF = "gf0013_2009_independent_character_standard"
+GF0013_SOURCE_REF = "knowledge.standard.gf0013_2009.modern_common_independent_characters"
 
 
 def _load_gf0013_independent_characters(knowledge_root: Path) -> dict[str, Any]:
@@ -263,7 +263,7 @@ def _apply_character_form_classification(
                     and isinstance(item.get("component_id"), str)
                     and item.get("component_id")
                 ] if isinstance(components, list) else []
-                component_glyphs = {item.get("glyph") for item in verified_components}
+                component_ids = {item.get("component_id") for item in verified_components}
                 component_refs = sorted({
                     ref for item in verified_components
                     for ref in item.get("source_refs", []) if isinstance(ref, str)
@@ -298,7 +298,7 @@ def _apply_character_form_classification(
                         attrs.pop("character_component_structure", None)
                     counts["independent_verified_gf0013"] += 1
                     has_gf_provenance = True
-                elif len(component_glyphs) >= 2 and component_refs:
+                elif len(component_ids) >= 2 and component_refs:
                     character["character_form_type"] = "compound"
                     character["character_form_evidence"] = {
                         "evidence_status": "verified",
