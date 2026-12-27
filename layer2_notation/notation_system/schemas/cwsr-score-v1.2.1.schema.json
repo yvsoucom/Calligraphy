@@ -1855,6 +1855,9 @@
         },
         "notes": {
           "type": "string"
+        },
+        "geometry": {
+          "$ref": "#/$defs/relativeGeometry"
         }
       },
       "allOf": [
