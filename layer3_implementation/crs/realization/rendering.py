@@ -23,7 +23,7 @@ def render_svg(work):
         "height": f"{height:.3f}", "viewBox": f"0 0 {width:.3f} {height:.3f}",
         "role": "img", "aria-label": "Partial CRS-driven calligraphy simulation"})
     SubElement(root, "title").text = "CRS-driven calligraphy simulation"
-    SubElement(root, "desc").text = "Partial realization using source-linked median geometry only."
+    SubElement(root, "desc").text = "Partial simulation using source-linked median geometry only."
     SubElement(root, "rect", {"x": "0", "y": "0", "width": str(width), "height": str(height), "fill": "#f7f2e8"})
     SubElement(root, "text", {"x": str(width/2), "y": "36", "text-anchor": "middle", "font-size": "23",
         "font-family": "serif", "fill": "#28231d"}).text = str(work["context"].get("title", "CRS realization"))
