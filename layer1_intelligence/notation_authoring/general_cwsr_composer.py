@@ -25,8 +25,10 @@ from jsonschema import Draft202012Validator
 
 try:
     from layer1_intelligence.notation_authoring.component_decomposition import apply_reviewed_component_trees
+    from layer1_intelligence.notation_authoring.cns11643_provider import CNS11643Provider, apply_cns11643_component_trees
 except ImportError:
     from component_decomposition import apply_reviewed_component_trees
+    from cns11643_provider import CNS11643Provider, apply_cns11643_component_trees
 
 try:
     from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
@@ -126,6 +128,8 @@ class AuthoringRequest:
     component_trees: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Recursively use reviewed exact-scope component records unless disabled.
     auto_decompose_components: bool = True
+    # CNS11643 is consulted from the local cache by default; live lookup is opt-in.
+    use_cns11643: bool = True
     # Records whether optional request values were explicit, inferred, or defaulted.
     request_normalization: dict[str, str] = field(default_factory=dict)
 
@@ -1239,6 +1243,7 @@ def compose_score(
     research_read_limit: int = 5,
     taxonomy_mapping_agent: Any = None,
     external_character_evidence: list[dict[str, Any]] | None = None,
+    cns11643_online: bool = False,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
     _validate_request(request)
@@ -1347,6 +1352,13 @@ def compose_score(
         score, reviewed_evidence["component_records"],
         script_profile=request.script_profile, character_form=target_character_form,
         enabled=request.auto_decompose_components,
+    )
+    # Exact reviewed local records remain higher-specificity overrides. CNS11643
+    # fills remaining occurrences with standard-glyph IDS candidates only.
+    cns_provider = CNS11643Provider(online=cns11643_online)
+    component_tree_coverage["cns11643"] = apply_cns11643_component_trees(
+        score, script_profile=request.script_profile, provider=cns_provider,
+        enabled=request.auto_decompose_components and request.use_cns11643,
     )
     _apply_spatial_annotations(score, request)
     if request.rhythm is None:
@@ -1912,6 +1924,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True, help="Output score JSON")
     parser.add_argument("--coverage-report", type=Path, help="Optional knowledge coverage JSON")
     parser.add_argument("--approved-only", action="store_true", help="Reject PROPOSED taxonomy concepts")
+    parser.add_argument("--cns11643-online", action="store_true",
+                        help="Query the official CNS11643 Unicode lookup online; otherwise use the local cache only")
     parser.add_argument("--web-search", action="store_true",
                         help="Execute targeted public-web discovery for local knowledge gaps (requires BRAVE_SEARCH_API_KEY)")
     parser.add_argument("--web-read-limit", type=int, default=5,
@@ -1926,6 +1940,7 @@ def main(argv: list[str] | None = None) -> int:
         "research_agent": research_agent,
         "use_web_research": use_agent_web,
         "research_read_limit": max(1, min(args.web_read_limit, 20)),
+        "cns11643_online": args.cns11643_online,
     }
     if args.request.suffix.lower() == ".txt":
         score, coverage = compose(
