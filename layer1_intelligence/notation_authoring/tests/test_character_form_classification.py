@@ -40,8 +40,11 @@ class GF0013ListTests(unittest.TestCase):
         schema_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         properties = schema["$defs"]["character"]["properties"]
+        required = schema["$defs"]["character"]["required"]
         self.assertIn("character_form_type", properties)
         self.assertIn("character_form_evidence", properties)
+        self.assertIn("character_form_type", required)
+        self.assertIn("character_form_evidence", required)
         enum = properties["character_form_type"]["enum"]
         self.assertEqual(["independent", "compound"], enum)
 
