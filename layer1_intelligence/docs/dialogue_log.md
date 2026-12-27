@@ -4683,3 +4683,47 @@ Decision:
 - The prior approval record remains at `layer1_intelligence/docs/crs_hierarchical_layout_implementation_approval_2026-12-27.md`.
 
 Status: GitHub-hosted execution is feasible. Implementation should proceed as small, reviewable commits with GitHub Actions validation after each coherent stage. No implementation code was changed in this discussion-saving step.
+
+
+## 2026-12-27 — Approved CRS hierarchical layout implementation
+
+**Record type:** Approved Layer-3 implementation; GitHub Actions validation pending at commit time  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Implementation base:** `5996ed6755add5cb505550cc8271274cd836975d`
+
+The user explicitly approved implementation of the audited hierarchical page/line/character layout proposal and asked that this discussion be saved. Implementation is confined to this research branch. No merge or change to `master` is authorized.
+
+### Implemented design
+
+- Added `crs/realization/layout.py` as a deterministic output-layout engine.
+- A4 portrait at 96 DPI is selected as a Layer-3 output default only. Landscape, square and custom page dimensions are supported. Source page format remains unspecified unless authored; no output choice is written into Layer 2 or the CRS fixture.
+- Normalized margins default to 0.08 per side. Page layout calculates line/column centers using writing mode and order; line layout calculates character anchors using character direction and line length.
+- Character frames carry output-pixel bounds, relative scale, normalized offset, origin and overflow status. Small/overflowing cells are reported, not silently clipped.
+- Layout frames are attached to the realized work/page/line/character hierarchy and consumed by the SVG renderer instead of fixed 1120-square canvas and loop-index offsets.
+- Source median points remain in their original character-local simulation frame; rendering applies the derived cell transform. No source geometry is invented or mutated.
+- Added affine point-transform and composition helpers with an explicit character → line → page → output convention.
+- Optional Jiugongge 3×3 and 9×9 advisory guides are supported as character-local metadata; visible guide rendering is opt-in and does not alter stroke paths.
+- Execution report records output page selection, layout warnings and coordinate convention.
+- Corrected PNG option handling so the public `render_png` argument is honored while retaining the `render_png_output` alias.
+- Updated GitHub Actions to compile the authoritative CWSR source in memory and validate the committed fixture without rewriting either. The workflow runs compiler tests, simulator tests, the full test suite, and renders artifacts. Only rendered artifacts may be committed by the workflow.
+
+### Files changed in the implementation commit
+
+- `.github/workflows/crs-compile.yml`
+- `layer3_implementation/crs/realization/layout.py` (new)
+- `layer3_implementation/crs/realization/work.py`
+- `layer3_implementation/crs/realization/geometry.py`
+- `layer3_implementation/crs/realization/rendering.py`
+- `layer3_implementation/crs/realization/simulator.py`
+- `layer3_implementation/crs/realization/report.py`
+- `layer3_implementation/crs/realization/README.md`
+- `layer3_implementation/README.md`
+- `tests/test_crs_simulation.py`
+- `layer1_intelligence/docs/dialogue_log.md`
+
+The calligraphy CRS schema and authoritative Layer-2 score were not changed: the output page profile is a runtime Layer-3 rendering configuration, not source notation or CRS input data. The existing CRS fixture is also intentionally unchanged.
+
+### Validation to complete
+
+GitHub Actions is expected to run schema validation, CWSR compilation in memory, CRS compiler tests, CRS simulation tests, the full repository suite and SVG/PNG rendering. Record the exact run ID, test counts, artifact hashes, and branch comparison after observing the run. Do not mark this implementation as passing until the run is completed successfully.

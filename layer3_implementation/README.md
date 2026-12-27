@@ -84,3 +84,10 @@ layer3_implementation/crs/realization/calligraphy_simulator.py is the first CRS-
 - The first Li Bai 《静夜思》 run covers 42 of 153 strokes across 3 of 20 characters. The other 111 strokes remain unresolved because this source score supplies no median geometry for them.
 - The workflow writes SVG, PNG and a machine-readable execution/provenance report under artifacts/calligraphy/libai_jingyesi/.
 - This is a partial digital realization of the supplied source geometry, not a reconstruction of Li Bai's handwriting or a historical calligrapher's performance.
+
+
+## CRS hierarchical page layout
+
+The CRS computer-realization adapter derives output page, line and character frames in Layer 3. A4 portrait at 96 DPI is the default export canvas only; it does not imply that the source score or historical witness used A4 paper. The simulator accepts an `output_page` profile for landscape, square or custom output dimensions. Layout uses normalized margins, direction-aware line/character ordering and pitch-derived character cells. Overflow is reported in the run report.
+
+Jiugongge 3×3 and optional 9×9 grids are character-local advisory guides. They are not stroke geometry. Source median points remain in their source-local coordinate frame and are only transformed for rendering; no missing trajectory is synthesized. The committed CRS fixture and Layer-2 CWSR source are not rewritten by the validation workflow.
