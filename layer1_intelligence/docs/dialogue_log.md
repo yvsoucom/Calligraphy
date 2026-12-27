@@ -5875,3 +5875,13 @@ The intended refinements from `9b910d6` have been restored:
 A new focused unittest module exercises frame/transform invariants, typed relation semantics, optional semantic binding and default non-inheritance, alternative decision/dependency invariants, provenance pinning/reference checks, plan-model invariants, and JSON Schema Draft 2020-12 validity plus representative valid/invalid v0.4.0 instances. It also asserts parity between Python relation/operand enums and the JSON Schema enums.
 
 The repository's existing CI test workflow runs the new module as part of the complete `tests` unittest suite. Existing v0.3.0 CI behavior is not treated as evidence of v0.4.0 compatibility. Phase B closure remains contingent on the focused test result. Phase C/D/E/F remain unauthorized and untouched.
+
+
+### Phase B focused verification result
+
+The focused test and regression-correction commit `ebe0bd71107eeb3542766a35c6c3f988831f63a9` triggered GitHub Actions run `52101173509` (“Calligraphy test suite”). The run completed successfully:
+- CWSR v1.2.1 schema and semantic conformance tests: success.
+- Complete `tests` unittest discovery: **264 tests passed, 2 skipped**.
+- The new `tests/test_crs_planning_contract.py` tests were discovered and passed, covering coordinate frames/transforms, typed relations, semantic binding and non-inheritance defaults, alternative lifecycle/dependencies, provenance, plan models, and v0.4.0 JSON Schema validation/parity.
+
+The focused Phase B verification gate is satisfied. Phase B contract primitives/schema and their focused tests are complete for the approved scope. This closure does not imply Phase E cross-object/consumer integration, nor does it authorize Phase C, D, E or F. The source-geometry pathway and historical evidence/report remain unchanged; the Li Bai source score and fixture remain untouched.
