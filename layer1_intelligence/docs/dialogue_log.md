@@ -7049,3 +7049,41 @@ The user explicitly changed the output decision: regenerate from `layer1_intelli
 - Updated `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json` to remove `undetermined` from the `character_form_type` enum and clarify that evidence/review status is separate.
 - This record documents the authority and schema contract. It does not claim that the composer has already been integrated with a complete machine-readable transcription of all 256 entries, nor that tests or Li Bai regeneration have run. Those remain validation/integration work.
 - Work remains on `research/three-layer-agi`; `master` is untouched.
+
+## 2026-12-28 — Complete GF 0013 list and composer character-form integration
+
+### User request
+The user instructed completion of the two remaining tasks: integrate GF 0013—2009 into `general_cwsr_composer.py` so every character occurrence receives a binary structural class and separate evidence status; transcribe and validate all 256 official list entries; and save this discussion.
+
+### Complete list transcription
+- Expanded `gf0013_2009_independent_character_standard.json` from four sample entries to a full character array and pinyin-initial grouping.
+- Recorded all 22 pinyin groups with their Appendix A declared counts; total count is 256.
+- Machine validation checks: exactly 256 single-code-point entries, 256 unique glyphs, no duplicates, each pinyin group matches its declared count, and grouped entries exactly match the flat list.
+- Source scope: GF 0013—2009 section 6 and Appendix A. The official PDF text extraction contains OCR inconsistencies; the transcription was normalized by cross-checking section 6, Appendix A, and group counts. The official PDF remains controlling for any glyph-level dispute.
+- Official PDF: https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf
+
+### Composer integration
+- Added a strict loader that rejects missing, incomplete, duplicate, malformed, or internally inconsistent list data.
+- Every character occurrence receives required `character_form_type` = `independent` or `compound`, plus a separate `character_form_evidence` object.
+- Exact positive membership in GF 0013—2009 for `zh-Hans` / `zh-CN` receives verified independent status.
+- A compound classification is verified only when at least two distinct components have reviewed exact-glyph status and source references.
+- All other cases receive the required binary fallback `independent` with `evidence_status=provisional` and `review_required=true`. The rationale explicitly says absence from GF 0013 is not evidence of compound structure.
+- Unreviewed IDS/CNS candidates are removed from the character's component structure whenever the occurrence is independently classified or remains provisional. Independent-character analysis therefore does not retain semantic/pictorial component trees.
+- GF standard provenance is attached when positive membership is used.
+- Extended the CWSR v1.2.1 character schema to require both binary class and separate evidence object.
+
+### Tests added
+- Added `tests/test_character_form_classification.py` for full-list count/uniqueness and group consistency, malformed-list rejection, verified GF examples 月、上、头、乡, provisional handling of absent characters, exact reviewed compound evidence, and no automatic transfer of GF membership to traditional-language scope.
+- Tests have been authored but have not yet been executed in this repository session. CI execution is required before calling the integration validated.
+
+### Files changed
+- `layer1_intelligence/knowledge/sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json`
+- `layer1_intelligence/notation_authoring/general_cwsr_composer.py`
+- `layer1_intelligence/notation_authoring/tests/test_character_form_classification.py` (new)
+- `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json`
+- `layer1_intelligence/knowledge/sources/calligraphy/README.md`
+- `layer1_intelligence/docs/dialogue_log.md`
+
+### Validation boundary
+The list's counts, uniqueness and grouped-index consistency were checked in the authoring script before writing. Python tests, complete composer execution, score regeneration, JSON Schema validation against a newly generated score, and semantic validation have not yet run. Do not claim these runtime checks passed until CI or a repository checkout runs them. Work remains scoped to `research/three-layer-agi`; `master` is untouched.
+
