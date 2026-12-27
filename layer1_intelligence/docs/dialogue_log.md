@@ -6681,3 +6681,18 @@ Detailed report:
 ### Next research steps
 
 Continue with direct, exact-glyph decomposition evidence for 疑、霜、望 under a single selected component standard; use the 514-component table only after component identity is established. For compound strokes, seek primary demonstrations or annotated writing samples that show contact continuity, lift, and recontact. Preserve unresolved cases until those facts are directly supported.
+
+
+### Additional exact-glyph result: 霜
+
+A targeted search found direct official dictionary evidence for the 霜 component tree:
+
+- GF 3001—1997 (official State Language Commission standard, 5/5 for its stated scope) defines stroke as the minimum continuous stroke unit and explicitly lists 相 as a compound component in characters including 霜. URL: https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112165337190.pdf
+- Taiwan Ministry of Education's Dictionary of Chinese Character Variants entry A04487 (5/5 for exact standard-form orthographic description) says 霜 has upper 雨 and lower 相, and further describes 相 as left 木 and right 目. URL: https://dict.variants.moe.edu.tw/dictView.jsp?ID=49483&powerMode=2
+- GF 0014—2009 already registered in the corpus explicitly identifies 相 = 木 + 目.
+
+**Supported tree:** 霜 → 雨 + 相 → 雨 + (木 + 目). This is a meaningful exact-glyph structural finding. The dictionary's Taiwanese standard-form scope is recorded, while the shared graph 霜 is the same character in the Li Bai simplified text.
+
+**Not yet promoted to stroke membership:** the exact whole-character stroke sequence and complete global-to-local stroke partition still need direct verification against GF 0023—2020. No component stroke IDs were assigned and no candidate regeneration was performed.
+
+GF 3001—1997 and GF 0014—2009 are different standards and must remain separately scoped; do not merge their component inventories as if interchangeable. The updated Layer-1 corpus records the two new sources and a tree-only research finding with no stroke-assignment promotion effect.
