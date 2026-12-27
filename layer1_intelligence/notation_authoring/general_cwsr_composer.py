@@ -135,11 +135,31 @@ def _load_reviewed_calligraphy_evidence(knowledge_root: Path) -> dict[str, Any]:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as exc:
         raise ValueError(f"Cannot read reviewed calligraphy evidence corpus: {path}") from exc
-    for key in ("sources", "component_records", "compound_stroke_records"):
+    for key in ("component_records", "compound_stroke_records"):
         if not isinstance(data.get(key, []), list):
             raise ValueError(f"Reviewed calligraphy evidence field {key!r} must be a list")
+    sources = data.get("sources", data.get("source_assessments", []))
+    if not isinstance(sources, list):
+        raise ValueError("Reviewed calligraphy evidence source_assessments must be a list")
+    required_dimensions = {
+        "institutional_authority", "claim_specificity", "method_transparency",
+        "editorial_review", "independence_and_stability",
+    }
+    for source in sources:
+        assessment = source.get("reliability_assessment", {}) if isinstance(source, dict) else {}
+        dimensions = assessment.get("dimension_scores", {}) if isinstance(assessment, dict) else {}
+        if (not isinstance(source, dict) or not source.get("source_id")
+                or not isinstance(source.get("url"), str)
+                or not source["url"].startswith(("https://", "http://"))
+                or assessment.get("assessment_status") != "reviewed_source_suitability"
+                or assessment.get("promotion_effect") != "none"
+                or set(dimensions) != required_dimensions
+                or any(not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= 5
+                       for value in dimensions.values())
+                or not assessment.get("rationale") or not assessment.get("reviewer")):
+            raise ValueError("Each reviewed evidence source requires a URL and complete, non-promoting source reliability assessment")
     return {
-        "sources": data.get("sources", data.get("source_assessments", [])),
+        "sources": sources,
         "component_records": data.get("component_records", []),
         "compound_stroke_records": data.get("compound_stroke_records", []),
         "source_available": True,
