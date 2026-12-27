@@ -800,8 +800,7 @@ def _annotate_compound_stroke_structures(score: dict[str, Any]) -> dict[str, int
                             "status": "CONSTITUENT_SEQUENCE_AUTHORED",
                             "constituent_stroke_ids": list(components),
                             "sequence_order": "explicit_order",
-                            "review_required": concept.get("status") != "VALIDATED"
-                                or concept.get("review_required") is True,
+                            "review_required": True,
                             "authoring_origin": authoring.get("origin", "unspecified"),
                             "source_refs": stroke.get("information", {}).get("source_refs", []),
                         }
@@ -877,7 +876,10 @@ def _annotate_stroke_component_membership(score: dict[str, Any]) -> dict[str, in
                         supplied_membership.get("component_sequence_index")
                         if isinstance(supplied_membership, dict) else None
                     ) or (derived[1] if derived else None)
-                    if isinstance(component_id, str) and component_id in known_component_ids and isinstance(component_index, int) and not isinstance(component_index, bool) and component_index >= 1:
+                    if (not candidate_components and isinstance(component_id, str)
+                            and component_id in known_component_ids
+                            and isinstance(component_index, int)
+                            and not isinstance(component_index, bool) and component_index >= 1):
                         assigned += 1
                         membership = {
                             "status": "ASSIGNED",
