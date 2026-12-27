@@ -140,16 +140,6 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                     # A source label or font-derived landmark is not a solved CRS
                     # realization. Require reviewed compound type and non-font
                     # calligraphic geometry before a stroke is score-instance-ready.
-                    if not (
-                        classification.get("level") == "COMPOUND_TYPE"
-                        and classification.get("status") == "REVIEWED"
-                        and geometry is not None
-                        and geometry.get("source_kind") in {
-                            "CALLIGRAPHIC_EXEMPLAR",
-                            "REVIEWED_RELATIVE_DESCRIPTION",
-                        }
-                    ):
-                        unresolved_target_strokes += 1
                     membership = stroke.get("component_membership") or {}
                     membership_ready = (
                         membership.get("status") == "ASSIGNED"
@@ -158,7 +148,16 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                         and isinstance(membership.get("component_sequence_index"), int)
                         and isinstance(membership.get("character_sequence_index"), int)
                     )
-                    if not membership_ready:
+                    if not (
+                        classification.get("level") == "COMPOUND_TYPE"
+                        and classification.get("status") == "REVIEWED"
+                        and geometry is not None
+                        and geometry.get("source_kind") in {
+                            "CALLIGRAPHIC_EXEMPLAR",
+                            "REVIEWED_RELATIVE_DESCRIPTION",
+                        }
+                        and membership_ready
+                    ):
                         unresolved_target_strokes += 1
                     stroke_record = {"stroke_id": stroke_id, "source_event_ref": stroke_id,
                         "status": stroke_status, "provenance_ref": stroke_provenance,
