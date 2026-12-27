@@ -6436,3 +6436,18 @@ The previous full test run (GitHub Actions 52144626038) failed in three composer
 
 ### Preservation
 Only `research/three-layer-agi` is in scope. Do not modify `master`, the authoritative Li Bai source score, or the simulator. Keep new files under the required MIT license header; no new files are introduced by this patch.
+
+
+### Implementation follow-up
+- The schema patch also exposes parent/child component references and provenance on typed component records.
+- The composer now emits recursive pictorial decomposition candidates through the typed `character.components` array as well as retaining the evidence/limitations record. These components remain `candidate` and `review_required`; they are not promoted to verified Kaishu structure.
+- Stroke records now carry character-level sequence and an explicit component-membership object. Assignments are accepted only when the supplied component ID exists in the authored component tree. Otherwise membership is `UNRESOLVED`. A candidate component tree forces review-required membership even when an ID is supplied.
+- The composer coverage report includes component-tree, compound-stroke, and component-membership coverage.
+- The CRS compiler carries membership and both sequence scopes into its plan. Its readiness gate now requires a known component ID, component-local sequence index, character sequence index, and reviewed membership (`review_required=false`), in addition to reviewed compound classification and non-font calligraphic geometry.
+- Added a focused composer regression test for assigned versus unresolved membership and separate sequence scopes.
+
+### Regeneration decision
+The Li Bai CRS score instance was **not** regenerated. The existing Li Bai evidence still lacks reviewed component assignments, reviewed compound-stroke classifications, and target calligraphic realization geometry for the required strokes. The fail-closed gate therefore remains active; producing a nominal instance would violate the user's stop condition. The authoritative Layer-2 Li Bai source score remains unchanged.
+
+### Validation status
+The preceding CI run `52144626038` failed on the two integration issues recorded above (schema rejection of `compound_stroke_structure` and unsupported `sourced_candidate` provenance enum), plus tests exercising those paths. The schema/composer corrections and a focused membership test have since been committed. No successful CI result for the latest patch head has yet been observed; do not treat validation as passed until a fresh workflow completes successfully.
