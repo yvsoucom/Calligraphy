@@ -28,6 +28,7 @@ def sequences():
         glyph: [{
             "stroke_type_concept_id": "WORK.stroke.horizontal",
             "rhythm": {}, "performance": {},
+            "source_refs": ["https://example.org/component-sequence"],
         }]
         for glyph in ("A", "B")
     }
