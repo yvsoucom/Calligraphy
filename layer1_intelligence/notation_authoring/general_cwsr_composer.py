@@ -117,6 +117,8 @@ class AuthoringRequest:
     stroke_plans: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Claim-level reviewed external evidence for provisional instance composition.
     external_character_evidence: list[dict[str, Any]] = field(default_factory=list)
+    # Explicit IDS trees keyed by character_id (preferred) or glyph; never inferred from candidates.
+    component_trees: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Records whether optional request values were explicit, inferred, or defaulted.
     request_normalization: dict[str, str] = field(default_factory=dict)
 
@@ -581,6 +583,11 @@ def _validate_request(request: AuthoringRequest) -> None:
         raise ValueError("performance must be an authored CWSR performance object")
     if not isinstance(request.composition, dict):
         raise ValueError("composition must be an object containing optional layout/spatial annotations")
+    if not isinstance(request.component_trees, dict):
+        raise ValueError("component_trees must map character occurrences or glyphs to explicit IDS trees")
+    for key, tree in request.component_trees.items():
+        if not isinstance(key, str) or not key or not isinstance(tree, dict):
+            raise ValueError("component_trees entries require non-empty string keys and object values")
 
 
 def apply_human_stroke_plan(
@@ -790,6 +797,60 @@ def _attach_character_component_candidates(
         "candidate_glyphs": sorted(glyphs),
         "source_record_count": len(records),
         "review_required": True,
+    }
+
+
+def _apply_explicit_component_trees(
+    score: dict[str, Any], request: AuthoringRequest
+) -> dict[str, Any]:
+    """Attach only caller-supplied, provenance-bearing IDS trees to exact occurrences.
+
+    Character-occurrence keys take precedence over glyph keys. Node IDs are
+    namespaced per occurrence so a reusable glyph template cannot create
+    score-local duplicate IDs. No candidate decomposition is promoted here.
+    """
+    if not request.component_trees:
+        return {"provided_templates": 0, "attached_occurrences": 0, "unmatched_keys": []}
+    attached = 0
+    matched_keys: set[str] = set()
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                character_id = character.get("character_id")
+                glyph = character.get("glyph")
+                key = character_id if character_id in request.component_trees else glyph
+                if key not in request.component_trees:
+                    continue
+                tree = deepcopy(request.component_trees[key])
+                if tree.get("script_profile") != request.script_profile:
+                    raise ValueError(
+                        f"component tree for {key!r} has script_profile {tree.get('script_profile')!r}; "
+                        f"expected {request.script_profile!r}"
+                    )
+                root = tree.get("root")
+                if not isinstance(root, dict) or root.get("glyph") != glyph:
+                    raise ValueError(
+                        f"component tree for {key!r} must have root.glyph equal to occurrence glyph {glyph!r}"
+                    )
+                def namespace_node(node: dict[str, Any], parent_path: str = "root") -> None:
+                    old_id = node.get("node_id")
+                    if not isinstance(old_id, str) or not old_id:
+                        raise ValueError(f"component tree for {key!r} has a node without node_id")
+                    node["node_id"] = f"{character_id}:component-tree:{parent_path}:{old_id}"
+                    for index, child in enumerate(node.get("children", []), start=1):
+                        if not isinstance(child, dict):
+                            raise ValueError(f"component tree for {key!r} contains a non-object child")
+                        namespace_node(child, f"{parent_path}.{index}")
+                namespace_node(root)
+                character["component_tree"] = tree
+                matched_keys.add(key)
+                attached += 1
+    return {
+        "provided_templates": len(request.component_trees),
+        "attached_occurrences": attached,
+        "unmatched_keys": sorted(set(request.component_trees) - matched_keys),
+        "id_policy": "node IDs are deterministically namespaced by character occurrence",
+        "inference_policy": "explicit request input only; no tree is inferred from pictorial candidates or stroke data",
     }
 
 
@@ -1272,6 +1333,7 @@ def compose_score(
         script_profile=request.script_profile,
         character_form=target_character_form,
     )
+    component_tree_coverage = _apply_explicit_component_trees(score, request)
     _apply_spatial_annotations(score, request)
     if request.rhythm is None:
         _materialize_default_rhythm_events(score)
@@ -1295,6 +1357,7 @@ def compose_score(
     coverage = retrieve_knowledge(request, knowledge_root)
     coverage["character_component_structure"] = component_structure_coverage
     coverage["reviewed_component_evidence"] = reviewed_component_coverage
+    coverage["component_trees"] = component_tree_coverage
     coverage["compound_stroke_structure"] = compound_structure_coverage
     coverage["reviewed_compound_stroke_evidence"] = reviewed_compound_coverage
     coverage["component_membership"] = component_membership_coverage
