@@ -1,0 +1,148 @@
+"""Regression tests for the trusted Layer-1 data importer."""
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
+from __future__ import annotations
+
+import copy
+import tempfile
+import unittest
+from pathlib import Path
+
+from layer1_intelligence.knowledge.knowledge_store import open_knowledge_database
+from layer1_intelligence.knowledge.trusted_data_import import import_trusted_package
+
+
+def sample_package():
+    return {
+        "schema_version": "1.0.0",
+        "batch_id": "fixture-trusted-batch-001",
+        "imported_by": "test-curator",
+        "sources": [{
+            "source_id": "trusted-standard-example",
+            "title": "Example Official Character Standard",
+            "url": "https://example.org/standard",
+            "publisher": "Example Standards Body",
+            "source_type": "official_standard",
+            "license": "review-required",
+            "rights_status": "unknown",
+            "trust_assessment": {
+                "status": "trusted",
+                "basis": "Published by the responsible standards institution.",
+                "assessed_by": "test-reviewer",
+                "assessed_at": "2026-12-28T00:00:00Z",
+                "scope": {"jurisdiction": "example", "script": "standardized Han"},
+            },
+        }],
+        "documents": [{
+            "document_key": "standard-page-12",
+            "source_id": "trusted-standard-example",
+            "url": "https://example.org/standard/page/12",
+            "title": "Standard, page 12",
+            "retrieved_at": "2026-12-28T00:00:00Z",
+            "content_sha256": "a" * 64,
+            "excerpt": "A short source excerpt.",
+            "locator": "p. 12, section 3",
+            "metadata": {"edition": "2024"},
+        }],
+        "claims": [{
+            "record_id": "claim-character-x",
+            "subject_type": "character",
+            "subject_id": "明",
+            "predicate": "WORK:standard_form",
+            "claim_text": "Example claim retained for review.",
+            "evidence": [{
+                "document_key": "standard-page-12",
+                "relation": "supports",
+                "evidence_text": "The source explicitly lists the form.",
+                "locator": "p. 12, table 2, row 4",
+            }],
+        }],
+    }
+
+
+class TrustedDataImportTests(unittest.TestCase):
+    def test_import_preserves_source_and_evidence_but_claim_stays_unreviewed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            result = import_trusted_package(sample_package(), database_path=db_path)
+            self.assertEqual(result["status"], "imported")
+            self.assertEqual(result["claim_status"], "unreviewed")
+            self.assertFalse(result["layer2_promotion"])
+            self.assertEqual(result["counts"]["claim_evidence"], 1)
+
+            db = open_knowledge_database(db_path)
+            try:
+                source = db.execute("SELECT * FROM sources WHERE source_id=?",
+                                    ("trusted-standard-example",)).fetchone()
+                assessment = db.execute("SELECT * FROM source_assessments WHERE source_id=?",
+                                        ("trusted-standard-example",)).fetchone()
+                claim = db.execute("SELECT * FROM claims").fetchone()
+                evidence = db.execute("SELECT * FROM claim_evidence").fetchone()
+                self.assertEqual(source["url"], "https://example.org/standard")
+                self.assertEqual(assessment["trust_status"], "trusted")
+                self.assertEqual(assessment["assessed_by"], "test-reviewer")
+                self.assertEqual(claim["status"], "unreviewed")
+                self.assertEqual(claim["subject_id"], "明")
+                self.assertEqual(evidence["locator"], "p. 12, table 2, row 4")
+                self.assertIsNotNone(evidence["document_id"])
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM trusted_import_batches").fetchone()[0], 1)
+            finally:
+                db.close()
+
+    def test_identical_package_is_idempotent(self):
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            package = sample_package()
+            first = import_trusted_package(package, database_path=db_path)
+            second = import_trusted_package(package, database_path=db_path)
+            self.assertEqual(first["status"], "imported")
+            self.assertEqual(second["status"], "already_imported")
+            db = open_knowledge_database(db_path)
+            try:
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM claims").fetchone()[0], 1)
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM claim_evidence").fetchone()[0], 1)
+            finally:
+                db.close()
+
+    def test_rejects_source_without_explicit_trusted_assessment(self):
+        package = sample_package()
+        package["sources"][0]["trust_assessment"]["status"] = "provisional"
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError, "status='trusted'"):
+                import_trusted_package(package, database_path=Path(temp) / "db.sqlite3")
+
+    def test_rejects_claim_without_evidence(self):
+        package = sample_package()
+        package["claims"][0]["evidence"] = []
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError, "at least one evidence"):
+                import_trusted_package(package, database_path=Path(temp) / "db.sqlite3")
+
+    def test_failed_import_rolls_back_all_rows(self):
+        package = sample_package()
+        package["claims"][0]["evidence"][0]["document_key"] = "missing-doc"
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            with self.assertRaisesRegex(ValueError, "unknown document_key"):
+                import_trusted_package(package, database_path=db_path)
+            db = open_knowledge_database(db_path)
+            try:
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM sources").fetchone()[0], 0)
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM source_assessments").fetchone()[0], 0)
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM claims").fetchone()[0], 0)
+            finally:
+                db.close()
+
+    def test_batch_id_collision_with_different_payload_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            import_trusted_package(sample_package(), database_path=db_path)
+            changed = copy.deepcopy(sample_package())
+            changed["claims"][0]["claim_text"] = "Different claim text."
+            with self.assertRaisesRegex(ValueError, "batch_id already exists"):
+                import_trusted_package(changed, database_path=db_path)
+
+
+if __name__ == "__main__":
+    unittest.main()
