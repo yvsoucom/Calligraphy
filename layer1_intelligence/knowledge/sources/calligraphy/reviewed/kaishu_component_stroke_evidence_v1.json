@@ -387,6 +387,35 @@
         "reviewer": "Layer-1 web evidence audit, 2026-12-28",
         "promotion_effect": "none"
       }
+    },
+    {
+      "source_id": "unicode_16_ideographic_description_sequences",
+      "title": "The Unicode Standard, Version 16.0.0, Chapter 18.2 — Ideographic Description Characters and Sequences",
+      "publisher": "Unicode Consortium",
+      "source_type": "international_character_encoding_standard",
+      "url": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-18/",
+      "canonical_url": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-18/",
+      "publication_date": "2024",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Formal definitions of IDC operators and IDS grammar for relative graphic component positions",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "The Unicode Consortium core specification defines the IDS grammar and explains that IDC operators encode relative graphic positions of operands, with examples for left-right, above-below, three-part, enclosure and overlay relationships. It is authoritative for IDS syntax and intended scope. It does not define quantitative component proportions, bounding boxes, or calligraphic placement measurements; those require a separate project-level geometry model.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
     }
   ],
   "component_records": [
@@ -851,6 +880,30 @@
       "locator": "CNS11643 word record U+671B, IDS and 筆順序 fields; Taiwan MOE variant dictionary A01848 for historical distinction",
       "scope": "望 U+671B; CNS11643 standard glyph profile; alternate IDS encodings include P4-03; 11-stroke sequence; component interpretation pending",
       "promotion_effect": "source_scoped_ids_only_no_stroke_membership"
+    },
+    {
+      "finding_id": "di-cns11643-exact-component-tree-and-stroke-order",
+      "status": "reviewed_exact_cns11643_glyph_tree",
+      "source_refs": [
+        "cns11643_exact_glyph_records"
+      ],
+      "finding": "The official CNS11643 record for 地 (U+5730; CNS 1-4762) gives IDS ⿰土也, identifies the component sequence 土、也, and lists six strokes with sequence 一丨一㇕丨㇕. This supports a source-scoped component tree with 土 as the left operand and 也 as the right operand. It does not provide quantitative component widths/heights or normalized positions, and it does not establish a stroke-to-component partition. Any such partition must be verified independently against the exact target glyph and component-local sequences.",
+      "locator": "CNS11643 word record 地, U+5730, CNS 1-4762, fields 字形資訊 / IDS / 部件 / 筆順序",
+      "scope": "地 U+5730; CNS11643 standard glyph profile; IDS ⿰土也; six-stroke sequence; quantitative geometry and stroke partition pending",
+      "promotion_effect": "tree_and_topological_relation_only_no_geometry_or_stroke_membership"
+    },
+    {
+      "finding_id": "ids-topology-versus-component-geometry-policy",
+      "status": "reviewed_layer2_representation_policy",
+      "source_refs": [
+        "unicode_16_ideographic_description_sequences",
+        "cns11643_exact_glyph_records",
+        "cns11643_component_decomposition_method"
+      ],
+      "finding": "IDC/IDS operators encode topological or qualitative relative graphic placement (for example left-to-right ⿰, above-to-below ⿱, three-part ⿲/⿳, enclosure ⿴–⿽, and overlay ⿻). They do not encode quantitative proportions, offsets, gaps, bounding boxes, or calligraphic execution. Therefore Layer 2 should represent component arrangement in two linked but distinct levels: (1) a recursive IDS-like structural tree whose operators preserve operand order and enclosure/overlap relations; and (2) an optional measured layout profile tied to an exact glyph form, script, source/font or exemplar, with normalized component bounding boxes and explicit uncertainty. A proposed normalized coordinate convention is x/y in [0,1] over the character cell, origin at top-left, plus width/height, anchor/center, and relation-specific constraints. For calligraphy, these measurements should be tied to the actual exemplar or approved standard glyph, not assumed universal across fonts or styles. Do not infer stroke ownership from either level.",
+      "locator": "Unicode 16.0.0 Chapter 18.2, IDS grammar and IDC relative-position definitions; CNS11643 部件拆解說明; CNS11643 地 record",
+      "scope": "general Layer-2 component spatial representation policy; qualitative IDS topology separated from quantitative glyph geometry",
+      "promotion_effect": "policy_only_no_glyph_geometry_or_stroke_membership"
     }
   ]
 }
