@@ -7,6 +7,7 @@ from pathlib import Path
 from layer3_implementation.crs.v0_4_0.compiler import compile_cwsr_to_crp
 from layer3_implementation.crs.v0_4_0.validation import validate_crp
 from layer3_implementation.crs.v0_4_0.render_preview import render_svg
+from layer3_implementation.crs.v0_4_0.knowledge_adapter import load_repository_knowledge
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json"
@@ -26,13 +27,23 @@ class CRS040ContractTests(unittest.TestCase):
         for forbidden in ("geometry_path", "median_points", "coordinate_space", "geometry_format"):
             self.assertNotIn(forbidden, source_text)
 
-    def test_source_traceability_and_unresolved_strokes(self):
+    def test_source_traceability_and_stroke_knowledge_coverage(self):
         source_hash = next(x["sha256"] for x in self.plan["provenance"]["identities"] if x["kind"] == "SOURCE_SCORE")
         self.assertEqual(len(source_hash), 64)
-        chars = [c for c in self.plan["characters"]]
+        chars = list(self.plan["characters"])
         self.assertEqual(len(chars), 20)
-        self.assertEqual(sum(len(c.get("strokes", [])) for c in chars), 153)
-        self.assertTrue(all(s["status"] == "UNRESOLVED" for c in chars for s in c.get("strokes", [])))
+        all_strokes = [s for c in chars for s in c.get("strokes", [])]
+        self.assertEqual(len(all_strokes), 153)
+        self.assertTrue(all(s["status"] == "PARTIALLY_RESOLVED" for s in all_strokes))
+        levels = [s["classification"]["level"] for s in all_strokes]
+        self.assertEqual(levels.count("PRIMARY_FEATURE"), 111)
+        self.assertEqual(levels.count("GEOMETRY_ONLY"), 42)
+        self.assertEqual(levels.count("UNCLASSIFIED"), 0)
+        geometry = [s["geometry"] for s in all_strokes if "geometry" in s]
+        self.assertEqual(len(geometry), 42)
+        self.assertTrue(all(set(g["grid_systems"]) == {"JIUGONGGE", "MIZIGE"} for g in geometry))
+        self.assertTrue(all(set(("start", "middle", "end")).issubset(g) for g in geometry))
+        self.assertEqual(sum(c["components"][0]["structure_status"] == "WHOLE_GLYPH_FALLBACK" for c in chars), 20)
         self.assertEqual(len(self.plan["constraints"]), 19)
         self.assertEqual(len(self.plan["relations"]), 19)
         taxonomies = {x["identity"]: x["revision"] for x in self.plan["provenance"]["identities"] if x["kind"] == "TAXONOMY"}
@@ -47,6 +58,23 @@ class CRS040ContractTests(unittest.TestCase):
         self.assertEqual(len(glyphs), 20)
         self.assertTrue(all(glyph in svg for glyph in glyphs))
         self.assertEqual(svg.count('data-target-geometry="unresolved"'), 20)
+
+    def test_compound_type_and_exact_decomposition_knowledge_bundle(self):
+        bundle = load_repository_knowledge()
+        bundle["compound_stroke_types"] = {"床": {"1": {
+            "concept_id": "cwsr.work.stroke.type.kaishu.dian",
+            "name_zh": "点", "name_en": "dot", "source_id": "test-reviewed-source",
+            "source_locator": "test fixture", "status": "REVIEWED"}}}
+        bundle["character_decompositions"] = {"床": {
+            "operator": "⿸", "structure_status": "EXACT_GLYPH_IDS",
+            "source_id": "test-ids-source", "source_locator": "test fixture",
+            "license": "MIT", "provenance_ref": "prov:cwsr-source",
+            "components": [{"glyph": "广", "position": "upper-left"}, {"glyph": "木", "position": "lower-right"}]}}
+        plan = compile_cwsr_to_crp(self.score, knowledge_bundle=bundle)
+        first = next(c for c in plan["characters"] if c["character_id"] == "line-1-char-1")
+        self.assertEqual(first["components"][0]["structure_status"], "EXACT_GLYPH_IDS")
+        self.assertEqual(first["strokes"][0]["classification"]["level"], "COMPOUND_TYPE")
+        self.assertEqual(validate_crp(plan), [])
 
     def test_deterministic_compilation(self):
         self.assertEqual(self.plan, compile_cwsr_to_crp(self.score))
