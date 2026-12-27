@@ -354,6 +354,39 @@
         "reviewer": "Layer-1 web evidence audit, 2026-12-28",
         "promotion_effect": "none"
       }
+    },
+    {
+      "source_id": "cns11643_exact_glyph_records",
+      "title": "全字庫 CNS11643 — exact glyph records for 霜, 疑 and 望",
+      "publisher": "中華民國政府全字庫 / CNS11643",
+      "source_type": "official_character_encoding_and_glyph_information_records",
+      "url": "https://www.cns11643.gov.tw/wordView.jsp?ID=95780&la=0",
+      "canonical_url": "https://www.cns11643.gov.tw/wordView.jsp?ID=95780&la=0",
+      "related_record_urls": [
+        "https://www.cns11643.gov.tw/wordView.jsp?ID=92522",
+        "https://www.cns11643.gov.tw/wordView.jsp?ID=88876"
+      ],
+      "publication_date": "2024 database",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Exact CNS11643 encoded glyph IDS descriptions, stroke counts and listed stroke sequences for 霜, 疑 and 望",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 4,
+          "editorial_review": 4,
+          "independence_and_stability": 5
+        },
+        "overall_score": 4.6,
+        "rationale": "Official CNS11643 database records provide code points, standard glyph previews, IDS descriptions, stroke counts and stroke-order strings for the exact characters. The records are highly suitable for claims about the CNS11643 glyph profile. They are not GF 0014/GF 0023 records, and the Taiwan CNS form/order must not be silently treated as identical to Mainland standards or historical calligraphy execution.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
     }
   ],
   "component_records": [
@@ -777,6 +810,47 @@
       "locator": "CNS11643 部件拆解說明; GF 0023—2020; Li & Zhang 2013, sections 2.1–2.3",
       "scope": "general Layer-2 component-to-stroke mapping policy",
       "promotion_effect": "none"
+    },
+    {
+      "finding_id": "shuang-cns11643-exact-ids-and-stroke-sequence",
+      "status": "reviewed_exact_cns_glyph_structure_and_sequence_partition_pending",
+      "source_refs": [
+        "cns11643_exact_glyph_records",
+        "cns11643_component_decomposition_method",
+        "gf0014_2009",
+        "gf3001_1997_component_standard",
+        "tw_moe_variants_dictionary_shuang"
+      ],
+      "finding": "The CNS11643 exact glyph record for 霜 (U+971C; CNS 1-7624; national character mapping includes CN G0-4B2A and TW T1-7624) gives IDS ⿱雨相 and a listed 17-stroke sequence. CNS11643 component guidance explicitly decomposes 相 = 木 + 目 and gives 霜 as an example of a compound component. Together these sources support the recursive structural tree 霜 → 雨 + 相 → 雨 + (木 + 目) within the CNS11643 profile. The exact stroke sequence is now directly recorded, but no global-to-local index partition is promoted: the sequence must first be aligned stroke-by-stroke with the exact CNS glyph image and component-local sequences, and must not be assumed interchangeable with GF 0023—2020. No component stroke ownership is assigned.",
+      "locator": "CNS11643 word record U+971C, fields IDS and 筆順序; CNS11643 部件拆解說明, section 一(二)–(三); compare GF 0023—2020 only as a separate standard",
+      "scope": "霜 U+971C; CNS11643 standard glyph profile; 17-stroke sequence; recursive tree supported; global-to-local partition pending",
+      "promotion_effect": "tree_only_no_stroke_membership"
+    },
+    {
+      "finding_id": "yi-cns11643-exact-ids-crosscheck",
+      "status": "reviewed_exact_cns_glyph_structure_candidate_not_gf_promoted",
+      "source_refs": [
+        "cns11643_exact_glyph_records",
+        "kordek_2013_componential_structure",
+        "morioka_2021_hanzi_structure"
+      ],
+      "finding": "The CNS11643 exact glyph record for 疑 (U+7591; CNS 1-696A; CN G0-5249, TW T1-696A) gives IDS ⿰𠤕⿱龴疋 and a 14-stroke sequence. This is direct evidence for a CNS11643 external graphic description of the encoded glyph and offers an exact-form comparison point for Kordek's four-tier decomposition. It does not establish that the same component inventory is prescribed by GF 0014—2009, nor does it supply a component-local/global stroke partition. The earlier Kordek analysis remains a scholarly candidate for deeper decomposition; the CNS IDS should be stored as a source-specific tree rather than silently reconciled with it.",
+      "locator": "CNS11643 word record U+7591, fields IDS and 筆順序; Kordek 2013, pp. 69–74 and 84–86",
+      "scope": "疑 U+7591; CNS11643 standard glyph profile; 14-stroke sequence; exact IDS recorded; cross-standard reconciliation and stroke partition pending",
+      "promotion_effect": "source_scoped_tree_candidate_no_stroke_membership"
+    },
+    {
+      "finding_id": "wang-cns11643-exact-ids-with-encoded-component",
+      "status": "reviewed_exact_cns_glyph_ids_recorded_component_interpretation_pending",
+      "source_refs": [
+        "cns11643_exact_glyph_records",
+        "tw_moe_dictionary_wang_variants",
+        "morioka_2021_hanzi_structure"
+      ],
+      "finding": "The CNS11643 exact glyph record for 望 (U+671B; CNS 1-5B2C; CN G0-4D7B, TW T1-5B2C) provides two IDS representations: ⿱⿰亡&P4-03;𡈼 and ⿱⿰亡⿴𠂊⺀𡈼, together with an 11-stroke sequence. This is direct source-specific structural data and advances the case beyond historical etymology alone. However, P4-03 is a coded non-UCS component, and the record offers alternate IDS encodings; without decoding and reconciling the component inventory and exact glyph form, do not replace it with a simplified tree such as 亡 + 月 + 王. Keep the tree source-scoped and component interpretation unresolved. No stroke partition is promoted.",
+      "locator": "CNS11643 word record U+671B, IDS and 筆順序 fields; Taiwan MOE variant dictionary A01848 for historical distinction",
+      "scope": "望 U+671B; CNS11643 standard glyph profile; alternate IDS encodings include P4-03; 11-stroke sequence; component interpretation pending",
+      "promotion_effect": "source_scoped_ids_only_no_stroke_membership"
     }
   ]
 }
