@@ -1837,7 +1837,8 @@
             "maximum": 3
           },
           "minItems": 2,
-          "maxItems": 3
+          "maxItems": 3,
+          "uniqueItems": true
         },
         "decomposition_status": {
           "enum": [
@@ -1855,7 +1856,89 @@
         "notes": {
           "type": "string"
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "children"
+            ]
+          },
+          "then": {
+            "required": [
+              "relation_operator"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "relation_operator"
+            ]
+          },
+          "then": {
+            "required": [
+              "children"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "relation_operator": {
+                "enum": [
+                  "⿲",
+                  "⿳"
+                ]
+              }
+            },
+            "required": [
+              "relation_operator"
+            ]
+          },
+          "then": {
+            "properties": {
+              "children": {
+                "minItems": 3,
+                "maxItems": 3
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "relation_operator": {
+                "enum": [
+                  "⿰",
+                  "⿱",
+                  "⿴",
+                  "⿵",
+                  "⿶",
+                  "⿷",
+                  "⿸",
+                  "⿹",
+                  "⿺",
+                  "⿻",
+                  "⿼",
+                  "⿽"
+                ]
+              }
+            },
+            "required": [
+              "relation_operator"
+            ]
+          },
+          "then": {
+            "properties": {
+              "children": {
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        }
+      ]
     },
     "componentTree": {
       "type": "object",
