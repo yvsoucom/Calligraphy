@@ -4854,3 +4854,76 @@ The next compiler should be treated as a knowledge-grounded notation compiler, c
 ### Change-control status
 
 This is a saved architecture direction and research plan only. No implementation code, schema, taxonomy, score instance, fixture, generated artifact, or simulator output was changed in this step. The authoritative Layer-2 score and current CRS fixture remain protected. Work remains confined to `research/three-layer-agi`; `master` is untouched and no merge is authorized.
+
+
+## 2026-12-27 — Shu Dao simulator: four-anchor grid frame and relational stroke compilation
+
+**Record type:** Architecture clarification/proposal captured from user discussion; implementation not yet authorized  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Base commit:** `899441bfb4fae34e4d5a9c0fadd13fd8ee513849`
+
+### User's clarification
+
+The Shu Dao simulator itself must also be changed to use a Jiugongge/grid-based, size-scalable coordinate model. The compiler should describe stroke placement primarily through relative directions and magnitudes (for example, more/less upward, downward, leftward or rightward, relative to the character frame, grid, component, or another named landmark). The simulator's stroke functions should resolve those relationships into numerical positions `(x, y)` and calculate the absolute points/trajectories required by the renderer.
+
+Thus, absolute coordinates are realization outputs, not the primary authoring vocabulary. The compiler and simulator must both participate in the new model; this is not only a compiler-side change.
+
+### Four-anchor local plane
+
+Adopt a character-local plane defined by four ordered anchors:
+- `P00`: upper-left
+- `P10`: upper-right
+- `P01`: lower-left
+- `P11`: lower-right
+
+These anchors define the writing area, orientation and scale for a character. The grid (including optional 3×3 Jiugongge or 9×9 subdivisions) is derived within this plane. For a rectangular frame, the mapping may be affine; for a skewed or perspective-like quadrilateral, use a bilinear mapping or an explicitly selected transform. The transform type and anchor provenance must be recorded rather than silently assumed.
+
+A grid-relative point is expressed first as normalized local coordinates `(u, v)` or as relational constraints in that local frame. The simulator maps it into the current character's actual coordinate space and size. Therefore, resizing a character changes rendered `(x, y)` values while preserving the normalized structural relationships. Component-local frames can be nested inside the character frame and mapped through the same transform chain.
+
+### Relational compiler vocabulary
+
+The compiler should prefer semantically meaningful relations over raw coordinates, for example:
+- above/below a named grid line, center line, component boundary or landmark;
+- left/right of a named anchor, component center or neighboring stroke;
+- nearer to/farther from the center, edge, component or another stroke;
+- slightly/moderately/strongly upward, downward, leftward or rightward relative displacement;
+- aligned with, offset from, approaching, touching or separated from a named relation/landmark;
+- proportional distances or intervals expressed relative to character/component dimensions.
+
+Relational expressions must be machine-resolvable. Qualitative terms such as “slightly” or “more” need a documented scale, calibrated profile, explicit range, or retained uncertainty interval. Do not assign arbitrary numeric values without an authored rule or evidence. If the relation cannot be resolved, preserve it as a constraint/uncertainty and report the gap.
+
+### Division of responsibility
+
+**Layer-1-style compiler / notation compiler**
+- Reads the authored score and knowledge corpus.
+- Resolves character composition, component hierarchy and component placement before detailed stroke realization.
+- Describes stroke endpoints, junctions, landmarks, directions and proportions relationally in the local grid/component frame.
+- Researches missing details and attaches claim-level sources, applicability, evidence status, confidence and alternatives.
+- Emits a renderer-neutral compiled representation. It should preserve source notation and distinguish authored facts, source-supported enrichment, calibrated defaults, hypotheses and unresolved constraints.
+
+**Shu Dao / CRS simulator (Layer 3)**
+- Builds the four-anchor character plane and derives the requested grid at the actual character size.
+- Creates component-local frames and applies component-to-character-to-line-to-page-to-output transforms.
+- Resolves compiled relative constraints into normalized and then absolute `(x, y)` coordinates.
+- Uses stroke functions to calculate points/control points/trajectories from primitive and compound-stroke structure, relative landmarks, continuity/junction constraints and applicable realization profiles.
+- Keeps brush/material physics and rendering separate from semantic taxonomy and compiler knowledge.
+- Reports unresolved constraints rather than silently guessing. Source-observed geometry can remain an explicitly provenance-linked input/evidence path, but must not be confused with the relational authoring representation.
+
+### Compound stroke and component priority
+
+Keep the prior priority: compile character component structure first, then compound stroke types and their ordered constituent primitives, then atomic stroke details. A compound stroke retains its whole-stroke identity while its parts are used to construct a continuous realization. Junctions, turns, endpoint relations and continuity constraints must be explicit. Do not infer a conventional decomposition from path shape alone.
+
+### Required validation
+
+- Same compiled relational score at two or more character sizes should preserve normalized geometry and scale the final absolute coordinates proportionally.
+- Four-anchor rectangular and skewed frames should map known corner/grid landmarks correctly.
+- Component-local relations should transform consistently when component position/scale changes.
+- Relational constraints such as above/below/left/right and relative offsets should resolve deterministically under a declared calibration profile.
+- Compound-stroke parts should join according to declared junction/continuity semantics without losing the whole-stroke identity.
+- Missing, contradictory or uncalibrated relations must remain explicit unresolved constraints; no fabricated absolute geometry.
+- Test with Shu Dao examples and preserve the source score unchanged. Then compare a derived candidate against the current CRS pipeline and Li Bai fixture without rewriting either authoritative source.
+
+### Change-control status
+
+This entry clarifies and extends the preceding grid-relative/component-based compiler direction. It records a proposed architecture only. No Shu Dao simulator code, CRS implementation, taxonomy, schema, Layer-2 score, fixture or generated artifact was changed in this step. Implementation requires a separate scoped proposal/approval. Work remains on `research/three-layer-agi`; `master` remains untouched and no merge is authorized.
