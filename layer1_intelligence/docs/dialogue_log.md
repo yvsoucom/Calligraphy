@@ -6801,3 +6801,26 @@ Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-compone
 - No component stroke ownership, stroke partition, metric geometry, brush execution, Li Bai authoritative source score/candidate, Layer 3, or CRS gate was changed. CRS remains fail-closed.
 - Implementation commit: `1d1c8c1c11828aa5f486030f1842cf2bbee0008e`. GitHub Actions run 52161735146 passed: the CWSR v1.2.1 schema/semantic conformance stage and the complete unittest suite both succeeded. https://github.com/yvsoucom/Calligraphy/actions/runs/52161735146
 - Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-recursive-character-decomposition-composer.md`.
+
+
+## 2026-12-28 — CNS11643 as the primary per-character decomposition source
+
+- Decision: CNS11643 should be the composer's primary external reference for character-by-character decomposition, queried for every character occurrence by exact Unicode code point and, where possible, exact glyph/script form. It should complement—not be replaced by—the reviewed local evidence corpus.
+- Official CNS11643 documentation describes Unicode code lookup and IDS query facilities. Its stated character repertoire includes more than 87,000 Chinese characters, with queryable attributes including components, strokes, CNS codes, and Unicode codes.
+- Important constraint: CNS11643's IDS guidance uses a minimum-division principle: where a character can be divided into two already encoded UCS ideographs, it need not be divided into three. Its IDS decomposition is also limited to 14 ideographic description characters. Therefore, CNS11643's published decomposition is a reliable starting decomposition, not necessarily the deepest possible component analysis.
+- Proposed composer workflow:
+  1. Query each score character by Unicode code point; retain returned CNS code and exact record/glyph form.
+  2. Retrieve the official IDS expression and parse it into ordered component operands, preserving the actual IDS operators and operand order.
+  3. Convert each operand into a recursive Layer-2 component-tree node with qualitative positional relationships (e.g. ⿰ = first operand left, second right; ⿱ = first above, second below).
+  4. Recursively query each child ideograph as a character in its own right. Continue only when a reliable child record exists; unresolved leaves remain explicit.
+  5. Retain the original CNS IDS expression and a parsed tree separately, with source URL, retrieval timestamp, Unicode code point, CNS identifier, script/glyph profile, and raw source data or content hash.
+  6. Deduplicate network lookups by exact glyph/profile while retaining per-occurrence tree-node identity in score instances.
+  7. Cache retrieved records locally with retrieval metadata and refresh policy, so composition is reproducible and does not depend on live network availability.
+  8. Treat missing records, multiple conflicting glyph forms, non-standard/unsupported IDS operators, and variant/compatibility characters as unresolved or review-required; do not guess.
+- Do not equate CNS11643's minimum-division stopping point with a proof of atomicity. A child may be recursively decomposable if CNS11643 provides a separate exact character record for it.
+- Keep the three levels distinct: (a) CNS source IDS expression, (b) recursively expanded character component tree, and (c) quantitative measured geometry. IDS establishes qualitative structure/order, not proportions, spacing, or stroke ownership.
+- This discussion records a design direction only; no composer implementation, score, schema, evidence corpus, or Layer 3 code was changed in this update.
+- Official references:
+  - CNS11643 Unicode query: https://www.cns11643.gov.tw/search.jsp?ID=12&SN=&lang=tw
+  - CNS11643 IDS query and decomposition rules: https://www.cns11643.gov.tw/searchI.jsp?la=1
+  - CNS11643 introduction and repertoire description: https://www.cns11643.gov.tw/pageView.jsp?ID=2&la=1
