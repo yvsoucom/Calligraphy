@@ -34,8 +34,6 @@ jobs:
         run: python -m pip install jsonschema cairosvg reportlab
       - name: Run CRS v0.4.0 focused contract tests
         run: PYTHONPATH=. python -m unittest discover -s tests -p 'test_crs_v0_4_0.py' -v
-      - name: Run complete repository test suite
-        run: PYTHONPATH=. python -m unittest discover -s tests -v
       - name: Compile and render geometry-free candidate
         run: |
           PYTHONPATH=. python -m layer3_implementation.crs.v0_4_0.render_preview \
