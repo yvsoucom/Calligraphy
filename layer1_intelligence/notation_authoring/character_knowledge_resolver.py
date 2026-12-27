@@ -591,9 +591,10 @@ def resolve_character_knowledge(
                         "epistemic_status": "sourced",
                         "source": source_meta.get("title") or source_id,
                         "description": (
-                            "Ordered vector stroke paths and median centerlines from Hanzi Writer "
-                            "Data 2.0.1, derived from Make Me a Hanzi and Arphic font data. "
-                            "The data provides stroke segmentation/order and geometry, not "
+                            "Source-reported stroke segmentation and order from Hanzi Writer Data 2.0.1, "
+                            "derived from Make Me a Hanzi and Arphic font data. Original vector "
+                            "paths and medians remain only in the Layer-1 evidence corpus and "
+                            "are not copied into this Layer-2 score. The source does not provide "
                             "pedagogical stroke-name labels or calligrapher-specific brush execution."
                         ),
                         "sha256": hashlib.sha256(geometry_path.read_bytes()).hexdigest(),
