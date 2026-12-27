@@ -3,9 +3,13 @@
 These tests exercise the full-list contract and evidence/class separation at occurrence scope.
 """
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
+
+from layer1_intelligence.knowledge.character_form_research import execute_character_form_research
 
 from layer1_intelligence.notation_authoring.general_cwsr_composer import (
     _apply_character_form_classification,
@@ -123,6 +127,25 @@ class CharacterFormClassificationTests(unittest.TestCase):
         char=score["work"]["pages"][0]["lines"][0]["characters"][0]
         self.assertEqual("provisional",char["character_form_evidence"]["evidence_status"])
         self.assertEqual("compound",char["character_form_type"])
+
+
+
+class OptionalCharacterFormWebResearchTests(unittest.TestCase):
+    def test_missing_brave_key_skips_web_candidates_without_failing(self):
+        score = {"work": {"pages": [{"lines": [{"characters": [
+            {"glyph": "床"}
+        ]}]}]}}
+        with patch.dict(os.environ, {"BRAVE_SEARCH_API_KEY": ""}, clear=False):
+            result = execute_character_form_research(
+                score, language="zh-Hans", script_profile="kaishu",
+                knowledge_root=KNOWLEDGE, enabled=True,
+            )
+        self.assertEqual("search_unavailable", result["discovery_status"])
+        self.assertGreater(result["search_request_count"], 0)
+        self.assertEqual([], result["candidates"])
+        self.assertEqual(0, result["candidate_count"])
+        self.assertEqual("provider_configuration", result["search_errors"][0]["stage"])
+        self.assertIn("continues with local reviewed knowledge", result["evidence_policy"])
 
 
 if __name__ == "__main__":
