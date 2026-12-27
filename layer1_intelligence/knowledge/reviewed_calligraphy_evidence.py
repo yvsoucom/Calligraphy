@@ -17,7 +17,9 @@ def _source_provenance(source: dict[str, Any]) -> dict[str, Any]:
         "source": source.get("publisher") or source.get("title") or source_id,
         "description": (
             f"{source.get('title', source_id)}. URL: {source['url']}. "
-            f"Locator and claim scope are recorded in the Layer-1 reviewed evidence corpus."
+            f"Source suitability rating: {source.get('reliability_assessment', {}).get('overall_score', 'not rated')}/5 "
+            f"for {source.get('reliability_assessment', {}).get('purpose', 'unspecified purpose')}. "
+            "This rating does not verify an individual claim; claim locators and review scope are recorded in Layer 1."
         ),
     }
 
