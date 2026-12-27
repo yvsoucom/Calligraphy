@@ -3,14 +3,14 @@
 # CRS Relative-Geometry Contract and Character Realization Plan IR
 
 **Date:** 2026-12-27  
-**Status:** Phase 1 design specification — proposed, awaiting user review  
+**Status:** Phase 1 design specification — revised for user review; implementation not authorized  
 **Scope:** Contract and intermediate-representation design only  
 **Repository branch:** `research/three-layer-agi`  
 **Normative language:** “MUST”, “MUST NOT”, “SHOULD” and “MAY” express proposed requirements for a future implementation. They do not mean the repository currently implements them.
 
 ## 1. Purpose and boundary
 
-Define a Layer-3 CRS contract capable of generating calligraphic form from relative geometric constraints and character structure, rather than replaying copied font geometry. Define the Character Realization Plan (CRP) intermediate representation that connects CRS notation to geometric construction, gesture/brush simulation and rendering.
+Define a Layer-3 CRS contract capable of realizing calligraphic form from Layer-2 notation semantics, optional authored spatial relationships, verified character structure and execution-level geometric constraints, rather than replaying copied font geometry. Define the Character Realization Plan (CRP) intermediate representation that connects CWSR/CRS notation to geometric construction, gesture/brush simulation and rendering.
 
 This document is a design contract, not a final JSON Schema, implementation specification for a particular artist, or claim that all calligraphic features can already be inferred. Phase 1 does not authorize code, schema, taxonomy, score, fixture or simulator changes.
 
@@ -18,8 +18,8 @@ This document is a design contract, not a final JSON Schema, implementation spec
 
 | Data | Owner | Contract |
 |---|---|---|
-| Work identity, notation concepts, character/stroke/component identity, event sequence and WORK/RHYTHM/PERFORMANCE intentions; reusable notation vocabulary for realization-relevant attributes and qualitative relations | Layer 2 CWSR | Taxonomies define what may be expressed; individual score fields remain optional unless the score contract marks them essential. No copied font outlines, sampled centreline arrays or pre-rendered glyph paths. |
-| Relative geometry constraints, coordinate frames, anchors, proportions, spatial/topological relations and continuity constraints required by realization | Layer 3 CRS | Renderer-neutral, relative, typed and provenance-bearing. |
+| Work identity, notation concepts, character/stroke/component identity, event sequence and WORK/RHYTHM/PERFORMANCE intentions; reusable notation vocabulary for realization-relevant attributes, relative geometry, positions, proportions, scale relationships, spatial/topological relations, composition and traditional writing grids | Layer 2 CWSR | Taxonomies define the human-usable semantic vocabulary that may be expressed. Individual score fields remain optional unless the score contract marks them essential. No copied font outlines, sampled centreline arrays or pre-rendered glyph paths. |
+| Executable CRS constraints and geometry instances: coordinate-frame instances, numeric anchors, numeric proportions/placements, transform matrices, solved spatial/topological constraints and continuity constraints | Layer 3 CRS | Instantiates and operationalizes Layer-2 concepts as renderer-neutral, typed, relative, frame-aware and provenance-bearing execution data. It does not own a competing taxonomy of calligraphic meaning. |
 | Character/component planning, resolved transforms, generated paths, dense trajectories, absolute coordinates, simulated brush/ink state | Layer 3 runtime | Derived at execution. Keep outside source CWSR. Persist only as a separately identified execution artifact when audit/reproducibility requires it. |
 | External font geometry and exemplar measurements | External reference/evidence layer | Optional comparison/evidence only. Never silently use as target calligraphic geometry or fallback rendering. |
 
@@ -29,13 +29,35 @@ The existing source-linked `median_points` and `geometry_path` material must not
 
 Layer-2 taxonomy coverage and Layer-2 score-instance requirements are deliberately different.
 
-- **Taxonomies define the available notation language.** Layer-2 WORK/RHYTHM/PERFORMANCE taxonomies SHOULD provide reusable, typed concepts for the semantic distinctions that authors may need to express, including applicable character-, component- and stroke-level attributes. Examples may include qualitative stroke-weight distinctions (such as slight/light, medium and heavy), structural attributes, and qualitative spatial or topological relations when they have genuine notation-semantic meaning.
+- **Taxonomies define the available notation language.** Layer-2 WORK/RHYTHM/PERFORMANCE taxonomies SHOULD provide reusable, typed concepts for the semantic distinctions that authors may need to express, including applicable character-, component- and stroke-level attributes. This includes human-usable relative-geometry vocabulary (position, direction, alignment, proportion, relative scale, containment, spacing, topology and negative-space/composition relations), traditional writing-grid concepts, structural attributes, and qualitative stroke-weight/brush intentions (such as slight/light, medium and heavy) where they have genuine notation-semantic meaning.
 - **Score instances remain sparse and optional by default.** A taxonomy concept being available MUST NOT make its corresponding field mandatory in every CWSR score. A score records what is authored, evidenced, reviewed or intentionally specified for that work. Absence of an optional field is not a negative value, zero, false, or an instruction to use a universal neutral default.
 - **Layer 3 resolves only what the selected realization needs.** The CRS planner MUST determine required inputs from the selected algorithm and named realization profile. It MAY resolve omitted values from explicit score information, verified character/component structure, declared profile configuration and documented deterministic algorithms. It MUST NOT silently modify the source CWSR score.
 - **Resolution is conditional, not blanket completion.** Layer 3 SHOULD fill only justified dependencies. If a value cannot be safely derived, it remains unresolved, is represented by explicit alternatives, prompts for a profile/user decision, or blocks/limits rendering according to the declared execution policy. Optional fields that are not needed by the selected realization path remain absent.
 - **Scope and inheritance are explicit.** A concept may apply at character, component or stroke scope as defined by its semantics. A score may specify it at one scope and omit it at another. Layer 3 MAY derive an effective scoped value only under declared inheritance rules and MUST preserve the source scope and derivation.
-- **Semantic concepts and executable geometry remain distinct.** Layer 2 may express qualitative notation intentions or relationships. Layer 3 owns executable coordinate-frame instances/transforms, numeric anchors, solved proportions/placements, geometric paths, trajectories and physical simulation parameters. Layer 3 operationalizes Layer-2 concept references without creating a competing semantic taxonomy.
+- **Semantic concepts and executable geometry remain distinct.** Layer 2 may express notation concepts and relationships in a human-usable symbolic or qualitative form, including relative position, proportion, scale, alignment, grid reference, topology, composition and brush intention. Layer 3 owns their execution-level instantiation: coordinate-frame instances/transforms, numeric anchors and coordinates, numeric constraint values, solved placements/proportions, geometric paths, trajectories and physical simulation parameters. Layer 3 operationalizes Layer-2 concept references without creating a competing semantic taxonomy.
 
+### 1.3 Layer-2 relative-geometry notation and Layer-3 execution
+
+The ownership boundary is semantic versus executable, not “geometry belongs entirely to Layer 3”.
+
+Layer 2 owns reusable calligraphic knowledge and human-usable notation concepts for spatial relationships. Its WORK taxonomy and supporting notation vocabulary MAY describe relative placement (for example left/right, above/below, inside/overlap/adjacent), direction, alignment, relative size and scale, proportions, spacing, enclosure, negative space, topology and composition. Such concepts may be referenced or selectively authored in a CWSR score. Their availability does not make them mandatory in every score.
+
+Layer 2 also owns the semantic definitions of traditional writing/practice grids. At minimum, the specification must preserve the distinctions among:
+- **九宫格 (Jiugongge):** a 3×3, nine-cell practice/reference grid.
+- **米字格 (Mizige):** a square reference grid with central horizontal and vertical lines and diagonals.
+- **田字格 (Tianzige):** a square divided into four regions by central horizontal and vertical lines.
+
+These are distinct human-use concepts, not interchangeable names for a generic computational grid. A grid concept may be referenced by notation without requiring every score to specify numeric grid coordinates. A computational refinement/sampling grid is an implementation setting and MUST NOT redefine a traditional practice grid.
+
+Layer 3 owns the execution representation and numerical realization of these semantics: selected coordinate frames, frame transforms, numeric anchors, normalized coordinates, solver constraints, resolved numeric proportions/placements, generated paths and trajectories. A Layer-2 relative relation may map to one or more Layer-3 constraints; the mapping must preserve its source concept, scope and provenance. Layer 3 may derive an execution value only when required by the selected algorithm/profile and justified by the available evidence or declared configuration.
+
+The same boundary applies to character/component scale and brush behavior:
+- Layer 2 may define or record a human-readable relative scale/size relationship or qualitative brush intention.
+- Layer 3 determines the numeric transform, geometric dimensions or simulated physical parameters needed for a particular execution.
+- A qualitative brush intention is not a measured force, angle, speed, brush diameter or ink-deposition value.
+
+Layer 2 must not be reduced to a list of character identities and stroke names while all spatial knowledge is pushed into Layer 3. Conversely, Layer 2 must not be forced to contain renderer-specific coordinates or a complete geometric blueprint. The two layers cooperate through explicit references and traceable mappings.
+ 
 For every value used to complete an omitted score field, retain its epistemic status and provenance: `AUTHORED`, `REVIEWED`, `PROFILE_CONFIGURED`, `ALGORITHM_INFERRED` or `UNRESOLVED`. A profile default is not an authored fact; algorithmic plausibility is not review. A qualitative pressure/weight intention is not a calibrated physical quantity such as brush force, brush diameter, rendered stroke width or ink deposition. Static images alone do not establish historical brush dynamics or artist-specific intent.
 
 **Validation consequence:** schemas and validators MUST distinguish malformed supplied values from legitimately absent optional fields. Any future schema tightening must preserve optionality unless a field is demonstrably essential to the score's notation semantics. The authoritative Li Bai CWSR score MUST NOT be populated merely to satisfy optional realization fields; experiments use separate candidates.
@@ -53,7 +75,7 @@ A geometry item MUST declare the frame in which its values are expressed.
 | `STROKE` | Optional local system for a stroke or compound-stroke segment | Component or character |
 | `GRID` | Optional writing-grid/reference coordinate system | Character or page/layout context |
 
-A grid is a reference/constraint frame, not a glyph template. Traditional grid types (e.g. 九宫格, 米字格, 田字格, 回字格) must retain their distinct definitions; a computational refinement grid is a separate implementation setting, not a redefinition of a traditional grid.
+A `GRID` frame is Layer-3's execution-level reference to a selected Layer-2 grid concept; it is not itself the semantic definition of that grid and is not a glyph template. Traditional grid types (including 九宫格, 米字格 and 田字格) retain their distinct Layer-2 definitions. A computational refinement grid is a separate implementation setting, not a redefinition of a traditional grid.
 
 ### 2.2 Canonical character frame
 
@@ -144,7 +166,7 @@ The contract MUST NOT rely on unlabelled positional arrays where element meaning
 
 ### 3.3 Constraint vocabulary
 
-The initial vocabulary should cover:
+The Layer-3 execution vocabulary should operationalize, not replace, Layer-2 notation concepts. A constraint may reference a Layer-2 semantic concept where one exists; numeric values, coordinate frames, solver strength and execution tolerances are CRS-level data. The initial execution vocabulary should cover:
 
 1. **Anchors and landmarks:** top/bottom/left/right extent, centre, component corners, stroke start/end, turning point, junction, crossing, extremum.
 2. **Relative placement:** left/right/above/below/inside/overlap/adjacent/near, with optional offset, interval or tolerance.
@@ -371,6 +393,7 @@ Phase 1 is ready for user review when the following can be decided without imple
 - [ ] Approve transform convention and the “character scale exactly once” rule.
 - [ ] Approve frame types and parent/child semantics.
 - [ ] Approve the initial geometry-constraint vocabulary and hard/soft/bounded/advisory semantics.
+- [ ] Approve the Layer-2 ownership of human-usable relative-geometry, position/proportion/scale, spatial/topological and traditional-grid concepts, distinct from Layer-3 numeric/executable instantiation.
 - [ ] Approve topology and ordering as first-class relations.
 - [ ] Approve epistemic statuses and alternative-group model.
 - [ ] Approve CharacterPlan, ComponentPlan, StrokePlan, RelationGraph, UncertaintySet and ProvenanceGraph responsibilities.
