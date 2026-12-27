@@ -4967,3 +4967,29 @@ Added CRS compiler tests for size scaling, 9×9 refinement, unresolved geometry,
 ### Change-control
 
 All changes in this implementation were committed to `research/three-layer-agi`. No new changes were made to `master`. The authoritative Li Bai CWSR source remains unchanged. The earlier successful CI on commit `c7a90ebe300e3c4c57638fc19b6fbc8edae342d6` remains only a baseline result; it does not validate this implementation.
+
+
+## 2026-12-27 — Post-implementation CI results and corrections
+
+The first validation attempts exposed three integration issues, all corrected on `research/three-layer-agi` before the successful run:
+
+1. The new WORK concepts had initially been duplicated in the existing `character_structure.json` partition as well as the new `spatial_geometry.json` partition. The eight concepts were removed from the old partition and retained only in `spatial_geometry.json`; the original partition count is restored to 28.
+2. The PERFORMANCE partition manifest total had been incremented without updating its `concept_files` partition count. Both are now 32.
+3. The composer spatial helper initially created empty `layout` objects when no grid was requested, which violated the existing layout-origin semantic rule. It now creates a layout only when an optional grid is supplied and marks a newly created grid layout as explicit; existing authored layouts/values remain untouched.
+
+A first CRS run also caught an escaped-newline issue in the fixture-generation workflow. The workflow was corrected to write valid JSON newline terminators.
+
+### Successful validation
+
+- **CRS compile/simulate workflow:** run #27, ID `52068153961`, conclusion `success`. The source-linked CRS fixture and separate Jiugongge candidate fixture were generated and validated; compiler regression tests passed; CRS realization/provenance tests passed; SVG/PNG simulation completed; generated fixtures and render artifacts were committed.
+- **Full Calligraphy test suite:** run #2064, ID `52068563584`, conclusion `success`. Layer-2 schema/semantic conformance tests passed, Layer-1 notation-authoring tests passed, and the complete unittest suite passed: **245 tests, 2 skipped**.
+- The successful suite ran after the taxonomy partition counts and composer empty-layout issue were corrected.
+
+### Li Bai output status
+
+- The authoritative CWSR Li Bai source remains byte-for-byte unchanged.
+- The source-linked CRS fixture was regenerated with compiler version 0.3.0.
+- A separate 20-character Jiugongge candidate and its CRS fixture were generated. Its Layer-2 grid remains 3×3; the candidate CRS frame carries the optional Layer-3 9×9 computational refinement.
+- The Li Bai stroke trajectories remain unresolved where the score and reviewed knowledge do not provide sufficient geometry. This is intentional; no historical stroke coordinates, brush pressure or trajectories were fabricated. The compiler's reviewed-knowledge resolver hook is available for later evidence-backed enrichment.
+
+**Final branch head at this log update:** `559882802147359af064af8b485eae81dac9dc9e`. No implementation changes were made to `master`.
