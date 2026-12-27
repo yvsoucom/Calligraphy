@@ -1135,6 +1135,9 @@ def compose_score(
         script_profile=request.script_profile,
     )
     coverage = retrieve_knowledge(request, knowledge_root)
+    coverage["character_component_structure"] = component_structure_coverage
+    coverage["compound_stroke_structure"] = compound_structure_coverage
+    coverage["component_membership"] = component_membership_coverage
     coverage["character_knowledge"] = character_knowledge
     coverage["external_instance_evidence"] = coverage_external_evidence
     recursive_traversal = _trace_score_hierarchy(score["work"])
