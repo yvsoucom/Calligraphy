@@ -6413,3 +6413,26 @@ Updated `tests/test_recursive_general_cwsr_composer.py` to check that:
 
 ### Validation
 Composer regression and full-suite GitHub Actions validation was triggered by these commits. Record success only after the latest run for the final code/test head completes.
+
+
+## 2026-12-28 — CWSR v1.2.1 stroke component membership and sequence scopes
+
+**User direction:** A stroke must record not only its sequence but also the component part to which it belongs. The user approved patching CWSR schema v1.2.1, updating the general composer, attempting Li Bai score-instance regeneration subject to the readiness gate, and saving this discussion.
+
+### Contract decisions
+- Character-level stroke sequence and component-internal stroke sequence are distinct.
+- Every authored stroke record carries `character_sequence_index`.
+- Component membership is represented explicitly as `component_membership`, with `ASSIGNED` or `UNRESOLVED` status, component ID, optional component sequence index, review state, and evidence references.
+- A missing component assignment remains unresolved. A pictorial decomposition candidate does not authorize assigning strokes to its components.
+- Compound stroke constituents remain grouped in `compound_stroke_structure`; their ordered constituent IDs must be explicit.
+- The compiler must treat unresolved component membership as a CRS readiness blocker, in addition to unresolved compound type and target geometry.
+- The authoritative Li Bai CWSR v1.2.1 source score must remain unchanged. No CRS score instance may be generated unless every required stroke passes the fail-closed gate.
+
+### Schema and composer patch
+The v1.2.1 JSON Schema now defines typed `componentMembership` and `compoundStrokeStructure` objects and allows these fields on stroke records. Component records can express parent/child hierarchy and provenance references. The composer records character-level order, preserves explicit component assignments and component-local sequence indices, and marks missing assignments unresolved without inference. Candidate decomposition provenance uses the schema-supported `sourced` epistemic status while the candidate/review state remains explicit in the decomposition attributes.
+
+### Validation findings and next gate
+The previous full test run (GitHub Actions 52144626038) failed in three composer tests: the schema rejected the new compound structure property, and the provenance enum rejected `sourced_candidate`. Those integration defects are addressed by this patch. The Li Bai candidate still cannot be treated as a completed CRS score instance: component membership, reviewed compound classifications, and calligraphic realization geometry must all be resolved and validated first.
+
+### Preservation
+Only `research/three-layer-agi` is in scope. Do not modify `master`, the authoritative Li Bai source score, or the simulator. Keep new files under the required MIT license header; no new files are introduced by this patch.
