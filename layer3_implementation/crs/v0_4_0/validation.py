@@ -36,6 +36,21 @@ def validate_crp(plan: dict, schema_path: str | Path | None = None) -> list[str]
     for transform in plan["transforms"]:
         if transform["source_frame_id"] not in known_frames or transform["target_frame_id"] not in known_frames:
             raise CRPValidationError(f"{transform['transform_id']}: unresolved frame reference")
+    relation_ids = [item["relation_id"] for item in plan["relations"]]
+    if len(relation_ids) != len(set(relation_ids)):
+        raise CRPValidationError("duplicate relation_id")
+    for relation in plan["relations"]:
+        if relation.get("frame_id") and relation["frame_id"] not in known_frames:
+            raise CRPValidationError(f"{relation['relation_id']}: unresolved frame_id")
+        for operand in relation.get("operands", []):
+            if operand.get("kind") == "FRAME" and operand["reference_id"] not in known_frames:
+                raise CRPValidationError(f"{relation['relation_id']}: unresolved FRAME operand")
+    constraint_ids = [item["constraint_id"] for item in plan["constraints"]]
+    if len(constraint_ids) != len(set(constraint_ids)):
+        raise CRPValidationError("duplicate constraint_id")
+    for constraint in plan["constraints"]:
+        if constraint["scope_id"] not in known_frames:
+            raise CRPValidationError(f"{constraint['constraint_id']}: unresolved scope_id")
     for character in plan["characters"]:
         if character["target_frame_id"] not in known_frames:
             raise CRPValidationError(f"{character['character_id']}: unresolved target_frame_id")
