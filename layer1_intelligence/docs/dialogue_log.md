@@ -6775,3 +6775,13 @@ Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-compone
 - This is a Layer-2 representation/schema patch only. No exact-glyph component memberships, stroke ownership, or measured boxes were added to any score instance. No composer, semantic validator, renderer, CRS, authoritative Li Bai source score/candidate, or Layer 3 changed. CRS remains fail-closed.
 - JSON parsing is the validation performed for this patch; semantic integration and end-to-end authoring/rendering tests remain explicitly outstanding.
 - Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-cwsr-v1-2-1-component-topology-geometry-schema-patch.md`.
+
+
+## 2026-12-28 — Component-tree semantic validation and composer integration
+
+- Extended the component-tree node schema so an individual component node may carry its own exemplar-bound relative geometry record. This makes the measured bounding-box contract component-local while retaining character-level geometry for whole-character spatial observations.
+- Extended `score_semantic_validator.py` to check that a tree's root glyph matches its character occurrence, its script profile matches score metadata, every tree node ID is score-unique, optional component IDs resolve to declared character components, operator arity and operand order are consistent, and verified nodes carry source/provenance. Component-local measured boxes require a matching script profile, measurement source/provenance and bounds within the normalized character cell.
+- Extended `AuthoringRequest` with explicit `component_trees` input keyed by character occurrence ID (preferred) or glyph. The general composer attaches only supplied trees, checks the selected script and root glyph, namespaces template node IDs per occurrence, and reports unmatched keys. It never turns decomposition candidates into verified trees and never derives component geometry or stroke membership.
+- Added component-tree coverage to the composer analysis report. The normal schema and semantic validation gates continue to run on the composed score.
+- Added `tests/test_cwsr_v1_2_1_component_tree.py` for explicit tree authoring, repeated glyph ID namespacing, root-glyph matching, source requirements, normalized geometry, script-profile consistency and operand order.
+- No Li Bai score, reviewed evidence corpus, stroke membership, renderer, Layer 3 or CRS policy was changed. CRS remains fail-closed.
