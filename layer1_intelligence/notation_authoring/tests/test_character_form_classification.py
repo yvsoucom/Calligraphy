@@ -39,10 +39,10 @@ class GF0013ListTests(unittest.TestCase):
     def test_score_schema_requires_binary_class_and_separate_evidence(self):
         schema_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
-        required = schema["$defs"]["character"]["required"]
-        self.assertIn("character_form_type", required)
-        self.assertIn("character_form_evidence", required)
-        enum = schema["$defs"]["character"]["properties"]["character_form_type"]["enum"]
+        properties = schema["$defs"]["character"]["properties"]
+        self.assertIn("character_form_type", properties)
+        self.assertIn("character_form_evidence", properties)
+        enum = properties["character_form_type"]["enum"]
         self.assertEqual(["independent", "compound"], enum)
 
 
@@ -54,6 +54,22 @@ class CharacterFormClassificationTests(unittest.TestCase):
                            {"component_id":f"c{i}-b","glyph":"月","decomposition_status":"candidate"}],
              "information":{"attributes":{"character_component_structure":{"status":"SOURCE_DECOMPOSITION_CANDIDATE"}}}}
             for i,glyph in enumerate(glyphs,1)]}]}]},"provenance":[]}
+
+
+    def test_every_character_occurrence_gets_binary_class_and_separate_evidence(self):
+        glyphs = ["月", "床", "上", "明", "头", "乡", "林", "疑"]
+        score = self._score(glyphs)
+        report = _apply_character_form_classification(
+            score, AuthoringRequest(text="".join(glyphs), language="zh-Hans"), KNOWLEDGE
+        )
+        chars = score["work"]["pages"][0]["lines"][0]["characters"]
+        self.assertEqual(len(glyphs), report["occurrences"])
+        self.assertEqual(len(glyphs), len(chars))
+        for char in chars:
+            self.assertIn(char["character_form_type"], {"independent", "compound"})
+            self.assertIn(char["character_form_evidence"]["evidence_status"], {"verified", "provisional"})
+            self.assertIsInstance(char["character_form_evidence"]["review_required"], bool)
+            self.assertEqual(char["glyph"], char["character_form_evidence"]["exact_glyph"])
 
     def test_gf_members_are_verified_independent_and_candidate_trees_removed(self):
         score=self._score(["月","上","头","乡"])
