@@ -277,6 +277,7 @@ def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
         scope_id: str,
         source_event_id: str | None,
         source_kind: str,
+        expected_domain: str,
     ) -> None:
         refs = _taxonomy_concept_refs({"stroke_type_concept_id": concept_id})
         if not refs:
@@ -284,6 +285,10 @@ def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
                 f"{concept_pointer} must contain a supported Layer-2 concept ID"
             )
         domain = refs[0]["domain"]
+        if domain != expected_domain:
+            raise CWSRCompilationError(
+                f"{concept_pointer} belongs to {domain}, expected {expected_domain}"
+            )
         taxonomy_version = domain_versions.get(domain)
         if not isinstance(taxonomy_version, str) or not taxonomy_version.strip():
             raise CWSRCompilationError(
@@ -321,6 +326,7 @@ def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
         scope_id: str,
         inherited_event_id: str | None = None,
         inherited_kind: str = "scope_annotation",
+        expected_domain: str = "WORK",
     ) -> None:
         if isinstance(value, dict):
             local_event_id = next((
@@ -345,20 +351,20 @@ def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
                     scope_type,
                     scope_id,
                     local_event_id,
-                    local_kind,
+                    local_kind, expected_domain,
                 )
             for key, child in value.items():
                 if key == "concept_id":
                     continue
                 scan_semantics(
                     child, _pointer_join(pointer, key), scope_type, scope_id,
-                    local_event_id, local_kind,
+                    local_event_id, local_kind, expected_domain,
                 )
         elif isinstance(value, list):
             for index, child in enumerate(value):
                 scan_semantics(
                     child, _pointer_join(pointer, index), scope_type, scope_id,
-                    inherited_event_id, inherited_kind,
+                    inherited_event_id, inherited_kind, expected_domain,
                 )
 
     def scan_scope_content(
@@ -368,25 +374,33 @@ def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
         scope_id: str,
         excluded_keys: set[str],
     ) -> None:
-        for key, value in node.items():
-            if key in excluded_keys:
-                continue
-            if key == "stroke_type_concept_id":
-                if not isinstance(value, str) or not value:
-                    raise CWSRCompilationError(
-                        f"{_pointer_join(pointer, key)} must be a non-empty string"
-                    )
-                add_binding(
-                    value, _pointer_join(pointer, key), pointer,
-                    scope_type, scope_id,
-                    node.get("stroke_id") if scope_type == "STROKE" else None,
-                    "stroke_type",
+        semantic_fields = {
+            "work_concept_annotations": "WORK",
+            "composition": "WORK",
+            "flow": "WORK",
+            "structure": "WORK",
+            "work_relations": "WORK",
+            "rhythm": "RHYTHM",
+            "performance": "PERFORMANCE",
+        }
+        if "stroke_type_concept_id" in node and "stroke_type_concept_id" not in excluded_keys:
+            value = node["stroke_type_concept_id"]
+            if not isinstance(value, str) or not value:
+                raise CWSRCompilationError(
+                    f"{_pointer_join(pointer, 'stroke_type_concept_id')} must be a non-empty string"
                 )
-                continue
-            scan_semantics(
-                value, _pointer_join(pointer, key), scope_type, scope_id,
-                None, "scope_annotation",
+            add_binding(
+                value, _pointer_join(pointer, "stroke_type_concept_id"), pointer,
+                scope_type, scope_id,
+                node.get("stroke_id") if scope_type == "STROKE" else None,
+                "stroke_type", "WORK",
             )
+        for key, expected_domain in semantic_fields.items():
+            if key in node and key not in excluded_keys:
+                scan_semantics(
+                    node[key], _pointer_join(pointer, key), scope_type, scope_id,
+                    None, "scope_annotation", expected_domain,
+                )
 
     def visit_stroke(stroke: dict, pointer: str, character_id: str) -> None:
         stroke_id = _required_id(stroke, "stroke_id", pointer)
@@ -473,6 +487,7 @@ def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
             scan_semantics(
                 score[key], _pointer_join("", key), "WORK", work_id,
                 None, "score_level_annotation",
+                "RHYTHM" if key == "rhythm" else "PERFORMANCE",
             )
     pages = work.get("pages", [])
     if not isinstance(pages, list):
