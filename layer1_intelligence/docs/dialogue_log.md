@@ -7656,3 +7656,15 @@ The user approved implementation of the previously saved character-form research
 - The earlier Li Bai regeneration workflow was an automatic path-triggered side effect of changing composer/classification files. It generated and validated a score in its runner, but its attempted push was rejected because the branch had moved; no score or coverage update from that run reached the branch. This task therefore leaves the authoritative Li Bai score unchanged.
 - No Li Bai score was regenerated or committed as part of this repair. No Layer-2 score instance was changed by the repair. `master` remains untouched.
 - Corrective source/test commits: `8c523300003a9747ef0f266b770db9931ceff74b`, `0f6679b2ac53b6c444bb4e7fa5e42f841829b48b`, `96dae60ffdb7169bdcba691d9747830004f0f145`, `6fa2cc1810c2d077fd8a9d802c563aadb77f0e46`, `075c45478fc03fa5f3ac63502733ed19c52a8ba4`.
+
+
+## 2026-12-28 — Register Dong Chinese Character Wiki as a supplementary knowledge source
+
+- User requested adding https://www.dong-chinese.com/wiki to Calligraphy knowledge.
+- Inspected the official Wiki page and its source/coverage statements. It describes character origins, definitions, stroke orders, pronunciation, examples, component roles, historical forms, and per-entry verification indicators. The Wiki states that origin information has been manually verified for selected high-frequency/curriculum lists and associated components; this does not mean all dictionary records are verified.
+- Registered `dong_chinese_character_wiki` in `layer1_intelligence/knowledge/sources/calligraphy/source_registry/sources.json`.
+- Added its role and limitations to `layer1_intelligence/knowledge/sources/calligraphy/foundations/character_form_resolution_policy_v1.json`: supplementary secondary source only; check exact glyph, entry verification, citations and lineage; do not equate etymological explanation with modern/calligraphic component segmentation or infer brush-stroke ownership/geometry.
+- Recorded the official downloadable JSONL dump license as CC BY-SA 4.0 and noted that embedded/third-party source materials may have separate rights; attribution and ShareAlike obligations apply to adapted dump data. No data dump was downloaded or copied into the repository.
+- Official source pages inspected: https://www.dong-chinese.com/wiki and https://blog.dong-chinese.com/2022/05/04/character-wiki.html.
+- Registry commit: `4dfb6b215a4722697c7f77bec4973bc4402ac7ce`; policy commit: `ebbd96f603f178ec839634c00566dc8d5b824a89`.
+- No Layer-2 score instances, component registries, composer behavior, or `master` branch were changed. Validation/CI status to be checked separately.
