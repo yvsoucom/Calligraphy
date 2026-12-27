@@ -5433,3 +5433,25 @@ Each phase should have a path-by-path change list, migration/compatibility risks
 ### User decision and change-control status
 
 The user approved proceeding with this concrete design proposal and asked to save the discussion. This authorization covers preparing and recording the proposal only. It does **not** authorize implementation, schema migration, score/fixture changes, generated images, or broad cleanup. No source code, schema, taxonomy, CRS/CWSR score, fixture, simulator, renderer or generated image was changed for this entry. Only this discussion log is to be updated. `master` remains untouched.
+
+
+## 2026-12-27 — Phase 1 detailed CRS geometry contract and Character Realization Plan IR
+
+**Record type:** Detailed design specification for user review; documentation only; implementation not authorized  
+**Specification:** `layer1_intelligence/docs/research_decisions/2026-12-27-crs-relative-geometry-contract-and-character-plan-ir.md`  
+**Specification commit:** `1e68eab18bf5fee83b44a5373c55d93a2341deac`  
+**Branch:** `research/three-layer-agi`
+
+At the user's direction, Phase 1 was developed into a standalone technical specification. It defines:
+
+1. Layer ownership: Layer 2 CWSR retains semantic notation and WORK/RHYTHM/PERFORMANCE intentions; Layer 3 CRS carries renderer-neutral relative geometry constraints; Layer 3 runtime derives plans, paths, trajectories, brush/ink simulation and rendered pixels. External font geometry is restricted to opt-in reference analysis, never target geometry or fallback.
+2. Coordinate frames: normalized character frame (upper-left origin, +x right, +y down, [0,1] domain), verified component frames, optional stroke frames and grid/reference frames. It defines homogeneous 2D transform composition and requires character-cell scale to be applied exactly once.
+3. Relative geometry vocabulary: anchors, placement, proportions, directions, shape constraints, topology, order/continuity and negative-space/composition relations. Constraints have typed references, frame, scope, strength and provenance.
+4. Constraint semantics: HARD, SOFT, BOUNDED and ADVISORY; hard conflicts cannot be silently relaxed. Topology and global/component-local order remain first-class rather than being flattened into a stroke list.
+5. Character Realization Plan IR: CharacterPlan, ComponentPlan, StrokePlan, RelationGraph, UncertaintySet, ProvenanceGraph and diagnostics, with source-event traceability and immutable-per-stage semantics.
+6. Epistemic status: AUTHORED, REVIEWED, PROFILE_CONFIGURED, ALGORITHM_INFERRED and UNRESOLVED. Competing interpretations use alternative groups rather than treating ALTERNATIVE as a status. Static images do not establish physical brush dynamics.
+7. Planning pipeline, stage interfaces, deterministic execution, explicit failure/partial-rendering rules, review checklist and deferred decisions.
+
+**Important unresolved/review items:** final JSON Schema, field-level serialization details, Python API names, solver/objective, numeric tolerances, stroke-family algorithms and brush/material models remain deferred. This is intentional: Phase 1 establishes the contract before implementation decisions.
+
+**Change-control:** This authorization covers the detailed design document and recording this discussion only. No implementation, schema, taxonomy, CWSR/CRS score, fixture, simulator, renderer or generated image was changed. The specification is awaiting user review; no Phase 2 implementation is authorized. `master` remains untouched.
