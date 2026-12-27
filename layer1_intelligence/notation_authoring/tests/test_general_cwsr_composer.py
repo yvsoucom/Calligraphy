@@ -11,6 +11,12 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+from layer1_intelligence.knowledge.knowledge_discovery import retrieve_sqlite_knowledge
+from layer1_intelligence.knowledge.knowledge_store import (
+    open_knowledge_database, upsert_source, upsert_character, add_claim,
+    add_claim_evidence, review_claim, add_decomposition_candidate,
+    add_decomposition_evidence, review_decomposition,
+)
 from layer1_intelligence.notation_authoring.general_cwsr_composer import (
     AuthoringRequest,
     compose_score,
@@ -251,6 +257,55 @@ class GeneralComposerTests(unittest.TestCase):
         self.assertEqual(report["unmatched_glyphs"], ["山"])
         self.assertTrue(report["candidates"][0]["review_required"])
         self.assertFalse(report["candidates"][0]["stroke_plan_imported"])
+
+    def test_sqlite_retrieval_separates_reviewed_and_unreviewed_exact_glyph_records(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            database_path = Path(tmp) / "knowledge.sqlite3"
+            db = open_knowledge_database(database_path)
+            try:
+                upsert_character(db, glyph="永", script_profile="kaishu", language="zh-Hans")
+                upsert_source(db, source_id="test-source", title="Test source",
+                              url="https://example.org/calligraphy", source_type="test")
+                claim_id = add_claim(db, subject_type="character", subject_id="永",
+                                     predicate="WORK:stroke_sequence",
+                                     claim_text="Reviewed exact-glyph sequence claim.", created_by="test")
+                add_claim_evidence(db, claim_id=claim_id, relation="supports",
+                                   evidence_text="Source documents this glyph.",
+                                   locator="section 1", source_id="test-source")
+                review_claim(db, claim_id=claim_id, decision="approve",
+                             reviewer="test reviewer", rationale="Evidence supports exact glyph.")
+                add_claim(db, subject_type="character", subject_id="永",
+                          predicate="PERFORMANCE:brush_action",
+                          claim_text="Unreviewed performance hypothesis.", created_by="test")
+                decomposition_id = add_decomposition_candidate(
+                    db, glyph="永", script_profile="kaishu",
+                    parts=[{"glyph": "水", "role": "component"}],
+                    source_ids=["test-source"], created_by="test")
+                add_decomposition_evidence(db, decomposition_id=decomposition_id,
+                    source_id="test-source", evidence_text="Candidate evidence.", locator="figure 2")
+                review_decomposition(db, decomposition_id=decomposition_id, decision="approve",
+                    reviewer="test reviewer", rationale="Evidence supports decomposition.")
+                db.commit()
+            finally:
+                db.close()
+            result = retrieve_sqlite_knowledge(database_path, glyphs=["永", "山"],
+                                               script_profile="kaishu")
+            self.assertEqual(result["status"], "retrieved")
+            self.assertEqual(result["requested_glyphs"], ["山", "永"])
+            self.assertEqual(len(result["reviewed_claims"]), 1)
+            self.assertEqual(len(result["unreviewed_claims"]), 1)
+            self.assertEqual(len(result["approved_decompositions"]), 1)
+            self.assertFalse(result["promotion_performed"])
+            self.assertFalse(result["score_mutation_performed"])
+
+    def test_sqlite_retrieval_is_fail_soft_when_database_is_missing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            result = retrieve_sqlite_knowledge(Path(tmp) / "missing.sqlite3",
+                                               glyphs=["永"], script_profile="kaishu")
+        self.assertEqual(result["status"], "database_unavailable")
+        self.assertEqual(result["reviewed_claims"], [])
+        self.assertFalse(result["promotion_performed"])
+
 
     def test_script_and_style_reference_catalog_is_used_as_context(self):
         with tempfile.TemporaryDirectory() as tmp:

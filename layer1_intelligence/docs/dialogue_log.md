@@ -7784,3 +7784,25 @@ The user approved a local SQLite database in Layer 1 for persistent calligraphy 
 - GitHub verification after publication returned blob SHA-1 `177ebe3d9276e2abb5576deeb2dbf47f126467de`, identical to the local Git blob hash. This confirms the checked-in binary is byte-for-byte identical to the validated local file.
 - The one-time bootstrap workflow completed successfully and removed its temporary workflow definition. Future knowledge changes should be made through the Layer-1 knowledge-store APIs, checkpoint/close SQLite, and commit the updated database binary together with any related code/documentation changes. Keep transient `-wal` and `-shm` sidecars out of Git.
 - The database publication commit is `fc65f333af2925126de7b6d133fda3dd17cc31ec`; `master` remains untouched.
+
+
+## 2026-12-28 — Make the general CWSR composer query shared SQLite first
+
+**Record type:** User-approved composer workflow update  
+**Branch:** `research/three-layer-agi`
+
+### User decision
+The user approved changing the general composer so it searches the shared Layer-1 SQLite knowledge database first, then assesses local knowledge gaps, and only then plans external research for remaining gaps. The user also asked that this dialogue be saved.
+
+### Implementation
+- Added a read-only, exact-glyph SQLite retrieval function to `layer1_intelligence/knowledge/knowledge_discovery.py`.
+- Retrieval is scoped by requested glyphs and script profile. It reports approved claims and approved decompositions separately from unreviewed claims and candidate decompositions, retaining evidence/source locators.
+- Updated `general_cwsr_composer.py` to query SQLite before the existing file-based character resolver. The coverage report records the retrieval order: shared SQLite, local Layer-1 files, reviewed-knowledge gap analysis, then external research for remaining gaps.
+- Database retrieval is read-only and does not automatically apply records to a score, manufacture stroke plans, approve evidence, or promote knowledge to Layer 2. Missing/unreadable databases are reported fail-soft.
+- Added tests for reviewed/unreviewed separation, approved exact-script decomposition retrieval, read-only/no-promotion behavior and missing database handling.
+- Documented the workflow and default database path in the Layer-1 knowledge README.
+
+### Validation and publication
+- User explicitly approved this five-file implementation scope and regression tests. No Layer-2 score instance or taxonomy is in scope.
+- Run focused composer and knowledge-store tests, then repository tests/CI. Record actual outcomes and resulting commit IDs here before considering the change complete.
+- `master` remains untouched.

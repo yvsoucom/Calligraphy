@@ -55,3 +55,12 @@ automatically promoted into Layer 2. The schema includes sources, source
 documents, characters, components, character-form assessments, decompositions,
 decomposition evidence, research runs/candidates, claims/evidence, review
 decisions and revision history. The tracked database is the shared project copy; commit reviewed updates to keep it synchronized.
+
+
+## Composer retrieval order: shared SQLite first
+
+The general CWSR composer queries `data/layer1_intelligence/knowledge.sqlite3` before file-based Layer-1 character knowledge and before generating external research requests. The SQLite read is strictly read-only and exact-glyph/script scoped. Its report separates approved claims and decompositions from unreviewed claims and candidate decompositions, retaining evidence/source locators.
+
+SQLite retrieval is context for subsequent knowledge-gap analysis; it does not automatically mutate a score, approve a claim, infer unsupported stroke plans, or export anything to Layer 2. File-based reviewed knowledge and existing exact-scope resolver rules remain in force. External research is planned only after the reviewed local-knowledge coverage analysis identifies remaining WORK, RHYTHM or PERFORMANCE gaps. External hits and excerpts remain unreviewed.
+
+The composer accepts an optional `knowledge_database_path` for isolated tests or an explicitly selected database. The default is the tracked repository database. A missing/unreadable database is reported in the coverage output and does not prevent the established file-based workflow from running.

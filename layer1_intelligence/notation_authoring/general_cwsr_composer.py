@@ -54,7 +54,7 @@ try:
     )
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
-        execute_web_discovery, load_reviewed_knowledge,
+        execute_web_discovery, load_reviewed_knowledge, retrieve_sqlite_knowledge,
     )
     from layer1_intelligence.knowledge.character_form_research import (
         execute_character_form_research,
@@ -69,7 +69,7 @@ except ImportError:
     )
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
-        execute_web_discovery, load_reviewed_knowledge,
+        execute_web_discovery, load_reviewed_knowledge, retrieve_sqlite_knowledge,
     )
     from layer1_intelligence.knowledge.character_form_research import (
         execute_character_form_research,
@@ -1635,6 +1635,7 @@ def compose_score(
     taxonomy_mapping_agent: Any = None,
     external_character_evidence: list[dict[str, Any]] | None = None,
     cns11643_online: bool = False,
+    knowledge_database_path: Path | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
     _validate_request(request)
@@ -1713,7 +1714,17 @@ def compose_score(
     _apply_scenario_profile(score, request)
     _apply_layout_profile(score, request)
     effective_knowledge_root = knowledge_root or KNOWLEDGE_ROOT
-    # Layer 1 resolves exact local character records first. Where only a
+    # Query shared Layer-1 SQLite before file-based knowledge resolution and
+    # before any external research. Results retain review state and provenance;
+    # this stage never imports candidates into the score or promotes to Layer 2.
+    database_path = knowledge_database_path or (
+        REPO_ROOT / "data" / "layer1_intelligence" / "knowledge.sqlite3"
+    )
+    sqlite_knowledge = retrieve_sqlite_knowledge(
+        database_path, glyphs=_calligraphic_glyphs(request.text),
+        script_profile=request.script_profile,
+    )
+    # Then resolve exact local file-based character records. Where only a
     # source-ordered segmentation record exists, only stroke identities/order
     # are retained; execution geometry remains in the Layer-1 evidence corpus.
     character_knowledge = resolve_character_knowledge(
@@ -1808,6 +1819,13 @@ def compose_score(
     coverage["character_form_web_research"] = character_form_web_research
     coverage["script_component_registry"] = component_registry_coverage
     coverage["component_stroke_sequence_inference"] = component_sequence_inference
+    coverage["sqlite_knowledge"] = sqlite_knowledge
+    coverage["knowledge_retrieval_order"] = [
+        "shared_layer1_sqlite_database",
+        "local_layer1_file_records",
+        "reviewed_knowledge_gap_analysis",
+        "external_web_research_for_remaining_gaps",
+    ]
     coverage["character_knowledge"] = character_knowledge
     coverage["external_instance_evidence"] = coverage_external_evidence
     recursive_traversal = _trace_score_hierarchy(score["work"])
