@@ -1,4 +1,3 @@
-<!-- Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the LICENSE file in the project root for details. -->
 {
   "schema_version": "1.0.0",
   "record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
@@ -300,5 +299,6 @@
     "A source decomposition is not automatically a verified brush component segmentation.",
     "Do not infer stroke order, compound stroke names, pressure, speed or brush trajectories from IDS/decomposition structure.",
     "Intermediate non-Unicode component tokens have been expanded only where their source records are available."
-  ]
+  ],
+  "$comment": "Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the LICENSE file in the project root for details."
 }
