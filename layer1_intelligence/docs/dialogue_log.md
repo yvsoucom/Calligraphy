@@ -6357,3 +6357,7 @@ The authoritative Layer-2 Li Bai CWSR v1.2.1 score remains unchanged. The geomet
 
 ### Validation status
 GitHub Actions review workflow was queued for the latest compiler/test changes at the time of this log entry. Do not claim the new gate tests passed until that run reports success.
+
+
+### Follow-up validation correction
+The first focused CRS workflow exposed a test-only wording mismatch: the implementation emitted the diagnostic text “153 stroke records do not yet…” while the test expected “153 strokes remain”. The fail-closed implementation behaved as intended; the test assertion was corrected to match the actual diagnostic. The corrected test is committed as `d11b11ace078f5b6aaa38625828b2465199ff196`. Await the subsequent workflow run before treating validation as passed.
