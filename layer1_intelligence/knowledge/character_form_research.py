@@ -194,16 +194,63 @@ def execute_character_form_research(
     knowledge_root: Path, enabled: bool = True, read_limit: int = 5,
     provider: Any = None, reader: Any = None,
 ) -> dict[str, Any]:
-    """Search exact glyphs automatically; keep candidates unreviewed and rights-aware."""
-    requests, context = build_character_form_search_requests(
-        score, language=language, script_profile=script_profile,
-        knowledge_root=knowledge_root,
-    )
+    """Search exact glyphs automatically; keep candidates unreviewed and rights-aware.
+
+    Web research is optional. When disabled, it must not require source-registry
+    files. When enabled but local policy/registry data is unavailable, report a
+    structured gap and let the composer continue without promoting any evidence.
+    """
     if not enabled:
         return {
-            **context, "discovery_status": "disabled", "candidates": [],
-            "candidate_count": 0, "inspected_sources": [],
-            "search_errors": [], "promotion": "blocked_until_claim_level_review",
+            "policy_record_id": None,
+            "source_registry_path": str(REGISTRY_RELATIVE_PATH),
+            "positive_independent_list": {
+                "source_id": "moe_gf0013_2009_independent_characters",
+                "available": False,
+                "scope": "PRC modern common simplified Chinese forms only",
+                "positive_glyph_count": 0,
+            },
+            "unique_glyph_count": 0,
+            "search_request_count": 0,
+            "query_contexts": {},
+            "discovery_status": "disabled",
+            "candidates": [],
+            "candidate_count": 0,
+            "inspected_sources": [],
+            "search_errors": [],
+            "promotion": "blocked_until_claim_level_review",
+        }
+    try:
+        requests, context = build_character_form_search_requests(
+            score, language=language, script_profile=script_profile,
+            knowledge_root=knowledge_root,
+        )
+    except (OSError, UnicodeError, ValueError) as exc:
+        return {
+            "policy_record_id": None,
+            "source_registry_path": str(REGISTRY_RELATIVE_PATH),
+            "positive_independent_list": {
+                "source_id": "moe_gf0013_2009_independent_characters",
+                "available": False,
+                "scope": "PRC modern common simplified Chinese forms only",
+                "positive_glyph_count": 0,
+            },
+            "unique_glyph_count": 0,
+            "search_request_count": 0,
+            "query_contexts": {},
+            "discovery_status": "search_unavailable",
+            "candidates": [],
+            "candidate_count": 0,
+            "inspected_sources": [],
+            "search_errors": [{
+                "error": str(exc),
+                "stage": "load_registered_character_form_research_resources",
+            }],
+            "promotion": "blocked_until_claim_level_review",
+            "evidence_policy": (
+                "No source policy or registry could be loaded; no web candidate "
+                "or character-form claim was created or promoted."
+            ),
         }
     if not requests:
         return {
