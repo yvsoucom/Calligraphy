@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
 
-name: CRS v0.4.0 geometry-free Li Bai review preview
+name: CRS v0.4.0 authoritative Li Bai review preview
 
 on:
   push:
@@ -11,7 +11,7 @@ on:
       - ".github/workflows/crs-v0.4.0-review.yml"
       - "layer3_implementation/crs/v0_4_0/**"
       - "layer3_implementation/crs/schemas/crs-core-v0.4.0.schema.json"
-      - "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json"
+      - "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json"
       - "tests/test_crs_v0_4_0.py"
       - "layer3_implementation/crs/legacy/**"
       - "layer3_implementation/crs/README.md"
@@ -37,11 +37,11 @@ jobs:
       - name: Compile and render geometry-free candidate
         run: |
           PYTHONPATH=. python -m layer3_implementation.crs.v0_4_0.render_preview \
-            --source layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json \
+            --source layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json \
             --output-dir artifacts/calligraphy/libai_jingyesi_v0_4_0
       - name: Upload v0.4.0 plan, preview and report
         uses: actions/upload-artifact@v4
         with:
-          name: crs-v0.4.0-libai-review-preview
+          name: crs-v0.4.0-libai-authoritative-review-preview
           path: artifacts/calligraphy/libai_jingyesi_v0_4_0/
           if-no-files-found: error
