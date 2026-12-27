@@ -3,7 +3,7 @@
 # CRS Relative-Geometry Contract and Character Realization Plan IR
 
 **Date:** 2026-12-27  
-**Status:** Phase 1 design specification — revised for user review; implementation not authorized  
+**Status:** Phase 1 design specification — Phase 1 and Phase 1.1 accepted by user; implementation proposal recorded; implementation not yet authorized  
 **Scope:** Contract and intermediate-representation design only  
 **Repository branch:** `research/three-layer-agi`  
 **Normative language:** “MUST”, “MUST NOT”, “SHOULD” and “MAY” express proposed requirements for a future implementation. They do not mean the repository currently implements them.
@@ -389,17 +389,17 @@ These are conceptual responsibilities; names are not yet committed Python APIs.
 
 Phase 1 is ready for user review when the following can be decided without implementation assumptions:
 
-- [ ] Approve or amend the canonical character-frame convention.
-- [ ] Approve transform convention and the “character scale exactly once” rule.
-- [ ] Approve frame types and parent/child semantics.
-- [ ] Approve the initial geometry-constraint vocabulary and hard/soft/bounded/advisory semantics.
-- [ ] Approve the Layer-2 ownership of human-usable relative-geometry, position/proportion/scale, spatial/topological and traditional-grid concepts, distinct from Layer-3 numeric/executable instantiation.
-- [ ] Approve topology and ordering as first-class relations.
-- [ ] Approve epistemic statuses and alternative-group model.
-- [ ] Approve CharacterPlan, ComponentPlan, StrokePlan, RelationGraph, UncertaintySet and ProvenanceGraph responsibilities.
-- [ ] Approve WHOLE_CHARACTER as an explicit composition mode when verified component decomposition is unavailable; it is not a silent or automatic fallback and does not authorize invented internal geometry.
-- [ ] Approve the no-font-geometry-fallback guarantee.
-- [ ] Approve deterministic execution and source-event traceability requirements.
+- [x] Approve or amend the canonical character-frame convention.
+- [x] Approve transform convention and the “character scale exactly once” rule.
+- [x] Approve frame types and parent/child semantics.
+- [x] Approve the initial geometry-constraint vocabulary and hard/soft/bounded/advisory semantics.
+- [x] Approve the Layer-2 ownership of human-usable relative-geometry, position/proportion/scale, spatial/topological and traditional-grid concepts, distinct from Layer-3 numeric/executable instantiation.
+- [x] Approve topology and ordering as first-class relations.
+- [x] Approve epistemic statuses and alternative-group model.
+- [x] Approve CharacterPlan, ComponentPlan, StrokePlan, RelationGraph, UncertaintySet and ProvenanceGraph responsibilities.
+- [x] Approve WHOLE_CHARACTER as an explicit composition mode when verified component decomposition is unavailable; it is not a silent or automatic fallback and does not authorize invented internal geometry.
+- [x] Approve the no-font-geometry-fallback guarantee.
+- [x] Approve deterministic execution and source-event traceability requirements.
 
 ### 9.1 Review assessment — recommendations, not user approval
 
@@ -467,9 +467,9 @@ The items in §10 remain properly deferred: concrete JSON Schema fields/version,
 - After those decisions, revise the checklist and deferred-decision section. Only then prepare a path-by-path implementation proposal for separate approval.
 
 This review is a design assessment, not user acceptance. No checklist item is marked approved by this review, and no implementation is authorized.
-### 9.4 Phase 1.1 contract resolutions — proposed normative clarifications (2026-12-27)
+### 9.4 Phase 1.1 contract resolutions — accepted normative clarifications (2026-12-27)
 
-**Disposition:** The following resolutions close the seven design gaps at the conceptual-contract level. They are proposed requirements for user review, not a claim of user acceptance and not permission to implement. They deliberately avoid JSON field names beyond illustrative conceptual labels, concrete APIs, solver selection or numeric profile values.
+**Disposition:** The user explicitly accepted these seven resolutions together with all 11 Phase 1 acceptance criteria on 2026-12-27. They are accepted conceptual-contract requirements. Acceptance authorizes preparation of the implementation proposal below; it does not by itself authorize code or data changes. They deliberately avoid binding the design to JSON field names beyond illustrative conceptual labels, concrete APIs, solver selection or numeric profile values.
 
 #### 9.4.1 Coordinate contexts, page/layout frames and GRID anchoring
 
@@ -570,9 +570,159 @@ A derived value that depends on multiple inputs must reference all contributing 
 
 #### 9.4.8 Phase 1.1 closure boundary
 
-These resolutions make the conceptual contract sufficiently explicit to prepare a later schema/API design proposal, subject to user review of this section and the existing acceptance checklist. They do not select serialization names, JSON Schema version, Python APIs, solver, numeric tolerances, constructor algorithms, physical brush/material models or persistence format. Those remain deferred.
+These resolutions make the conceptual contract sufficiently explicit to prepare a schema/API implementation. The user accepted the Phase 1 acceptance checklist and these resolutions on 2026-12-27. Serialization names, JSON Schema version, Python APIs, solver, numeric tolerances, constructor algorithms, physical brush/material models and persistence format remain implementation choices to be proposed and reviewed.
 
-The following remain mandatory before implementation: user disposition of the Phase 1 acceptance checklist; relation-catalogue definitions for every relation actually selected for the first implementation slice; and a path-by-path implementation proposal with risks, tests and validation. No acceptance checkbox is changed by this proposed resolution. No code, schema, taxonomy, score, fixture, test or generated artifact is authorized or changed by this section.
+Before implementation begins, the selected first-slice relation catalogue must be fully defined and the user must separately approve the path-by-path implementation proposal. Acceptance of the conceptual contract does not authorize code, schema, taxonomy, score, fixture, test or generated-artifact changes.
+
+### 9.5 Phase 2 implementation proposal — for separate authorization
+
+**Proposal status:** Prepared after user acceptance of Phase 1/1.1; not yet authorized for implementation.  
+**Target branch:** `research/three-layer-agi` only.  
+**Protected assets:** `master`, the authoritative Li Bai CWSR v1.2.1 source score, the existing Li Bai CRS v0.3.0 fixture and all existing source scores remain unchanged unless a later, explicit approval names a separate candidate or migration.
+
+#### 9.5.1 Repository baseline and implementation strategy
+
+The current branch already contains the following CRS foundation, verified during this proposal review:
+
+- `layer3_implementation/crs/schemas/crs-core.schema.json` — current CRS Core schema, declaring schema version `0.3.0`.
+- `layer3_implementation/crs/compiler/cwsr_v1_2_1.py` — deterministic CWSR v1.2.1 compiler; preserves source hierarchy, taxonomy concept references and realization tasks.
+- `layer3_implementation/crs/validation.py` — structural, reference, dependency and JSON Schema validation.
+- `layer3_implementation/crs/resolvers/layout.py` and `components.py` — current layout and exact-glyph component resolution.
+- `layer3_implementation/crs/realization/geometry.py`, `layout.py`, `character.py`, `line.py`, `page.py`, `work.py` — current geometry and output-layout realization.
+- Existing regression coverage includes `tests/test_crs_compiler.py`, `tests/test_crs_layout_resolution.py`, `tests/test_crs_component_resolution.py`, `tests/test_crs_simulation.py` and related CRS agent tests.
+
+The recommended architecture inserts a **Character Realization Plan (CRP) planning stage** between compilation/resolution and geometric realization. The compiler remains responsible for faithfully translating the source score into a typed source hierarchy and realization requirements. The planner resolves only supported dependencies into an immutable, traceable plan. The existing realization pipeline consumes a validated plan in a later integration stage. This avoids turning the CWSR compiler into a geometry solver and avoids creating a second compiler.
+
+#### 9.5.2 Proposed implementation phases and exact paths
+
+**Phase A — Baseline lock and contract test inventory**
+
+No production code changes in this phase.
+
+- Inspect and run the current CRS-focused tests before edits: `tests/test_crs_compiler.py`, `tests/test_crs_layout_resolution.py`, `tests/test_crs_component_resolution.py`, `tests/test_crs_simulation.py`, `tests/test_crs_agents.py`, and the CWSR v1.2.1 relation/renderer tests.
+- Record current schema/fixture versions, Li Bai simulation summary, current unresolved/partial behavior, and any pre-existing failures.
+- Confirm that the authoritative Layer-2 score and CRS fixture are clean baselines. Tests must load them read-only and compare their content/digests before and after execution.
+- Do not interpret a pre-existing failure as a regression; record it separately.
+
+**Phase B — Typed CRP contract primitives and schema**
+
+Proposed production paths:
+
+- Add `layer3_implementation/crs/planning/__init__.py`.
+- Add `layer3_implementation/crs/planning/frames.py` for frame declarations, parent/anchor rules, transform composition and coordinate-domain checks.
+- Add `layer3_implementation/crs/planning/relations.py` for relation definitions, operand cardinality/types, direction/inverse/symmetry, units, intervals, tolerance and validation.
+- Add `layer3_implementation/crs/planning/constraints.py` for typed CRS constraints and optional Layer-2 semantic bindings.
+- Add `layer3_implementation/crs/planning/alternatives.py` for alternative-group/candidate lifecycle and selection validation.
+- Add `layer3_implementation/crs/planning/provenance.py` for immutable source identities and multi-parent derivation activities.
+- Add `layer3_implementation/crs/planning/models.py` for the typed plan envelope, CharacterPlan, ComponentPlan, StrokePlan, RelationGraph, UncertaintySet and diagnostics.
+- Add a versioned schema file `layer3_implementation/crs/schemas/crs-core-v0.4.0.schema.json` for the accepted contract. Retain the current `crs-core.schema.json`/v0.3.0 contract as a legacy validation target during this first slice; do not silently reinterpret old instances as v0.4.0.
+
+The proposed v0.4.0 schema must define coordinate frames and anchors, semantic bindings, typed relations/constraints, epistemic status, alternatives, provenance and plan references. It must reject malformed supplied values while preserving omission of optional source-score fields. The versioned schema file is a proposal, not a committed version decision; if repository conventions or migration tests favor a different versioning layout, settle that before writing it.
+
+**Phase C — Compiler mapping and source traceability**
+
+Modify:
+
+- `layer3_implementation/crs/compiler/cwsr_v1_2_1.py`
+
+Responsibilities:
+
+- Preserve exact source event IDs and JSON-pointer/field locations for all mapped concepts and constraints.
+- Preserve taxonomy namespace/domain, exact concept ID and taxonomy revision/version; do not put taxonomy IDs into evidence/source-reference fields.
+- Add versioned mapping-rule identity for semantic concept → CRS constraint mappings.
+- Represent page/layout/line/character/component/stroke scopes without fabricating absent geometry.
+- Keep WORK as semantic scope, not a geometric coordinate frame.
+- Preserve source order and component-local order independently from solver dependency order.
+- Keep the compiler deterministic and non-mutating. No blanket defaults are inserted into the Layer-2 score.
+
+**Phase D — Scope, component and alternative resolution**
+
+Modify:
+
+- `layer3_implementation/crs/resolvers/layout.py`
+- `layer3_implementation/crs/resolvers/components.py`
+- Add or extend the planning modules from Phase B.
+
+The current layout resolver uses a broad origin-precedence merge (`explicit`, `inherited`, `composer_default`, `layer3_resolved`). This must be replaced or wrapped with concept-specific, opt-in inheritance policies. Absence must not trigger inheritance unless the relevant concept/mapping declares allowed source/target scopes and merge behavior. Unspecified conflicts must remain diagnostics, not be resolved by a universal precedence table.
+
+Component resolution must preserve the exact-glyph evidence threshold. A generic component dictionary or unreviewed candidate must not become a verified decomposition. The planner must support an explicit WHOLE_CHARACTER mode only when its method-specific minimum inputs and global constraints are satisfied; otherwise return unresolved/unsupported or an explicitly bounded partial result.
+
+Alternative resolution must preserve candidates, decision revisions, dependencies and review audit history. No arbitrary selection is allowed.
+
+**Phase E — Validation and realization integration**
+
+Modify:
+
+- `layer3_implementation/crs/validation.py`
+- `layer3_implementation/crs/realization/geometry.py`
+- `layer3_implementation/crs/realization/layout.py`
+- `layer3_implementation/crs/realization/character.py`
+- `layer3_implementation/crs/realization/work.py`
+- `layer3_implementation/crs/realization/simulator.py` only where an explicit plan-consumption boundary is required.
+
+Validation must check schema conformance plus cross-object invariants: frame-parent acyclicity, valid GRID anchor, transform compatibility, unique IDs, semantic binding resolution, relation operand types/units, interval bounds, alternative selection rules, provenance parent resolution, plan/source traceability and dependency acyclicity.
+
+Realization integration must consume the validated CRP, not independently repeat semantic inference. Numeric coordinate realization remains in Layer 3. Character-cell scaling is applied exactly once. The normal target path must not consume copied font geometry, source `median_points` or `geometry_path` as target glyph geometry. Any reference-only use remains opt-in and separately labelled.
+
+**Phase F — Tests, isolated candidate and acceptance evidence**
+
+Add:
+
+- `tests/test_crs_planning_frames.py`
+- `tests/test_crs_planning_relations.py`
+- `tests/test_crs_planning_alternatives.py`
+- `tests/test_crs_planning_provenance.py`
+- `tests/test_crs_whole_character.py`
+- `tests/test_crs_schema_v0_4.py`
+- `tests/test_crs_plan_integration.py`
+
+Extend existing compiler, layout, component and simulation tests where their current behavior is intentionally changed. Keep test fixtures minimal and synthetic for contract edge cases; use real calligraphy examples only for end-to-end validation.
+
+After the contract tests pass, generate a **separate candidate** from the authoritative Li Bai CWSR v1.2.1 source. Do not overwrite the authoritative score or current CRS fixture. Compare the candidate against the baseline, validate all provenance and unresolved states, and report any changes in rendering/simulation coverage. A partial output is acceptable only when every omitted/unresolved part is explicit.
+
+#### 9.5.3 Required test and validation matrix
+
+| Area | Required positive tests | Required negative/regression tests |
+|---|---|---|
+| Frames/transforms | PAGE→LAYOUT→LINE→CHARACTER composition; component/stroke transforms; character-local and page/layout GRID anchors | missing/ambiguous parent; invalid anchor; cycle; incompatible units/axes; double character scaling |
+| Relations | directed/inverse and symmetric relations; metric units; intervals; spacing/proportion/negative-space | missing operand/value/unit; invalid endpoint/bounds; unsupported relation; accidental direction; overlap/contact confusion |
+| Semantic binding | exact Layer-2 domain/concept/revision and mapping-rule trace | unknown concept/revision; missing mapping provenance; taxonomy ID misused as evidence ref |
+| Scope | explicitly permitted inheritance and retained source scope | no inheritance by default; scope conflict; same-scope duplicate conflict; no implicit zero/false/neutral |
+| Alternatives | selection, rejection, supersession and compatible multi-select | multiple selections in single-choice group; unresolved group; dependency conflict/cycle; missing review history |
+| WHOLE_CHARACTER | supported method with all declared minimum inputs | character identity/style/target cell alone; missing geometry; unverified decomposition; hidden font fallback |
+| Provenance | source-field identity and multi-parent derived output | missing parent/activity; mutable/unpinned identity; fabricated checksum; loss of evidence limitation |
+| Determinism | identical inputs/profile/algorithm produce identical plan and digest | unstable ordering, hidden environment input, nondeterministic alternative selection |
+| Regression | current compiler and Li Bai fixture remain readable; existing partial behavior remains explicit | source score mutation; fixture mutation; changed baseline output without an explained approved change |
+
+Validation commands should be selected from the repository's actual test configuration during Phase A. At minimum, run the focused CRS/CWSR test modules above, then the complete repository test suite. Record Python/runtime versions and exact command output. Do not claim tests pass until they have actually run in the implementation environment.
+
+#### 9.5.4 Risks and mitigations
+
+1. **Schema/version breakage:** current CRS Core is v0.3.0. Mitigation: introduce a separately versioned v0.4.0 contract and keep v0.3.0 validation intact during the initial slice; no fixture migration without explicit review.
+2. **Over-generalized relation model:** relation semantics can become vague or contradictory. Mitigation: implement only relations whose operands, direction, units, interval and validation rules are fully specified; reject or leave other relations advisory/unavailable.
+3. **Accidental score densification:** planner defaults could be written back into CWSR. Mitigation: immutable source input, separate CRP output, mutation/digest tests and no score rewrite.
+4. **Inheritance behavior changes:** existing tests expect broad parent layout inheritance. Mitigation: replace behavior only after concept-specific policy tests are added; explicitly revise affected tests and explain changed semantics.
+5. **False component certainty:** generic decomposition may be mistaken for exact written-form structure. Mitigation: retain exact-glyph verification and source evidence requirements; default to unresolved/WHOLE_CHARACTER only under sufficiency rules.
+6. **Provenance loss across compiler/planner/renderer:** derived coordinates may lose source lineage. Mitigation: multi-parent provenance graph and end-to-end assertions from output back to source event, taxonomy concept and mapping/algorithm version.
+7. **Font geometry leakage:** reference geometry may silently become target geometry. Mitigation: explicit boundary tests and a separate opt-in reference adapter; no font download or bundled font assets.
+8. **Li Bai fixture contamination:** candidate experiments could overwrite authoritative data. Mitigation: candidate-only output path, baseline digest checks and explicit diff before any promotion.
+
+#### 9.5.5 Change exclusions
+
+The first implementation slice MUST NOT:
+
+- modify `master`;
+- overwrite the authoritative Li Bai CWSR v1.2.1 score or existing CRS fixture;
+- make optional Layer-2 spatial fields mandatory;
+- move Layer-2 semantic taxonomies into Layer 3 or create duplicate semantic taxonomies;
+- add numeric geometric measurements to Layer-2 scores merely to satisfy the planner;
+- download, bundle or rely on font files for target geometry;
+- add physical brush-force/speed/angle claims from static images;
+- alter unrelated Layer-1 research/agent workflows, RSL, PDF renderer or generated artifacts unless a separately approved dependency is demonstrated.
+
+#### 9.5.6 Approval gate
+
+The user has accepted the Phase 1 and Phase 1.1 conceptual requirements. This section is the proposed implementation plan, not implementation authorization. Before code changes, the user must explicitly approve this path list and scope, or amend it. Any additional files, schema-version migration, fixture changes or scope expansion discovered during implementation must be reported for approval before being performed.
 
 ## 10. Deferred decisions
 
