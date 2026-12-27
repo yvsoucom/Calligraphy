@@ -6752,3 +6752,5 @@ Continued the user's requested visual-decomposition and stroke-evidence research
 - All findings retain `promotion_effect` as non-promoting/tree-only. No component membership or compound-stroke record added; no composer, Li Bai score, candidate, or Layer 3 changed. CRS remains fail-closed.
 
 Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-component-order-and-compound-stroke-web-research.md`.
+
+- Exact CNS11643 sequence strings were also saved: 霜 `一丶乚丨丶丶丿丶一丨丿丶丨乚一一一` (17); 疑 `一乚丿一一丿丶乚丶乚丨一丿丶` (14); 望 `丶一㇕丿㇕丶丶丿一丨一` (11). These remain source-profile sequences, not component-local stroke ownership.
