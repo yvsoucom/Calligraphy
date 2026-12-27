@@ -58,7 +58,7 @@ class CRS040ContractTests(unittest.TestCase):
             if item["code"] == "CRS_SCORE_INSTANCE_BLOCKED_UNRESOLVED_STROKES"
         )
         self.assertEqual(diagnostic["severity"], "ERROR")
-        self.assertIn("153 strokes remain", diagnostic["message"])
+        self.assertIn("153 stroke records do not yet", diagnostic["message"])
         with self.assertRaisesRegex(ValueError, "153 unresolved stroke"):
             assert_score_instance_ready(self.plan)
 
