@@ -7668,3 +7668,33 @@ The user approved implementation of the previously saved character-form research
 - Official source pages inspected: https://www.dong-chinese.com/wiki and https://blog.dong-chinese.com/2022/05/04/character-wiki.html.
 - Registry commit: `4dfb6b215a4722697c7f77bec4973bc4402ac7ce`; policy commit: `ebbd96f603f178ec839634c00566dc8d5b824a89`.
 - No Layer-2 score instances, component registries, composer behavior, or `master` branch were changed. Validation/CI status to be checked separately.
+
+
+## 2026-12-28 — Enable registered web research in Li Bai score regeneration
+
+**Record type:** User-approved generator/workflow correction  
+**Branch:** `research/three-layer-agi`
+
+### User request
+The user asked whether the Li Bai regeneration command's explicit `use_web_research=False` should be changed to `True`, and requested that this discussion be saved.
+
+### Changes committed
+1. Updated `tools/generate_cwsr_score.py` so both the text-request and JSON-request paths call the general composer with `use_web_research=True`.
+   - Commit: `f0ffcf1c8c9c7b736f6a549e6a2712c1d82ba462`
+2. Updated `.github/workflows/generate-libai-score.yml`.
+   - Added the generator, bilingual research module, shared discovery module, source registry and character-form policy to the regeneration workflow's path filters.
+   - Passed the GitHub Actions secret `BRAVE_SEARCH_API_KEY` into the generation step as an environment variable. The secret value is not stored in the repository or exposed in logs by this record.
+   - Commit: `9a455b3c4791c3cefff9748337338b1f64e87cf2`
+
+### Research and evidence behavior
+- The general composer already defaults `use_web_research=True`; the generator had overridden that default with `False`. The generator now no longer disables the approved research behavior.
+- The regeneration workflow supplies `BRAVE_SEARCH_API_KEY` from repository Actions secrets. If the secret is not configured, the research subsystem is expected to report search unavailability rather than claim that live searches were completed.
+- Searches cover the registered official simplified/traditional source contexts and supplementary IDS/Unicode sources. Exact glyphs and language/form contexts remain separate; no guessed simplified/traditional conversion is made.
+- Search hits and retrieved text remain unreviewed candidates. They cannot automatically verify compound classification, attach character components, or establish stroke ownership.
+- This enables live web research during generation; it does not make candidate findings reviewed knowledge.
+
+### Regeneration status at time of record
+- The workflow update is expected to trigger the Li Bai regeneration workflow on this branch because the workflow file is one of its watched paths.
+- The generated score and coverage report have not yet been inspected or accepted in this record. Check the workflow run, search status, tests, schema/semantic validation and resulting diff before treating the regenerated score as authoritative.
+- No direct manual edit was made to the canonical Layer-2 score instance in this change.
+- `master` remains untouched.
