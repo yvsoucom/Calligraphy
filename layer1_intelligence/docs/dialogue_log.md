@@ -6799,5 +6799,5 @@ Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-compone
 - Added schema fields `character_form_type` and child `position`, with semantic consistency checks. Added a MIT-licensed regression test module and a detailed research/implementation report.
 - GitHub Actions parent run showed the dedicated Layer-2 and Layer-1 suites passed, but the full suite failed on two stale WORK-count expectations (166 vs manifest 172). Updated those assertions to 173 to account for the added taxonomy concept.
 - No component stroke ownership, stroke partition, metric geometry, brush execution, Li Bai authoritative source score/candidate, Layer 3, or CRS gate was changed. CRS remains fail-closed.
-- Implementation commit: `1d1c8c1c11828aa5f486030f1842cf2bbee0008e`. GitHub Actions results are pending verification.
+- Implementation commit: `1d1c8c1c11828aa5f486030f1842cf2bbee0008e`. GitHub Actions run 52161735146 passed: the CWSR v1.2.1 schema/semantic conformance stage and the complete unittest suite both succeeded. https://github.com/yvsoucom/Calligraphy/actions/runs/52161735146
 - Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-recursive-character-decomposition-composer.md`.
