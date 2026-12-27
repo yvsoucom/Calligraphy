@@ -6764,3 +6764,14 @@ Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-compone
 - No component stroke membership or compound-stroke record promoted; no composer, Li Bai source/candidate, or Layer 3 changed.
 
 Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-component-order-and-compound-stroke-web-research.md`.
+
+
+## 2026-12-28 — CWSR v1.2.1 component topology and measured geometry schema patch
+
+- Extended the active v1.2.1 JSON Schema with an optional recursive `component_tree` on character occurrences. The tree is tied to exact glyph form and script profile and uses ordered IDS operators. It distinguishes verified exact-glyph, candidate and unresolved decomposition states.
+- Added an IDS operator registry to the WORK character-structure taxonomy. Operators encode qualitative topology (left/right, above/below, enclosure, overlay, etc.) only; operand order is not stroke order.
+- Extended relative geometry with optional normalized component bounding boxes and mandatory exemplar-bound measurement context whenever a bounding box is present: exact glyph exemplar, script profile, top-left origin and documented measurement method, with optional uncertainty and provenance.
+- Updated WORK component, character-structure and spatial-geometry taxonomies and recalculated their manifest concept counts.
+- This is a Layer-2 representation/schema patch only. No exact-glyph component memberships, stroke ownership, or measured boxes were added to any score instance. No composer, semantic validator, renderer, CRS, authoritative Li Bai source score/candidate, or Layer 3 changed. CRS remains fail-closed.
+- JSON parsing is the validation performed for this patch; semantic integration and end-to-end authoring/rendering tests remain explicitly outstanding.
+- Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-cwsr-v1-2-1-component-topology-geometry-schema-patch.md`.
