@@ -11,7 +11,9 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from layer1_intelligence.knowledge.knowledge_discovery import retrieve_sqlite_knowledge
+from layer1_intelligence.knowledge.knowledge_discovery import (
+    retrieve_sqlite_knowledge, sqlite_claims_as_partial_knowledge,
+)
 from layer1_intelligence.knowledge.knowledge_store import (
     open_knowledge_database, upsert_source, upsert_character, add_claim,
     add_claim_evidence, review_claim, add_decomposition_candidate,
@@ -297,6 +299,16 @@ class GeneralComposerTests(unittest.TestCase):
             self.assertEqual(len(result["approved_decompositions"]), 1)
             self.assertFalse(result["promotion_performed"])
             self.assertFalse(result["score_mutation_performed"])
+            partial = sqlite_claims_as_partial_knowledge(result, {
+                "tasks": [
+                    {"scope": "character", "scope_content": "永", "node_id": "char-yong"},
+                    {"scope": "character", "scope_content": "山", "node_id": "char-shan"},
+                ]
+            })
+            self.assertEqual(len(partial), 1)
+            self.assertEqual(partial[0]["domain"], "WORK")
+            self.assertEqual(partial[0]["applies_to"], ["char-yong"])
+            self.assertFalse(partial[0]["coverage_complete"])
 
     def test_sqlite_retrieval_is_fail_soft_when_database_is_missing(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -55,6 +55,7 @@ try:
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge, retrieve_sqlite_knowledge,
+        sqlite_claims_as_partial_knowledge,
     )
     from layer1_intelligence.knowledge.character_form_research import (
         execute_character_form_research,
@@ -70,6 +71,7 @@ except ImportError:
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge, retrieve_sqlite_knowledge,
+        sqlite_claims_as_partial_knowledge,
     )
     from layer1_intelligence.knowledge.character_form_research import (
         execute_character_form_research,
@@ -1789,13 +1791,6 @@ def compose_score(
         script_profile=request.script_profile,
         character_form=target_character_form,
     )
-    # Character-form research is part of the general composer, not a poem-specific
-    # workflow. It reads registered Layer-1 sources and keeps web hits unreviewed.
-    character_form_web_research = execute_character_form_research(
-        score, language=request.language, script_profile=request.script_profile,
-        knowledge_root=effective_knowledge_root, enabled=use_web_research,
-        read_limit=research_read_limit,
-    )
     character_form_coverage = _apply_character_form_classification(
         score, request, effective_knowledge_root
     )
@@ -1816,7 +1811,6 @@ def compose_score(
     coverage["reviewed_compound_stroke_evidence"] = reviewed_compound_coverage
     coverage["component_membership"] = component_membership_coverage
     coverage["character_form_classification"] = character_form_coverage
-    coverage["character_form_web_research"] = character_form_web_research
     coverage["script_component_registry"] = component_registry_coverage
     coverage["component_stroke_sequence_inference"] = component_sequence_inference
     coverage["sqlite_knowledge"] = sqlite_knowledge
@@ -1861,6 +1855,12 @@ def compose_score(
                 "gaps": glyph_knowledge.get("gaps", []),
             }
     reviewed_records = load_reviewed_knowledge(effective_knowledge_root)
+    sqlite_partial_records = sqlite_claims_as_partial_knowledge(sqlite_knowledge, analysis_plan)
+    reviewed_records.extend(sqlite_partial_records)
+    coverage["sqlite_partial_evidence"] = {
+        "record_count": len(sqlite_partial_records),
+        "coverage_effect": "partial_evidence_only; cannot close a task gap or be applied to the score",
+    }
     coverage["local_knowledge_coverage"] = assess_local_knowledge_coverage(
         analysis_plan, reviewed_records
     )
@@ -1910,6 +1910,37 @@ def compose_score(
         "Layer-1 knowledge. An external search provider must collect candidates; "
         "candidates require claim-level review before use or corpus promotion."
     )
+    # Only after SQLite retrieval and local gap analysis, run character-form
+    # web research for exact glyphs whose WORK/character knowledge is still open.
+    gap_glyphs = {
+        str(item.get("scope_content"))
+        for item in coverage["local_knowledge_coverage"]["gaps"]
+        if item.get("scope") == "character" and item.get("domain") == "WORK"
+        and isinstance(item.get("scope_content"), str)
+        and len(item.get("scope_content")) == 1
+    }
+    research_score = deepcopy(score)
+    for research_page in research_score.get("work", {}).get("pages", []):
+        for research_line in research_page.get("lines", []):
+            research_line["characters"] = [
+                character for character in research_line.get("characters", [])
+                if character.get("glyph") in gap_glyphs
+            ]
+    if gap_glyphs:
+        character_form_web_research = execute_character_form_research(
+            research_score, language=request.language,
+            script_profile=request.script_profile,
+            knowledge_root=effective_knowledge_root, enabled=use_web_research,
+            read_limit=research_read_limit,
+        )
+    else:
+        character_form_web_research = {
+            "discovery_status": "not_required",
+            "reason": "No uncovered exact-glyph WORK/character tasks remain after local knowledge analysis.",
+            "unique_glyph_count": 0, "search_request_count": 0,
+            "candidates": [], "candidate_count": 0,
+        }
+    coverage["character_form_web_research"] = character_form_web_research
     if research_agent is not None:
         coverage["character_agent_research"] = run_notation_agent_for_character_gaps(
             character_knowledge,

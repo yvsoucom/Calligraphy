@@ -7806,3 +7806,10 @@ The user approved changing the general composer so it searches the shared Layer-
 - User explicitly approved this five-file implementation scope and regression tests. No Layer-2 score instance or taxonomy is in scope.
 - Run focused composer and knowledge-store tests, then repository tests/CI. Record actual outcomes and resulting commit IDs here before considering the change complete.
 - `master` remains untouched.
+
+
+### Follow-up implementation correction — enforce gap-driven external search
+- Final code-path inspection found that the legacy character-form web-search call still ran before hierarchical gap analysis, despite the new SQLite-first retrieval. This was corrected before treating the workflow as complete.
+- Moved character-form web research to after the reviewed local-knowledge coverage calculation. It now receives a copy of the score filtered to exact glyphs with uncovered WORK/character tasks; when no such glyph gaps remain, the search is marked `not_required`.
+- Approved SQLite claims with supporting source evidence are mapped into the analysis as partial exact-character/domain evidence. Because the database stores claim-level approvals rather than task-completeness declarations, these claims cannot close a task gap or be applied to the score automatically. Unreviewed claims remain excluded from reviewed coverage.
+- Added regression assertions for partial-evidence mapping. This preserves the sequence: SQLite retrieval → local reviewed knowledge/gap analysis → gap-driven external research.

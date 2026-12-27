@@ -68,8 +68,11 @@ def retrieve_sqlite_knowledge(
                 item = dict(row)
                 item["evidence"] = [dict(e) for e in db.execute(
                     """SELECT ce.relation,ce.evidence_text,ce.locator,ce.source_id,
-                              ce.document_id,s.title AS source_title,s.url AS source_url
-                       FROM claim_evidence ce LEFT JOIN sources s ON s.source_id=ce.source_id
+                              ce.document_id,COALESCE(ce.source_id,sd.source_id) AS evidence_source_id,
+                              s.title AS source_title,s.url AS source_url
+                       FROM claim_evidence ce
+                       LEFT JOIN source_documents sd ON sd.document_id=ce.document_id
+                       LEFT JOIN sources s ON s.source_id=COALESCE(ce.source_id,sd.source_id)
                        WHERE ce.claim_id=? ORDER BY ce.evidence_id""",
                     (row["claim_id"],),
                 ).fetchall()]
@@ -125,6 +128,48 @@ def retrieve_sqlite_knowledge(
         }
     except (sqlite3.Error, OSError, ValueError) as exc:
         return {**base, "status": "database_read_error", "warning": str(exc)}
+
+
+def sqlite_claims_as_partial_knowledge(
+    sqlite_report: dict[str, Any], analysis_plan: dict[str, Any],
+) -> list[dict[str, Any]]:
+    """Map approved, evidence-backed SQLite claims to partial exact-node context.
+
+    A single approved claim is not assumed to complete a WORK/RHYTHM/PERFORMANCE
+    task. These records therefore contribute partial evidence only and cannot
+    close a coverage gap or be applied to the score automatically.
+    """
+    tasks_by_glyph: dict[str, list[str]] = {}
+    for task in analysis_plan.get("tasks", []):
+        glyph = task.get("scope_content")
+        if task.get("scope") == "character" and isinstance(glyph, str) and len(glyph) == 1:
+            tasks_by_glyph.setdefault(glyph, []).append(str(task.get("node_id") or ""))
+    records = []
+    for claim in sqlite_report.get("reviewed_claims", []):
+        glyph = claim.get("subject_id")
+        domain = str(claim.get("predicate") or "").partition(":")[0].upper()
+        if domain not in DOMAINS or glyph not in tasks_by_glyph:
+            continue
+        evidence = [e for e in claim.get("evidence", []) if e.get("relation") == "supports"]
+        source_ids = list(dict.fromkeys(
+            str(e.get("evidence_source_id") or e.get("source_id"))
+            for e in evidence if e.get("evidence_source_id") or e.get("source_id")
+        ))
+        if not source_ids:
+            continue
+        records.append({
+            "knowledge_id": f"sqlite-claim-{claim.get('claim_id')}",
+            "record_id": f"sqlite-claim-{claim.get('claim_id')}",
+            "claim": claim.get("claim_text"), "domain": domain,
+            "scope": "character",
+            "applies_to": [x for x in tasks_by_glyph[glyph] if x],
+            "source_ids": source_ids, "evidence_claims": evidence,
+            "review_status": "reviewed", "coverage_complete": False,
+            "coverage_level": "claim_level_partial", "exact_glyph": glyph,
+            "script_profile": sqlite_report.get("script_profile"),
+            "origin": "shared_layer1_sqlite",
+        })
+    return records
 
 
 def assess_local_knowledge_coverage(

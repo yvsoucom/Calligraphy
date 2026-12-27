@@ -64,3 +64,8 @@ The general CWSR composer queries `data/layer1_intelligence/knowledge.sqlite3` b
 SQLite retrieval is context for subsequent knowledge-gap analysis; it does not automatically mutate a score, approve a claim, infer unsupported stroke plans, or export anything to Layer 2. File-based reviewed knowledge and existing exact-scope resolver rules remain in force. External research is planned only after the reviewed local-knowledge coverage analysis identifies remaining WORK, RHYTHM or PERFORMANCE gaps. External hits and excerpts remain unreviewed.
 
 The composer accepts an optional `knowledge_database_path` for isolated tests or an explicitly selected database. The default is the tracked repository database. A missing/unreadable database is reported in the coverage output and does not prevent the established file-based workflow from running.
+
+
+### Gap-driven research order
+
+Approved SQLite claims with supporting source evidence are added to local coverage analysis as **partial evidence only**. The database stores individual claims, not a declaration that an entire task/domain is complete; therefore a single approved claim cannot close a WORK, RHYTHM or PERFORMANCE gap or be applied to the score. Unreviewed claims and candidate decompositions remain separate retrieval context. Character-form web research runs only after this coverage analysis and is restricted to exact glyphs that still have uncovered WORK/character tasks. If no such gaps remain, the character-form search is skipped.
