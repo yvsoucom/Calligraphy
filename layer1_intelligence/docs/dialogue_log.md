@@ -5583,3 +5583,43 @@ The user approved incorporating the latest clarification into the Phase 1 specif
 ### Change-control
 
 This is a documentation-only revision authorized by the user's instruction. It does not authorize implementation or schema/taxonomy/score migration. The Phase 1 specification remains subject to review of its listed acceptance criteria; implementation requires separate scope approval. Work remains on `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-27 — Phase 1 CRS contract review and acceptance-criteria assessment
+
+**Record type:** Documentation review and recommendations; user approval still required for acceptance closure  
+**Branch:** `research/three-layer-agi`  
+**Specification:** `layer1_intelligence/docs/research_decisions/2026-12-27-crs-relative-geometry-contract-and-character-plan-ir.md`
+
+At the user's direction, the Phase 1 acceptance checklist and deferred decisions were reviewed and this discussion was saved. The review found the architecture coherent at the conceptual level: Layer-2 human-usable notation semantics remain distinct from Layer-3 executable geometry; score-instance optionality is preserved; frames/transforms, topology, provenance, uncertainty and source traceability are explicitly addressed; and normal target realization excludes font-geometry fallback.
+
+### Recommended acceptance dispositions
+
+- Accept the canonical normalized character frame, with an explicit policy for permitted geometry overhang beyond the logical [0,1] × [0,1] writing cell.
+- Accept the column-vector transform convention and exactly-once character scaling rule.
+- Accept CHARACTER, COMPONENT, STROKE and GRID frames, while clarifying how a GRID frame references a Layer-2 grid concept and anchors to character/page/layout context.
+- Accept the initial constraint strengths and execution vocabulary, provided Layer-3 operators do not become a competing Layer-2 semantic taxonomy.
+- Accept Layer-2 ownership of spatial notation and traditional grids; preserve an explicit optional reference from a CRS constraint/mapping to its originating Layer-2 notation concept.
+- Accept topology and ordering as first-class relations, and keep solver dependency order separate from notation order.
+- Accept the five epistemic statuses and alternative groups as separate mechanisms.
+- Accept the conceptual CRP responsibilities; defer serialization and API choices.
+- Accept WHOLE_CHARACTER only as an explicit composition mode, never as a silent fallback or invented decomposition.
+- Accept the no-font-geometry-fallback, deterministic execution and source-event traceability requirements.
+
+### Clarifications identified before Phase 1 closure
+
+1. Define how geometry outside the normalized writing-cell domain is represented, permitted and diagnosed.
+2. Define GRID frame anchoring and scope.
+3. Ensure Layer-2 semantic concepts can be traced into their Layer-3 CRS constraints through an explicit concept reference or equivalent mapping.
+4. Define evidence criteria for verified exact-character component decomposition; generic component dictionaries alone are not sufficient proof of a particular written form.
+5. Define when supported inputs are sufficient for WHOLE_CHARACTER planning and when the planner must remain unresolved.
+
+The first three clarifications should be settled before schema/API design. The latter two should be settled before planner behavior is implemented.
+
+### Deferred decisions
+
+The existing deferred list remains appropriate: JSON Schema serialization/version, Python APIs, solver/objective, numeric tolerances, stroke-family algorithms, physical brush/material models, artist-specific profiles and execution-artifact persistence. These are not prerequisites for deciding the architecture, but should remain outside Phase 1 until separately designed and approved.
+
+### Change-control
+
+The specification's acceptance checklist remains unchecked; this review is a recommendation, not the user's acceptance of the criteria. The specification's review-status section records the findings. No code, schema, taxonomy, CWSR/CRS score, fixture, simulator, renderer or generated artifact was changed. No implementation phase is authorized. Work remains on `research/three-layer-agi`; `master` remains untouched.
