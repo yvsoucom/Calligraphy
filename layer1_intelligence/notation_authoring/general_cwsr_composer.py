@@ -56,6 +56,9 @@ try:
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
     )
+    from layer1_intelligence.knowledge.character_form_research import (
+        execute_character_form_research,
+    )
 except ImportError:
     from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan, complete_hierarchical_analysis
     from taxonomy_annotation_mapper import apply_explicit_taxonomy_annotations
@@ -249,7 +252,7 @@ def _apply_character_form_classification(
     counts = {
         "independent_verified_gf0013": 0,
         "compound_verified_reviewed_components": 0,
-        "independent_provisional": 0,
+        "compound_provisional": 0,
         "occurrences": 0,
     }
     has_gf_provenance = False
@@ -317,26 +320,26 @@ def _apply_character_form_classification(
                     }
                     counts["compound_verified_reviewed_components"] += 1
                 else:
-                    character["character_form_type"] = "independent"
+                    character["character_form_type"] = "compound"
                     character["character_form_evidence"] = {
                         "evidence_status": "provisional",
                         "review_required": True,
-                        "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                        "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
                         "exact_glyph": glyph,
                         "language_scope": request.language or "unspecified",
                         "source_refs": [],
                         "provenance_refs": [],
                         "rationale": (
-                            "Binary fallback required by project policy. Positive GF 0013—2009 membership "
-                            "was not established for this exact language form, and no reviewed exact-glyph "
-                            "compound structure was available. Absence from the standard is not evidence "
-                            "of compound structure; this provisional independent assignment requires review."
+                            "The project requires a binary 独体字/合体字 output. No applicable positive "
+                            "independent-character authority or reviewed exact-glyph compound decomposition "
+                            "was available. 'compound' is therefore a provisional routing label for further "
+                            "research, not a verified structural claim. Search candidates remain unreviewed "
+                            "and do not authorize attaching unsupported component parts."
                         ),
                     }
-                    # Keep any unreviewed IDS/CNS decomposition explicitly as a candidate
-                    # only. It does not establish compound structure and must not be
-                    # promoted into verified component membership.
-                    counts["independent_provisional"] += 1
+                    # Existing IDS/CNS material remains explicitly candidate-only;
+                    # it cannot verify the compound label or component ownership.
+                    counts["compound_provisional"] += 1
     if has_gf_provenance:
         provenance = score.setdefault("provenance", [])
         if not any(item.get("provenance_id") == "prov-gf0013-2009"
@@ -1772,6 +1775,13 @@ def compose_score(
         script_profile=request.script_profile,
         character_form=target_character_form,
     )
+    # Character-form research is part of the general composer, not a poem-specific
+    # workflow. It reads registered Layer-1 sources and keeps web hits unreviewed.
+    character_form_web_research = execute_character_form_research(
+        score, language=request.language, script_profile=request.script_profile,
+        knowledge_root=effective_knowledge_root, enabled=use_web_research,
+        read_limit=research_read_limit,
+    )
     character_form_coverage = _apply_character_form_classification(
         score, request, effective_knowledge_root
     )
@@ -1792,6 +1802,7 @@ def compose_score(
     coverage["reviewed_compound_stroke_evidence"] = reviewed_compound_coverage
     coverage["component_membership"] = component_membership_coverage
     coverage["character_form_classification"] = character_form_coverage
+    coverage["character_form_web_research"] = character_form_web_research
     coverage["script_component_registry"] = component_registry_coverage
     coverage["component_stroke_sequence_inference"] = component_sequence_inference
     coverage["character_knowledge"] = character_knowledge
