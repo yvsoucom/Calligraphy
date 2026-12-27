@@ -140,7 +140,19 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                     # A source label or font-derived landmark is not a solved CRS
                     # realization. Require reviewed compound type and non-font
                     # calligraphic geometry before a stroke is score-instance-ready.
-                    membership = stroke.get("component_membership") or {}
+                    membership_source = stroke.get("component_membership")
+                    membership_source = membership_source if isinstance(membership_source, dict) else {}
+                    membership = {
+                        "status": membership_source.get("status", "UNRESOLVED"),
+                        "component_id": membership_source.get("component_id"),
+                        "component_sequence_index": membership_source.get("component_sequence_index", stroke.get("component_sequence_index")),
+                        "character_sequence_index": membership_source.get("character_sequence_index", stroke.get("character_sequence_index", stroke_index)),
+                        "review_required": membership_source.get("review_required", True),
+                        "source_refs": list(membership_source.get("source_refs", stroke.get("source_refs", []))),
+                        "provenance_refs": list(membership_source.get("provenance_refs", [])),
+                    }
+                    if membership_source.get("reason"):
+                        membership["reason"] = membership_source["reason"]
                     membership_ready = (
                         membership.get("status") == "ASSIGNED"
                         and isinstance(membership.get("component_id"), str)
