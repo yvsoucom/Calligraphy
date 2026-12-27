@@ -73,6 +73,17 @@ class CharacterFormClassificationTests(unittest.TestCase):
         self.assertEqual("compound",char["character_form_type"])
         self.assertEqual("verified",char["character_form_evidence"]["evidence_status"])
 
+    def test_repeated_same_glyph_components_still_form_a_compound(self):
+        score=self._score(["林"])
+        char=score["work"]["pages"][0]["lines"][0]["characters"][0]
+        char["components"]=[
+            {"component_id":"wood-left","glyph":"木","decomposition_status":"verified_exact_glyph","source_refs":["reviewed-source"]},
+            {"component_id":"wood-right","glyph":"木","decomposition_status":"verified_exact_glyph","source_refs":["reviewed-source"]},
+        ]
+        _apply_character_form_classification(score,AuthoringRequest(text="林",language="zh-Hans"),KNOWLEDGE)
+        self.assertEqual("compound",char["character_form_type"])
+        self.assertEqual("verified",char["character_form_evidence"]["evidence_status"])
+
     def test_non_simplified_language_does_not_inherit_gf_membership(self):
         score=self._score(["月"])
         _apply_character_form_classification(score,AuthoringRequest(text="月",language="zh-Hant"),KNOWLEDGE)
