@@ -14,7 +14,7 @@ import sqlite3
 from typing import Any, Iterable
 
 DEFAULT_DATABASE_PATH = Path(__file__).resolve().parents[2] / "data" / "layer1_intelligence" / "knowledge.sqlite3"
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 def _now() -> str:
@@ -118,6 +118,20 @@ def initialize_database(db: sqlite3.Connection) -> None:
     CREATE INDEX IF NOT EXISTS idx_research_candidates_node ON research_candidates(node_id);
     CREATE INDEX IF NOT EXISTS idx_claims_status ON claims(status);
     CREATE INDEX IF NOT EXISTS idx_decompositions_scope ON character_decompositions(glyph,script_profile);
+    CREATE TABLE IF NOT EXISTS source_assessments(
+      assessment_id INTEGER PRIMARY KEY, source_id TEXT NOT NULL REFERENCES sources(source_id),
+      trust_status TEXT NOT NULL CHECK(trust_status IN ('trusted','provisional','rejected')),
+      assessment_basis TEXT NOT NULL, assessed_by TEXT NOT NULL, assessed_at TEXT NOT NULL,
+      scope_json TEXT NOT NULL DEFAULT '{}', metadata_json TEXT NOT NULL DEFAULT '{}');
+    CREATE INDEX IF NOT EXISTS idx_source_assessments_source ON source_assessments(source_id,assessed_at);
+    CREATE TABLE IF NOT EXISTS trusted_import_batches(
+      batch_id TEXT PRIMARY KEY, package_sha256 TEXT NOT NULL UNIQUE,
+      imported_by TEXT NOT NULL, imported_at TEXT NOT NULL, counts_json TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS trusted_import_records(
+      record_id INTEGER PRIMARY KEY, batch_id TEXT NOT NULL REFERENCES trusted_import_batches(batch_id),
+      record_type TEXT NOT NULL CHECK(record_type IN ('source','document','claim')),
+      external_id TEXT NOT NULL, local_id TEXT NOT NULL, payload_sha256 TEXT NOT NULL,
+      UNIQUE(batch_id,record_type,external_id));
     """)
     if db.execute("SELECT 1 FROM schema_migrations WHERE version=?", (SCHEMA_VERSION,)).fetchone() is None:
         db.execute("INSERT INTO schema_migrations VALUES(?,?)", (SCHEMA_VERSION,_now()))
