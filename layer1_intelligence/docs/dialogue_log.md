@@ -4786,3 +4786,71 @@ Reason: the old bridge consumed the former CWSR `systems[].characters[].stroke_p
 **Not changed:** binary fonts/assets. DejaVuSans is used by `fonts.py`; two other bundled TTFs had no discovered code references, but no move/delete was made because asset licensing and intended use require a separate decision. No Layer-2 source score, CRS fixture, simulator behavior, or `master` content was modified.
 
 Updated Layer-3 and RSL READMEs to identify the current CRS simulator and clearly label the archived bridge and generated procedural seed files.
+
+
+## 2026-12-27 — Grid-relative, component-based stroke compiler direction
+
+**Record type:** Architecture decision/proposal captured from discussion; implementation not yet authorized  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Audited base commit:** `ff22ea491a092626c54aff9ff0e1e01d5aebf3ce`
+
+### User's core correction
+
+Stroke geometry must not be treated as a universal set of absolute points. A calligraphic stroke is situated within a character's writing space and is shaped by the character grid, character structure, component placement, neighboring strokes, script/style, and the applicable exemplar. A human calligrapher works relationally: the beginning and ending of a stroke, its direction, curvature, proportions and connections are understood relative to a local frame and structural guides.
+
+A Jiugongge or another grid may provide a useful reference frame, but it is not itself the stroke and must not force every trajectory onto grid lines. The grid is a coordinate/constraint vocabulary for describing relative placement and relationships. A stroke's start/end and internal landmarks should therefore be represented in local normalized or grid-relative coordinates, with explicit relationships to character/component frames. Output pixel coordinates are derived only at realization time.
+
+### Shu Dao as the motivating example
+
+The legacy Shu Dao score at `layer2_notation/notation_instance/legacy/shu_dao_score/shu_dao_score1/shu_dao_score.json` provides useful structural evidence for the intended direction:
+- Character structure includes a local 9×9-like coordinate convention and named relationships such as start/start, end/start and middle/end.
+- Character composition can identify component parts, for example 禾 and 口, and associate component regions with stroke IDs.
+- Compound stroke records can carry ordered constituent segments, such as a compound type with heng/zhe/gou parts.
+- These are useful examples of grid-relative and component-relative notation, but this legacy instance is an example/witness, not a schema authority. Its individual coordinates and semantic claims must not be generalized without checking their source and status.
+
+The current Layer-3 hierarchical page/line/character layout and optional Jiugongge/9×9 guide support are only output-frame scaffolding. They do not yet provide the component-aware stroke compiler described here.
+
+### Proposed compiler responsibilities
+
+The next compiler should be treated as a knowledge-grounded notation compiler, conceptually similar to the Layer-1 General CWSR Composer, rather than as a fixed-coordinate renderer.
+
+1. **Parse the authored notation and structure.** Read the work/page/line/character hierarchy, script/style, character components, stroke identities, stroke order, relationships, rhythm and performance. Preserve the distinction between authored statements and compiler-resolved details.
+2. **Establish local frames.** Build character-local and component-local coordinate frames. Support Jiugongge 3×3 and 9×9, normalized coordinates, and other explicitly declared grids. Define transformations between component → character → line → page → output. Grid choice and frame provenance must be explicit.
+3. **Compile component structure first.** Resolve character decomposition and component placement before detailed stroke realization. Reuse component-part knowledge and component-to-stroke membership where supported by the score or reviewed sources. Do not assume a radical decomposition is universal across scripts, styles or exemplars.
+4. **Prioritize compound stroke types.** For each recognized compound stroke, preserve its whole-stroke identity and compile its ordered constituent sequence using reviewed atomic/primitive stroke concepts. Record junctions, continuity, direction changes, relative landmarks and component relationships. Keep the whole compound identity as well as its internal parts; do not flatten away the conventional whole-stroke type.
+5. **Resolve atomic stroke primitives.** Define reusable primitive descriptions and their relative geometric/structural constraints. Compound types should compose these primitives rather than duplicate unrelated drawing algorithms. A named stroke type alone is not enough to infer a unique path or brush action.
+6. **Research and retrieve missing knowledge.** When the score omits component, stroke-segment, grid-anchor, proportion, connection or style details, assess local reviewed knowledge first, then formulate targeted searches for authoritative standards, university/museum material, specialist references and exact named exemplars. Search should be claim-specific, not a broad scrape.
+7. **Compile only justified details.** Promote sourced facts only within the source's actual scope. Keep direct source statements, observations from an exact exemplar, cross-source synthesis, hypotheses, implementation defaults and unresolved fields separately labelled. Do not silently turn a plausible geometric guess into calligraphic fact.
+8. **Emit a traceable intermediate representation.** Produce a renderer-neutral compiled plan containing source score/event IDs, component tree, grid/frame definitions, compound-to-primitive decomposition, relative landmarks/constraints, provenance, evidence status, confidence, alternatives and unresolved items. Layer 3 then realizes that plan into trajectories and SVG/PNG according to performer/brush/material profiles.
+9. **Preserve immutability and feedback.** Do not rewrite the authoritative Layer-2 score during compilation. Compiler enrichments belong in a derived candidate or compiled intermediate record with explicit links to source IDs. RSL feedback should distinguish notation/knowledge gaps from backend/physics/rendering errors.
+
+### Evidence and uncertainty policy
+
+- The current Kaishu WORK taxonomy is a 32-entry proposed catalogue. Its own compound policy says whole-stroke identity is distinct from ordered segment structure and warns against inferring decomposition merely from a curved or multi-directional path.
+- Current compound entries with `UNRESOLVED_PENDING_REVIEW` segmentation are research tasks, not permission to invent their internal structure.
+- Use evidence states already established by the taxonomy/knowledge workflow (for example PROPOSED, SOURCE_SUPPORTED, EXPERT_REVIEWED, VALIDATED, REJECTED) and retain source IDs, exact claims, source locations, applicability and review status.
+- A modern standard may support a general stroke name but not the exact historical shape of a named master's exemplar. Exact shape and component placement require exemplar-specific evidence.
+- If research cannot resolve a detail, leave it explicitly unresolved and expose alternatives; do not fabricate geometry or silently substitute a different stroke handler.
+
+### Proposed implementation sequence
+
+1. Audit the Shu Dao legacy instance and current CWSR/CRS contracts; extract reusable structural patterns without treating legacy fields as canonical.
+2. Define the renderer-neutral grid/frame and component-tree intermediate representation, including coordinate conventions and provenance.
+3. Expand and review compound stroke taxonomy entries first: whole-stroke identity, ordered constituent concepts, junction semantics, and evidence links. Then formalize atomic primitives used by those compounds.
+4. Build the knowledge retrieval/research adapter in the style of the General CWSR Composer: local coverage assessment → targeted source discovery → claim-level extraction → contradiction/applicability analysis → provisional compiled candidate → human review.
+5. Implement compound and component compiler stages with deterministic tests and explicit unresolved behavior.
+6. Integrate the compiled plan with the CRS realization simulator; keep Layer-3 trajectory generation and brush/material physics separate from Layer-1 semantic knowledge.
+7. Validate with Shu Dao exemplars first, then a separate Li Bai candidate. Do not modify the authoritative Li Bai CWSR score or existing CRS fixture during the experiment.
+
+### Current implementation gap
+
+- `general_cwsr_composer.py` already has local knowledge coverage assessment, web discovery query construction/execution, reviewed-knowledge loading, hierarchical analysis, taxonomy candidate assessment and explicit annotation mapping. This is a useful architectural precedent for the compiler's knowledge workflow.
+- The current CRS `strokes.py` exposes per-type handlers, but those handlers share a source-median-point geometry primitive. They are not yet independent semantic compound-stroke compilers.
+- The current `geometry.py` transforms source median points from a source canvas into a character cell. This is appropriate for source-linked observed geometry, but it is not a general model for deriving missing strokes from grid/component constraints.
+- The Shu Dao score is under `notation_instance/legacy`; it should remain a legacy exemplar until its relevant fields are mapped into the current versioned CWSR/CRS contract.
+- This discussion does not approve replacing source median geometry, changing Layer-2 schemas, changing taxonomy statuses, inventing missing trajectories, or moving additional files. Those require a separate file-level proposal and approval.
+
+### Change-control status
+
+This is a saved architecture direction and research plan only. No implementation code, schema, taxonomy, score instance, fixture, generated artifact, or simulator output was changed in this step. The authoritative Layer-2 score and current CRS fixture remain protected. Work remains confined to `research/three-layer-agi`; `master` is untouched and no merge is authorized.
