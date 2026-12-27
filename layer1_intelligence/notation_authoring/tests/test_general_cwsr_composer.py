@@ -21,6 +21,7 @@ from layer1_intelligence.notation_authoring.general_cwsr_composer import (
     load_text_request,
     parse_text,
     retrieve_knowledge,
+    _annotate_stroke_component_membership,
 )
 from layer2_notation.notation_system.validation.taxonomy_loader import load_taxonomy_manifest
 
@@ -618,3 +619,24 @@ class ComposerLayoutProfileTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class StrokeComponentMembershipTests(unittest.TestCase):
+    def test_membership_and_two_sequence_scopes_are_explicit(self):
+        score = {"work": {"pages": [{"lines": [{"characters": [
+            {"character_id": "char-1", "glyph": "明", "stroke_plan": {"strokes": [
+                {"stroke_id": "s1", "stroke_index": 1, "component_id": "comp-sun",
+                 "component_sequence_index": 1, "source_refs": ["src:1"]},
+                {"stroke_id": "s2", "stroke_index": 2},
+            ]}}
+        ]}]}]}}
+        coverage = _annotate_stroke_component_membership(score)
+        strokes = score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"]
+        self.assertEqual(strokes[0]["component_membership"]["status"], "ASSIGNED")
+        self.assertEqual(strokes[0]["component_membership"]["component_id"], "comp-sun")
+        self.assertEqual(strokes[0]["component_membership"]["component_sequence_index"], 1)
+        self.assertEqual(strokes[0]["character_sequence_index"], 1)
+        self.assertEqual(strokes[1]["component_membership"]["status"], "UNRESOLVED")
+        self.assertTrue(strokes[1]["component_membership"]["review_required"])
+        self.assertEqual(coverage["strokes_with_component_assignment"], 1)
+        self.assertEqual(coverage["strokes_with_unresolved_component_membership"], 1)
