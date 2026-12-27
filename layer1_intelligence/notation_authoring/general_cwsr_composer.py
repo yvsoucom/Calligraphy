@@ -650,7 +650,7 @@ def _attach_character_component_candidates(
         source = dataset.get("source", {})
         provenance.append({
             "provenance_id": provenance_id,
-            "epistemic_status": "sourced_candidate",
+            "epistemic_status": "sourced",
             "source": source.get("repository", "curated Layer-1 knowledge record"),
             "description": (
                 f"{source.get('title', 'Character decomposition data')} by "
@@ -750,6 +750,51 @@ def _annotate_compound_stroke_structures(score: dict[str, Any]) -> dict[str, int
         "compound_stroke_records": compound_count,
         "compound_stroke_records_without_constituent_sequence": unresolved_count,
     }
+
+def _annotate_stroke_component_membership(score: dict[str, Any]) -> dict[str, int]:
+    """Record explicit stroke/component membership and both sequence scopes.
+
+    Missing membership remains unresolved; candidate character decomposition is
+    never used to assign a stroke to a component.
+    """
+    assigned = 0
+    unresolved = 0
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                plan = character.get("stroke_plan", {})
+                strokes = plan.get("strokes", []) if isinstance(plan, dict) else []
+                for stroke in strokes:
+                    character_index = stroke.get("character_sequence_index", stroke.get("stroke_index"))
+                    component_id = stroke.get("component_id")
+                    component_index = stroke.get("component_sequence_index")
+                    if isinstance(component_id, str) and component_id:
+                        assigned += 1
+                        membership = {
+                            "status": "ASSIGNED",
+                            "component_id": component_id,
+                            "component_sequence_index": component_index,
+                            "character_sequence_index": character_index,
+                            "review_required": stroke.get("component_membership_review_required", False),
+                            "source_refs": list(stroke.get("source_refs", [])),
+                        }
+                    else:
+                        unresolved += 1
+                        membership = {
+                            "status": "UNRESOLVED",
+                            "component_id": None,
+                            "component_sequence_index": None,
+                            "character_sequence_index": character_index,
+                            "review_required": True,
+                            "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition.",
+                        }
+                    stroke["character_sequence_index"] = character_index
+                    stroke["component_membership"] = membership
+                    if component_index is not None:
+                        stroke["component_sequence_index"] = component_index
+    return {"strokes_with_component_assignment": assigned,
+            "strokes_with_unresolved_component_membership": unresolved}
+
 
 def _apply_request_stroke_plans(score: dict[str, Any], request: AuthoringRequest) -> None:
     known_keys = set()
@@ -1079,6 +1124,7 @@ def compose_score(
         score, effective_knowledge_root
     )
     compound_structure_coverage = _annotate_compound_stroke_structures(score)
+    component_membership_coverage = _annotate_stroke_component_membership(score)
     _apply_spatial_annotations(score, request)
     if request.rhythm is None:
         _materialize_default_rhythm_events(score)
