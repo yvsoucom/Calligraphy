@@ -7775,3 +7775,12 @@ The user approved a local SQLite database in Layer 1 for persistent calligraphy 
 - Add the database at `data/layer1_intelligence/knowledge.sqlite3` on `research/three-layer-agi`. This is the shared baseline database, not a populated corpus; no records are being invented or imported from transient CI runs.
 - Keep SQLite `-wal` and `-shm` sidecar files out of Git. Close/checkpoint the database before each database-file commit. Subsequent approved Layer-1 edits should be committed as updates to this tracked database so collaborators share the same project state.
 - The evidence, provenance and human-review gates remain in force; database synchronization does not authorize automatic verification or Layer-2 promotion. Leave `master` untouched.
+
+
+## 2026-12-28 — Publish the validated SQLite binary to GitHub
+
+- Transferred the exact validated local database binary to `data/layer1_intelligence/knowledge.sqlite3` on `research/three-layer-agi`.
+- Before transfer, local validation reported 20,480 bytes, SHA-256 `b61e190c7735c1cf238b755a81bb56791c407510f926508ebb75d100a53a3e95`, SQLite `PRAGMA integrity_check = ok`, schema migration version 1 and 14 knowledge-store tables. The baseline database contains no knowledge records.
+- GitHub verification after publication returned blob SHA-1 `177ebe3d9276e2abb5576deeb2dbf47f126467de`, identical to the local Git blob hash. This confirms the checked-in binary is byte-for-byte identical to the validated local file.
+- The one-time bootstrap workflow completed successfully and removed its temporary workflow definition. Future knowledge changes should be made through the Layer-1 knowledge-store APIs, checkpoint/close SQLite, and commit the updated database binary together with any related code/documentation changes. Keep transient `-wal` and `-shm` sidecars out of Git.
+- The database publication commit is `fc65f333af2925126de7b6d133fda3dd17cc31ec`; `master` remains untouched.
