@@ -4993,3 +4993,65 @@ A first CRS run also caught an escaped-newline issue in the fixture-generation w
 - The Li Bai stroke trajectories remain unresolved where the score and reviewed knowledge do not provide sufficient geometry. This is intentional; no historical stroke coordinates, brush pressure or trajectories were fabricated. The compiler's reviewed-knowledge resolver hook is available for later evidence-backed enrichment.
 
 **Final branch head at this log update:** `559882802147359af064af8b485eae81dac9dc9e`. No implementation changes were made to `master`.
+
+
+## 2026-12-27 — Li Bai CRS geometry audit: character 「望」
+
+**Question:** What geometry is currently available for 「望」 in the Li Bai poem CRS score, and where should additional geometry come from?
+
+### Exact current records
+
+- Poem character: 「望」, source character ID `line-3-char-3`, third character of line 3.
+- Authoritative Layer-2 source: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`, blob SHA `9549f6f5ef5e07c74e26b440328033cba853f11a`.
+- Separate Jiugongge candidate source: `layer2_notation/notation_instance/instances/candidates/libai_jingyesi_kaishu_v1.2.1_jiugongge_candidate.json`, blob SHA `d7a4b20b6b2162880d2cd0d7dda49eeeab0df491`.
+- Original CRS fixture: `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json`, blob SHA `32429dd3fa181e484f4e61ad147fdc85c6b185d7`.
+- Candidate CRS fixture: `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1_jiugongge_candidate.crs.json`, blob SHA `40e9b17c24d108d7e8568e1f067791d43cae36ad`.
+
+### Geometry present in Layer 2
+
+The 「望」 CWSR record already contains 11 ordered stroke records. Every stroke carries:
+- `information.attributes.geometry_path`: an SVG path string describing the stroke outline;
+- `information.attributes.median_points`: ordered centreline/median samples;
+- `coordinate_space: "Hanzi Writer glyph canvas"`;
+- source stroke index and a note that the source does not provide Chinese pedagogical stroke-name/subtype classification or a calligrapher-specific brush trajectory.
+
+The character-level provenance says:
+- dataset: `hanzi-writer-data 2.0.1`;
+- glyph record: `https://github.com/chanind/hanzi-writer-data/blob/master/data/望.json`;
+- source blob SHA: `3650e8f31e6621d1997338e2d975e448662b1965`;
+- source stroke count: 11;
+- source lineage: Hanzi Writer Data / Make Me a Hanzi / Arphic font-derived graphics.
+
+The geometry is therefore real source-derived vector outline and median data, not geometry inferred by the CRS compiler. However, it is a standard font-derived glyph model (Arphic PL KaitiM GB / Arphic PL UKai lineage), not a scan or tracing of a named historical calligrapher's 「望」.
+
+Make Me a Hanzi documents that its graphics data comes from Arphic PL KaitiM GB and Arphic PL UKai, and that stroke outlines and medians use a 1024×1024 coordinate system with a y-up convention: top-left corresponds to (0,900), bottom-right to (1024,-124). Rendering uses a vertical-axis flip/translation. Preserve this source coordinate convention and its transform in provenance; do not silently reinterpret it as the Layer-3 normalized top-left/y-down frame.
+
+### Geometry currently present in CRS
+
+Both CRS fixtures have 11 realization stroke tasks for 「望」, but every stroke currently has `geometry_status: "unresolved"`; neither fixture contains `relative_geometry` for these strokes. The candidate character has a 3×3 Jiugongge Layer-2 grid and a 9×9 Layer-3 computational refinement, but the refinement does not create missing stroke coordinates. The character spatial frame has relative scale 1.0 from the composer default.
+
+### Compiler mapping diagnosis
+
+In `layer3_implementation/crs/compiler/cwsr_v1_2_1.py`, `compile_stroke` currently obtains source geometry only from `stroke["geometry"]` (or the reviewed-knowledge resolver fallback). It preserves `information.attributes` in the source/task context, but does not recognize `information.attributes.geometry_path` and `median_points` as imported source geometry.
+
+Moreover, `_compile_relative_geometry` currently accepts normalized point objects (`start`, `end`, `points`) in the [0,1] character-local coordinate frame. It is not a parser for SVG path commands and does not preserve a separate source outline path plus median polyline. Therefore, marking these paths as ordinary normalized relative points would be semantically wrong.
+
+### Where geometry should come from
+
+1. **For a generic standard-glyph baseline:** use the exact pinned Hanzi Writer Data / Make Me a Hanzi record for 「望」. Keep the SVG outline, median, original coordinate system, source version/commit/blob SHA, stroke order, source license and transformation history. This is appropriate for baseline structure and simulation, not historical-style attribution.
+2. **For the poem's intended calligraphy style:** obtain an identified, rights-cleared scan/photo of the exact calligraphic exemplar or edition to be modeled (for example, the selected Yan Zhenqing or Tian Yingzhang reference, if that is the chosen style). Confirm that the exemplar actually contains 「望」. Record work, artist, edition/witness, repository/institution, image/IIIF identifier, folio/page/column, license, retrieval date and image checksum. Trace each stroke outline and centreline against the image; keep direct observations separate from inferred hidden/overlapping geometry.
+3. **For brush-performance claims:** a static scan cannot establish actual pressure, brush diameter, speed, lift or physical trajectory. Those require a reliable performance recording, instrumented capture, explicit artist annotation, or should remain unknown.
+
+### Recommended compiler/schema follow-up (not implemented in this entry)
+
+Introduce a typed imported-vector-geometry representation distinct from normalized relative point geometry. It should preserve:
+- source outline path (SVG path data) and source median polyline separately;
+- source coordinate-system definition and transform;
+- mapping from source stroke index to CWSR stroke ID;
+- source and license provenance;
+- normalized/character-local derived geometry only after an explicit, tested coordinate transform;
+- epistemic status distinguishing source-provided font geometry from exemplar-traced calligraphy and inferred completion.
+
+The compiler should transfer the 11 existing source stroke geometries into CRS without pretending that the font-derived glyph is a historical calligrapher's performance. The authoritative Li Bai source and existing CRS fixtures were not changed during this audit. This entry records the finding and proposed next step only.
+
+**Branch at audit:** `34881b6f28d166fe967559a6de2430629a654af8`. No implementation or score changes made in this discussion.
