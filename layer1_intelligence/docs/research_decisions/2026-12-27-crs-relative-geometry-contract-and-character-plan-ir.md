@@ -467,6 +467,113 @@ The items in §10 remain properly deferred: concrete JSON Schema fields/version,
 - After those decisions, revise the checklist and deferred-decision section. Only then prepare a path-by-path implementation proposal for separate approval.
 
 This review is a design assessment, not user acceptance. No checklist item is marked approved by this review, and no implementation is authorized.
+### 9.4 Phase 1.1 contract resolutions — proposed normative clarifications (2026-12-27)
+
+**Disposition:** The following resolutions close the seven design gaps at the conceptual-contract level. They are proposed requirements for user review, not a claim of user acceptance and not permission to implement. They deliberately avoid JSON field names beyond illustrative conceptual labels, concrete APIs, solver selection or numeric profile values.
+
+#### 9.4.1 Coordinate contexts, page/layout frames and GRID anchoring
+
+Adopt a distinction between **coordinate frames** and **non-spatial scope**:
+
+- WORK is a semantic scope, not a coordinate frame. It can carry notation context but cannot be the parent of a geometric transform.
+- PAGE, LAYOUT, LINE, CHARACTER, COMPONENT, STROKE and GRID are the initial frame types. PAGE represents the page coordinate context; LAYOUT represents the logical composition area within a page; LINE represents a line placement region; CHARACTER remains the canonical normalized writing cell. COMPONENT and STROKE remain local frames.
+- The ordinary spatial hierarchy is PAGE → LAYOUT → LINE → CHARACTER → COMPONENT → STROKE, with a frame allowed to omit intermediate levels only when its direct parent and transform are explicitly declared. GRID is an auxiliary frame anchored to exactly one declared CHARACTER, LINE, LAYOUT or PAGE frame; it is not inserted ambiguously into the ordinary parent chain.
+- A character target-cell placement is represented by its transform into its containing layout/line context. The canonical character frame remains upper-left origin, +x right, +y down, normalized [0,1] × [0,1]. Page dimensions, margins and device coordinates do not alter that canonical convention.
+- A character-local traditional grid is transformed through its character anchor. A page/layout-level grid is transformed through its declared page/layout anchor; relating it to a character requires an explicit transform or anchor mapping. Never assume that a page-level grid is character-local or that two grids share an origin.
+- A grid frame MUST reference the exact Layer-2 grid concept and version, its anchor frame, scope and transform provenance. 九宫格, 米字格 and 田字格 remain distinct semantic concepts. A computational refinement grid remains an implementation setting, not a traditional grid concept.
+- PAGE/LAYOUT/LINE are coordinate contexts only; they do not create new Layer-2 notation taxonomies. A missing parent transform is unresolved, not identity by default.
+
+This resolves the page/layout mismatch without changing the canonical character frame or requiring every score to contain page geometry.
+
+#### 9.4.2 Explicit Layer-2 concept binding
+
+A CRS constraint MAY carry one or more **semantic bindings** to Layer-2 notation concepts. Each binding must identify, conceptually:
+
+1. the taxonomy namespace/domain;
+2. the exact concept ID;
+3. the taxonomy version (or immutable revision);
+4. the source score event/field and the scope at which it was authored, when applicable;
+5. the mapping-rule ID and version that operationalizes the concept as this CRS relation/measurement;
+6. the binding status and provenance.
+
+A CRS constraint's executable kind/relation is not a replacement for the Layer-2 concept. A constraint may have no semantic binding when it is purely an execution-level construction requirement; absence of a binding must not be filled with a guessed taxonomy concept. One Layer-2 concept may map to multiple CRS constraints, and one CRS constraint may combine multiple semantic bindings; in the latter case all source bindings and the mapping operation must be retained. The mapping is explicit and versioned, not inferred from matching labels.
+
+#### 9.4.3 Relation operands, directionality and value semantics
+
+Every relation/operator in the CRS execution vocabulary must have a contract definition before schema design. The definition must specify operand kinds/cardinality, directionality, symmetry or inverse, frame requirements, value type, units, interval endpoint semantics, tolerance behavior and invalid combinations. Use the following general rules:
+
+- **Object relations** name their subject and, when binary, their object. Directed relations preserve subject/object order. Symmetric relations are canonicalized or explicitly marked symmetric; they must not acquire accidental direction from serialization order.
+- **Metric relations** carry a typed value with an explicit unit and frame. A numeric value without unit/frame is invalid. Ratios are dimensionless; distances and offsets use declared frame units; angles declare their angular unit.
+- **Intervals** declare lower and upper bounds and whether each endpoint is inclusive. Reversed bounds are invalid. An omitted bound means unbounded only when the relation definition explicitly permits it; omission never means zero.
+- **Tolerance** is distinct from the target value and must use compatible units/frame. Tolerance cannot silently widen a HARD constraint beyond its declared bound.
+- **Topological relations** do not require fabricated coordinates. inside is directed (container/contained); overlap is symmetric and requires defined regions; near requires a declared metric threshold or remains qualitative/advisory; crosses_over and crosses_under are directed interaction relations requiring two intersecting stroke/object references and an evidenced or explicitly configured over/under order. Plain crosses may preserve intersection without asserting over/under.
+- **Spacing** identifies the two objects/regions being separated and a distance or interval in a named frame. **Proportion** identifies numerator and denominator measures/objects and a dimensionless ratio or interval. **Negative-space** constraints identify a gap/region object or a well-defined pair/boundary set; a label such as “balanced” alone is advisory unless a defined measurable criterion is supplied.
+- **Containment, adjacency, touching and crossing** remain distinct. Contact is not inferred from proximity; overlap is not inferred from bounding-box overlap unless the declared relation explicitly defines that approximation.
+- Inverse pairs must be declared (for example left-of/right-of and above/below). Symmetry and inverse behavior must not be guessed from English names. Contradictory duplicate constraints are diagnosed, not silently reconciled.
+
+The relation catalogue remains an initial vocabulary, not an assertion that every relation is already fully specified or implemented. A relation lacking its definition is unavailable for schema/API commitment and execution.
+
+#### 9.4.4 Scope resolution and inheritance
+
+Use the semantic scope chain WORK → PAGE → LINE → CHARACTER → COMPONENT → STROKE where those scopes exist. This is an applicability hierarchy, not an instruction to propagate every value downward.
+
+- No concept inherits by default. Absence at a child scope means “not specified here”, not “inherit”, “clear”, zero, false or neutral.
+- Each Layer-2 concept or mapping rule that permits inheritance must declare its allowed source/target scopes, direction, merge behavior and any exclusions. Inheritance is opt-in and concept-specific.
+- Where inheritance is permitted, the nearest applicable ancestor value is the default candidate only if the concept's declared policy says so. The planner retains the original source scope and records the derived target scope, policy/version and provenance.
+- A more specific authored/reviewed value does not silently erase a broader value. If both apply and the concept policy does not define override/merge behavior, report a scope conflict. Multiple values at the same scope are a conflict unless explicitly grouped as alternatives or combined by a declared aggregation rule.
+- PROFILE_CONFIGURED and ALGORITHM_INFERRED values are not promoted to AUTHORED/REVIEWED. Profile inheritance is separately declared and cannot masquerade as score-scope inheritance.
+- Scope resolution must preserve all candidate values and the resolution decision in the plan/provenance graph.
+
+#### 9.4.5 Alternative and review lifecycle
+
+An alternative group represents competing interpretations of the same decision point, not a confidence score or an epistemic status. Its conceptual contract includes a stable group ID, target subject/decision, group revision, candidate records, dependency references, decision state and audit history.
+
+- Each candidate has a stable candidate ID, its own value/constraint, status and provenance. Candidate identity is not reused for a materially changed interpretation; a revision or replacement is recorded.
+- Candidate states distinguish at least PROPOSED, SELECTED, REJECTED and SUPERSEDED. These lifecycle states are separate from the five epistemic statuses.
+- At most one candidate is the active selected candidate for a single-choice group. A group explicitly declared multi-select may select more than one compatible candidate. Zero selected candidates means unresolved; multiple selected candidates in a single-choice group is invalid.
+- Selection/rejection records who or what made the decision, when, the rationale, review reference and the candidate/group revision. Algorithmic ranking alone does not constitute human review.
+- A reviewed decision supersedes earlier candidates without deleting them. The prior candidate and decision record remain auditable; the new selection points to the superseded decision/candidate.
+- Candidate dependencies must be explicit. Dependency cycles are invalid unless a future, separately specified group-level joint-selection contract explicitly supports them. Incompatible selected dependencies produce a conflict, not an arbitrary winner.
+- Alternatives are resolved only under an explicit caller policy. If no candidate is selected, the planner retains the ambiguity and returns unresolved or an allowed partial result.
+
+#### 9.4.6 WHOLE_CHARACTER planning sufficiency and limits
+
+WHOLE_CHARACTER means the planner does not rely on a verified component decomposition. It does not mean that character identity alone is sufficient to invent a shape or that a font outline may be substituted.
+
+A whole-character plan may proceed only when all of the following hold:
+
+1. the exact source character event and identity are known;
+2. the target character frame/cell and its placement context are declared or explicitly supplied by the execution profile;
+3. at least one supported, versioned whole-character construction method is available for the requested script/style and output purpose;
+4. that method's declared minimum inputs are present as authored/reviewed evidence, explicit profile configuration or traceable algorithmic derivations;
+5. required global form constraints, stroke/event order and any required topology/negative-space conditions are sufficiently determined for that method;
+6. no unresolved conflict in a HARD constraint or required alternative prevents construction.
+
+If the method requires a whole-character boundary, landmarks, relative proportions or other geometric inputs, those must be supplied or justifiably derived; character code point, generic dictionary decomposition, style label or target cell alone is not enough. The selected method must state what it can construct and what it cannot claim.
+
+When the conditions are not met, return UNRESOLVED or UNSUPPORTED with explicit missing-input diagnostics. A caller may request a partial result only if the method can identify which content is supported and the output clearly marks omitted/unresolved regions. WHOLE_CHARACTER must never trigger hidden component guessing, font-geometry fallback or fabricated historical brush dynamics.
+
+#### 9.4.7 Stable provenance and multi-input derivation
+
+Provenance references must resolve to immutable or revision-pinned records. Conceptually distinguish:
+
+- **Source identity:** repository/source namespace, stable source object/event ID, source revision/version, and a field/path locator where applicable.
+- **Taxonomy identity:** taxonomy namespace, concept ID and immutable taxonomy revision/version.
+- **Evidence identity:** source URI or archive identifier, retrieval/access date when relevant, exact page/region/time/record locator, content checksum when available, license/attribution and evidence limitations.
+- **Profile identity:** profile namespace/ID, immutable version, parameter key and configuration checksum or equivalent revision identity.
+- **Algorithm identity:** algorithm/constructor name, immutable version or source revision, configuration, and deterministic seed/environment details when relevant.
+- **Review identity:** reviewer/process identity, decision record, timestamp, rationale and the exact candidate/value revision reviewed.
+
+An explicitly authored CRS constraint may cite its source score event and field directly as provenance; the score-field locator is the primary source reference, not an empty provenance placeholder. The author/process identity and source revision must still be retained.
+
+A derived value that depends on multiple inputs must reference all contributing parents and the derivation activity (algorithm/mapping/profile version). The provenance graph must distinguish input entities from the activity that generated the output; it must not collapse multiple parents into a single vague citation. Transformation history, evidence limitations and any omitted/filtered inputs are retained. Checksums are required when available, but their absence is recorded rather than replaced with invented hashes. Retrieval dates are metadata, not substitutes for stable source identity.
+
+#### 9.4.8 Phase 1.1 closure boundary
+
+These resolutions make the conceptual contract sufficiently explicit to prepare a later schema/API design proposal, subject to user review of this section and the existing acceptance checklist. They do not select serialization names, JSON Schema version, Python APIs, solver, numeric tolerances, constructor algorithms, physical brush/material models or persistence format. Those remain deferred.
+
+The following remain mandatory before implementation: user disposition of the Phase 1 acceptance checklist; relation-catalogue definitions for every relation actually selected for the first implementation slice; and a path-by-path implementation proposal with risks, tests and validation. No acceptance checkbox is changed by this proposed resolution. No code, schema, taxonomy, score, fixture, test or generated artifact is authorized or changed by this section.
+
 ## 10. Deferred decisions
 
 The following are deliberately not fixed in Phase 1. Items that affect semantic correctness or serialization must be resolved before schema/API design; implementation-specific choices may remain deferred:
