@@ -724,15 +724,63 @@ class ReviewedCalligraphyEvidenceIntegrationTests(unittest.TestCase):
             "verification_status": "reviewed_exact_scope",
             "reviewer": "reviewer", "source_refs": ["gf-test"],
             "constituent_ids": ["segment-a", "segment-b"],
+            "movement_continuity": "multiple_separate_movements",
+            "constituent_unit_kind": "stroke_primitive",
+            "lift_or_recontact_evidence": "The reviewed source explicitly identifies separate brush contacts.",
+            "claims": [{
+                "claim": "The source identifies two ordered stroke primitives.",
+                "evidence_text": "Reviewed source evidence for two separate brush contacts.",
+                "locator": "figure 2, stroke breakdown",
+                "source_refs": ["gf-test"],
+            }],
         }
+        sources = [{"source_id": "gf-test", "url": "https://example.org/compound"}]
         mismatch = apply_reviewed_compound_stroke_evidence(
-            score, [record], script_profile="xingshu", character_form="modern standardized simplified Chinese character"
+            score, [record], sources, script_profile="xingshu",
+            character_form="modern standardized simplified Chinese character"
         )
-        self.assertEqual(0, mismatch["reviewed_compound_records_applied"])
+        self.assertEqual(0, mismatch["reviewed_compound_sequences_applied"])
         match = apply_reviewed_compound_stroke_evidence(
-            score, [record], script_profile="kaishu", character_form="modern standardized simplified Chinese character"
+            score, [record], sources, script_profile="kaishu",
+            character_form="modern standardized simplified Chinese character"
         )
-        self.assertEqual(1, match["reviewed_compound_records_applied"])
+        self.assertEqual(1, match["reviewed_compound_sequences_applied"])
         stroke = score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"][0]
         self.assertEqual(["segment-a", "segment-b"], stroke["compound_stroke_structure"]["constituent_stroke_ids"])
         self.assertFalse(stroke["compound_stroke_structure"]["review_required"])
+
+    def test_continuous_compound_shape_is_recorded_as_trajectory_phases_not_strokes(self):
+        from layer1_intelligence.knowledge.reviewed_calligraphy_evidence import (
+            apply_reviewed_compound_stroke_evidence,
+        )
+        score = {"work": {"pages": [{"lines": [{"characters": [{
+            "glyph": "永", "stroke_plan": {"strokes": [{
+                "stroke_index": 1, "stroke_id": "s1",
+            }]}
+        }]}]}]}}
+        record = {
+            "glyph": "永", "script_profile": "kaishu",
+            "character_form": "modern standardized simplified Chinese character",
+            "stroke_index": 1, "review_status": "mapped_reviewed",
+            "verification_status": "reviewed_exact_scope", "reviewer": "reviewer",
+            "source_refs": ["gf-test"], "constituent_ids": ["phase-a", "phase-b"],
+            "movement_continuity": "continuous_single_movement",
+            "constituent_unit_kind": "trajectory_phase",
+            "lift_or_recontact_evidence": "The source describes one uninterrupted movement with directional phases.",
+            "claims": [{
+                "claim": "The shape contains phases within one continuous movement.",
+                "evidence_text": "Reviewed evidence describes one continuous movement.",
+                "locator": "diagram 1",
+                "source_refs": ["gf-test"],
+            }],
+        }
+        result = apply_reviewed_compound_stroke_evidence(
+            score, [record], [{"source_id": "gf-test", "url": "https://example.org/compound"}],
+            script_profile="kaishu",
+            character_form="modern standardized simplified Chinese character",
+        )
+        stroke = score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"][0]
+        self.assertEqual(1, result["reviewed_compound_audits_applied"])
+        self.assertEqual(0, result["reviewed_compound_sequences_applied"])
+        self.assertEqual("trajectory_phase", stroke["information"]["attributes"]["compound_stroke_audit"]["constituent_unit_kind"])
+        self.assertNotIn("component_stroke_ids", stroke)
