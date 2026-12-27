@@ -251,6 +251,27 @@ def assess_source_reliability(
     }
 
 
+
+def attach_source_assessment(
+    candidate: dict[str, Any], assessment: dict[str, Any]
+) -> dict[str, Any]:
+    """Attach a source-suitability rating without changing claim review state."""
+    source = candidate.get("source", {})
+    if not isinstance(source, dict) or not _canonical_url(source.get("url")):
+        raise ValueError("Candidate must contain a canonical source URL")
+    if assessment.get("source_url") != source.get("url"):
+        raise ValueError("Source assessment URL must exactly match the candidate source URL")
+    if assessment.get("assessment_status") != "reviewed_source_suitability":
+        raise ValueError("Only a reviewed source-suitability assessment can be attached")
+    if assessment.get("promotion_effect") != "none":
+        raise ValueError("Source ratings must have no automatic claim-promotion effect")
+    record = dict(candidate)
+    record["source"] = dict(source)
+    record["source"]["reliability_assessment"] = dict(assessment)
+    # Intentionally preserve discovered_unreviewed / unverified status.
+    return record
+
+
 def attach_reviewed_claim(
     candidate: dict[str, Any], *, claim: str, evidence_text: str,
     locator: str, reviewer: str, review_status: str = "reviewed",
