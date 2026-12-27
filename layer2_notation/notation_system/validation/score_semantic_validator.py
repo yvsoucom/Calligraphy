@@ -148,6 +148,69 @@ def validate_score(
 
     pending_targets: list[tuple[Any, str]] = []
 
+    def check_component_tree(tree: Any, character: dict[str, Any], path: str) -> None:
+        if not isinstance(tree, dict):
+            errors.append(f"{path}: component_tree must be an object")
+            return
+        tree_script = tree.get("script_profile")
+        score_script = score.get("metadata", {}).get("script_profile") if isinstance(score.get("metadata"), dict) else None
+        if tree_script != score_script:
+            errors.append(f"{path}.script_profile: must match score metadata script_profile {score_script!r}")
+        root_node = tree.get("root")
+        if not isinstance(root_node, dict):
+            errors.append(f"{path}.root: must be an object")
+            return
+        if root_node.get("glyph") != character.get("glyph"):
+            errors.append(f"{path}.root.glyph: must match character occurrence glyph {character.get('glyph')!r}")
+        declared_component_ids = {
+            item.get("component_id") for item in character.get("components", [])
+            if isinstance(item, dict) and isinstance(item.get("component_id"), str)
+        }
+        def visit_component(node: Any, node_path: str) -> None:
+            if not isinstance(node, dict):
+                errors.append(f"{node_path}: component tree node must be an object")
+                return
+            register(node.get("node_id"), f"{node_path}.node_id")
+            component_id = node.get("component_id")
+            if component_id is not None and component_id not in declared_component_ids:
+                errors.append(f"{node_path}.component_id: must reference a declared character component")
+            children = node.get("children", [])
+            operator = node.get("relation_operator")
+            if children:
+                if operator is None:
+                    errors.append(f"{node_path}.relation_operator: required for a non-leaf node")
+                expected_arity = 3 if operator in {"⿲", "⿳"} else 2
+                if operator is not None and len(children) != expected_arity:
+                    errors.append(f"{node_path}.children: operator {operator!r} requires {expected_arity} ordered operands")
+                operand_order = node.get("operand_order")
+                if operand_order is not None and operand_order != list(range(1, len(children) + 1)):
+                    errors.append(f"{node_path}.operand_order: must be the contiguous one-based order of children")
+            elif operator is not None:
+                errors.append(f"{node_path}.children: required when relation_operator is present")
+            if node.get("decomposition_status") == "verified_exact_glyph":
+                if not node.get("source_refs") and not node.get("provenance_refs"):
+                    errors.append(f"{node_path}: verified exact-glyph node requires source_refs or provenance_refs")
+            check_provenance_refs(node, node_path)
+            geometry = node.get("geometry")
+            if isinstance(geometry, dict) and "bounding_box" in geometry:
+                context = geometry.get("measurement_context")
+                if not isinstance(context, dict):
+                    errors.append(f"{node_path}.geometry.measurement_context: required for measured bounding_box")
+                else:
+                    if context.get("script_profile") != tree_script:
+                        errors.append(f"{node_path}.geometry.measurement_context.script_profile: must match component tree script_profile")
+                    if not context.get("source_refs") and not context.get("provenance_refs"):
+                        errors.append(f"{node_path}.geometry.measurement_context: measured geometry requires source_refs or provenance_refs")
+                    check_provenance_refs(context, f"{node_path}.geometry.measurement_context")
+                box = geometry.get("bounding_box", {})
+                if all(isinstance(box.get(key), (int, float)) and not isinstance(box.get(key), bool) for key in ("x", "y", "width", "height")):
+                    if box["x"] + box["width"] > 1.0000001 or box["y"] + box["height"] > 1.0000001:
+                        errors.append(f"{node_path}.geometry.bounding_box: box must remain within the normalized character cell")
+            for index, child in enumerate(children if isinstance(children, list) else []):
+                visit_component(child, f"{node_path}.children[{index}]")
+        visit_component(root_node, f"{path}.root")
+        check_provenance_refs(tree, path)
+
     def process_scope(node: dict[str, Any], kind: str, path: str) -> None:
         scope = SCOPE_BY_NODE[kind]
         id_key = {"work": "work_id", "page": "page_id", "line": "line_id",
@@ -169,6 +232,8 @@ def validate_score(
                     add_annotation(annotation, "WORK", scope, f"{path}.{special_key}[{i}]", "annotation_id")
         add_rhythm(node.get("rhythm"), scope, f"{path}.rhythm")
         add_performance(node.get("performance"), scope, f"{path}.performance")
+        if kind == "character" and "component_tree" in node:
+            check_component_tree(node["component_tree"], node, f"{path}.component_tree")
         # v1.2.1: explicit pairwise relations; never infer from adjacency.
         child_key = {"page": "lines", "line": "characters"}.get(kind)
         child_kind = {"page": "line", "line": "character"}.get(kind)
