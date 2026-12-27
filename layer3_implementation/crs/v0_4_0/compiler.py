@@ -109,7 +109,7 @@ def compile_cwsr_to_crp(score: dict) -> dict:
                     }
                     relations.append(relation)
                     constraints.append({"constraint_id": f"constraint:{line_id}:character-spacing:{gap_index}",
-                        "scope_id": line_id, "relation": relation,
+                        "scope_id": line_frame, "relation": relation,
                         "epistemic_status": "PROFILE_CONFIGURED" if line_layout.get("origin") == "composer_default" else "AUTHORED"})
 
         for gap_index, (left_line, right_line) in enumerate(zip(lines, lines[1:]), 1):
@@ -128,7 +128,7 @@ def compile_cwsr_to_crp(score: dict) -> dict:
                 }
                 relations.append(relation)
                 constraints.append({"constraint_id": f"constraint:{page_id}:line-spacing:{gap_index}",
-                    "scope_id": page_id, "relation": relation,
+                    "scope_id": f"frame:{page_id}:page", "relation": relation,
                     "epistemic_status": "PROFILE_CONFIGURED" if left_layout.get("origin") == "composer_default" else "AUTHORED"})
 
     plan_id = f"crp:{score_id}:0.4.0"
