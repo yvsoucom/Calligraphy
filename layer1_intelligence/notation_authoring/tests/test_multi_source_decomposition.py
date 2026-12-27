@@ -65,6 +65,22 @@ class MultiSourceDecompositionTests(unittest.TestCase):
             for item in conflict["alternatives"]
         ))
 
+    def test_existing_reviewed_tree_is_not_overwritten_but_sources_are_checked(self):
+        repo_root = Path(__file__).resolve().parents[3]
+        knowledge_root = repo_root / "layer1_intelligence" / "knowledge"
+        original_tree = {"character_form_type": "compound",
+                         "root": {"glyph": "明", "decomposition_status": "verified_exact_glyph"}}
+        score = {"work": {"pages": [{"lines": [{"characters": [
+            {"character_id": "char-ming", "glyph": "明", "component_tree": original_tree}
+        ]}]}]}}
+        report = apply_multi_source_decomposition(
+            score, knowledge_root, script_profile="kaishu", language="zh-Hans"
+        )
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        self.assertEqual(report["matched_occurrences"], 1)
+        self.assertEqual(report["preexisting_trees_not_overwritten"], 1)
+        self.assertEqual(character["component_tree"], original_tree)
+
     def test_atomic_glyph_is_not_forced_into_component_tree(self):
         repo_root = Path(__file__).resolve().parents[3]
         knowledge_root = repo_root / "layer1_intelligence" / "knowledge"
