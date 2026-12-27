@@ -44,7 +44,7 @@ class TestCharacterFormResearch(unittest.TestCase):
         requests, report = build_character_form_search_requests(
             self.score, language="zh-Hans", script_profile="kaishu",
             knowledge_root=self.root)
-        self.assertEqual(4, len(requests))
+        self.assertEqual(6, len(requests))
         self.assertEqual(2, report["unique_glyph_count"])
         self.assertIn("simplified zh Hans", requests[0]["query"])
         self.assertIn("traditional zh Hant", requests[1]["query"])
