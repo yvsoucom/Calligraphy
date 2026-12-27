@@ -13,6 +13,10 @@ on:
       - "layer3_implementation/crs/schemas/crs-core-v0.4.0.schema.json"
       - "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json"
       - "tests/test_crs_v0_4_0.py"
+      - "layer3_implementation/crs/legacy/**"
+      - "layer3_implementation/crs/README.md"
+      - "legacy/tests/crs-v0.3.0/**"
+      - ".github/workflows/legacy/**"
   workflow_dispatch:
 
 permissions:
