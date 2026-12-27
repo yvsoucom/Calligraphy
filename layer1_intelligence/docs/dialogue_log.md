@@ -5943,3 +5943,46 @@ The approved Phase-C source-binding and traceability slice is implemented and ve
 The broader task of converting selected semantic concepts into executable CRS constraints is **not claimed complete**. The current CWSR taxonomy does not yet supply reviewed mapping definitions for every concept to the CRS relation vocabulary. Until a mapping explicitly defines operand kinds/cardinality, direction, units, value semantics and relation behavior, the mapper correctly leaves `executable_constraints` empty rather than guessing. This is an explicit Phase-C open item, not an implementation failure. Phase D, E and F have not been started or authorized by this work.
 
 No authoritative Layer-2 source score, existing CRS fixture, realization module, simulator source, generated artifact or `master` branch was modified. The source-geometry removal policy remains a later Phase-E task; the historical 42-stroke baseline and source evidence remain preserved.
+
+
+## 2026-12-27 — Li Bai Layer-2 score geometry audit and regeneration decision
+
+**User question:** Does the Li Bai Layer-2 CWSR score instance need to be regenerated without geometry? The user requested that this discussion be saved.
+
+### Direct audit of the current authoritative score
+
+Inspected `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json` on `research/three-layer-agi` (blob `9549f6f5ef5e07c74e26b440328033cba853f11a`; score ID `cwsr-libai-jingyesi-kaishu-v1-2-1`; score version `1.2.1-draft`).
+
+The score contains 153 stroke records. Exactly 42 stroke records carry all four execution/reference geometry fields under `information.attributes`:
+
+- `geometry_format` (Hanzi Writer SVG path data);
+- `geometry_path` (absolute SVG path commands);
+- `median_points` (sampled numeric points);
+- `coordinate_space`.
+
+The other 111 stroke records do not carry these fields. These are not merely semantic geometric relationships; they are concrete coordinate/path representations. The score also contains relative layout annotations (for example, alignment and line/character spacing defaults), which are semantic/authoring-level information and must not be indiscriminately removed.
+
+### Decision and recommendation
+
+The Layer-2 score should be regenerated as a **separate candidate** with the 42 execution-geometry field groups excluded. Do not directly overwrite the current authoritative v1.2.1 score during this step.
+
+The regeneration is targeted, not a blank-slate rewrite. Preserve:
+- the poem/work/page/line/character/stroke hierarchy and all 153 stroke identities and sequence;
+- supported WORK, RHYTHM and PERFORMANCE information, taxonomy references and version pins;
+- semantic geometry such as relative position, proportions, component relations, character/layout scale relationships, spacing, alignment and traditional grid concepts;
+- source locators, attribution, evidence references, confidence and uncertainty metadata;
+- all non-geometric stroke classification and calligraphic knowledge.
+
+Exclude from the Layer-2 candidate the execution-level fields `geometry_format`, `geometry_path`, `median_points` and `coordinate_space`. Do not replace them with invented coordinates or inferred paths. Preserve the removed 42-stroke source geometry as a separate, clearly labelled reference/evidence artifact with provenance, if it is needed for historical comparison; it must not be treated as target geometry or silently reintroduced into Layer-2.
+
+### Validation and protection boundary
+
+Before any candidate can replace the authoritative score, compare it against the original and verify:
+- same 153 stroke IDs and source order;
+- no loss of supported semantic geometry or WORK/RHYTHM/PERFORMANCE content;
+- zero execution-geometry fields in the candidate;
+- provenance for the 42 removed geometry records is retained outside the active Layer-2 score;
+- CWSR v1.2.1 schema and semantic validation pass;
+- the general composer, not a Li Bai-specific fixture or hard-coded cleanup, produces the candidate.
+
+This discussion authorizes recording the audit and recommendation only. No score, composer, CRS fixture, generated artifact or realization code was modified. The authoritative Li Bai score remains unchanged pending a separate explicit implementation approval and candidate review.
