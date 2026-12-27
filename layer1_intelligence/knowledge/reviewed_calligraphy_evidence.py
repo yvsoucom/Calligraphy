@@ -28,6 +28,7 @@ def apply_reviewed_component_evidence(
     sources: list[dict[str, Any]],
     *,
     script_profile: str,
+    character_form: str | None = None,
 ) -> dict[str, Any]:
     """Materialize exact-glyph component trees and ordered stroke refs.
 
@@ -55,7 +56,9 @@ def apply_reviewed_component_evidence(
                     continue
                 if (record.get("review_status") != "mapped_reviewed"
                         or record.get("verification_status") != "reviewed_exact_scope"
-                        or not record.get("reviewer")):
+                        or not record.get("reviewer")
+                        or not character_form
+                        or record.get("character_form") != character_form):
                     skipped.append({"glyph": str(glyph), "reason": "record_not_reviewed_for_exact_scope"})
                     continue
                 source_ids = record.get("source_refs", [])
@@ -157,8 +160,9 @@ def apply_reviewed_compound_stroke_evidence(
     records: list[dict[str, Any]],
     *,
     script_profile: str,
+    character_form: str | None = None,
 ) -> dict[str, Any]:
-    """Apply exact glyph/script/stroke compound constituent evidence only."""
+    """Apply exact glyph/script/form/stroke compound constituent evidence only."""
     by_key = {
         (r.get("glyph"), r.get("script_profile"), r.get("stroke_index")): r
         for r in records if isinstance(r, dict)
@@ -177,6 +181,8 @@ def apply_reviewed_compound_stroke_evidence(
                     if (record.get("review_status") != "mapped_reviewed"
                             or record.get("verification_status") != "reviewed_exact_scope"
                             or not record.get("reviewer")
+                            or not character_form
+                            or record.get("character_form") != character_form
                             or not record.get("source_refs")
                             or not isinstance(constituents, list) or not constituents
                             or any(not isinstance(x, str) or not x for x in constituents)):
