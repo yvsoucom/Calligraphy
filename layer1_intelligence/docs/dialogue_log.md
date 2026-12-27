@@ -6872,3 +6872,49 @@ When a whole-character stroke sequence is not explicitly available, the composer
 - The inference API deliberately requires caller-supplied component-local sequences and sourced cross-component constraints. It does not silently infer stroke order from IDS topology.
 - No Li Bai source score or candidate, Layer-2 schema/taxonomies, geometry, renderer, Layer 3, or CRS acceptance policy was changed.
 - `master` remains untouched. Changes were committed directly to `research/three-layer-agi`; no merge into `master` is authorized by this approval.
+
+
+## 2026-12-28 — Request to regenerate Li Bai score with the updated general composer
+
+### User request and input
+
+The user requested using the updated `layer1_intelligence/notation_authoring/general_cwsr_composer.py` to generate a new Layer-2 Li Bai 《静夜思》 score instance from the poem text, and to save this discussion.
+
+Canonical text supplied for this task:
+
+```text
+床前明月光
+疑是地上霜
+举头望明月
+低头思故乡
+```
+
+The established authoring context is Kaishu (楷书), source-transcription study, with editorial line breaks. The authoritative `libai_jingyesi_kaishu_v1.2.1.json` must remain unchanged. Any newly generated score must be a separate candidate on `research/three-layer-agi`; `master` remains untouched.
+
+### Composer interface inspected
+
+The current general composer exposes a CLI accepting either UTF-8 text or JSON request files:
+
+```bash
+PYTHONPATH=. python -m layer1_intelligence.notation_authoring.general_cwsr_composer \
+  --request <input-text.txt> \
+  --output <new-candidate.json> \
+  --coverage-report <new-candidate.coverage.json>
+```
+
+For the preferred text-file path, the input can be a concise prose brief followed by `---TEXT---` and the poem. The composer also supports JSON requests for compatibility. The existing repository request file `layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.json` was inspected; it includes detailed provenance and uncertainty constraints, but it is a structured JSON request rather than the requested plain-text input.
+
+### Execution status and blocker
+
+The current session can inspect and update GitHub repository files, but has no executable checkout or remote workflow-dispatch capability to run the Python composer. An attempt to clone the branch into the execution container failed because the container could not resolve GitHub's host. Therefore:
+
+- The updated composer was inspected, but **was not executed**.
+- No new score instance or coverage report was generated.
+- No existing authoritative score or candidate was overwritten.
+- No claim of schema/semantic validation or successful regeneration is made.
+
+The next execution must run the CLI above from the repository root (or an equivalent Python environment with the repository checkout and dependencies), save a separate candidate and coverage report, then run the CWSR v1.2.1 schema/semantic validators and compare the candidate against the previous geometry-free candidate. Unresolved component memberships must remain explicitly unresolved unless exact-glyph, script-applicable evidence supports assignment; relative geometry alone is not sufficient.
+
+### Repository boundaries
+
+This entry records the requested work and the execution limitation only. No composer code, Layer-2 schema/taxonomy, authoritative Li Bai score, or candidate score was changed. Work remains scoped to `research/three-layer-agi`; `master` is untouched.
