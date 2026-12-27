@@ -611,7 +611,7 @@ def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_propo
     if schema_errors:
         details = [f"{list(error.absolute_path)}: {error.message}" for error in schema_errors]
         raise ValueError("Cannot save invalid CWSR score instance: " + "; ".join(details))
-    semantic_errors = validate_score(score, allow_proposed=allow_proposed)
+    semantic_errors = validate_score(score, allow_proposed=allow_proposed, require_component_membership=True)
     if semantic_errors:
         raise ValueError("Cannot save semantically invalid CWSR score instance: " + "; ".join(semantic_errors))
     output_path = Path(output_path)
