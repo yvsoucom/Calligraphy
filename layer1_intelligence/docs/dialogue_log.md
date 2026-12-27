@@ -7279,3 +7279,36 @@ The user asked to search for trustworthy character decomposition datasets beyond
 - Added layer1_intelligence/knowledge/records/character_structure/character_decomposition_source_assessment_2026-12-28.json.
 - Branch: research/three-layer-agi; master untouched.
 - Rights clearance is separate from trust rating. No third-party dataset files were copied into the repository.
+
+## 2026-12-28 — Integrate multi-source IDS comparison into the general CWSR composer
+
+### User request
+Update the reusable general CWSR composer to check exact character component structures against the rated decomposition sources, resolve conflicts using the highest-trust applicable source, and save this discussion.
+
+### Source data inspected
+- Retrieved exact IDS records for the 17 distinct glyphs in the current Li Bai 《静夜思》 Kaishu score from cjkvi-ids (`ids.txt`), BabelStone IDS (`IDS.TXT`), and Yi Bai IDS (`ids_lv0.txt`).
+- Source snapshots are pinned to upstream revisions: cjkvi-ids `86b4d16159f0079437870408f0ca186e529015db`; BabelStone mirror `6d0989b007bdfa566a864419448b125799ef5f9f`; Yi Bai IDS `2f5edf58fe49e4a0dcaba73097756c5f0172da07`.
+- cjkvi-ids is CHISE-derived. BabelStone has partially overlapping historical inputs and region-specific variants. Yi Bai preserves primary/alternative IDS with inline variant markers; those strings are retained as evidence but not parsed automatically until a dedicated parser handles its notation.
+- The snapshot contains exact glyph-keyed records for 床、前、明、月、光、疑、是、地、上、霜、举、头、望、低、思、故、乡. It is a focused 17-glyph snapshot, not a complete CJK dataset.
+
+### Conflict-resolution policy
+- Match exact Unicode glyph first; apply region-specific variants when the authoring request supplies language scope (zh-Hans/zh-CN → G, zh-Hant/zh-TW → T, zh-HK → H).
+- Among applicable, parseable source records, select the one with the highest purpose-specific trust rating from the Layer-1 source registry.
+- Preserve all available source expressions in `component_tree.source_records`; record differing parsed structures in the coverage report's `conflict_occurrences`.
+- Preserve exact reviewed calligraphy component trees as higher-specificity evidence. Multi-source IDS trees are attached only as `candidate` graphic structures and do not become reviewed calligraphic components.
+- Source trust is not entry-level certainty. Shared lineage is not counted as independent corroboration. If source scope is unspecified, region-specific variants remain unresolved/ambiguous rather than being silently treated as universal.
+- IDS component structures do not establish character independent/compound classification, stroke-to-component ownership, component-local stroke sequence, brush execution, or geometry.
+
+### Code and knowledge changes
+- Added `layer1_intelligence/knowledge/sources/calligraphy/decomposition_datasets/li_bai_ids_crosscheck_v1.json` with the pinned 17-glyph evidence snapshot and raw source expressions.
+- Added `layer1_intelligence/notation_authoring/multi_source_decomposition.py` with a strict IDS parser, language-region filter, trust-ranked selection, conflict retention, and candidate-tree emission.
+- Integrated the resolver into `general_cwsr_composer.py` after reviewed exact-scope component trees and before the CNS11643 fallback.
+- Added `layer1_intelligence/notation_authoring/tests/test_multi_source_decomposition.py` for nested binary/ternary IDS parsing, atomic records, malformed expressions, and language-region mapping.
+- Existing CWSR v1.2.1 schema already permits candidate IDS component-tree nodes and source-record provenance; no schema change was required.
+- The composer remains reusable for arbitrary requests, but the currently committed source snapshot covers only the 17 Li Bai glyphs. Other glyphs remain unmatched until additional source snapshots are ingested.
+- No stroke membership or component-local stroke sequence was filled by this change.
+
+### Validation and branch policy
+- Branch: `research/three-layer-agi`; `master` untouched.
+- GitHub Actions test suite and Li Bai regeneration workflow were triggered by the composer integration. Their results must be checked before treating the change as validated.
+- Discussion and implementation scope saved here. The regenerated score should be reviewed separately after the workflow completes; do not infer successful regeneration from workflow start alone.
