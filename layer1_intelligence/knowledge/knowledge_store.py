@@ -204,7 +204,7 @@ def review_claim(db: sqlite3.Connection, *, claim_id: int, decision: str,
     now = _now()
     db.execute("UPDATE claims SET status=?,updated_at=? WHERE claim_id=?",(status,now,claim_id))
     db.execute("INSERT INTO review_decisions(target_type,target_id,decision,reviewer,rationale,decided_at) VALUES('claim',?,?,?,?,?)",
-               (claim_id,_required(reviewer,"reviewer"),decision,_required(rationale,"rationale"),now))
+               (claim_id,decision,_required(reviewer,"reviewer"),_required(rationale,"rationale"),now))
 
 
 def add_decomposition_candidate(db: sqlite3.Connection, *, glyph: str, script_profile: str,
