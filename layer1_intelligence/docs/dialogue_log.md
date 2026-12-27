@@ -6739,3 +6739,16 @@ Detailed report:
 `layer1_intelligence/docs/research_decisions/2026-12-28-component-order-and-compound-stroke-web-research.md`.
 
 No composer code, authoritative Li Bai source score, generated candidate, or Layer 3 was changed. No new component stroke membership was promoted. CRS remains fail-closed.
+
+
+## 2026-12-28 — Exact CNS11643 glyph records for 霜、疑、望
+
+Continued the user's requested visual-decomposition and stroke-evidence research.
+
+- Added a purpose-rated official CNS11643 exact-glyph record source (4.6/5 for CNS-profile IDS, stroke counts and sequence strings; not interchangeable with GF standards).
+- 霜 U+971C: CNS IDS ⿱雨相; 17-stroke sequence. Combined with CNS component guidance 相 = 木 + 目, the recursive tree 霜 → 雨 + 相 → 雨 + (木 + 目) is supported within the CNS11643 profile. Stroke partition remains pending; no ownership assigned.
+- 疑 U+7591: CNS IDS ⿰𠤕⿱龴疋; 14-stroke sequence. This provides an exact CNS-profile description for comparison with Kordek's candidate, but no GF 0014 reconciliation or stroke partition.
+- 望 U+671B: CNS IDS alternatives ⿱⿰亡&P4-03;𡈼 and ⿱⿰亡⿴𠂊⺀𡈼; 11-stroke sequence. P4-03 and alternate forms need decoding before normalization; no simplistic tree or stroke ownership promoted.
+- All findings retain `promotion_effect` as non-promoting/tree-only. No component membership or compound-stroke record added; no composer, Li Bai score, candidate, or Layer 3 changed. CRS remains fail-closed.
+
+Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-component-order-and-compound-stroke-web-research.md`.
