@@ -47,7 +47,10 @@ class CRS040ContractTests(unittest.TestCase):
         self.assertEqual(len(all_strokes), len(levels))
         self.assertNotIn("UNCLASSIFIED", levels)
         geometry = [s["geometry"] for s in all_strokes if "geometry" in s]
-        self.assertEqual(len(geometry), 0)
+        self.assertEqual(len(geometry), 42)
+        self.assertTrue(all(set(g["grid_systems"]) == {"JIUGONGGE", "MIZIGE"} for g in geometry))
+        self.assertTrue(all(g["source_blob_sha"] for g in geometry))
+        self.assertTrue(all(set(("start", "middle", "end")).issubset(g) for g in geometry))
         self.assertTrue(all(
             c.get("character_form_type") in {"independent", "compound"}
             for c in source_characters
