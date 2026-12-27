@@ -7312,3 +7312,41 @@ Update the reusable general CWSR composer to check exact character component str
 - Branch: `research/three-layer-agi`; `master` untouched.
 - GitHub Actions test suite and Li Bai regeneration workflow were triggered by the composer integration. Their results must be checked before treating the change as validated.
 - Discussion and implementation scope saved here. The regenerated score should be reviewed separately after the workflow completes; do not infer successful regeneration from workflow start alone.
+
+## 2026-12-28 — Multi-source IDS composer integration and Li Bai regeneration results
+
+### Final implementation
+- `general_cwsr_composer.py` now calls `multi_source_decomposition.py` after explicit/reviewed exact-scope trees and before the CNS11643 fallback.
+- The resolver checks every character occurrence with a matching exact-glyph entry, including occurrences that already have explicit or reviewed trees. Existing exact trees are never overwritten by an IDS candidate.
+- For occurrences without a higher-specificity existing tree, the resolver selects the highest-rated applicable parseable IDS record after exact-glyph and language-region matching. It retains source alternatives and source provenance.
+- Source records that are atomic/unexpanded are treated as structural assertions, not silently ignored. When one source gives an atomic entry and another gives a decomposition, the conflict is recorded. If no source provides a parseable decomposition, no tree is emitted.
+- Yi Bai IDS expressions with inline annotations are preserved as raw source records and listed as unparsed alternatives; they are not force-normalized or used to construct trees.
+- Source lineage remains explicit. cjkvi-ids is CHISE-derived; BabelStone has partial overlap with earlier IDS streams; Yi Bai is retained as a distinct stream. No derivative is counted as an independent vote.
+
+### Li Bai score results
+- Source snapshot covers all 17 distinct glyphs in the poem and was applied across all 20 character occurrences.
+- 20/20 occurrences were checked against the snapshot; 0 unmatched occurrences.
+- 12 multi-source IDS candidate trees were attached; 7 occurrences with explicit/reviewed trees were not overwritten; 1 occurrence (乡) had no parseable selected decomposition and remains without a new IDS tree.
+- Source conflicts were retained for 前, 月 (both occurrences), 举, 头 (both occurrences), and 乡. BabelStone IDS (4.6/5) was selected over cjkvi-ids (4.4/5) for parseable alternatives where applicable; 乡 has no parseable high-trust decomposition, so no winner/tree was invented.
+- For 前, BabelStone's mainland-region IDS `⿱䒑⿰⺝刂` is preferred over cjkvi's `⿱䒑刖`; both source expressions are retained.
+- For 举, BabelStone's `⿱兴𰀁` is preferred over cjkvi's `⿱兴⿻二丨`; both source expressions are retained.
+- For 月 and 头, cjkvi-ids records the glyph without an IDS decomposition while BabelStone supplies a pictorial decomposition. These atomic-versus-decomposed differences are explicitly recorded as conflicts, not silently discarded.
+- For 乡, cjkvi and BabelStone leave the glyph undecomposed while Yi Bai has an inline-annotated IDS expression. The raw expression is preserved, but no tree is emitted because it is not parsed under the current strict parser.
+- This is still graphic IDS knowledge, not calligraphic component verification. The 12 attached trees are `candidate`, not `verified_exact_glyph`.
+- Character-form classification remains unchanged: 6 independent verified by GF 0013—2009, 2 compound verified by reviewed calligraphy evidence, and 12 provisional independent fallbacks. IDS presence alone does not change the independent/compound classification.
+- Stroke-component membership remains 16 assigned and 137 unresolved. No new stroke ownership or component-local stroke sequence was inferred.
+
+### Validation
+- Focused resolver/composer/schema tests passed in regeneration workflow run 52176423622: https://github.com/yvsoucom/Calligraphy/actions/runs/52176423622
+- Full repository test suite passed in run 52176423664: https://github.com/yvsoucom/Calligraphy/actions/runs/52176423664
+- The authoritative Li Bai score and coverage report were regenerated and committed by the workflow.
+- Score blob SHA: `f531939f703be5c2a1e18dcd1f1ebbbefc0b3c70`.
+- Coverage blob SHA: `31c6b99108d7b8389e1ea84f0fd7a6142c020c0e`.
+- Regeneration commit at the time of this log update: `5a8aff7a0d68c297b81b5fe981378cac59bf5c8a`.
+- Branch remains `research/three-layer-agi`; `master` untouched.
+
+### Remaining work
+- Implement a dedicated Yi Bai inline-annotation parser so its primary and alternative IDS can be structurally compared without discarding source-specific markers.
+- Expand pinned source snapshots beyond the 17 Li Bai glyphs before treating the multi-source resolver as complete for arbitrary CJK text.
+- Preserve exact per-entry snapshot content hashes and source-specific regional metadata when the next dataset ingestion is performed.
+- Keep calligraphic component-to-stroke mapping as a separate evidence task; the IDS resolver intentionally does not fill the 137 unresolved memberships.
