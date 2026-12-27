@@ -182,6 +182,72 @@
         "review_required": true
       },
       "relations": []
+    },
+    {
+      "id": "cwsr.work.character.geometry.component_bounding_box",
+      "domain": "WORK",
+      "family": "spatial_geometry",
+      "name": {
+        "zh": "部件边界框",
+        "en": "Component bounding box"
+      },
+      "definition": {
+        "zh": "在明确的字形样本与坐标框架中记录部件归一化边界框；数值必须来自可复核测量或人工标注。",
+        "en": "Records a normalized component bounding box within an explicitly identified glyph exemplar and coordinate frame; values must come from reproducible measurement or manual annotation."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR layer-2 spatial representation policy, 2026-12-28; schema contract proposal.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.geometry.normalized_coordinate_frame",
+      "domain": "WORK",
+      "family": "spatial_geometry",
+      "name": {
+        "zh": "归一化坐标框架",
+        "en": "Normalized coordinate frame"
+      },
+      "definition": {
+        "zh": "以字形单元为基准，使用左上角为原点、x 向右、y 向下且范围归一化至 0–1 的二维坐标框架。",
+        "en": "A two-dimensional frame normalized to the glyph cell, with top-left origin, x increasing rightward and y downward, and coordinates in the 0–1 range."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR layer-2 spatial representation policy, 2026-12-28; schema contract proposal.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.geometry.measurement_provenance",
+      "domain": "WORK",
+      "family": "spatial_geometry",
+      "name": {
+        "zh": "几何测量来源",
+        "en": "Geometry measurement provenance"
+      },
+      "definition": {
+        "zh": "记录测量所依据的精确字形样本、书体、字体或见证、测量方法、来源及不确定性；不同样本的几何不得视为通用常数。",
+        "en": "Records the exact glyph exemplar, script, font or witness, measurement method, sources, and uncertainty; geometry from one witness must not be treated as a universal constant."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR layer-2 spatial representation policy, 2026-12-28; schema contract proposal.",
+        "review_required": true
+      },
+      "relations": []
     }
   ]
 }
