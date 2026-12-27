@@ -7723,3 +7723,36 @@ The user asked whether the Li Bai regeneration command's explicit `use_web_resea
 - Added a regression test in `test_character_form_classification.py` verifying that missing credentials yield `search_unavailable` with no candidates rather than an exception.
 - Web research remains optional and its absence is explicit in the coverage report; no output may be described as web-researched when it was skipped. No fabricated sources or evidence are added.
 - These changes affect only `research/three-layer-agi`; `master` remains untouched.
+
+
+## 2026-12-28 — Establish and implement the Layer-1 SQLite knowledge store
+
+**Record type:** User-approved architecture decision and initial implementation  
+**Branch:** `research/three-layer-agi`  
+**Base branch head:** `d9e8992c7492d11ae1100c9e718acc9d60563a31`
+
+### User decision
+The user approved a local SQLite database in Layer 1 for persistent calligraphy knowledge, including compound-character research, web-search results and human-authored additions. The user approved saving this decision and implementing the database.
+
+### Architecture decision
+- Layer 1 owns the mutable working knowledge store: sources, retrieved source documents/excerpts, character and component identities, character-form assessments, decomposition candidates, research runs/candidates, factual claims, claim-level evidence, human review decisions and revision history.
+- Automated web discovery and human editing share the database but remain distinguishable through provider, retrieval, creator, provenance and review metadata.
+- Web-search hits and snippets are unreviewed discovery candidates, not verified factual claims. They cannot automatically alter character classification, verify a decomposition or populate Layer 2.
+- Human-added claims and decomposition candidates begin unreviewed. Claim approval requires supporting evidence. Decomposition approval requires source-specific supporting evidence and an explicit reviewer/rationale.
+- Layer 2 remains the published notation/taxonomy and score layer. A later controlled exporter may materialize only approved exact-scope knowledge; this initial implementation does not automatically export or modify Layer 2.
+- The SQLite file is local and excluded from Git. Schema code, tests and documentation are version-controlled. The local database must be backed up separately.
+- SQLite is the initial local working store; multi-user collaboration or server deployment requires a later storage/API decision.
+
+### Initial implementation
+- Added `layer1_intelligence/knowledge/knowledge_store.py` with schema versioning, foreign keys, WAL mode, source/character/component/claim APIs, evidence and review gates, decomposition candidates, portable text search and a human-entry CLI.
+- Added automatic persistence from character-form web research: research-run status (including `search_unavailable`), source metadata, inspected excerpts, query context and unreviewed candidate records. Database failure is best-effort and does not abort score authoring.
+- Added SQLite tests for human entry, evidence-gated claim approval, evidence-gated decomposition review, web-candidate persistence and unavailable-search recording.
+- Documented initialization and human-entry commands in `layer1_intelligence/knowledge/README.md`.
+- The existing root `.gitignore` already excludes `data/layer1_intelligence/*.sqlite3` and SQLite WAL/SHM files; no database binary is committed.
+
+### Boundaries and validation
+- This is the initial persistence foundation, not yet a graphical curation interface or a complete Layer-2 exporter.
+- Search ingestion stores discovery metadata and retrieved excerpts; it does not infer or manufacture claims from snippets.
+- Existing JSON source registries and Layer-2 component registries remain intact. Importing all existing reviewed JSON records is a separate audited step.
+- No Layer-2 score instance, component registry, composer classification rule or `master` branch is changed.
+- Focused SQLite tests and the complete repository test suite must pass before the implementation is considered validated.

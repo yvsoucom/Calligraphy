@@ -18,3 +18,37 @@ This package owns reusable knowledge used by notation-system research and notati
 - Source-specific catalogues, foundations, schemas, acquisition artifacts and registry data remain under `sources/calligraphy/` when they define the structure of that source corpus. Do not duplicate them into generic knowledge directories.
 - Only reviewed and validated notation changes may be promoted to canonical Layer-2 notation.
 - Rights clearance is tracked separately from factual trustworthiness.
+
+
+## Local SQLite knowledge store
+
+Layer 1 has a local editable SQLite working database at
+`data/layer1_intelligence/knowledge.sqlite3`. It is created on demand and
+excluded from Git; schema code, tests and documentation are version-controlled.
+
+Initialize from the repository root:
+
+```bash
+python -m layer1_intelligence.knowledge.knowledge_store init
+```
+
+Human additions are supported from the command line:
+
+```bash
+python -m layer1_intelligence.knowledge.knowledge_store add-character 明 --script-profile kaishu --language zh-Hans
+python -m layer1_intelligence.knowledge.knowledge_store add-source --source-id example-dictionary --title "Example Dictionary" --url "https://example.org/dictionary"
+python -m layer1_intelligence.knowledge.knowledge_store add-claim --subject-type character --subject-id 明 --predicate decomposition --text "Candidate decomposition to review" --created-by human
+```
+
+The Python API supports component records, character-form assessments,
+decomposition candidates, source-specific evidence and human review decisions.
+Claims require supporting evidence before approval; decompositions require
+supporting source evidence and an explicit reviewer/rationale.
+
+Character-form web research stores each research run (including
+`search_unavailable`), source metadata, inspected excerpts, query context and
+search-result candidates. Search hits remain unreviewed and are never
+automatically promoted into Layer 2. The schema includes sources, source
+documents, characters, components, character-form assessments, decompositions,
+decomposition evidence, research runs/candidates, claims/evidence, review
+decisions and revision history. Back up the local database separately.

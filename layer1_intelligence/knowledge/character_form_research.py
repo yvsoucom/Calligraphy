@@ -20,6 +20,16 @@ POLICY_RELATIVE_PATH = Path("sources/calligraphy/foundations/character_form_reso
 REGISTRY_RELATIVE_PATH = Path("sources/calligraphy/source_registry/sources.json")
 GF0013_RELATIVE_PATH = Path("sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json")
 
+
+
+def _persist_research_report(report: dict[str, Any], *, context: dict[str, Any]) -> dict[str, Any]:
+    """Best-effort local persistence; storage failure never aborts authoring."""
+    try:
+        from layer1_intelligence.knowledge.knowledge_store import ingest_web_research_report
+        return ingest_web_research_report(report, query_contexts=context.get("query_contexts", {}))
+    except Exception as exc:
+        return {"status": "storage_unavailable", "candidate_rows": 0, "error": str(exc)}
+
 INDEPENDENT_SOURCE_IDS = ("moe_gf0013_2009_independent_characters",)
 COMPOUND_SOURCE_IDS = (
     "moe_modern_common_component_standard_2009",
@@ -264,7 +274,7 @@ def execute_character_form_research(
     # failure. Avoid one predictable failed HTTP-provider call per glyph.
     # Injected providers remain usable in tests and offline integrations.
     if provider is None and not os.environ.get("BRAVE_SEARCH_API_KEY", "").strip():
-        return {
+        report = {
             **context,
             "discovery_status": "search_unavailable",
             "candidates": [],
@@ -281,17 +291,21 @@ def execute_character_form_research(
                 "or character-form claim was created or promoted."
             ),
         }
+        report["database_persistence"] = _persist_research_report(report, context=context)
+        return report
     try:
         result = execute_web_discovery(
             requests, provider=provider, reader=reader, read_limit=read_limit,
         )
     except Exception as exc:
-        return {
+        report = {
             **context, "discovery_status": "search_unavailable",
             "candidates": [], "candidate_count": 0,
             "inspected_sources": [], "search_errors": [{"error": str(exc)}],
             "promotion": "blocked_until_claim_level_review",
         }
+        report["database_persistence"] = _persist_research_report(report, context=context)
+        return report
     for candidate in result.get("candidates", []):
         task_id = candidate.get("task_id")
         candidate["character_form_query_context"] = context["query_contexts"].get(task_id, {})
@@ -299,7 +313,7 @@ def execute_character_form_research(
     status = result.get("discovery_status", "completed")
     if errors and not result.get("candidates"):
         status = "search_unavailable"
-    return {
+    report = {
         **context,
         "discovery_status": status,
         "candidates": result.get("candidates", []),
@@ -318,3 +332,5 @@ def execute_character_form_research(
             "They cannot change character_form_type, verify decomposition, or add component parts."
         ),
     }
+    report["database_persistence"] = _persist_research_report(report, context=context)
+    return report
