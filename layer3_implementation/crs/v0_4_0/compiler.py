@@ -147,6 +147,7 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                         and bool(membership.get("component_id"))
                         and isinstance(membership.get("component_sequence_index"), int)
                         and isinstance(membership.get("character_sequence_index"), int)
+                        and membership.get("review_required") is False
                     )
                     if not (
                         classification.get("level") == "COMPOUND_TYPE"
@@ -345,6 +346,7 @@ def assert_score_instance_ready(plan: dict) -> None:
                 and isinstance((stroke.get("component_membership") or {}).get("component_id"), str)
                 and isinstance((stroke.get("component_membership") or {}).get("component_sequence_index"), int)
                 and isinstance(stroke.get("character_sequence_index"), int)
+                and (stroke.get("component_membership") or {}).get("review_required") is False
             )
             if not ready:
                 unresolved.append(stroke.get("stroke_id", "<unknown>"))
