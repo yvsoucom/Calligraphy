@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
 
-# Regeneration is intentionally triggered by updates to this workflow or its declared inputs.
+# Regeneration is triggered by declared source/code inputs; workflow edits alone do not launch a score rewrite.
 name: Regenerate and replace authoritative Li Bai CWSR score
 
 concurrency:
