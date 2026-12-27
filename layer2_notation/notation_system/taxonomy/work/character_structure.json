@@ -651,6 +651,185 @@
         "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
       },
       "relations": []
+    },
+    {
+      "id": "cwsr.work.character.grid.jiugongge",
+      "domain": "WORK",
+      "family": "character_grid",
+      "name": {
+        "zh": "九宫格",
+        "en": "Jiugongge grid"
+      },
+      "definition": {
+        "zh": "传统九宫格：三行三列的九个区域，用于观察字形比例与笔画位置；不是九乘九网格。",
+        "en": "Traditional Jiugongge practice grid: a 3-by-3 arrangement of nine regions for observing character proportions and stroke placement; not a 9-by-9 grid."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.grid.mizige",
+      "domain": "WORK",
+      "family": "character_grid",
+      "name": {
+        "zh": "米字格",
+        "en": "Mizige grid"
+      },
+      "definition": {
+        "zh": "米字格：以中心横线、竖线及两条对角线构成的书写辅助格。",
+        "en": "Mizige guide grid formed by central horizontal and vertical axes and two diagonals."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.grid.tianzige",
+      "domain": "WORK",
+      "family": "character_grid",
+      "name": {
+        "zh": "田字格",
+        "en": "Tianzige grid"
+      },
+      "definition": {
+        "zh": "田字格：由中心横线和竖线将方形空间分为四个区域。",
+        "en": "Tianzige guide grid divided into four regions by central horizontal and vertical lines."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.grid.huizige",
+      "domain": "WORK",
+      "family": "character_grid",
+      "name": {
+        "zh": "回字格",
+        "en": "Huizige grid"
+      },
+      "definition": {
+        "zh": "回字格：以内外方框或回字形边界辅助观察字形空间。",
+        "en": "Huizige guide grid using nested square boundaries to inspect character space."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.geometry.relative_position",
+      "domain": "WORK",
+      "family": "spatial_geometry",
+      "name": {
+        "zh": "相对位置",
+        "en": "Relative position"
+      },
+      "definition": {
+        "zh": "描述笔画或部件相对于字框、网格线、部件或其他标记的上下左右位置。",
+        "en": "Describes stroke or component placement relative to a character frame, grid line, component, or landmark."
+      },
+      "scope": [
+        "character",
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.geometry.relative_distance",
+      "domain": "WORK",
+      "family": "spatial_geometry",
+      "name": {
+        "zh": "相对距离与比例",
+        "en": "Relative distance and proportion"
+      },
+      "definition": {
+        "zh": "描述笔画、部件或标记之间的距离、间隔及相对于字宽字高的比例。",
+        "en": "Describes distances, intervals, and proportions between strokes, components, or landmarks relative to character dimensions."
+      },
+      "scope": [
+        "character",
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.geometry.relative_direction",
+      "domain": "WORK",
+      "family": "spatial_geometry",
+      "name": {
+        "zh": "相对方向",
+        "en": "Relative direction"
+      },
+      "definition": {
+        "zh": "描述起点、终点或标记之间的上下左右及斜向关系，不要求在 Layer 2 写入绝对像素坐标。",
+        "en": "Describes upward, downward, leftward, rightward, and diagonal relations without requiring absolute pixel coordinates in Layer 2."
+      },
+      "scope": [
+        "character",
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.stroke.visual_weight",
+      "domain": "WORK",
+      "family": "stroke_appearance",
+      "name": {
+        "zh": "笔画视觉粗细",
+        "en": "Stroke visual weight"
+      },
+      "definition": {
+        "zh": "描述可见笔画呈现的纤细、适中或粗重；不是实际笔压或笔毫直径。",
+        "en": "Describes the visible thin, medium, or thick appearance of a stroke; not physical pressure or brush diameter."
+      },
+      "scope": [
+        "stroke"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
+        "review_required": true
+      },
+      "relations": []
     }
   ]
 }

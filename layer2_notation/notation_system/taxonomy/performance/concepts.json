@@ -778,6 +778,36 @@
         "review_required": true
       },
       "relations": []
+    },
+    {
+      "id": "cwsr.performance.brush.thickness_intention",
+      "domain": "PERFORMANCE",
+      "family": "brush_intention",
+      "name": {
+        "zh": "笔画粗细意图",
+        "en": "Brush thickness intention"
+      },
+      "definition": {
+        "zh": "作者或书写者对笔画呈现纤细、适中或粗重的意图；不等于已测得的笔压、笔毫直径或实际墨迹宽度。",
+        "en": "The intended thin, medium, or thick expression of a brush stroke; not a measured pressure, brush diameter, or realized ink width."
+      },
+      "scope": [
+        "stroke",
+        "character",
+        "line",
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "2026-12-27 distinction between brush intention and visible stroke weight; source/expert review required",
+        "review_required": true
+      },
+      "relations": [
+        {
+          "type": "related_to",
+          "target_concept_id": "cwsr.work.stroke.visual_weight"
+        }
+      ]
     }
   ]
 }
