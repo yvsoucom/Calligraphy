@@ -669,6 +669,45 @@ def _attach_character_component_candidates(
                 if not record:
                     continue
                 attributes = character.setdefault("information", {}).setdefault("attributes", {})
+                # Also expose the recursive candidate through the typed v1.2.1
+                # character.components contract. These remain candidates, not verified
+                # calligraphic segmentation.
+                typed_components = []
+                source_refs = [provenance_id]
+                def flatten_component(node: Any, component_id: str, parent_id: str | None,
+                                      role: str, position: str | None = None) -> None:
+                    if isinstance(node, dict):
+                        glyph_value = node.get("glyph", "")
+                        children = node.get("components", [])
+                    else:
+                        glyph_value = str(node)
+                        children = []
+                    child_ids = [f"{component_id}:{index}" for index in range(1, len(children) + 1)]
+                    typed = {
+                        "component_id": component_id,
+                        "glyph": glyph_value,
+                        "role": role,
+                        "decomposition_status": "candidate",
+                        "origin": "sourced",
+                        "source_refs": [dataset.get("source", {}).get("repository", "cjk-decomp")],
+                        "provenance_refs": [provenance_id],
+                        "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review.",
+                    }
+                    if parent_id:
+                        typed["parent_component_id"] = parent_id
+                    if child_ids:
+                        typed["child_component_ids"] = child_ids
+                    if position:
+                        typed["position"] = position
+                    typed_components.append(typed)
+                    for child_index, child in enumerate(children):
+                        flatten_component(child, child_ids[child_index], component_id,
+                                          "structural_component")
+                for component_index, component_node in enumerate(record.get("components", []), 1):
+                    flatten_component(component_node, f"{character['character_id']}:component:{component_index}",
+                                      None, "structural_component")
+                if typed_components:
+                    character["components"] = typed_components
                 attributes["character_component_structure"] = {
                     "status": "SOURCE_DECOMPOSITION_CANDIDATE",
                     "epistemic_status": record.get("epistemic_status", "SOURCED_CANDIDATE"),
