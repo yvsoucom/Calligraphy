@@ -5110,3 +5110,98 @@ The user rejected the previous proposal to transfer Hanzi Writer / Make Me a Han
 ### Change-control status
 
 This entry records the user's architecture correction and intended direction only. No Layer-2 schema, taxonomy, composer, score instance, CRS schema/compiler, Shu Dao simulator, renderer, fixture or generated image was changed in this discussion. The previous imported-font-vector-to-CRS proposal is withdrawn. Implementation requires a separate scope/diff/risk/validation proposal and explicit user authorization. Work remains on `research/three-layer-agi`; `master` remains untouched.
+
+## 2026-12-27 — Define a character-structure-aware CRS simulator; Shu Dao is a design reference, not a template
+
+**Record type:** User architecture clarification, read-only implementation audit and discussion record  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+
+The user confirmed the need for a read-only audit and clarified that the simulator must not simply copy the Shu Dao simulator. The intended simulator should consume CRS relative geometry together with all relevant character-structure information, interpret that combined context, construct strokes and render the character/image. Shu Dao is a source of design ideas and prior art within the project, not a fixed implementation or data model to clone.
+
+### Architecture decision
+
+Build a **CRS-native, hierarchical, character-structure-aware realization engine**.
+
+Its input is a validated CRS instance. It should use both:
+
+- **Relative geometry and constraints:** character/component-relative positions, proportions, directions, landmarks, endpoints, junctions, spatial relations, stroke paths or control-point descriptions where specified by CRS, and continuity constraints.
+- **The complete relevant notation context:** work/page/line/character hierarchy; glyph identity and script/style profile; verified or explicitly provisional component decomposition; component-to-stroke membership; global stroke sequence and component-local order; component relationships and placement; whole-character composition; stroke types and compound-stroke semantics; WORK/RHYTHM/PERFORMANCE context inherited from all applicable scopes; inter-character and inter-line spacing/layout; and provenance, confidence, alternatives and unresolved information.
+
+The simulator must not treat strokes as unrelated independent line segments. It should interpret the character as a structured composition and realize its strokes in that context.
+
+### Intended realization pipeline
+
+1. **CRS input and validation:** load and validate the CRS Core and calligraphy profile; verify source-node references, hierarchy, event links, component membership, task dependencies, and provenance.
+2. **Character interpretation:** assemble a character-level realization model from its structure, components, stroke sequence, component relations, layout and inherited WORK/RHYTHM/PERFORMANCE context.
+3. **Spatial planning:** establish the character frame and component-local frames; resolve relative dimensions, placement, proportions, anchors, landmarks, directions, stroke start/end relationships, crossings, joins, spacing and continuity constraints.
+4. **Stroke construction:** select the appropriate stroke-family/compound-stroke realization function; construct each stroke from CRS relative geometry and semantic stroke identity. Resolve the global sequence and component-local relationships without losing source event identity.
+5. **Gesture and brush realization:** derive time-indexed trajectories, phases, pressure/width/angle, brush contact and lift, ink loading/deposition, and other physical parameters using explicit CRS constraints plus named implementation profiles and algorithms. Keep configured or inferred values distinct from source-authored values.
+6. **Composition and simulation:** coordinate strokes within components and the complete character; simulate brush/ink/paper behavior and interactions where supported.
+7. **Rendering:** convert the renderer-neutral realization into SVG and raster outputs such as PNG/JPEG; produce diagnostics and a provenance-rich execution report.
+
+Absolute coordinates and dense trajectories are calculated in Layer 3 during planning/simulation. They are not copied into Layer 2 and do not need to be persisted as CRS relative geometry unless a defined CRS profile explicitly requires a reproducible realization artifact. The original CRS and CWSR inputs remain immutable.
+
+### Read-only repository audit
+
+Audited the current branch tree at commit `35cb7936b09ab3c928425108306b466775730d4e`, including the Shu Dao legacy score artifacts, CRS compiler/profile, hierarchical realization modules, component resolver, legacy simulator, and the existing real-calligraphy drawing/brush modules.
+
+**What the current CRS simulator already provides:**
+- A hierarchical execution path: work → page → line → character → stroke.
+- Scope-aware inheritance of WORK, RHYTHM, PERFORMANCE, information, layout and size context.
+- Character composition context is passed into the inherited realization context.
+- Separate modules for character, stroke, geometry, physics, layout, rendering and reporting.
+- Explicit stroke-type dispatch and unresolved/unsupported statuses.
+- A separate component resolver that accepts only exact-glyph decompositions marked verified and supported by source references.
+
+**Important current limitation: the simulator is not yet doing the intended CRS-native geometry realization.**
+- `crs/realization/geometry.py` currently reads source-linked `information.attributes.median_points` from the source hierarchy and scales those points into the character cell.
+- `crs/realization/strokes.py` routes every Kaishu and broad-family handler through the same geometry-only source-median-point function. The handlers are explicit by taxonomy ID, but they do not yet construct geometry from relative CRS constraints or implement genuinely different stroke construction logic.
+- `crs/realization/stroke.py` passes the source node and inherited context to the handler, then sends returned points to the existing heuristic `StrokePhysics` adapter.
+- `crs/realization/character.py` passes `composition_context` into scope context and realizes the listed strokes, but does not currently use resolved component topology/regions and component-to-stroke membership to plan or construct the character geometry.
+- `crs/resolvers/components.py` exists, but the audited character realization path does not invoke it as part of per-character stroke construction.
+- The renderer describes its output as a partial, source-geometry-only simulation and renders only strokes successfully obtained from source-linked medians.
+- Consequently, the present output is still substantially a replay of source median geometry with heuristic brush rendering, not a character-structure-aware simulator generating calligraphy from CRS relative geometry.
+
+**What the legacy Shu Dao implementation contributes as a design reference:**
+- A character-level drawing orchestrator delegates to a component-layer renderer.
+- The component renderer groups stroke objects by component, passes each component region and connection information into stroke rendering, and applies character-level hints.
+- A stroke registry/engine dispatches different stroke families to drawing functions.
+- This demonstrates useful separation between character composition, component placement, stroke realization and brush/render operations.
+
+**Why it must not be copied wholesale:**
+- The legacy implementation uses its own older score shape and embeds geometry/regions/parameters in legacy stroke records.
+- It is not the current CRS contract and does not establish a reusable, validated schema for relative geometry, provenance, uncertainty or source-event traceability.
+- The Shu Dao score and style-specific annotations must not become hidden defaults for Li Bai or other calligraphy works.
+- Reuse the architectural idea of hierarchical delegation and specialized stroke functions, not its data shape, fixed values, glyph paths, artist-specific settings or unverified assumptions.
+
+### Design requirements for the new CRS-native engine
+
+- Make the **character composition planner** a first-class stage, not merely a loop over stroke tasks.
+- Resolve and preserve verified component trees, component regions/relations, membership of stroke events, component-local order and global whole-character stroke sequence.
+- Treat component decomposition as evidence-labelled input. If unresolved, use an explicitly declared whole-character planning mode; do not invent components.
+- Make relative geometry first-class in CRS. Define clear frames and constraints for character, component and stroke scopes. Keep geometry renderer-neutral and distinguish authored, reviewed, profile-configured, algorithmically inferred and unresolved values.
+- Let geometry constraints and character structure jointly determine stroke construction. A stroke handler must receive the resolved component/character context, not just a source node and a list of copied points.
+- Implement distinct stroke-family and compound-stroke construction algorithms where justified; avoid 32 nominal handlers that all call the same geometry-only function as if they represented 32 different realization models.
+- Separate semantic stroke planning, geometric path construction, brush/ink simulation and image rendering behind stable interfaces.
+- Preserve global stroke sequence, component-local order, stroke joins/crossings, continuity and spatial relationships. Do not assume all strokes can be generated independently and merely overlaid.
+- Make deterministic, named profiles available for initial realization; record every default/configured parameter and algorithm version.
+- When geometry, component membership or physical behavior is not sufficiently supported, emit explicit unresolved/alternative results and diagnostics. Never silently fall back to a copied font glyph.
+- Test scale invariance, component-local transforms, component/global ordering consistency, crossings and joins, compound-stroke continuity, character balance/negative space, reproducibility, provenance, and SVG/PNG output.
+
+### Recommended next implementation sequence
+
+1. Complete a field-level mapping of current CRS profile fields to the character planning, geometry construction, brush simulation and renderer interfaces.
+2. Define a CRS relative-geometry contract and character/component planning intermediate representation, including provenance and unresolved-state semantics.
+3. Implement the character composition planner and connect the existing verified-component resolver.
+4. Replace source-median-only handlers with CRS-relative-geometry-driven stroke constructors, preserving a clearly separated optional external reference-analysis path.
+5. Add compound-stroke, component interaction and whole-character composition realization.
+6. Connect stroke construction to the brush/ink simulator and independent SVG/PNG/JPEG renderers.
+7. Validate with a small set of representative characters and a separate Li Bai candidate; keep the authoritative CWSR score unchanged.
+8. Compare the result with the Shu Dao design reference and other calligraphy exemplars, without treating any one exemplar or generated image as universal ground truth.
+
+### Change-control status
+
+This discussion records the clarified architecture and read-only audit only. No source code, CRS schema/profile, CWSR schema, taxonomy, score instance, fixture, simulator, renderer or generated image was changed. No implementation authorization is implied. Continue on `research/three-layer-agi`; `master` remains untouched.
