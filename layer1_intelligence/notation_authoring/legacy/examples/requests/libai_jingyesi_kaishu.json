@@ -1,0 +1,12 @@
+{
+  "text": "床前明月光\n疑是地上霜\n举头望明月\n低头思故乡",
+  "script_profile": "kaishu",
+  "title": "静夜思",
+  "scenario": "source_transcription",
+  "language": "zh-Hans",
+  "style": "Standard Kaishu glyph baseline; not a historical calligrapher-specific execution model.",
+  "creator": "Lican Huang",
+  "authoring_intent": "Generate a general-composer Layer-2 CWSR notation instance from the supplied four-line poem text, using exact local standard stroke-feature sequences first and licensed source-ordered glyph geometry only for unresolved Kaishu characters.",
+  "evidence_constraints": "Use the patched CWSR v1.2.1 contract. Preserve the authoritative Li Bai v1.2.1 source score unchanged and write any regenerated output as a separate candidate. For every stroke, record character_sequence_index and explicit component_membership. Assign a component ID and component-local sequence index only when directly supported by exact-glyph, script-applicable evidence and review; otherwise record UNRESOLVED with review_required=true. Do not infer membership from pictorial CJK decomposition candidates, reusable component inventories, or font-derived geometry. Keep GF 0023-2020 primary-feature sequences distinct from detailed calligraphic stroke subtypes. Hanzi Writer Data 2.0.1 paths are font-derived segmentation/geometry evidence only, not calligraphic brush trajectories. Preserve source IDs, upstream URLs, blob identifiers, provenance, review status, and limitations.",
+  "score_id": "cwsr-libai-jingyesi-kaishu-v1-2-1-component-membership-candidate"
+}
