@@ -178,3 +178,11 @@ Suitability rating: **4.6/5** for exact CNS11643 glyph IDS descriptions, stroke 
 - No composer code, generated candidate, authoritative Li Bai v1.2.1 source score, or Layer 3 was changed.
 - CRS remains fail-closed until exact-scope geometry and complete component-to-stroke mapping are available.
 
+
+
+**Exact sequence strings transcribed from the CNS11643 records**
+- 霜: `一丶乚丨丶丶丿丶一丨丿丶丨乚一一一` (17).
+- 疑: `一乚丿一一丿丶乚丶乚丨一丿丶` (14).
+- 望: `丶一㇕丿㇕丶丶丿一丨一` (11).
+
+These are stored verbatim as CNS11643 sequence strings. They are not yet component-local assignments, and should not be silently substituted for GF 0023—2020 stroke-order strings.
