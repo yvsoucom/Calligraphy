@@ -36,7 +36,7 @@ class GF0013ListTests(unittest.TestCase):
                 _load_gf0013_independent_characters(root)
 
 
-    def test_score_schema_requires_binary_class_and_separate_evidence(self):
+    def test_score_schema_exposes_binary_class_and_separate_evidence(self):
         schema_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         properties = schema["$defs"]["character"]["properties"]
