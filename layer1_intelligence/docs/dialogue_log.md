@@ -6308,3 +6308,52 @@ The current Li Bai candidate fails this gate: 153/153 target stroke trajectories
 - No simulator or renderer changes in this audit.
 - No new CRS instance or preview artifact was generated.
 - Next work is compiler-only: make the decomposition knowledge file strict JSON, correct readiness accounting and diagnostics, implement the hard stop gate, and add tests proving that any unresolved stroke blocks output. Continue evidence research for compound types and target trajectories without inventing values.
+
+
+## 2026-12-28 — CRS compiler licensing audit and unresolved-stroke fail-closed gate
+
+**Branch:** `research/three-layer-agi`  
+**Scope:** License-header audit and compiler-only readiness gate. No simulator changes and no CRS score-instance generation.
+
+### User direction
+The user confirmed that new files must carry the repository MIT license header and asked to focus on the compiler. If any stroke remains unsolved, stop before generating a CRS score instance.
+
+### License-header audit
+Inspected the new/changed CRS enrichment source and documentation files:
+- `layer3_implementation/crs/v0_4_0/compiler.py` — Copyright, SPDX-License-Identifier: MIT, and root LICENSE pointer present.
+- `layer3_implementation/crs/v0_4_0/knowledge_adapter.py` — same header present.
+- `layer3_implementation/crs/v0_4_0/render_preview.py` — same header present.
+- `tests/test_crs_v0_4_0.py` — same header present.
+- `layer1_intelligence/knowledge/sources/calligraphy/foundations/character_decomposition_cjk_decomp_mit_2026.json` — leading HTML comment contains copyright, SPDX MIT, and root LICENSE pointer; JSON copyright field also records MIT.
+- `layer1_intelligence/docs/research_decisions/2026-12-28-crs-v0.4.0-evidence-backed-character-stroke-enrichment.md` — HTML comment contains the full header.
+- `layer3_implementation/crs/schemas/crs-core-v0.4.0.schema.json` — copyright/SPDX/root-LICENSE notice is in the JSON Schema `$comment`, as required for JSON syntax.
+- `layer1_intelligence/docs/dialogue_log.md` already has its repository MIT notice at the top.
+
+No missing license header was found in these newly added or modified files. Continue applying the same header to every future new source, test, schema, data, and documentation file; use syntax-appropriate comments or metadata.
+
+### Compiler audit finding
+The previous diagnostic counted only wholly unclassified strokes as unresolved. That was misleading: primary-feature labels and font-derived centerline landmarks are partial evidence, not resolved calligraphic realizations. The Li Bai candidate still has 153 unresolved target strokes for score-instance generation:
+- 111 have source-backed primary-feature labels only.
+- 42 have font-derived geometry landmarks only.
+- 0 have reviewed compound stroke classification paired with calligraphic-exemplar or reviewed relative geometry.
+- 0 have a fully resolved target realization.
+
+The component decomposition records remain sourced candidates requiring review; they are not verified exact-glyph component trees.
+
+### Compiler-only change
+Updated `layer3_implementation/crs/v0_4_0/compiler.py`:
+- Count unresolved target strokes separately from wholly unclassified source strokes.
+- Correct the diagnostic language so primary-feature labels and font-derived geometry are not presented as solved calligraphy.
+- Emit an ERROR diagnostic `CRS_SCORE_INSTANCE_BLOCKED_UNRESOLVED_STROKES` while any stroke lacks both reviewed compound classification and non-font calligraphic relative geometry.
+- Add `assert_score_instance_ready(plan)`, which fails closed unless every stroke is RESOLVED, has a REVIEWED COMPOUND_TYPE classification, and has start/middle/end geometry from a calligraphic exemplar or reviewed relative description.
+
+Updated `tests/test_crs_v0_4_0.py` to assert that the current 153 unresolved strokes block score-instance generation.
+
+### Stop condition
+Do not generate, publish, or treat a CRS score instance as complete while even one stroke fails the readiness gate. Partial compiler plans and typographic review previews may be used only for inspection and must remain explicitly marked partial; they are not final CRS score instances. Do not change the simulator until the compiler knowledge is complete and reviewed.
+
+### Preservation
+The authoritative Layer-2 Li Bai CWSR v1.2.1 score remains unchanged. The geometry-free candidate remains separate. The simulator and `master` branch remain untouched. No merge or release was performed.
+
+### Validation status
+GitHub Actions review workflow was queued for the latest compiler/test changes at the time of this log entry. Do not claim the new gate tests passed until that run reports success.
