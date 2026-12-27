@@ -5986,3 +5986,58 @@ Before any candidate can replace the authoritative score, compare it against the
 - the general composer, not a Li Bai-specific fixture or hard-coded cleanup, produces the candidate.
 
 This discussion authorizes recording the audit and recommendation only. No score, composer, CRS fixture, generated artifact or realization code was modified. The authoritative Li Bai score remains unchanged pending a separate explicit implementation approval and candidate review.
+
+## 2026-12-27 — Geometry-free Li Bai Layer-2 candidate regeneration
+
+**User authorization:** The user approved implementation of the previously recorded recommendation: regenerate the Li Bai CWSR score as a separate candidate without execution-level geometry, using the general-purpose composer. The existing score remains protected and was not replaced.
+
+### Layer-1 resolver and general composer changes
+
+Updated:
+- `layer1_intelligence/notation_authoring/character_knowledge_resolver.py`
+- `layer1_intelligence/notation_authoring/general_cwsr_composer.py`
+- `layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt`
+- `layer1_intelligence/notation_authoring/tests/test_hanzi_writer_geometry_fallback.py`
+- `.github/workflows/generate-libai-score.yml`
+
+The general resolver still prefers exact, validated primary-feature sequences. For the three Kaishu glyphs whose available source record provides segmentation/order but no Chinese stroke-name classification, it now:
+- retains the 14/17/11 source-reported stroke units for 疑、霜、望;
+- preserves the existing stable stroke IDs and source order;
+- records source locator, upstream record URL/blob SHA, character-form note, source license and provenance;
+- keeps the source-segmented units explicitly unclassified at the Chinese stroke-name/subtype level;
+- does **not** copy SVG paths, median points, coordinates or coordinate-space values into Layer 2.
+
+The 42 source-segmented stroke records retain the existing `cwsr.work.stroke.path_geometry` concept reference because CWSR v1.2.1 requires a stroke concept on each stroke-plan record and the source supports visible stroke-unit segmentation. This is not a claim that path coordinates are present, nor a Chinese stroke-name/subtype or physical brush-trajectory classification. The four execution-geometry fields are absent. The full source data remains in the Layer-1 evidence corpus at `layer1_intelligence/knowledge/sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json`.
+
+The other 111 stroke records retain their exact source-backed primary-feature sequence plans. The composer remains work-independent; no Li Bai-specific cleanup or geometry-removal branch was added. CWSR v1.2.1 schema and taxonomy versions were not changed.
+
+### Separate generated candidate
+
+The general composer generated and schema/semantically validated:
+
+- Candidate: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json`
+- Coverage report: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.coverage.json`
+- Candidate score ID: `cwsr-libai-jingyesi-kaishu-v1-2-1-geometry-free-candidate`
+- Candidate blob SHA: `417578eade4b8981ec025731c45e344452690c5d`
+- Coverage blob SHA: `7db7a71ac958e8c91ae10337f954729e85ebbc44`
+
+Audit results:
+- 153 stroke IDs retained in identical source order; all IDs unique.
+- 20 character stroke plans; 153 stroke instances.
+- 3 characters use source-segmentation-only evidence, totaling 42 stroke units.
+- 111 strokes retain source-backed primary-feature plans.
+- Zero occurrences of `geometry_format`, `geometry_path`, `median_points` or `coordinate_space` in the candidate.
+- CWSR v1.2.1 JSON Schema validation passed.
+- CWSR semantic validation passed.
+- Source references, provenance, taxonomy pins, RHYTHM/PERFORMANCE carriers and authored layout information are retained by the composer.
+
+The protected original remains unchanged at blob SHA `9549f6f5ef5e07c74e26b440328033cba853f11a`; it still contains the earlier 42 geometry-bearing stroke records (168 occurrences of the four geometry fields). The candidate has a distinct score ID and output path. It is a research candidate, not yet the authoritative replacement.
+
+### Verification
+
+- Geometry-free candidate workflow run `52106201792`: **success**. Focused resolver/composer tests passed; generic generation completed; candidate and coverage report were committed.
+- Full Calligraphy test suite run `52106201766`: **success**. CWSR v1.2.1 schema/semantic conformance passed; full unittest suite: **269 tests, 2 skipped**, overall OK.
+- Initial CI attempts exposed and corrected two issues before the successful runs: a trailing comment after `---TEXT---` was parsed as poem content and was moved to the request header; the composer’s validation error wording was kept compatible with the existing regression assertion. The final run also verifies the schema-required stroke-plan representation for source-segmented units.
+- `layer2_notation/notation_instance/README.md` now distinguishes the protected historical Li Bai baseline from the separate geometry-free candidate.
+
+No changes were made to the protected original score, CRS fixtures, Layer-3 realization/simulator code, or `master`. Phase D/E/F remain outside this authorization. The next gate is human review of the candidate and its semantic content; do not replace the protected original without separate approval.
