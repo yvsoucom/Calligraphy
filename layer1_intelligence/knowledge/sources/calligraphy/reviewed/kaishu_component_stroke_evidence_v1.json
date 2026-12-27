@@ -89,6 +89,95 @@
       "publication_date": "2020",
       "accessed_at": "2026-12-28",
       "canonical_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+    },
+    {
+      "source_id": "gf2001_2001_turning_stroke",
+      "title": "GF 2001—2001 GB 13000.1 字符集汉字折笔规范",
+      "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+      "source_type": "national_standard",
+      "url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+      "canonical_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+      "publication_date": "2001-12-19",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Formal classification, naming, and ordering of turning-stroke graphic forms in the GB 13000.1 character set",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "Official Ministry of Education / State Language Commission standard with explicit definitions, classification rules, naming rules, and a tabulated inventory. Its scope is printed Song-style glyph forms for the GB 13000.1 character set; it does not establish calligrapher-specific brush movement or pen-lift behavior.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "li_zhang_2013_component_order",
+      "title": "现代汉字的部件笔顺与部件序 / The Writing Order of Modern Chinese Character Components",
+      "publisher": "Association for Modernization of Chinese Language Education; authors affiliated with The Hong Kong Polytechnic University",
+      "source_type": "peer_reviewed_journal_article",
+      "url": "https://www.amcle.org/files/file/19-04-%E7%8E%B0%E4%BB%A3%E6%B1%89%E5%AD%97%E7%9A%84%E9%83%A8%E4%BB%B6%E7%AC%94%E9%A1%BA%E4%B8%8E%E9%83%A8%E4%BB%B6%E5%BA%8F/",
+      "canonical_url": "https://www.amcle.org/files/file/19-04-%E7%8E%B0%E4%BB%A3%E6%B1%89%E5%AD%97%E7%9A%84%E9%83%A8%E4%BB%B6%E7%AC%94%E9%A1%BA%E4%B8%8E%E9%83%A8%E4%BB%B6%E5%BA%8F/",
+      "publication_date": "2013-05",
+      "bibliographic_citation": "Li, Xiaotong, and Zhang Xiaoheng. 2013. “The Writing Order of Modern Chinese Character Components.” The Journal of Modernization of Chinese Language Education 2(1): 26–41.",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Modern standardized Chinese component sequence and component-level stroke-order reference",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 4,
+          "claim_specificity": 5,
+          "method_transparency": 4,
+          "editorial_review": 4,
+          "independence_and_stability": 4
+        },
+        "overall_score": 4,
+        "rationale": "Full 16-page journal article is available; authors are affiliated with The Hong Kong Polytechnic University. It compares two national component standards, explains component sequence, and supplies a stroke-order table for 514 components. It explicitly warns that the two standards differ and should not be naively merged. The appendix uses SimSun bitmap forms and is a modern teaching/standardization reference, not a historical calligraphy trajectory source.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "chen_2011_stroke_classification",
+      "title": "对外汉语教学视角下的汉字笔画分类",
+      "publisher": "大连教育学院学报; author affiliated with Dalian University of Foreign Languages",
+      "source_type": "journal_article_abstract_reviewed",
+      "url": "https://dljy.cbpt.cnki.net/portal/journal/portal/client/paper/1048b934768499c04514e641ba9c2c80",
+      "canonical_url": "https://dljy.cbpt.cnki.net/portal/journal/portal/client/paper/1048b934768499c04514e641ba9c2c80",
+      "publication_date": "2011-03-20",
+      "bibliographic_citation": "Chen Zijiao. 2011. “对外汉语教学视角下的汉字笔画分类.” 大连教育学院学报 27(1): 30–32.",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Secondary conceptual taxonomy of basic, special, and compound stroke forms for Chinese-character teaching",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 3,
+          "claim_specificity": 4,
+          "method_transparency": 2,
+          "editorial_review": 3,
+          "independence_and_stability": 3
+        },
+        "overall_score": 3,
+        "rationale": "Journal metadata and abstract are available through the journal/CNKI platform. The abstract explicitly distinguishes basic strokes, turning/hook/bend features, and compound stroke forms. Full text was not accessible in this review, so the source is suitable only as a provisional conceptual lead, not as evidence for a particular glyph's stroke constituents or movement continuity.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
     }
   ],
   "component_records": [
@@ -396,6 +485,54 @@
     "exact_glyph_and_script_profile_required": true,
     "component_mapping_must_cover_each_character_stroke_exactly_once": true,
     "compound_stroke_constituents_require_separate_evidence": true,
-    "unlisted_or_conflicting_records_remain_unresolved": true
-  }
+    "unlisted_or_conflicting_records_remain_unresolved": true,
+    "research_findings_are_not_component_mappings": true
+  },
+  "research_findings": [
+    {
+      "finding_id": "component-order-two-standards-not-interchangeable",
+      "status": "reviewed_research_finding_not_glyph_mapping",
+      "source_refs": [
+        "li_zhang_2013_component_order"
+      ],
+      "finding": "The 1997 GB13000.1 component specification and the 2009 common-component specification differ in component inventories and decomposition conventions. The paper explicitly cautions against simply merging them because the same character may receive different decompositions. Each Layer-2 component record must declare one named standard/profile; mappings from distinct standards must not be silently combined.",
+      "locator": "Li & Zhang 2013, sections 2.1 and 4, PDF pp. 27–34",
+      "scope": "modern standardized Chinese component analysis",
+      "promotion_effect": "none"
+    },
+    {
+      "finding_id": "514-component-local-stroke-order-reference",
+      "status": "reviewed_research_finding_not_glyph_mapping",
+      "source_refs": [
+        "li_zhang_2013_component_order"
+      ],
+      "finding": "The article provides a follow-follow component stroke-order table for 514 components under the 2009 common-component standard and describes a three-level system of stroke-order rules, component stroke order, and character-specific stroke-order tables. This can support local stroke order after an exact component identity and standard profile are independently established. Its bitmap construction uses SimSun and does not establish brush trajectories, historical forms, or calligrapher-specific execution.",
+      "locator": "Li & Zhang 2013, sections 2.1–2.3 and Appendix, PDF pp. 27–35 onward",
+      "scope": "modern common-component stroke order",
+      "promotion_effect": "none"
+    },
+    {
+      "finding_id": "turning-stroke-feature-not-constituent-strokes",
+      "status": "reviewed_research_finding_not_glyph_mapping",
+      "source_refs": [
+        "gf2001_2001_turning_stroke",
+        "chen_2011_stroke_classification"
+      ],
+      "finding": "GF 2001—2001 defines stroke as the minimum unit of a regular-script Chinese glyph and classifies 折 as a stroke-feature family. Its full names describe a sequence of geometric stroke segments and turning points (for example 横折竖 / 横折), while retaining the whole as a turning-stroke form. This is evidence for internal geometric/trajectory phases of a single formal stroke, not evidence that those phases are separate stroke primitives. Chen 2011 independently proposes a teaching-oriented taxonomy in which many compound stroke forms arise from basic strokes plus turning, hook, and bend features; because only its abstract was reviewed, it is a supporting lead, not a basis for constituent-level promotion.",
+      "locator": "GF 2001—2001, clauses 3.1–3.6 and 6.1–6.2; Chen 2011, journal abstract",
+      "scope": "formal stroke-feature taxonomy; not calligraphic pen-lift evidence",
+      "promotion_effect": "none"
+    },
+    {
+      "finding_id": "libai-glyphs-remain-unresolved-after-this-search",
+      "status": "reviewed_negative_search_result",
+      "source_refs": [
+        "li_zhang_2013_component_order"
+      ],
+      "finding": "The reviewed component-order article does not directly establish exact component trees or complete whole-character-to-component stroke partitions for the Li Bai target glyphs 疑、霜、望. Its text includes a discussion of a 矢-related component variant in the 疑 example, but this is insufficient to infer the full character tree. No new target-glyph component membership or compound-stroke constituent record is promoted from this source.",
+      "locator": "Li & Zhang 2013, section 2.2, PDF p. 28; full article text and appendix",
+      "scope": "Li Bai 静夜思 target glyphs",
+      "promotion_effect": "none"
+    }
+  ]
 }
