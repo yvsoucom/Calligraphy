@@ -150,9 +150,22 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                         }
                     ):
                         unresolved_target_strokes += 1
+                    membership = stroke.get("component_membership") or {}
+                    membership_ready = (
+                        membership.get("status") == "ASSIGNED"
+                        and isinstance(membership.get("component_id"), str)
+                        and bool(membership.get("component_id"))
+                        and isinstance(membership.get("component_sequence_index"), int)
+                        and isinstance(membership.get("character_sequence_index"), int)
+                    )
+                    if not membership_ready:
+                        unresolved_target_strokes += 1
                     stroke_record = {"stroke_id": stroke_id, "source_event_ref": stroke_id,
                         "status": stroke_status, "provenance_ref": stroke_provenance,
-                        "classification": classification}
+                        "classification": classification,
+                        "component_membership": membership,
+                        "character_sequence_index": stroke.get("character_sequence_index", stroke_index),
+                        "component_sequence_index": stroke.get("component_sequence_index")}
                     if stroke.get("stroke_type_concept_id"):
                         stroke_record["stroke_type_concept_id"] = stroke["stroke_type_concept_id"]
                     if geometry:
@@ -329,6 +342,10 @@ def assert_score_instance_ready(plan: dict) -> None:
                     "REVIEWED_RELATIVE_DESCRIPTION",
                 }
                 and all(key in geometry for key in ("start", "middle", "end"))
+                and (stroke.get("component_membership") or {}).get("status") == "ASSIGNED"
+                and isinstance((stroke.get("component_membership") or {}).get("component_id"), str)
+                and isinstance((stroke.get("component_membership") or {}).get("component_sequence_index"), int)
+                and isinstance(stroke.get("character_sequence_index"), int)
             )
             if not ready:
                 unresolved.append(stroke.get("stroke_id", "<unknown>"))
