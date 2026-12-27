@@ -5552,3 +5552,34 @@ A repository tree audit at the baseline found 493 tracked files: 189 Python file
 ### Change-control
 
 This update changes the Phase 1 design document and records the audit in this dialogue log only. It does not change code, schemas, taxonomies, scores, fixtures, simulator behavior or generated artifacts. `master` remains untouched.
+
+
+## 2026-12-27 — Phase 1 ownership clarification: Layer-2 spatial notation and Layer-3 execution
+
+**Record type:** User-approved documentation revision and discussion record  
+**Branch:** `research/three-layer-agi`  
+**Specification:** `layer1_intelligence/docs/research_decisions/2026-12-27-crs-relative-geometry-contract-and-character-plan-ir.md`
+
+### User direction
+
+The user approved incorporating the latest clarification into the Phase 1 specification before any implementation work, and asked that this discussion be saved. The user also reiterated that any new file must carry the repository license header. No new file was necessary; the existing specification and continuous dialogue log were updated. Both already carry the MIT Markdown attribution comment.
+
+### Clarified ownership boundary
+
+1. **Layer 2 owns calligraphic knowledge and human-usable notation concepts.** This includes relative geometry vocabulary, positions, directions, alignments, proportions, character/component scale relationships, spacing, topology, negative-space/composition relations, traditional writing-grid concepts, and qualitative brush intentions where these have genuine notation semantics.
+2. **Layer-2 score instances remain sparse.** Taxonomy availability does not make every attribute mandatory. Missing optional values are not zero, false, neutral, or universal defaults.
+3. **Layer 3 owns executable instantiation.** It maps selected Layer-2 concepts into coordinate-frame instances, numeric anchors/coordinates, transform matrices, solver constraints, resolved numeric proportions/placements, paths, trajectories and physical simulation parameters.
+4. **The mapping must be traceable.** Layer-3 values preserve the Layer-2 source concept, scope and provenance. Only dependencies required by the selected realization algorithm/profile are resolved.
+5. **Traditional grids remain distinct Layer-2 concepts.** 九宫格 (3×3 nine-cell grid), 米字格 (central horizontal/vertical lines plus diagonals), and 田字格 (central horizontal/vertical division into four regions) are not interchangeable. A Layer-3 GRID frame references and operationalizes a selected concept; computational refinement grids remain implementation settings.
+6. **Brush intention is not physical measurement.** Layer 2 may express qualitative intention; Layer 3 may instantiate numeric force, angle, speed, brush/material behavior or ink deposition only as evidenced, configured or inferred execution data with explicit status.
+7. **Neither layer is collapsed into the other.** Layer 2 is not reduced to character/stroke labels alone, and it is not required to contain renderer-specific coordinates or a complete geometric blueprint.
+
+### Files changed
+
+- Updated the existing Phase 1 specification in place. No new file was created.
+- Appended this curated decision record to this continuous dialogue log.
+- Existing MIT Markdown header comments were preserved. No code, JSON, schema, taxonomy, score, fixture, simulator, renderer or generated artifact was changed.
+
+### Change-control
+
+This is a documentation-only revision authorized by the user's instruction. It does not authorize implementation or schema/taxonomy/score migration. The Phase 1 specification remains subject to review of its listed acceptance criteria; implementation requires separate scope approval. Work remains on `research/three-layer-agi`; `master` remains untouched.
