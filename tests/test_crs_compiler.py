@@ -313,6 +313,7 @@ class CWSRToCRPSemanticMappingTests(unittest.TestCase):
             "annotation_id": "character-structure-1",
             "concept_id": "cwsr.work.structure.left_right",
         }]
+        character["layout"] = {"writing_mode": "vertical"}
         character["components"] = [{
             "component_id": "component-1",
             "glyph": "亻",
@@ -386,9 +387,18 @@ class CWSRToCRPSemanticMappingTests(unittest.TestCase):
         }
         self.assertEqual(scope_pairs, {
             ("WORK", "w1"), ("PAGE", "p1"), ("LINE", "l1"),
-            ("CHARACTER", "c1"), ("COMPONENT", "component-1"),
-            ("STROKE", "s1"),
+            ("CHARACTER", "c1"), ("LAYOUT", None),
+            ("COMPONENT", "component-1"), ("STROKE", "s1"),
         })
+        layout_scope = next(
+            item for item in result["source_scopes"]
+            if item["scope_type"] == "LAYOUT"
+        )
+        self.assertEqual(
+            layout_scope["source_pointer"],
+            "/work/pages/0/lines/0/characters/0/layout",
+        )
+        self.assertEqual(layout_scope["owner_scope_id"], "c1")
         self.assertEqual(
             [item["source_order"] for item in result["semantic_bindings"]],
             list(range(11)),
