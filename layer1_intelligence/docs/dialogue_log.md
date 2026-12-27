@@ -7238,3 +7238,44 @@ The user approved checking the full-suite workflow triggered by the dialogue-log
 - Regeneration, focused tests, schema/semantic validation and full repository CI succeeded.
 - Canonical Layer-2 score and its coverage report are committed on `research/three-layer-agi`.
 - `master` was not modified.
+
+
+## 2026-12-28 — Research and rate character decomposition datasets
+
+### User request
+The user asked to search for trustworthy character decomposition datasets beyond the previously used CJK Decomposition Data and to record the findings as Layer-1 knowledge with trust ratings.
+
+### Research findings and rating policy
+- Added a purpose-specific 0–5 source-trust rating. It evaluates documented provenance, editorial/institutional standing, data transparency, maintenance, and fitness for the declared use. It is not a probability that every record is correct.
+- Kept source trust, entry-level agreement, calligraphic applicability, and license/reuse clearance as separate axes.
+- Identified CHISE-IDS, Kanji Database Project IDS, cjkvi-ids, BabelStone IDS, hfhchan/ids, Yi Bai IDS, GlyphWiki/KAGE, and the previously used amake CJK Decomposition Data.
+- Also recorded CHISE-ISD, Unicode-only CJKV IDS, and the gundramleifert CJK-decomposition tool as derivatives or machine-readable/algorithmic representations, not independent confirmations.
+- Explicitly recorded lineage: cjkvi-ids and Kanji Database Project IDS derive from CHISE; CHISE-ISD represents CHISE-IDS; Unicode-only IDS derives from CHISE and Kanji Database Project; the gundram tool is based on cjkvi-ids; hfhchan/ids includes GlyphWiki hkcs exports.
+- Ratings and per-source limitations, licenses/rights caveats, intended uses, and cross-source counting rules are in layer1_intelligence/knowledge/sources/calligraphy/source_registry/decomposition_datasets.json.
+
+### Trust ratings recorded
+- CHISE-IDS: 4.7/5 (A)
+- BabelStone IDS: 4.6/5 (A)
+- Kanji Database Project IDS: 4.5/5 (A; CHISE-derived branch)
+- cjkvi-ids: 4.4/5 (B; CHISE-derived)
+- CHISE-ISD: 4.4/5 (B; CHISE-IDS RDF representation)
+- hfhchan/ids: 4.1/5 (B; manual + GlyphWiki hkcs export)
+- GlyphWiki/KAGE: 4.0/5 (B; community glyph construction)
+- Yi Bai IDS: 4.0/5 (B; primary and alternative IDS levels)
+- Unicode-only CJKV IDS: 3.7/5 (B; derived, with acknowledged heuristic errors)
+- amake CJK Decomposition Data: 3.6/5 (B; pictorial, archived, README acknowledges quality work remains)
+- gundramleifert CJK-decomposition: 3.2/5 (C; algorithmic derivative)
+
+### Li Bai pictorial decomposition knowledge
+- Added a Layer-1 knowledge record for the twelve previously identified Li Bai glyph decompositions: 床、前、光、疑、是、地、霜、举、望、低、思、故.
+- These are recorded as trusted source-derived pictorial decomposition statements from amake/cjk-decomp (source trust 3.6/5), rather than unsupported visual guesses or mere speculative candidates.
+- This does not promote them to calligraphic component-to-stroke relationships. The source describes pictorial configurations, not calligraphic execution or component-local stroke ownership.
+- Existing CWSR independent/compound classification fields must not be changed solely because a pictorial decomposition exists. Keep the classification evidence axis separate.
+- The source's archived status, single-configuration policy, intermediate component tokens, and quality caveats remain attached. Exact source-row/hash preservation and cross-source entry comparison remain follow-up validation tasks.
+- No stroke ownership was inferred; unresolved memberships remain unresolved until independently evidenced.
+
+### Repository changes
+- Added layer1_intelligence/knowledge/sources/calligraphy/source_registry/decomposition_datasets.json.
+- Added layer1_intelligence/knowledge/records/character_structure/character_decomposition_source_assessment_2026-12-28.json.
+- Branch: research/three-layer-agi; master untouched.
+- Rights clearance is separate from trust rating. No third-party dataset files were copied into the repository.
