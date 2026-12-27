@@ -17,6 +17,7 @@ from layer3_implementation.crs.resolvers import resolve_components, resolve_layo
 COMPILER_NAME = "cwsr-v1.2.1-to-crs"
 COMPILER_VERSION = "0.3.0"
 MAPPING_RULESET = "cwsr-v1.2.1-hierarchical-spatial-realization-mapping-v3"
+# Relative spatial annotations remain optional; unresolved relations are never guessed.
 SUPPORTED_SCHEMA_ID = "cwsr.calligraphy_score"
 SUPPORTED_SCHEMA_VERSION = "1.2.1"
 
