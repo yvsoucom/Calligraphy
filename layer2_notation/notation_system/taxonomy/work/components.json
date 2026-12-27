@@ -246,6 +246,28 @@
         "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
       },
       "relations": []
+    },
+    {
+      "id": "cwsr.work.character.component.decomposition_tree",
+      "domain": "WORK",
+      "family": "component_structure",
+      "name": {
+        "zh": "部件分解树",
+        "en": "Component decomposition tree"
+      },
+      "definition": {
+        "zh": "以精确字形为对象，按有序父子关系递归记录外部图形部件；可采用 IDS 运算符表达相对拓扑。不得把图形分解等同于字源分析、语义功能或笔画归属。",
+        "en": "A recursive ordered parent-child representation of the external graphic components of an exact glyph; IDS operators may encode qualitative topology. Do not equate graphic decomposition with etymology, semantic function, or stroke ownership."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "SOURCE_SUPPORTED",
+      "evidence": {
+        "basis": "CNS11643 component decomposition guidance and Unicode 16.0.0 Chapter 18 IDS grammar; exact decomposition remains glyph-profile specific.",
+        "review_required": true
+      },
+      "relations": []
     }
   ]
 }
