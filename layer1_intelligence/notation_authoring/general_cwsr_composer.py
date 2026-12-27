@@ -1,9 +1,10 @@
 """General-purpose CWSR v1.2.1 authoring pipeline.
 
 This composer turns user-supplied text into a schema-pinned hierarchical score.
-Exact local primary-feature sequences take priority; the Layer-1 resolver may use
-licensed source-ordered vector geometry as a Kaishu fallback when exact sequence
-records are absent. Unsupported stroke labels and brush execution remain explicit.
+Exact local primary-feature sequences take priority. When only source-reported
+stroke segmentation is available, Layer 2 retains stable identities and order
+without copying execution geometry or inventing stroke labels. Unsupported
+stroke classification and brush execution remain explicit.
 """
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
@@ -207,9 +208,17 @@ def _trace_score_hierarchy(
         elif node_type == "line":
             children = [("character", item) for item in node.get("characters", [])]
         elif node_type == "character":
+            plan_strokes = (node.get("stroke_plan") or {}).get("strokes", [])
+            source_segmentation = (
+                node.get("information", {}).get("attributes", {})
+                .get("source_stroke_segmentation", {})
+            )
+            source_strokes = (
+                source_segmentation.get("strokes", [])
+                if isinstance(source_segmentation, dict) else []
+            )
             children = [
-                ("stroke", item)
-                for item in (node.get("stroke_plan") or {}).get("strokes", [])
+                ("stroke", item) for item in (plan_strokes or source_strokes)
             ]
         else:
             children = []
@@ -656,6 +665,25 @@ def _require_determinate_stroke_plans(score: dict[str, Any]) -> None:
                 plan = character.get("stroke_plan")
                 strokes = plan.get("strokes") if isinstance(plan, dict) else None
                 if not isinstance(strokes, list) or not strokes or plan.get("plan_status") != "complete":
+                    segmentation = (
+                        character.get("information", {}).get("attributes", {})
+                        .get("source_stroke_segmentation")
+                    )
+                    source_strokes = segmentation.get("strokes") if isinstance(segmentation, dict) else None
+                    valid_source_segmentation = (
+                        isinstance(segmentation, dict)
+                        and segmentation.get("status") == "source_supported_segmentation_only"
+                        and isinstance(source_strokes, list)
+                        and bool(source_strokes)
+                        and segmentation.get("stroke_count") == len(source_strokes)
+                        and all(
+                            item.get("stroke_index") == index
+                            and item.get("stroke_id") == f"{character.get('character_id')}-stroke-{index}"
+                            for index, item in enumerate(source_strokes, start=1)
+                        )
+                    )
+                    if valid_source_segmentation:
+                        continue
                     unresolved.append(f"{character.get('character_id')} ({character.get('glyph')})")
                     continue
                 for index, stroke in enumerate(strokes, start=1):
@@ -667,10 +695,10 @@ def _require_determinate_stroke_plans(score: dict[str, Any]) -> None:
                         break
     if unresolved:
         raise ValueError(
-            "Cannot generate a CWSR notation instance: determinate stroke type and sequence "
-            "with WORK, RHYTHM, and PERFORMANCE carriers are required. Resolve through reviewed "
-            "Layer-1 knowledge or an explicit human-authored Layer-2 stroke plan. Unresolved: "
-            + ", ".join(unresolved)
+            "Cannot generate a CWSR notation instance: each character needs a determinate "
+            "typed stroke plan or an exact source-supported segmentation-only record. "
+            "Resolve through reviewed Layer-1 knowledge or an explicit human-authored Layer-2 "
+            "stroke plan. Unresolved: " + ", ".join(unresolved)
         )
 
 
@@ -905,9 +933,9 @@ def compose_score(
     _apply_scenario_profile(score, request)
     _apply_layout_profile(score, request)
     effective_knowledge_root = knowledge_root or KNOWLEDGE_ROOT
-    # Layer 1 resolves exact local character records first, then its licensed
-    # source-ordered geometry fallback for unresolved Kaishu glyphs. The generic
-    # composer remains independent of any particular poem or work.
+    # Layer 1 resolves exact local character records first. Where only a
+    # source-ordered segmentation record exists, only stroke identities/order
+    # are retained; execution geometry remains in the Layer-1 evidence corpus.
     character_knowledge = resolve_character_knowledge(
         score,
         request,
@@ -1047,13 +1075,34 @@ def compose_score(
         "score_level": "stroke",
         "stroke_plans_composed": stroke_plan_count,
         "stroke_instances_composed": sum(
-            len(character["stroke_plan"]["strokes"])
+            len(character.get("stroke_plan", {}).get("strokes", []))
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+        ),
+        "source_segmented_characters": sum(
+            1
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+            if isinstance(
+                character.get("information", {}).get("attributes", {}).get("source_stroke_segmentation"),
+                dict,
+            )
+        ),
+        "source_segmented_stroke_units": sum(
+            len(
+                character.get("information", {}).get("attributes", {})
+                .get("source_stroke_segmentation", {}).get("strokes", [])
+            )
             for page in score["work"]["pages"]
             for line in page["lines"]
             for character in line["characters"]
         ),
         "reason": (
-            "Every character occurrence has a determinate ordered stroke plan. Source-derived "
+            "Every character occurrence has either a determinate typed stroke plan or an exact "
+            "source-supported segmentation-only record. Segmentation-only records preserve "
+            "stroke identity/order without geometry or stroke-type claims. Source-derived "
             "primary-feature plans may still disclose unresolved subordinate subtype detail; "
             "human-authored or human-edited plans remain instance-specific and provenance-backed."
         ),
