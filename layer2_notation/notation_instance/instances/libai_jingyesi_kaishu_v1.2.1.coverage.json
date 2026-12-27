@@ -2273,7 +2273,12 @@
       }
     ],
     "promotion": "blocked_until_claim_level_review",
-    "evidence_policy": "Web research was skipped because no search credential is configured. The composer continues with local reviewed knowledge; no web candidate or character-form claim was created or promoted."
+    "evidence_policy": "Web research was skipped because no search credential is configured. The composer continues with local reviewed knowledge; no web candidate or character-form claim was created or promoted.",
+    "database_persistence": {
+      "status": "stored",
+      "run_id": 3,
+      "candidate_rows": 0
+    }
   },
   "script_component_registry": {
     "script_profile": "kaishu",
