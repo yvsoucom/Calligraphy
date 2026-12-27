@@ -823,7 +823,7 @@ def _annotate_stroke_component_membership(score: dict[str, Any]) -> dict[str, in
                         supplied_membership.get("component_sequence_index")
                         if isinstance(supplied_membership, dict) else None
                     )
-                    if isinstance(component_id, str) and component_id in known_component_ids:
+                    if isinstance(component_id, str) and component_id in known_component_ids and isinstance(component_index, int) and not isinstance(component_index, bool) and component_index >= 1:
                         assigned += 1
                         membership = {
                             "status": "ASSIGNED",
