@@ -374,7 +374,14 @@ def compile_cwsr_score(
                 if status in {"SOURCE_SUPPORTED", "EXPERT_REVIEWED", "VALIDATED"} and isinstance(refs, list) and refs:
                     candidate_geometry = reviewed.get("stroke_geometry", {})
                     if isinstance(candidate_geometry, dict):
-                        reviewed_stroke_geometry = candidate_geometry
+                        reviewed_stroke_geometry = deepcopy(candidate_geometry)
+                        for geometry in reviewed_stroke_geometry.values():
+                            if isinstance(geometry, dict):
+                                geometry.setdefault("evidence", {
+                                    "epistemic_status": "sourced",
+                                    "source_refs": list(refs),
+                                    "notes": f"Reviewed geometry supplied by knowledge resolver with status {status}.",
+                                })
         requirements = _explicit_requirements(character)
         if requirements:
             append_scope_task(character, "character", node_id, ancestors,
