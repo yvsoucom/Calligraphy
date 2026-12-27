@@ -71,6 +71,9 @@ except ImportError:
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
     )
+    from layer1_intelligence.knowledge.character_form_research import (
+        execute_character_form_research,
+    )
 
 try:
     from layer2_notation.notation_system.validation.taxonomy_loader import (
