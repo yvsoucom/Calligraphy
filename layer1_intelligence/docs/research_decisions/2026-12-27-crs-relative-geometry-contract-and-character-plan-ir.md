@@ -635,6 +635,8 @@ Responsibilities:
 - Preserve source order and component-local order independently from solver dependency order.
 - Keep the compiler deterministic and non-mutating. No blanket defaults are inserted into the Layer-2 score.
 
+The Phase-C compiler exposes a separate `compile_cwsr_score_to_crp_mapping` output rather than changing the legacy v0.3.0 CRS instance shape. The first mapping slice creates revision-pinned semantic-binding records for explicit WORK, RHYTHM and PERFORMANCE concept references, including stroke type IDs, annotation IDs, relation IDs and performance event IDs where present. Each record retains the exact source JSON Pointer, source object pointer, source scope, domain taxonomy version, mapping-rule ID/version and deterministic source traversal order. It also emits the structural scope index (WORK/PAGE/LINE/CHARACTER/COMPONENT/STROKE). It does not turn an untyped concept annotation into a geometric relation or executable constraint: `executable_constraints` remains empty until a specific concept-to-relation mapping has fully defined operand semantics, direction, units and value interpretation. The existing `compile_cwsr_score` output and v0.3.0 fixture parity remain unchanged.
+
 **Phase D — Scope, component and alternative resolution**
 
 Modify:
