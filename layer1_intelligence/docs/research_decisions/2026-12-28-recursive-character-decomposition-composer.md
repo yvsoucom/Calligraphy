@@ -34,4 +34,4 @@ No stroke ownership, stroke partition, metric geometry, brush execution, Li Bai 
 
 ## Existing CI baseline
 
-The previous GitHub Actions run passed the dedicated Layer-2 and Layer-1 validation stages, then failed the full suite because two assertions still expected 166 WORK concepts while the current manifest contained 172. This patch adds one compound-character concept and updates those assertions to 173. The new GitHub Actions result will be checked after the commit; no new pass is claimed in advance.
+The previous GitHub Actions run passed the dedicated Layer-2 and Layer-1 validation stages, then failed the full suite because two assertions still expected 166 WORK concepts while the current manifest contained 172. This patch adds one compound-character concept and updates those assertions to 173. GitHub Actions run 52161735146 completed successfully on commit 1d1c8c1c11828aa5f486030f1842cf2bbee0008e. Both the dedicated CWSR v1.2.1 schema/semantic conformance stage and the complete unittest suite passed. The run is available at https://github.com/yvsoucom/Calligraphy/actions/runs/52161735146.
