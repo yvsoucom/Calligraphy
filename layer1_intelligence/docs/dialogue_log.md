@@ -6165,3 +6165,46 @@ The first Li Bai CRP has 1 page, 4 lines, 20 character records and 153 source st
 ### Current implementation boundary
 
 The v0.3.0 archival move is complete. The first v0.4.0 compiler/validator/preview slice and CI workflow are committed, but the v0.4.0 migration is not yet feature-complete. The preview image has not yet been verified visually, and the final post-archive test/render workflow must pass before the image is presented as a verified artifact. The next review iteration is to inspect the SVG/PNG and report, then refine typography/layout only where the candidate and profile provide support. Brush geometry remains unresolved unless new evidence-backed constraints are authored.
+
+
+## 2026-12-28 — CRS v0.4.0 preview iteration 1: verified SVG artifact
+
+### Final code and repository verification
+
+- Latest branch commit for this iteration: `1e975ef551fb1fd0b36ee091fc0dcab49bc158cb`.
+- v0.3.0 archival commit: `3d4b04f4f80a731937adcb43589e0a208b8d3ce5`.
+- Active v0.4.0 preview workflow: GitHub Actions run `52137509629`, **success**.
+- Full repository test suite: GitHub Actions run `52137509551`, **success — 230 tests, 2 skipped**.
+- Focused v0.4.0 contract tests and deterministic preview step passed.
+- `master` remains at `76a2e6903aeb2ac9edb8d440dc6e74e85aa55121`; no changes were made to it.
+
+### Generated artifact and source traceability
+
+GitHub Actions artifact `crs-v0.4.0-libai-review-preview` (artifact ID `17986494145`) contains:
+- `libai_jingyesi_crs_v0.4.0.crp.json`
+- `libai_jingyesi_crs_v0.4.0_preview.svg`
+- `libai_jingyesi_crs_v0.4.0.report.json`
+
+Verified report values:
+- Source score ID: `cwsr-libai-jingyesi-kaishu-v1-2-1-geometry-free-candidate`.
+- Canonical source-score SHA-256: `2f1e44020f01b6ac133ba81f4ad93bccf296da3ab4bfa508c4f163fde9580ec7`.
+- CRP plan ID: `crp:cwsr-libai-jingyesi-kaishu-v1-2-1-geometry-free-candidate:0.4.0`.
+- CRP SHA-256: `4ff44946867170b1382d6a12d8cf88aac48d4af9c7a6001761ba439d3b3bd2f8`.
+- SVG SHA-256: `29a4c6daacf3b896af1f8642e448775dff27332a5783a086f824f089d5587634`.
+- One page, four lines, twenty character glyph identities and 153 source stroke units; zero target stroke trajectories resolved, all 153 remain explicitly unresolved.
+
+### Font-coverage iteration and artifact disposition
+
+The initial PNG from the CI runner was inspected and showed missing-glyph boxes because no CJK-capable font was installed. That PNG was rejected as a review deliverable. The renderer was revised to:
+- detect only fonts already installed on the host;
+- keep the SVG text glyphs and common CJK font fallbacks for viewing on a host with CJK fonts;
+- skip PNG generation when no CJK-capable font is available, rather than emitting a misleading tofu image;
+- record font coverage and the reason for PNG omission in the machine-readable report.
+
+The final artifact therefore contains SVG, CRP and report, **not PNG**. Structural inspection confirms all 20 authored glyphs are present in the SVG, with character identities and unresolved-target-geometry markers. The CI runner still cannot visually verify glyph appearance because it has no CJK font. On a viewer with installed Chinese fonts, the SVG will resolve the font fallback. No font files were downloaded or bundled.
+
+### Review boundary and next loop
+
+This is a successful first CRS v0.4.0 **typographic/layout preview**, not a brush-stroke realization, not a reconstruction of historical handwriting, and not a claim that the 153 source stroke units have target trajectories. The generated CRP preserves source provenance, taxonomy pins and relative spacing constraints without reading source `median_points` or `geometry_path`.
+
+The next human-review iteration is to inspect the SVG in a CJK-capable browser/system and assess vertical column order, cell spacing, margins and title treatment. Any later stroke-realization iteration must first add evidence-backed constraints/geometry; it must not invent paths or brush mechanics. The authoritative Layer-2 original remains unchanged.
