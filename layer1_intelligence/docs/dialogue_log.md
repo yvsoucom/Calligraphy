@@ -4927,3 +4927,43 @@ Keep the prior priority: compile character component structure first, then compo
 ### Change-control status
 
 This entry clarifies and extends the preceding grid-relative/component-based compiler direction. It records a proposed architecture only. No Shu Dao simulator code, CRS implementation, taxonomy, schema, Layer-2 score, fixture or generated artifact was changed in this step. Implementation requires a separate scoped proposal/approval. Work remains on `research/three-layer-agi`; `master` remains untouched and no merge is authorized.
+
+
+## 2026-12-27 — Optional Layer-2 spatial notation and CRS compiler update
+
+**Record type:** User-authorized implementation record  
+**Repository:** `yvsoucom/Calligraphy`  
+**Branch:** `research/three-layer-agi`  
+**Implementation base:** `c7d0f263bd8b46009f8a3dd5edcc3aedaf9011c5`  
+**Implementation commits:** `2d3801f`, `ab360ef`, `f6458dd`, `e985669`, `9645efe`, `1da7a56`, `b9f5d8b` (full hashes are in Git history)
+
+### Implemented Layer-2 contract
+
+- Extended the CWSR v1.2.1 score schema with optional typed grid and relative-geometry records on layout, character, stroke and component scopes.
+- Extended the character notation record schema with optional spatial notation and component-relative relations.
+- Added WORK concepts for Jiugongge, Mizige, Tianzige, Huizige, relative position, relative distance/proportion, relative direction and visible stroke weight.
+- Added PERFORMANCE brush-thickness intention (thin/medium/thick), explicitly distinguished from WORK-side visible stroke weight and from measured physical pressure/brush diameter.
+- Jiugongge is represented as a 3×3 traditional practice grid. The Layer-2 grid vocabulary does not define 9×9 as a traditional grid.
+- Updated the general composer to accept optional `composition.grid`, `composition.character_geometry` and `composition.stroke_geometry`. Existing authored geometry is not overwritten, and omitted geometry is not fabricated.
+
+### Implemented Layer-3 compiler contract
+
+- CRS character realizations now carry a normalized character-local frame with top-left origin, x-right/y-down axes, normalized extent and relative scale.
+- Optional `grid_subdivisions_per_cell=3` refines a 3×3 Jiugongge to a 9×9 computational frame in Layer 3 only.
+- Explicit normalized stroke points are preserved and converted to scaled local points with scale applied once. Relative qualitative relations remain unresolved until calibrated/evidence-supported.
+- The compiler accepts an optional `knowledge_resolver` adapter. It only accepts resolver output with SOURCE_SUPPORTED, EXPERT_REVIEWED or VALIDATED status and non-empty source references; explicit source geometry takes precedence. This adapter is the integration point for Layer-1 reviewed local knowledge and web-research findings. Without a resolver or sufficient evidence, geometry remains unresolved.
+
+### Li Bai candidate and fixture regeneration
+
+- Created a separate Layer-2 candidate at `layer2_notation/notation_instance/instances/candidates/libai_jingyesi_kaishu_v1.2.1_jiugongge_candidate.json`, using the authoritative Li Bai text/stroke source with explicit 3×3 Jiugongge declarations on character frames.
+- The authoritative `libai_jingyesi_kaishu_v1.2.1.json` was not edited.
+- Updated `.github/workflows/crs-compile.yml` to regenerate the existing source-linked CRS fixture and a separate candidate CRS fixture; the candidate compile requests a 3×3-to-9×9 Layer-3 refinement.
+- Existing CRS fixture regeneration is now an explicit workflow output; neither candidate source nor authoritative source is rewritten by the compiler.
+
+### Validation added / pending result
+
+Added CRS compiler tests for size scaling, 9×9 refinement, unresolved geometry, reviewed-knowledge acceptance, rejection of unreviewed knowledge, explicit-geometry precedence, and composer spatial annotation behavior. GitHub Actions is the execution environment for the full Python validation because the current session cannot clone the repository locally. Record the workflow run and actual test outcomes in a follow-up entry; do not claim CI success until the run completes.
+
+### Change-control
+
+All changes in this implementation were committed to `research/three-layer-agi`. No new changes were made to `master`. The authoritative Li Bai CWSR source remains unchanged. The earlier successful CI on commit `c7a90ebe300e3c4c57638fc19b6fbc8edae342d6` remains only a baseline result; it does not validate this implementation.
