@@ -58,12 +58,13 @@ def parse_ids_expression(expression: str) -> dict[str, Any] | None:
         nonlocal cursor
         if cursor >= len(value):
             raise ValueError("Truncated IDS expression")
+        start = cursor
         char = value[cursor]
         cursor += 1
         if char not in IDC_ARITY:
             return {"glyph": char}
         children = [parse_node() for _ in range(IDC_ARITY[char])]
-        return {"glyph": "", "operator": char, "children": children}
+        return {"glyph": value[start:cursor], "operator": char, "children": children}
 
     try:
         root = parse_node()
@@ -116,7 +117,7 @@ def _tree_node(parsed: dict[str, Any], occurrence_id: str, path: str = "root") -
         node["position"] = IDC_POSITION[operator][index]
         children.append(node)
     return {
-        "node_id": f"{occurrence_id}:ids:{path}", "glyph": "",
+        "node_id": f"{occurrence_id}:ids:{path}", "glyph": parsed["glyph"],
         "relation_operator": operator,
         "operand_order": list(range(1, len(children) + 1)),
         "children": children, "decomposition_status": "candidate",
