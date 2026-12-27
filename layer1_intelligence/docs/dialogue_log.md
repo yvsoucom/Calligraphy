@@ -7626,3 +7626,12 @@ The user approved implementation of the previously saved character-form research
 - No Layer-2 score instance was changed.
 - `master` remains untouched.
 - Next step: trigger the branch test workflow and inspect the new run's result and job logs before proceeding.
+
+
+### Follow-up CI rerun and final expectation correction
+- The first corrective push triggered run #2405 (`52181530648`).
+- Layer-2 schema/semantic tests passed: 17/17.
+- Layer-1 notation-authoring tests ran 72 tests; all previous 13 errors were eliminated and the earlier fallback test failure was corrected. One stale assertion remained in the traditional-language regression test, still expecting `independent` instead of the approved provisional `compound` fallback.
+- Corrected that final assertion in commit `6fa2cc1810c2d077fd8a9d802c563aadb77f0e46`.
+- The full repository test suite was skipped because the focused Layer-1 test command still had that one failure.
+- A new Actions run is required to validate the corrected assertion and then execute the complete suite. No Li Bai score regeneration or Layer-2 instance modification has been performed.
