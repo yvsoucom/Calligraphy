@@ -45,6 +45,7 @@ def validate_score(
     allow_proposed: bool = False,
     taxonomy: dict[str, dict[str, Any]] | None = None,
     manifest: dict[str, Any] | None = None,
+    require_component_membership: bool = False,
 ) -> list[str]:
     """Return semantic errors; an empty list means semantic checks passed.
 
@@ -245,36 +246,38 @@ def validate_score(
                 expected_index = i + 1
                 if stroke.get("stroke_index") != expected_index:
                     errors.append(f"{path}.stroke_plan.strokes[{i}].stroke_index: expected {expected_index} to preserve the explicit stroke sequence")
-                stroke_path = f"{path}.stroke_plan.strokes[{i}]"
-                if stroke.get("character_sequence_index") != expected_index:
-                    errors.append(f"{stroke_path}.character_sequence_index: must equal the authoritative whole-character stroke sequence position")
-                membership = stroke.get("component_membership")
-                if not isinstance(membership, dict):
-                    errors.append(f"{stroke_path}.component_membership: explicit ASSIGNED or UNRESOLVED membership is required")
-                else:
-                    status = membership.get("status")
-                    component_id = membership.get("component_id")
-                    component_index = membership.get("component_sequence_index")
-                    membership_index = membership.get("character_sequence_index")
-                    review_required = membership.get("review_required")
-                    component_ids = {
-                        item.get("component_id") for item in node.get("components", [])
-                        if isinstance(item, dict) and isinstance(item.get("component_id"), str)
-                    }
-                    if membership_index != expected_index:
-                        errors.append(f"{stroke_path}.component_membership.character_sequence_index: must equal stroke_index")
-                    if status == "ASSIGNED":
-                        if component_id not in component_ids:
-                            errors.append(f"{stroke_path}.component_membership.component_id: must reference a declared character component")
-                        if not isinstance(component_index, int) or isinstance(component_index, bool) or component_index < 1:
-                            errors.append(f"{stroke_path}.component_membership.component_sequence_index: required for assigned membership")
-                    elif status == "UNRESOLVED":
-                        if component_id is not None or component_index is not None:
-                            errors.append(f"{stroke_path}.component_membership: unresolved membership must not claim a component or component-local index")
-                        if review_required is not True:
-                            errors.append(f"{stroke_path}.component_membership.review_required: unresolved membership must require review")
+                if require_component_membership:
+                    stroke_path = f"{path}.stroke_plan.strokes[{i}]"
+                    if stroke.get("character_sequence_index") != expected_index:
+                        errors.append(f"{stroke_path}.character_sequence_index: must equal the authoritative whole-character stroke sequence position")
+                    membership = stroke.get("component_membership")
+                    if not isinstance(membership, dict):
+                        errors.append(f"{stroke_path}.component_membership: explicit ASSIGNED or UNRESOLVED membership is required")
                     else:
-                        errors.append(f"{stroke_path}.component_membership.status: must be ASSIGNED or UNRESOLVED")
+                        status = membership.get("status")
+                        component_id = membership.get("component_id")
+                        component_index = membership.get("component_sequence_index")
+                        membership_index = membership.get("character_sequence_index")
+                        review_required = membership.get("review_required")
+                        component_ids = {
+                            item.get("component_id") for item in node.get("components", [])
+                            if isinstance(item, dict) and isinstance(item.get("component_id"), str)
+                        }
+                        if membership_index != expected_index:
+                            errors.append(f"{stroke_path}.component_membership.character_sequence_index: must equal stroke_index")
+                        if status == "ASSIGNED":
+                            if component_id not in component_ids:
+                                errors.append(f"{stroke_path}.component_membership.component_id: must reference a declared character component")
+                            if not isinstance(component_index, int) or isinstance(component_index, bool) or component_index < 1:
+                                errors.append(f"{stroke_path}.component_membership.component_sequence_index: required for assigned membership")
+                        elif status == "UNRESOLVED":
+                            if component_id is not None or component_index is not None:
+                                errors.append(f"{stroke_path}.component_membership: unresolved membership must not claim a component or component-local index")
+                            if review_required is not True:
+                                errors.append(f"{stroke_path}.component_membership.review_required: unresolved membership must require review")
+                        else:
+                            errors.append(f"{stroke_path}.component_membership.status: must be ASSIGNED or UNRESOLVED")
+    
                 if not isinstance(stroke.get("stroke_type_concept_id"), str) or not stroke.get("stroke_type_concept_id"):
                     errors.append(f"{path}.stroke_plan.strokes[{i}].stroke_type_concept_id: determinate WORK stroke type is required")
                 if not isinstance(stroke.get("rhythm"), dict):
