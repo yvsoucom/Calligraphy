@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
 
+# Regeneration is intentionally triggered by updates to this workflow or its declared inputs.
 name: Regenerate and replace authoritative Li Bai CWSR score
 
 on:
