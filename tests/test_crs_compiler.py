@@ -394,6 +394,12 @@ class CWSRToCRPSemanticMappingTests(unittest.TestCase):
             "cwsr-v1.2.1.work-semantic-binding",
         )
 
+        rhythm = by_pointer[
+            "/work/rhythm/annotations/0/concept_id"
+        ]
+        self.assertEqual(rhythm["taxonomy_domain"], "RHYTHM")
+        self.assertEqual(rhythm["source_score_event_id"], "work-rhythm-1")
+
         performance = by_pointer[
             "/work/performance/events/0/concept_id"
         ]
