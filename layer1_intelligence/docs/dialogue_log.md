@@ -7588,3 +7588,8 @@ The user approved implementation of the previously saved character-form research
 - Live search requires `BRAVE_SEARCH_API_KEY`. If it is absent, the composer should preserve a structured `search_unavailable` report rather than claiming web research succeeded.
 - The two form-context queries preserve the exact input glyph. They do not manufacture a variant conversion; a counterpart glyph is only added after a trustworthy variant mapping is available.
 - No Li Bai score was regenerated or overwritten in this implementation step. No Layer-2 score instance was changed. `master` remains untouched.
+
+
+### Follow-up implementation hardening
+- Commit `7d62529bbbac0899bdc1d626b7388de8811d8789` hardens the GF 0013 list type/uniqueness validation and makes the no-guessed-variant-conversion boundary explicit in the character-form research report.
+- A push-triggered workflow-run lookup for this commit returned no runs. This is not evidence that tests passed; focused tests and full CI remain unconfirmed.
