@@ -90,6 +90,10 @@ def _load_exact_glyph_records(
         if not root.exists():
             continue
         for path in sorted(root.rglob("*.json")):
+            # Exact component/stroke mapping records are consumed by the dedicated
+            # reviewed-evidence composer path, not as resolver sequence records.
+            if path.name == "kaishu_component_stroke_evidence_v1.json":
+                continue
             data = _read_json(path)
             if data is None or path.name.endswith(".schema.json"):
                 continue
