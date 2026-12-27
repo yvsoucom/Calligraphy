@@ -745,6 +745,10 @@
             },
             "end": {
               "$ref": "#/$defs/relativeLandmark"
+            },
+            "source_blob_sha": {
+              "type": "string",
+              "pattern": "^[A-Fa-f0-9]{40}$"
             }
           }
         }
