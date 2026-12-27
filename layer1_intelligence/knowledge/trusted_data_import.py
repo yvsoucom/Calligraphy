@@ -83,8 +83,9 @@ def validate_package(package: dict[str, Any]) -> dict[str, Any]:
         _required(assessment.get("basis"), f"{sid}.trust_assessment.basis")
         _required(assessment.get("assessed_by"), f"{sid}.trust_assessment.assessed_by")
         _timestamp(assessment.get("assessed_at"), f"{sid}.trust_assessment.assessed_at")
-        if not isinstance(assessment.get("scope", {}), (dict, list)):
-            raise ValueError(f"{sid}.trust_assessment.scope must be an object or array")
+        scope = assessment.get("scope")
+        if not isinstance(scope, (dict, list)) or not scope:
+            raise ValueError(f"{sid}.trust_assessment.scope must be a non-empty object or array")
 
     document_keys: set[str] = set()
     for document in documents:
@@ -188,14 +189,19 @@ def import_trusted_package(
             key = document["document_key"]
             sid = document["source_id"]
             existing_doc = db.execute(
-                """SELECT document_id,content_sha256 FROM source_documents
-                   WHERE source_id=? AND url=? AND retrieved_at=?""",
+                """SELECT document_id,content_sha256,title,excerpt,locator,metadata_json
+                   FROM source_documents WHERE source_id=? AND url=? AND retrieved_at=?""",
                 (sid, document["url"], document["retrieved_at"]),
             ).fetchone()
             digest = document.get("content_sha256")
             if existing_doc:
-                if existing_doc["content_sha256"] != digest:
-                    raise ValueError(f"{key} collides with an existing document having a different hash")
+                expected_metadata = _canonical(document.get("metadata", {}))
+                if (existing_doc["content_sha256"] != digest
+                        or existing_doc["title"] != document.get("title")
+                        or existing_doc["excerpt"] != document.get("excerpt")
+                        or existing_doc["locator"] != document.get("locator")
+                        or existing_doc["metadata_json"] != expected_metadata):
+                    raise ValueError(f"{key} collides with an existing document having different provenance")
                 doc_id = int(existing_doc["document_id"])
             else:
                 cur = db.execute(
