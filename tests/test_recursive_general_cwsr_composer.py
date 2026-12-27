@@ -103,6 +103,76 @@ class RecursiveGeneralComposerTests(unittest.TestCase):
         )
         self.assertLess(page1_return, page2_enter)
 
+    def test_composer_authors_component_candidates_and_compound_groups(self):
+        import json
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source_dir = root / "sources" / "calligraphy" / "foundations"
+            source_dir.mkdir(parents=True)
+            (source_dir / "character_decomposition_cjk_decomp_mit_2026.json").write_text(
+                json.dumps({
+                    "$comment": "Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT.",
+                    "record_id": "test-decomposition",
+                    "source": {
+                        "repository": "https://example.org/decomposition",
+                        "original_compiler": "test source",
+                        "source_revision": "abc123",
+                        "license": "MIT",
+                    },
+                    "records": [{
+                        "glyph": "甲",
+                        "operator": "a",
+                        "components": [{"glyph": "日"}, {"glyph": "月"}],
+                        "source_line": "甲:a(日,月)",
+                        "epistemic_status": "SOURCED_CANDIDATE",
+                        "review_required": True,
+                    }],
+                }, ensure_ascii=False),
+                encoding="utf-8",
+            )
+            plans = synthetic_stroke_plans("甲乙")
+            for glyph in ("甲", "乙"):
+                plans[glyph]["strokes"][0]["stroke_type_concept_id"] = (
+                    "cwsr.work.stroke.family.compound"
+                )
+            plans["甲"]["strokes"][0]["component_stroke_ids"] = [
+                "甲-segment-1", "甲-segment-2"
+            ]
+            score, report = compose_score(
+                AuthoringRequest(text="甲乙", stroke_plans=plans),
+                knowledge_root=root,
+            )
+
+        chars = score["work"]["pages"][0]["lines"][0]["characters"]
+        component = chars[0]["information"]["attributes"]["character_component_structure"]
+        self.assertEqual(component["status"], "SOURCE_DECOMPOSITION_CANDIDATE")
+        self.assertTrue(component["review_required"])
+        self.assertEqual([x["glyph"] for x in component["components"]], ["日", "月"])
+        self.assertEqual(component["source_revision"], "abc123")
+        self.assertTrue(any(
+            item.get("provenance_id") == "prov-character-decomposition-cjk-decomp-mit-2026"
+            for item in score["provenance"]
+        ))
+
+        compound = chars[0]["stroke_plan"]["strokes"][0]["compound_stroke_structure"]
+        self.assertEqual(compound["status"], "CONSTITUENT_SEQUENCE_AUTHORED")
+        self.assertEqual(
+            compound["constituent_stroke_ids"],
+            ["甲-segment-1", "甲-segment-2"],
+        )
+        self.assertTrue(compound["review_required"])
+
+        unresolved = chars[1]["stroke_plan"]["strokes"][0]["compound_stroke_structure"]
+        self.assertEqual(unresolved["status"], "UNRESOLVED_CONSTITUENT_SEQUENCE")
+        self.assertEqual(unresolved["constituent_stroke_ids"], [])
+        self.assertEqual(report["character_component_structure"]["candidate_occurrences"], 1)
+        self.assertEqual(
+            report["compound_stroke_structure"]["compound_stroke_records_without_constituent_sequence"],
+            1,
+        )
+
     def test_punctuation_cannot_receive_character_stroke_plans(self):
         request = AuthoringRequest(
             text="甲，乙",
