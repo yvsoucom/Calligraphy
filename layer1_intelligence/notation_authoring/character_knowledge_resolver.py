@@ -338,7 +338,24 @@ def _apply_source_stroke_segmentation(
         {
             "stroke_id": f"{character_id}-stroke-{index}",
             "stroke_index": index,
-            "source_stroke_index": index,
+            "stroke_type_concept_id": "cwsr.work.stroke.path_geometry",
+            "rhythm": {},
+            "performance": {},
+            "information": {
+                "epistemic_status": "sourced",
+                "notes": (
+                    "Source establishes this visible stroke unit and its order only. "
+                    "The path geometry is intentionally not copied into Layer 2; this "
+                    "record does not classify the Chinese stroke name/subtype or brush execution."
+                ),
+                "attributes": {
+                    "source_stroke_index": index,
+                    "classification_status": "not_supplied_by_source",
+                },
+                "source_refs": [source_id],
+                "provenance_refs": [provenance_id],
+            },
+            "source_refs": [source_id],
         }
         for index in range(1, count + 1)
     ]
@@ -370,6 +387,13 @@ def _apply_source_stroke_segmentation(
                     "source_record_url": record.get("upstream_record_url"),
                     "source_blob_sha": record.get("upstream_blob_sha"),
                     "character_form": record.get("character_form"),
+                    "source_title": source_meta.get("title"),
+                    "source_license": source_meta.get("license"),
+                }
+                character["stroke_plan"] = {
+                    "plan_status": "complete",
+                    "authoring": {"origin": "source_derived"},
+                    "source_refs": [source_id],
                     "strokes": source_strokes,
                 }
                 information.setdefault("source_refs", [])
