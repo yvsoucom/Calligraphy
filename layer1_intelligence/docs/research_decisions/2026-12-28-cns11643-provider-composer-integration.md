@@ -30,7 +30,7 @@ python -m unittest tests.test_cns11643_provider
 python -m unittest discover -s tests
 ```
 
-The online request path is deliberately tested with injected fixtures. Live CNS11643 retrieval was not exercised in this environment because outbound DNS resolution is unavailable; therefore the live adapter must be considered implemented but not live-network-verified until a connected CI/host run succeeds. Offline cache and parser behavior are covered by deterministic tests.
+The online request path is tested with injected fixtures. Live CNS11643 retrieval was not exercised in this environment because outbound DNS resolution is unavailable; the live adapter therefore remains not live-network-verified. GitHub Actions run 52162722413 passed the CWSR v1.2.1 schema/semantic conformance stage and the complete repository unittest suite: https://github.com/yvsoucom/Calligraphy/actions/runs/52162722413. Offline cache and parser behavior are covered by deterministic tests.
 
 ## Boundaries
 
