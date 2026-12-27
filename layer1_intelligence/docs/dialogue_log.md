@@ -7465,3 +7465,85 @@ Registry membership validates reusable component identity only; it does not prov
 ### Next required validation
 Run the `Generate Li Bai score instance` workflow on this branch (or equivalent local validation) and require all focused tests, validation tests, schema validation and semantic validation to pass before accepting the generated score. Then inspect the new coverage report, especially character-form classifications, registry canonicalization/rejections, component membership, provenance and unresolved gaps. Keep `master` untouched.
 
+## 2026-12-28 — Knowledge-driven bilingual character-form resolution and web discovery
+
+**Record type:** User design decision, source research and knowledge registration  
+**Branch:** `research/three-layer-agi`
+
+### User direction
+The user specified that the general composer should:
+1. Read source URLs and source metadata from the Layer-1 knowledge source registry rather than hard-code websites.
+2. Search the web itself when local knowledge is missing or insufficient.
+3. Check whether each exact character is 独体字 first.
+4. If it is not positively identified as 独体字, use the binary class 合体字 as the provisional fallback and search for exact-glyph decomposition evidence.
+5. Search both simplified and traditional Chinese forms, keeping the exact forms and their evidence separate.
+6. Identify trustworthy datasets, register them in Layer-1 knowledge, and preserve this discussion.
+
+### Source research and findings
+Inspected official and research source documentation on 2026-12-28.
+
+**Primary / official sources**
+- PRC Ministry of Education, GF 0013—2009《现代常用独体字规范》:
+  `https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf`
+  - Defines 独体字 and supplies a bounded list of 256 modern common independent characters.
+  - Positive exact-glyph membership is strong evidence within the standard's scope.
+  - Non-membership is not factual evidence of 合体字; the list is not exhaustive for all traditional, rare, historical or calligraphic forms.
+- PRC Ministry of Education,《现代常用字部件及部件名称规范》 official information:
+  `https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html`
+  - Describes modern common-character decomposition principles and the component vocabulary (514 components grouped into 441 groups).
+  - A reusable component vocabulary is not by itself proof of a particular character's decomposition.
+- Taiwan Ministry of Education《異體字字典》:
+  `https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1`
+  - Provides traditional/variant character lookup and character-structure/IDS search.
+  - Its own documentation states IDS coverage is incomplete and continually updated; some source materials are not public. It is a high-value exact-glyph lookup source, not an open exhaustive dataset or a comprehensive traditional 独体字 list.
+- Taiwan CNS11643 Full Character Library / Open Data:
+  `https://www.cns11643.gov.tw/`
+  `https://data.gov.tw/dataset/5961`
+  - Official Taiwan dataset with traditional character coverage, components and other character attributes; official component split/search supports exact and fuzzy modes.
+  - Component search results still require exact-glyph review. Check the terms for the specific downloaded data before redistribution.
+- Unicode Unihan / UAX #38:
+  `https://www.unicode.org/charts/unihan.html`
+  `https://www.unicode.org/reports/tr38/`
+  - Suitable for Unicode identity, variant/source mappings and radical-stroke metadata; not a complete IDS decomposition dataset and not a 独体字/合体字 classifier.
+
+**Supplementary research datasets**
+- CHISE IDS:
+  `https://gitlab.chise.org/CHISE/ids`
+- cjkvi-ids:
+  `https://github.com/cjkvi/cjkvi-ids`
+  - Useful for alternative IDS expressions, discovery and conflict detection.
+  - They are not normative independent/compound classifiers or calligraphic component-ownership evidence. Respect file-specific licenses and lineage; some cjkvi data derive from CHISE and must not be counted as independent corroboration.
+
+### Knowledge files updated
+1. Updated `layer1_intelligence/knowledge/sources/calligraphy/source_registry/sources.json` in commit `86f1b7e3299a5566b440db98c051de96cbab9035`.
+   - Added source records for GF 0013—2009, the PRC modern common component standard, Taiwan MOE Character Variants Dictionary, CHISE IDS, cjkvi-ids and Unicode Unihan.
+   - Expanded the existing CNS11643 record to include traditional character identity and component-split search scope.
+   - Recorded URLs, publisher, support scope, limitations, licensing/access caveats and review status. No unverified open license is asserted.
+2. Added `layer1_intelligence/knowledge/sources/calligraphy/foundations/character_form_resolution_policy_v1.json` in commit `a78fd5cc09e4611b680ade37a68f8bc4b4dd251c`.
+   - Defines exact-glyph classification, source hierarchy, web-discovery trigger, bilingual search strategy, evidence fields and promotion gates.
+   - Records the user's binary fallback direction: after checking positive independent-character authorities, an exact glyph not positively identified as 独体字 receives `character_form_type=compound` with `evidence_status=provisional` until exact compound decomposition is supported. It must not be represented as verified compound merely because it is absent from GF 0013—2009.
+   - A provisional compound fallback must not invent or attach unsupported component parts.
+   - A verified compound requires exact-glyph decomposition evidence; each component must separately pass the selected script-specific Layer-2 component registry.
+   - Simplified and traditional forms are searched separately. A classification or decomposition is never transferred across variants solely by automatic conversion.
+
+### Composer implementation status and required next work
+The repository already contains a reusable web-discovery subsystem in `layer1_intelligence/knowledge/knowledge_discovery.py`:
+- `build_web_search_queries` builds scoped search requests.
+- `execute_web_discovery` uses the configured Layer-1 Brave search provider and bounded document reader.
+- Search results and retrieved text remain unreviewed candidates; they are not automatically promoted.
+The general composer currently generates `web_discovery_requests`, but does not automatically call `execute_web_discovery` as its default character-form research path. It can use an injected research agent, and the CNS11643 provider is separately configurable. Therefore the user's request for self-initiated web research is **registered as an implementation requirement, not yet completed**.
+
+The current `_apply_character_form_classification` still uses the previous provisional-independent fallback for non-GF0013 glyphs and only checks GF 0013—2009 for zh-Hans/zh-CN. It has not yet been migrated to the new bilingual policy or provisional-compound fallback. Do not claim that composer behavior has changed until code and tests are updated.
+
+### Required implementation sequence
+1. Load and validate the character-form policy and source registry from Layer-1 knowledge.
+2. Resolve exact Unicode glyph and language/jurisdiction; derive simplified/traditional counterpart search targets only from trusted variant mappings, without conflating the records.
+3. Check exact positive 独体字 membership first for each applicable authority.
+4. For other glyphs, assign the user's requested binary fallback `compound` with provisional evidence, then search official exact-glyph component/decomposition sources.
+5. Execute web discovery automatically when local knowledge is missing/contradictory and web research is enabled/configured; use registered source URLs and source priority. If search credentials/provider are unavailable, record a structured search-unavailable gap rather than silently skipping.
+6. Keep retrieved candidates, source snippets and IDS alternatives separate from reviewed claims. Only exact-glyph reviewed evidence may verify compound status or attach parts.
+7. Validate component identities against the script-specific Layer-2 registry after character-form resolution.
+8. Add regression tests for simplified/traditional pairs, exact independent hits, non-membership provisional compound fallback, source conflicts, search-unavailable behavior and unsupported component rejection.
+
+No Li Bai score was regenerated in this step. No changes were made to Layer-2 score instances or `master`.
+
