@@ -687,8 +687,14 @@
     "policy": "A reviewed continuous movement with trajectory phases is recorded as such, not counted as multiple strokes. Only reviewed separate stroke primitives populate constituent_stroke_ids and rhythm stroke units."
   },
   "component_membership": {
-    "strokes_with_component_assignment": 40,
-    "strokes_with_unresolved_component_membership": 113
+    "strokes_with_component_assignment": 16,
+    "strokes_with_unresolved_component_membership": 137
+  },
+  "character_form_classification": {
+    "independent_verified_gf0013": 6,
+    "compound_verified_reviewed_components": 2,
+    "independent_provisional": 12,
+    "occurrences": 20
   },
   "component_stroke_sequence_inference": {
     "examined": 0,
@@ -14581,6 +14587,10 @@
             "match_reason": "script_profile_reference"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "knowledge_corpus_candidate"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "script_profile_reference"
           },
@@ -14742,6 +14752,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "inherited_parent_context:work-authored-work"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "inherited_parent_context:work-authored-work"
           },
           {
@@ -14910,6 +14924,10 @@
             "match_reason": "inherited_parent_context:page-1"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:page-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:page-1"
           },
@@ -15074,6 +15092,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -15269,6 +15291,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-1"
           },
@@ -15434,6 +15460,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -15603,6 +15633,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-1"
           },
@@ -15768,6 +15802,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -15937,6 +15975,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-1"
           },
@@ -16102,6 +16144,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -16271,6 +16317,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-1"
           },
@@ -16435,6 +16485,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -16630,6 +16684,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-2"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-2"
           },
@@ -16795,6 +16853,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-2"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -16964,6 +17026,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-2"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-2"
           },
@@ -17129,6 +17195,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-2"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -17298,6 +17368,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-2"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-2"
           },
@@ -17463,6 +17537,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-2"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -17632,6 +17710,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-2"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-2"
           },
@@ -17797,6 +17879,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-2"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -17966,6 +18052,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-2"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-2"
           },
@@ -18130,6 +18220,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -18325,6 +18419,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-3"
           },
@@ -18490,6 +18588,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -18659,6 +18761,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-3"
           },
@@ -18824,6 +18930,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -18993,6 +19103,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-3"
           },
@@ -19158,6 +19272,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -19327,6 +19445,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-3"
           },
@@ -19494,6 +19616,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-3"
           },
@@ -19657,6 +19783,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -19853,6 +19983,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-4"
           },
@@ -20017,6 +20151,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -20187,6 +20325,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-4"
           },
@@ -20354,6 +20496,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-4"
           },
@@ -20518,6 +20664,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -20713,6 +20863,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-5"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-5"
           },
@@ -20878,6 +21032,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-5"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -21047,6 +21205,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-5"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-5"
           },
@@ -21212,6 +21374,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-5"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -21381,6 +21547,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-5"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-5"
           },
@@ -21548,6 +21718,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-1-char-5"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-1-char-5"
           },
@@ -21710,6 +21884,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "inherited_parent_context:page-1"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "inherited_parent_context:page-1"
           },
           {
@@ -21877,6 +22055,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -22069,6 +22251,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -22234,6 +22420,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -22403,6 +22593,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -22568,6 +22762,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -22737,6 +22935,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -22902,6 +23104,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -23071,6 +23277,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -23236,6 +23446,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -23405,6 +23619,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -23570,6 +23788,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -23739,6 +23961,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -23904,6 +24130,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -24073,6 +24303,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -24240,6 +24474,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -24404,6 +24642,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -24599,6 +24841,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-2"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-2-char-2"
           },
@@ -24764,6 +25010,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-2"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -24933,6 +25183,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-2"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-2-char-2"
           },
@@ -25098,6 +25352,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-2"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -25267,6 +25525,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-2"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-2-char-2"
           },
@@ -25432,6 +25694,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-2"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -25601,6 +25867,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-2"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-2-char-2"
           },
@@ -25766,6 +26036,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-2"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -25935,6 +26209,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-2"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-2-char-2"
           },
@@ -26099,6 +26377,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -26294,6 +26576,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-2-char-3"
           },
@@ -26459,6 +26745,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -26628,6 +26918,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-2-char-3"
           },
@@ -26793,6 +27087,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -26962,6 +27260,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-2-char-3"
           },
@@ -27129,6 +27431,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-2-char-3"
           },
@@ -27292,6 +27598,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -27488,6 +27798,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-2-char-4"
           },
@@ -27652,6 +27966,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -27822,6 +28140,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-2-char-4"
           },
@@ -27986,6 +28308,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -28178,6 +28504,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -28343,6 +28673,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -28512,6 +28846,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -28677,6 +29015,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -28846,6 +29188,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -29011,6 +29357,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -29180,6 +29530,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -29345,6 +29699,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -29514,6 +29872,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -29679,6 +30041,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -29848,6 +30214,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -30013,6 +30383,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -30182,6 +30556,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -30347,6 +30725,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -30516,6 +30898,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -30681,6 +31067,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -30850,6 +31240,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-2-char-5"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -31012,6 +31406,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "inherited_parent_context:page-1"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "inherited_parent_context:page-1"
           },
           {
@@ -31179,6 +31577,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -31374,6 +31776,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-1"
           },
@@ -31539,6 +31945,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -31708,6 +32118,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-1"
           },
@@ -31873,6 +32287,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -32042,6 +32460,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-1"
           },
@@ -32207,6 +32629,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -32376,6 +32802,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-1"
           },
@@ -32541,6 +32971,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -32710,6 +33144,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-1"
           },
@@ -32873,6 +33311,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -33069,6 +33511,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-2"
           },
@@ -33233,6 +33679,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -33403,6 +33853,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-2"
           },
@@ -33567,6 +34021,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -33737,6 +34195,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-2"
           },
@@ -33901,6 +34363,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -34093,6 +34559,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -34258,6 +34728,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -34427,6 +34901,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -34592,6 +35070,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -34761,6 +35243,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -34926,6 +35412,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -35095,6 +35585,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -35260,6 +35754,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -35429,6 +35927,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -35594,6 +36096,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -35763,6 +36269,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
@@ -35927,6 +36437,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -36122,6 +36636,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-4"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-4"
           },
@@ -36287,6 +36805,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-4"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -36456,6 +36978,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-4"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-4"
           },
@@ -36621,6 +37147,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-4"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -36790,6 +37320,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-4"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-4"
           },
@@ -36955,6 +37489,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-4"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -37124,6 +37662,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-4"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-4"
           },
@@ -37291,6 +37833,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-3-char-4"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-4"
           },
@@ -37454,6 +38000,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -37650,6 +38200,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-5"
           },
@@ -37814,6 +38368,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -37984,6 +38542,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-3-char-5"
           },
@@ -38148,6 +38710,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -38316,6 +38882,10 @@
             "match_reason": "inherited_parent_context:page-1"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:page-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:page-1"
           },
@@ -38480,6 +39050,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -38675,6 +39249,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-1"
           },
@@ -38840,6 +39418,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -39009,6 +39591,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-1"
           },
@@ -39174,6 +39760,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -39343,6 +39933,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-1"
           },
@@ -39508,6 +40102,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-1"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -39677,6 +40275,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-1"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-1"
           },
@@ -39840,6 +40442,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -40036,6 +40642,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-2"
           },
@@ -40200,6 +40810,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -40370,6 +40984,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-2"
           },
@@ -40534,6 +41152,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -40704,6 +41326,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-2"
           },
@@ -40868,6 +41494,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -41063,6 +41693,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-3"
           },
@@ -41228,6 +41862,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -41397,6 +42035,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-3"
           },
@@ -41562,6 +42204,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -41731,6 +42377,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-3"
           },
@@ -41896,6 +42546,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -42065,6 +42719,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-3"
           },
@@ -42230,6 +42888,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-3"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -42399,6 +43061,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-3"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-3"
           },
@@ -42563,6 +43229,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -42758,6 +43428,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-4"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-4"
           },
@@ -42923,6 +43597,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-4"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -43092,6 +43770,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-4"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-4"
           },
@@ -43257,6 +43939,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-4"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -43426,6 +44112,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-4"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-4"
           },
@@ -43591,6 +44281,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-4"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -43760,6 +44454,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-4"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-4"
           },
@@ -43925,6 +44623,10 @@
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
             "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-4"
           },
           {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
@@ -44094,6 +44796,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "inherited_parent_context:line-4-char-4"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-4"
           },
@@ -44257,6 +44963,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
@@ -44453,6 +45163,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-5"
           },
@@ -44620,6 +45334,10 @@
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
             "source_ref": "sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json",
             "match_reason": "inherited_parent_context:line-4-char-5"
           },
@@ -44784,6 +45502,10 @@
           },
           {
             "source_ref": "sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+            "match_reason": "glyph_string_match_requires_scope_review"
+          },
+          {
+            "source_ref": "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json",
             "match_reason": "glyph_string_match_requires_scope_review"
           },
           {

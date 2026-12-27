@@ -1429,20 +1429,13 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-1-char-4:component:ROOT",
-                        "component_sequence_index": 1,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 1,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 1
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-1-char-4-stroke-2",
@@ -1477,20 +1470,13 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-1-char-4:component:ROOT",
-                        "component_sequence_index": 2,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 2,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 2
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-1-char-4-stroke-3",
@@ -1525,20 +1511,13 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-1-char-4:component:ROOT",
-                        "component_sequence_index": 3,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 3,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 3
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-1-char-4-stroke-4",
@@ -1573,20 +1552,13 @@
                       ],
                       "character_sequence_index": 4,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-1-char-4:component:ROOT",
-                        "component_sequence_index": 4,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 4,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 4
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     }
                   ]
                 },
@@ -3216,20 +3188,13 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-2-char-4:component:ROOT",
-                        "component_sequence_index": 1,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 1,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 1
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-2-char-4-stroke-2",
@@ -3264,20 +3229,13 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-2-char-4:component:ROOT",
-                        "component_sequence_index": 2,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 2,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 2
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-2-char-4-stroke-3",
@@ -3312,20 +3270,13 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-2-char-4:component:ROOT",
-                        "component_sequence_index": 3,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 3,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 3
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     }
                   ]
                 },
@@ -4484,20 +4435,13 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-3-char-2:component:ROOT",
-                        "component_sequence_index": 1,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 1,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 1
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-3-char-2-stroke-2",
@@ -4532,20 +4476,13 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-3-char-2:component:ROOT",
-                        "component_sequence_index": 2,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 2,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 2
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-3-char-2-stroke-3",
@@ -4580,20 +4517,13 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-3-char-2:component:ROOT",
-                        "component_sequence_index": 3,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 3,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 3
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-3-char-2-stroke-4",
@@ -4628,20 +4558,13 @@
                       ],
                       "character_sequence_index": 4,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-3-char-2:component:ROOT",
-                        "component_sequence_index": 4,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 4,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 4
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-3-char-2-stroke-5",
@@ -4676,20 +4599,13 @@
                       ],
                       "character_sequence_index": 5,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-3-char-2:component:ROOT",
-                        "component_sequence_index": 5,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 5,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 5
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     }
                   ]
                 },
@@ -5730,20 +5646,13 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-3-char-5:component:ROOT",
-                        "component_sequence_index": 1,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 1,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 1
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-3-char-5-stroke-2",
@@ -5778,20 +5687,13 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-3-char-5:component:ROOT",
-                        "component_sequence_index": 2,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 2,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 2
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-3-char-5-stroke-3",
@@ -5826,20 +5728,13 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-3-char-5:component:ROOT",
-                        "component_sequence_index": 3,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 3,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 3
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-3-char-5-stroke-4",
@@ -5874,20 +5769,13 @@
                       ],
                       "character_sequence_index": 4,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-3-char-5:component:ROOT",
-                        "component_sequence_index": 4,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 4,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 4
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     }
                   ]
                 },
@@ -6346,20 +6234,13 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-4-char-2:component:ROOT",
-                        "component_sequence_index": 1,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 1,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 1
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-4-char-2-stroke-2",
@@ -6394,20 +6275,13 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-4-char-2:component:ROOT",
-                        "component_sequence_index": 2,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 2,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 2
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-4-char-2-stroke-3",
@@ -6442,20 +6316,13 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-4-char-2:component:ROOT",
-                        "component_sequence_index": 3,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 3,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 3
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-4-char-2-stroke-4",
@@ -6490,20 +6357,13 @@
                       ],
                       "character_sequence_index": 4,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-4-char-2:component:ROOT",
-                        "component_sequence_index": 4,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 4,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 4
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-4-char-2-stroke-5",
@@ -6538,20 +6398,13 @@
                       ],
                       "character_sequence_index": 5,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-4-char-2:component:ROOT",
-                        "component_sequence_index": 5,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 5,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 5
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     }
                   ]
                 },
@@ -7446,20 +7299,13 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-4-char-5:component:ROOT",
-                        "component_sequence_index": 1,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 1,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 1
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-4-char-5-stroke-2",
@@ -7494,20 +7340,13 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-4-char-5:component:ROOT",
-                        "component_sequence_index": 2,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 2,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 2
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     },
                     {
                       "stroke_id": "line-4-char-5-stroke-3",
@@ -7542,20 +7381,13 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "ASSIGNED",
-                        "component_id": "line-4-char-5:component:ROOT",
-                        "component_sequence_index": 3,
+                        "status": "UNRESOLVED",
+                        "component_id": null,
+                        "component_sequence_index": null,
                         "character_sequence_index": 3,
-                        "review_required": false,
-                        "source_refs": [
-                          "moe_gf0023_2020"
-                        ],
-                        "provenance_refs": [
-                          "prov-source-gf0013_2009",
-                          "prov-source-gf0023_2020"
-                        ]
-                      },
-                      "component_sequence_index": 3
+                        "review_required": true,
+                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
+                      }
                     }
                   ]
                 },
@@ -7655,16 +7487,16 @@
       "description": "GF 0013—2009 现代常用独体字规范. URL: https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf. Source suitability rating: 5/5 for Modern standard Chinese independent-character classification. This rating does not verify an individual claim; claim locators and review scope are recorded in Layer 1."
     },
     {
-      "provenance_id": "prov-cwsr-neutral-rhythm-performance-1-0-0",
-      "epistemic_status": "authored",
-      "source": "layer1_intelligence/notation_authoring/profiles/cwsr_neutral_rhythm_performance_v1.0.0.json",
-      "description": "Neutral Composer defaults profile cwsr.neutral.rhythm-performance version 1.0.0; applied only to omitted whole-work sections: rhythm, performance. Empty objects add no events, annotations, timing, choreography, or physical execution values."
-    },
-    {
       "provenance_id": "prov-gf0013-2009",
       "epistemic_status": "sourced",
       "source": "Ministry of Education of the PRC / National Language Commission",
       "description": "GF 0013—2009《现代常用独体字规范》, section 6, complete 256-character list; exact modern simplified-form positive membership."
+    },
+    {
+      "provenance_id": "prov-cwsr-neutral-rhythm-performance-1-0-0",
+      "epistemic_status": "authored",
+      "source": "layer1_intelligence/notation_authoring/profiles/cwsr_neutral_rhythm_performance_v1.0.0.json",
+      "description": "Neutral Composer defaults profile cwsr.neutral.rhythm-performance version 1.0.0; applied only to omitted whole-work sections: rhythm, performance. Empty objects add no events, annotations, timing, choreography, or physical execution values."
     }
   ],
   "rhythm": {
