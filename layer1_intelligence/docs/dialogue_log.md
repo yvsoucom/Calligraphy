@@ -6918,3 +6918,25 @@ The next execution must run the CLI above from the repository root (or an equiva
 ### Repository boundaries
 
 This entry records the requested work and the execution limitation only. No composer code, Layer-2 schema/taxonomy, authoritative Li Bai score, or candidate score was changed. Work remains scoped to `research/three-layer-agi`; `master` is untouched.
+
+
+## 2026-12-28 — Clarification: plain-text input and general composer test
+
+### User clarification
+The user asked whether the updated composer receives a paragraph/string of text, and whether the general test should read a text file and call the composer with that text. This clarification is saved as part of the Li Bai regeneration discussion.
+
+### Interface distinction
+- The composer's Python-level entry point accepts text as a string: `compose(text: str)`. It does not require a Li Bai-specific request object or template.
+- The CLI option `--request input.txt` is a file-based input adapter. It reads the UTF-8 file contents and passes the resulting text string into the composer.
+- Therefore, the text file is a convenient way to supply the text to the CLI; it is not a special composer input type.
+
+### General test design
+The general test should cover both interfaces:
+1. **Composer-level test:** pass an ordinary paragraph or multiline string directly to `compose(text)`; assert that the resulting score reflects the supplied content and that no Li Bai-specific fixture or hidden poem assumption is required.
+2. **CLI/input test:** create or use a generic UTF-8 `.txt` input file, invoke the CLI with `--request`, and verify that its contents are read and passed through to the same general composition path. The test should not hard-code Li Bai as the only accepted text.
+3. **Optional metadata test:** verify that a plain text request can include labelled metadata and a `---TEXT---` separator, while also testing the simpler text-only form supported by the README.
+
+For the current Li Bai run, a text brief can specify title, creator, language, script and source-transcription mode, followed by the poem after `---TEXT---`. The resulting score must be written to a new candidate path; the authoritative v1.2.1 score remains unchanged.
+
+### Status and boundaries
+This is an interface clarification and test-design decision, not a claim that the composer or tests were executed. No composer code, test file, score instance, coverage report, or schema was changed in this step. The earlier execution blocker remains: an executable repository checkout is needed to run the Python composer and tests. Work remains on `research/three-layer-agi`; `master` remains untouched.
