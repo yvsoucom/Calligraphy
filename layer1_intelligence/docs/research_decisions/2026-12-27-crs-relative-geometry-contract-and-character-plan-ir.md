@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the repository-root LICENSE file. -->
+
 # CRS Relative-Geometry Contract and Character Realization Plan IR
 
 **Date:** 2026-12-27  
@@ -16,12 +18,27 @@ This document is a design contract, not a final JSON Schema, implementation spec
 
 | Data | Owner | Contract |
 |---|---|---|
-| Work identity, notation concepts, character/stroke/component identity, event sequence and WORK/RHYTHM/PERFORMANCE intentions | Layer 2 CWSR | Semantic notation; no copied font outlines, sampled centreline arrays or pre-rendered glyph paths. |
+| Work identity, notation concepts, character/stroke/component identity, event sequence and WORK/RHYTHM/PERFORMANCE intentions; reusable notation vocabulary for realization-relevant attributes and qualitative relations | Layer 2 CWSR | Taxonomies define what may be expressed; individual score fields remain optional unless the score contract marks them essential. No copied font outlines, sampled centreline arrays or pre-rendered glyph paths. |
 | Relative geometry constraints, coordinate frames, anchors, proportions, spatial/topological relations and continuity constraints required by realization | Layer 3 CRS | Renderer-neutral, relative, typed and provenance-bearing. |
 | Character/component planning, resolved transforms, generated paths, dense trajectories, absolute coordinates, simulated brush/ink state | Layer 3 runtime | Derived at execution. Keep outside source CWSR. Persist only as a separately identified execution artifact when audit/reproducibility requires it. |
 | External font geometry and exemplar measurements | External reference/evidence layer | Optional comparison/evidence only. Never silently use as target calligraphic geometry or fallback rendering. |
 
 The existing source-linked `median_points` and `geometry_path` material must not be consumed by the normal target-realization path. If retained for historical or comparative analysis, isolate it behind an explicitly opt-in reference-analysis adapter, with source/license/provenance labels.
+
+## 1.2 Taxonomy capability, optional score fields and Layer-3 resolution
+
+Layer-2 taxonomy coverage and Layer-2 score-instance requirements are deliberately different.
+
+- **Taxonomies define the available notation language.** Layer-2 WORK/RHYTHM/PERFORMANCE taxonomies SHOULD provide reusable, typed concepts for the semantic distinctions that authors may need to express, including applicable character-, component- and stroke-level attributes. Examples may include qualitative stroke-weight distinctions (such as slight/light, medium and heavy), structural attributes, and qualitative spatial or topological relations when they have genuine notation-semantic meaning.
+- **Score instances remain sparse and optional by default.** A taxonomy concept being available MUST NOT make its corresponding field mandatory in every CWSR score. A score records what is authored, evidenced, reviewed or intentionally specified for that work. Absence of an optional field is not a negative value, zero, false, or an instruction to use a universal neutral default.
+- **Layer 3 resolves only what the selected realization needs.** The CRS planner MUST determine required inputs from the selected algorithm and named realization profile. It MAY resolve omitted values from explicit score information, verified character/component structure, declared profile configuration and documented deterministic algorithms. It MUST NOT silently modify the source CWSR score.
+- **Resolution is conditional, not blanket completion.** Layer 3 SHOULD fill only justified dependencies. If a value cannot be safely derived, it remains unresolved, is represented by explicit alternatives, prompts for a profile/user decision, or blocks/limits rendering according to the declared execution policy. Optional fields that are not needed by the selected realization path remain absent.
+- **Scope and inheritance are explicit.** A concept may apply at character, component or stroke scope as defined by its semantics. A score may specify it at one scope and omit it at another. Layer 3 MAY derive an effective scoped value only under declared inheritance rules and MUST preserve the source scope and derivation.
+- **Semantic concepts and executable geometry remain distinct.** Layer 2 may express qualitative notation intentions or relationships. Layer 3 owns executable coordinate-frame instances/transforms, numeric anchors, solved proportions/placements, geometric paths, trajectories and physical simulation parameters. Layer 3 operationalizes Layer-2 concept references without creating a competing semantic taxonomy.
+
+For every value used to complete an omitted score field, retain its epistemic status and provenance: `AUTHORED`, `REVIEWED`, `PROFILE_CONFIGURED`, `ALGORITHM_INFERRED` or `UNRESOLVED`. A profile default is not an authored fact; algorithmic plausibility is not review. A qualitative pressure/weight intention is not a calibrated physical quantity such as brush force, brush diameter, rendered stroke width or ink deposition. Static images alone do not establish historical brush dynamics or artist-specific intent.
+
+**Validation consequence:** schemas and validators MUST distinguish malformed supplied values from legitimately absent optional fields. Any future schema tightening must preserve optionality unless a field is demonstrably essential to the score's notation semantics. The authoritative Li Bai CWSR score MUST NOT be populated merely to satisfy optional realization fields; experiments use separate candidates.
 
 ## 2. Coordinate-frame contract
 

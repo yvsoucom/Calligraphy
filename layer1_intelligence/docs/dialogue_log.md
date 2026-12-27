@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the repository-root LICENSE file. -->
+
 ## 2026-12-26 — Manifest-driven taxonomy audit and Layer-2/Layer-3 overlap map
 
 **Record type:** Read-only cross-layer taxonomy audit; reconciliation recommendations pending approval  
@@ -5506,3 +5508,47 @@ Do not treat an absent optional score field as zero, false, neutral, or a univer
 - Do not modify the authoritative Li Bai CWSR score merely to populate optional fields. Any experiment must use a separate candidate.
 - This is a design clarification only. It does not authorize taxonomy/schema/code/score/fixture/simulator changes. Such implementation requires a separately reviewed path list, risk assessment, validation plan and explicit approval. `master` remains untouched.
 
+## 2026-12-27 — Optional Layer-2 score fields, Layer-3 resolution, and license-header scope
+
+**Record type:** Phase 1 specification revision and repository licensing-header audit  
+**Branch:** `research/three-layer-agi`  
+**Baseline:** `a0456593066f178a406403a734061ff2d9ef473b`
+
+### Specification revision approved
+
+The Phase 1 CRS contract now explicitly distinguishes **taxonomy capability** from **score-instance obligation**:
+
+1. Layer-2 WORK/RHYTHM/PERFORMANCE taxonomies define the reusable notation vocabulary, including realization-relevant qualitative concepts and applicable character/component/stroke attributes.
+2. Individual Layer-2 CWSR score instances remain sparse. Taxonomy availability does not make a field mandatory; absence is not zero, false, or a universal default.
+3. Layer 3 resolves only values required by the selected realization algorithm/profile, using explicit score data, verified structure, named profiles and documented algorithms.
+4. Derived values retain `PROFILE_CONFIGURED`, `ALGORITHM_INFERRED` or `UNRESOLVED` status and provenance; they are never silently written back into the source CWSR score or relabelled `AUTHORED`.
+5. Layer 2 may express genuine qualitative notation semantics. Layer 3 owns executable coordinate-frame instances, numeric anchors, solved geometry, paths, trajectories and physical simulation parameters.
+6. Character/component/stroke applicability and inheritance must be explicit. Static images do not establish physical brush dynamics.
+7. Validators must distinguish invalid supplied values from legitimately omitted optional fields. The authoritative Li Bai score must not be filled merely to satisfy optional realization fields.
+
+The updated Phase 1 document is:
+`layer1_intelligence/docs/research_decisions/2026-12-27-crs-relative-geometry-contract-and-character-plan-ir.md`.
+
+### License and header audit
+
+The repository-root `LICENSE` is MIT and currently states:
+
+`Copyright (c) 2025-2026 Lican Huang`.
+
+The consistent source-code header is:
+
+```python
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
+```
+
+For Markdown, use an invisible HTML comment carrying the same attribution and SPDX identifier. Do not insert comments into JSON files because that would invalidate JSON. Do not apply this repository header to third-party fonts, source snapshots, externally licensed datasets/material, or generated/binary artifacts; preserve their original license and provenance.
+
+A repository tree audit at the baseline found 493 tracked files: 189 Python files, 122 Markdown files, 141 JSON files, 9 TXT files, 6 SVG files and 3 YAML workflow files. Sample inspection confirmed inconsistent coverage: some Python files already carry MIT headers, others do not; some Markdown files already have visible copyright/license notices, while others do not. JSON score/taxonomy/schema files are not suitable for comment-based headers.
+
+**Scope requiring explicit final confirmation before a repository-wide header sweep:** whether the user intends headers on all first-party Python and Markdown files including tests and archived/legacy files, or only active maintained source and documentation. Files whose authorship or upstream licensing is uncertain must be excluded pending provenance review. No mass header sweep is performed in this commit.
+
+### Change-control
+
+This update changes the Phase 1 design document and records the audit in this dialogue log only. It does not change code, schemas, taxonomies, scores, fixtures, simulator behavior or generated artifacts. `master` remains untouched.
