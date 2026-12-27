@@ -39,6 +39,15 @@ def build_analysis_only_score():
                 "character_id": f"line-{line_index}-char-{character_index}",
                 "character_index": character_index,
                 "glyph": glyph,
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                    "evidence_status": "provisional",
+                    "review_required": True,
+                    "evidence_kind": "unreviewed analysis fixture; provisional binary classification",
+                    "exact_glyph": glyph,
+                    "source_refs": [],
+                    "rationale": "Synthetic analysis fixture has no reviewed exact-glyph classification evidence.",
+                },
             }
             for character_index, glyph in enumerate(text, start=1)
         ]
