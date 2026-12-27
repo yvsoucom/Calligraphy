@@ -147,23 +147,37 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                 decomposition = knowledge.get("character_decompositions", {}).get(glyph)
                 component_records = []
                 if isinstance(decomposition, dict) and decomposition.get("components"):
-                    parent_id = f"{char_id}:component:root"
-                    child_ids = [f"{char_id}:component:{i}" for i, _ in enumerate(decomposition["components"], 1)]
-                    component_records.append({"component_id": parent_id, "source_event_ref": char_id,
-                        "status": "PARTIALLY_RESOLVED", "glyph": glyph, "role": "decomposition_root",
-                        "structure_operator": decomposition.get("operator", "IDS"),
-                        "structure_status": decomposition.get("structure_status", "EXACT_GLYPH_IDS"),
-                        "child_component_ids": child_ids, "source_id": decomposition.get("source_id"),
-                        "source_locator": decomposition.get("source_locator"), "license": decomposition.get("license"),
-                        "provenance_ref": decomposition.get("provenance_ref", "prov:cwsr-source")})
-                    for component_index, component in enumerate(decomposition["components"], 1):
-                        component_records.append({"component_id": child_ids[component_index-1],
-                            "source_event_ref": char_id, "status": "PARTIALLY_RESOLVED",
-                            "glyph": component.get("glyph"), "role": component.get("role", "structural_component"),
-                            "position": component.get("position"), "structure_status": decomposition.get("structure_status", "EXACT_GLYPH_IDS"),
-                            "source_id": decomposition.get("source_id"), "source_locator": decomposition.get("source_locator"),
-                            "license": decomposition.get("license"),
-                            "provenance_ref": decomposition.get("provenance_ref", "prov:cwsr-source")})
+                    source_status = decomposition.get("structure_status", "SOURCE_DECOMPOSITION_CANDIDATE")
+                    source_ref = decomposition.get("provenance_ref", "prov:cwsr-source")
+                    source_id = decomposition.get("source_id")
+                    source_locator = decomposition.get("source_locator")
+                    source_license = decomposition.get("license")
+                    def add_component(node, component_id, role, position=None):
+                        child_nodes = node.get("components", []) if isinstance(node, dict) else []
+                        child_ids = [component_id + ":" + str(i) for i in range(1, len(child_nodes)+1)]
+                        record = {"component_id": component_id, "source_event_ref": char_id,
+                            "status": "PARTIALLY_RESOLVED", "glyph": node.get("glyph") if isinstance(node, dict) else str(node),
+                            "role": role, "structure_status": source_status, "review_required": True,
+                            "source_id": source_id, "source_locator": source_locator, "license": source_license,
+                            "provenance_ref": source_ref}
+                        if position:
+                            record["position"] = position
+                        if isinstance(node, dict) and node.get("operator"):
+                            record["structure_operator"] = node["operator"]
+                        if child_ids:
+                            record["child_component_ids"] = child_ids
+                        component_records.append(record)
+                        for child_index, child in enumerate(child_nodes):
+                            op = node.get("operator", "")
+                            positions = {"a": ["left-to-right", "right-of"], "d": ["top-to-bottom", "below"],
+                                "d/t": ["top-to-bottom-touching", "below-touching"], "stl": ["outer-enclosure", "inside-enclosure"],
+                                "wtl": ["containing-main-form", "within-top-left"], "lock": ["interlocked-primary", "interlocked-secondary"],
+                                "rd": ["repeated-downward", "repeated-downward"]}.get(op, ["component-part", "component-part"])
+                            child_id = child_ids[child_index]
+                            child_role = "intermediate_decomposition" if isinstance(child, dict) and child.get("components") else "structural_component"
+                            add_component(child, child_id, child_role, positions[min(child_index, len(positions)-1)])
+                    root_node = {"glyph": glyph, "operator": decomposition.get("operator"), "components": decomposition["components"]}
+                    add_component(root_node, char_id + ":component:root", "decomposition_root")
                 else:
                     decomposition_fallbacks += 1
                     component_records.append({"component_id": f"{char_id}:component:whole-glyph",
@@ -231,6 +245,10 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
             identities.append({"kind": "EVIDENCE", "identity": item["provenance_id"],
                                "revision": str(item.get("epistemic_status", "unknown"))})
     identities.append({"kind": "EVIDENCE", "identity": "prov:cwsr-source", "revision": "1"})
+    if knowledge.get("character_decompositions"):
+        identities.append({"kind": "EVIDENCE", "identity": "prov:knowledge-cjk-decomp-mit",
+            "revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+            "uri": "https://github.com/amake/cjk-decomp/blob/c29b391fd6267e7a3541387e03a3dd60b1cd34d1/cjk-decomp.txt"})
     taxonomy = score.get("taxonomy_versions") or {}
     if taxonomy.get("taxonomy_manifest_version"):
         identities.append({"kind": "TAXONOMY", "identity": "taxonomy:manifest",
