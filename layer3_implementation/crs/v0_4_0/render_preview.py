@@ -102,6 +102,14 @@ def render_candidate(source_path: str | Path, output_dir: str | Path) -> dict:
     stroke_count = sum(len(char.get("stroke_plan", {}).get("strokes", []))
                        for page in score["work"]["pages"] for line in page.get("lines", [])
                        for char in line.get("characters", []))
+    crp_strokes = [stroke for character in plan["characters"] for stroke in character.get("strokes", [])]
+    classification_counts = {}
+    for stroke in crp_strokes:
+        level = stroke.get("classification", {}).get("level", "UNCLASSIFIED")
+        classification_counts[level] = classification_counts.get(level, 0) + 1
+    component_records = [component for character in plan["characters"] for component in character.get("components", [])]
+    decomposition_count = sum(component.get("structure_status") == "SOURCE_DECOMPOSITION_CANDIDATE" and component.get("role") == "decomposition_root" for component in component_records)
+    fallback_count = sum(component.get("structure_status") == "WHOLE_GLYPH_FALLBACK" for component in component_records)
     report = {
         "crs_schema_version": "0.4.0", "status": "PARTIAL_PREVIEW",
         "source_score": {"score_id": score["score_id"], "sha256": source_hash,
@@ -112,13 +120,18 @@ def render_candidate(source_path: str | Path, output_dir: str | Path) -> dict:
                      "font_source": "host-installed-only",
                      "font_coverage": "available" if selected_font else "unavailable"},
         "summary": {"pages": len(score["work"]["pages"]), "characters": char_count,
-                    "source_stroke_units": stroke_count, "resolved_target_stroke_trajectories": 0,
-                    "unresolved_target_stroke_units": stroke_count},
+                    "source_stroke_units": stroke_count, "compiled_stroke_records": len(crp_strokes),
+                    "stroke_classification_levels": classification_counts,
+                    "source_geometry_landmark_records": sum("geometry" in stroke for stroke in crp_strokes),
+                    "resolved_target_stroke_trajectories": 0, "unresolved_target_stroke_trajectories": stroke_count,
+                    "sourced_character_decomposition_candidates": decomposition_count, "whole_glyph_fallbacks": fallback_count},
         "assumptions": ["The first page's line/character order is laid out vertically, right-to-left, from the CWSR work layout declaration.",
                         "Page size, glyph cell size, margins and font choice are renderer-profile defaults, not source evidence.",
                         "Glyph contours are supplied by an already-installed host font; no brush path or stroke trajectory is inferred."],
         "limitations": ["This artifact is a typographic/layout preview, not a calligraphy stroke simulation.",
-                        "Stroke geometry remains unresolved; no source median_points or geometry_path data are read.",
+                        "Font-derived source landmarks are reference geometry only, not calligraphic brush trajectories.",
+                        "Primary-feature labels do not establish compound stroke subtypes; compound classification remains pending where no exact evidence is supplied.",
+                        "Character decomposition records are sourced candidates and require exact-glyph/script review before being treated as verified.",
                         "SVG glyph appearance depends on the viewer's installed CJK fonts.",
                         "A PNG is emitted only when the render host already has a CJK-capable font; no fonts are downloaded or bundled."],
         "artifacts": {"crp": {"path": plan_path.as_posix(), "sha256": _sha(plan_bytes)},
