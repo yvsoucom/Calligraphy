@@ -68,7 +68,7 @@ class TestCharacterFormResearch(unittest.TestCase):
         self.assertEqual([], reqs)
         reqs_tw, _ = build_character_form_search_requests(
             self.score, language="zh-Hant", script_profile="kaishu", knowledge_root=self.root)
-        self.assertEqual(2, len(reqs_tw))
+        self.assertEqual(3, len(reqs_tw))
 
     def test_candidates_remain_unreviewed_and_query_context_is_retained(self):
         class Provider:
