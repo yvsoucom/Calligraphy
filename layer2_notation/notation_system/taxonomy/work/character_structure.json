@@ -651,6 +651,154 @@
         "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
       },
       "relations": []
+    },
+    {
+      "id": "cwsr.work.character.structure.ids_topological_operator",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "IDS 图形拓扑运算符",
+        "en": "IDS graphic-topology operator"
+      },
+      "definition": {
+        "zh": "以有序操作数表达部件间的定性图形拓扑关系；运算符只表达结构关系，不编码定量尺寸、间距或比例。",
+        "en": "An ordered operator expressing qualitative graphic topology among components; it encodes structural relations, not quantitative dimensions, spacing, or proportions."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "SOURCE_SUPPORTED",
+      "evidence": {
+        "basis": "Unicode 16.0.0 Core Specification, Chapter 18.2; CNS11643 IDS exact-glyph records and decomposition guidance.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.structure.operand_order",
+      "domain": "WORK",
+      "family": "character_structure",
+      "name": {
+        "zh": "部件操作数顺序",
+        "en": "Component operand order"
+      },
+      "definition": {
+        "zh": "记录 IDS 运算符中子部件的有序位置；这是构形操作数顺序，不自动代表书写或笔画顺序。",
+        "en": "Records ordered child positions under an IDS operator; operand order is structural order and does not automatically represent writing or stroke order."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "SOURCE_SUPPORTED",
+      "evidence": {
+        "basis": "Unicode 16.0.0 Core Specification, Chapter 18.2.",
+        "review_required": true
+      },
+      "relations": []
     }
-  ]
+  ],
+  "ids_operator_registry": {
+    "standard": "Unicode 16.0.0 IDS/IDC",
+    "semantics": "Qualitative graphic topology only; not metric geometry.",
+    "operators": [
+      {
+        "glyph": "⿰",
+        "id": "left_right",
+        "name_zh": "左右",
+        "name_en": "left-to-right binary composition",
+        "operand_count": 2
+      },
+      {
+        "glyph": "⿱",
+        "id": "top_bottom",
+        "name_zh": "上下",
+        "name_en": "above-to-below binary composition",
+        "operand_count": 2
+      },
+      {
+        "glyph": "⿲",
+        "id": "left_middle_right",
+        "name_zh": "左中右",
+        "name_en": "left-middle-right ternary composition",
+        "operand_count": 3
+      },
+      {
+        "glyph": "⿳",
+        "id": "top_middle_bottom",
+        "name_zh": "上中下",
+        "name_en": "top-middle-bottom ternary composition",
+        "operand_count": 3
+      },
+      {
+        "glyph": "⿴",
+        "id": "surround",
+        "name_zh": "全包围",
+        "name_en": "full enclosure",
+        "operand_count": 2
+      },
+      {
+        "glyph": "⿵",
+        "id": "surround_from_above",
+        "name_zh": "上包围",
+        "name_en": "surround from above",
+        "operand_count": 2
+      },
+      {
+        "glyph": "⿶",
+        "id": "surround_from_below",
+        "name_zh": "下包围",
+        "name_en": "surround from below",
+        "operand_count": 2
+      },
+      {
+        "glyph": "⿷",
+        "id": "surround_from_left",
+        "name_zh": "左包围",
+        "name_en": "surround from left",
+        "operand_count": 2
+      },
+      {
+        "glyph": "⿸",
+        "id": "surround_from_upper_left",
+        "name_zh": "左上包围",
+        "name_en": "surround from upper left",
+        "operand_count": 2
+      },
+      {
+        "glyph": "⿹",
+        "id": "surround_from_upper_right",
+        "name_zh": "右上包围",
+        "name_en": "surround from upper right",
+        "operand_count": 2
+      },
+      {
+        "glyph": "⿺",
+        "id": "surround_from_lower_left",
+        "name_zh": "左下包围",
+        "name_en": "surround from lower left",
+        "operand_count": 2
+      },
+      {
+        "glyph": "⿻",
+        "id": "overlay",
+        "name_zh": "重叠",
+        "name_en": "overlay",
+        "operand_count": 2
+      },
+      {
+        "glyph": "⿼",
+        "id": "surround_from_right",
+        "name_zh": "右包围",
+        "name_en": "surround from right",
+        "operand_count": 2
+      },
+      {
+        "glyph": "⿽",
+        "id": "surround_from_lower_right",
+        "name_zh": "右下包围",
+        "name_en": "surround from lower right",
+        "operand_count": 2
+      }
+    ]
+  }
 }
