@@ -112,6 +112,39 @@ class TestComponentTreeV121(unittest.TestCase):
         Draft202012Validator(self.schema).validate(self.score)
         self.assertEqual(validate_score(self.score, allow_proposed=True), [])
 
+    def test_component_sequences_compose_only_with_sourced_unique_order(self):
+        local = stroke_plans("土也")
+        for glyph, plan in local.items():
+            for stroke in plan["strokes"]:
+                stroke["source_refs"] = ["https://example.org/component-sequence/" + glyph]
+        score, coverage = compose_score(
+            AuthoringRequest(
+                text="地",
+                script_profile="kaishu",
+                component_trees={"地": exact_di_tree()},
+                component_stroke_sequences={
+                    glyph: plan["strokes"] for glyph, plan in local.items()
+                },
+                component_order_constraints={"地": [{
+                    "before": {"component_glyph": "土", "stroke_index": 1},
+                    "after": {"component_glyph": "也", "stroke_index": 1},
+                    "source_refs": ["https://example.org/whole-character-order"],
+                }]},
+            ),
+            allow_proposed=True,
+            knowledge_root=EMPTY_KNOWLEDGE,
+        )
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        self.assertEqual(character["stroke_plan"]["authoring"]["origin"], "source_derived")
+        self.assertEqual(len(character["stroke_plan"]["strokes"]), 2)
+        self.assertEqual(
+            [item["information"]["attributes"]["component_sequence_source"]["component_glyph"]
+             for item in character["stroke_plan"]["strokes"]],
+            ["土", "也"],
+        )
+        self.assertEqual(coverage["component_stroke_sequence_inference"]["inferred"], 1)
+        Draft202012Validator(self.schema).validate(score)
+
     def test_glyph_template_node_ids_are_namespaced_per_occurrence(self):
         score, report = compose_score(
             AuthoringRequest(
