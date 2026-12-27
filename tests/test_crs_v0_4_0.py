@@ -42,8 +42,9 @@ class CRS040ContractTests(unittest.TestCase):
         geometry = [s["geometry"] for s in all_strokes if "geometry" in s]
         self.assertEqual(len(geometry), 42)
         self.assertTrue(all(set(g["grid_systems"]) == {"JIUGONGGE", "MIZIGE"} for g in geometry))
+        self.assertTrue(all(g["source_blob_sha"] for g in geometry))
         self.assertTrue(all(set(("start", "middle", "end")).issubset(g) for g in geometry))
-        self.assertEqual(sum(c["components"][0]["structure_status"] == "WHOLE_GLYPH_FALLBACK" for c in chars), 20)
+        self.assertEqual(sum(c["components"][0]["structure_status"] == "SOURCE_DECOMPOSITION_CANDIDATE" for c in chars), 20)
         self.assertEqual(len(self.plan["constraints"]), 19)
         self.assertEqual(len(self.plan["relations"]), 19)
         taxonomies = {x["identity"]: x["revision"] for x in self.plan["provenance"]["identities"] if x["kind"] == "TAXONOMY"}
