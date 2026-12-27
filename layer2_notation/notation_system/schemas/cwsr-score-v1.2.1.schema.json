@@ -2033,7 +2033,7 @@
             "independent",
             "compound"
           ],
-          "description": "Reviewed classification of the exact glyph as an independent or compound character."
+          "description": "Binary structural class of the exact modern glyph form; epistemic confidence and review status are recorded separately."
         }
       }
     }
