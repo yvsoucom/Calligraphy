@@ -6840,3 +6840,35 @@ Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-compone
 - No authoritative Li Bai v1.2.1 source score or candidate, Layer 3, geometry, stroke ownership, stroke partition, or CRS acceptance gate was changed. No font/TTF files were downloaded.
 - GitHub Actions run 52162722413 passed on the implementation commit: the CWSR v1.2.1 schema/semantic conformance stage and the complete repository unittest suite both succeeded. https://github.com/yvsoucom/Calligraphy/actions/runs/52162722413
 - Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-cns11643-provider-composer-integration.md`.
+
+
+## 2026-12-28 — Component-derived whole-character stroke-sequence inference
+
+**User approval:** The user approved implementing the composer enhancement, adding MIT license headers to new files, submitting to `research/three-layer-agi` only, and saving this discussion.
+
+### Decision
+
+When a whole-character stroke sequence is not explicitly available, the composer may reconstruct it from verified component-local stroke sequences only when the component tree and ordering evidence support a unique result.
+
+- The exact character component tree must be verified for the selected script/glyph scope. Candidate IDS decompositions are not sufficient.
+- Each leaf component must have a complete, ordered local stroke sequence with canonical WORK stroke concepts and explicit RHYTHM and PERFORMANCE objects.
+- Component-local order is preserved as a chain.
+- Cross-component precedence is accepted only as explicit constraints carrying source references. Relative position (left/right, above/below, enclosure, etc.) is structural information and is not by itself proof of a complete temporal order.
+- A directed precedence graph is constructed and topologically sorted. A unique ordering yields a whole-character sequence; multiple valid orders remain ambiguous; missing evidence, invalid endpoints, and cycles remain unresolved.
+- Inferred sequence items retain component glyph and component-local sequence index in their information attributes, with provenance identifying the inference method. The output is not a claim about calligrapher-specific brush trajectories.
+- No candidate tree, unreviewed component sequence, or unsupported spatial heuristic is promoted.
+
+### Implementation
+
+- Added `layer1_intelligence/notation_authoring/component_stroke_sequence_inference.py` with an MIT license header. It validates verified component leaves, local sequence completeness, sourced cross-component constraints, and unique topological ordering.
+- Extended `AuthoringRequest` in `general_cwsr_composer.py` with `component_stroke_sequences` and `component_order_constraints`.
+- Integrated the inference stage after component-tree enrichment. It fills only characters without an existing stroke plan; explicit and reviewed plans retain precedence.
+- Added `tests/test_component_stroke_sequence_inference.py` with unique-order, ambiguity, unsourced-constraint, and cycle cases. The new test file carries the MIT license header.
+- The composer records inference coverage in its report. No schema version change was intended.
+
+### Validation and boundaries
+
+- The graph algorithm and tests were added, but Python tests have not yet been executed in this session. CI validation is required before treating the implementation as verified.
+- The inference API deliberately requires caller-supplied component-local sequences and sourced cross-component constraints. It does not silently infer stroke order from IDS topology.
+- No Li Bai source score or candidate, Layer-2 schema/taxonomies, geometry, renderer, Layer 3, or CRS acceptance policy was changed.
+- `master` remains untouched. Changes were committed directly to `research/three-layer-agi`; no merge into `master` is authorized by this approval.
