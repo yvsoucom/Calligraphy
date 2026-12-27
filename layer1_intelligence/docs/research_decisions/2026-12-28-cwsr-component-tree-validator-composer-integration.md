@@ -59,4 +59,4 @@ The composer does not infer a tree from the legacy pictorial decomposition candi
 
 ## Validation status
 
-The implementation and regression tests have been committed to the research branch. Runtime execution of the new and existing test suites must be confirmed in a checked-out repository environment before treating the integration as fully tested. No end-to-end test pass is claimed in this report.
+The implementation and regression tests have been committed to the research branch. A shallow repository clone was attempted from the available container, but outbound DNS resolution for github.com failed (Could not resolve host). Therefore the new and existing Python tests could not be executed in this session. GitHub re-fetch and structural checks confirmed the committed files are present, but this is not a substitute for runtime test execution. No end-to-end test pass is claimed.
