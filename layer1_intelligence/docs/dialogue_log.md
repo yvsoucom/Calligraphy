@@ -7766,3 +7766,12 @@ The user approved a local SQLite database in Layer 1 for persistent calligraphy 
 - The initial checked-in database is an initialized schema baseline. No local-only records were available to import at the time of this correction; existing/new knowledge records must be added through the Layer-1 APIs and committed as database updates.
 - The existing evidence and review gates remain unchanged: search results remain unreviewed leads; claims and decompositions require supporting evidence and explicit review; no automatic promotion to Layer 2.
 - This correction applies only to `research/three-layer-agi`; leave `master` untouched.
+
+
+## 2026-12-28 — Add the initialized SQLite database to GitHub
+
+- User approved proceeding with the next step: commit the actual Layer-1 SQLite database file and keep subsequent knowledge updates synchronized through Git commits.
+- The initialized database was validated before publication: SQLite integrity check returned `ok`; schema migration version 1 is present; all 14 expected knowledge-store tables are present; the database currently contains no knowledge records.
+- Add the database at `data/layer1_intelligence/knowledge.sqlite3` on `research/three-layer-agi`. This is the shared baseline database, not a populated corpus; no records are being invented or imported from transient CI runs.
+- Keep SQLite `-wal` and `-shm` sidecar files out of Git. Close/checkpoint the database before each database-file commit. Subsequent approved Layer-1 edits should be committed as updates to this tracked database so collaborators share the same project state.
+- The evidence, provenance and human-review gates remain in force; database synchronization does not authorize automatic verification or Layer-2 promotion. Leave `master` untouched.
