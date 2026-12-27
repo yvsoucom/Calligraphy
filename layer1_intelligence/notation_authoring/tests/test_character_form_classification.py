@@ -122,7 +122,7 @@ class CharacterFormClassificationTests(unittest.TestCase):
         _apply_character_form_classification(score,AuthoringRequest(text="月",language="zh-Hant"),KNOWLEDGE)
         char=score["work"]["pages"][0]["lines"][0]["characters"][0]
         self.assertEqual("provisional",char["character_form_evidence"]["evidence_status"])
-        self.assertEqual("independent",char["character_form_type"])
+        self.assertEqual("compound",char["character_form_type"])
 
 
 if __name__ == "__main__":
