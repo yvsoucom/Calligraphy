@@ -4667,3 +4667,19 @@ Conditional scope:
 ### Change-control status
 
 This is a read-only audit and proposal. No source code, schema, fixture, Layer-2 score, Composer profile, generated artifact or test file was changed. No implementation commit was made. The audited branch head remains `3af2cd490f28e5a87d0ca8d15922bc9e00d2fe08`; `master` remains untouched and no merge is performed. Implementation should begin only after review/approval of the file-level plan and schema contract above.
+
+
+## 2026-12-27 — GitHub-hosted implementation environment
+
+The user asked whether the approved CRS hierarchical layout implementation can be carried out in the GitHub environment and requested that this discussion be saved.
+
+Decision:
+- Yes. The implementation can be carried out through the GitHub repository interface: inspect files on the approved branch, make coordinated commits to `research/three-layer-agi`, and use GitHub Actions' Ubuntu runner to execute Python, schema validation, unit/regression tests, and simulator rendering.
+- A local checkout in this chat runtime is not strictly required. The earlier limitation was specifically the absence of a local runnable checkout; it does not mean GitHub-hosted execution is unavailable.
+- The existing `.github/workflows/crs-compile.yml` runs on pushes to `research/three-layer-agi` when CRS workflow/compiler/realization/schema/validation/test paths change. It installs Python 3.10, `jsonschema`, and `cairosvg`, runs CRS compiler and simulator tests, regenerates the CRS fixture from the authoritative CWSR source, and renders SVG/PNG/report artifacts.
+- Before relying on this workflow for the layout refactor, inspect its side effects carefully: it rewrites and may commit the generated CRS fixture and artifacts. The implementation must verify that the authoritative Layer-2 score remains unchanged and that generated fixture differences are intentional. If needed, adjust the workflow on the research branch to separate validation from artifact write-back and avoid unexpected fixture churn.
+- All implementation remains confined to `research/three-layer-agi`; `master` remains untouched and no merge is authorized.
+- Preserve the approved design: A4 is a Layer-3 output default only; optional Jiugongge 3×3/9×9 guides are advisory; source stroke trajectories are not fabricated or modified; overflow is reported; Li Bai coverage remains 153 realization stroke entries, 42 source-geometry strokes simulated, and 111 unresolved.
+- The prior approval record remains at `layer1_intelligence/docs/crs_hierarchical_layout_implementation_approval_2026-12-27.md`.
+
+Status: GitHub-hosted execution is feasible. Implementation should proceed as small, reviewable commits with GitHub Actions validation after each coherent stage. No implementation code was changed in this discussion-saving step.
