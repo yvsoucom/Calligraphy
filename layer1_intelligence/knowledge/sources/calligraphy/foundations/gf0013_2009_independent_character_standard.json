@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "knowledge.standard.gf0013_2009.modern_common_independent_characters",
+  "copyright": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.",
+  "knowledge_type": "language_standard",
+  "authority": {
+    "standard_number": "GF 0013—2009",
+    "title_zh": "现代常用独体字规范",
+    "title_en": "Specification of the Undecomposable Characters Commonly Used in the Modern Chinese",
+    "issuing_bodies": [
+      "中华人民共和国教育部",
+      "国家语言文字工作委员会"
+    ],
+    "release_date": "2009-03-24",
+    "trial_date": "2009-07-01",
+    "standard_status_note": "The issuing authority describes this as a recommended language-and-writing standard; Calligraphy adopts it as its primary project authority for modern common independent-character classification.",
+    "official_document_url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+    "official_announcement_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/tnull_45766.html"
+  },
+  "scope": "Modern Chinese common independent characters and their structural classification; the standard supplies a list of 256 modern common independent characters.",
+  "definition": {
+    "term_zh": "独体字",
+    "term_en": "undecomposable Chinese character",
+    "text_zh": "由笔画组成、不能或不宜再行拆分、可以构成合体字的汉字。",
+    "source_section": "3.5",
+    "source_page": 1
+  },
+  "determination_principles": [
+    {
+      "section": "4.1",
+      "principle": "尊重字理、从形出发、立足现代、面向应用"
+    },
+    {
+      "section": "4.2.1",
+      "rule": "字形结构符合字理和独体字定义的汉字。"
+    },
+    {
+      "section": "4.2.2",
+      "rule": "符合独体字定义的草书楷化的简化字。"
+    },
+    {
+      "section": "4.2.3",
+      "rule": "交重结构，不能拆分的汉字。"
+    }
+  ],
+  "official_list": {
+    "section": "6",
+    "listed_character_count": 256,
+    "entries_included_in_this_record": [
+      "月",
+      "上",
+      "头",
+      "乡"
+    ],
+    "entry_status": "verified_members_of_official_list",
+    "completeness": "selected_verified_entries_only",
+    "note": "This knowledge record captures the standard metadata, definition, determination principles, and the four characters explicitly checked in the official list. It does not reproduce the complete 256-character table. Absence from this selected subset or from the full list must not be treated as proof that a character is compound."
+  },
+  "project_policy": {
+    "primary_authority_for": "modern_script_form_structural_classification",
+    "binary_structural_classes": {
+      "independent": "独体字",
+      "compound": "合体字"
+    },
+    "no_undetermined_structural_class": true,
+    "epistemic_status_separate": true,
+    "rule": "Use exact-script-form membership in the GF 0013—2009 list as primary positive evidence for independent classification. For characters not listed, continue evidence-based structural analysis; do not infer compound status merely from absence. A provisional classification must remain explicitly provisional and must not be represented as verified.",
+    "precedence": "GF 0013—2009 governs modern common independent-character classification ahead of unreviewed pictorial/IDS decomposition candidates. Exact reviewed evidence for the target script form must be retained with provenance.",
+    "script_form_scope": "Classification applies to the exact modern glyph form and script/language variant being authored. Do not transfer a classification automatically between simplified, traditional, historical, or calligraphic variant forms.",
+    "historical_etymology": "Store historical construction/etymology (e.g. 象形、指事、会意、形声) as a separate knowledge dimension. Historical construction must not determine or overwrite modern structural_class.",
+    "component_policy": "For 合体字, record evidence-supported components, their positions and recursive relationships. For 独体字, any further decomposition is into strokes only, consistent with GF 0017—2013 clause 5.1.7; do not create semantic/pictorial component trees merely because an external dataset offers an IDS split."
+  },
+  "evidence": {
+    "primary_source": "Official Ministry of Education PDF",
+    "verified_sections": [
+      "3.5",
+      "4.1",
+      "4.2",
+      "5.1",
+      "6"
+    ],
+    "verified_pages": [
+      1,
+      2,
+      3
+    ],
+    "verification_note": "The official PDF was inspected. It explicitly lists 月, 上, 头 and 乡 as independent characters.",
+    "supporting_standard": {
+      "standard_number": "GF 0017—2013",
+      "relevant_clause": "5.1.7",
+      "note": "States that independent characters follow GF 0013—2009 and, if decomposition is required, may only be decomposed into strokes.",
+      "official_document_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/03/02/20150302164910787.pdf"
+    }
+  },
+  "limitations": [
+    "This is a knowledge/source record, not a machine-complete transcription of all 256 entries.",
+    "A character absent from the 256-entry common-character list is not automatically a compound character.",
+    "The standard classifies modern common glyph forms; it does not replace historical etymological research.",
+    "Do not infer calligraphic stroke geometry, brush movement, pressure, or execution from this structural classification."
+  ],
+  "$comment": "Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the LICENSE file in the project root for details."
+}
