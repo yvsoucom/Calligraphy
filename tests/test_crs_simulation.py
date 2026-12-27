@@ -68,7 +68,13 @@ class CRSCalligraphySimulationTests(unittest.TestCase):
   from layer3_implementation.crs.realization.layout import calculate_layout
   config={"format":"custom","width":300,"height":200,"units":"mm","orientation":"landscape"}
   tree=realize_work(self.crs["realization_hierarchy"],RunContext.build(self.crs),output_page=config)
-  tree["context"]["layout"]={"writing_mode":"horizontal","line_order":"bottom-to-top","character_direction":"right-to-left"}
+  override={"writing_mode":"horizontal","line_order":"bottom-to-top","character_direction":"right-to-left"}
+  for page in tree["pages"]:
+   page["context"]["layout"]=override
+   for line in page["lines"]:
+    line["context"]["layout"]=override
+    for char in line["characters"]:
+     char["context"]["layout"]=override
   tree=calculate_layout(tree,config)
   self.assertEqual(tree["pages"][0]["layout_frame"]["writing_mode"],"horizontal")
   self.assertGreater(tree["pages"][0]["lines"][0]["layout_frame"]["center"][1],
