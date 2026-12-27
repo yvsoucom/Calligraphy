@@ -45226,6 +45226,7 @@
     }
   ],
   "web_discovery_policy": "Requests are generated only for task/domain gaps not covered by reviewed Layer-1 knowledge. An external search provider must collect candidates; candidates require claim-level review before use or corpus promotion.",
+  "$comment": "Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the LICENSE file in the project root for details.",
   "request_normalization": {
     "script_profile": "explicit",
     "scenario": "explicit",
