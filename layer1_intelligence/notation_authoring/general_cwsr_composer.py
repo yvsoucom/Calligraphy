@@ -605,6 +605,7 @@ def apply_human_stroke_plan(
 
 def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_proposed: bool = True) -> Path:
     """Persist a Layer-2 score only after schema and semantic validation."""
+    _annotate_stroke_component_membership(score)
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     schema_errors = list(Draft202012Validator(schema).iter_errors(score))
     if schema_errors:
@@ -1179,7 +1180,6 @@ def compose_score(
         score, effective_knowledge_root
     )
     compound_structure_coverage = _annotate_compound_stroke_structures(score)
-    component_membership_coverage = _annotate_stroke_component_membership(score)
     _apply_spatial_annotations(score, request)
     if request.rhythm is None:
         _materialize_default_rhythm_events(score)
@@ -1189,6 +1189,9 @@ def compose_score(
         else request.external_character_evidence,
         script_profile=request.script_profile,
     )
+    # External evidence may add or replace stroke plans; annotate membership
+    # only after all plan-authoring stages have completed.
+    component_membership_coverage = _annotate_stroke_component_membership(score)
     coverage = retrieve_knowledge(request, knowledge_root)
     coverage["character_component_structure"] = component_structure_coverage
     coverage["compound_stroke_structure"] = compound_structure_coverage
