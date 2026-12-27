@@ -5753,3 +5753,45 @@ Added §9.5, “Phase 2 implementation proposal — for separate authorization�
 - Implementation requires separate explicit approval of §9.5, including its path list and exclusions.
 
 **Next decision requested:** approve or amend the Phase 2 implementation proposal in §9.5. Do not start implementation until that decision is explicit.
+
+
+## 2026-12-27 — Phase 2 approval and Phase A baseline audit
+
+**User decision:** The user explicitly approved the Phase 2 implementation proposal in §9.5 and instructed continuation and preservation of this discussion. Work is authorized to proceed under the proposal's phased change-control. This entry records Phase A only; it does not authorize skipping the baseline gate or expanding scope.
+
+### Phase A baseline lock
+
+- **Branch:** `research/three-layer-agi`
+- **Baseline HEAD:** `2a5a62be13b7bcc1e2f3a105f7fcf868fca55b4a`
+- **CI run:** GitHub Actions run `52094721574`, workflow “Calligraphy test suite”, run 2086, event `push`, head SHA exactly matching the baseline HEAD.
+- **CI result:** completed successfully. The `unit-tests` job and all listed steps completed successfully, including:
+  1. CWSR v1.2.1 schema and semantic conformance tests:
+     - `PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v`
+     - `PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v`
+  2. Complete repository test suite:
+     - `python -m unittest discover -s tests -v`
+- **CI environment:** `ubuntu-latest`, Python `3.10`; workflow installs `reportlab` and `jsonschema`, plus PDF rendering fonts. The run's job steps show success; the connector did not expose the raw per-test stdout, so no test count or individual assertion transcript is claimed.
+- **Execution boundary:** This baseline was verified from the successful GitHub Actions run attached to the exact branch HEAD. No separate local test execution was performed in this session.
+
+### Read-only CRS baseline findings
+
+- CRS Core schema remains version `0.3.0` at `layer3_implementation/crs/schemas/crs-core.schema.json` (blob SHA `4b798eb1dce353f788cb326a41f3c0328886f9fb`).
+- The CWSR v1.2.1 compiler reports compiler version `0.3.0` and mapping ruleset `cwsr-v1.2.1-hierarchical-spatial-realization-mapping-v3` (blob SHA `9ca90379979a56a2bd503d32ec6cac517ce71a5c`).
+- The authoritative checked-in CRS fixture is `layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json`, declares CRS schema `0.3.0`, and has Git blob SHA `32429dd3fa181e484f4e61ad147fdc85c6b185d7`. Its embedded source-score digest is `ad085185b287b5b2e53052027780e0aff9076af900745a60890688ebc1fc8e37`.
+- The checked-in simulation report records a **partial** baseline: 20 characters, 153 source strokes, 42 simulated strokes, 111 unresolved strokes, and 3 characters with source geometry. It identifies the current geometry policy as explicit WORK taxonomy dispatch using source `median_points` only, with no synthesized geometry. The report's epistemic limits explicitly distinguish dataset-derived guides and implementation-selected brush parameters from historical evidence.
+- Existing simulation regression tests assert this same partial-coverage summary and check that source-geometry-derived output is marked as such.
+- The current `layer3_implementation/crs/resolvers/layout.py` uses a broad origin-precedence merge (`explicit`, `inherited`, `composer_default`, `layer3_resolved`, `unspecified`). Existing layout tests explicitly assert parent inheritance and origin-precedence behavior. This is a known intentional compatibility point: accepted contract §9.4 requires concept-specific, opt-in inheritance and no default inheritance. Phase D must replace this behavior only with policy and regression tests in place.
+- Current component resolution is conservative: only sourced, explicit, `verified_exact_glyph` decompositions are accepted; otherwise it remains unresolved or uses the existing whole-character fallback status. WHOLE_CHARACTER sufficiency still needs to be made explicit in the planner contract and tests.
+- Current realization modules directly construct work/page/line/character/stroke output and the simulator consumes the existing realization hierarchy; no validated CRP planning object is currently an input boundary.
+
+### Phase A disposition and implications for later phases
+
+1. The exact-HEAD CI baseline is green. The baseline test commands and environment are recorded above; raw per-test stdout/count was not available through the inspected workflow-run metadata.
+2. No pre-existing CI failure was identified in this baseline. This is not a claim that every CRS edge case is already covered.
+3. A material behavior conflict is confirmed between the accepted design and current implementation: the checked-in Li Bai simulation currently uses source `median_points` for a subset of strokes, while §9.5 requires the normal target-realization path not to consume copied/source geometry as target glyph geometry. The future implementation must treat the current 42-stroke result as a protected comparison baseline, then intentionally change or isolate this behavior with explicit provenance, tests and a separately reviewed candidate. Do not silently preserve it as target geometry or silently delete it without a documented replacement.
+4. The existing v0.3.0 schema/fixture must remain readable during introduction of the proposed v0.4.0 contract. No migration or fixture rewrite is part of this baseline phase.
+5. No code, schema, fixture, source score, test, generated artifact, or simulator output was modified or regenerated. The authoritative Li Bai score and CRS fixture remain unchanged. `master` remains untouched.
+
+### Next authorized step
+
+Phase A baseline lock is complete based on the successful exact-HEAD CI run and read-only source/fixture inspection. Proceed to the next approved implementation phase only within §9.5's file list and exclusions. If detailed implementation reveals a need for additional paths, a schema migration, changes to protected fixtures, or any expansion beyond §9.5, stop and request approval before making that change.
