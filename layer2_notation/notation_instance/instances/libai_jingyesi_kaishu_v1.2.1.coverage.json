@@ -886,9 +886,10 @@
     "multi_source_ids": {
       "enabled": true,
       "examined_occurrences": 20,
-      "matched_occurrences": 12,
+      "matched_occurrences": 20,
       "trees_attached": 12,
-      "atomic_or_unexpanded": 0,
+      "preexisting_trees_not_overwritten": 7,
+      "atomic_or_unexpanded": 1,
       "unmatched_occurrences": 0,
       "conflict_occurrences": [
         {
@@ -929,6 +930,44 @@
           "resolution": "highest_rated_applicable_parseable_source_selected; all source assertions retained"
         },
         {
+          "character_id": "line-1-char-4",
+          "glyph": "月",
+          "selected_source": "babelstone_ids",
+          "selected_rating": 4.6,
+          "alternatives": [
+            {
+              "source_id": "cjkvi_ids",
+              "rating": 4.4,
+              "ids": "月",
+              "evidence_status": "atomic_or_unexpanded",
+              "regions": []
+            },
+            {
+              "source_id": "babelstone_ids",
+              "rating": 4.6,
+              "ids": "⿵⺆二",
+              "evidence_status": "parsed_decomposition",
+              "regions": [
+                "G",
+                "H",
+                "T",
+                "J",
+                "K",
+                "P",
+                "V"
+              ]
+            },
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿵⺆.二.(.);⿵⺆z二.(z)",
+              "evidence_status": "unparsed_source_expression",
+              "regions": []
+            }
+          ],
+          "resolution": "highest_rated_applicable_parseable_source_selected; all source assertions retained"
+        },
+        {
           "character_id": "line-3-char-1",
           "glyph": "举",
           "selected_source": "babelstone_ids",
@@ -959,6 +998,150 @@
             }
           ],
           "resolution": "highest_rated_applicable_parseable_source_selected; all source assertions retained"
+        },
+        {
+          "character_id": "line-3-char-2",
+          "glyph": "头",
+          "selected_source": "babelstone_ids",
+          "selected_rating": 4.6,
+          "alternatives": [
+            {
+              "source_id": "cjkvi_ids",
+              "rating": 4.4,
+              "ids": "头",
+              "evidence_status": "atomic_or_unexpanded",
+              "regions": []
+            },
+            {
+              "source_id": "babelstone_ids",
+              "rating": 4.6,
+              "ids": "⿻⺀大",
+              "evidence_status": "parsed_decomposition",
+              "regions": [
+                "G",
+                "H",
+                "T"
+              ]
+            },
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿽大d⺀",
+              "evidence_status": "unparsed_source_expression",
+              "regions": []
+            }
+          ],
+          "resolution": "highest_rated_applicable_parseable_source_selected; all source assertions retained"
+        },
+        {
+          "character_id": "line-3-char-5",
+          "glyph": "月",
+          "selected_source": "babelstone_ids",
+          "selected_rating": 4.6,
+          "alternatives": [
+            {
+              "source_id": "cjkvi_ids",
+              "rating": 4.4,
+              "ids": "月",
+              "evidence_status": "atomic_or_unexpanded",
+              "regions": []
+            },
+            {
+              "source_id": "babelstone_ids",
+              "rating": 4.6,
+              "ids": "⿵⺆二",
+              "evidence_status": "parsed_decomposition",
+              "regions": [
+                "G",
+                "H",
+                "T",
+                "J",
+                "K",
+                "P",
+                "V"
+              ]
+            },
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿵⺆.二.(.);⿵⺆z二.(z)",
+              "evidence_status": "unparsed_source_expression",
+              "regions": []
+            }
+          ],
+          "resolution": "highest_rated_applicable_parseable_source_selected; all source assertions retained"
+        },
+        {
+          "character_id": "line-4-char-2",
+          "glyph": "头",
+          "selected_source": "babelstone_ids",
+          "selected_rating": 4.6,
+          "alternatives": [
+            {
+              "source_id": "cjkvi_ids",
+              "rating": 4.4,
+              "ids": "头",
+              "evidence_status": "atomic_or_unexpanded",
+              "regions": []
+            },
+            {
+              "source_id": "babelstone_ids",
+              "rating": 4.6,
+              "ids": "⿻⺀大",
+              "evidence_status": "parsed_decomposition",
+              "regions": [
+                "G",
+                "H",
+                "T"
+              ]
+            },
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿽大d⺀",
+              "evidence_status": "unparsed_source_expression",
+              "regions": []
+            }
+          ],
+          "resolution": "highest_rated_applicable_parseable_source_selected; all source assertions retained"
+        },
+        {
+          "character_id": "line-4-char-5",
+          "glyph": "乡",
+          "selected_source": null,
+          "selected_rating": null,
+          "alternatives": [
+            {
+              "source_id": "cjkvi_ids",
+              "rating": 4.4,
+              "ids": "乡",
+              "evidence_status": "atomic_or_unexpanded",
+              "regions": []
+            },
+            {
+              "source_id": "babelstone_ids",
+              "rating": 4.6,
+              "ids": "乡",
+              "evidence_status": "atomic_or_unexpanded",
+              "regions": [
+                "G",
+                "H",
+                "T",
+                "J",
+                "K",
+                "P",
+                "V"
+              ]
+            },
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿸𠃋.𠂈J(.);⿸𠃋d𠂈J(d)",
+              "evidence_status": "unparsed_source_expression",
+              "regions": []
+            }
+          ],
+          "resolution": "conflict_retained; no parseable highest-trust tree available; no tree emitted"
         }
       ],
       "unparsed_source_occurrences": [
@@ -982,6 +1165,30 @@
               "source_id": "yi_bai_ids",
               "rating": 4,
               "ids": "⿱䒑.刖s(.);⿱䒑.刖.(T);⿱䒑.⿰⿵冂.⺀刂(dd)"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-1-char-3",
+          "glyph": "明",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿰日月."
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-1-char-4",
+          "glyph": "月",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿵⺆.二.(.);⿵⺆z二.(z)"
             }
           ],
           "status": "preserved_raw; not interpreted as a confirmed conflict"
@@ -1035,6 +1242,18 @@
           "status": "preserved_raw; not interpreted as a confirmed conflict"
         },
         {
+          "character_id": "line-2-char-4",
+          "glyph": "上",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿱⺊一.(.);⿱⺊一t(t)"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
           "character_id": "line-2-char-5",
           "glyph": "霜",
           "sources": [
@@ -1059,6 +1278,18 @@
           "status": "preserved_raw; not interpreted as a confirmed conflict"
         },
         {
+          "character_id": "line-3-char-2",
+          "glyph": "头",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿽大d⺀"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
           "character_id": "line-3-char-3",
           "glyph": "望",
           "sources": [
@@ -1071,6 +1302,30 @@
           "status": "preserved_raw; not interpreted as a confirmed conflict"
         },
         {
+          "character_id": "line-3-char-4",
+          "glyph": "明",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿰日月."
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-3-char-5",
+          "glyph": "月",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿵⺆.二.(.);⿵⺆z二.(z)"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
           "character_id": "line-4-char-1",
           "glyph": "低",
           "sources": [
@@ -1078,6 +1333,18 @@
               "source_id": "yi_bai_ids",
               "rating": 4,
               "ids": "⿰亻氐.(.);⿰亻氐H(H)"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-4-char-2",
+          "glyph": "头",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿽大d⺀"
             }
           ],
           "status": "preserved_raw; not interpreted as a confirmed conflict"
@@ -1102,6 +1369,18 @@
               "source_id": "yi_bai_ids",
               "rating": 4,
               "ids": "⿰古攵."
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-4-char-5",
+          "glyph": "乡",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿸𠃋.𠂈J(.);⿸𠃋d𠂈J(d)"
             }
           ],
           "status": "preserved_raw; not interpreted as a confirmed conflict"
