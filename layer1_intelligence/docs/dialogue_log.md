@@ -6544,3 +6544,35 @@ Only `research/three-layer-agi` is in scope. The master branch, authoritative Li
 - Candidate membership counts: 0 assigned, 153 unresolved. All unresolved records retain `review_required=true`; this is deliberate and validated, not a generation failure.
 - Coverage reports 20 candidate decomposition occurrences, 17 unique candidate glyphs, and no compound-stroke records in this poem's current primary-feature stroke plans.
 - The generated file remains a Layer-2 CWSR candidate only. No CRS score instance or simulator realization was generated. The CRS readiness gate continues to block realization until component membership, compound classifications and target calligraphic geometry are independently reviewed and resolved.
+
+
+## 2026-12-28 — Li Bai Kaishu component-tree audit and assignment readiness
+
+The user approved a full review of the 17 distinct 《静夜思》 Kaishu glyphs, component hierarchy, stroke ownership, separate component-local sequence indices, evidence/review status, candidate regeneration, semantic validation, CRS gate reassessment, and saving this discussion.
+
+### Audit completed
+
+- Added the detailed review record: `layer1_intelligence/docs/research_decisions/2026-12-28-li-bai-kaishu-component-tree-audit.md`.
+- Reviewed all 17 distinct glyphs against GF 0013—2009, GF 0014—2009, GF 0017—2013, GF 0023—2020, the existing Layer-1 decomposition dataset, and available pedagogical corroboration.
+- Corrected four pictorial over-decompositions: 月、上、头、乡 are explicitly independent characters under GF 0013—2009 and must not be split into pictorial subparts.
+- Confirmed 明 = 日 + 月 from GF 0014—2009. Its GF 0023—2020 whole-character sequence exactly matches the component sequences 日 (2-5-1-1) followed by 月 (3-5-1-1).
+- 床 = 广 + 木 has explicit pedagogical support and its GF 0023 sequence 4-1-3-1-2-3-4 matches 广 (4-1-3) followed by 木 (1-2-3-4); retain its pedagogical evidence class.
+- Identified partial nested support for 霜 containing 相 and 相 = 木 + 目. Do not yet promote the full 霜 tree or assign its strokes.
+- Other glyphs remain candidate/unresolved where exact-glyph, script-applicable evidence is absent or conflicting.
+
+### Stroke membership and composer integration status
+
+- The audit identifies assignment-ready mappings for the verified independent-character roots and for 明; 床 has a source-supported pedagogical candidate partition.
+- These mappings have **not** been applied to the generated CWSR score. The current generic composer only attaches the pictorial decomposition dataset as candidate structures; its membership annotator deliberately refuses to infer ownership from those candidates.
+- A reviewed exact-character component evidence corpus and generic composer integration are required before score regeneration. Direct editing of generated JSON would bypass the generic authoring workflow and was not performed.
+- The existing geometry-free candidate therefore remains at 0 assigned / 153 unresolved. The authoritative Li Bai source score remains unchanged.
+
+### Validation and CRS gate
+
+- No new candidate regeneration or new CI run is claimed for this audit. The earlier successful runs validate the previous composer/schema/test state only.
+- CRS score-instance generation remains blocked: all 153 memberships remain unresolved in the current candidate; 疑、霜、望 also lack active official GF 0023 sequence transcriptions; reviewed compound classifications and target calligraphic realization geometry are incomplete.
+- Keep the fail-closed CRS gate active. Do not change Layer 3 to infer component structure.
+
+### Preservation
+
+Only `research/three-layer-agi` is in scope. `master`, the authoritative Li Bai CWSR v1.2.1 source score, and Layer 3 simulator/renderer remain untouched. Uncertain component structures and stroke assignments remain unresolved.
