@@ -10,7 +10,6 @@ as unreviewed candidates. No search result is promoted to a verified claim.
 from __future__ import annotations
 
 import json
-import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -74,8 +73,9 @@ def _gf0013_positive_set(knowledge_root: Path) -> set[str]:
     official = data.get("official_list", {})
     characters = official.get("characters")
     if (official.get("listed_character_count") != 256 or not isinstance(characters, list)
-            or len(characters) != 256 or len(set(characters)) != 256
-            or any(not isinstance(glyph, str) or len(glyph) != 1 for glyph in characters)):
+            or len(characters) != 256
+            or any(not isinstance(glyph, str) or len(glyph) != 1 for glyph in characters)
+            or len(set(characters)) != 256):
         raise ValueError("GF 0013—2009 positive list is malformed; expected 256 unique single glyphs")
     return set(characters)
 
@@ -164,6 +164,12 @@ def build_character_form_search_requests(
         },
         "unique_glyph_count": len(glyphs),
         "search_request_count": len(requests),
+        "variant_mapping_policy": (
+            "No counterpart glyph is guessed or converted. The same exact input scalar is "
+            "searched in both language/jurisdiction contexts; any mapped counterpart must be "
+            "supported by a registered Unicode/official variant record and then searched as "
+            "a separate exact-glyph target."
+        ),
         "query_contexts": contexts,
     }
 
