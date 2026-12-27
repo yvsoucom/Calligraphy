@@ -1389,7 +1389,7 @@ def compose_score(
     if schema_errors:
         details = [f"{list(error.absolute_path)}: {error.message}" for error in schema_errors]
         raise ValueError("Composed score failed CWSR JSON Schema validation:\n- " + "\n- ".join(details))
-    errors = validate_score(score, allow_proposed=allow_proposed)
+    errors = validate_score(score, allow_proposed=allow_proposed, require_component_membership=True)
     if errors:
         raise ValueError("Composed score failed CWSR semantic validation:\n- " + "\n- ".join(errors))
     return score, coverage
