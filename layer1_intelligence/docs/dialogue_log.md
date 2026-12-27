@@ -6754,3 +6754,13 @@ Continued the user's requested visual-decomposition and stroke-evidence research
 Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-component-order-and-compound-stroke-web-research.md`.
 
 - Exact CNS11643 sequence strings were also saved: 霜 `一丶乚丨丶丶丿丶一丨丿丶丨乚一一一` (17); 疑 `一乚丿一一丿丶乚丶乚丨一丿丶` (14); 望 `丶一㇕丿㇕丶丶丿一丨一` (11). These remain source-profile sequences, not component-local stroke ownership.
+
+
+## 2026-12-28 — 地 decomposition and relative component positions
+
+- Official CNS11643 record for 地 (U+5730; CNS 1-4762) gives IDS `⿰土也`, components 土 (left) + 也 (right), six strokes, and sequence `一丨一㇕丨㇕`. This is a CNS-profile tree/topological relation, not a stroke partition or metric geometry.
+- Added Unicode 16.0.0 Chapter 18.2 as a rated official source (5/5 for IDC/IDS syntax and qualitative spatial relations). IDS operators encode left/right, above/below, multi-part, enclosure and overlay relations, not exact widths, offsets, or gaps.
+- Layer-2 recommendation: keep recursive IDS-like topology separate from optional measured layout. Measured layout may use normalized component boxes (x/y/width/height in [0,1], top-left origin), anchors/centers and touch/overlap relations, each tied to a named exact glyph exemplar/script/font and uncertainty. Never infer measurements from IDS alone or stroke ownership from either tree or boxes.
+- No component stroke membership or compound-stroke record promoted; no composer, Li Bai source/candidate, or Layer 3 changed.
+
+Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-component-order-and-compound-stroke-web-research.md`.
