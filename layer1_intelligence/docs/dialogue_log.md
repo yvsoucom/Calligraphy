@@ -7635,3 +7635,11 @@ The user approved implementation of the previously saved character-form research
 - Corrected that final assertion in commit `6fa2cc1810c2d077fd8a9d802c563aadb77f0e46`.
 - The full repository test suite was skipped because the focused Layer-1 test command still had that one failure.
 - A new Actions run is required to validate the corrected assertion and then execute the complete suite. No Li Bai score regeneration or Layer-2 instance modification has been performed.
+
+
+### Full-suite finding after focused tests passed
+- The corrected assertion was committed as `6fa2cc1810c2d077fd8a9d802c563aadb77f0e46`.
+- The resulting Actions run #2408 (`52181662325`) passed the Layer-2 validation suite (17/17) and the focused Layer-1 notation-authoring suite (72/72); it then ran the full suite (264 tests) and found one failure in the new bilingual research test.
+- The failure was a stale expected request count: traditional-scope research correctly creates three contexts (simplified official, traditional official, supplementary IDS/Unicode), not two. Updated the test expectation to three in commit `075c45478fc03fa5f3ac63502733ed19c52a8ba4`.
+- The Actions push also started the existing Li Bai regeneration workflow as a repository automation side effect. Its focused tests passed and score generation/validation completed, but its automated push was rejected because the branch had advanced concurrently. Therefore its generated score and coverage were not committed to the branch; no authoritative Layer-2 score file was changed by that run.
+- The full suite must be rerun after the request-count correction. The Li Bai regeneration workflow's uncommitted runner output is not accepted as a score update.
