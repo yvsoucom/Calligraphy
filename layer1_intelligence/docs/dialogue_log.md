@@ -7857,3 +7857,34 @@ The user approved changing the general composer so it searches the shared Layer-
 - In principle, additional data can be imported into the tracked Layer-1 SQLite database, provided it is mapped to the existing schema and preserves source provenance, evidence locations, attribution/licensing, retrieval metadata, and review status.
 - Proposed safety boundary: stage and validate imported records first; distinguish raw/unreviewed imports from reviewed claims; do not treat test fixtures or unverified search leads as approved knowledge; do not automatically promote imported records into Layer 2 or modify canonical score instances.
 - Before implementing an importer or inserting records, clarify what “tustry data” means and identify the source file/data format. No database rows were inserted and no database binary was changed in this discussion.
+
+
+## 2026-12-28 — Trusted Layer-1 data import path
+
+**Record type:** Trusted-source import implementation and safety boundary  
+**Branch:** `research/three-layer-agi`
+
+### User direction
+The user clarified that the first data-import target is **trusted data** and asked to implement that path.
+
+### Implementation
+- Added additive SQLite schema version 2 tables for source-level trust assessments, import batches and imported-record mappings. Existing source, document, claim and review tables remain intact.
+- Added `layer1_intelligence/knowledge/trusted_data_import.py`, a JSON package importer with preflight validation, source/document/claim/evidence provenance, transactional writes, SHA-256 package identity and idempotent repeat-import handling.
+- A source is admitted as source-assessed trusted only when the package supplies an explicit trust status, assessment basis, assessor, timestamp and declared scope. Source trust is scoped; it is not a blanket assertion that every claim is correct.
+- Every imported claim is created as `unreviewed`, with at least one evidence record and an exact locator. A separate review decision with reviewer and rationale is required for approval.
+- Trustworthiness and copyright/access rights remain separate fields. The importer does not infer a license from source authority.
+- Added focused tests for successful provenance retention, unreviewed claim status, idempotency, rejection of non-trusted source assessments, missing evidence, transaction rollback and batch-ID collisions.
+- Documented the package format and command in the Layer-1 knowledge README.
+
+### Boundaries and current status
+- No real source package or source documents were supplied with this request. Therefore **no factual records have been inserted into the shared SQLite database yet**; the importer and schema migration are implemented, but the tracked database binary has not been migrated by running the importer.
+- No Layer-2 taxonomy, notation instance, score, or generated artifact was modified.
+- `master` was not touched.
+- The focused tests and full repository CI still need to be run in a repository checkout before the implementation is considered validated.
+
+### Files changed
+1. `layer1_intelligence/knowledge/knowledge_store.py`
+2. `layer1_intelligence/knowledge/trusted_data_import.py`
+3. `layer1_intelligence/knowledge/tests/test_trusted_data_import.py`
+4. `layer1_intelligence/knowledge/README.md`
+5. `layer1_intelligence/docs/dialogue_log.md`
