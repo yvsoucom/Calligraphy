@@ -27,7 +27,10 @@
         "rationale": "Official national language standard directly defining independent characters and listing standard examples. High suitability for modern standardized-character decomposition, not historical calligrapher-specific execution.",
         "reviewer": "Layer-1 evidence audit, 2026-12-28",
         "promotion_effect": "none"
-      }
+      },
+      "publication_date": "2009",
+      "accessed_at": "2026-12-28",
+      "canonical_url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf"
     },
     {
       "source_id": "gf0014_2009",
@@ -53,7 +56,10 @@
         "rationale": "Official national standard defining modern character components and decomposition conventions, including 明 = 日 + 月 and 相 = 木 + 目. Does not alone establish calligraphic stroke trajectories.",
         "reviewer": "Layer-1 evidence audit, 2026-12-28",
         "promotion_effect": "none"
-      }
+      },
+      "publication_date": "2009",
+      "accessed_at": "2026-12-28",
+      "canonical_url": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126346675929350.pdf"
     },
     {
       "source_id": "gf0023_2020",
@@ -79,7 +85,10 @@
         "rationale": "Official national standard specifying stroke order for standardized characters. It supports whole-character order; component-local membership is promoted only where the decomposition standard and whole-character sequence together support an unambiguous partition.",
         "reviewer": "Layer-1 evidence audit, 2026-12-28",
         "promotion_effect": "none"
-      }
+      },
+      "publication_date": "2020",
+      "accessed_at": "2026-12-28",
+      "canonical_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
     }
   ],
   "component_records": [
@@ -102,14 +111,18 @@
           "source_refs": [
             "gf0013_2009"
           ],
-          "locator": "独体字规范的独体字字表；月条目"
+          "locator": "独体字规范的独体字字表；月条目",
+          "evidence_text": "月 is an independent character and is not decomposed into pictorial subparts for this notation record.",
+          "evidence_kind": "reviewer_paraphrase"
         },
         {
           "claim": "The component is realized by the whole-character stroke sequence.",
           "source_refs": [
             "gf0023_2020"
           ],
-          "locator": "规范汉字笔顺字表；月条目"
+          "locator": "规范汉字笔顺字表；月条目",
+          "evidence_text": "The component is realized by the whole-character stroke sequence.",
+          "evidence_kind": "reviewer_paraphrase"
         }
       ],
       "components": [
@@ -145,14 +158,18 @@
           "source_refs": [
             "gf0013_2009"
           ],
-          "locator": "独体字规范的独体字字表；上条目"
+          "locator": "独体字规范的独体字字表；上条目",
+          "evidence_text": "上 is an independent character and is not split into pictorial subparts.",
+          "evidence_kind": "reviewer_paraphrase"
         },
         {
           "claim": "The component is realized by the whole-character stroke sequence.",
           "source_refs": [
             "gf0023_2020"
           ],
-          "locator": "规范汉字笔顺字表；上条目"
+          "locator": "规范汉字笔顺字表；上条目",
+          "evidence_text": "The component is realized by the whole-character stroke sequence.",
+          "evidence_kind": "reviewer_paraphrase"
         }
       ],
       "components": [
@@ -187,14 +204,18 @@
           "source_refs": [
             "gf0013_2009"
           ],
-          "locator": "独体字规范的独体字字表；乡条目"
+          "locator": "独体字规范的独体字字表；乡条目",
+          "evidence_text": "乡 is an independent character and is not split into pictorial subparts.",
+          "evidence_kind": "reviewer_paraphrase"
         },
         {
           "claim": "The component is realized by the whole-character stroke sequence.",
           "source_refs": [
             "gf0023_2020"
           ],
-          "locator": "规范汉字笔顺字表；乡条目"
+          "locator": "规范汉字笔顺字表；乡条目",
+          "evidence_text": "The component is realized by the whole-character stroke sequence.",
+          "evidence_kind": "reviewer_paraphrase"
         }
       ],
       "components": [
@@ -229,14 +250,18 @@
           "source_refs": [
             "gf0013_2009"
           ],
-          "locator": "独体字规范的独体字字表；头条目"
+          "locator": "独体字规范的独体字字表；头条目",
+          "evidence_text": "头 is an independent character and is not split into pictorial subparts.",
+          "evidence_kind": "reviewer_paraphrase"
         },
         {
           "claim": "The component is realized by the whole-character stroke sequence.",
           "source_refs": [
             "gf0023_2020"
           ],
-          "locator": "规范汉字笔顺字表；头条目"
+          "locator": "规范汉字笔顺字表；头条目",
+          "evidence_text": "The component is realized by the whole-character stroke sequence.",
+          "evidence_kind": "reviewer_paraphrase"
         }
       ],
       "components": [
@@ -273,14 +298,18 @@
           "source_refs": [
             "gf0014_2009"
           ],
-          "locator": "部件规范的明字分解示例"
+          "locator": "部件规范的明字分解示例",
+          "evidence_text": "明 is decomposed into 日 followed by 月.",
+          "evidence_kind": "reviewer_paraphrase"
         },
         {
           "claim": "The whole-character stroke sequence is 日's four strokes followed by 月's four strokes; local component indices therefore map one-to-one to the ordered whole-character sequence.",
           "source_refs": [
             "gf0023_2020"
           ],
-          "locator": "规范汉字笔顺字表；明、日、月条目"
+          "locator": "规范汉字笔顺字表；明、日、月条目",
+          "evidence_text": "The whole-character stroke sequence is 日's four strokes followed by 月's four strokes; local component indices therefore map one-to-one to the ordered whole-character sequence.",
+          "evidence_kind": "reviewer_paraphrase"
         }
       ],
       "components": [
@@ -328,7 +357,9 @@
           "source_refs": [
             "gf0023_2020"
           ],
-          "locator": "规范汉字笔顺字表；床条目"
+          "locator": "规范汉字笔顺字表；床条目",
+          "evidence_text": "广 followed by 木 is a pedagogically supported partition for 床; retain as candidate pending exact normative component-local confirmation.",
+          "evidence_kind": "reviewer_paraphrase"
         }
       ],
       "components": [
