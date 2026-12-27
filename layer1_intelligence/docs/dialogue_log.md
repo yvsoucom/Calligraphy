@@ -6504,3 +6504,31 @@ Candidate counts:
 
 ### Remaining evidence work
 For each of the 17 distinct glyphs, promote a component tree only after exact-glyph and script-applicable review. Then establish each stroke's component membership and component-local sequence from direct evidence, independently verify compound-stroke classification and source-specific calligraphic realization geometry, and rerun the fail-closed CRS readiness gate. Until then, the candidate is useful as a structured review artifact but not a ready CRS score instance.
+
+
+## 2026-12-28 — Li Bai component-membership evidence audit and regeneration gate
+
+### User approval
+The user approved continuing with validation of the schema/composer/compiler updates, reviewing the Li Bai component assignments and stroke evidence, regenerating the poem score instance where safe, and saving this discussion.
+
+### Validation review
+- The earlier workflow run `52144626038` was inspected. Its CWSR conformance step failed before the full unittest suite ran. The logs show the schema rejected `compound_stroke_structure` and provenance status `sourced_candidate` was outside the permitted enum.
+- The later schema/composer/compiler files on `research/three-layer-agi` were inspected. The active schema now declares typed `componentMembership` and `compoundStrokeStructure` definitions; the composer emits component membership and separate sequence scopes; the compiler's fail-closed readiness check requires reviewed membership.
+- A fresh workflow run was not returned for the latest commits. The GitHub connection available for this task does not expose a workflow-dispatch action. The earlier failed run cannot be represented as validation of the newer commits. Full automated validation therefore remains pending; do not claim CI success.
+- The Li Bai request file was clarified to distinguish a Layer-2 candidate with unresolved component membership from a CRS realization plan. This path-specific update was committed to trigger the repository's score-generation workflow, but no new run has yet been observed.
+
+### Li Bai evidence audit
+- The protected source score `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json` contains 20 character occurrences and 153 stroke records. It has no typed `components` arrays and no authored stroke-to-component membership.
+- The licensed CJK decomposition dataset has 17 unique glyph records and covers all 17 unique Li Bai poem glyphs. However, its own source policy identifies it as pictorial decomposition, and every record is marked as a review-required sourced candidate. These records are not sufficient to resolve Kaishu component structure or assign strokes.
+- The Kaishu component registry has 100 entries but is explicitly an expanded candidate inventory pending review. Among the poem glyphs checked directly, only 月 is present as a component entry, and it too is marked `catalogued_pending_character_context_review`; this does not establish any of the poem's exact character component trees or stroke membership.
+- The score's 150 strokes sourced from GF 0023-2020 provide primary stroke-feature sequence evidence, not component-local stroke assignments. The remaining three glyph records (疑, 霜, 望) use Hanzi Writer Data 2.0.1 for source-reported segmentation/order; those vector records do not establish calligraphic component membership or brush execution.
+- Consequently, no stroke-to-component assignments can be promoted to reviewed/verified from the evidence currently present. All 153 stroke memberships must remain `UNRESOLVED` with `review_required=true` in the new Layer-2 candidate. This is a valid evidence-aware CWSR candidate state, but it blocks CRS score-instance generation.
+
+### Regeneration decision
+- Do not modify or overwrite the authoritative Li Bai v1.2.1 source score.
+- The intended output remains a separate generic-composer Layer-2 CWSR candidate, `libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json`, plus its coverage report. It must preserve unresolved component membership and must not copy execution geometry into Layer 2.
+- No generated candidate artifact is yet confirmed in the repository. The configured GitHub Actions workflow has not returned a run for the latest request update, so generation and strict schema/semantic/test validation remain pending.
+- CRS realization remains blocked until each required stroke has exact-glyph component membership with reviewed component-local and character-global sequence, reviewed compound-stroke classification, and source-supported target geometry.
+
+### Preservation
+Only `research/three-layer-agi` is in scope. The master branch, authoritative Li Bai v1.2.1 score, and simulator remain unchanged. No unsupported stroke/component assignment or realization data was fabricated.
