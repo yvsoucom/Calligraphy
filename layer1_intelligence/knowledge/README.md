@@ -22,9 +22,12 @@ This package owns reusable knowledge used by notation-system research and notati
 
 ## Local SQLite knowledge store
 
-Layer 1 has a local editable SQLite working database at
-`data/layer1_intelligence/knowledge.sqlite3`. It is created on demand and
-excluded from Git; schema code, tests and documentation are version-controlled.
+Layer 1 has an editable SQLite working database at
+`data/layer1_intelligence/knowledge.sqlite3`. The database file itself is
+version-controlled in this repository together with its schema code, tests and
+documentation. Commit database updates so the shared project knowledge remains
+reproducible across checkouts. SQLite transient `-wal` and `-shm` sidecar files
+are not committed; close/checkpoint the database before committing it.
 
 Initialize from the repository root:
 
@@ -51,4 +54,4 @@ search-result candidates. Search hits remain unreviewed and are never
 automatically promoted into Layer 2. The schema includes sources, source
 documents, characters, components, character-form assessments, decompositions,
 decomposition evidence, research runs/candidates, claims/evidence, review
-decisions and revision history. Back up the local database separately.
+decisions and revision history. The tracked database is the shared project copy; commit reviewed updates to keep it synchronized.

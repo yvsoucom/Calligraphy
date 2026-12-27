@@ -7756,3 +7756,13 @@ The user approved a local SQLite database in Layer 1 for persistent calligraphy 
 - Existing JSON source registries and Layer-2 component registries remain intact. Importing all existing reviewed JSON records is a separate audited step.
 - No Layer-2 score instance, component registry, composer classification rule or `master` branch is changed.
 - Focused SQLite tests and the complete repository test suite must pass before the implementation is considered validated.
+
+
+## 2026-12-28 — Correction: version-control the Layer-1 SQLite database
+
+- User corrected the earlier local-only decision: the SQLite knowledge database itself must also be stored in GitHub, not merely its schema, tests and documentation.
+- Supersede the prior statement that `data/layer1_intelligence/knowledge.sqlite3` is excluded from Git. The database file is a tracked project artifact on `research/three-layer-agi`; it should be committed when its contents change so the project has a shared, reproducible knowledge store.
+- Remove the `*.sqlite3` ignore rule for this database. Continue ignoring transient SQLite `-wal` and `-shm` sidecars; checkpoint and close the database before committing.
+- The initial checked-in database is an initialized schema baseline. No local-only records were available to import at the time of this correction; existing/new knowledge records must be added through the Layer-1 APIs and committed as database updates.
+- The existing evidence and review gates remain unchanged: search results remain unreviewed leads; claims and decompositions require supporting evidence and explicit review; no automatic promotion to Layer 2.
+- This correction applies only to `research/three-layer-agi`; leave `master` untouched.
