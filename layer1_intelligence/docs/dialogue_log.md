@@ -7698,3 +7698,17 @@ The user asked whether the Li Bai regeneration command's explicit `use_web_resea
 - The generated score and coverage report have not yet been inspected or accepted in this record. Check the workflow run, search status, tests, schema/semantic validation and resulting diff before treating the regenerated score as authoritative.
 - No direct manual edit was made to the canonical Layer-2 score instance in this change.
 - `master` remains untouched.
+
+
+## 2026-12-28 — Repair Li Bai regeneration publication and require live-search credentials
+
+- User approved fixing the failed regeneration and CI runs.
+- Inspected failed run `52183709115`: all focused resolver/composer/schema tests passed; the generator completed schema/semantic validation and produced 20 character occurrences, 20 stroke plans and 153 stroke instances. The publication step failed because a dialogue-log commit had advanced the branch after the workflow checkout, so the generated commit could not fast-forward push.
+- The run log also showed `BRAVE_SEARCH_API_KEY` was empty. Therefore that generation did not perform authenticated Brave web research, despite the generator's `use_web_research=True` setting. Its output was not accepted as the requested web-researched canonical regeneration.
+- The full test run `52183709156` was cancelled during setup and did not complete.
+- Updated `.github/workflows/generate-libai-score.yml` to serialize Li Bai regeneration runs and, after committing generated files, fetch/rebase onto the latest branch tip and retry push up to three times. Rebase conflicts fail explicitly rather than overwriting concurrent work.
+- Added a pre-generation guard: if `BRAVE_SEARCH_API_KEY` is absent, the job now fails clearly instead of silently producing a non-web-researched score. The key remains a GitHub Actions repository secret and is never written into source files.
+- The GitHub connector cannot configure repository Actions secrets. Repository owner must add `BRAVE_SEARCH_API_KEY` under GitHub repository Settings → Secrets and variables → Actions → New repository secret, using a valid Brave Search API key. Do not paste the key into chat or commit it.
+- Workflow repair commits: `3b2198791317598edb1cb669e70c3acb4252a8ee` (serialized generation and rebase/retry publication) and `8158b544f7459df553e406eae7395ea5a96b71ff` (require search key before generation).
+- No canonical Layer-2 score update was accepted or committed by the failed run. No geometry was added. `master` remains untouched.
+- After the repository secret is configured, rerun the Li Bai regeneration workflow and confirm the research report, schema/semantic validation, successful push, and full test suite before accepting the score.
