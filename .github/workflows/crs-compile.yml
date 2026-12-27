@@ -5,6 +5,7 @@
 name: Compile, simulate and validate Li Bai CRS realization
 
 on:
+  workflow_dispatch:
   push:
     branches: [research/three-layer-agi]
     paths:
