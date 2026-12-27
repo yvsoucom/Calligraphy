@@ -51,6 +51,10 @@ jobs:
         env:
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
         run: |
+          if [ -z "$BRAVE_SEARCH_API_KEY" ]; then
+            echo "BRAVE_SEARCH_API_KEY is not configured; refusing to label this a web-researched regeneration."
+            exit 1
+          fi
           PYTHONPATH=. python tools/generate_cwsr_score.py \
             --request layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt \
             --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json \
