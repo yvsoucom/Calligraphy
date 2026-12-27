@@ -83,12 +83,12 @@ class CharacterFormClassificationTests(unittest.TestCase):
         self.assertTrue(all(c["character_form_evidence"]["evidence_status"]=="verified" for c in chars))
         self.assertTrue(all("components" not in c and "component_tree" not in c for c in chars))
 
-    def test_absence_from_standard_is_provisional_not_compound(self):
+    def test_absence_from_standard_uses_provisional_binary_compound_fallback(self):
         score=self._score(["床"])
         report=_apply_character_form_classification(score,AuthoringRequest(text="床",language="zh-Hans"),KNOWLEDGE)
         char=score["work"]["pages"][0]["lines"][0]["characters"][0]
-        self.assertEqual(1,report["independent_provisional"])
-        self.assertEqual("independent",char["character_form_type"])
+        self.assertEqual(1,report["compound_provisional"])
+        self.assertEqual("compound",char["character_form_type"])
         self.assertEqual("provisional",char["character_form_evidence"]["evidence_status"])
         self.assertTrue(char["character_form_evidence"]["review_required"])
         self.assertTrue(all(item["decomposition_status"] == "candidate" for item in char["components"]))
@@ -117,7 +117,7 @@ class CharacterFormClassificationTests(unittest.TestCase):
         self.assertEqual("compound",char["character_form_type"])
         self.assertEqual("verified",char["character_form_evidence"]["evidence_status"])
 
-    def test_non_simplified_language_does_not_inherit_gf_membership(self):
+    def test_traditional_scope_does_not_inherit_simplified_gf_membership(self):
         score=self._score(["月"])
         _apply_character_form_classification(score,AuthoringRequest(text="月",language="zh-Hant"),KNOWLEDGE)
         char=score["work"]["pages"][0]["lines"][0]["characters"][0]
