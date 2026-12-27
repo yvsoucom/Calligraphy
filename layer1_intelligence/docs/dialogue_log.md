@@ -7593,3 +7593,7 @@ The user approved implementation of the previously saved character-form research
 ### Follow-up implementation hardening
 - Commit `7d62529bbbac0899bdc1d626b7388de8811d8789` hardens the GF 0013 list type/uniqueness validation and makes the no-guessed-variant-conversion boundary explicit in the character-form research report.
 - A push-triggered workflow-run lookup for this commit returned no runs. This is not evidence that tests passed; focused tests and full CI remain unconfirmed.
+
+
+- Commit `2f3186fa0b33084c8b68462404a72e0adc384e44` separates official simplified and traditional source queries from supplementary CHISE/cjkvi/Unihan cross-check queries, preserving source priority instead of mixing all sources into one query.
+- Commit `ad575712473eb2969b69f14d61fed94887cdd555` updates the focused test for the three-query-per-glyph plan (or two queries when the simplified glyph is already a positive GF 0013 member).
