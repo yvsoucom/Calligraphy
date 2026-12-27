@@ -437,9 +437,39 @@ The items in §10 remain properly deferred: concrete JSON Schema fields/version,
 
 **Review status:** recommendations recorded for user disposition. This review does not mark any acceptance item as approved and does not authorize Phase 2 or any other implementation.
 
+### 9.1 Phase 1 technical review (2026-12-27)
+
+**Review disposition:** The contract is coherent enough for focused user review, but it is not yet implementation-ready. The checklist above remains intentionally unchecked. The following points should be resolved or explicitly accepted before Phase 1 is frozen and before any schema/API design is authorized.
+
+**Sound design decisions**
+
+- The Layer-2 semantic-vocabulary / Layer-3 executable-instantiation boundary is internally consistent with the sparse-score policy and should be retained.
+- The canonical character frame (+x right, +y down, upper-left origin, normalized [0,1] × [0,1]) is a suitable default provided every frame declares its convention and conversions are explicit.
+- The column-vector homogeneous-transform convention and single application of target-cell scaling are precise enough as mathematical design choices. A later implementation must include composition-order and scale-invariance tests.
+- Keeping topology, global event order and component-local order distinct is necessary; the no-font-geometry-fallback rule and explicit unresolved/partial-result behavior are also appropriate safeguards.
+- The epistemic statuses distinguish authored, reviewed, configured and inferred information. They should not be collapsed or treated as confidence scores.
+
+**Open design issues to resolve**
+
+1. **Page/layout frame semantics (blocking).** GRID may have a character or page/layout context as parent, and constraint scope includes page/layout, but the declared frame types do not define PAGE or LAYOUT frames. Specify whether page/layout are frame types, external coordinate contexts, or references represented through a separate layout object. Define how a grid attached to page/layout relates to a character frame and how transforms are composed.
+2. **Layer-2 concept references versus CRS constraints (blocking).** The contract says CRS constraints operationalize Layer-2 concepts, but the conceptual constraint record does not yet define a typed field for the source taxonomy concept/reference. Add or specify the binding that preserves the exact Layer-2 concept ID, version, scope and mapping rule, without making the Layer-3 constraint vocabulary a competing semantic taxonomy.
+3. **Relation and value typing (blocking before schema).** The initial vocabulary lists relations, but does not yet define canonical operand types, directionality, inverse/symmetry rules, units, interval endpoint semantics, or which relations require values versus a second object. Define these at the contract level before choosing JSON field names. This is particularly important for near, overlap, inside, crosses_over, spacing, proportion and negative-space constraints.
+4. **Scope and inheritance (blocking before planner implementation).** The document requires explicit scope and preserved inheritance, but does not yet specify precedence when work/page/line/character/component/stroke values coexist, whether inheritance is permitted for each concept family, or how conflicts are represented. Define a generic policy and leave concept-specific inheritance opt-in; absence must never imply inheritance by default.
+5. **Alternatives and review lifecycle (blocking before schema).** alternative_group_id and multiple alternative records are named, but the contract does not yet define group identity, candidate selection/rejection, whether alternatives can be mutually dependent, or how a reviewed decision supersedes earlier candidates while preserving audit history. Specify the minimum lifecycle and provenance requirements.
+6. **Whole-character mode limits (clarification needed).** WHOLE_CHARACTER avoids fabricated component decomposition, but it does not itself supply geometry. State the minimum supported evidence/constraints required for a constructor to produce a whole-character plan, and when the correct result is unresolved or unsupported rather than a guessed shape.
+7. **Provenance completeness and source identity (clarification needed).** Define how source event references, taxonomy versions, evidence locations/checksums and algorithm/profile versions are made stable across revisions. Clarify whether an explicitly authored constraint can cite its source score field directly as provenance, and how provenance is retained when a derived value combines multiple inputs.
+
+**Recommended disposition of the current checklist**
+
+- Retain the canonical frame, transform convention, frame types, constraint vocabulary, topology/order, epistemic status, CRP responsibilities, whole-character mode, no-font-fallback, determinism and traceability as explicit review decisions.
+- Treat checklist items as proposed requirements, not approved requirements, until the user expressly accepts or amends them.
+- Resolve items 1–5 above in a focused Phase 1.1 contract pass. Item 6–7 can be resolved in the same pass or explicitly carried as pre-implementation acceptance conditions.
+- After those decisions, revise the checklist and deferred-decision section. Only then prepare a path-by-path implementation proposal for separate approval.
+
+This review is a design assessment, not user acceptance. No checklist item is marked approved by this review, and no implementation is authorized.
 ## 10. Deferred decisions
 
-The following are deliberately not fixed in Phase 1:
+The following are deliberately not fixed in Phase 1. Items that affect semantic correctness or serialization must be resolved before schema/API design; implementation-specific choices may remain deferred:
 - final JSON Schema field names, required/optional details and version number;
 - concrete Python class/module names and public APIs;
 - exact solver algorithm and optimization objective;
