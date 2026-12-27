@@ -88,6 +88,27 @@ class TestCharacterFormResearch(unittest.TestCase):
         self.assertEqual("blocked_until_claim_level_review", result["promotion"])
         self.assertIn("exact_glyph", candidate["character_form_query_context"])
 
+    def test_missing_policy_or_registry_is_reported_without_aborting_composer(self):
+        missing_root = self.root / "not-installed"
+        result = execute_character_form_research(
+            self.score, language="zh-Hans", script_profile="kaishu",
+            knowledge_root=missing_root, enabled=True)
+        self.assertEqual("search_unavailable", result["discovery_status"])
+        self.assertEqual(0, result["candidate_count"])
+        self.assertEqual(
+            "load_registered_character_form_research_resources",
+            result["search_errors"][0]["stage"],
+        )
+        self.assertEqual("blocked_until_claim_level_review", result["promotion"])
+
+    def test_disabled_research_does_not_require_knowledge_resources(self):
+        result = execute_character_form_research(
+            self.score, language="zh-Hans", script_profile="kaishu",
+            knowledge_root=self.root / "not-installed", enabled=False)
+        self.assertEqual("disabled", result["discovery_status"])
+        self.assertEqual([], result["candidates"])
+        self.assertEqual([], result["search_errors"])
+
     def test_missing_credentials_are_reported_as_search_unavailable(self):
         class Provider:
             def search(self, query):
