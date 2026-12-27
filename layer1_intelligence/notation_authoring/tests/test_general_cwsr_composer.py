@@ -660,7 +660,7 @@ class ReviewedCalligraphyEvidenceIntegrationTests(unittest.TestCase):
 
     def test_reviewed_exact_glyph_component_map_assigns_both_sequence_scopes(self):
         request = AuthoringRequest(
-            text="明", script_profile="kaishu",
+            text="明", script_profile="kaishu", language="zh-Hans",
             stroke_plans={"明": self._plan(8)},
         )
         score, report = compose_score(
@@ -694,7 +694,7 @@ class ReviewedCalligraphyEvidenceIntegrationTests(unittest.TestCase):
 
     def test_candidate_component_partition_never_assigns_membership(self):
         request = AuthoringRequest(
-            text="床", script_profile="kaishu",
+            text="床", script_profile="kaishu", language="zh-Hans",
             stroke_plans={"床": self._plan(7)},
         )
         score, report = compose_score(
@@ -719,18 +719,18 @@ class ReviewedCalligraphyEvidenceIntegrationTests(unittest.TestCase):
             }]}
         }]}]}]}}
         record = {
-            "glyph": "永", "script_profile": "kaishu", "stroke_index": 1,
+            "glyph": "永", "script_profile": "kaishu", "character_form": "modern standardized simplified Chinese character", "stroke_index": 1,
             "review_status": "mapped_reviewed",
             "verification_status": "reviewed_exact_scope",
             "reviewer": "reviewer", "source_refs": ["gf-test"],
             "constituent_ids": ["segment-a", "segment-b"],
         }
         mismatch = apply_reviewed_compound_stroke_evidence(
-            score, [record], script_profile="xingshu"
+            score, [record], script_profile="xingshu", character_form="modern standardized simplified Chinese character"
         )
         self.assertEqual(0, mismatch["reviewed_compound_records_applied"])
         match = apply_reviewed_compound_stroke_evidence(
-            score, [record], script_profile="kaishu"
+            score, [record], script_profile="kaishu", character_form="modern standardized simplified Chinese character"
         )
         self.assertEqual(1, match["reviewed_compound_records_applied"])
         stroke = score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"][0]
