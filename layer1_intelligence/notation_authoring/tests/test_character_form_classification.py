@@ -59,7 +59,8 @@ class CharacterFormClassificationTests(unittest.TestCase):
         self.assertEqual("independent",char["character_form_type"])
         self.assertEqual("provisional",char["character_form_evidence"]["evidence_status"])
         self.assertTrue(char["character_form_evidence"]["review_required"])
-        self.assertNotIn("components",char)
+        self.assertTrue(all(item["decomposition_status"] == "candidate" for item in char["components"]))
+        self.assertTrue(char["character_form_evidence"]["review_required"])
 
     def test_reviewed_exact_glyph_components_verify_compound(self):
         score=self._score(["明"])
