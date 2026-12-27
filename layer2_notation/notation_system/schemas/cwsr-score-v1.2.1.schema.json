@@ -2002,6 +2002,25 @@
         "source_refs": {
           "$ref": "#/$defs/stringArray"
         },
+        "source_records": {
+          "type": "array",
+          "description": "Raw CNS11643 record metadata retained separately from the recursively expanded IDS tree.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["glyph", "unicode_codepoint", "record_url", "retrieved_at", "source_profile"],
+            "properties": {
+              "glyph": {"type": "string", "minLength": 1},
+              "unicode_codepoint": {"type": "string", "pattern": "^U\\+[0-9A-F]{4,6}$"},
+              "cns_code": {"type": ["string", "null"]},
+              "ids_expression": {"type": ["string", "null"]},
+              "record_url": {"type": "string", "format": "uri"},
+              "retrieved_at": {"type": "string", "minLength": 1},
+              "content_sha256": {"type": ["string", "null"]},
+              "source_profile": {"type": "string", "minLength": 1}
+            }
+          }
+        },
         "provenance_refs": {
           "$ref": "#/$defs/stringArray"
         },
