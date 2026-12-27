@@ -328,12 +328,9 @@ def _apply_character_form_classification(
                             "of compound structure; this provisional independent assignment requires review."
                         ),
                     }
-                    # Do not expose unreviewed IDS/CNS candidates as component structure.
-                    character.pop("components", None)
-                    character.pop("component_tree", None)
-                    attrs = character.get("information", {}).get("attributes", {})
-                    if isinstance(attrs, dict):
-                        attrs.pop("character_component_structure", None)
+                    # Keep any unreviewed IDS/CNS decomposition explicitly as a candidate
+                    # only. It does not establish compound structure and must not be
+                    # promoted into verified component membership.
                     counts["independent_provisional"] += 1
     if has_gf_provenance:
         provenance = score.setdefault("provenance", [])
