@@ -208,6 +208,49 @@ def collect_web_candidates(
     }
 
 
+
+def assess_source_reliability(
+    source: dict[str, Any], *, dimension_scores: dict[str, int],
+    rationale: str, reviewer: str, purpose: str,
+    assessed_at: str | None = None,
+) -> dict[str, Any]:
+    """Create a transparent source-suitability assessment, never a claim verdict.
+
+    Five dimensions are scored 1-5. The aggregate is descriptive only and must
+    not change claim review/verification status or authorize corpus promotion.
+    """
+    required = {
+        "institutional_authority", "claim_specificity", "method_transparency",
+        "editorial_review", "independence_and_stability",
+    }
+    if not isinstance(source, dict) or not _canonical_url(source.get("url")):
+        raise ValueError("A source assessment requires a canonical HTTP(S) source URL")
+    if set(dimension_scores) != required:
+        raise ValueError(f"dimension_scores must contain exactly {sorted(required)}")
+    if any(not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= 5
+           for value in dimension_scores.values()):
+        raise ValueError("Each source-assessment dimension must be an integer from 1 to 5")
+    if not all(isinstance(value, str) and value.strip()
+               for value in (rationale, reviewer, purpose)):
+        raise ValueError("rationale, reviewer, and purpose are required")
+    return {
+        "assessment_status": "reviewed_source_suitability",
+        "source_url": source["url"],
+        "purpose": purpose,
+        "scale": {"minimum": 1, "maximum": 5},
+        "dimension_scores": dict(dimension_scores),
+        "overall_score": round(sum(dimension_scores.values()) / len(required), 2),
+        "rationale": rationale.strip(),
+        "reviewer": reviewer.strip(),
+        "assessed_at": assessed_at or datetime.now(timezone.utc).isoformat(),
+        "promotion_effect": "none",
+        "limitation": (
+            "This rates source suitability for the stated purpose, not the truth of any "
+            "individual claim. Claim-level evidence review and exact-scope verification remain mandatory."
+        ),
+    }
+
+
 def attach_reviewed_claim(
     candidate: dict[str, Any], *, claim: str, evidence_text: str,
     locator: str, reviewer: str, review_status: str = "reviewed",
