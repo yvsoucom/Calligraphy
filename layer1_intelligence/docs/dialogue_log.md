@@ -7547,3 +7547,44 @@ The current `_apply_character_form_classification` still uses the previous provi
 
 No Li Bai score was regenerated in this step. No changes were made to Layer-2 score instances or `master`.
 
+
+
+## 2026-12-28 — Implement bilingual exact-glyph character-form research in the general composer
+
+**Record type:** User-approved implementation and validation record  
+**Branch:** `research/three-layer-agi`
+
+### User approval
+The user approved implementation of the previously saved character-form research policy, requested MIT license headers on new files, and asked that this discussion be saved.
+
+### Implementation
+1. Added `layer1_intelligence/knowledge/character_form_research.py`.
+   - Loads the character-form policy and source URLs/license notes from the Layer-1 source registry.
+   - Validates that all required official and supplementary source IDs exist and have HTTP(S) URLs.
+   - Checks the exact simplified glyph against the positive GF 0013—2009 list where the request language is zh-Hans/zh-CN.
+   - Builds separate exact-glyph search requests in simplified and traditional Chinese jurisdiction contexts for glyphs not already positively established by that applicable list.
+   - Query contexts retain the exact Unicode glyph, code point, language-form target, script profile, registered source IDs/URLs and license notes.
+   - Does not guess a simplified/traditional counterpart or transfer evidence across forms. A distinct counterpart glyph requires a trusted variant mapping and must be researched as its own exact glyph.
+   - Calls the existing Layer-1 `execute_web_discovery` bridge. Search results and retrieved text remain unreviewed candidates; missing credentials/provider failures are returned as structured `search_unavailable`/error status.
+   - No result is automatically promoted, copied into reviewed knowledge, or used to attach component parts.
+2. Updated `general_cwsr_composer.py`.
+   - Runs character-form web research as part of the reusable composer when web research is enabled (default).
+   - Exposes the candidate/retrieval report under `coverage.character_form_web_research`.
+   - Preserves the positive exact-glyph GF 0013—2009 independent-character check and reviewed exact-glyph compound evidence.
+   - Changes the required binary fallback for all other unresolved glyphs to `character_form_type=compound` with `evidence_status=provisional`, `review_required=true`. The evidence rationale explicitly says this is a routing/fallback label, not a verified compound finding.
+   - Candidate IDS/CNS structures remain candidates only; the script-specific Layer-2 component registry still validates identity but does not prove character-specific decomposition.
+3. Added `tests/test_character_form_research.py` for bilingual query generation, bounded GF 0013 positive-list use, unreviewed candidate retention, and unavailable-search handling.
+4. All newly added Python files carry the repository MIT copyright/SPDX header.
+
+### Commit sequence
+- `4069680aa7ead2311b66ec083b37fedaca9b2f12` — add policy-driven bilingual character-form research module.
+- `614a1b71cd3cd1c49a6aab756bb7dcc5719b39ca` — add character-form research tests.
+- `39512f813b93df6b0e8d35277bd0af712b213346` — integrate automatic character-form research and provisional compound fallback into the composer.
+- `7ea823b036cc79958e0590621358d332ca53a619` — add standalone import support for the new research module.
+
+### Validation and limitations
+- Implementation files and the saved policy/source registry were inspected after writing.
+- GitHub Actions workflow dispatch is not available through the connected GitHub actions in this session. No local repository checkout/test runner is available through this connector. Therefore the new focused tests, full suite, JSON Schema validation and semantic validation are **not yet confirmed passing**.
+- Live search requires `BRAVE_SEARCH_API_KEY`. If it is absent, the composer should preserve a structured `search_unavailable` report rather than claiming web research succeeded.
+- The two form-context queries preserve the exact input glyph. They do not manufacture a variant conversion; a counterpart glyph is only added after a trustworthy variant mapping is available.
+- No Li Bai score was regenerated or overwritten in this implementation step. No Layer-2 score instance was changed. `master` remains untouched.
