@@ -765,7 +765,9 @@
         "stroke_index",
         "stroke_type_concept_id",
         "rhythm",
-        "performance"
+        "performance",
+        "character_sequence_index",
+        "component_membership"
       ],
       "properties": {
         "stroke_id": {
@@ -1580,6 +1582,8 @@
       "required": [
         "status",
         "component_id",
+        "component_sequence_index",
+        "character_sequence_index",
         "review_required"
       ],
       "properties": {
