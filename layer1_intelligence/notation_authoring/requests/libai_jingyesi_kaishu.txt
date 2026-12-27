@@ -1,4 +1,5 @@
 # General-composer request: the poem is ordinary input, not a special composer mode.
+# Output is a separate geometry-free candidate; the protected source score is not overwritten.
 
 Title: 静夜思
 Creator: Lican Huang
