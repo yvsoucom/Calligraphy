@@ -7011,3 +7011,41 @@ The user explicitly changed the output decision: regenerate from `layer1_intelli
 - Workflow: `.github/workflows/generate-libai-score.yml`.
 - Successful score-generation commit: `c3a86a8da17061242a80a21050f757d659701ffc`.
 - All work remained on `research/three-layer-agi`; `master` was not modified.
+
+## 2026-12-28 — Adopt GF 0013—2009 as the primary independent-character authority
+
+### User decisions
+- Remove `undetermined` from the CWSR `character_form_type` enumeration. The only structural values are `independent` (独体字) and `compound` (合体字).
+- Adopt GF 0013—2009《现代常用独体字规范》 as Calligraphy's primary authority for modern common independent-character classification.
+- Record the standard in the Layer-1 knowledge corpus and preserve this discussion.
+- Keep historical etymology/construction (象形、指事、会意、形声等) as a separate knowledge dimension. Historical etymology must not determine or overwrite the modern structural class.
+
+### Verified primary-source facts
+- Standard: GF 0013—2009《现代常用独体字规范》.
+- Issuing bodies: 中华人民共和国教育部 and 国家语言文字工作委员会.
+- Published: 2009-03-24; trial date: 2009-07-01.
+- The standard defines 独体字 as a character formed from strokes that cannot or should not be further divided and can form components of compound characters (section 3.5).
+- Its principles are 尊重字理、从形出发、立足现代、面向应用 (section 4.1).
+- It gives determination rules for glyphs whose structure accords with character rationale, cursive-derived simplified forms that meet the definition, and interlocking structures that cannot be divided (sections 4.2.1–4.2.3).
+- The official table contains 256 modern common independent characters (section 5.1).
+- The official table explicitly includes 月、上、头、乡. This confirms all four as independent characters for the standard's modern character scope.
+- The issuing authority describes GF 0013—2009 as a recommended language-and-writing standard. Calligraphy adopts it as its primary project authority; this project policy does not misrepresent it as a mandatory national standard.
+- Official PDF: https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf
+- Official Ministry announcement: https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/tnull_45766.html
+
+### Structural classification and evidence policy
+1. `character_form_type` is binary: `independent` or `compound`. There is no third structural class named `undetermined`.
+2. Classification and epistemic status are different dimensions. A provisional classification must be visibly marked provisional/review-required and must never be presented as verified.
+3. Positive membership in the GF 0013—2009 list is primary evidence for independent classification of the exact modern glyph form.
+4. Absence from the 256-character list is not evidence of compound structure. Other reviewed structural evidence is required; otherwise retain a provisional binary classification with explicit review status.
+5. Do not let unreviewed pictorial/IDS candidate decompositions override a positive GF 0013—2009 independent-character classification.
+6. If a GF 0013 independent character requires decomposition for calligraphic analysis, it may be decomposed into strokes, not semantic/pictorial components. GF 0017—2013 clause 5.1.7 explicitly says independent characters follow GF 0013—2009 and, if decomposed, can only be decomposed into strokes.
+7. Apply classification to the exact modern script/language form. Do not automatically transfer it between simplified, traditional, historical, or calligraphic variant glyphs.
+8. Keep historical etymology in a separate field/dimension (for example `historical_construction`); it is not a substitute for modern `character_form_type`.
+
+### Repository changes recorded
+- Added `layer1_intelligence/knowledge/sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json` as the standard knowledge record. It captures official metadata, definition, rules, source URLs, the verified entries 月、上、头、乡, and the limitations that the complete 256-character table has not been transcribed into this record.
+- Updated the Calligraphy source-corpus README to index the new knowledge record.
+- Updated `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json` to remove `undetermined` from the `character_form_type` enum and clarify that evidence/review status is separate.
+- This record documents the authority and schema contract. It does not claim that the composer has already been integrated with a complete machine-readable transcription of all 256 entries, nor that tests or Li Bai regeneration have run. Those remain validation/integration work.
+- Work remains on `research/three-layer-agi`; `master` is untouched.
