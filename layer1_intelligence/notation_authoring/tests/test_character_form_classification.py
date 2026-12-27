@@ -36,6 +36,16 @@ class GF0013ListTests(unittest.TestCase):
                 _load_gf0013_independent_characters(root)
 
 
+    def test_score_schema_requires_binary_class_and_separate_evidence(self):
+        schema_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        required = schema["$defs"]["character"]["required"]
+        self.assertIn("character_form_type", required)
+        self.assertIn("character_form_evidence", required)
+        enum = schema["$defs"]["character"]["properties"]["character_form_type"]["enum"]
+        self.assertEqual(["independent", "compound"], enum)
+
+
 class CharacterFormClassificationTests(unittest.TestCase):
     def _score(self, glyphs):
         return {"work":{"pages":[{"lines":[{"characters":[
