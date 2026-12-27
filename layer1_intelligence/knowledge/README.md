@@ -70,3 +70,68 @@ The composer accepts an optional `knowledge_database_path` for isolated tests or
 ### Gap-driven research order
 
 Approved SQLite claims with supporting source evidence are added to local coverage analysis as **partial evidence only**. The database stores individual claims, not a declaration that an entire task/domain is complete; therefore a single approved claim cannot close a WORK, RHYTHM or PERFORMANCE gap or be applied to the score. Unreviewed claims and candidate decompositions remain separate retrieval context. Character-form web research runs only after this coverage analysis and is restricted to exact glyphs that still have uncovered WORK/character tasks. If no such gaps remain, the character-form search is skipped.
+
+
+## Trusted-data package import
+
+Curated source-backed material can be imported with:
+
+```bash
+python -m layer1_intelligence.knowledge.trusted_data_import path/to/trusted-package.json
+```
+
+The importer is deliberately stricter than web-discovery ingestion. A package uses schema version `1.0.0` and contains `imported_by`, `sources`, `documents` and `claims` arrays. Every source must carry an explicit source-level trust assessment (`status: "trusted"`, assessment basis, assessor and ISO-8601 assessment time). Each claim must cite at least one document excerpt and an exact page/section/record locator. Documents retain retrieval time, URL, optional SHA-256, excerpt, locator and metadata such as edition, jurisdiction, language and access terms.
+
+Example shape (illustrative only; not a real source or factual claim):
+
+```json
+{
+  "schema_version": "1.0.0",
+  "batch_id": "example-import-001",
+  "imported_by": "curator-id",
+  "sources": [{
+    "source_id": "example-standard",
+    "title": "Example Official Standard",
+    "url": "https://example.org/standard",
+    "publisher": "Example Standards Body",
+    "source_type": "official_standard",
+    "license": "unknown",
+    "rights_status": "unknown",
+    "trust_assessment": {
+      "status": "trusted",
+      "basis": "Issued by the responsible standards institution.",
+      "assessed_by": "curator-id",
+      "assessed_at": "2026-12-28T00:00:00Z",
+      "scope": {"jurisdiction": "specified jurisdiction", "script": "specified script"}
+    }
+  }],
+  "documents": [{
+    "document_key": "standard-page-12",
+    "source_id": "example-standard",
+    "url": "https://example.org/standard/page/12",
+    "title": "Standard, page 12",
+    "retrieved_at": "2026-12-28T00:00:00Z",
+    "content_sha256": null,
+    "excerpt": "Exact bounded excerpt used as evidence.",
+    "locator": "p. 12, section 3",
+    "metadata": {"edition": "edition/version"}
+  }],
+  "claims": [{
+    "record_id": "claim-001",
+    "subject_type": "character",
+    "subject_id": "明",
+    "predicate": "WORK:standard_form",
+    "claim_text": "A narrowly scoped factual claim.",
+    "evidence": [{
+      "document_key": "standard-page-12",
+      "relation": "supports",
+      "evidence_text": "The exact passage supporting the claim.",
+      "locator": "p. 12, table 2, row 4"
+    }]
+  }]
+}
+```
+
+The source trust assessment means the source has been assessed as reliable **within its declared scope**; it does not mean every claim extracted from it is automatically true. All imported claims are inserted with status `unreviewed`. A separate claim-level review with rationale and reviewer is required before approval. Rights clearance is independent of trust: do not infer reuse permission from institutional authority or a trusted-source label. The importer does not create or modify Layer-2 taxonomy or score instances.
+
+Imports are transactional and content-hash idempotent. Repeating an identical package returns `already_imported`; a reused batch ID with changed content is rejected. The additive SQLite migration creates source-assessment and import-batch/record tables. The shared database binary is updated only when the importer or database initializer is actually run against that checkout's tracked database; this code change alone does not fabricate or insert source records.
