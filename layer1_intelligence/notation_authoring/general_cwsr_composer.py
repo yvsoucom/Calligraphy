@@ -33,9 +33,9 @@ try:
     )
     from layer1_intelligence.notation_authoring.external_instance_evidence import apply_provisional_external_evidence
     from layer1_intelligence.knowledge.reviewed_calligraphy_evidence import (
-    apply_reviewed_component_evidence, apply_reviewed_compound_stroke_evidence,
-)
-from layer1_intelligence.knowledge.knowledge_discovery import (
+        apply_reviewed_component_evidence, apply_reviewed_compound_stroke_evidence,
+    )
+    from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
     )
@@ -44,6 +44,9 @@ except ImportError:
     from taxonomy_annotation_mapper import apply_explicit_taxonomy_annotations
     from taxonomy_mapping_agent import assess_taxonomy_candidates, select_ranked_applicable_findings
     from layer1_intelligence.notation_authoring.external_instance_evidence import apply_provisional_external_evidence
+    from layer1_intelligence.knowledge.reviewed_calligraphy_evidence import (
+        apply_reviewed_component_evidence, apply_reviewed_compound_stroke_evidence,
+    )
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
