@@ -751,6 +751,71 @@
               "pattern": "^[A-Fa-f0-9]{40}$"
             }
           }
+        },
+        "character_sequence_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "component_sequence_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "component_membership": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "component_id",
+            "component_sequence_index",
+            "character_sequence_index",
+            "review_required"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "ASSIGNED",
+                "UNRESOLVED"
+              ]
+            },
+            "component_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "component_sequence_index": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "character_sequence_index": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "review_required": {
+              "type": "boolean"
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "provenance_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          }
         }
       }
     },
