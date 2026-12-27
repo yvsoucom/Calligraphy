@@ -30,14 +30,12 @@ from jsonschema import Draft202012Validator
 
 try:
     from layer1_intelligence.notation_authoring.component_decomposition import apply_reviewed_component_trees
-try:
-    from layer1_intelligence.notation_authoring.multi_source_decomposition import apply_multi_source_decomposition
-except ImportError:
-    from multi_source_decomposition import apply_multi_source_decomposition
     from layer1_intelligence.notation_authoring.cns11643_provider import CNS11643Provider, apply_cns11643_component_trees
+    from layer1_intelligence.notation_authoring.multi_source_decomposition import apply_multi_source_decomposition
 except ImportError:
     from component_decomposition import apply_reviewed_component_trees
     from cns11643_provider import CNS11643Provider, apply_cns11643_component_trees
+    from multi_source_decomposition import apply_multi_source_decomposition
 
 try:
     from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
