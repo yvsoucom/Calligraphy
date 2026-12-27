@@ -102,7 +102,33 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
-                  "attributes": {}
+                  "attributes": {
+                    "character_component_structure": {
+                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                      "epistemic_status": "SOURCED_CANDIDATE",
+                      "review_required": true,
+                      "operator": "stl",
+                      "components": [
+                        {
+                          "glyph": "广"
+                        },
+                        {
+                          "glyph": "木"
+                        }
+                      ],
+                      "source_line": "床:stl(广,木)",
+                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
+                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
+                      "provenance_refs": [
+                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                      ],
+                      "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition."
+                      ]
+                    }
+                  }
                 },
                 "size": {
                   "mode": "uniform",
@@ -409,6 +435,36 @@
                     }
                   ]
                 },
+                "components": [
+                  {
+                    "component_id": "line-1-char-1:component:1",
+                    "glyph": "广",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  },
+                  {
+                    "component_id": "line-1-char-1:component:2",
+                    "glyph": "木",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  }
+                ],
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -428,7 +484,33 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
-                  "attributes": {}
+                  "attributes": {
+                    "character_component_structure": {
+                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                      "epistemic_status": "SOURCED_CANDIDATE",
+                      "review_required": true,
+                      "operator": "d",
+                      "components": [
+                        {
+                          "glyph": "䒑"
+                        },
+                        {
+                          "glyph": "刖"
+                        }
+                      ],
+                      "source_line": "前:d(䒑,刖)",
+                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
+                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
+                      "provenance_refs": [
+                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                      ],
+                      "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition."
+                      ]
+                    }
+                  }
                 },
                 "size": {
                   "mode": "uniform",
@@ -817,6 +899,36 @@
                     }
                   ]
                 },
+                "components": [
+                  {
+                    "component_id": "line-1-char-2:component:1",
+                    "glyph": "䒑",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  },
+                  {
+                    "component_id": "line-1-char-2:component:2",
+                    "glyph": "刖",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  }
+                ],
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -1571,7 +1683,7 @@
                   "language_scope": "zh-Hans",
                   "standard_number": "GF 0013—2009",
                   "source_refs": [
-                    "gf0013_2009_independent_character_standard"
+                    "knowledge.standard.gf0013_2009.modern_common_independent_characters"
                   ],
                   "provenance_refs": [
                     "prov-gf0013-2009"
@@ -1586,7 +1698,33 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
-                  "attributes": {}
+                  "attributes": {
+                    "character_component_structure": {
+                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                      "epistemic_status": "SOURCED_CANDIDATE",
+                      "review_required": true,
+                      "operator": "d/t",
+                      "components": [
+                        {
+                          "glyph": "⺌"
+                        },
+                        {
+                          "glyph": "兀"
+                        }
+                      ],
+                      "source_line": "光:d/t(⺌,兀)",
+                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
+                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
+                      "provenance_refs": [
+                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                      ],
+                      "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition."
+                      ]
+                    }
+                  }
                 },
                 "size": {
                   "mode": "uniform",
@@ -1852,6 +1990,36 @@
                     }
                   ]
                 },
+                "components": [
+                  {
+                    "component_id": "line-1-char-5:component:1",
+                    "glyph": "⺌",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  },
+                  {
+                    "component_id": "line-1-char-5:component:2",
+                    "glyph": "兀",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  }
+                ],
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -1937,6 +2105,40 @@
                       "character_form": "Exact Unicode glyph in Hanzi Writer Data; standard font-derived character geometry. This is not a calligrapher-specific brush exemplar.",
                       "source_title": "Hanzi Writer Data (v2.0.1), derived from Make Me a Hanzi",
                       "source_license": "Arphic Public License (APL), as stated by upstream README and package metadata; accompanying license copy at layer1_intelligence/knowledge/sources/calligraphy/licenses/ARPHICPL.TXT"
+                    },
+                    "character_component_structure": {
+                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                      "epistemic_status": "SOURCED_CANDIDATE",
+                      "review_required": true,
+                      "operator": "a",
+                      "components": [
+                        {
+                          "glyph": "𠤕"
+                        },
+                        {
+                          "glyph": "intermediate:39595",
+                          "operator": "d",
+                          "components": [
+                            {
+                              "glyph": "龴"
+                            },
+                            {
+                              "glyph": "疋"
+                            }
+                          ]
+                        }
+                      ],
+                      "source_line": "疑:a(𠤕,39595); 39595:d(龴,疋)",
+                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
+                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
+                      "provenance_refs": [
+                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                      ],
+                      "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition."
+                      ]
                     }
                   },
                   "source_refs": [
@@ -2425,6 +2627,70 @@
                     }
                   ]
                 },
+                "components": [
+                  {
+                    "component_id": "line-2-char-1:component:1",
+                    "glyph": "𠤕",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  },
+                  {
+                    "component_id": "line-2-char-1:component:2",
+                    "glyph": "intermediate:39595",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review.",
+                    "child_component_ids": [
+                      "line-2-char-1:component:2:1",
+                      "line-2-char-1:component:2:2"
+                    ]
+                  },
+                  {
+                    "component_id": "line-2-char-1:component:2:1",
+                    "glyph": "龴",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review.",
+                    "parent_component_id": "line-2-char-1:component:2"
+                  },
+                  {
+                    "component_id": "line-2-char-1:component:2:2",
+                    "glyph": "疋",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review.",
+                    "parent_component_id": "line-2-char-1:component:2"
+                  }
+                ],
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -2444,7 +2710,33 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
-                  "attributes": {}
+                  "attributes": {
+                    "character_component_structure": {
+                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                      "epistemic_status": "SOURCED_CANDIDATE",
+                      "review_required": true,
+                      "operator": "d",
+                      "components": [
+                        {
+                          "glyph": "日"
+                        },
+                        {
+                          "glyph": "𤴓"
+                        }
+                      ],
+                      "source_line": "是:d(日,𤴓)",
+                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
+                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
+                      "provenance_refs": [
+                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                      ],
+                      "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition."
+                      ]
+                    }
+                  }
                 },
                 "size": {
                   "mode": "uniform",
@@ -2833,6 +3125,36 @@
                     }
                   ]
                 },
+                "components": [
+                  {
+                    "component_id": "line-2-char-2:component:1",
+                    "glyph": "日",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  },
+                  {
+                    "component_id": "line-2-char-2:component:2",
+                    "glyph": "𤴓",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  }
+                ],
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -2852,7 +3174,33 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
-                  "attributes": {}
+                  "attributes": {
+                    "character_component_structure": {
+                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                      "epistemic_status": "SOURCED_CANDIDATE",
+                      "review_required": true,
+                      "operator": "a",
+                      "components": [
+                        {
+                          "glyph": "土"
+                        },
+                        {
+                          "glyph": "也"
+                        }
+                      ],
+                      "source_line": "地:a(土,也)",
+                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
+                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
+                      "provenance_refs": [
+                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                      ],
+                      "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition."
+                      ]
+                    }
+                  }
                 },
                 "size": {
                   "mode": "uniform",
@@ -3118,6 +3466,36 @@
                     }
                   ]
                 },
+                "components": [
+                  {
+                    "component_id": "line-2-char-3:component:1",
+                    "glyph": "土",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  },
+                  {
+                    "component_id": "line-2-char-3:component:2",
+                    "glyph": "也",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  }
+                ],
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -3289,7 +3667,7 @@
                   "language_scope": "zh-Hans",
                   "standard_number": "GF 0013—2009",
                   "source_refs": [
-                    "gf0013_2009_independent_character_standard"
+                    "knowledge.standard.gf0013_2009.modern_common_independent_characters"
                   ],
                   "provenance_refs": [
                     "prov-gf0013-2009"
@@ -3316,6 +3694,31 @@
                       "character_form": "Exact Unicode glyph in Hanzi Writer Data; standard font-derived character geometry. This is not a calligrapher-specific brush exemplar.",
                       "source_title": "Hanzi Writer Data (v2.0.1), derived from Make Me a Hanzi",
                       "source_license": "Arphic Public License (APL), as stated by upstream README and package metadata; accompanying license copy at layer1_intelligence/knowledge/sources/calligraphy/licenses/ARPHICPL.TXT"
+                    },
+                    "character_component_structure": {
+                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                      "epistemic_status": "SOURCED_CANDIDATE",
+                      "review_required": true,
+                      "operator": "d",
+                      "components": [
+                        {
+                          "glyph": "雨"
+                        },
+                        {
+                          "glyph": "相"
+                        }
+                      ],
+                      "source_line": "霜:d(雨,相)",
+                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
+                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
+                      "provenance_refs": [
+                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                      ],
+                      "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition."
+                      ]
                     }
                   },
                   "source_refs": [
@@ -3903,6 +4306,36 @@
                     }
                   ]
                 },
+                "components": [
+                  {
+                    "component_id": "line-2-char-5:component:1",
+                    "glyph": "雨",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  },
+                  {
+                    "component_id": "line-2-char-5:component:2",
+                    "glyph": "相",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  }
+                ],
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -3976,7 +4409,42 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
-                  "attributes": {}
+                  "attributes": {
+                    "character_component_structure": {
+                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                      "epistemic_status": "SOURCED_CANDIDATE",
+                      "review_required": true,
+                      "operator": "d",
+                      "components": [
+                        {
+                          "glyph": "兴"
+                        },
+                        {
+                          "glyph": "intermediate:37024",
+                          "operator": "lock",
+                          "components": [
+                            {
+                              "glyph": "二"
+                            },
+                            {
+                              "glyph": "㇑"
+                            }
+                          ]
+                        }
+                      ],
+                      "source_line": "举:d(兴,37024); 37024:lock(二,㇑)",
+                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
+                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
+                      "provenance_refs": [
+                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                      ],
+                      "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition."
+                      ]
+                    }
+                  }
                 },
                 "size": {
                   "mode": "uniform",
@@ -4365,6 +4833,70 @@
                     }
                   ]
                 },
+                "components": [
+                  {
+                    "component_id": "line-3-char-1:component:1",
+                    "glyph": "兴",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  },
+                  {
+                    "component_id": "line-3-char-1:component:2",
+                    "glyph": "intermediate:37024",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review.",
+                    "child_component_ids": [
+                      "line-3-char-1:component:2:1",
+                      "line-3-char-1:component:2:2"
+                    ]
+                  },
+                  {
+                    "component_id": "line-3-char-1:component:2:1",
+                    "glyph": "二",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review.",
+                    "parent_component_id": "line-3-char-1:component:2"
+                  },
+                  {
+                    "component_id": "line-3-char-1:component:2:2",
+                    "glyph": "㇑",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review.",
+                    "parent_component_id": "line-3-char-1:component:2"
+                  }
+                ],
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -4618,7 +5150,7 @@
                   "language_scope": "zh-Hans",
                   "standard_number": "GF 0013—2009",
                   "source_refs": [
-                    "gf0013_2009_independent_character_standard"
+                    "knowledge.standard.gf0013_2009.modern_common_independent_characters"
                   ],
                   "provenance_refs": [
                     "prov-gf0013-2009"
@@ -4645,6 +5177,31 @@
                       "character_form": "Exact Unicode glyph in Hanzi Writer Data; standard font-derived character geometry. This is not a calligrapher-specific brush exemplar.",
                       "source_title": "Hanzi Writer Data (v2.0.1), derived from Make Me a Hanzi",
                       "source_license": "Arphic Public License (APL), as stated by upstream README and package metadata; accompanying license copy at layer1_intelligence/knowledge/sources/calligraphy/licenses/ARPHICPL.TXT"
+                    },
+                    "character_component_structure": {
+                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                      "epistemic_status": "SOURCED_CANDIDATE",
+                      "review_required": true,
+                      "operator": "d",
+                      "components": [
+                        {
+                          "glyph": "肓"
+                        },
+                        {
+                          "glyph": "王"
+                        }
+                      ],
+                      "source_line": "望:d(肓,王)",
+                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
+                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
+                      "provenance_refs": [
+                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                      ],
+                      "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition."
+                      ]
                     }
                   },
                   "source_refs": [
@@ -5034,6 +5591,36 @@
                     }
                   ]
                 },
+                "components": [
+                  {
+                    "component_id": "line-3-char-3:component:1",
+                    "glyph": "肓",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  },
+                  {
+                    "component_id": "line-3-char-3:component:2",
+                    "glyph": "王",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  }
+                ],
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -5788,7 +6375,7 @@
                   "language_scope": "zh-Hans",
                   "standard_number": "GF 0013—2009",
                   "source_refs": [
-                    "gf0013_2009_independent_character_standard"
+                    "knowledge.standard.gf0013_2009.modern_common_independent_characters"
                   ],
                   "provenance_refs": [
                     "prov-gf0013-2009"
@@ -5857,7 +6444,33 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
-                  "attributes": {}
+                  "attributes": {
+                    "character_component_structure": {
+                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                      "epistemic_status": "SOURCED_CANDIDATE",
+                      "review_required": true,
+                      "operator": "a",
+                      "components": [
+                        {
+                          "glyph": "亻"
+                        },
+                        {
+                          "glyph": "氐"
+                        }
+                      ],
+                      "source_line": "低:a(亻,氐)",
+                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
+                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
+                      "provenance_refs": [
+                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                      ],
+                      "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition."
+                      ]
+                    }
+                  }
                 },
                 "size": {
                   "mode": "uniform",
@@ -6164,6 +6777,36 @@
                     }
                   ]
                 },
+                "components": [
+                  {
+                    "component_id": "line-4-char-1:component:1",
+                    "glyph": "亻",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  },
+                  {
+                    "component_id": "line-4-char-1:component:2",
+                    "glyph": "氐",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  }
+                ],
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -6417,7 +7060,7 @@
                   "language_scope": "zh-Hans",
                   "standard_number": "GF 0013—2009",
                   "source_refs": [
-                    "gf0013_2009_independent_character_standard"
+                    "knowledge.standard.gf0013_2009.modern_common_independent_characters"
                   ],
                   "provenance_refs": [
                     "prov-gf0013-2009"
@@ -6432,7 +7075,33 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
-                  "attributes": {}
+                  "attributes": {
+                    "character_component_structure": {
+                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                      "epistemic_status": "SOURCED_CANDIDATE",
+                      "review_required": true,
+                      "operator": "d",
+                      "components": [
+                        {
+                          "glyph": "田"
+                        },
+                        {
+                          "glyph": "心"
+                        }
+                      ],
+                      "source_line": "思:d(田,心)",
+                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
+                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
+                      "provenance_refs": [
+                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                      ],
+                      "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition."
+                      ]
+                    }
+                  }
                 },
                 "size": {
                   "mode": "uniform",
@@ -6821,6 +7490,36 @@
                     }
                   ]
                 },
+                "components": [
+                  {
+                    "component_id": "line-4-char-3:component:1",
+                    "glyph": "田",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  },
+                  {
+                    "component_id": "line-4-char-3:component:2",
+                    "glyph": "心",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  }
+                ],
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -6840,7 +7539,33 @@
                 "information": {
                   "epistemic_status": "authored",
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
-                  "attributes": {}
+                  "attributes": {
+                    "character_component_structure": {
+                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                      "epistemic_status": "SOURCED_CANDIDATE",
+                      "review_required": true,
+                      "operator": "a",
+                      "components": [
+                        {
+                          "glyph": "古"
+                        },
+                        {
+                          "glyph": "攵"
+                        }
+                      ],
+                      "source_line": "故:a(古,攵)",
+                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
+                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
+                      "provenance_refs": [
+                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                      ],
+                      "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition."
+                      ]
+                    }
+                  }
                 },
                 "size": {
                   "mode": "uniform",
@@ -7229,6 +7954,36 @@
                     }
                   ]
                 },
+                "components": [
+                  {
+                    "component_id": "line-4-char-4:component:1",
+                    "glyph": "古",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  },
+                  {
+                    "component_id": "line-4-char-4:component:2",
+                    "glyph": "攵",
+                    "role": "structural_component",
+                    "decomposition_status": "candidate",
+                    "origin": "sourced",
+                    "source_refs": [
+                      "https://github.com/amake/cjk-decomp"
+                    ],
+                    "provenance_refs": [
+                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                    ],
+                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                  }
+                ],
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -7400,7 +8155,7 @@
                   "language_scope": "zh-Hans",
                   "standard_number": "GF 0013—2009",
                   "source_refs": [
-                    "gf0013_2009_independent_character_standard"
+                    "knowledge.standard.gf0013_2009.modern_common_independent_characters"
                   ],
                   "provenance_refs": [
                     "prov-gf0013-2009"
