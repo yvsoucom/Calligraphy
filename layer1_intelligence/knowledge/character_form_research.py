@@ -119,16 +119,30 @@ def build_character_form_search_requests(
         gf_hit = language in {"zh-Hans", "zh-CN"} and glyph in positive_independent
         if gf_hit:
             continue
-        for form, source_ids in (
-            ("simplified_zh_Hans", INDEPENDENT_SOURCE_IDS + (COMPOUND_SOURCE_IDS[0],)),
-            ("traditional_zh_Hant", COMPOUND_SOURCE_IDS[1:] + SUPPLEMENTARY_SOURCE_IDS),
-        ):
+        targets = []
+        if not gf_hit:
+            targets.append((
+                "simplified_zh_Hans_official",
+                INDEPENDENT_SOURCE_IDS + (COMPOUND_SOURCE_IDS[0],),
+                "simplified Chinese exact-glyph independent-character and component standards",
+            ))
+        targets.append((
+            "traditional_zh_Hant_official",
+            (COMPOUND_SOURCE_IDS[0], COMPOUND_SOURCE_IDS[1], COMPOUND_SOURCE_IDS[2]),
+            "traditional Chinese exact-glyph official dictionary and component lookup",
+        ))
+        targets.append((
+            "cross_script_ids_supplementary",
+            SUPPLEMENTARY_SOURCE_IDS,
+            "supplementary IDS and Unicode variant metadata cross-check",
+        ))
+        for form, source_ids, intent in targets:
             domains = _source_domains(resources, source_ids)
             site_clause = " OR ".join(f"site:{domain}" for domain in domains)
             query = (
                 f'"{glyph}" {codepoint} {form.replace("_", " ")} '
                 f'Chinese character independent character compound character '
-                f'component decomposition IDS ({site_clause})'
+                f'component decomposition IDS {intent} ({site_clause})'
             )
             task_id = f"character-form-{ord(glyph):04X}-{form}"
             requests.append({
@@ -143,6 +157,7 @@ def build_character_form_search_requests(
                 "exact_glyph": glyph,
                 "code_point": codepoint,
                 "query_form": form,
+                "query_intent": intent,
                 "script_profile": script_profile,
                 "registered_source_ids": list(source_ids),
                 "registered_source_urls": {
