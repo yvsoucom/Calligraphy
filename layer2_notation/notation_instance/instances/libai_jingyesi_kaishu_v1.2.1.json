@@ -504,7 +504,8 @@
                   },
                   "source_refs": [
                     "knowledge.source.babelstone_ids",
-                    "knowledge.source.cjkvi_ids"
+                    "knowledge.source.cjkvi_ids",
+                    "knowledge.source.yi_bai_ids"
                   ],
                   "source_records": [
                     {
@@ -537,7 +538,8 @@
                   ],
                   "provenance_refs": [
                     "prov-decomposition-babelstone_ids",
-                    "prov-decomposition-cjkvi_ids"
+                    "prov-decomposition-cjkvi_ids",
+                    "prov-decomposition-yi_bai_ids"
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 床. No stroke ownership or character-form class is inferred."
                 },
@@ -1063,7 +1065,8 @@
                   },
                   "source_refs": [
                     "knowledge.source.babelstone_ids",
-                    "knowledge.source.cjkvi_ids"
+                    "knowledge.source.cjkvi_ids",
+                    "knowledge.source.yi_bai_ids"
                   ],
                   "source_records": [
                     {
@@ -1096,7 +1099,8 @@
                   ],
                   "provenance_refs": [
                     "prov-decomposition-babelstone_ids",
-                    "prov-decomposition-cjkvi_ids"
+                    "prov-decomposition-cjkvi_ids",
+                    "prov-decomposition-yi_bai_ids"
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 前. Conflicting source expressions are retained in source_records; selection does not prove calligraphic component membership. No stroke ownership or character-form class is inferred."
                 },
@@ -2230,7 +2234,8 @@
                   },
                   "source_refs": [
                     "knowledge.source.babelstone_ids",
-                    "knowledge.source.cjkvi_ids"
+                    "knowledge.source.cjkvi_ids",
+                    "knowledge.source.yi_bai_ids"
                   ],
                   "source_records": [
                     {
@@ -2263,7 +2268,8 @@
                   ],
                   "provenance_refs": [
                     "prov-decomposition-babelstone_ids",
-                    "prov-decomposition-cjkvi_ids"
+                    "prov-decomposition-cjkvi_ids",
+                    "prov-decomposition-yi_bai_ids"
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 光. No stroke ownership or character-form class is inferred."
                 },
@@ -2996,7 +3002,8 @@
                   },
                   "source_refs": [
                     "knowledge.source.babelstone_ids",
-                    "knowledge.source.cjkvi_ids"
+                    "knowledge.source.cjkvi_ids",
+                    "knowledge.source.yi_bai_ids"
                   ],
                   "source_records": [
                     {
@@ -3029,7 +3036,8 @@
                   ],
                   "provenance_refs": [
                     "prov-decomposition-babelstone_ids",
-                    "prov-decomposition-cjkvi_ids"
+                    "prov-decomposition-cjkvi_ids",
+                    "prov-decomposition-yi_bai_ids"
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 疑. No stroke ownership or character-form class is inferred."
                 },
@@ -3536,7 +3544,8 @@
                   },
                   "source_refs": [
                     "knowledge.source.babelstone_ids",
-                    "knowledge.source.cjkvi_ids"
+                    "knowledge.source.cjkvi_ids",
+                    "knowledge.source.yi_bai_ids"
                   ],
                   "source_records": [
                     {
@@ -3569,7 +3578,8 @@
                   ],
                   "provenance_refs": [
                     "prov-decomposition-babelstone_ids",
-                    "prov-decomposition-cjkvi_ids"
+                    "prov-decomposition-cjkvi_ids",
+                    "prov-decomposition-yi_bai_ids"
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 是. No stroke ownership or character-form class is inferred."
                 },
@@ -3953,7 +3963,8 @@
                   },
                   "source_refs": [
                     "knowledge.source.babelstone_ids",
-                    "knowledge.source.cjkvi_ids"
+                    "knowledge.source.cjkvi_ids",
+                    "knowledge.source.yi_bai_ids"
                   ],
                   "source_records": [
                     {
@@ -3986,7 +3997,8 @@
                   ],
                   "provenance_refs": [
                     "prov-decomposition-babelstone_ids",
-                    "prov-decomposition-cjkvi_ids"
+                    "prov-decomposition-cjkvi_ids",
+                    "prov-decomposition-yi_bai_ids"
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 地. No stroke ownership or character-form class is inferred."
                 },
@@ -4869,7 +4881,8 @@
                   },
                   "source_refs": [
                     "knowledge.source.babelstone_ids",
-                    "knowledge.source.cjkvi_ids"
+                    "knowledge.source.cjkvi_ids",
+                    "knowledge.source.yi_bai_ids"
                   ],
                   "source_records": [
                     {
@@ -4902,7 +4915,8 @@
                   ],
                   "provenance_refs": [
                     "prov-decomposition-babelstone_ids",
-                    "prov-decomposition-cjkvi_ids"
+                    "prov-decomposition-cjkvi_ids",
+                    "prov-decomposition-yi_bai_ids"
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 霜. No stroke ownership or character-form class is inferred."
                 },
@@ -5506,7 +5520,8 @@
                   },
                   "source_refs": [
                     "knowledge.source.babelstone_ids",
-                    "knowledge.source.cjkvi_ids"
+                    "knowledge.source.cjkvi_ids",
+                    "knowledge.source.yi_bai_ids"
                   ],
                   "source_records": [
                     {
@@ -5539,7 +5554,8 @@
                   ],
                   "provenance_refs": [
                     "prov-decomposition-babelstone_ids",
-                    "prov-decomposition-cjkvi_ids"
+                    "prov-decomposition-cjkvi_ids",
+                    "prov-decomposition-yi_bai_ids"
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 举. Conflicting source expressions are retained in source_records; selection does not prove calligraphic component membership. No stroke ownership or character-form class is inferred."
                 },
@@ -6325,7 +6341,8 @@
                   },
                   "source_refs": [
                     "knowledge.source.babelstone_ids",
-                    "knowledge.source.cjkvi_ids"
+                    "knowledge.source.cjkvi_ids",
+                    "knowledge.source.yi_bai_ids"
                   ],
                   "source_records": [
                     {
@@ -6358,7 +6375,8 @@
                   ],
                   "provenance_refs": [
                     "prov-decomposition-babelstone_ids",
-                    "prov-decomposition-cjkvi_ids"
+                    "prov-decomposition-cjkvi_ids",
+                    "prov-decomposition-yi_bai_ids"
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 望. No stroke ownership or character-form class is inferred."
                 },
@@ -7587,7 +7605,8 @@
                   },
                   "source_refs": [
                     "knowledge.source.babelstone_ids",
-                    "knowledge.source.cjkvi_ids"
+                    "knowledge.source.cjkvi_ids",
+                    "knowledge.source.yi_bai_ids"
                   ],
                   "source_records": [
                     {
@@ -7620,7 +7639,8 @@
                   ],
                   "provenance_refs": [
                     "prov-decomposition-babelstone_ids",
-                    "prov-decomposition-cjkvi_ids"
+                    "prov-decomposition-cjkvi_ids",
+                    "prov-decomposition-yi_bai_ids"
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 低. No stroke ownership or character-form class is inferred."
                 },
@@ -8376,7 +8396,8 @@
                   },
                   "source_refs": [
                     "knowledge.source.babelstone_ids",
-                    "knowledge.source.cjkvi_ids"
+                    "knowledge.source.cjkvi_ids",
+                    "knowledge.source.yi_bai_ids"
                   ],
                   "source_records": [
                     {
@@ -8409,7 +8430,8 @@
                   ],
                   "provenance_refs": [
                     "prov-decomposition-babelstone_ids",
-                    "prov-decomposition-cjkvi_ids"
+                    "prov-decomposition-cjkvi_ids",
+                    "prov-decomposition-yi_bai_ids"
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 思. No stroke ownership or character-form class is inferred."
                 },
@@ -8916,7 +8938,8 @@
                   },
                   "source_refs": [
                     "knowledge.source.babelstone_ids",
-                    "knowledge.source.cjkvi_ids"
+                    "knowledge.source.cjkvi_ids",
+                    "knowledge.source.yi_bai_ids"
                   ],
                   "source_records": [
                     {
@@ -8949,7 +8972,8 @@
                   ],
                   "provenance_refs": [
                     "prov-decomposition-babelstone_ids",
-                    "prov-decomposition-cjkvi_ids"
+                    "prov-decomposition-cjkvi_ids",
+                    "prov-decomposition-yi_bai_ids"
                   ],
                   "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 故. No stroke ownership or character-form class is inferred."
                 },

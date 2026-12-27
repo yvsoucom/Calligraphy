@@ -898,17 +898,35 @@
           "selected_rating": 4.6,
           "alternatives": [
             {
-              "source_id": "babelstone_ids",
-              "rating": 4.6,
-              "ids": "⿱䒑⿰⺝刂"
-            },
-            {
               "source_id": "cjkvi_ids",
               "rating": 4.4,
-              "ids": "⿱䒑刖"
+              "ids": "⿱䒑刖",
+              "evidence_status": "parsed_decomposition",
+              "regions": []
+            },
+            {
+              "source_id": "babelstone_ids",
+              "rating": 4.6,
+              "ids": "⿱䒑⿰⺝刂",
+              "evidence_status": "parsed_decomposition",
+              "regions": [
+                "G",
+                "H",
+                "J",
+                "K",
+                "P",
+                "V"
+              ]
+            },
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿱䒑.刖s(.);⿱䒑.刖.(T);⿱䒑.⿰⿵冂.⺀刂(dd)",
+              "evidence_status": "unparsed_source_expression",
+              "regions": []
             }
           ],
-          "resolution": "highest_rated_applicable_source_selected; alternatives retained"
+          "resolution": "highest_rated_applicable_parseable_source_selected; all source assertions retained"
         },
         {
           "character_id": "line-3-char-1",
@@ -917,17 +935,176 @@
           "selected_rating": 4.6,
           "alternatives": [
             {
-              "source_id": "babelstone_ids",
-              "rating": 4.6,
-              "ids": "⿱兴𰀁"
-            },
-            {
               "source_id": "cjkvi_ids",
               "rating": 4.4,
-              "ids": "⿱兴⿻二丨"
+              "ids": "⿱兴⿻二丨",
+              "evidence_status": "parsed_decomposition",
+              "regions": []
+            },
+            {
+              "source_id": "babelstone_ids",
+              "rating": 4.6,
+              "ids": "⿱兴𰀁",
+              "evidence_status": "parsed_decomposition",
+              "regions": [
+                "G"
+              ]
+            },
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿱兴n𰀁.",
+              "evidence_status": "unparsed_source_expression",
+              "regions": []
             }
           ],
-          "resolution": "highest_rated_applicable_source_selected; alternatives retained"
+          "resolution": "highest_rated_applicable_parseable_source_selected; all source assertions retained"
+        }
+      ],
+      "unparsed_source_occurrences": [
+        {
+          "character_id": "line-1-char-1",
+          "glyph": "床",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿸广.木.(.);⿸广J木.(J)"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-1-char-2",
+          "glyph": "前",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿱䒑.刖s(.);⿱䒑.刖.(T);⿱䒑.⿰⿵冂.⺀刂(dd)"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-1-char-5",
+          "glyph": "光",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿱⺌兀.(.);⿱⺌兀t(t)"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-2-char-1",
+          "glyph": "疑",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿰⿱匕.矢d⿱龴.疋(.);⿰𠤕T⿱龴.疋(H)"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-2-char-2",
+          "glyph": "是",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿱日𤴓\t⿱旦.龰."
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-2-char-3",
+          "glyph": "地",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿰土t也.(.);⿰土t也H(H)"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-2-char-5",
+          "glyph": "霜",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿱雨jgh相(.);⿱雨jgt相(H)"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-3-char-1",
+          "glyph": "举",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿱兴n𰀁."
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-3-char-3",
+          "glyph": "望",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿱⿰亡.t月.王.(.);⿱⿰亡H𱼀.𡈼.(H);⿱⿰亡J月.王.(J);⿱⿰亡st月.王.(V)"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-4-char-1",
+          "glyph": "低",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿰亻氐.(.);⿰亻氐H(H)"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-4-char-3",
+          "glyph": "思",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿱田心"
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
+        },
+        {
+          "character_id": "line-4-char-4",
+          "glyph": "故",
+          "sources": [
+            {
+              "source_id": "yi_bai_ids",
+              "rating": 4,
+              "ids": "⿰古攵."
+            }
+          ],
+          "status": "preserved_raw; not interpreted as a confirmed conflict"
         }
       ],
       "source_snapshot": "sources/calligraphy/decomposition_datasets/li_bai_ids_crosscheck_v1.json",
