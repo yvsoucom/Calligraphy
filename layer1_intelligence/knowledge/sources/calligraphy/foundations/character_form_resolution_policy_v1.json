@@ -84,7 +84,8 @@
       "official government standards and government datasets",
       "official university or national research-institution dictionaries/databases",
       "Unicode/standards bodies for identity and variant metadata",
-      "maintained research datasets such as CHISE and cjkvi-ids as secondary candidates"
+      "maintained research datasets such as CHISE and cjkvi-ids as secondary candidates",
+      "maintained community-edited character reference databases such as Dong Chinese Wiki as secondary candidate sources; check per-entry verification and cited lineage"
     ],
     "minimum_capture": [
       "source_id if registered, otherwise provisional source record",
@@ -112,7 +113,8 @@
     "cns11643_full_character_library": "Official Taiwan character dataset for traditional glyph identity, component lookup and other character attributes; check exact record and dataset terms.",
     "chise_ids_database": "Research IDS alternatives and broader character coverage; supplementary only.",
     "cjkvi_ids_dataset": "Research IDS alternatives and cross-checking; supplementary only, with file-specific licensing and CHISE lineage caveats.",
-    "unicode_unihan_database": "Unicode identity, variant/source mappings and radical-stroke metadata; not a component decomposition or 独体/合体 classifier."
+    "unicode_unihan_database": "Unicode identity, variant/source mappings and radical-stroke metadata; not a component decomposition or 独体/合体 classifier.",
+    "dong_chinese_character_wiki": "Supplementary character-origin and component-role reference with downloadable CC BY-SA 4.0 JSONL data; use entry-specific verification status and cited sources, and do not treat as an official standard or calligraphy-specific decomposition authority."
   },
   "output_contract": {
     "character_form_type": [
@@ -150,7 +152,8 @@
     "The sources registered here do not yet provide a complete, authoritative positive 独体字 list for every traditional Chinese jurisdiction and every historical/script form.",
     "The Taiwan MOE Character Variants Dictionary explicitly says its IDS data are incomplete and continuously updated.",
     "CNS11643 component search and a source IDS are not automatically equivalent to a calligraphic component decomposition.",
-    "The policy does not infer brush geometry, stroke trajectories, pressure, speed or historical performance."
+    "The policy does not infer brush geometry, stroke trajectories, pressure, speed or historical performance.",
+    "Dong Chinese Wiki is a community-edited secondary source. Its CC BY-SA 4.0 dump license does not relicense third-party materials cited or embedded in individual entries; preserve attribution and distinguish etymological explanations from modern calligraphic component segmentation."
   ],
   "status": "research_policy_ready_for_composer_integration",
   "created_date": "2026-12-28"
