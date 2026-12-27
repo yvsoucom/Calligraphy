@@ -6361,3 +6361,55 @@ GitHub Actions review workflow was queued for the latest compiler/test changes a
 
 ### Follow-up validation correction
 The first focused CRS workflow exposed a test-only wording mismatch: the implementation emitted the diagnostic text “153 stroke records do not yet…” while the test expected “153 strokes remain”. The fail-closed implementation behaved as intended; the test assertion was corrected to match the actual diagnostic. The corrected test is committed as `d11b11ace078f5b6aaa38625828b2465199ff196`. Await the subsequent workflow run before treating validation as passed.
+
+
+## 2026-12-28 — Composer owns character components and compound-stroke organization
+
+### User direction and architecture decision
+The user clarified the intended simulator rules:
+- When a character has component parts, downstream realization should use those component parts.
+- When a character stroke is compound, its constituent stroke units should be organized under the compound stroke.
+- These structures should be authored by the general CWSR composer first, not guessed by the simulator.
+- Save this discussion and continue the composer/compiler-first workflow.
+
+Agreed responsibility split:
+1. **Composer / Layer 1 authoring:** attach source-attributed character component structures; author or preserve explicit compound-stroke constituent sequences; retain ordering, provenance, and review state. No inferred segmentation.
+2. **Compiler:** validate authored structures and normalize them into CRS component/compound relationships. Preserve unresolved candidates and block CRS score-instance generation if any required stroke remains unsolved.
+3. **Simulator:** consume the compiled component tree and compound-stroke grouping. It should not independently infer character decomposition or split a compound stroke.
+
+### Composer changes
+Updated `layer1_intelligence/notation_authoring/general_cwsr_composer.py`:
+- Added a Layer-1 decomposition knowledge loader for the curated MIT CJK decomposition file.
+- For matching glyphs, writes `information.attributes.character_component_structure` with recursive components, operator, source record, source revision, license, provenance, and explicit `SOURCE_DECOMPOSITION_CANDIDATE` / `review_required=true` status.
+- Does not promote pictorial decomposition to verified calligraphic component segmentation or infer stroke order from it.
+- Adds `compound_stroke_structure` to a stroke only when its taxonomy concept is recognized as compound. If explicit ordered `component_stroke_ids` exist, they are preserved as a constituent sequence; otherwise the structure is explicitly `UNRESOLVED_CONSTITUENT_SEQUENCE`. It never derives constituents from a compound name alone.
+- Adds component/compound coverage summaries to the composer report.
+
+### Knowledge-file format and license
+Updated `layer1_intelligence/knowledge/sources/calligraphy/foundations/character_decomposition_cjk_decomp_mit_2026.json`:
+- Removed the leading HTML comment so the file is strict JSON.
+- Moved the required copyright/SPDX/root-LICENSE notice into the top-level `$comment` metadata.
+- Preserved selected MIT license and upstream attribution/revision.
+
+License-header audit:
+- Composer and regression test retain the required Python copyright/SPDX/root-LICENSE headers.
+- Decomposition JSON has the syntax-compatible `$comment` license notice.
+- Dialogue log retains its repository MIT notice.
+- No new files were created.
+
+### Regression test
+Updated `tests/test_recursive_general_cwsr_composer.py` to check that:
+- sourced character decomposition candidates attach with provenance and remain review-required;
+- explicitly supplied compound constituent stroke IDs are preserved in order;
+- a compound stroke without constituent IDs is marked unresolved rather than guessed;
+- composer coverage counts reflect both cases.
+
+### Boundaries and stop condition
+- This iteration authors candidate component structures and explicit compound grouping only. It does not validate the 17 glyph decomposition candidates as exact Kaishu calligraphic components.
+- Kaishu compound taxonomy entries remain proposed/pending review. No compound subtype is promoted to validated solely because a taxonomy label exists.
+- No CRS score instance was generated. The CRS fail-closed gate remains mandatory: all 153 Li Bai target strokes were unresolved in the last audited compiler report; even one unresolved stroke blocks score-instance generation.
+- No simulator code or image renderer was changed.
+- The authoritative CWSR Li Bai v1.2.1 score, geometry-free candidate, and `master` branch remain protected.
+
+### Validation
+Composer regression and full-suite GitHub Actions validation was triggered by these commits. Record success only after the latest run for the final code/test head completes.
