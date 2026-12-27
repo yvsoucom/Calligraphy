@@ -848,16 +848,23 @@ def _annotate_stroke_component_membership(score: dict[str, Any]) -> dict[str, in
                 )
                 reviewed_membership_by_stroke = {}
                 if components and not candidate_components:
+                    candidate_mapping = {}
+                    duplicate_ref = False
                     for component in components:
                         for local_index, stroke_ref in enumerate(component.get("stroke_refs", []), start=1):
-                            if stroke_ref in reviewed_membership_by_stroke:
-                                reviewed_membership_by_stroke = {}
+                            if stroke_ref in candidate_mapping:
+                                duplicate_ref = True
                                 break
-                            reviewed_membership_by_stroke[stroke_ref] = (
+                            candidate_mapping[stroke_ref] = (
                                 component.get("component_id"), local_index,
                                 list(component.get("source_refs", [])),
                                 list(component.get("provenance_refs", [])),
                             )
+                        if duplicate_ref:
+                            break
+                    expected_stroke_ids = {stroke.get("stroke_id") for stroke in strokes}
+                    if not duplicate_ref and set(candidate_mapping) == expected_stroke_ids:
+                        reviewed_membership_by_stroke = candidate_mapping
                 for stroke in strokes:
                     character_index = stroke.get("character_sequence_index", stroke.get("stroke_index"))
                     supplied_membership = stroke.get("component_membership", {})
