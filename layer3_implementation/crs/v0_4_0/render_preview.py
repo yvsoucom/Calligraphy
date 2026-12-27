@@ -78,7 +78,7 @@ def render_candidate(source_path: str | Path, output_dir: str | Path) -> dict:
     svg_path = output_dir / "libai_jingyesi_crs_v0.4.0_preview.svg"
     png_path = output_dir / "libai_jingyesi_crs_v0.4.0_preview.png"
     report_path = output_dir / "libai_jingyesi_crs_v0.4.0.report.json"
-    plan_bytes = (json.dumps(plan, ensure_ascii=False, indent=2) + "\\n").encode("utf-8")
+    plan_bytes = (json.dumps(plan, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     fonts = _installed_cjk_fonts()
     selected_font = fonts[0] if fonts else None
     svg_bytes = render_svg(score, plan, font_family=selected_font)
@@ -125,7 +125,7 @@ def render_candidate(source_path: str | Path, output_dir: str | Path) -> dict:
                       "svg": {"path": svg_path.as_posix(), "sha256": _sha(svg_bytes)},
                       "png": png_record}
     }
-    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report
 
 def main():
