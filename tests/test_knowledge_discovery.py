@@ -7,6 +7,7 @@ import unittest
 from layer1_intelligence.knowledge.knowledge_discovery import (
     assess_local_knowledge_coverage,
     assess_source_reliability,
+    attach_source_assessment,
     attach_reviewed_claim,
     build_web_search_queries,
     classify_unresolved_gap,
@@ -117,6 +118,30 @@ class TestKnowledgeDiscovery(unittest.TestCase):
         self.assertEqual(4.6, assessment["overall_score"])
         self.assertEqual("none", assessment["promotion_effect"])
         self.assertIn("not the truth", assessment["limitation"])
+
+    def test_attaching_source_rating_does_not_promote_search_candidate(self):
+        candidate = {
+            "candidate_id": "web-1",
+            "source": {"url": "https://example.org/source"},
+            "review_status": "discovered_unreviewed",
+            "verification_status": "unverified",
+            "promotion_blocked_until_review": True,
+        }
+        assessment = assess_source_reliability(
+            candidate["source"],
+            dimension_scores={
+                "institutional_authority": 5, "claim_specificity": 5,
+                "method_transparency": 4, "editorial_review": 5,
+                "independence_and_stability": 4,
+            },
+            rationale="Official source directly covers the target standard.",
+            reviewer="test reviewer", purpose="standard character stroke order",
+        )
+        updated = attach_source_assessment(candidate, assessment)
+        self.assertEqual("discovered_unreviewed", updated["review_status"])
+        self.assertEqual("unverified", updated["verification_status"])
+        self.assertTrue(updated["promotion_blocked_until_review"])
+        self.assertEqual(4.6, updated["source"]["reliability_assessment"]["overall_score"])
 
     def test_source_reliability_requires_all_dimensions_and_valid_scores(self):
         with self.assertRaises(ValueError):
