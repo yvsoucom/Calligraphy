@@ -48,17 +48,25 @@ It does not yet connect CWSR JSON to the legacy stroke renderer or implement ima
 No tests or CI runs are part of this research stage. Work on research/three-layer-agi; do not modify master.
 
 
-## CWSR simulation bridge
+## Current CRS simulator
 
-cwsr_simulator.py reads the canonical nested event path at systems[].characters[].stroke_plan.stroke_events[] and emits a separate Layer-3 implementation instance. It calls the existing StrokePhysics.simulate_gesture_v2 and SVGRenderer.render_ink components and produces one SVG artifact per character.
+The maintained score-driven computer-realization path is
+`layer3_implementation.crs.realization.simulate_crs_instance`. It accepts a
+CRS instance directly, follows work → page → line → character → stroke
+hierarchy, uses source-linked median geometry only, and records missing
+geometry as unresolved. See
+`layer3_implementation/crs/realization/README.md` and
+`layer3_implementation/README.md` for its contract and current output path.
 
-Geometry is supplied through a provider:
-- A source-observed provider may be used only when paths are actually traced from the cited reference image.
-- A knowledge-derived provider must identify its Layer-1 rule/source.
-- procedural_seed_geometry is included only as a low-confidence (0.05) bootstrap candidate for exercising the simulation backend. It spreads stroke families into generic paths; it is not a character reconstruction and must not be treated as a plausible final result without reference comparison and refinement.
-- If the provider returns no geometry, the event remains unresolved and is not rendered.
+## Archived CWSR simulator bridge
 
-The implementation-instance schema is at schemas/implementation-instance.schema.json. The feedback contract remains in Layer 1 at notation_authoring/feedback_schema/rsl_feedback.schema.json.
+The former `cwsr_simulator.py` accepted the older
+`systems[].characters[].stroke_plan.stroke_events[]` structure and included
+a generic procedural seed-geometry helper. It is retained only for historical
+reference under `rsl/legacy/cwsr_simulator.py`, together with its old
+implementation-instance schema and procedural seed artifacts. It is not part
+of the current CRS simulator pipeline and must not be used as a source of
+character-specific geometry.
 
 ## Export controller history as Layer-1 feedback
 

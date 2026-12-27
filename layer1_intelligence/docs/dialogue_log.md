@@ -4756,3 +4756,33 @@ Integrity checks:
 - Optional Jiugongge/9×9 grids remain advisory; no missing stroke geometry was created.
 
 Final branch comparison: **175 commits ahead, 0 behind `master`**. `master` was not modified and no merge was performed. The generated output files are in `artifacts/calligraphy/libai_jingyesi/`.
+
+
+### Layer-3 directory audit and archival decision — 2026-12-27
+
+Reviewed the current `research/three-layer-agi` tree, Layer-3 package documentation, repository code-search matches, existing tests, and compatibility call sites.
+
+**Current simulator output location:** `artifacts/calligraphy/libai_jingyesi/`
+- `libai_jingyesi_crs_simulation.svg`
+- `libai_jingyesi_crs_simulation.png`
+- `libai_jingyesi_crs_simulation.report.json`
+
+**Archived in this cleanup (no active imports/tests found for the bridge entry point):**
+- `layer3_implementation/rsl/cwsr_simulator.py` → `layer3_implementation/rsl/legacy/cwsr_simulator.py`
+- `layer3_implementation/rsl/schemas/implementation-instance.schema.json` → `layer3_implementation/rsl/legacy/schemas/implementation-instance.schema.json`
+- `layer3_implementation/rsl/generated/bed_procedural_seed.svg` → `layer3_implementation/rsl/legacy/generated/bed_procedural_seed.svg`
+- `layer3_implementation/rsl/generated/bed_procedural_seed_implementation.json` → `layer3_implementation/rsl/legacy/generated/bed_procedural_seed_implementation.json`
+
+Reason: the old bridge consumed the former CWSR `systems[].characters[].stroke_plan.stroke_events[]` shape, was not used by the current CRS path, and included generic procedural seed geometry. The current public simulator is `layer3_implementation.crs.realization.simulate_crs_instance`. The archive preserves old code/data without presenting it as an active realization path.
+
+**Kept active / not moved:**
+- `crs/compiler`, `crs/realization`, `crs/resolvers`, schemas, validation and fixture: current CRS compile/realization pipeline.
+- `rsl/recursive_self_loop.py`: reusable RSL orchestration core. It is not yet an end-to-end CRS-integrated closed loop; add dedicated integration tests before claiming operational integration.
+- `rsl/reference_comparison/compare_poem.py`: standalone research utility retained pending a separate usage and evidence audit.
+- `real_calligraphy/legacy_ai_artist.py`: still referenced by `cwsr.py`, legacy raw-score generation and migration compatibility tests.
+- `real_calligraphy/draw_stroke.py`, `stroke_physics.py`, `svg_renderer.py`, and linked renderer modules: still connected through imports and compatibility workflows.
+- `instance.py`/`cli.py`, `interpretation.py`, `knowledge.py`, `performance.py`, `gesture_utils.py`, `fonts.py`: retained because they have code, test, documentation, or workflow references.
+
+**Not changed:** binary fonts/assets. DejaVuSans is used by `fonts.py`; two other bundled TTFs had no discovered code references, but no move/delete was made because asset licensing and intended use require a separate decision. No Layer-2 source score, CRS fixture, simulator behavior, or `master` content was modified.
+
+Updated Layer-3 and RSL READMEs to identify the current CRS simulator and clearly label the archived bridge and generated procedural seed files.

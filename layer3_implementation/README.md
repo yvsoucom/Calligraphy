@@ -18,7 +18,7 @@ Layer 3 is the Realization Layer. It interprets immutable Layer-2 score instance
 | `real_calligraphy/draw_character.py`, `draw_component.py`, `stroke.py`, `stroke_engine.py`, `stroke_plugins.py`, `stroke_registry.py`, `stroke_render_system.py`, `generate_real_calligraphy.py` | Active or compatibility-linked orchestration and rendering path. Do not move until import and API migration is implemented. |
 | `real_calligraphy/legacy_ai_artist.py` | Historical performer adapter, but still imported by `cwsr.py` and the legacy raw-score workflow and covered by a compatibility test. Not unused; retain at its current path for now. |
 | `real_calligraphy/legacy/draw_strokes_nouse.py` | Unreferenced historical duplicate implementation moved from `draw_strokes_nouse.py`. No repository import or test reference was found. |
-| `rsl/` | Active recursive self-loop controller, CWSR simulator bridge, schema and reference comparison. Existing `rsl/legacy/` archives old experiments. |
+| `rsl/` | Active recursive self-loop controller and reference-comparison research tools. The superseded CWSR simulator bridge, its schema, and procedural seed artifacts are archived under `rsl/legacy/`. |
 | `assets/fonts/` and `fonts.py` | `fonts.py` is imported by legacy PDF workflows and references DejaVuSans. Two other bundled TTFs have no code references in the repository; their licensing and asset disposition need a separate explicit review. No font files were changed in this audit. |
 
 ## Recommended target organization
@@ -91,3 +91,15 @@ layer3_implementation/crs/realization/calligraphy_simulator.py is the first CRS-
 The CRS computer-realization adapter derives output page, line and character frames in Layer 3. A4 portrait at 96 DPI is the default export canvas only; it does not imply that the source score or historical witness used A4 paper. The simulator accepts an `output_page` profile for landscape, square or custom output dimensions. Layout uses normalized margins, direction-aware line/character ordering and pitch-derived character cells. Overflow is reported in the run report.
 
 Jiugongge 3×3 and optional 9×9 grids are character-local advisory guides. They are not stroke geometry. Source median points remain in their source-local coordinate frame and are only transformed for rendering; no missing trajectory is synthesized. The committed CRS fixture and Layer-2 CWSR source are not rewritten by the validation workflow.
+
+
+## Scope of the 2026-12-27 Layer-3 directory audit
+
+- The public CRS simulator remains the current score-driven entry point: `layer3_implementation.crs.realization.simulate_crs_instance`.
+- Archived the old CWSR-shaped `rsl/cwsr_simulator.py`, its implementation-instance schema, and its procedural seed SVG/JSON under `rsl/legacy/`. The old bridge had no repository imports or tests, accepted a CWSR-shaped `systems[].characters[].stroke_plan` input, and offered generic procedural family paths. It is superseded by the CRS hierarchy simulator, which accepts a CRS instance and leaves missing source geometry unresolved.
+- Kept `rsl/recursive_self_loop.py` in the active RSL package as the reusable orchestration core; it is not yet wired end-to-end to the CRS simulator and should receive dedicated integration tests before being described as an operational closed loop.
+- Kept `rsl/reference_comparison/compare_poem.py` as a standalone research utility; no bulk archival based solely on lack of imports.
+- Kept `real_calligraphy/legacy_ai_artist.py` and the linked geometry-first renderer modules because existing `cwsr.py`, legacy raw-score workflows, or internal renderer imports still reference them.
+- Kept `instance.py`/`cli.py`, `interpretation.py`, `knowledge.py`, `performance.py`, `gesture_utils.py`, and `fonts.py` because they have test, documentation, or workflow references.
+- The bundled font files were not moved or deleted. DejaVuSans is loaded by `fonts.py`; the two additional TTF files have no discovered code references, but require a separate licensing/asset decision before disposition.
+- No Layer-2 score, CRS fixture, schema contract, or master-branch content was changed by this directory cleanup.
