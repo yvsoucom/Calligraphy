@@ -7846,3 +7846,14 @@ The user approved changing the general composer so it searches the shared Layer-
 - The workflow's existing declared Layer-2 output behavior is retained for future authorized regeneration runs; this repair does not itself rerun the generator or publish a new Li Bai score/coverage report.
 - The workflow and README changes were committed to this branch. Static inspection confirmed the intended allowlist, DB checkpoint sequence, trigger behavior and exact staged paths. A GitHub Actions execution of the repaired workflow has **not** yet been run; end-to-end CI publication remains to be verified by a later explicitly initiated regeneration.
 - `master` remains untouched. No Layer-2 score or coverage artifact was changed by this repair.
+
+
+## 2026-12-28 — Importing additional data into the Layer-1 knowledge database
+
+**Record type:** Design question; implementation pending clarification  
+**Branch:** `research/three-layer-agi`
+
+- User asked whether “tustry data” can be imported into the shared SQLite knowledge database and requested that this discussion be saved. The term “tustry” is ambiguous and has not been interpreted as a specific data class.
+- In principle, additional data can be imported into the tracked Layer-1 SQLite database, provided it is mapped to the existing schema and preserves source provenance, evidence locations, attribution/licensing, retrieval metadata, and review status.
+- Proposed safety boundary: stage and validate imported records first; distinguish raw/unreviewed imports from reviewed claims; do not treat test fixtures or unverified search leads as approved knowledge; do not automatically promote imported records into Layer 2 or modify canonical score instances.
+- Before implementing an importer or inserting records, clarify what “tustry data” means and identify the source file/data format. No database rows were inserted and no database binary was changed in this discussion.
