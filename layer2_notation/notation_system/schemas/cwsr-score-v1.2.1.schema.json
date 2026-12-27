@@ -765,9 +765,7 @@
         "stroke_index",
         "stroke_type_concept_id",
         "rhythm",
-        "performance",
-        "character_sequence_index",
-        "component_membership"
+        "performance"
       ],
       "properties": {
         "stroke_id": {
