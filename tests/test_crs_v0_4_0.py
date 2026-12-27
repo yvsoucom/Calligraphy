@@ -32,6 +32,12 @@ class CRS040ContractTests(unittest.TestCase):
         self.assertEqual(len(chars), 20)
         self.assertEqual(sum(len(c.get("strokes", [])) for c in chars), 153)
         self.assertTrue(all(s["status"] == "UNRESOLVED" for c in chars for s in c.get("strokes", [])))
+        self.assertEqual(len(self.plan["constraints"]), 19)
+        self.assertEqual(len(self.plan["relations"]), 19)
+        taxonomies = {x["identity"]: x["revision"] for x in self.plan["provenance"]["identities"] if x["kind"] == "TAXONOMY"}
+        self.assertEqual(taxonomies["taxonomy:WORK"], self.score["taxonomy_versions"]["domains"]["WORK"])
+        self.assertEqual(taxonomies["taxonomy:RHYTHM"], self.score["taxonomy_versions"]["domains"]["RHYTHM"])
+        self.assertEqual(taxonomies["taxonomy:PERFORMANCE"], self.score["taxonomy_versions"]["domains"]["PERFORMANCE"])
 
     def test_deterministic_compilation(self):
         self.assertEqual(self.plan, compile_cwsr_to_crp(self.score))
