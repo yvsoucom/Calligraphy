@@ -5885,3 +5885,45 @@ The focused test and regression-correction commit `ebe0bd71107eeb3542766a35c6c3f
 - The new `tests/test_crs_planning_contract.py` tests were discovered and passed, covering coordinate frames/transforms, typed relations, semantic binding and non-inheritance defaults, alternative lifecycle/dependencies, provenance, plan models, and v0.4.0 JSON Schema validation/parity.
 
 The focused Phase B verification gate is satisfied. Phase B contract primitives/schema and their focused tests are complete for the approved scope. This closure does not imply Phase E cross-object/consumer integration, nor does it authorize Phase C, D, E or F. The source-geometry pathway and historical evidence/report remain unchanged; the Li Bai source score and fixture remain untouched.
+
+
+## 2026-12-27 — Phase B license audit and Phase C compiler mapping
+
+**User authorization:** The user approved auditing the Phase B files' license notices, then proceeding with Phase C compiler mapping and source traceability, and saving this discussion. Work remains on `research/three-layer-agi`; `master`, the authoritative Li Bai CWSR score, and the existing Li Bai CRS fixture remain protected.
+
+### Phase B license audit
+
+Audited the eight newly added Python files (`planning/__init__.py`, `frames.py`, `relations.py`, `constraints.py`, `alternatives.py`, `provenance.py`, `models.py`, and `tests/test_crs_planning_contract.py`). All contain the project-standard notice:
+
+```
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
+```
+
+The new JSON Schema `layer3_implementation/crs/schemas/crs-core-v0.4.0.schema.json` was the sole Phase B omission. JSON does not permit comment syntax, so its root now includes the JSON Schema `$comment` keyword with the copyright, SPDX identifier and LICENSE pointer. This is annotation metadata and does not change schema validation behavior. The correction was committed as `e89298f094809657af7aa8887f4c413ff29e30ee`.
+
+### Phase C baseline audit
+
+The existing `compile_cwsr_score` already preserves the structural source hierarchy, source IDs/pointers, taxonomy manifest payload and stroke WORK concept IDs. However, it does not expose a complete, typed source-field binding index across WORK/RHYTHM/PERFORMANCE, and its v0.3.0 instance shape must remain unchanged to protect the existing fixture parity regression.
+
+### Phase C implementation slice
+
+Added a separate public compiler API, `compile_cwsr_score_to_crp_mapping`, in `layer3_implementation/crs/compiler/cwsr_v1_2_1.py` and exported it from the compiler package. The output is a deterministic, non-mutating source-mapping artifact with:
+
+- score identity, CWSR version, source SHA-256 and pinned taxonomy version manifest;
+- structural source scope records for WORK, PAGE, LINE, CHARACTER, COMPONENT and STROKE;
+- semantic binding records for explicit WORK, RHYTHM and PERFORMANCE concept IDs, including stroke type concepts, annotations, relations and performance events;
+- exact JSON Pointer to the concept field and its containing source object;
+- exact source event/annotation/relation ID where one exists (otherwise null; no synthetic event ID);
+- source scope type/ID, taxonomy domain/version, mapping-rule ID/version and deterministic source traversal order.
+
+The mapping validates that a concept's domain agrees with its CWSR semantic field and that the matching domain taxonomy version is pinned. It rejects unsupported CWSR schema versions, malformed concept IDs, missing taxonomy pins and domain mismatches.
+
+**Important semantic boundary:** this first Phase-C slice binds source concepts and preserves their exact identity; it does not invent a CRS spatial/temporal relation from a concept label or arbitrary annotation value. The returned `executable_constraints` list is intentionally empty. A concept-to-constraint rule can be added only when its operand types, direction, units, value semantics and relation behavior are fully specified. This is not a claim that Phase D/E planning or validation is complete.
+
+The existing `compile_cwsr_score` output remains separate and unchanged in shape, preserving the v0.3.0 fixture-parity path. No Layer-2 score, CRS fixture, realization code, simulator or generated artifact was modified.
+
+### Phase C tests and verification status
+
+Four focused tests were added to the existing compiler test module for multi-domain source traceability, determinism/non-mutation, missing taxonomy pins and domain mismatch. The count and CI result remain pending at this log checkpoint; do not claim Phase C complete until the tests and repository CI pass and the protected Li Bai parity test is confirmed green.
