@@ -10,6 +10,10 @@ on:
     paths:
       - ".github/workflows/generate-libai-score.yml"
       - "layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt"
+      - "layer1_intelligence/notation_authoring/general_cwsr_composer.py"
+      - "layer1_intelligence/notation_authoring/tests/test_character_form_classification.py"
+      - "layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json"
+      - "layer1_intelligence/knowledge/sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json"
   workflow_dispatch:
 
 permissions:
@@ -31,6 +35,7 @@ jobs:
         run: |
           PYTHONPATH=. python -m unittest layer1_intelligence.notation_authoring.tests.test_hanzi_writer_geometry_fallback -v
           PYTHONPATH=. python -m unittest layer1_intelligence.notation_authoring.tests.test_general_cwsr_composer -v
+          PYTHONPATH=. python -m unittest layer1_intelligence.notation_authoring.tests.test_character_form_classification -v
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
       - name: Generate and validate authoritative score with the general composer
         run: |
