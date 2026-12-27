@@ -65,6 +65,10 @@ def infer_component_stroke_sequence(
                 return {"status": "unresolved", "reason": f"invalid_component_stroke:{glyph}:{index}"}
             if not isinstance(stroke.get("rhythm"), dict) or not isinstance(stroke.get("performance"), dict):
                 return {"status": "unresolved", "reason": f"missing_rhythm_performance:{glyph}:{index}"}
+            info = stroke.get("information", {})
+            refs = stroke.get("source_refs") or (info.get("source_refs", []) if isinstance(info, dict) else [])
+            if not isinstance(refs, list) or not refs or any(not isinstance(ref, str) or not ref for ref in refs):
+                return {"status": "unresolved", "reason": f"component_sequence_source_missing:{glyph}:{index}"}
             key = (glyph, index)
             nodes[key] = deepcopy(stroke)
             edges[key] = set()
@@ -114,7 +118,10 @@ def infer_component_stroke_sequence(
              "stroke": nodes[(glyph, index)]}
             for glyph, index in ordered
         ],
-        "source_refs": sorted({ref for item in (cross_component_constraints or [])
-                               for ref in item.get("source_refs", [])}),
+        "source_refs": sorted(
+            {ref for item in (cross_component_constraints or []) for ref in item.get("source_refs", [])}
+            | {ref for stroke in nodes.values()
+               for ref in (stroke.get("source_refs") or stroke.get("information", {}).get("source_refs", []))}
+        ),
         "ordering_method": "unique_topological_sort_of_component_local_chains_and_sourced_cross_component_constraints",
     }
