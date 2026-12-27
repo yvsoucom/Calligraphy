@@ -190,6 +190,164 @@ def _load_reviewed_calligraphy_evidence(knowledge_root: Path) -> dict[str, Any]:
     }
 
 
+
+GF0013_STANDARD_RELATIVE_PATH = (
+    Path("sources") / "calligraphy" / "foundations"
+    / "gf0013_2009_independent_character_standard.json"
+)
+GF0013_SOURCE_REF = "gf0013_2009_independent_character_standard"
+
+
+def _load_gf0013_independent_characters(knowledge_root: Path) -> dict[str, Any]:
+    """Load and strictly validate the complete GF 0013—2009 positive list."""
+    path = Path(knowledge_root) / GF0013_STANDARD_RELATIVE_PATH
+    if not path.is_file():
+        return {"available": False, "characters": set(), "source_ref": GF0013_SOURCE_REF}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read GF 0013—2009 knowledge record: {path}") from exc
+    official = data.get("official_list", {})
+    characters = official.get("characters")
+    if (official.get("listed_character_count") != 256
+            or not isinstance(characters, list)
+            or len(characters) != 256
+            or any(not isinstance(item, str) or len(item) != 1 for item in characters)
+            or len(set(characters)) != 256):
+        raise ValueError(
+            "GF 0013—2009 list must contain exactly 256 unique single-code-point characters"
+        )
+    grouped = official.get("grouped_by_pinyin_initial")
+    group_counts = official.get("group_counts")
+    if not isinstance(grouped, dict) or not isinstance(group_counts, dict):
+        raise ValueError("GF 0013—2009 list requires grouped pinyin data and group counts")
+    grouped_chars = []
+    for initial, glyphs in grouped.items():
+        if not isinstance(glyphs, str) or len(glyphs) != group_counts.get(initial):
+            raise ValueError(f"GF 0013—2009 pinyin group {initial!r} has an invalid count")
+        grouped_chars.extend(glyphs)
+    if len(grouped_chars) != 256 or set(grouped_chars) != set(characters):
+        raise ValueError("GF 0013—2009 grouped index does not match the 256-character list")
+    return {
+        "available": True, "characters": set(characters),
+        "source_ref": GF0013_SOURCE_REF, "record_id": data.get("record_id"),
+        "standard_number": data.get("authority", {}).get("standard_number"),
+    }
+
+
+def _apply_character_form_classification(
+    score: dict[str, Any], request: AuthoringRequest, knowledge_root: Path
+) -> dict[str, Any]:
+    """Assign a binary structural class to every occurrence and keep evidence separate."""
+    standard = _load_gf0013_independent_characters(knowledge_root)
+    simplified_scope = request.language in {"zh-Hans", "zh-CN"}
+    counts = {
+        "independent_verified_gf0013": 0,
+        "compound_verified_reviewed_components": 0,
+        "independent_provisional": 0,
+        "occurrences": 0,
+    }
+    has_gf_provenance = False
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                glyph = character.get("glyph")
+                if not isinstance(glyph, str) or len(glyph) != 1:
+                    raise ValueError("Character-form classification requires one exact Unicode glyph")
+                counts["occurrences"] += 1
+                components = character.get("components", [])
+                verified_components = [
+                    item for item in components
+                    if isinstance(item, dict)
+                    and item.get("decomposition_status") == "verified_exact_glyph"
+                    and isinstance(item.get("component_id"), str)
+                    and item.get("component_id")
+                ] if isinstance(components, list) else []
+                component_glyphs = {item.get("glyph") for item in verified_components}
+                component_refs = sorted({
+                    ref for item in verified_components
+                    for ref in item.get("source_refs", []) if isinstance(ref, str)
+                })
+                component_provenance = sorted({
+                    ref for item in verified_components
+                    for ref in item.get("provenance_refs", []) if isinstance(ref, str)
+                })
+                is_gf_member = (
+                    standard["available"] and simplified_scope
+                    and glyph in standard["characters"]
+                )
+                if is_gf_member:
+                    character["character_form_type"] = "independent"
+                    character["character_form_evidence"] = {
+                        "evidence_status": "verified",
+                        "review_required": False,
+                        "evidence_kind": "positive_membership_gf0013_2009",
+                        "exact_glyph": glyph,
+                        "language_scope": request.language,
+                        "standard_number": "GF 0013—2009",
+                        "source_refs": [GF0013_SOURCE_REF],
+                        "provenance_refs": ["prov-gf0013-2009"],
+                        "rationale": "Exact modern simplified glyph is a positive member of the official 256-character independent-character list.",
+                    }
+                    # Independent characters may be analyzed as strokes only. Candidate or
+                    # conflicting pictorial/IDS trees must not survive as character components.
+                    character.pop("components", None)
+                    character.pop("component_tree", None)
+                    attrs = character.get("information", {}).get("attributes", {})
+                    if isinstance(attrs, dict):
+                        attrs.pop("character_component_structure", None)
+                    counts["independent_verified_gf0013"] += 1
+                    has_gf_provenance = True
+                elif len(component_glyphs) >= 2 and component_refs:
+                    character["character_form_type"] = "compound"
+                    character["character_form_evidence"] = {
+                        "evidence_status": "verified",
+                        "review_required": False,
+                        "evidence_kind": "reviewed_exact_glyph_component_structure",
+                        "exact_glyph": glyph,
+                        "language_scope": request.language or "unspecified",
+                        "source_refs": component_refs,
+                        "provenance_refs": component_provenance,
+                        "rationale": "At least two distinct components are supported by reviewed exact-glyph structural evidence for the authored script scope.",
+                    }
+                    counts["compound_verified_reviewed_components"] += 1
+                else:
+                    character["character_form_type"] = "independent"
+                    character["character_form_evidence"] = {
+                        "evidence_status": "provisional",
+                        "review_required": True,
+                        "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                        "exact_glyph": glyph,
+                        "language_scope": request.language or "unspecified",
+                        "source_refs": [],
+                        "provenance_refs": [],
+                        "rationale": (
+                            "Binary fallback required by project policy. Positive GF 0013—2009 membership "
+                            "was not established for this exact language form, and no reviewed exact-glyph "
+                            "compound structure was available. Absence from the standard is not evidence "
+                            "of compound structure; this provisional independent assignment requires review."
+                        ),
+                    }
+                    # Do not expose unreviewed IDS/CNS candidates as component structure.
+                    character.pop("components", None)
+                    character.pop("component_tree", None)
+                    attrs = character.get("information", {}).get("attributes", {})
+                    if isinstance(attrs, dict):
+                        attrs.pop("character_component_structure", None)
+                    counts["independent_provisional"] += 1
+    if has_gf_provenance:
+        provenance = score.setdefault("provenance", [])
+        if not any(item.get("provenance_id") == "prov-gf0013-2009"
+                   for item in provenance if isinstance(item, dict)):
+            provenance.append({
+                "provenance_id": "prov-gf0013-2009",
+                "epistemic_status": "sourced",
+                "source": "Ministry of Education of the PRC / National Language Commission",
+                "description": "GF 0013—2009《现代常用独体字规范》, section 6, complete 256-character list; exact modern simplified-form positive membership.",
+            })
+    return counts
+
+
 def _slug(value: str) -> str:
     value = re.sub(r"[^a-zA-Z0-9_-]+", "-", value.strip()).strip("-").lower()
     return value or "authored-work"
@@ -1453,6 +1611,9 @@ def compose_score(
         script_profile=request.script_profile,
         character_form=target_character_form,
     )
+    character_form_coverage = _apply_character_form_classification(
+        score, request, effective_knowledge_root
+    )
     # External evidence may add or replace stroke plans; annotate membership
     # only after all plan-authoring stages have completed.
     component_membership_coverage = _annotate_stroke_component_membership(score)
@@ -1463,6 +1624,7 @@ def compose_score(
     coverage["compound_stroke_structure"] = compound_structure_coverage
     coverage["reviewed_compound_stroke_evidence"] = reviewed_compound_coverage
     coverage["component_membership"] = component_membership_coverage
+    coverage["character_form_classification"] = character_form_coverage
     coverage["component_stroke_sequence_inference"] = component_sequence_inference
     coverage["character_knowledge"] = character_knowledge
     coverage["external_instance_evidence"] = coverage_external_evidence
