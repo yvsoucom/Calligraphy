@@ -33,10 +33,16 @@ class ReviewedComponentDecompositionTests(unittest.TestCase):
         self.assertEqual(tree["character_form_type"], "independent")
         self.assertNotIn("children", tree["root"])
 
-    def test_candidate_without_supported_operator_is_not_promoted(self):
+    def test_candidate_without_supported_operator_stays_unverified(self):
         score, report = self.compose("床")
         character = score["work"]["pages"][0]["lines"][0]["characters"][0]
-        self.assertNotIn("component_tree", character)
+        # Reviewed calligraphy decomposition cannot promote the legacy candidate,
+        # but the separate multi-source IDS path may attach a sourced graphic tree.
+        self.assertEqual(character["component_tree"]["root"]["decomposition_status"], "candidate")
+        self.assertEqual(character["component_tree"]["source_profile"],
+                         "multi-source IDS comparison; source trust used only for preferred representation")
+        self.assertNotEqual(character["component_tree"]["root"]["decomposition_status"],
+                            "verified_exact_glyph")
         unresolved = report["component_trees"]["reviewed_auto_decomposition"]["unresolved_or_candidate"]
         self.assertTrue(any(x["glyph"] == "床" and x["status"] == "compound_position_unresolved" for x in unresolved))
 
