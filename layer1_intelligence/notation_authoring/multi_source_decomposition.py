@@ -148,6 +148,23 @@ def apply_multi_source_decomposition(
     entries = snapshot.get("entries", [])
     index = {item.get("glyph"): item for item in entries if isinstance(item, dict)}
     region = _target_region(language)
+    provenance = score.setdefault("provenance", [])
+    for source_id in ("cjkvi_ids", "babelstone_ids", "yi_bai_ids"):
+        metadata = ratings.get(source_id)
+        if metadata and not any(
+            isinstance(item, dict) and item.get("provenance_id") == f"prov-decomposition-{source_id}"
+            for item in provenance
+        ):
+            provenance.append({
+                "provenance_id": f"prov-decomposition-{source_id}",
+                "epistemic_status": "sourced",
+                "source": metadata.get("name", source_id),
+                "description": (
+                    f"Exact-glyph IDS source snapshot {snapshot.get('snapshot_id', 'unknown')}; "
+                    f"upstream revision {snapshot.get('sources', {}).get(source_id, {}).get('revision', 'unspecified')}; "
+                    "source trust rating is suitability metadata, not per-entry certainty."
+                ),
+            })
 
     for page in score.get("work", {}).get("pages", []):
         for line in page.get("lines", []):
@@ -207,6 +224,9 @@ def apply_multi_source_decomposition(
                     })
                 occurrence_id = character.get("character_id", f"character-{ord(glyph):X}")
                 tree = _tree_node(winner["parsed"], occurrence_id)
+                # Root glyph identifies the exact character occurrence; the
+                # selected IDS expression remains in the attributed source records.
+                tree["glyph"] = glyph
                 tree["source_refs"] = [f"knowledge.source.{winner['source_id']}"]
                 tree["provenance_refs"] = [f"prov-decomposition-{winner['source_id']}"]
                 tree["notes"] = (
