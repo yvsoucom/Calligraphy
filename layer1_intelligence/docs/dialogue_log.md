@@ -7597,3 +7597,32 @@ The user approved implementation of the previously saved character-form research
 
 - Commit `2f3186fa0b33084c8b68462404a72e0adc384e44` separates official simplified and traditional source queries from supplementary CHISE/cjkvi/Unihan cross-check queries, preserving source priority instead of mixing all sources into one query.
 - Commit `ad575712473eb2969b69f14d61fed94887cdd555` updates the focused test for the three-query-per-glyph plan (or two queries when the simplified glyph is already a positive GF 0013 member).
+
+
+## 2026-12-28 — Repair character-form research CI failures
+
+**Record type:** CI failure diagnosis and corrective implementation  
+**Branch:** `research/three-layer-agi`
+
+### CI result reviewed
+- GitHub Actions run #2403 (`52180979066`) completed with `failure`.
+- The CWSR v1.2.1 schema and semantic conformance test step failed; the complete unittest suite was skipped.
+- The Layer-1 notation-authoring test command ran 72 tests and reported 13 errors and 2 failures.
+- Most errors shared one cause: the new web-research integration tried to load the policy/source registry from deliberately empty test knowledge roots, aborting composer tests before their intended assertions.
+- Two expectation failures reflected the old provisional-`independent` fallback, which conflicts with the approved binary policy requiring provisional `compound` when no positive independent-character evidence or reviewed compound decomposition is available.
+
+### Corrections committed
+1. `8c523300003a9747ef0f266b770db9931ceff74b` — `character_form_research.py` now:
+   - returns immediately with a structured `disabled` report when web research is disabled, without loading policy or registry files;
+   - catches missing, malformed or unavailable policy/source-registry resources when research is enabled and reports `search_unavailable` with a structured error;
+   - keeps the composer running without inventing candidates or promoting character-form claims when research resources are unavailable.
+2. `0f6679b2ac53b6c444bb4e7fa5e42f841829b48b` — updated classification regression expectations to the approved provisional binary `compound` fallback, including traditional-language scope where GF 0013—2009 is not applicable.
+3. `96dae60ffdb7169bdcba691d9747830004f0f145` — added focused tests for missing policy/registry resources and disabled research with a missing knowledge root.
+
+### Validation status
+- The previous failing Actions log was inspected, including the exact traceback and failing test expectations.
+- The corrective changes are committed, but have **not yet been validated by a subsequent GitHub Actions run**.
+- No Li Bai score was regenerated or overwritten.
+- No Layer-2 score instance was changed.
+- `master` remains untouched.
+- Next step: trigger the branch test workflow and inspect the new run's result and job logs before proceeding.
