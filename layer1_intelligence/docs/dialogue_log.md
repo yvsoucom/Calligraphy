@@ -6603,3 +6603,44 @@ A compound taxonomy label triggers review only; it does not establish constituen
 **Current implementation status:** The research design is saved in `layer1_intelligence/docs/research_decisions/2026-12-28-web-evidence-component-stroke-and-compound-stroke-workflow.md`. Existing `knowledge_discovery.py` already preserves URL/access metadata and keeps search/retrieved text unreviewed; existing composer already separates component membership from compound-stroke constituent annotation and fails closed when evidence is absent. Structured trust assessment and reviewed exact-character component/compound evidence ingestion are not yet implemented. No generated score, authoritative Li Bai source score, or Layer-3 code was changed. No regeneration or new tests are claimed.
 
 **Next implementation sequence:** Inspect the full component-evidence record shape and schema; add a reviewed source-assessment/claim record contract; add generic composer loaders for exact glyph + script/form + reviewed status; add ordered component-stroke mapping and independent compound constituent audit; add focused tests; then regenerate a separate Li Bai candidate, run schema/semantic/unit validation, and compare against the previous candidate. Preserve the authoritative source score unchanged.
+
+
+## 2026-12-28 — Implement structured source trust, reviewed component mappings, and compound-stroke audit
+
+**User request:** Fix the implementation gaps in structured source trust assessments, reviewed exact-glyph component evidence, component-local stroke-order mappings, and evidence-backed compound-stroke constituent records; save this discussion.
+
+### Implemented
+- Added `assess_source_reliability` and `attach_source_assessment` to `layer1_intelligence/knowledge/knowledge_discovery.py`. The five dimensions are institutional authority, claim specificity, method transparency, editorial review, and independence/stability. The source score is scoped to a stated purpose, and attachment explicitly preserves unreviewed/unverified claim status; a rating cannot promote a claim.
+- Added `layer1_intelligence/knowledge/reviewed_calligraphy_evidence.py` to materialize reviewed exact-scope component structures and stroke mappings, and to audit compound-stroke movement continuity and constituent units.
+- Added the curated Layer-1 corpus `layer1_intelligence/knowledge/sources/calligraphy/reviewed/kaishu_component_stroke_evidence_v1.json` with official standard URLs, provisional five-dimension source ratings, claim paraphrases/locators, review metadata, component records and a separate (currently empty) compound-stroke record list.
+- Integrated the evidence loader and mapping stages into `general_cwsr_composer.py`. A record must match exact glyph, script profile and character form, have reviewed status/reviewer, registered sources, claim evidence/locators, and a total unique mapping of all character strokes. Component-local indices are derived from ordered component stroke refs; whole-character indices remain distinct.
+- Compound-stroke audit is independent from character component membership. The implementation records continuous movement with trajectory phases without treating phases as separate strokes; only reviewed multiple separate stroke primitives can populate constituent stroke IDs and rhythm stroke units. A taxonomy label or authored grouping alone stays review-required.
+- Excluded the reviewed component corpus from generic character resolver and unreviewed retrieval reporting so it is consumed only by the dedicated exact-scope loader.
+
+### Reviewed source and component scope
+- GF 0013—2009, GF 0014—2009, and GF 0023—2020 are registered with canonical official URLs and provisional 5/5 suitability ratings for their respective normative purposes. Ratings are not truth probabilities and do not auto-verify claims.
+- Reviewed mappings are currently limited to Kaishu, modern standardized simplified Chinese form: independent-character roots 月、上、乡、头; and 明 = 日 + 月.
+- 床 = 广 + 木 remains a pedagogical candidate only. Its component tree is not promoted and none of its seven strokes are assigned.
+- The reviewed compound-stroke corpus is empty. The audit mechanism is implemented, but no real compound-stroke record has yet been promoted; no compound constituents were fabricated.
+
+### Li Bai candidate regenerated
+The generic composer regenerated the separate geometry-free candidate and coverage report:
+- Candidate: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json`
+- Coverage: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.coverage.json`
+- Generator workflow run **52155392841** passed: https://github.com/yvsoucom/Calligraphy/actions/runs/52155392841
+- Full test-suite workflow run **52155392914** passed: https://github.com/yvsoucom/Calligraphy/actions/runs/52155392914
+- Candidate-generation bot commit: `64a86a973898fc73ce5f0549719280626090b170`
+
+Candidate counts:
+- 20 character occurrences, 17 unique glyphs, 153 strokes.
+- 40 component memberships assigned and 113 unresolved.
+- Eight occurrences are mapped across 月 (two occurrences), 上 (one), 乡 (one), 头 (two), and 明 (two).
+- 明 has 日 and 月 component nodes, each with local indices 1–4 and global indices 1–8 across the full character.
+- 床 keeps candidate 广 + 木 decomposition and all seven memberships unresolved.
+- Other glyphs without reviewed exact-scope evidence remain unresolved.
+
+### CRS and preservation
+- The candidate is still a geometry-free Layer-2 CWSR artifact, not a CRS realization. The 113 unresolved memberships and lack of target-specific realization geometry keep the CRS gate blocked. No CRS score instance was generated.
+- `master`, the authoritative Li Bai CWSR v1.2.1 source score, and Layer 3 remain unchanged.
+- All code, corpus and request updates are on `research/three-layer-agi`.
+- Detailed implementation report: `layer1_intelligence/docs/research_decisions/2026-12-28-reviewed-evidence-composer-implementation.md`.
