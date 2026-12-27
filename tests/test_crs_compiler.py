@@ -117,6 +117,37 @@ class LayoutAndComponentCompilerTests(unittest.TestCase):
 
 
 class LiBaiCRSFixtureParityTests(unittest.TestCase):
+    def test_phase_c_mapping_indexes_authoritative_score_without_mutation(self):
+        root = Path(__file__).resolve().parents[1]
+        score = json.loads((root / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json").read_text(encoding="utf-8"))
+        before = deepcopy(score)
+        mapping = compile_cwsr_score_to_crp_mapping(score)
+        self.assertEqual(score, before)
+        self.assertEqual(mapping["source_score"]["score_id"], score["score_id"])
+        self.assertEqual(mapping["source_score"]["taxonomy_versions"], score["taxonomy_versions"])
+        expected_strokes = sum(
+            len(character.get("stroke_plan", {}).get("strokes", []))
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+        )
+        stroke_bindings = [
+            item for item in mapping["semantic_bindings"]
+            if item["source_record_kind"] == "stroke_type"
+        ]
+        self.assertEqual(len(stroke_bindings), expected_strokes)
+        self.assertTrue(all(
+            item["source_field_pointer"].endswith("/stroke_type_concept_id")
+            and item["source_score_event_id"]
+            and item["taxonomy_domain"] == "WORK"
+            for item in stroke_bindings
+        ))
+        self.assertEqual(
+            [item["source_order"] for item in mapping["semantic_bindings"]],
+            list(range(len(mapping["semantic_bindings"]))),
+        )
+        self.assertEqual(mapping["executable_constraints"], [])
+
     def test_fixture_matches_compiler_source_digest_and_resolutions(self):
         root = Path(__file__).resolve().parents[1]
         score = json.loads((root / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json").read_text(encoding="utf-8"))
