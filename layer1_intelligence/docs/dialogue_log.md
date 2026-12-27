@@ -6576,3 +6576,30 @@ The user approved a full review of the 17 distinct 《静夜思》 Kaishu glyphs
 ### Preservation
 
 Only `research/three-layer-agi` is in scope. `master`, the authoritative Li Bai CWSR v1.2.1 source score, and Layer 3 simulator/renderer remain untouched. Uncertain component structures and stroke assignments remain unresolved.
+
+
+## 2026-12-28 — Web evidence provenance, component-local stroke research, and compound-stroke audit
+
+**User request:** Preserve valuable web-search findings as knowledge with source URLs and trust ratings; continue researching strokes within character components; audit whether compound strokes truly consist of the claimed constituents; extend the generic composer; save this discussion.
+
+**Research findings:**
+- The PRC Ministry of Education's explanation of GF 0014—2009 / GF 0013—2009 is an authoritative source for modern standard component decomposition rules and examples (including 明 = 日 + 月 and 相 = 木 + 目): https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/tnull_45766.html
+- GF 0023—2020 defines stroke-combination relationships as spatial relations (separated, touching, intersecting). This must not be conflated with a compound stroke's constituent sequence: https://jw.beijing.gov.cn/language/bzgf/202105/P020210512414220837538.pdf
+- Li & Zhang (2013), “The writing order of modern Chinese character components,” reports a component-sequence system and a component stroke-order table. Its full text must be inspected before specific mappings are promoted: https://research.polyu.edu.hk/en/publications/the-writing-order-of-modern-chinese-character-components/
+- The AMCLE/JMCLE article page for “现代汉字的部件笔顺与部件序” identifies the same authors and a downloadable full paper: https://www.amcle.org/files/file/19-04-%E7%8E%B0%E4%BB%A3%E6%B1%89%E5%AD%97%E7%9A%84%E9%83%A8%E4%BB%B6%E7%AC%94%E9%A1%BA%E4%B8%8E%E9%83%A8%E4%BB%B6%E5%BA%8F/
+- EdUHK's “点画飞扬” platform says it references national component and stroke-order standards and demonstrates 512 components and their forms/order: https://cclp-sc.eduhk.hk/
+- A Fudan-hosted critique of Han Dian stroke-code data warns about missing/extra strokes, inconsistent order, missing components and component-stroke differences: https://cnindex.fudan.edu.cn/e3/45/c42641a516933/page.htm
+
+**Source trust decision:** Add an explicit 1–5 source-reliability rating with dimension scores and rationale (institutional authority, claim-specific directness, method transparency, editorial review, independence/stability). The rating is about source suitability for a defined claim, not a truth probability. A high source rating never auto-promotes a claim. The Ministry of Education standards/explanations receive provisional 5/5 for modern standard definitions; PolyU/AMCLE and EdUHK sources provisional 4/5 for their specific academic/educational scope; the Fudan critique provisional 4/5 as a cautionary academic-library source. Ratings remain provisional until full-text/source review.
+
+**Architecture decision:** Keep two independent evidence tracks:
+1. Character component tree, component sequence, component-local stroke order, and mapping to character-global stroke indices.
+2. Compound-stroke constituent structure, including continuity/lift evidence, constituent order, and whether units are stroke primitives or trajectory phases.
+
+A compound taxonomy label triggers review only; it does not establish constituent count or order. Spatial stroke-combination relationships do not prove a compound stroke. Missing or conflicting evidence remains unresolved.
+
+**Composer implementation requirements:** Extend existing Layer-1 discovery/provenance and generic CWSR composer paths to preserve canonical URLs and source ratings; attach claim-level evidence and exact locators; search component and compound-stroke questions separately; load only reviewed exact-scope records; map component-local and character-global indices independently; preserve conflicts and unresolved states; and report URLs, evidence, ratings and blockers. Add regression tests for source-rating non-promotion, exact glyph/script/form matching, candidate-only structures, component-local mapping, compound constituent evidence, and independence of the two tracks.
+
+**Current implementation status:** The research design is saved in `layer1_intelligence/docs/research_decisions/2026-12-28-web-evidence-component-stroke-and-compound-stroke-workflow.md`. Existing `knowledge_discovery.py` already preserves URL/access metadata and keeps search/retrieved text unreviewed; existing composer already separates component membership from compound-stroke constituent annotation and fails closed when evidence is absent. Structured trust assessment and reviewed exact-character component/compound evidence ingestion are not yet implemented. No generated score, authoritative Li Bai source score, or Layer-3 code was changed. No regeneration or new tests are claimed.
+
+**Next implementation sequence:** Inspect the full component-evidence record shape and schema; add a reviewed source-assessment/claim record contract; add generic composer loaders for exact glyph + script/form + reviewed status; add ordered component-stroke mapping and independent compound constituent audit; add focused tests; then regenerate a separate Li Bai candidate, run schema/semantic/unit validation, and compare against the previous candidate. Preserve the authoritative source score unchanged.
