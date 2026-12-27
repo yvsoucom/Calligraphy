@@ -7712,3 +7712,14 @@ The user asked whether the Li Bai regeneration command's explicit `use_web_resea
 - Workflow repair commits: `3b2198791317598edb1cb669e70c3acb4252a8ee` (serialized generation and rebase/retry publication) and `8158b544f7459df553e406eae7395ea5a96b71ff` (require search key before generation).
 - No canonical Layer-2 score update was accepted or committed by the failed run. No geometry was added. `master` remains untouched.
 - After the repository secret is configured, rerun the Li Bai regeneration workflow and confirm the research report, schema/semantic validation, successful push, and full test suite before accepting the score.
+
+
+## 2026-12-28 — Make live web research optional when Brave credentials are unavailable
+
+- User confirmed no Brave Search API key is available and requested that the composer omit web research on errors rather than fail score generation.
+- Updated `layer1_intelligence/knowledge/character_form_research.py`: when live research is enabled but no `BRAVE_SEARCH_API_KEY` is configured and no injected provider is supplied, the research stage returns `discovery_status: search_unavailable`, zero candidates, and one explicit configuration diagnostic. It does not issue repeated predictable failed requests. Injected providers remain supported.
+- Existing behavior for provider/network errors remains fail-soft: failed searches produce no unsupported candidates; partial successful candidates are retained only as unreviewed leads. The composer continues using local reviewed knowledge and keeps its existing evidence/classification safeguards.
+- Updated `.github/workflows/generate-libai-score.yml`: missing Brave credentials now produce a GitHub Actions warning instead of aborting generation. Score composition, schema/semantic validation, and publication continue.
+- Added a regression test in `test_character_form_classification.py` verifying that missing credentials yield `search_unavailable` with no candidates rather than an exception.
+- Web research remains optional and its absence is explicit in the coverage report; no output may be described as web-researched when it was skipped. No fabricated sources or evidence are added.
+- These changes affect only `research/three-layer-agi`; `master` remains untouched.
