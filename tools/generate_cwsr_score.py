@@ -33,13 +33,13 @@ def main() -> int:
         score, coverage = compose(
             args.request.read_text(encoding="utf-8"),
             allow_proposed=allow_proposed,
-            use_web_research=False,
+            use_web_research=True,
         )
     else:
         score, coverage = compose_score(
             load_request(args.request),
             allow_proposed=allow_proposed,
-            use_web_research=False,
+            use_web_research=True,
         )
     output = save_score_instance(
         score, args.output, allow_proposed=allow_proposed
