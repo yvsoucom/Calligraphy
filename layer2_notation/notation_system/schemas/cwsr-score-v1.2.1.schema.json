@@ -649,9 +649,7 @@
         "character_id",
         "character_index",
         "glyph",
-        "stroke_plan",
-        "character_form_type",
-        "character_form_evidence"
+        "stroke_plan"
       ],
       "properties": {
         "character_id": {
