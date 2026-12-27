@@ -695,8 +695,8 @@ def _require_determinate_stroke_plans(score: dict[str, Any]) -> None:
                         break
     if unresolved:
         raise ValueError(
-            "Cannot generate a CWSR notation instance: each character needs a determinate "
-            "typed stroke plan or an exact source-supported segmentation-only record. "
+            "Cannot generate a CWSR notation instance: determinate stroke type and sequence, "
+            "or an exact source-supported segmentation-only record, is required for each character. "
             "Resolve through reviewed Layer-1 knowledge or an explicit human-authored Layer-2 "
             "stroke plan. Unresolved: " + ", ".join(unresolved)
         )
