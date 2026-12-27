@@ -6696,3 +6696,46 @@ A targeted search found direct official dictionary evidence for the 霜 componen
 **Not yet promoted to stroke membership:** the exact whole-character stroke sequence and complete global-to-local stroke partition still need direct verification against GF 0023—2020. No component stroke IDs were assigned and no candidate regeneration was performed.
 
 GF 3001—1997 and GF 0014—2009 are different standards and must remain separately scoped; do not merge their component inventories as if interchangeable. The updated Layer-1 corpus records the two new sources and a tree-only research finding with no stroke-assignment promotion effect.
+
+
+## 2026-12-28 — Generalizing visual component decomposition beyond 霜
+
+**User question:** Since 霜 can be decomposed pictorially/visually into components, can other characters use the same method? User asked to continue the research and save this discussion.
+
+### Conclusion
+
+Yes, but the reusable method is **evidence-guided visual/structural decomposition**, not arbitrary pictorial segmentation. Fix the exact glyph form and script profile first; identify visually stable components; test them against recurrence across other characters and a named component standard; recursively decompose compound components; record transformations and spatial relations; keep historical etymology and phonetic/semantic functions separate; and preserve ambiguity. A visual tree alone never establishes stroke ownership or pen movement.
+
+### New rated sources added
+
+1. **CNS11643 official character database — 部件拆解說明, 4.8/5.** Explicitly identifies 相 in 霜/廂/湘 as 木 + 目; supports recursive decomposition of compound components; states analysis should follow the actual written glyph rather than etymology; says to use transformed forms as actually written and prefer fewer basic components when alternatives exist. URL: https://www.cns11643.gov.tw/pageView.jsp?ID=104&SN=&lang=tw
+2. **Tomohiko Morioka (2021), “Viewpoints on the Structural Description of Chinese Characters,” 4.4/5.** Scholarly proceedings paper. Explains that component recognition is easier when a component's form remains unchanged, but visual recognition becomes difficult when forms are simplified, transformed, or demotivated; discusses visual and etymological analysis separately. DOI: https://doi.org/10.36824/2020-graf-mori ; PDF: https://www.fluxus-editions.fr/gla5-mori.pdf
+3. **Norbert Kordek (2013), On Some Quantitative Aspects of the Componential Structure of Chinese Characters, 4/5.** Scholarly monograph; includes a detailed four-tier external graphic decomposition candidate for 疑 and discussion of competing component inventories and transformed forms. It is not a normative modern Kaishu standard. URL: https://www.researchgate.net/publication/259502187_On_Some_Quantitative_Aspects_of_the_Componential_Structure_of_Chinese_Characters
+4. **Taiwan MOE Dictionary, A01848 望 and variants, 4.8/5.** Official historical/orthographic evidence distinguishing 望 and 朢, but not a direct modern simplified Kaishu component tree. URL: https://dict.variants.moe.edu.tw/dictView.jsp?ID=20518&q=1
+
+Ratings are suitability for the stated purpose, not truth probabilities; all have `promotion_effect: none`.
+
+### Character-specific results
+
+- **霜:** The structural tree remains supported: 霜 → 雨 + 相 → 雨 + (木 + 目). CNS11643 gives explicit corroboration. However, exact GF 0023—2020 stroke sequence and complete unique global-to-local component stroke partition were not verified in this pass. No stroke membership was promoted.
+- **疑:** Kordek 2013 gives a detailed four-tier external graphic decomposition candidate: immediate structure with a left/central/right arrangement, then 匕 and 矢, and deeper levels including 乚、一、transformed forms within 矢、大、人、一. The monograph itself discusses competing databases and component identity problems. Treat this as a candidate for exact-form comparison, not a verified mapping. No stroke partition.
+- **望:** Official MOE historical entries distinguish 望 and 朢 and explain historical derivations involving 亡 and 朢省聲; related 朢 forms involve 月、臣、壬/𡈼. Secondary modern component tools offer conflicting trees. Historical derivation is not the same as modern external graphic decomposition. Keep unresolved.
+
+### Layer-2 research policy clarified
+
+- Fix code point, script, region, and exact glyph form.
+- Visual recognition plus recurrence and standard-specific evidence.
+- Recursive decomposition only when component identities are supported.
+- Preserve transformed component forms and spatial relations.
+- Keep external graphic structure, historical etymology, and semantic/phonetic function as separate analyses.
+- Component tree confirmation and whole-character stroke partition are independent gates.
+- Require every whole-character stroke to map exactly once before reviewed component stroke membership is promoted.
+
+### Saved state
+
+The reviewed Layer-1 corpus now contains 12 rated sources and 9 research findings. Added the visual-decomposition methodology, the non-promoted 疑 candidate, the unresolved 望 historical/modern distinction, and the separate stroke-partition gate.
+
+Detailed report:
+`layer1_intelligence/docs/research_decisions/2026-12-28-component-order-and-compound-stroke-web-research.md`.
+
+No composer code, authoritative Li Bai source score, generated candidate, or Layer 3 was changed. No new component stroke membership was promoted. CRS remains fail-closed.
