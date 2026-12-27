@@ -1237,9 +1237,16 @@ def compose_score(
         score, effective_knowledge_root
     )
     reviewed_evidence = _load_reviewed_calligraphy_evidence(effective_knowledge_root)
+    target_character_form = (
+        "modern standardized simplified Chinese character"
+        if request.language in {"zh-Hans", "zh-CN"} else
+        "modern standardized traditional Chinese character"
+        if request.language in {"zh-Hant", "zh-TW", "zh-HK"} else None
+    )
     reviewed_component_coverage = apply_reviewed_component_evidence(
         score, reviewed_evidence["component_records"], reviewed_evidence["sources"],
         script_profile=request.script_profile,
+        character_form=target_character_form,
     )
     _apply_spatial_annotations(score, request)
     if request.rhythm is None:
@@ -1256,6 +1263,7 @@ def compose_score(
     reviewed_compound_coverage = apply_reviewed_compound_stroke_evidence(
         score, reviewed_evidence["compound_stroke_records"],
         script_profile=request.script_profile,
+        character_form=target_character_form,
     )
     # External evidence may add or replace stroke plans; annotate membership
     # only after all plan-authoring stages have completed.
