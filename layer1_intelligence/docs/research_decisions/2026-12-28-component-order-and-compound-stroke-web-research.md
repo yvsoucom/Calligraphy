@@ -136,3 +136,45 @@ The Layer-1 corpus now has 12 source records with explicit URLs and purpose-spec
 - the requirement to validate stroke partition separately from component tree.
 
 No source rating automatically verifies a glyph claim. No new exact component record or stroke membership was promoted. No composer code, Li Bai score, or Layer 3 changed. CRS remains fail-closed.
+
+
+## 2026-12-28 — Exact CNS11643 glyph records for 霜、疑、望
+
+**User request:** Continue the exact-glyph evidence audit and save this discussion.
+
+### New primary-source record set
+
+Added one purpose-rated source entry for the official CNS11643 exact-glyph database records:
+- 霜 U+971C, CNS 1-7624: https://www.cns11643.gov.tw/wordView.jsp?ID=95780&la=0
+- 疑 U+7591, CNS 1-696A: https://www.cns11643.gov.tw/wordView.jsp?ID=92522
+- 望 U+671B, CNS 1-5B2C: https://www.cns11643.gov.tw/wordView.jsp?ID=88876
+
+Suitability rating: **4.6/5** for exact CNS11643 glyph IDS descriptions, stroke counts, and listed stroke sequences. The assessment explicitly limits claims to the CNS11643 profile; these records are not GF 0014/GF 0023 standards and do not establish historical calligraphy performance.
+
+### Character findings
+
+**霜**
+- Exact CNS11643 IDS: `⿱雨相`.
+- Listed sequence: 17 strokes.
+- CNS11643 component guidance independently gives 相 = 木 + 目 and explicitly discusses 霜/廂/湘.
+- Supported recursive CNS tree: **霜 → 雨 + 相 → 雨 + (木 + 目)**.
+- The complete global-to-local stroke partition is still pending exact stroke-by-stroke alignment against the glyph image and component-local sequences. No stroke membership is promoted.
+
+**疑**
+- Exact CNS11643 IDS: `⿰𠤕⿱龴疋`.
+- Listed sequence: 14 strokes.
+- This is an exact-form, source-specific structural record and a useful cross-check for Kordek's deeper scholarly candidate. Do not silently equate CNS component inventory with GF 0014. No complete component-local/global stroke partition is available; no membership is promoted.
+
+**望**
+- Exact CNS11643 IDS alternatives: `⿱⿰亡&P4-03;𡈼` and `⿱⿰亡⿴𠂊⺀𡈼`.
+- Listed sequence: 11 strokes.
+- The encoded component P4-03 and alternate IDS forms must be decoded/reconciled before normalizing the tree. This advances beyond historical-etymology-only evidence but does not justify a naive `亡 + 月 + 王` decomposition. No membership is promoted.
+
+### Evidence and implementation boundary
+
+- The three records are stored as CNS11643-profile findings, not merged into GF standards.
+- No component stroke membership or compound-stroke constituent record was promoted.
+- `compound_stroke_records` remains empty.
+- No composer code, generated candidate, authoritative Li Bai v1.2.1 source score, or Layer 3 was changed.
+- CRS remains fail-closed until exact-scope geometry and complete component-to-stroke mapping are available.
+
