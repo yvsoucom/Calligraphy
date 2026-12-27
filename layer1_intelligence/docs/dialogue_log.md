@@ -7191,3 +7191,13 @@ The user clarified that this is an active development stage and backward compati
 - Branch: `research/three-layer-agi`; `master` untouched.
 - No backward-compatibility allowance remains in the active CWSR character schema. Current active score/test data must carry both fields for every character.
 - Discussion saved here; obsolete candidate artifacts removed; active authoritative score retained.
+
+## 2026-12-28 — Confirm CI for strict character-classification cleanup
+
+The user approved checking the full-suite workflow triggered by the dialogue-log update and requested that this follow-up discussion also be saved.
+
+- Checked the GitHub Actions run for branch `research/three-layer-agi`, head commit `9d4092a90cfdb608c82a2d3ed8af6f92584ca177`.
+- Full repository workflow run `52172363896` completed with conclusion `success`: https://github.com/yvsoucom/Calligraphy/actions/runs/52172363896
+- This confirms the documentation/log commit itself also passed the repository CI workflow; the earlier implementation validation remains recorded above.
+- No code or schema changes were needed in this follow-up. The strict CWSR character contract and removal of obsolete candidate artifacts remain as recorded above.
+- Branch remains `research/three-layer-agi`; `master` remains untouched.
