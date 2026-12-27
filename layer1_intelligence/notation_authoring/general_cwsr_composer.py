@@ -803,18 +803,34 @@ def _annotate_stroke_component_membership(score: dict[str, Any]) -> dict[str, in
             for character in line.get("characters", []):
                 plan = character.get("stroke_plan", {})
                 strokes = plan.get("strokes", []) if isinstance(plan, dict) else []
+                components = character.get("components", [])
+                known_component_ids = {
+                    item.get("component_id") for item in components
+                    if isinstance(item, dict) and isinstance(item.get("component_id"), str)
+                }
+                candidate_components = any(
+                    isinstance(item, dict) and item.get("decomposition_status") != "verified_exact_glyph"
+                    for item in components
+                )
                 for stroke in strokes:
                     character_index = stroke.get("character_sequence_index", stroke.get("stroke_index"))
-                    component_id = stroke.get("component_id")
-                    component_index = stroke.get("component_sequence_index")
-                    if isinstance(component_id, str) and component_id:
+                    supplied_membership = stroke.get("component_membership", {})
+                    component_id = stroke.get("component_id") or (
+                        supplied_membership.get("component_id")
+                        if isinstance(supplied_membership, dict) else None
+                    )
+                    component_index = stroke.get("component_sequence_index") or (
+                        supplied_membership.get("component_sequence_index")
+                        if isinstance(supplied_membership, dict) else None
+                    )
+                    if isinstance(component_id, str) and component_id in known_component_ids:
                         assigned += 1
                         membership = {
                             "status": "ASSIGNED",
                             "component_id": component_id,
                             "component_sequence_index": component_index,
                             "character_sequence_index": character_index,
-                            "review_required": stroke.get("component_membership_review_required", False),
+                            "review_required": candidate_components or stroke.get("component_membership_review_required", False),
                             "source_refs": list(stroke.get("source_refs", [])),
                         }
                     else:
