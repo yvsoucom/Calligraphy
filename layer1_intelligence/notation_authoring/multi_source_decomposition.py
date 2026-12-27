@@ -131,7 +131,8 @@ def apply_multi_source_decomposition(
     """Attach highest-trust exact-glyph IDS as a candidate; preserve all source conflicts."""
     report = {"enabled": enabled, "examined_occurrences": 0, "matched_occurrences": 0,
               "trees_attached": 0, "atomic_or_unexpanded": 0, "unmatched_occurrences": 0,
-              "conflict_occurrences": [], "source_snapshot": str(SNAPSHOT_RELATIVE_PATH),
+              "conflict_occurrences": [], "unparsed_source_occurrences": [],
+              "source_snapshot": str(SNAPSHOT_RELATIVE_PATH),
               "selection_policy": "exact glyph and applicable region first; highest source-trust rating selects preferred IDS; all alternatives retained; source lineage is not counted as independent votes",
               "limitations": ["IDS describes graphic structure, not calligraphic component theory.",
                               "No stroke ownership, component-local stroke order, or character-form classification is inferred."]}
@@ -225,8 +226,12 @@ def apply_multi_source_decomposition(
                 has_structural_conflict = len(normalized) > 1
                 has_atomic_conflict = (
                     bool(source_candidates)
-                    and any(item["evidence_status"] in {"atomic_or_unexpanded", "unparsed_source_expression"}
+                    and any(item["evidence_status"] == "atomic_or_unexpanded"
                             for item in source_assertions)
+                )
+                has_unparsed_alternative = any(
+                    item["evidence_status"] == "unparsed_source_expression"
+                    for item in source_assertions
                 )
                 has_unparsed_vs_atomic_conflict = (
                     not source_candidates
@@ -234,6 +239,14 @@ def apply_multi_source_decomposition(
                     and any(item["evidence_status"] == "unparsed_source_expression" for item in source_assertions)
                 )
                 has_conflict = has_structural_conflict or has_atomic_conflict or has_unparsed_vs_atomic_conflict
+                if has_unparsed_alternative:
+                    report["unparsed_source_occurrences"].append({
+                        "character_id": character.get("character_id"), "glyph": glyph,
+                        "sources": [{"source_id": item["source_id"], "rating": item["rating"],
+                                     "ids": item["ids"]} for item in source_assertions
+                                    if item["evidence_status"] == "unparsed_source_expression"],
+                        "status": "preserved_raw; not interpreted as a confirmed conflict",
+                    })
 
                 if not source_candidates:
                     report["atomic_or_unexpanded"] += 1
