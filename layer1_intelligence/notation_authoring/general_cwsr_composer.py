@@ -1093,8 +1093,10 @@ def _apply_component_stroke_sequence_inference(score: dict[str, Any], request: A
                     stroke = deepcopy(item["stroke"])
                     stroke["stroke_index"] = index
                     stroke["stroke_id"] = f"{character['character_id']}-stroke-{index}"
+                    stroke["character_sequence_index"] = index
+                    stroke["component_sequence_index"] = item["component_sequence_index"]
                     info = stroke.setdefault("information", {})
-                    info.setdefault("epistemic_status", "sourced")
+                    info.setdefault("epistemic_status", "inferred")
                     attrs = info.setdefault("attributes", {})
                     attrs["component_sequence_source"] = {
                         "component_glyph": item["component_glyph"],
@@ -1107,9 +1109,11 @@ def _apply_component_stroke_sequence_inference(score: dict[str, Any], request: A
                     strokes.append(stroke)
                 character["stroke_plan"] = {
                     "plan_status": "complete", "strokes": strokes,
-                    "authoring": {"origin": "component_sequence_inference",
-                                  "method": result["ordering_method"],
-                                  "provenance_refs": [provenance_id]},
+                    "source_refs": sorted(set(result.get("source_refs", [])) |
+                                          {ref for item in result["ordered_strokes"]
+                                           for ref in item["stroke"].get("source_refs", [])}),
+                    "authoring": {"origin": "source_derived",
+                                  "rationale": result["ordering_method"]},
                 }
                 report["inferred"] += 1
     return report
