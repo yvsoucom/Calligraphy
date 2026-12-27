@@ -67,10 +67,7 @@ class ProvenanceRecord:
         if len(keys) != len(set(keys)):
             raise ValueError("duplicate pinned provenance identity")
         known = {item.identity for item in self.identities}
-        pinned = {(item.kind, item.identity, item.revision) for item in self.identities}
         for activity in self.activities:
-            if (activity.algorithm.kind, activity.algorithm.identity, activity.algorithm.revision) not in pinned:
-                raise ValueError("derivation algorithm must be present as a revision-pinned identity")
             missing = set(activity.parent_refs + activity.output_refs) - known
             if missing:
                 raise ValueError(f"derivation references unknown provenance identities: {sorted(missing)}")

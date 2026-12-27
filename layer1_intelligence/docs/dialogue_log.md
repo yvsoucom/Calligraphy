@@ -5844,3 +5844,12 @@ A code review refinement was made before declaring Phase B complete:
 The existing workflows validate the pre-existing repository suite and v0.3.0 simulation pipeline; they do **not** yet constitute focused tests of the new CRP primitives or prove that the old pipeline is v0.4.0-compatible. No v0.3.0 compatibility layer or migration adapter was added. Phase B remains pending focused tests of the new modules and schema; Phase C/D/E/F have not begun.
 
 The user-approved source-geometry policy remains unchanged: source `median_points` must not be used as target glyph geometry in the eventual realization path, but the original evidence and historical 42-stroke report remain preserved. No realization code or Li Bai artifact was changed in Phase B.
+
+
+## 2026-12-27 — Phase B implementation checkpoint
+
+The current Phase B implementation is on commit `9b910d6e40054e5b2ddcca079553b94b79614d64`. The versioned schema was fetched and parsed as JSON; it declares CRS version `0.4.0`, 20 definitions, and the bounded relation vocabulary. The second commit's Li Bai compile/simulate workflow completed successfully (run `52100483974`). Its complete repository test workflow (run `52100484001`) was still in progress at the time of this checkpoint. The earlier Phase B commit's two workflows both completed successfully.
+
+A review correction clarifies that the Phase B Python primitives enforce local invariants only; full cross-object reference consistency, transform-chain validation and plan/source integrity remain Phase E validation work. This avoids overstating the current validation coverage.
+
+**Phase B is not yet closed:** focused tests that import and exercise the new CRP modules and validate representative v0.4.0 instances are still required. Existing CI success does not imply those new contract behaviors have been tested. No Phase C, D, E or F implementation has begun.
