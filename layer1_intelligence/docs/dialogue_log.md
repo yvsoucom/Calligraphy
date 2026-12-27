@@ -7350,3 +7350,38 @@ Update the reusable general CWSR composer to check exact character component str
 - Expand pinned source snapshots beyond the 17 Li Bai glyphs before treating the multi-source resolver as complete for arbitrary CJK text.
 - Preserve exact per-entry snapshot content hashes and source-specific regional metadata when the next dataset ingestion is performed.
 - Keep calligraphic component-to-stroke mapping as a separate evidence task; the IDS resolver intentionally does not fill the 137 unresolved memberships.
+
+## 2026-12-28 — General composer and schema-governed character components
+
+**Record type:** User-directed architecture and validation requirements; implementation details pending one schema-meaning clarification  
+**Branch:** `research/three-layer-agi`
+
+### User requirements
+
+1. `general_cwsr_composer.py` must remain a reusable, text-driven composer. It must not contain Li Bai-specific generation logic or poem-specific component fixtures.
+2. Li Bai 《静夜思》 is a regression/integration test input to the same general composer. The test should construct a normal authoring request, invoke the general composer, and validate the generated score; it must not bypass the composer by loading a pre-generated Li Bai candidate as its primary output.
+3. Character structural classification must happen before any compound-component decomposition is attached or accepted.
+4. If the exact authored glyph/script form is verified as 独体字, it must have no compound-character component parts or component tree. Its internal analysis may proceed at stroke level only.
+5. For a character not verified as 独体字, candidate component parts must be checked against the authoritative Layer-2 component definition/registry. A part that does not exist in that authoritative component set must not be accepted as a valid component. Source decomposition claims may be retained as rejected/unmatched evidence for audit, but must not be emitted as accepted parts.
+6. Do not infer that a character is 合体字 merely because it is absent from the GF 0013—2009 list. Preserve exact glyph/script scope, source provenance, and verified/provisional status.
+
+### Repository facts checked
+
+- The v1.2.1 score schema defines the shape of each `character.components[]` record under `$defs.component`; it does not itself enumerate permitted component glyphs.
+- The Layer-2 `taxonomy/work/components.json` partition currently defines component-related semantic concepts (for example component unit, subcomponent, positional allograph, component position/order and decomposition tree). These are concept IDs and definitions, not a finite inventory of concrete component glyphs.
+- The GF 0013—2009 project knowledge record contains a positive list of 256 modern common 独体字. Its own policy says exact-list membership is positive evidence only, absence is not evidence of 合体字, and 独体字 should be analyzed into strokes rather than pictorial/semantic component trees.
+- Current composer order attaches CJK/IDS and reviewed component candidates before `_apply_character_form_classification`; this must be reordered/refactored so 独体字 screening precedes component attachment and all later sources respect the classification.
+- Current Li Bai decomposition snapshot is a finite source sample, not a general component inventory. It must not become a hard-coded component allowlist in the reusable composer.
+
+### Required implementation direction
+
+- Separate reusable composer logic from test fixtures and poem-specific source snapshots.
+- Run exact-form 独体字 classification first; when verified independent, remove/block all character component arrays and trees and prevent later providers from reattaching them.
+- For non-independent or provisionally classified characters, validate each proposed part against the agreed authoritative concrete component inventory before adding it to `character.components`. Unknown parts are not accepted as component records.
+- Keep the original source assertion, source ID, and rejection reason in coverage/evidence reporting so that “not in the approved component inventory” is not confused with “the source never proposed it.”
+- The Li Bai regression test should exercise this exact general pipeline, including positive 独体字 suppression, component-inventory membership checks, schema validation and semantic validation.
+- No changes to Layer-3 geometry, stroke ownership, or stroke order may be inferred from component decomposition.
+
+### Clarification still required
+
+The phrase “schema parts” is ambiguous in the current repository: the JSON Schema `$defs.component` defines a record shape but no allowed glyph inventory, while the Layer-2 `components.json` taxonomy defines semantic concepts rather than concrete glyph parts. Before implementing the allowlist check, confirm whether the intended authority is a script-specific Layer-2 component glyph registry (such as the Kaishu component registry), or a different explicit inventory. Do not silently treat the 12 semantic taxonomy concepts as glyph parts.
