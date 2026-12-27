@@ -81,18 +81,26 @@ class HanziWriterSegmentationEvidenceTests(unittest.TestCase):
         for glyph, expected_count in expected_counts.items():
             with self.subTest(glyph=glyph):
                 score, report, character = self._resolve(glyph)
-                self.assertNotIn("stroke_plan", character)
+                plan = character["stroke_plan"]
+                self.assertEqual(plan["plan_status"], "complete")
+                self.assertEqual(len(plan["strokes"]), expected_count)
                 segmentation = character["information"]["attributes"]["source_stroke_segmentation"]
                 self.assertEqual(segmentation["status"], "source_supported_segmentation_only")
                 self.assertEqual(segmentation["stroke_count"], expected_count)
                 self.assertEqual(
-                    [item["stroke_index"] for item in segmentation["strokes"]],
+                    [item["stroke_index"] for item in plan["strokes"]],
                     list(range(1, expected_count + 1)),
                 )
                 self.assertEqual(
-                    [item["stroke_id"] for item in segmentation["strokes"]],
+                    [item["stroke_id"] for item in plan["strokes"]],
                     [f"{character['character_id']}-stroke-{i}" for i in range(1, expected_count + 1)],
                 )
+                self.assertTrue(all(
+                    item["stroke_type_concept_id"] == "cwsr.work.stroke.path_geometry"
+                    and isinstance(item["rhythm"], dict)
+                    and isinstance(item["performance"], dict)
+                    for item in plan["strokes"]
+                ))
                 self.assertTrue(segmentation["source_record_url"])
                 self.assertTrue(segmentation["source_blob_sha"])
                 self.assertIn(
@@ -101,7 +109,7 @@ class HanziWriterSegmentationEvidenceTests(unittest.TestCase):
                 )
                 occurrence = next(item for item in report["occurrences"] if item["glyph"] == glyph)
                 self.assertEqual(occurrence["knowledge_status"], "source_ordered_segmentation_only")
-                self.assertFalse(occurrence["stroke_plan_added"])
+                self.assertTrue(occurrence["stroke_plan_added"])
                 self.assertFalse(EXECUTION_GEOMETRY_FIELDS.intersection(
                     key for node in walk_dicts(score)
                     for key in node.keys()
@@ -143,7 +151,7 @@ class HanziWriterSegmentationEvidenceTests(unittest.TestCase):
         ))
         self.assertEqual(coverage["source_segmented_characters"], 3)
         self.assertEqual(coverage["source_segmented_stroke_units"], 42)
-        self.assertEqual(coverage["stroke_instances_composed"], 111)
+        self.assertEqual(coverage["stroke_instances_composed"], 153)
 
         schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
         self.assertEqual(list(Draft202012Validator(schema).iter_errors(score)), [])
