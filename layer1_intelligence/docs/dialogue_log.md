@@ -4727,3 +4727,32 @@ The calligraphy CRS schema and authoritative Layer-2 score were not changed: the
 ### Validation to complete
 
 GitHub Actions is expected to run schema validation, CWSR compilation in memory, CRS compiler tests, CRS simulation tests, the full repository suite and SVG/PNG rendering. Record the exact run ID, test counts, artifact hashes, and branch comparison after observing the run. Do not mark this implementation as passing until the run is completed successfully.
+
+
+### Final implementation and CI results — 2026-12-27
+
+**Final validation commit:** `d1a7f2207a1c993773691e8c219f87bbfb196082`  
+**Generated-artifact commit:** `42e0f72383fdb406dfbd9a317c0c89218d4f4918`  
+**Final validation branch:** `research/three-layer-agi`
+
+GitHub Actions completed successfully on the implementation:
+- CRS workflow run **52041614155** — success. In-memory CWSR compilation and CRS fixture schema/reference validation passed; compiler regression suite: **13 tests passed**; CRS simulator/layout/provenance suite: **12 tests passed**; SVG and PNG rendering succeeded; rendered-artifact commit succeeded.
+- Repository workflow run **52041614157** — success. Layer-2 taxonomy/score and Layer-1 Composer validation suites: **15 tests passed** and **48 tests passed**; full repository suite: **239 tests passed, 2 skipped**.
+- The earlier failed CI attempts are retained in Actions history. Their issues were corrected: the test class structure, a test's scope precedence assumption, and missing reportlab in a duplicate full-suite step. The full repository suite is now owned by the existing `layer1-tests.yml` workflow; the CRS workflow runs focused compiler/simulator tests and rendering only.
+
+Generated Li Bai report results:
+- A4 portrait output at 96 DPI: **793.7008 × 1122.5197 px**; selected as `implementation_default`, not as a source-score or historical page-size claim.
+- One page; zero layout warnings.
+- **20 characters**, **153 CRS stroke entries**, **42 source-geometry strokes simulated**, **111 unresolved**.
+- Coordinate system: output pixels, top-left origin; transform order: character → line → page → output.
+- SVG SHA-256: `e2ab72b0a8bce6b85d1d8a5ce531fd10ae6393148350c93fc00c0051f98a830b`.
+- PNG SHA-256: `c20b3fc389f199dd1dfff8eadddbd766206650118b81f4ccaebb794d313f55f6`.
+
+Integrity checks:
+- Authoritative Layer-2 CWSR source blob SHA remains `9549f6f5ef5e07c74e26b440328033cba853f11a`.
+- Existing CRS fixture blob SHA remains `9c1a33a09c81438c52dee70142b8485d45334746`.
+- The workflow compiled the CWSR source in memory and validated the existing fixture; it did not rewrite either. Only SVG/PNG/report artifacts were committed by the workflow.
+- The output page profile is a runtime Layer-3 rendering configuration, so no CRS input schema or Layer-2 notation schema change was necessary. No source page-size inference was added.
+- Optional Jiugongge/9×9 grids remain advisory; no missing stroke geometry was created.
+
+Final branch comparison: **175 commits ahead, 0 behind `master`**. `master` was not modified and no merge was performed. The generated output files are in `artifacts/calligraphy/libai_jingyesi/`.
