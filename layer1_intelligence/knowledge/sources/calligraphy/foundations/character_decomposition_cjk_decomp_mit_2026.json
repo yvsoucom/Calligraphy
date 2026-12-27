@@ -1,0 +1,294 @@
+<!-- Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the LICENSE file in the project root for details. -->
+{
+  "schema_version": "1.0.0",
+  "record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
+  "copyright": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.",
+  "source": {
+    "title": "CJK Decomposition Data",
+    "original_compiler": "Gavin Grover",
+    "repository": "https://github.com/amake/cjk-decomp",
+    "source_file": "cjk-decomp.txt",
+    "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
+    "license": "MIT (selected from the six alternative licenses offered by the source repository)",
+    "source_policy": "Pictorial decomposition, not semantic decomposition; Mainland Chinese contribution used where typeface variants exist; one configuration selected where alternatives exist.",
+    "quality_note": "Upstream README notes that the dataset needs further quality checking and correction. Treat as a sourced decomposition candidate pending exact-glyph review."
+  },
+  "script_scope": "zh-Hans standard glyphs; Kaishu target profile",
+  "records": [
+    {
+      "glyph": "床",
+      "operator": "stl",
+      "components": [
+        {
+          "glyph": "广"
+        },
+        {
+          "glyph": "木"
+        }
+      ],
+      "source_line": "床:stl(广,木)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "前",
+      "operator": "d",
+      "components": [
+        {
+          "glyph": "䒑"
+        },
+        {
+          "glyph": "刖"
+        }
+      ],
+      "source_line": "前:d(䒑,刖)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "明",
+      "operator": "a",
+      "components": [
+        {
+          "glyph": "日"
+        },
+        {
+          "glyph": "月"
+        }
+      ],
+      "source_line": "明:a(日,月)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "月",
+      "operator": "w",
+      "components": [
+        {
+          "glyph": "⺆"
+        },
+        {
+          "glyph": "二"
+        }
+      ],
+      "source_line": "月:w(⺆,二)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "光",
+      "operator": "d/t",
+      "components": [
+        {
+          "glyph": "⺌"
+        },
+        {
+          "glyph": "兀"
+        }
+      ],
+      "source_line": "光:d/t(⺌,兀)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "疑",
+      "operator": "a",
+      "components": [
+        {
+          "glyph": "𠤕"
+        },
+        {
+          "glyph": "龴",
+          "operator": "d",
+          "components": [
+            "龴",
+            "疋"
+          ]
+        }
+      ],
+      "source_line": "疑:a(𠤕,39595); 39595:d(龴,疋)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "是",
+      "operator": "d",
+      "components": [
+        {
+          "glyph": "日"
+        },
+        {
+          "glyph": "𤴓"
+        }
+      ],
+      "source_line": "是:d(日,𤴓)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "地",
+      "operator": "a",
+      "components": [
+        {
+          "glyph": "土"
+        },
+        {
+          "glyph": "也"
+        }
+      ],
+      "source_line": "地:a(土,也)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "上",
+      "operator": "d/t",
+      "components": [
+        {
+          "glyph": "⺊"
+        },
+        {
+          "glyph": "㇐"
+        }
+      ],
+      "source_line": "上:d/t(⺊,㇐)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "霜",
+      "operator": "d",
+      "components": [
+        {
+          "glyph": "雨"
+        },
+        {
+          "glyph": "相"
+        }
+      ],
+      "source_line": "霜:d(雨,相)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "举",
+      "operator": "d",
+      "components": [
+        {
+          "glyph": "兴"
+        },
+        {
+          "glyph": "二+㇑",
+          "operator": "lock",
+          "components": [
+            "二",
+            "㇑"
+          ]
+        }
+      ],
+      "source_line": "举:d(兴,37024); 37024:lock(二,㇑)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "头",
+      "operator": "wtl",
+      "components": [
+        {
+          "glyph": "大"
+        },
+        {
+          "glyph": "⺀"
+        }
+      ],
+      "source_line": "头:wtl(大,⺀)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "望",
+      "operator": "d",
+      "components": [
+        {
+          "glyph": "肓"
+        },
+        {
+          "glyph": "王"
+        }
+      ],
+      "source_line": "望:d(肓,王)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "低",
+      "operator": "a",
+      "components": [
+        {
+          "glyph": "亻"
+        },
+        {
+          "glyph": "氐"
+        }
+      ],
+      "source_line": "低:a(亻,氐)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "思",
+      "operator": "d",
+      "components": [
+        {
+          "glyph": "田"
+        },
+        {
+          "glyph": "心"
+        }
+      ],
+      "source_line": "思:d(田,心)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "故",
+      "operator": "a",
+      "components": [
+        {
+          "glyph": "古"
+        },
+        {
+          "glyph": "攵"
+        }
+      ],
+      "source_line": "故:a(古,攵)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    },
+    {
+      "glyph": "乡",
+      "operator": "d/t",
+      "components": [
+        {
+          "glyph": "㇛",
+          "operator": "rd",
+          "components": [
+            "㇛"
+          ]
+        },
+        {
+          "glyph": "㇓"
+        }
+      ],
+      "source_line": "乡:d/t(99836,㇓); 99836:rd(㇛)",
+      "epistemic_status": "SOURCED_CANDIDATE",
+      "review_required": true
+    }
+  ],
+  "limitations": [
+    "This is structural decomposition data, not a calligraphic exemplar.",
+    "A source decomposition is not automatically a verified brush component segmentation.",
+    "Do not infer stroke order, compound stroke names, pressure, speed or brush trajectories from IDS/decomposition structure.",
+    "Intermediate non-Unicode component tokens have been expanded only where their source records are available."
+  ]
+}
