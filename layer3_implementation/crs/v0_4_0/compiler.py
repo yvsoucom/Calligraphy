@@ -41,8 +41,11 @@ def compile_cwsr_to_crp(score: dict) -> dict:
     if not isinstance(pages, list) or not pages:
         raise ValueError("work.pages must be a non-empty array")
 
-    frames, characters = [], []
+    frames, characters, constraints, relations = [], [], [], []
     unresolved_strokes = 0
+    source_provenance = score.get("provenance", [])
+    evidence_ids = {p.get("provenance_id") for p in source_provenance if isinstance(p, dict) and isinstance(p.get("provenance_id"), str)}
+    evidence_ids.add("prov:cwsr-source")
     for page_index, page in enumerate(pages, 1):
         page_id = _id(page.get("page_id"), "page_id")
         page_frame = f"frame:{page_id}:page"
@@ -75,18 +78,79 @@ def compile_cwsr_to_crp(score: dict) -> dict:
                 strokes = []
                 for stroke in source_strokes:
                     stroke_id = _id(stroke.get("stroke_id"), "stroke_id")
+                    source_info = stroke.get("information") or {}
+                    source_refs = source_info.get("provenance_refs", [])
+                    stroke_provenance = next((ref for ref in source_refs if ref in evidence_ids), "prov:cwsr-source")
                     strokes.append({"stroke_id": stroke_id, "source_event_ref": stroke_id,
-                                    "status": "UNRESOLVED", "provenance_ref": "prov:cwsr-source"})
+                                    "status": "UNRESOLVED", "provenance_ref": stroke_provenance})
                     unresolved_strokes += 1
                 characters.append({
                     "character_id": char_id, "source_event_ref": char_id, "target_frame_id": char_frame,
                     "status": "PARTIALLY_RESOLVED", "strokes": strokes,
                     "unresolved_reasons": ["No target stroke trajectories or brush geometry are authored in the geometry-free Layer-2 score."]
                                    if strokes else ["No stroke plan is authored for this character."],
-                    "provenance_ref": "prov:cwsr-source"
+                    "provenance_ref": "prov-user-authored-text" if "prov-user-authored-text" in evidence_ids else "prov:cwsr-source"
                 })
 
+            line_layout = line.get("layout") or {}
+            spacing = line_layout.get("spacing") or {}
+            char_gap = spacing.get("character_gap")
+            if isinstance(char_gap, (int, float)) and not isinstance(char_gap, bool):
+                char_frames = [f"frame:{c['character_id']}:character" for c in chars]
+                for gap_index, (left, right) in enumerate(zip(char_frames, char_frames[1:]), 1):
+                    relation = {
+                        "relation_id": f"relation:{line_id}:character-spacing:{gap_index}",
+                        "kind": "spacing",
+                        "operands": [
+                            {"operand_id": f"operand:{line_id}:{gap_index}:left", "kind": "FRAME", "reference_id": left, "frame_id": line_frame},
+                            {"operand_id": f"operand:{line_id}:{gap_index}:right", "kind": "FRAME", "reference_id": right, "frame_id": line_frame}
+                        ],
+                        "frame_id": line_frame, "value": char_gap, "units": "relative_unit"
+                    }
+                    relations.append(relation)
+                    constraints.append({"constraint_id": f"constraint:{line_id}:character-spacing:{gap_index}",
+                        "scope_id": line_id, "relation": relation,
+                        "epistemic_status": "PROFILE_CONFIGURED" if line_layout.get("origin") == "composer_default" else "AUTHORED"})
+
+        for gap_index, (left_line, right_line) in enumerate(zip(lines, lines[1:]), 1):
+            left_layout = left_line.get("layout") or {}
+            line_gap = (left_layout.get("spacing") or {}).get("line_gap")
+            if isinstance(line_gap, (int, float)) and not isinstance(line_gap, bool):
+                left_frame = f"frame:{left_line['line_id']}:line"
+                right_frame = f"frame:{right_line['line_id']}:line"
+                relation = {
+                    "relation_id": f"relation:{page_id}:line-spacing:{gap_index}", "kind": "spacing",
+                    "operands": [
+                        {"operand_id": f"operand:{page_id}:{gap_index}:left", "kind": "FRAME", "reference_id": left_frame, "frame_id": layout_frame},
+                        {"operand_id": f"operand:{page_id}:{gap_index}:right", "kind": "FRAME", "reference_id": right_frame, "frame_id": layout_frame}
+                    ],
+                    "frame_id": layout_frame, "value": line_gap, "units": "relative_unit"
+                }
+                relations.append(relation)
+                constraints.append({"constraint_id": f"constraint:{page_id}:line-spacing:{gap_index}",
+                    "scope_id": page_id, "relation": relation,
+                    "epistemic_status": "PROFILE_CONFIGURED" if left_layout.get("origin") == "composer_default" else "AUTHORED"})
+
     plan_id = f"crp:{score_id}:0.4.0"
+    identities = [
+        {"kind": "SOURCE_SCORE", "identity": score_id, "revision": str(score.get("score_version", "unknown")),
+         "uri": "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json",
+         "sha256": score_hash},
+        {"kind": "ALGORITHM", "identity": COMPILER_NAME, "revision": COMPILER_VERSION},
+        {"kind": "PLAN", "identity": plan_id, "revision": "0.4.0-review-1"}
+    ]
+    for item in source_provenance:
+        if isinstance(item, dict) and isinstance(item.get("provenance_id"), str):
+            identities.append({"kind": "EVIDENCE", "identity": item["provenance_id"],
+                               "revision": str(item.get("epistemic_status", "unknown"))})
+    identities.append({"kind": "EVIDENCE", "identity": "prov:cwsr-source", "revision": "1"})
+    taxonomy = score.get("taxonomy_versions") or {}
+    if taxonomy.get("taxonomy_manifest_version"):
+        identities.append({"kind": "TAXONOMY", "identity": "taxonomy:manifest",
+                           "revision": str(taxonomy["taxonomy_manifest_version"])})
+    for domain, version in (taxonomy.get("domains") or {}).items():
+        identities.append({"kind": "TAXONOMY", "identity": f"taxonomy:{domain}",
+                           "revision": str(version)})
     return {
         "crs_schema_id": "crs.realization_specification",
         "crs_schema_version": "0.4.0",
@@ -96,19 +160,12 @@ def compile_cwsr_to_crp(score: dict) -> dict:
         "status": "PARTIALLY_RESOLVED",
         "frames": frames,
         "transforms": [],
-        "constraints": [],
+        "constraints": constraints,
         "characters": characters,
-        "relations": [],
+        "relations": relations,
         "provenance": {
             "record_id": f"prov-record:{plan_id}",
-            "identities": [
-                {"kind": "SOURCE_SCORE", "identity": score_id, "revision": str(score.get("score_version", "unknown")),
-                 "uri": "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json",
-                 "sha256": score_hash},
-                {"kind": "ALGORITHM", "identity": COMPILER_NAME, "revision": COMPILER_VERSION},
-                {"kind": "PLAN", "identity": plan_id, "revision": "0.4.0-review-1"},
-                {"kind": "EVIDENCE", "identity": "prov:cwsr-source", "revision": "1"}
-            ],
+"identities": identities,
             "activities": [{
                 "activity_id": f"activity:compile:{plan_id}",
                 "algorithm": {"kind": "ALGORITHM", "identity": COMPILER_NAME, "revision": COMPILER_VERSION},
