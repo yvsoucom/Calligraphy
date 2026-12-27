@@ -6785,3 +6785,5 @@ Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-compone
 - Added component-tree coverage to the composer analysis report. The normal schema and semantic validation gates continue to run on the composed score.
 - Added `tests/test_cwsr_v1_2_1_component_tree.py` for explicit tree authoring, repeated glyph ID namespacing, root-glyph matching, source requirements, normalized geometry, script-profile consistency and operand order.
 - No Li Bai score, reviewed evidence corpus, stroke membership, renderer, Layer 3 or CRS policy was changed. CRS remains fail-closed.
+
+- Runtime verification attempt: a shallow clone of `research/three-layer-agi` was attempted from the available container, but outbound DNS resolution for `github.com` failed (`Could not resolve host`). Therefore the new regression tests and existing related tests were not executed in this session. GitHub file re-fetch and structural checks confirmed the committed artifacts are present; this is not a substitute for running the Python test suite.
