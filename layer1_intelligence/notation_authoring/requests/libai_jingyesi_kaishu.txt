@@ -7,12 +7,12 @@ Language: zh-Hans
 Script: Kaishu
 Mode: source transcription
 Style: Standard Kaishu glyph baseline; not a historical calligrapher-specific execution model.
-Score ID: cwsr-libai-jingyesi-kaishu-v1-2-1-geometry-free-candidate
+Score ID: cwsr-libai-jingyesi-kaishu-v1-2-1-component-membership-candidate
 Score Version: 1.2.1-draft
 Authoring intent:
 Generate a general-composer Layer-2 CWSR notation instance from the supplied four-line poem text. Use exact local standard stroke-feature sequences where supported. For unresolved Kaishu characters, retain only source-supported stroke-unit segmentation and order; do not copy execution geometry into Layer 2.
 Evidence limits:
-Keep CWSR v1.2.1 unchanged. Prefer exact GF 0023-2020 source-backed primary-feature sequences. For unresolved Kaishu glyphs, preserve source-reported stroke count, segmentation, stable stroke IDs and order from the Layer-1 Hanzi Writer Data 2.0.1 evidence record only. Do not copy SVG paths, medians, coordinates or other execution geometry into Layer 2. Do not infer stroke-name subtypes, brush execution, historical style, or Li Bai-specific calligraphy. Preserve source IDs, upstream record URLs, blob identifiers, provenance and limitations at character level. The source geometry remains available only in the Layer-1 evidence corpus. Use the general composer; this policy applies to arbitrary scores, not a Li Bai-specific cleanup.
+Use the patched CWSR v1.2.1 contract. Preserve the authoritative Li Bai v1.2.1 source score unchanged and write any regenerated output as a separate candidate. Every stroke must carry character_sequence_index and component_membership. Assign component IDs and component-local sequence positions only with exact-glyph, script-applicable evidence and review; otherwise mark UNRESOLVED with review_required=true. Never infer membership from pictorial decomposition candidates, reusable component inventories, or font-derived geometry. Prefer exact GF 0023-2020 source-backed primary-feature sequences. For unresolved Kaishu glyphs, preserve source-reported stroke count, segmentation, stable stroke IDs and order from the Layer-1 Hanzi Writer Data 2.0.1 evidence record only. Do not copy SVG paths, medians, coordinates or other execution geometry into Layer 2. Do not infer stroke-name subtypes, brush execution, historical style, or Li Bai-specific calligraphy. Preserve source IDs, upstream record URLs, blob identifiers, provenance and limitations at character level. The source geometry remains available only in the Layer-1 evidence corpus. Use the general composer; this policy applies to arbitrary scores, not a Li Bai-specific cleanup.
 ---TEXT---
 床前明月光
 疑是地上霜
