@@ -2031,8 +2031,7 @@
           "type": "string",
           "enum": [
             "independent",
-            "compound",
-            "undetermined"
+            "compound"
           ],
           "description": "Reviewed classification of the exact glyph as an independent or compound character."
         }
