@@ -52,6 +52,15 @@ def minimal_score():
                     "characters": [
                         {
                             "character_id": f"char-{i}", "character_index": i, "glyph": glyph,
+                            "character_form_type": "independent",
+                            "character_form_evidence": {
+                                "evidence_status": "provisional",
+                                "review_required": True,
+                                "evidence_kind": "synthetic renderer fixture",
+                                "exact_glyph": glyph,
+                                "source_refs": [],
+                                "rationale": "Synthetic test glyph; no reviewed structural evidence is asserted.",
+                            },
                             "information": {"epistemic_status": "authored"},
                             "structure": [],
                             "stroke_plan": {
