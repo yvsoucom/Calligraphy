@@ -5,6 +5,10 @@
 # Regeneration is intentionally triggered by updates to this workflow or its declared inputs.
 name: Regenerate and replace authoritative Li Bai CWSR score
 
+concurrency:
+  group: li-bai-score-${{ github.ref }}
+  cancel-in-progress: false
+
 on:
   push:
     branches: [research/three-layer-agi]
@@ -59,5 +63,21 @@ jobs:
           git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json
           if ! git diff --cached --quiet; then
             git commit -m "data: regenerate authoritative Li Bai CWSR score"
-            git push
+            # Rebase the generated commit onto the latest branch tip (e.g. a
+            # concurrently committed dialogue-log update) before pushing.
+            for attempt in 1 2 3; do
+              git fetch origin "$GITHUB_REF_NAME"
+              if ! git rebase FETCH_HEAD; then
+                git rebase --abort || true
+                echo "Rebase conflict while publishing regenerated score."
+                exit 1
+              fi
+              if git push origin "HEAD:$GITHUB_REF_NAME"; then
+                exit 0
+              fi
+              echo "Push raced with another branch update; retrying ($attempt/3)."
+              sleep 2
+            done
+            echo "Unable to publish regenerated score after three attempts."
+            exit 1
           fi
