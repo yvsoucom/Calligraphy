@@ -6644,3 +6644,40 @@ Candidate counts:
 - `master`, the authoritative Li Bai CWSR v1.2.1 source score, and Layer 3 remain unchanged.
 - All code, corpus and request updates are on `research/three-layer-agi`.
 - Detailed implementation report: `layer1_intelligence/docs/research_decisions/2026-12-28-reviewed-evidence-composer-implementation.md`.
+
+
+## 2026-12-28 — Rated web sources for component order and compound-stroke research
+
+**User request:** Continue exact-glyph/component-local stroke research and compound-stroke audit using web sources; register useful URLs with trustworthy, purpose-specific ratings; save this discussion.
+
+### Sources registered in the Layer-1 knowledge corpus
+
+Added to `layer1_intelligence/knowledge/sources/calligraphy/reviewed/kaishu_component_stroke_evidence_v1.json`:
+
+- **GF 2001—2001, GB 13000.1 字符集汉字折笔规范 — 5/5.** Official Ministry of Education / State Language Commission standard. Strong suitability for formal graphic classification, naming, and ordering of turning-stroke forms. It defines a stroke as the minimum regular-script glyph unit and describes 折 forms through directional segments and turning points. Scope limitation: printed Song-style glyph forms; it does not prove a particular calligrapher's brush trajectory or pen-lift behavior. URL: https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf
+- **Li Xiaotong & Zhang Xiaoheng (2013), 现代汉字的部件笔顺与部件序 — 4/5.** Full 16-page journal article by authors affiliated with The Hong Kong Polytechnic University. It compares the 1997 GB13000.1 component specification and 2009 common-component specification, discusses component sequence, and supplies a stroke-order table for 514 components. It warns that the two standards differ and should not be naively merged. The appendix is a standardized/teaching reference using SimSun bitmap forms, not historical calligraphy trajectory evidence. URL: https://www.amcle.org/files/file/19-04-%E7%8E%B0%E4%BB%A3%E6%B1%89%E5%AD%97%E7%9A%84%E9%83%A8%E4%BB%B6%E7%AC%94%E9%A1%BA%E4%B8%8E%E9%83%A8%E4%BB%B6%E5%BA%8F/
+- **Chen Zijiao (2011), 对外汉语教学视角下的汉字笔画分类 — 3/5.** Journal metadata and abstract only. It distinguishes basic strokes, special turning/hook/bend features, and compound stroke forms. Full text was not reviewed; use as a conceptual lead only. URL: https://dljy.cbpt.cnki.net/portal/journal/portal/client/paper/1048b934768499c04514e641ba9c2c80
+
+Ratings are source suitability for the stated purpose, not truth probabilities. All records set `promotion_effect: none`.
+
+### Reviewed findings
+
+1. The two component standards are not interchangeable. Layer-2 component records must name their selected standard/profile; do not merge their decompositions silently.
+2. The Li & Zhang article's 514-component stroke-order appendix can support component-local stroke order after the exact component identity and standard profile have been independently established. It does not establish a target glyph's component tree or its calligraphic brush trajectory.
+3. The article does not directly resolve complete exact-glyph component trees and global-to-local stroke partitions for Li Bai's 疑、霜、望. Its mention of a 矢-related component variant in the 疑 example is insufficient to infer the whole glyph tree.
+4. GF 2001—2001 treats turning forms such as 横折 as formal stroke-feature forms described through geometric segments and turning points. Those segments should be represented as trajectory/shape phases, not separate stroke primitives, unless sample-specific evidence establishes separate movements and lift/recontact. A taxonomy label alone does not prove pen-lift behavior.
+
+### Corpus/composer effect
+
+- Added three rated sources and four explicitly non-promoting research findings.
+- No new exact-glyph component mapping was promoted.
+- `compound_stroke_records` remains empty.
+- No composer code, score instance, authoritative Li Bai source score, or Layer 3 was changed.
+- No candidate regeneration was run because the search did not establish new exact-scope mappings. The CRS gate remains fail-closed.
+
+Detailed report:
+`layer1_intelligence/docs/research_decisions/2026-12-28-component-order-and-compound-stroke-web-research.md`.
+
+### Next research steps
+
+Continue with direct, exact-glyph decomposition evidence for 疑、霜、望 under a single selected component standard; use the 514-component table only after component identity is established. For compound strokes, seek primary demonstrations or annotated writing samples that show contact continuity, lift, and recontact. Preserve unresolved cases until those facts are directly supported.
