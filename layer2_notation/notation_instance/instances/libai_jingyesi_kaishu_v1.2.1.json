@@ -465,6 +465,82 @@
                     "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
                   }
                 ],
+                "component_tree": {
+                  "notation": "unicode_ids",
+                  "analysis_kind": "external_graphic_structure",
+                  "glyph_form_ref": "source-snapshot:libai-jingyesi-ids-crosscheck-2026-12-28:床",
+                  "script_profile": "kaishu",
+                  "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
+                  "root": {
+                    "node_id": "line-1-char-1:ids:root",
+                    "glyph": "床",
+                    "relation_operator": "⿸",
+                    "operand_order": [
+                      1,
+                      2
+                    ],
+                    "children": [
+                      {
+                        "node_id": "line-1-char-1:ids:root.1",
+                        "glyph": "广",
+                        "decomposition_status": "candidate",
+                        "position": "enclosing"
+                      },
+                      {
+                        "node_id": "line-1-char-1:ids:root.2",
+                        "glyph": "木",
+                        "decomposition_status": "candidate",
+                        "position": "enclosed"
+                      }
+                    ],
+                    "decomposition_status": "candidate",
+                    "source_refs": [
+                      "knowledge.source.babelstone_ids"
+                    ],
+                    "provenance_refs": [
+                      "prov-decomposition-babelstone_ids"
+                    ],
+                    "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 床. No stroke ownership or character-form class is inferred."
+                  },
+                  "source_refs": [
+                    "knowledge.source.babelstone_ids",
+                    "knowledge.source.cjkvi_ids"
+                  ],
+                  "source_records": [
+                    {
+                      "glyph": "床",
+                      "unicode_codepoint": "U+5E8A",
+                      "record_url": "https://github.com/cjkvi/cjkvi-ids/blob/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿸广木",
+                      "content_sha256": null,
+                      "source_profile": "cjkvi_ids"
+                    },
+                    {
+                      "glyph": "床",
+                      "unicode_codepoint": "U+5E8A",
+                      "record_url": "https://github.com/mandel59/babelstone-ids/blob/6d0989b007bdfa566a864419448b125799ef5f9f/IDS.TXT",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿸广木",
+                      "content_sha256": null,
+                      "source_profile": "babelstone_ids"
+                    },
+                    {
+                      "glyph": "床",
+                      "unicode_codepoint": "U+5E8A",
+                      "record_url": "https://github.com/yi-bai/ids/blob/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿸广.木.(.);⿸广J木.(J)",
+                      "content_sha256": null,
+                      "source_profile": "yi_bai_ids"
+                    }
+                  ],
+                  "provenance_refs": [
+                    "prov-decomposition-babelstone_ids",
+                    "prov-decomposition-cjkvi_ids"
+                  ],
+                  "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 床. No stroke ownership or character-form class is inferred."
+                },
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -929,6 +1005,101 @@
                     "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
                   }
                 ],
+                "component_tree": {
+                  "notation": "unicode_ids",
+                  "analysis_kind": "external_graphic_structure",
+                  "glyph_form_ref": "source-snapshot:libai-jingyesi-ids-crosscheck-2026-12-28:前",
+                  "script_profile": "kaishu",
+                  "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
+                  "root": {
+                    "node_id": "line-1-char-2:ids:root",
+                    "glyph": "前",
+                    "relation_operator": "⿱",
+                    "operand_order": [
+                      1,
+                      2
+                    ],
+                    "children": [
+                      {
+                        "node_id": "line-1-char-2:ids:root.1",
+                        "glyph": "䒑",
+                        "decomposition_status": "candidate",
+                        "position": "top"
+                      },
+                      {
+                        "node_id": "line-1-char-2:ids:root.2",
+                        "glyph": "⿰⺝刂",
+                        "relation_operator": "⿰",
+                        "operand_order": [
+                          1,
+                          2
+                        ],
+                        "children": [
+                          {
+                            "node_id": "line-1-char-2:ids:root.2.1",
+                            "glyph": "⺝",
+                            "decomposition_status": "candidate",
+                            "position": "left"
+                          },
+                          {
+                            "node_id": "line-1-char-2:ids:root.2.2",
+                            "glyph": "刂",
+                            "decomposition_status": "candidate",
+                            "position": "right"
+                          }
+                        ],
+                        "decomposition_status": "candidate",
+                        "position": "bottom"
+                      }
+                    ],
+                    "decomposition_status": "candidate",
+                    "source_refs": [
+                      "knowledge.source.babelstone_ids"
+                    ],
+                    "provenance_refs": [
+                      "prov-decomposition-babelstone_ids"
+                    ],
+                    "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 前. Conflicting source expressions are retained in source_records; selection does not prove calligraphic component membership. No stroke ownership or character-form class is inferred."
+                  },
+                  "source_refs": [
+                    "knowledge.source.babelstone_ids",
+                    "knowledge.source.cjkvi_ids"
+                  ],
+                  "source_records": [
+                    {
+                      "glyph": "前",
+                      "unicode_codepoint": "U+524D",
+                      "record_url": "https://github.com/cjkvi/cjkvi-ids/blob/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱䒑刖",
+                      "content_sha256": null,
+                      "source_profile": "cjkvi_ids"
+                    },
+                    {
+                      "glyph": "前",
+                      "unicode_codepoint": "U+524D",
+                      "record_url": "https://github.com/mandel59/babelstone-ids/blob/6d0989b007bdfa566a864419448b125799ef5f9f/IDS.TXT",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱䒑⿰⺝刂",
+                      "content_sha256": null,
+                      "source_profile": "babelstone_ids"
+                    },
+                    {
+                      "glyph": "前",
+                      "unicode_codepoint": "U+524D",
+                      "record_url": "https://github.com/yi-bai/ids/blob/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱䒑.刖s(.);⿱䒑.刖.(T);⿱䒑.⿰⿵冂.⺀刂(dd)",
+                      "content_sha256": null,
+                      "source_profile": "yi_bai_ids"
+                    }
+                  ],
+                  "provenance_refs": [
+                    "prov-decomposition-babelstone_ids",
+                    "prov-decomposition-cjkvi_ids"
+                  ],
+                  "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 前. Conflicting source expressions are retained in source_records; selection does not prove calligraphic component membership. No stroke ownership or character-form class is inferred."
+                },
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -2020,6 +2191,82 @@
                     "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
                   }
                 ],
+                "component_tree": {
+                  "notation": "unicode_ids",
+                  "analysis_kind": "external_graphic_structure",
+                  "glyph_form_ref": "source-snapshot:libai-jingyesi-ids-crosscheck-2026-12-28:光",
+                  "script_profile": "kaishu",
+                  "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
+                  "root": {
+                    "node_id": "line-1-char-5:ids:root",
+                    "glyph": "光",
+                    "relation_operator": "⿱",
+                    "operand_order": [
+                      1,
+                      2
+                    ],
+                    "children": [
+                      {
+                        "node_id": "line-1-char-5:ids:root.1",
+                        "glyph": "⺌",
+                        "decomposition_status": "candidate",
+                        "position": "top"
+                      },
+                      {
+                        "node_id": "line-1-char-5:ids:root.2",
+                        "glyph": "兀",
+                        "decomposition_status": "candidate",
+                        "position": "bottom"
+                      }
+                    ],
+                    "decomposition_status": "candidate",
+                    "source_refs": [
+                      "knowledge.source.babelstone_ids"
+                    ],
+                    "provenance_refs": [
+                      "prov-decomposition-babelstone_ids"
+                    ],
+                    "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 光. No stroke ownership or character-form class is inferred."
+                  },
+                  "source_refs": [
+                    "knowledge.source.babelstone_ids",
+                    "knowledge.source.cjkvi_ids"
+                  ],
+                  "source_records": [
+                    {
+                      "glyph": "光",
+                      "unicode_codepoint": "U+5149",
+                      "record_url": "https://github.com/cjkvi/cjkvi-ids/blob/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱⺌兀",
+                      "content_sha256": null,
+                      "source_profile": "cjkvi_ids"
+                    },
+                    {
+                      "glyph": "光",
+                      "unicode_codepoint": "U+5149",
+                      "record_url": "https://github.com/mandel59/babelstone-ids/blob/6d0989b007bdfa566a864419448b125799ef5f9f/IDS.TXT",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱⺌兀",
+                      "content_sha256": null,
+                      "source_profile": "babelstone_ids"
+                    },
+                    {
+                      "glyph": "光",
+                      "unicode_codepoint": "U+5149",
+                      "record_url": "https://github.com/yi-bai/ids/blob/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱⺌兀.(.);⿱⺌兀t(t)",
+                      "content_sha256": null,
+                      "source_profile": "yi_bai_ids"
+                    }
+                  ],
+                  "provenance_refs": [
+                    "prov-decomposition-babelstone_ids",
+                    "prov-decomposition-cjkvi_ids"
+                  ],
+                  "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 光. No stroke ownership or character-form class is inferred."
+                },
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -2691,6 +2938,101 @@
                     "parent_component_id": "line-2-char-1:component:2"
                   }
                 ],
+                "component_tree": {
+                  "notation": "unicode_ids",
+                  "analysis_kind": "external_graphic_structure",
+                  "glyph_form_ref": "source-snapshot:libai-jingyesi-ids-crosscheck-2026-12-28:疑",
+                  "script_profile": "kaishu",
+                  "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
+                  "root": {
+                    "node_id": "line-2-char-1:ids:root",
+                    "glyph": "疑",
+                    "relation_operator": "⿰",
+                    "operand_order": [
+                      1,
+                      2
+                    ],
+                    "children": [
+                      {
+                        "node_id": "line-2-char-1:ids:root.1",
+                        "glyph": "𠤕",
+                        "decomposition_status": "candidate",
+                        "position": "left"
+                      },
+                      {
+                        "node_id": "line-2-char-1:ids:root.2",
+                        "glyph": "⿱龴疋",
+                        "relation_operator": "⿱",
+                        "operand_order": [
+                          1,
+                          2
+                        ],
+                        "children": [
+                          {
+                            "node_id": "line-2-char-1:ids:root.2.1",
+                            "glyph": "龴",
+                            "decomposition_status": "candidate",
+                            "position": "top"
+                          },
+                          {
+                            "node_id": "line-2-char-1:ids:root.2.2",
+                            "glyph": "疋",
+                            "decomposition_status": "candidate",
+                            "position": "bottom"
+                          }
+                        ],
+                        "decomposition_status": "candidate",
+                        "position": "right"
+                      }
+                    ],
+                    "decomposition_status": "candidate",
+                    "source_refs": [
+                      "knowledge.source.babelstone_ids"
+                    ],
+                    "provenance_refs": [
+                      "prov-decomposition-babelstone_ids"
+                    ],
+                    "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 疑. No stroke ownership or character-form class is inferred."
+                  },
+                  "source_refs": [
+                    "knowledge.source.babelstone_ids",
+                    "knowledge.source.cjkvi_ids"
+                  ],
+                  "source_records": [
+                    {
+                      "glyph": "疑",
+                      "unicode_codepoint": "U+7591",
+                      "record_url": "https://github.com/cjkvi/cjkvi-ids/blob/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿰𠤕⿱龴疋",
+                      "content_sha256": null,
+                      "source_profile": "cjkvi_ids"
+                    },
+                    {
+                      "glyph": "疑",
+                      "unicode_codepoint": "U+7591",
+                      "record_url": "https://github.com/mandel59/babelstone-ids/blob/6d0989b007bdfa566a864419448b125799ef5f9f/IDS.TXT",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿰𠤕⿱龴疋",
+                      "content_sha256": null,
+                      "source_profile": "babelstone_ids"
+                    },
+                    {
+                      "glyph": "疑",
+                      "unicode_codepoint": "U+7591",
+                      "record_url": "https://github.com/yi-bai/ids/blob/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿰⿱匕.矢d⿱龴.疋(.);⿰𠤕T⿱龴.疋(H)",
+                      "content_sha256": null,
+                      "source_profile": "yi_bai_ids"
+                    }
+                  ],
+                  "provenance_refs": [
+                    "prov-decomposition-babelstone_ids",
+                    "prov-decomposition-cjkvi_ids"
+                  ],
+                  "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 疑. No stroke ownership or character-form class is inferred."
+                },
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -3155,6 +3497,82 @@
                     "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
                   }
                 ],
+                "component_tree": {
+                  "notation": "unicode_ids",
+                  "analysis_kind": "external_graphic_structure",
+                  "glyph_form_ref": "source-snapshot:libai-jingyesi-ids-crosscheck-2026-12-28:是",
+                  "script_profile": "kaishu",
+                  "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
+                  "root": {
+                    "node_id": "line-2-char-2:ids:root",
+                    "glyph": "是",
+                    "relation_operator": "⿱",
+                    "operand_order": [
+                      1,
+                      2
+                    ],
+                    "children": [
+                      {
+                        "node_id": "line-2-char-2:ids:root.1",
+                        "glyph": "日",
+                        "decomposition_status": "candidate",
+                        "position": "top"
+                      },
+                      {
+                        "node_id": "line-2-char-2:ids:root.2",
+                        "glyph": "𤴓",
+                        "decomposition_status": "candidate",
+                        "position": "bottom"
+                      }
+                    ],
+                    "decomposition_status": "candidate",
+                    "source_refs": [
+                      "knowledge.source.babelstone_ids"
+                    ],
+                    "provenance_refs": [
+                      "prov-decomposition-babelstone_ids"
+                    ],
+                    "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 是. No stroke ownership or character-form class is inferred."
+                  },
+                  "source_refs": [
+                    "knowledge.source.babelstone_ids",
+                    "knowledge.source.cjkvi_ids"
+                  ],
+                  "source_records": [
+                    {
+                      "glyph": "是",
+                      "unicode_codepoint": "U+662F",
+                      "record_url": "https://github.com/cjkvi/cjkvi-ids/blob/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱日𤴓",
+                      "content_sha256": null,
+                      "source_profile": "cjkvi_ids"
+                    },
+                    {
+                      "glyph": "是",
+                      "unicode_codepoint": "U+662F",
+                      "record_url": "https://github.com/mandel59/babelstone-ids/blob/6d0989b007bdfa566a864419448b125799ef5f9f/IDS.TXT",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱日𤴓",
+                      "content_sha256": null,
+                      "source_profile": "babelstone_ids"
+                    },
+                    {
+                      "glyph": "是",
+                      "unicode_codepoint": "U+662F",
+                      "record_url": "https://github.com/yi-bai/ids/blob/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱日𤴓\t⿱旦.龰.",
+                      "content_sha256": null,
+                      "source_profile": "yi_bai_ids"
+                    }
+                  ],
+                  "provenance_refs": [
+                    "prov-decomposition-babelstone_ids",
+                    "prov-decomposition-cjkvi_ids"
+                  ],
+                  "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 是. No stroke ownership or character-form class is inferred."
+                },
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -3496,6 +3914,82 @@
                     "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
                   }
                 ],
+                "component_tree": {
+                  "notation": "unicode_ids",
+                  "analysis_kind": "external_graphic_structure",
+                  "glyph_form_ref": "source-snapshot:libai-jingyesi-ids-crosscheck-2026-12-28:地",
+                  "script_profile": "kaishu",
+                  "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
+                  "root": {
+                    "node_id": "line-2-char-3:ids:root",
+                    "glyph": "地",
+                    "relation_operator": "⿰",
+                    "operand_order": [
+                      1,
+                      2
+                    ],
+                    "children": [
+                      {
+                        "node_id": "line-2-char-3:ids:root.1",
+                        "glyph": "土",
+                        "decomposition_status": "candidate",
+                        "position": "left"
+                      },
+                      {
+                        "node_id": "line-2-char-3:ids:root.2",
+                        "glyph": "也",
+                        "decomposition_status": "candidate",
+                        "position": "right"
+                      }
+                    ],
+                    "decomposition_status": "candidate",
+                    "source_refs": [
+                      "knowledge.source.babelstone_ids"
+                    ],
+                    "provenance_refs": [
+                      "prov-decomposition-babelstone_ids"
+                    ],
+                    "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 地. No stroke ownership or character-form class is inferred."
+                  },
+                  "source_refs": [
+                    "knowledge.source.babelstone_ids",
+                    "knowledge.source.cjkvi_ids"
+                  ],
+                  "source_records": [
+                    {
+                      "glyph": "地",
+                      "unicode_codepoint": "U+5730",
+                      "record_url": "https://github.com/cjkvi/cjkvi-ids/blob/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿰土也",
+                      "content_sha256": null,
+                      "source_profile": "cjkvi_ids"
+                    },
+                    {
+                      "glyph": "地",
+                      "unicode_codepoint": "U+5730",
+                      "record_url": "https://github.com/mandel59/babelstone-ids/blob/6d0989b007bdfa566a864419448b125799ef5f9f/IDS.TXT",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿰土也",
+                      "content_sha256": null,
+                      "source_profile": "babelstone_ids"
+                    },
+                    {
+                      "glyph": "地",
+                      "unicode_codepoint": "U+5730",
+                      "record_url": "https://github.com/yi-bai/ids/blob/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿰土t也.(.);⿰土t也H(H)",
+                      "content_sha256": null,
+                      "source_profile": "yi_bai_ids"
+                    }
+                  ],
+                  "provenance_refs": [
+                    "prov-decomposition-babelstone_ids",
+                    "prov-decomposition-cjkvi_ids"
+                  ],
+                  "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 地. No stroke ownership or character-form class is inferred."
+                },
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -4336,6 +4830,82 @@
                     "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
                   }
                 ],
+                "component_tree": {
+                  "notation": "unicode_ids",
+                  "analysis_kind": "external_graphic_structure",
+                  "glyph_form_ref": "source-snapshot:libai-jingyesi-ids-crosscheck-2026-12-28:霜",
+                  "script_profile": "kaishu",
+                  "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
+                  "root": {
+                    "node_id": "line-2-char-5:ids:root",
+                    "glyph": "霜",
+                    "relation_operator": "⿱",
+                    "operand_order": [
+                      1,
+                      2
+                    ],
+                    "children": [
+                      {
+                        "node_id": "line-2-char-5:ids:root.1",
+                        "glyph": "雨",
+                        "decomposition_status": "candidate",
+                        "position": "top"
+                      },
+                      {
+                        "node_id": "line-2-char-5:ids:root.2",
+                        "glyph": "相",
+                        "decomposition_status": "candidate",
+                        "position": "bottom"
+                      }
+                    ],
+                    "decomposition_status": "candidate",
+                    "source_refs": [
+                      "knowledge.source.babelstone_ids"
+                    ],
+                    "provenance_refs": [
+                      "prov-decomposition-babelstone_ids"
+                    ],
+                    "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 霜. No stroke ownership or character-form class is inferred."
+                  },
+                  "source_refs": [
+                    "knowledge.source.babelstone_ids",
+                    "knowledge.source.cjkvi_ids"
+                  ],
+                  "source_records": [
+                    {
+                      "glyph": "霜",
+                      "unicode_codepoint": "U+971C",
+                      "record_url": "https://github.com/cjkvi/cjkvi-ids/blob/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱雨相",
+                      "content_sha256": null,
+                      "source_profile": "cjkvi_ids"
+                    },
+                    {
+                      "glyph": "霜",
+                      "unicode_codepoint": "U+971C",
+                      "record_url": "https://github.com/mandel59/babelstone-ids/blob/6d0989b007bdfa566a864419448b125799ef5f9f/IDS.TXT",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱雨相",
+                      "content_sha256": null,
+                      "source_profile": "babelstone_ids"
+                    },
+                    {
+                      "glyph": "霜",
+                      "unicode_codepoint": "U+971C",
+                      "record_url": "https://github.com/yi-bai/ids/blob/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱雨jgh相(.);⿱雨jgt相(H)",
+                      "content_sha256": null,
+                      "source_profile": "yi_bai_ids"
+                    }
+                  ],
+                  "provenance_refs": [
+                    "prov-decomposition-babelstone_ids",
+                    "prov-decomposition-cjkvi_ids"
+                  ],
+                  "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 霜. No stroke ownership or character-form class is inferred."
+                },
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -4897,6 +5467,82 @@
                     "parent_component_id": "line-3-char-1:component:2"
                   }
                 ],
+                "component_tree": {
+                  "notation": "unicode_ids",
+                  "analysis_kind": "external_graphic_structure",
+                  "glyph_form_ref": "source-snapshot:libai-jingyesi-ids-crosscheck-2026-12-28:举",
+                  "script_profile": "kaishu",
+                  "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
+                  "root": {
+                    "node_id": "line-3-char-1:ids:root",
+                    "glyph": "举",
+                    "relation_operator": "⿱",
+                    "operand_order": [
+                      1,
+                      2
+                    ],
+                    "children": [
+                      {
+                        "node_id": "line-3-char-1:ids:root.1",
+                        "glyph": "兴",
+                        "decomposition_status": "candidate",
+                        "position": "top"
+                      },
+                      {
+                        "node_id": "line-3-char-1:ids:root.2",
+                        "glyph": "𰀁",
+                        "decomposition_status": "candidate",
+                        "position": "bottom"
+                      }
+                    ],
+                    "decomposition_status": "candidate",
+                    "source_refs": [
+                      "knowledge.source.babelstone_ids"
+                    ],
+                    "provenance_refs": [
+                      "prov-decomposition-babelstone_ids"
+                    ],
+                    "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 举. Conflicting source expressions are retained in source_records; selection does not prove calligraphic component membership. No stroke ownership or character-form class is inferred."
+                  },
+                  "source_refs": [
+                    "knowledge.source.babelstone_ids",
+                    "knowledge.source.cjkvi_ids"
+                  ],
+                  "source_records": [
+                    {
+                      "glyph": "举",
+                      "unicode_codepoint": "U+4E3E",
+                      "record_url": "https://github.com/cjkvi/cjkvi-ids/blob/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱兴⿻二丨",
+                      "content_sha256": null,
+                      "source_profile": "cjkvi_ids"
+                    },
+                    {
+                      "glyph": "举",
+                      "unicode_codepoint": "U+4E3E",
+                      "record_url": "https://github.com/mandel59/babelstone-ids/blob/6d0989b007bdfa566a864419448b125799ef5f9f/IDS.TXT",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱兴𰀁",
+                      "content_sha256": null,
+                      "source_profile": "babelstone_ids"
+                    },
+                    {
+                      "glyph": "举",
+                      "unicode_codepoint": "U+4E3E",
+                      "record_url": "https://github.com/yi-bai/ids/blob/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱兴n𰀁.",
+                      "content_sha256": null,
+                      "source_profile": "yi_bai_ids"
+                    }
+                  ],
+                  "provenance_refs": [
+                    "prov-decomposition-babelstone_ids",
+                    "prov-decomposition-cjkvi_ids"
+                  ],
+                  "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 举. Conflicting source expressions are retained in source_records; selection does not prove calligraphic component membership. No stroke ownership or character-form class is inferred."
+                },
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -5621,6 +6267,101 @@
                     "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
                   }
                 ],
+                "component_tree": {
+                  "notation": "unicode_ids",
+                  "analysis_kind": "external_graphic_structure",
+                  "glyph_form_ref": "source-snapshot:libai-jingyesi-ids-crosscheck-2026-12-28:望",
+                  "script_profile": "kaishu",
+                  "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
+                  "root": {
+                    "node_id": "line-3-char-3:ids:root",
+                    "glyph": "望",
+                    "relation_operator": "⿱",
+                    "operand_order": [
+                      1,
+                      2
+                    ],
+                    "children": [
+                      {
+                        "node_id": "line-3-char-3:ids:root.1",
+                        "glyph": "⿰亡月",
+                        "relation_operator": "⿰",
+                        "operand_order": [
+                          1,
+                          2
+                        ],
+                        "children": [
+                          {
+                            "node_id": "line-3-char-3:ids:root.1.1",
+                            "glyph": "亡",
+                            "decomposition_status": "candidate",
+                            "position": "left"
+                          },
+                          {
+                            "node_id": "line-3-char-3:ids:root.1.2",
+                            "glyph": "月",
+                            "decomposition_status": "candidate",
+                            "position": "right"
+                          }
+                        ],
+                        "decomposition_status": "candidate",
+                        "position": "top"
+                      },
+                      {
+                        "node_id": "line-3-char-3:ids:root.2",
+                        "glyph": "王",
+                        "decomposition_status": "candidate",
+                        "position": "bottom"
+                      }
+                    ],
+                    "decomposition_status": "candidate",
+                    "source_refs": [
+                      "knowledge.source.babelstone_ids"
+                    ],
+                    "provenance_refs": [
+                      "prov-decomposition-babelstone_ids"
+                    ],
+                    "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 望. No stroke ownership or character-form class is inferred."
+                  },
+                  "source_refs": [
+                    "knowledge.source.babelstone_ids",
+                    "knowledge.source.cjkvi_ids"
+                  ],
+                  "source_records": [
+                    {
+                      "glyph": "望",
+                      "unicode_codepoint": "U+671B",
+                      "record_url": "https://github.com/cjkvi/cjkvi-ids/blob/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱⿰亡月王",
+                      "content_sha256": null,
+                      "source_profile": "cjkvi_ids"
+                    },
+                    {
+                      "glyph": "望",
+                      "unicode_codepoint": "U+671B",
+                      "record_url": "https://github.com/mandel59/babelstone-ids/blob/6d0989b007bdfa566a864419448b125799ef5f9f/IDS.TXT",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱⿰亡月王",
+                      "content_sha256": null,
+                      "source_profile": "babelstone_ids"
+                    },
+                    {
+                      "glyph": "望",
+                      "unicode_codepoint": "U+671B",
+                      "record_url": "https://github.com/yi-bai/ids/blob/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱⿰亡.t月.王.(.);⿱⿰亡H𱼀.𡈼.(H);⿱⿰亡J月.王.(J);⿱⿰亡st月.王.(V)",
+                      "content_sha256": null,
+                      "source_profile": "yi_bai_ids"
+                    }
+                  ],
+                  "provenance_refs": [
+                    "prov-decomposition-babelstone_ids",
+                    "prov-decomposition-cjkvi_ids"
+                  ],
+                  "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 望. No stroke ownership or character-form class is inferred."
+                },
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -6807,6 +7548,82 @@
                     "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
                   }
                 ],
+                "component_tree": {
+                  "notation": "unicode_ids",
+                  "analysis_kind": "external_graphic_structure",
+                  "glyph_form_ref": "source-snapshot:libai-jingyesi-ids-crosscheck-2026-12-28:低",
+                  "script_profile": "kaishu",
+                  "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
+                  "root": {
+                    "node_id": "line-4-char-1:ids:root",
+                    "glyph": "低",
+                    "relation_operator": "⿰",
+                    "operand_order": [
+                      1,
+                      2
+                    ],
+                    "children": [
+                      {
+                        "node_id": "line-4-char-1:ids:root.1",
+                        "glyph": "亻",
+                        "decomposition_status": "candidate",
+                        "position": "left"
+                      },
+                      {
+                        "node_id": "line-4-char-1:ids:root.2",
+                        "glyph": "氐",
+                        "decomposition_status": "candidate",
+                        "position": "right"
+                      }
+                    ],
+                    "decomposition_status": "candidate",
+                    "source_refs": [
+                      "knowledge.source.babelstone_ids"
+                    ],
+                    "provenance_refs": [
+                      "prov-decomposition-babelstone_ids"
+                    ],
+                    "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 低. No stroke ownership or character-form class is inferred."
+                  },
+                  "source_refs": [
+                    "knowledge.source.babelstone_ids",
+                    "knowledge.source.cjkvi_ids"
+                  ],
+                  "source_records": [
+                    {
+                      "glyph": "低",
+                      "unicode_codepoint": "U+4F4E",
+                      "record_url": "https://github.com/cjkvi/cjkvi-ids/blob/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿰亻氐",
+                      "content_sha256": null,
+                      "source_profile": "cjkvi_ids"
+                    },
+                    {
+                      "glyph": "低",
+                      "unicode_codepoint": "U+4F4E",
+                      "record_url": "https://github.com/mandel59/babelstone-ids/blob/6d0989b007bdfa566a864419448b125799ef5f9f/IDS.TXT",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿰亻氐",
+                      "content_sha256": null,
+                      "source_profile": "babelstone_ids"
+                    },
+                    {
+                      "glyph": "低",
+                      "unicode_codepoint": "U+4F4E",
+                      "record_url": "https://github.com/yi-bai/ids/blob/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿰亻氐.(.);⿰亻氐H(H)",
+                      "content_sha256": null,
+                      "source_profile": "yi_bai_ids"
+                    }
+                  ],
+                  "provenance_refs": [
+                    "prov-decomposition-babelstone_ids",
+                    "prov-decomposition-cjkvi_ids"
+                  ],
+                  "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 低. No stroke ownership or character-form class is inferred."
+                },
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -7520,6 +8337,82 @@
                     "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
                   }
                 ],
+                "component_tree": {
+                  "notation": "unicode_ids",
+                  "analysis_kind": "external_graphic_structure",
+                  "glyph_form_ref": "source-snapshot:libai-jingyesi-ids-crosscheck-2026-12-28:思",
+                  "script_profile": "kaishu",
+                  "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
+                  "root": {
+                    "node_id": "line-4-char-3:ids:root",
+                    "glyph": "思",
+                    "relation_operator": "⿱",
+                    "operand_order": [
+                      1,
+                      2
+                    ],
+                    "children": [
+                      {
+                        "node_id": "line-4-char-3:ids:root.1",
+                        "glyph": "田",
+                        "decomposition_status": "candidate",
+                        "position": "top"
+                      },
+                      {
+                        "node_id": "line-4-char-3:ids:root.2",
+                        "glyph": "心",
+                        "decomposition_status": "candidate",
+                        "position": "bottom"
+                      }
+                    ],
+                    "decomposition_status": "candidate",
+                    "source_refs": [
+                      "knowledge.source.babelstone_ids"
+                    ],
+                    "provenance_refs": [
+                      "prov-decomposition-babelstone_ids"
+                    ],
+                    "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 思. No stroke ownership or character-form class is inferred."
+                  },
+                  "source_refs": [
+                    "knowledge.source.babelstone_ids",
+                    "knowledge.source.cjkvi_ids"
+                  ],
+                  "source_records": [
+                    {
+                      "glyph": "思",
+                      "unicode_codepoint": "U+601D",
+                      "record_url": "https://github.com/cjkvi/cjkvi-ids/blob/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱田心",
+                      "content_sha256": null,
+                      "source_profile": "cjkvi_ids"
+                    },
+                    {
+                      "glyph": "思",
+                      "unicode_codepoint": "U+601D",
+                      "record_url": "https://github.com/mandel59/babelstone-ids/blob/6d0989b007bdfa566a864419448b125799ef5f9f/IDS.TXT",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱田心",
+                      "content_sha256": null,
+                      "source_profile": "babelstone_ids"
+                    },
+                    {
+                      "glyph": "思",
+                      "unicode_codepoint": "U+601D",
+                      "record_url": "https://github.com/yi-bai/ids/blob/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿱田心",
+                      "content_sha256": null,
+                      "source_profile": "yi_bai_ids"
+                    }
+                  ],
+                  "provenance_refs": [
+                    "prov-decomposition-babelstone_ids",
+                    "prov-decomposition-cjkvi_ids"
+                  ],
+                  "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 思. No stroke ownership or character-form class is inferred."
+                },
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -7984,6 +8877,82 @@
                     "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
                   }
                 ],
+                "component_tree": {
+                  "notation": "unicode_ids",
+                  "analysis_kind": "external_graphic_structure",
+                  "glyph_form_ref": "source-snapshot:libai-jingyesi-ids-crosscheck-2026-12-28:故",
+                  "script_profile": "kaishu",
+                  "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
+                  "root": {
+                    "node_id": "line-4-char-4:ids:root",
+                    "glyph": "故",
+                    "relation_operator": "⿰",
+                    "operand_order": [
+                      1,
+                      2
+                    ],
+                    "children": [
+                      {
+                        "node_id": "line-4-char-4:ids:root.1",
+                        "glyph": "古",
+                        "decomposition_status": "candidate",
+                        "position": "left"
+                      },
+                      {
+                        "node_id": "line-4-char-4:ids:root.2",
+                        "glyph": "攵",
+                        "decomposition_status": "candidate",
+                        "position": "right"
+                      }
+                    ],
+                    "decomposition_status": "candidate",
+                    "source_refs": [
+                      "knowledge.source.babelstone_ids"
+                    ],
+                    "provenance_refs": [
+                      "prov-decomposition-babelstone_ids"
+                    ],
+                    "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 故. No stroke ownership or character-form class is inferred."
+                  },
+                  "source_refs": [
+                    "knowledge.source.babelstone_ids",
+                    "knowledge.source.cjkvi_ids"
+                  ],
+                  "source_records": [
+                    {
+                      "glyph": "故",
+                      "unicode_codepoint": "U+6545",
+                      "record_url": "https://github.com/cjkvi/cjkvi-ids/blob/86b4d16159f0079437870408f0ca186e529015db/ids.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿰古攵",
+                      "content_sha256": null,
+                      "source_profile": "cjkvi_ids"
+                    },
+                    {
+                      "glyph": "故",
+                      "unicode_codepoint": "U+6545",
+                      "record_url": "https://github.com/mandel59/babelstone-ids/blob/6d0989b007bdfa566a864419448b125799ef5f9f/IDS.TXT",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿰古攵",
+                      "content_sha256": null,
+                      "source_profile": "babelstone_ids"
+                    },
+                    {
+                      "glyph": "故",
+                      "unicode_codepoint": "U+6545",
+                      "record_url": "https://github.com/yi-bai/ids/blob/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv0.txt",
+                      "retrieved_at": "2026-12-28",
+                      "ids_expression": "⿰古攵.",
+                      "content_sha256": null,
+                      "source_profile": "yi_bai_ids"
+                    }
+                  ],
+                  "provenance_refs": [
+                    "prov-decomposition-babelstone_ids",
+                    "prov-decomposition-cjkvi_ids"
+                  ],
+                  "notes": "Candidate IDS selected from babelstone_ids (source rating 4.6/5) for exact glyph 故. No stroke ownership or character-form class is inferred."
+                },
                 "character_form_type": "independent",
                 "character_form_evidence": {
                   "evidence_status": "provisional",
@@ -8240,6 +9209,24 @@
       "epistemic_status": "sourced",
       "source": "中华人民共和国教育部 / 国家语言文字工作委员会",
       "description": "GF 0013—2009 现代常用独体字规范. URL: https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf. Source suitability rating: 5/5 for Modern standard Chinese independent-character classification. This rating does not verify an individual claim; claim locators and review scope are recorded in Layer 1."
+    },
+    {
+      "provenance_id": "prov-decomposition-cjkvi_ids",
+      "epistemic_status": "sourced",
+      "source": "cjkvi-ids",
+      "description": "Exact-glyph IDS source snapshot libai-jingyesi-ids-crosscheck-2026-12-28; upstream revision 86b4d16159f0079437870408f0ca186e529015db; source trust rating is suitability metadata, not per-entry certainty."
+    },
+    {
+      "provenance_id": "prov-decomposition-babelstone_ids",
+      "epistemic_status": "sourced",
+      "source": "BabelStone IDS Database",
+      "description": "Exact-glyph IDS source snapshot libai-jingyesi-ids-crosscheck-2026-12-28; upstream revision 6d0989b007bdfa566a864419448b125799ef5f9f; source trust rating is suitability metadata, not per-entry certainty."
+    },
+    {
+      "provenance_id": "prov-decomposition-yi_bai_ids",
+      "epistemic_status": "sourced",
+      "source": "Yi Bai — Yet another IDS",
+      "description": "Exact-glyph IDS source snapshot libai-jingyesi-ids-crosscheck-2026-12-28; upstream revision 2f5edf58fe49e4a0dcaba73097756c5f0172da07; source trust rating is suitability metadata, not per-entry certainty."
     },
     {
       "provenance_id": "prov-gf0013-2009",
