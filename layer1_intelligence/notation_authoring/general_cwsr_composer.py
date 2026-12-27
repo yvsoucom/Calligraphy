@@ -1589,8 +1589,9 @@ def compose_score(
         enabled=request.auto_decompose_components,
     )
     # Multi-source IDS comparison fills only occurrences without reviewed exact
-    # trees. It selects the highest-rated applicable source, retains conflicts,
-    # and never assigns calligraphic stroke ownership or character-form class.
+    # trees. It selects the highest-rated applicable source, retains conflicting,
+    # atomic and unparsed source assertions, and never assigns calligraphic stroke
+    # ownership or character-form class.
     component_tree_coverage["multi_source_ids"] = apply_multi_source_decomposition(
         score, effective_knowledge_root, script_profile=request.script_profile,
         language=request.language, enabled=request.auto_decompose_components,
