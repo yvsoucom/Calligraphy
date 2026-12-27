@@ -928,29 +928,20 @@
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
                   "attributes": {
                     "character_component_structure": {
-                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
-                      "epistemic_status": "SOURCED_CANDIDATE",
-                      "review_required": true,
-                      "operator": "a",
-                      "components": [
-                        {
-                          "glyph": "日"
-                        },
-                        {
-                          "glyph": "月"
-                        }
+                      "status": "REVIEWED_EXACT_GLYPH",
+                      "evidence_record_id": "kai-ming-ri-yue-v1",
+                      "review_status": "mapped_reviewed",
+                      "verification_status": "reviewed_exact_scope",
+                      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+                      "source_refs": [
+                        "gf0014_2009",
+                        "gf0023_2020"
                       ],
-                      "source_line": "明:a(日,月)",
-                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
-                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
-                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
                       "provenance_refs": [
-                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                        "prov-source-gf0014_2009",
+                        "prov-source-gf0023_2020"
                       ],
-                      "limitations": [
-                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
-                        "Does not imply component stroke order or compound stroke composition."
-                      ]
+                      "review_required": false
                     }
                   }
                 },
@@ -1003,13 +994,20 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-1-char-3:component:SUN",
+                        "component_sequence_index": 1,
                         "character_sequence_index": 1,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 1
                     },
                     {
                       "stroke_id": "line-1-char-3-stroke-2",
@@ -1044,13 +1042,20 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-1-char-3:component:SUN",
+                        "component_sequence_index": 2,
                         "character_sequence_index": 2,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 2
                     },
                     {
                       "stroke_id": "line-1-char-3-stroke-3",
@@ -1085,13 +1090,20 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-1-char-3:component:SUN",
+                        "component_sequence_index": 3,
                         "character_sequence_index": 3,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 3
                     },
                     {
                       "stroke_id": "line-1-char-3-stroke-4",
@@ -1126,13 +1138,20 @@
                       ],
                       "character_sequence_index": 4,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-1-char-3:component:SUN",
+                        "component_sequence_index": 4,
                         "character_sequence_index": 4,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 4
                     },
                     {
                       "stroke_id": "line-1-char-3-stroke-5",
@@ -1167,13 +1186,20 @@
                       ],
                       "character_sequence_index": 5,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-1-char-3:component:MOON",
+                        "component_sequence_index": 1,
                         "character_sequence_index": 5,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 1
                     },
                     {
                       "stroke_id": "line-1-char-3-stroke-6",
@@ -1208,13 +1234,20 @@
                       ],
                       "character_sequence_index": 6,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-1-char-3:component:MOON",
+                        "component_sequence_index": 2,
                         "character_sequence_index": 6,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 2
                     },
                     {
                       "stroke_id": "line-1-char-3-stroke-7",
@@ -1249,13 +1282,20 @@
                       ],
                       "character_sequence_index": 7,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-1-char-3:component:MOON",
+                        "component_sequence_index": 3,
                         "character_sequence_index": 7,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 3
                     },
                     {
                       "stroke_id": "line-1-char-3-stroke-8",
@@ -1290,44 +1330,71 @@
                       ],
                       "character_sequence_index": 8,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-1-char-3:component:MOON",
+                        "component_sequence_index": 4,
                         "character_sequence_index": 8,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 4
                     }
                   ]
                 },
                 "components": [
                   {
-                    "component_id": "line-1-char-3:component:1",
+                    "component_id": "line-1-char-3:component:SUN",
                     "glyph": "日",
                     "role": "structural_component",
-                    "decomposition_status": "candidate",
+                    "decomposition_status": "verified_exact_glyph",
                     "origin": "sourced",
+                    "stroke_refs": [
+                      "line-1-char-3-stroke-1",
+                      "line-1-char-3-stroke-2",
+                      "line-1-char-3-stroke-3",
+                      "line-1-char-3-stroke-4"
+                    ],
                     "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
+                      "gf0014_2009",
+                      "gf0023_2020"
                     ],
                     "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                      "prov-source-gf0014_2009",
+                      "prov-source-gf0023_2020"
                     ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                    "confidence": 1,
+                    "notes": "Reviewed exact-glyph kaishu component mapping; reviewed by Layer-1 exact-glyph audit, 2026-12-28.",
+                    "position": "left"
                   },
                   {
-                    "component_id": "line-1-char-3:component:2",
+                    "component_id": "line-1-char-3:component:MOON",
                     "glyph": "月",
                     "role": "structural_component",
-                    "decomposition_status": "candidate",
+                    "decomposition_status": "verified_exact_glyph",
                     "origin": "sourced",
+                    "stroke_refs": [
+                      "line-1-char-3-stroke-5",
+                      "line-1-char-3-stroke-6",
+                      "line-1-char-3-stroke-7",
+                      "line-1-char-3-stroke-8"
+                    ],
                     "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
+                      "gf0014_2009",
+                      "gf0023_2020"
                     ],
                     "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                      "prov-source-gf0014_2009",
+                      "prov-source-gf0023_2020"
                     ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                    "confidence": 1,
+                    "notes": "Reviewed exact-glyph kaishu component mapping; reviewed by Layer-1 exact-glyph audit, 2026-12-28.",
+                    "position": "right"
                   }
                 ]
               },
@@ -1340,29 +1407,20 @@
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
                   "attributes": {
                     "character_component_structure": {
-                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
-                      "epistemic_status": "SOURCED_CANDIDATE",
-                      "review_required": true,
-                      "operator": "w",
-                      "components": [
-                        {
-                          "glyph": "⺆"
-                        },
-                        {
-                          "glyph": "二"
-                        }
+                      "status": "REVIEWED_EXACT_GLYPH",
+                      "evidence_record_id": "kai-yue-independent-v1",
+                      "review_status": "mapped_reviewed",
+                      "verification_status": "reviewed_exact_scope",
+                      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+                      "source_refs": [
+                        "gf0013_2009",
+                        "gf0023_2020"
                       ],
-                      "source_line": "月:w(⺆,二)",
-                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
-                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
-                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
                       "provenance_refs": [
-                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                        "prov-source-gf0013_2009",
+                        "prov-source-gf0023_2020"
                       ],
-                      "limitations": [
-                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
-                        "Does not imply component stroke order or compound stroke composition."
-                      ]
+                      "review_required": false
                     }
                   }
                 },
@@ -1415,13 +1473,20 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-1-char-4:component:ROOT",
+                        "component_sequence_index": 1,
                         "character_sequence_index": 1,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 1
                     },
                     {
                       "stroke_id": "line-1-char-4-stroke-2",
@@ -1456,13 +1521,20 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-1-char-4:component:ROOT",
+                        "component_sequence_index": 2,
                         "character_sequence_index": 2,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 2
                     },
                     {
                       "stroke_id": "line-1-char-4-stroke-3",
@@ -1497,13 +1569,20 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-1-char-4:component:ROOT",
+                        "component_sequence_index": 3,
                         "character_sequence_index": 3,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 3
                     },
                     {
                       "stroke_id": "line-1-char-4-stroke-4",
@@ -1538,44 +1617,46 @@
                       ],
                       "character_sequence_index": 4,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-1-char-4:component:ROOT",
+                        "component_sequence_index": 4,
                         "character_sequence_index": 4,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 4
                     }
                   ]
                 },
                 "components": [
                   {
-                    "component_id": "line-1-char-4:component:1",
-                    "glyph": "⺆",
-                    "role": "structural_component",
-                    "decomposition_status": "candidate",
+                    "component_id": "line-1-char-4:component:ROOT",
+                    "glyph": "月",
+                    "role": "independent_character",
+                    "decomposition_status": "verified_exact_glyph",
                     "origin": "sourced",
+                    "stroke_refs": [
+                      "line-1-char-4-stroke-1",
+                      "line-1-char-4-stroke-2",
+                      "line-1-char-4-stroke-3",
+                      "line-1-char-4-stroke-4"
+                    ],
                     "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
+                      "gf0013_2009",
+                      "gf0023_2020"
                     ],
                     "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                      "prov-source-gf0013_2009",
+                      "prov-source-gf0023_2020"
                     ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
-                  },
-                  {
-                    "component_id": "line-1-char-4:component:2",
-                    "glyph": "二",
-                    "role": "structural_component",
-                    "decomposition_status": "candidate",
-                    "origin": "sourced",
-                    "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
-                    ],
-                    "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
-                    ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                    "confidence": 1,
+                    "notes": "Reviewed exact-glyph kaishu component mapping; reviewed by Layer-1 exact-glyph audit, 2026-12-28."
                   }
                 ]
               },
@@ -3361,29 +3442,20 @@
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
                   "attributes": {
                     "character_component_structure": {
-                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
-                      "epistemic_status": "SOURCED_CANDIDATE",
-                      "review_required": true,
-                      "operator": "d/t",
-                      "components": [
-                        {
-                          "glyph": "⺊"
-                        },
-                        {
-                          "glyph": "㇐"
-                        }
+                      "status": "REVIEWED_EXACT_GLYPH",
+                      "evidence_record_id": "kai-shang-independent-v1",
+                      "review_status": "mapped_reviewed",
+                      "verification_status": "reviewed_exact_scope",
+                      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+                      "source_refs": [
+                        "gf0013_2009",
+                        "gf0023_2020"
                       ],
-                      "source_line": "上:d/t(⺊,㇐)",
-                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
-                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
-                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
                       "provenance_refs": [
-                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                        "prov-source-gf0013_2009",
+                        "prov-source-gf0023_2020"
                       ],
-                      "limitations": [
-                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
-                        "Does not imply component stroke order or compound stroke composition."
-                      ]
+                      "review_required": false
                     }
                   }
                 },
@@ -3436,13 +3508,20 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-2-char-4:component:ROOT",
+                        "component_sequence_index": 1,
                         "character_sequence_index": 1,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 1
                     },
                     {
                       "stroke_id": "line-2-char-4-stroke-2",
@@ -3477,13 +3556,20 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-2-char-4:component:ROOT",
+                        "component_sequence_index": 2,
                         "character_sequence_index": 2,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 2
                     },
                     {
                       "stroke_id": "line-2-char-4-stroke-3",
@@ -3518,44 +3604,45 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-2-char-4:component:ROOT",
+                        "component_sequence_index": 3,
                         "character_sequence_index": 3,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 3
                     }
                   ]
                 },
                 "components": [
                   {
-                    "component_id": "line-2-char-4:component:1",
-                    "glyph": "⺊",
-                    "role": "structural_component",
-                    "decomposition_status": "candidate",
+                    "component_id": "line-2-char-4:component:ROOT",
+                    "glyph": "上",
+                    "role": "independent_character",
+                    "decomposition_status": "verified_exact_glyph",
                     "origin": "sourced",
+                    "stroke_refs": [
+                      "line-2-char-4-stroke-1",
+                      "line-2-char-4-stroke-2",
+                      "line-2-char-4-stroke-3"
+                    ],
                     "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
+                      "gf0013_2009",
+                      "gf0023_2020"
                     ],
                     "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                      "prov-source-gf0013_2009",
+                      "prov-source-gf0023_2020"
                     ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
-                  },
-                  {
-                    "component_id": "line-2-char-4:component:2",
-                    "glyph": "㇐",
-                    "role": "structural_component",
-                    "decomposition_status": "candidate",
-                    "origin": "sourced",
-                    "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
-                    ],
-                    "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
-                    ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                    "confidence": 1,
+                    "notes": "Reviewed exact-glyph kaishu component mapping; reviewed by Layer-1 exact-glyph audit, 2026-12-28."
                   }
                 ]
               },
@@ -4780,29 +4867,20 @@
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
                   "attributes": {
                     "character_component_structure": {
-                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
-                      "epistemic_status": "SOURCED_CANDIDATE",
-                      "review_required": true,
-                      "operator": "wtl",
-                      "components": [
-                        {
-                          "glyph": "大"
-                        },
-                        {
-                          "glyph": "⺀"
-                        }
+                      "status": "REVIEWED_EXACT_GLYPH",
+                      "evidence_record_id": "kai-tou-independent-v1",
+                      "review_status": "mapped_reviewed",
+                      "verification_status": "reviewed_exact_scope",
+                      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+                      "source_refs": [
+                        "gf0013_2009",
+                        "gf0023_2020"
                       ],
-                      "source_line": "头:wtl(大,⺀)",
-                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
-                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
-                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
                       "provenance_refs": [
-                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                        "prov-source-gf0013_2009",
+                        "prov-source-gf0023_2020"
                       ],
-                      "limitations": [
-                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
-                        "Does not imply component stroke order or compound stroke composition."
-                      ]
+                      "review_required": false
                     }
                   }
                 },
@@ -4855,13 +4933,20 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-2:component:ROOT",
+                        "component_sequence_index": 1,
                         "character_sequence_index": 1,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 1
                     },
                     {
                       "stroke_id": "line-3-char-2-stroke-2",
@@ -4896,13 +4981,20 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-2:component:ROOT",
+                        "component_sequence_index": 2,
                         "character_sequence_index": 2,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 2
                     },
                     {
                       "stroke_id": "line-3-char-2-stroke-3",
@@ -4937,13 +5029,20 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-2:component:ROOT",
+                        "component_sequence_index": 3,
                         "character_sequence_index": 3,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 3
                     },
                     {
                       "stroke_id": "line-3-char-2-stroke-4",
@@ -4978,13 +5077,20 @@
                       ],
                       "character_sequence_index": 4,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-2:component:ROOT",
+                        "component_sequence_index": 4,
                         "character_sequence_index": 4,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 4
                     },
                     {
                       "stroke_id": "line-3-char-2-stroke-5",
@@ -5019,44 +5125,47 @@
                       ],
                       "character_sequence_index": 5,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-2:component:ROOT",
+                        "component_sequence_index": 5,
                         "character_sequence_index": 5,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 5
                     }
                   ]
                 },
                 "components": [
                   {
-                    "component_id": "line-3-char-2:component:1",
-                    "glyph": "大",
-                    "role": "structural_component",
-                    "decomposition_status": "candidate",
+                    "component_id": "line-3-char-2:component:ROOT",
+                    "glyph": "头",
+                    "role": "independent_character",
+                    "decomposition_status": "verified_exact_glyph",
                     "origin": "sourced",
+                    "stroke_refs": [
+                      "line-3-char-2-stroke-1",
+                      "line-3-char-2-stroke-2",
+                      "line-3-char-2-stroke-3",
+                      "line-3-char-2-stroke-4",
+                      "line-3-char-2-stroke-5"
+                    ],
                     "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
+                      "gf0013_2009",
+                      "gf0023_2020"
                     ],
                     "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                      "prov-source-gf0013_2009",
+                      "prov-source-gf0023_2020"
                     ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
-                  },
-                  {
-                    "component_id": "line-3-char-2:component:2",
-                    "glyph": "⺀",
-                    "role": "structural_component",
-                    "decomposition_status": "candidate",
-                    "origin": "sourced",
-                    "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
-                    ],
-                    "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
-                    ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                    "confidence": 1,
+                    "notes": "Reviewed exact-glyph kaishu component mapping; reviewed by Layer-1 exact-glyph audit, 2026-12-28."
                   }
                 ]
               },
@@ -5533,29 +5642,20 @@
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
                   "attributes": {
                     "character_component_structure": {
-                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
-                      "epistemic_status": "SOURCED_CANDIDATE",
-                      "review_required": true,
-                      "operator": "a",
-                      "components": [
-                        {
-                          "glyph": "日"
-                        },
-                        {
-                          "glyph": "月"
-                        }
+                      "status": "REVIEWED_EXACT_GLYPH",
+                      "evidence_record_id": "kai-ming-ri-yue-v1",
+                      "review_status": "mapped_reviewed",
+                      "verification_status": "reviewed_exact_scope",
+                      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+                      "source_refs": [
+                        "gf0014_2009",
+                        "gf0023_2020"
                       ],
-                      "source_line": "明:a(日,月)",
-                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
-                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
-                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
                       "provenance_refs": [
-                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                        "prov-source-gf0014_2009",
+                        "prov-source-gf0023_2020"
                       ],
-                      "limitations": [
-                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
-                        "Does not imply component stroke order or compound stroke composition."
-                      ]
+                      "review_required": false
                     }
                   }
                 },
@@ -5608,13 +5708,20 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-4:component:SUN",
+                        "component_sequence_index": 1,
                         "character_sequence_index": 1,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 1
                     },
                     {
                       "stroke_id": "line-3-char-4-stroke-2",
@@ -5649,13 +5756,20 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-4:component:SUN",
+                        "component_sequence_index": 2,
                         "character_sequence_index": 2,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 2
                     },
                     {
                       "stroke_id": "line-3-char-4-stroke-3",
@@ -5690,13 +5804,20 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-4:component:SUN",
+                        "component_sequence_index": 3,
                         "character_sequence_index": 3,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 3
                     },
                     {
                       "stroke_id": "line-3-char-4-stroke-4",
@@ -5731,13 +5852,20 @@
                       ],
                       "character_sequence_index": 4,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-4:component:SUN",
+                        "component_sequence_index": 4,
                         "character_sequence_index": 4,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 4
                     },
                     {
                       "stroke_id": "line-3-char-4-stroke-5",
@@ -5772,13 +5900,20 @@
                       ],
                       "character_sequence_index": 5,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-4:component:MOON",
+                        "component_sequence_index": 1,
                         "character_sequence_index": 5,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 1
                     },
                     {
                       "stroke_id": "line-3-char-4-stroke-6",
@@ -5813,13 +5948,20 @@
                       ],
                       "character_sequence_index": 6,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-4:component:MOON",
+                        "component_sequence_index": 2,
                         "character_sequence_index": 6,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 2
                     },
                     {
                       "stroke_id": "line-3-char-4-stroke-7",
@@ -5854,13 +5996,20 @@
                       ],
                       "character_sequence_index": 7,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-4:component:MOON",
+                        "component_sequence_index": 3,
                         "character_sequence_index": 7,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 3
                     },
                     {
                       "stroke_id": "line-3-char-4-stroke-8",
@@ -5895,44 +6044,71 @@
                       ],
                       "character_sequence_index": 8,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-4:component:MOON",
+                        "component_sequence_index": 4,
                         "character_sequence_index": 8,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0014_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 4
                     }
                   ]
                 },
                 "components": [
                   {
-                    "component_id": "line-3-char-4:component:1",
+                    "component_id": "line-3-char-4:component:SUN",
                     "glyph": "日",
                     "role": "structural_component",
-                    "decomposition_status": "candidate",
+                    "decomposition_status": "verified_exact_glyph",
                     "origin": "sourced",
+                    "stroke_refs": [
+                      "line-3-char-4-stroke-1",
+                      "line-3-char-4-stroke-2",
+                      "line-3-char-4-stroke-3",
+                      "line-3-char-4-stroke-4"
+                    ],
                     "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
+                      "gf0014_2009",
+                      "gf0023_2020"
                     ],
                     "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                      "prov-source-gf0014_2009",
+                      "prov-source-gf0023_2020"
                     ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                    "confidence": 1,
+                    "notes": "Reviewed exact-glyph kaishu component mapping; reviewed by Layer-1 exact-glyph audit, 2026-12-28.",
+                    "position": "left"
                   },
                   {
-                    "component_id": "line-3-char-4:component:2",
+                    "component_id": "line-3-char-4:component:MOON",
                     "glyph": "月",
                     "role": "structural_component",
-                    "decomposition_status": "candidate",
+                    "decomposition_status": "verified_exact_glyph",
                     "origin": "sourced",
+                    "stroke_refs": [
+                      "line-3-char-4-stroke-5",
+                      "line-3-char-4-stroke-6",
+                      "line-3-char-4-stroke-7",
+                      "line-3-char-4-stroke-8"
+                    ],
                     "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
+                      "gf0014_2009",
+                      "gf0023_2020"
                     ],
                     "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                      "prov-source-gf0014_2009",
+                      "prov-source-gf0023_2020"
                     ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                    "confidence": 1,
+                    "notes": "Reviewed exact-glyph kaishu component mapping; reviewed by Layer-1 exact-glyph audit, 2026-12-28.",
+                    "position": "right"
                   }
                 ]
               },
@@ -5945,29 +6121,20 @@
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
                   "attributes": {
                     "character_component_structure": {
-                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
-                      "epistemic_status": "SOURCED_CANDIDATE",
-                      "review_required": true,
-                      "operator": "w",
-                      "components": [
-                        {
-                          "glyph": "⺆"
-                        },
-                        {
-                          "glyph": "二"
-                        }
+                      "status": "REVIEWED_EXACT_GLYPH",
+                      "evidence_record_id": "kai-yue-independent-v1",
+                      "review_status": "mapped_reviewed",
+                      "verification_status": "reviewed_exact_scope",
+                      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+                      "source_refs": [
+                        "gf0013_2009",
+                        "gf0023_2020"
                       ],
-                      "source_line": "月:w(⺆,二)",
-                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
-                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
-                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
                       "provenance_refs": [
-                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                        "prov-source-gf0013_2009",
+                        "prov-source-gf0023_2020"
                       ],
-                      "limitations": [
-                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
-                        "Does not imply component stroke order or compound stroke composition."
-                      ]
+                      "review_required": false
                     }
                   }
                 },
@@ -6020,13 +6187,20 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-5:component:ROOT",
+                        "component_sequence_index": 1,
                         "character_sequence_index": 1,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 1
                     },
                     {
                       "stroke_id": "line-3-char-5-stroke-2",
@@ -6061,13 +6235,20 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-5:component:ROOT",
+                        "component_sequence_index": 2,
                         "character_sequence_index": 2,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 2
                     },
                     {
                       "stroke_id": "line-3-char-5-stroke-3",
@@ -6102,13 +6283,20 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-5:component:ROOT",
+                        "component_sequence_index": 3,
                         "character_sequence_index": 3,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 3
                     },
                     {
                       "stroke_id": "line-3-char-5-stroke-4",
@@ -6143,44 +6331,46 @@
                       ],
                       "character_sequence_index": 4,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-3-char-5:component:ROOT",
+                        "component_sequence_index": 4,
                         "character_sequence_index": 4,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 4
                     }
                   ]
                 },
                 "components": [
                   {
-                    "component_id": "line-3-char-5:component:1",
-                    "glyph": "⺆",
-                    "role": "structural_component",
-                    "decomposition_status": "candidate",
+                    "component_id": "line-3-char-5:component:ROOT",
+                    "glyph": "月",
+                    "role": "independent_character",
+                    "decomposition_status": "verified_exact_glyph",
                     "origin": "sourced",
+                    "stroke_refs": [
+                      "line-3-char-5-stroke-1",
+                      "line-3-char-5-stroke-2",
+                      "line-3-char-5-stroke-3",
+                      "line-3-char-5-stroke-4"
+                    ],
                     "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
+                      "gf0013_2009",
+                      "gf0023_2020"
                     ],
                     "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                      "prov-source-gf0013_2009",
+                      "prov-source-gf0023_2020"
                     ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
-                  },
-                  {
-                    "component_id": "line-3-char-5:component:2",
-                    "glyph": "二",
-                    "role": "structural_component",
-                    "decomposition_status": "candidate",
-                    "origin": "sourced",
-                    "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
-                    ],
-                    "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
-                    ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                    "confidence": 1,
+                    "notes": "Reviewed exact-glyph kaishu component mapping; reviewed by Layer-1 exact-glyph audit, 2026-12-28."
                   }
                 ]
               }
@@ -6618,29 +6808,20 @@
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
                   "attributes": {
                     "character_component_structure": {
-                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
-                      "epistemic_status": "SOURCED_CANDIDATE",
-                      "review_required": true,
-                      "operator": "wtl",
-                      "components": [
-                        {
-                          "glyph": "大"
-                        },
-                        {
-                          "glyph": "⺀"
-                        }
+                      "status": "REVIEWED_EXACT_GLYPH",
+                      "evidence_record_id": "kai-tou-independent-v1",
+                      "review_status": "mapped_reviewed",
+                      "verification_status": "reviewed_exact_scope",
+                      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+                      "source_refs": [
+                        "gf0013_2009",
+                        "gf0023_2020"
                       ],
-                      "source_line": "头:wtl(大,⺀)",
-                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
-                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
-                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
                       "provenance_refs": [
-                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                        "prov-source-gf0013_2009",
+                        "prov-source-gf0023_2020"
                       ],
-                      "limitations": [
-                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
-                        "Does not imply component stroke order or compound stroke composition."
-                      ]
+                      "review_required": false
                     }
                   }
                 },
@@ -6693,13 +6874,20 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-4-char-2:component:ROOT",
+                        "component_sequence_index": 1,
                         "character_sequence_index": 1,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 1
                     },
                     {
                       "stroke_id": "line-4-char-2-stroke-2",
@@ -6734,13 +6922,20 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-4-char-2:component:ROOT",
+                        "component_sequence_index": 2,
                         "character_sequence_index": 2,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 2
                     },
                     {
                       "stroke_id": "line-4-char-2-stroke-3",
@@ -6775,13 +6970,20 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-4-char-2:component:ROOT",
+                        "component_sequence_index": 3,
                         "character_sequence_index": 3,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 3
                     },
                     {
                       "stroke_id": "line-4-char-2-stroke-4",
@@ -6816,13 +7018,20 @@
                       ],
                       "character_sequence_index": 4,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-4-char-2:component:ROOT",
+                        "component_sequence_index": 4,
                         "character_sequence_index": 4,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 4
                     },
                     {
                       "stroke_id": "line-4-char-2-stroke-5",
@@ -6857,44 +7066,47 @@
                       ],
                       "character_sequence_index": 5,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-4-char-2:component:ROOT",
+                        "component_sequence_index": 5,
                         "character_sequence_index": 5,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 5
                     }
                   ]
                 },
                 "components": [
                   {
-                    "component_id": "line-4-char-2:component:1",
-                    "glyph": "大",
-                    "role": "structural_component",
-                    "decomposition_status": "candidate",
+                    "component_id": "line-4-char-2:component:ROOT",
+                    "glyph": "头",
+                    "role": "independent_character",
+                    "decomposition_status": "verified_exact_glyph",
                     "origin": "sourced",
+                    "stroke_refs": [
+                      "line-4-char-2-stroke-1",
+                      "line-4-char-2-stroke-2",
+                      "line-4-char-2-stroke-3",
+                      "line-4-char-2-stroke-4",
+                      "line-4-char-2-stroke-5"
+                    ],
                     "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
+                      "gf0013_2009",
+                      "gf0023_2020"
                     ],
                     "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                      "prov-source-gf0013_2009",
+                      "prov-source-gf0023_2020"
                     ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
-                  },
-                  {
-                    "component_id": "line-4-char-2:component:2",
-                    "glyph": "⺀",
-                    "role": "structural_component",
-                    "decomposition_status": "candidate",
-                    "origin": "sourced",
-                    "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
-                    ],
-                    "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
-                    ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                    "confidence": 1,
+                    "notes": "Reviewed exact-glyph kaishu component mapping; reviewed by Layer-1 exact-glyph audit, 2026-12-28."
                   }
                 ]
               },
@@ -7813,35 +8025,20 @@
                   "notes": "Text unit copied from user-supplied content; glyph identity is not a stroke transcription.",
                   "attributes": {
                     "character_component_structure": {
-                      "status": "SOURCE_DECOMPOSITION_CANDIDATE",
-                      "epistemic_status": "SOURCED_CANDIDATE",
-                      "review_required": true,
-                      "operator": "d/t",
-                      "components": [
-                        {
-                          "glyph": "intermediate:99836",
-                          "operator": "rd",
-                          "components": [
-                            {
-                              "glyph": "㇛"
-                            }
-                          ]
-                        },
-                        {
-                          "glyph": "㇓"
-                        }
+                      "status": "REVIEWED_EXACT_GLYPH",
+                      "evidence_record_id": "kai-xiang-independent-v1",
+                      "review_status": "mapped_reviewed",
+                      "verification_status": "reviewed_exact_scope",
+                      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+                      "source_refs": [
+                        "gf0013_2009",
+                        "gf0023_2020"
                       ],
-                      "source_line": "乡:d/t(99836,㇓); 99836:rd(㇛)",
-                      "source_record_id": "knowledge.character_decomposition.cjk_decomp_mit.li_bai_2026",
-                      "source_revision": "c29b391fd6267e7a3541387e03a3dd60b1cd34d1",
-                      "source_license": "MIT (selected from the six alternative licenses offered by the source repository)",
                       "provenance_refs": [
-                        "prov-character-decomposition-cjk-decomp-mit-2026"
+                        "prov-source-gf0013_2009",
+                        "prov-source-gf0023_2020"
                       ],
-                      "limitations": [
-                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
-                        "Does not imply component stroke order or compound stroke composition."
-                      ]
+                      "review_required": false
                     }
                   }
                 },
@@ -7894,13 +8091,20 @@
                       ],
                       "character_sequence_index": 1,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-4-char-5:component:ROOT",
+                        "component_sequence_index": 1,
                         "character_sequence_index": 1,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 1
                     },
                     {
                       "stroke_id": "line-4-char-5-stroke-2",
@@ -7935,13 +8139,20 @@
                       ],
                       "character_sequence_index": 2,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-4-char-5:component:ROOT",
+                        "component_sequence_index": 2,
                         "character_sequence_index": 2,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 2
                     },
                     {
                       "stroke_id": "line-4-char-5-stroke-3",
@@ -7976,62 +8187,45 @@
                       ],
                       "character_sequence_index": 3,
                       "component_membership": {
-                        "status": "UNRESOLVED",
-                        "component_id": null,
-                        "component_sequence_index": null,
+                        "status": "ASSIGNED",
+                        "component_id": "line-4-char-5:component:ROOT",
+                        "component_sequence_index": 3,
                         "character_sequence_index": 3,
-                        "review_required": true,
-                        "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition."
-                      }
+                        "review_required": false,
+                        "source_refs": [
+                          "moe_gf0023_2020"
+                        ],
+                        "provenance_refs": [
+                          "prov-source-gf0013_2009",
+                          "prov-source-gf0023_2020"
+                        ]
+                      },
+                      "component_sequence_index": 3
                     }
                   ]
                 },
                 "components": [
                   {
-                    "component_id": "line-4-char-5:component:1",
-                    "glyph": "intermediate:99836",
-                    "role": "structural_component",
-                    "decomposition_status": "candidate",
+                    "component_id": "line-4-char-5:component:ROOT",
+                    "glyph": "乡",
+                    "role": "independent_character",
+                    "decomposition_status": "verified_exact_glyph",
                     "origin": "sourced",
+                    "stroke_refs": [
+                      "line-4-char-5-stroke-1",
+                      "line-4-char-5-stroke-2",
+                      "line-4-char-5-stroke-3"
+                    ],
                     "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
+                      "gf0013_2009",
+                      "gf0023_2020"
                     ],
                     "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
+                      "prov-source-gf0013_2009",
+                      "prov-source-gf0023_2020"
                     ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review.",
-                    "child_component_ids": [
-                      "line-4-char-5:component:1:1"
-                    ]
-                  },
-                  {
-                    "component_id": "line-4-char-5:component:1:1",
-                    "glyph": "㇛",
-                    "role": "structural_component",
-                    "decomposition_status": "candidate",
-                    "origin": "sourced",
-                    "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
-                    ],
-                    "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
-                    ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review.",
-                    "parent_component_id": "line-4-char-5:component:1"
-                  },
-                  {
-                    "component_id": "line-4-char-5:component:2",
-                    "glyph": "㇓",
-                    "role": "structural_component",
-                    "decomposition_status": "candidate",
-                    "origin": "sourced",
-                    "source_refs": [
-                      "https://github.com/amake/cjk-decomp"
-                    ],
-                    "provenance_refs": [
-                      "prov-character-decomposition-cjk-decomp-mit-2026"
-                    ],
-                    "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review."
+                    "confidence": 1,
+                    "notes": "Reviewed exact-glyph kaishu component mapping; reviewed by Layer-1 exact-glyph audit, 2026-12-28."
                   }
                 ]
               }
@@ -8094,6 +8288,24 @@
       "epistemic_status": "sourced",
       "source": "https://github.com/amake/cjk-decomp",
       "description": "CJK Decomposition Data by Gavin Grover; revision c29b391fd6267e7a3541387e03a3dd60b1cd34d1; selected license MIT (selected from the six alternative licenses offered by the source repository). Pictorial decomposition only; upstream quality review remains required."
+    },
+    {
+      "provenance_id": "prov-source-gf0014_2009",
+      "epistemic_status": "sourced",
+      "source": "中华人民共和国教育部 / 国家语言文字工作委员会",
+      "description": "GF 0014—2009 现代常用字部件及部件名称规范. URL: https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126346675929350.pdf. Source suitability rating: 5/5 for Modern standard Chinese character component decomposition. This rating does not verify an individual claim; claim locators and review scope are recorded in Layer 1."
+    },
+    {
+      "provenance_id": "prov-source-gf0023_2020",
+      "epistemic_status": "sourced",
+      "source": "中华人民共和国教育部 / 国家语言文字工作委员会",
+      "description": "GF 0023—2020 通用规范汉字笔顺规范. URL: https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf. Source suitability rating: 5/5 for Standardized Chinese character stroke order and stroke definitions. This rating does not verify an individual claim; claim locators and review scope are recorded in Layer 1."
+    },
+    {
+      "provenance_id": "prov-source-gf0013_2009",
+      "epistemic_status": "sourced",
+      "source": "中华人民共和国教育部 / 国家语言文字工作委员会",
+      "description": "GF 0013—2009 现代常用独体字规范. URL: https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf. Source suitability rating: 5/5 for Modern standard Chinese independent-character classification. This rating does not verify an individual claim; claim locators and review scope are recorded in Layer 1."
     },
     {
       "provenance_id": "prov-cwsr-neutral-rhythm-performance-1-0-0",
