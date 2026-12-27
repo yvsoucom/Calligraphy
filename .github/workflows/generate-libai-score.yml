@@ -2,13 +2,15 @@
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
 
-name: Generate geometry-free Li Bai score candidate
+name: Regenerate and replace authoritative Li Bai CWSR score
 
 on:
   push:
     branches: [research/three-layer-agi]
     paths:
+      - ".github/workflows/generate-libai-score.yml"
       - "layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -30,19 +32,19 @@ jobs:
           PYTHONPATH=. python -m unittest layer1_intelligence.notation_authoring.tests.test_hanzi_writer_geometry_fallback -v
           PYTHONPATH=. python -m unittest layer1_intelligence.notation_authoring.tests.test_general_cwsr_composer -v
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
-      - name: Generate and validate score with the generic composer
+      - name: Generate and validate authoritative score with the general composer
         run: |
           PYTHONPATH=. python tools/generate_cwsr_score.py \
             --request layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt \
-            --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json \
-            --coverage-report layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.coverage.json
-      - name: Commit validated score
+            --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json \
+            --coverage-report layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json
+      - name: Commit validated authoritative score and coverage report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json
-          git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.coverage.json
+          git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json
+          git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json
           if ! git diff --cached --quiet; then
-            git commit -m "data: generate geometry-free Li Bai CWSR candidate"
+            git commit -m "data: regenerate authoritative Li Bai CWSR score"
             git push
           fi
