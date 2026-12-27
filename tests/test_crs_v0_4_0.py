@@ -1,0 +1,40 @@
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
+import json
+import unittest
+from pathlib import Path
+from layer3_implementation.crs.v0_4_0.compiler import compile_cwsr_to_crp
+from layer3_implementation.crs.v0_4_0.validation import validate_crp
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = ROOT / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json"
+
+class CRS040ContractTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.score = json.loads(SOURCE.read_text(encoding="utf-8"))
+        cls.plan = compile_cwsr_to_crp(cls.score)
+
+    def test_v040_schema_and_references(self):
+        self.assertEqual(self.plan["crs_schema_version"], "0.4.0")
+        self.assertEqual(validate_crp(self.plan), [])
+
+    def test_geometry_free_source_remains_geometry_free(self):
+        source_text = json.dumps(self.score, ensure_ascii=False)
+        for forbidden in ("geometry_path", "median_points", "coordinate_space", "geometry_format"):
+            self.assertNotIn(forbidden, source_text)
+
+    def test_source_traceability_and_unresolved_strokes(self):
+        source_hash = next(x["sha256"] for x in self.plan["provenance"]["identities"] if x["kind"] == "SOURCE_SCORE")
+        self.assertEqual(len(source_hash), 64)
+        chars = [c for c in self.plan["characters"]]
+        self.assertEqual(len(chars), 20)
+        self.assertEqual(sum(len(c.get("strokes", [])) for c in chars), 153)
+        self.assertTrue(all(s["status"] == "UNRESOLVED" for c in chars for s in c.get("strokes", [])))
+
+    def test_deterministic_compilation(self):
+        self.assertEqual(self.plan, compile_cwsr_to_crp(self.score))
+
+if __name__ == "__main__":
+    unittest.main()
