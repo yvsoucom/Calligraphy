@@ -6269,3 +6269,42 @@ The current CRP/report correctly distinguishes stroke inventory coverage, primar
 3. Add evidence-backed start/middle/end relative landmarks for strokes where suitable source geometry exists. Keep the 111 primary-feature-only strokes distinct from the 42 geometry-only records.
 4. Add claim-level evidence, source locators, license and confidence; validate all 153 stroke occurrences and all component references.
 5. Only after the enriched CRP is reviewed and compiler completeness criteria pass, begin simulator changes. Do not infer pressure, speed, brush angle or historical brush execution from font outlines.
+
+
+## 2026-12-28 — CRS compiler audit and strict stroke-completeness stop gate
+
+**User direction:** Audit newly added files for the required license header; keep the work focused on the CRS compiler. If any source stroke remains unsolved, stop before generating a CRS score/realization instance. Save this discussion. No simulator work is authorized in this iteration.
+
+### New-file license-header audit
+
+Reviewed the three new files from the preceding compiler-enrichment iteration:
+
+- `layer3_implementation/crs/v0_4_0/knowledge_adapter.py`: passes. It begins with the required copyright, SPDX MIT and repository LICENSE notice.
+- `layer1_intelligence/docs/research_decisions/2026-12-28-crs-v0.4.0-evidence-backed-character-stroke-enrichment.md`: passes. It has the equivalent four-line HTML comment header.
+- `layer1_intelligence/knowledge/sources/calligraphy/foundations/character_decomposition_cjk_decomp_mit_2026.json`: license attribution is present, including copyright/SPDX and the selected upstream MIT license, but the leading HTML comment makes the file non-standard JSON. The adapter currently strips that comment before parsing. Correct this in the next compiler-only edit by moving the header into a top-level JSON `$comment` field and parsing the file as strict JSON. Preserve the upstream author, repository, exact revision and the upstream multi-license selection explanation.
+
+The updated compiler, schema and test module also have the expected MIT header / schema `$comment`; these are modified existing files, not new files.
+
+### Compiler audit findings
+
+1. **No compound stroke subtype coverage:** the repository knowledge adapter currently returns an empty `compound_stroke_types` mapping. The current Li Bai candidate therefore has no evidence-backed compound stroke subtype classifications.
+2. **Primary feature is not a solved calligraphic stroke:** 111 occurrences have a source-backed primary feature only. This is useful classification evidence, but it does not resolve the compound type or target calligraphic realization.
+3. **Font-derived geometry is not a solved brush stroke:** 42 occurrences have start/middle/end landmarks derived from Hanzi Writer font medians. The adapter correctly marks them `FONT_DERIVED_CENTERLINE` and `not_brush_execution=true`; they cannot count as resolved brush trajectories.
+4. **Target trajectory coverage is zero:** the previous report records 0 resolved and 153 unresolved target stroke trajectories. Thus, under the user's stop rule, all 153 source stroke occurrences remain unsolved for CRS realization. The existing partial CRP/typographic preview is not a valid completed CRS score instance and must not be regenerated or presented as one.
+5. **Compiler readiness accounting is misleading:** `unresolved_strokes` is incremented only when a stroke has neither a primary feature nor a geometry fallback. Consequently it reports zero even though all 153 target trajectories are unresolved. The diagnostic `STROKE_GEOMETRY_NOT_AUTHORED` also says strokes lack primary classification, which is not the actual blocker. The compiler needs separate counters/statuses for inventory representation, primary feature, compound subtype, relative reference geometry and target brush trajectory.
+6. **Per-character unresolved reasons use a global counter:** the current character record checks the cumulative `unresolved_strokes` value rather than a per-character count. Replace this with local per-character accounting during the next compiler edit.
+7. **Decomposition is still candidate-only:** all 20 character occurrences (17 distinct glyphs) are derived from a pictorial decomposition dataset whose upstream README warns that quality checking is incomplete. They remain `SOURCE_DECOMPOSITION_CANDIDATE` and review-required. They must not be promoted to exact-glyph decomposition without review.
+
+### Mandatory stop gate before CRS instance generation
+
+The compiler workflow must separate an internal audit/readiness report from production CRS instance generation. Production generation must stop if any source stroke lacks the evidence required for a fully resolved target realization. At minimum, a stroke must not pass merely because it has a primary-feature label or font-derived reference landmarks. The gate must inspect every source stroke occurrence, preserve exact source inventory/order, and report unresolved IDs and reasons. If the unresolved set is non-empty, return a clear blocked/not-ready result and do not write a CRS score/realization instance or launch the simulator.
+
+The current Li Bai candidate fails this gate: 153/153 target stroke trajectories remain unresolved. Do not generate another CRS score instance or simulator image until the compiler knowledge and evidence are complete and the gate passes.
+
+### Scope and preservation
+
+- Continue only on `research/three-layer-agi`; `master` remains protected.
+- Preserve the authoritative Layer-2 Li Bai CWSR v1.2.1 score and the geometry-free candidate.
+- No simulator or renderer changes in this audit.
+- No new CRS instance or preview artifact was generated.
+- Next work is compiler-only: make the decomposition knowledge file strict JSON, correct readiness accounting and diagnostics, implement the hard stop gate, and add tests proving that any unresolved stroke blocks output. Continue evidence research for compound types and target trajectories without inventing values.
