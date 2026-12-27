@@ -11,6 +11,7 @@ Canonical Layer-1 repository for source witnesses, institutional records, rights
 - `catalogues/`: cross-calligrapher indexes and comparative exemplar catalogues.
 - `source_registry/`: shared bibliographic and institutional source register.
 - `foundations/`: general stroke knowledge and published standard datasets; these are not attributed to a specific calligrapher.
+- `foundations/gf0013_2009_independent_character_standard.json`: GF 0013—2009 modern independent-character classification authority and project evidence policy.
 - `acquisition/`: scripts and source snapshots used to obtain or extract data.
 - `schemas/`: versionable JSON Schema contracts.
 
