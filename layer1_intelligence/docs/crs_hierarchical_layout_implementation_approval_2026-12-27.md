@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2025–2026 Lican Huang. SPDX-License-Identifier: MIT. See the repository-root LICENSE file. -->
+
 # CRS hierarchical layout implementation approval — 2026-12-27
 
 **Record type:** User approval of implementation scope; implementation execution blocked pending a runnable repository workspace  
