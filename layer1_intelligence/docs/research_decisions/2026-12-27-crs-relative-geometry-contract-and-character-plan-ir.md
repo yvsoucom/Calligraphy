@@ -397,9 +397,45 @@ Phase 1 is ready for user review when the following can be decided without imple
 - [ ] Approve topology and ordering as first-class relations.
 - [ ] Approve epistemic statuses and alternative-group model.
 - [ ] Approve CharacterPlan, ComponentPlan, StrokePlan, RelationGraph, UncertaintySet and ProvenanceGraph responsibilities.
-- [ ] Approve WHOLE_CHARACTER fallback as an explicit mode, not an invented decomposition.
+- [ ] Approve WHOLE_CHARACTER as an explicit composition mode when verified component decomposition is unavailable; it is not a silent or automatic fallback and does not authorize invented internal geometry.
 - [ ] Approve the no-font-geometry-fallback guarantee.
 - [ ] Approve deterministic execution and source-event traceability requirements.
+
+### 9.1 Review assessment — recommendations, not user approval
+
+A documentation-level review finds the Phase 1 contract internally coherent in its main architecture: Layer-2 notation semantics are distinct from Layer-3 executable geometry; score optionality is preserved; coordinate frames and transforms are explicit; topology is represented before path construction; provenance and unresolved states are first-class; and font geometry is excluded from normal target realization. The existing acceptance checklist is therefore suitable as a review agenda, but it is not yet closed. All checkboxes remain unchecked until the user explicitly accepts or amends them.
+
+Recommended dispositions for the checklist:
+
+1. **Canonical character frame — accept with one boundary clarification.** Keep the upper-left origin, +x right, +y down and normalized [0,1] × [0,1] convention. Clarify that this is the logical writing-cell reference domain, not an unconditional clipping boundary: any permitted overhang must be explicit, measurable in the declared frame and visible in diagnostics.
+2. **Transform convention and single-scale rule — accept.** Column vectors and the stated parent-from-child composition are coherent. Tests must later verify multiplication order and that character-cell scaling is applied exactly once.
+3. **Frame types and hierarchy — accept with GRID anchoring clarified.** CHARACTER, COMPONENT, STROKE and GRID are adequate initial frame types. A GRID frame must identify the Layer-2 grid concept it instantiates and the character/page/layout context that anchors it; the parent-frame relationship must be unambiguous.
+4. **Constraint vocabulary and strengths — accept as an initial execution vocabulary.** HARD, SOFT, BOUNDED and ADVISORY are distinguishable. Layer-3 relation/operator names are execution mechanics, not a competing Layer-2 semantic taxonomy.
+5. **Layer-2 ownership of human-usable spatial notation — accept.** The semantic/executable boundary and the three traditional grid distinctions are explicit. A future constraint record or equivalent mapping must retain an optional reference to the originating Layer-2 notation concept whenever one exists; this closes the traceability path from taxonomy concept to CRS constraint.
+6. **Topology and ordering — accept.** Preserve topology independently of coordinates and preserve source/global order separately from solver dependency order.
+7. **Epistemic statuses and alternative groups — accept.** Alternative interpretations remain grouped alternatives, not a sixth epistemic status. Status transitions require reviewable provenance.
+8. **CRP responsibilities — accept at conceptual level.** The named plan components have distinct responsibilities. Their serialized fields and APIs remain appropriately deferred.
+9. **WHOLE_CHARACTER mode — accept only as an explicit mode.** It is not an automatic fallback that invents a decomposition. It may proceed only from supported whole-character constraints/profile inputs; otherwise the result remains unresolved or explicitly partial under caller policy.
+10. **No-font-geometry-fallback guarantee — accept.** Reference geometry remains isolated from target construction.
+11. **Determinism and source-event traceability — accept as contract requirements.** Exact numeric tolerances and persistence formats remain later design decisions.
+
+### 9.2 Items to settle before Phase 1 is declared closed
+
+These are specification clarifications, not implementation tasks:
+
+- **Writing-cell overflow:** state how geometry outside [0,1] is represented, permitted and diagnosed, without changing the canonical normalized frame.
+- **GRID frame anchoring:** state how a selected Layer-2 grid concept is bound to a character or page/layout frame, including how its transform and scope are traced.
+- **Layer-2-to-CRS concept mapping:** include an optional semantic-concept reference (or an equivalently explicit mapping record) in the conceptual constraint model, so a Layer-2 relation is not reduced to an untraceable Layer-3 operator.
+- **Evidence threshold for component decomposition:** define what counts as verified exact-character structure and how conflicting or incomplete sources are represented. A generic radical/component dictionary must not automatically be treated as a verified decomposition for a particular written form.
+- **Whole-character sufficiency:** state which supported inputs allow WHOLE_CHARACTER planning to proceed and when it must remain unresolved. Selecting the mode alone does not supply geometry.
+
+The first three items affect the layer boundary and traceability and should be resolved before any schema/API design. The latter two should be resolved before planner behavior is implemented. No implementation assumptions are needed to make these decisions.
+
+### 9.3 Deferred decisions reviewed
+
+The items in §10 remain properly deferred: concrete JSON Schema fields/version, Python APIs, solver/objective, script-specific numeric tolerances, stroke-family algorithms, physical brush/material models, artist-specific profiles and execution-artifact persistence. They should not be pulled into Phase 1 merely to make the conceptual contract appear complete. They do not prevent review of the architecture, but the contract clarifications in §9.2 should be settled before implementation planning is approved.
+
+**Review status:** recommendations recorded for user disposition. This review does not mark any acceptance item as approved and does not authorize Phase 2 or any other implementation.
 
 ## 10. Deferred decisions
 
