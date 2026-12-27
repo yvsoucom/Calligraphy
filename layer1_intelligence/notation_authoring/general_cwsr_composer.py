@@ -1091,10 +1091,8 @@ def compose_score(
             )
         ),
         "source_segmented_stroke_units": sum(
-            len(
-                character.get("information", {}).get("attributes", {})
-                .get("source_stroke_segmentation", {}).get("stroke_count", 0)
-            )
+            character.get("information", {}).get("attributes", {})
+            .get("source_stroke_segmentation", {}).get("stroke_count", 0)
             for page in score["work"]["pages"]
             for line in page["lines"]
             for character in line["characters"]
