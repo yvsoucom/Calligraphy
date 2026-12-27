@@ -312,6 +312,7 @@ class CWSRToCRPSemanticMappingTests(unittest.TestCase):
         work["work_concept_annotations"] = [{
             "annotation_id": "work-annotation-1",
             "concept_id": "cwsr.work.composition.balance",
+            "value": {"display": {"concept_id": "not-a-taxonomy-reference"}},
         }]
         work["rhythm"] = {"annotations": [{
             "annotation_id": "work-rhythm-1",
@@ -376,6 +377,10 @@ class CWSRToCRPSemanticMappingTests(unittest.TestCase):
         self.assertEqual(result["compiler"]["mapping_ruleset_version"], "1.0.0")
         self.assertEqual(result["executable_constraints"], [])
         self.assertEqual(len(result["semantic_bindings"]), 11)
+        self.assertFalse(any(
+            item["source_field_pointer"].endswith("/value/display/concept_id")
+            for item in result["semantic_bindings"]
+        ))
 
         by_pointer = {
             item["source_field_pointer"]: item
