@@ -6532,3 +6532,15 @@ The user approved continuing with validation of the schema/composer/compiler upd
 
 ### Preservation
 Only `research/three-layer-agi` is in scope. The master branch, authoritative Li Bai v1.2.1 score, and simulator remain unchanged. No unsupported stroke/component assignment or realization data was fabricated.
+
+
+### Completed generation and validation — 2026-12-28
+- The request-path update triggered generation workflow run **52149464475**, which completed successfully. Its focused resolver/composer/schema tests passed, the generic composer generated the separate Layer-2 candidate, and the workflow committed the score artifacts.
+- Full Calligraphy test-suite workflow run **52149464480** completed successfully: CWSR v1.2.1 schema/semantic conformance and the complete unittest suite both passed.
+- A subsequent full test-suite run **52149568162**, triggered by the audit-log update, also completed both schema/semantic conformance and the complete unittest suite successfully (job cleanup was still finishing at the last poll).
+- Generated candidate: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json`.
+- Coverage report: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.coverage.json`.
+- Candidate includes the repository MIT notice in top-level `$comment`, 20 character occurrences, 153 stroke records, and sourced decomposition candidate trees for all 20 occurrences (17 unique glyphs).
+- Candidate membership counts: 0 assigned, 153 unresolved. All unresolved records retain `review_required=true`; this is deliberate and validated, not a generation failure.
+- Coverage reports 20 candidate decomposition occurrences, 17 unique candidate glyphs, and no compound-stroke records in this poem's current primary-feature stroke plans.
+- The generated file remains a Layer-2 CWSR candidate only. No CRS score instance or simulator realization was generated. The CRS readiness gate continues to block realization until component membership, compound classifications and target calligraphic geometry are independently reviewed and resolved.
