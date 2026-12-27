@@ -369,6 +369,9 @@ def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
                     local_event_id,
                     local_kind, expected_domain,
                 )
+                # A concept-bearing annotation/event is one atomic source record.
+                # Do not reinterpret arbitrary nested values or expressions as concepts.
+                return
             for key, child in value.items():
                 if key == "concept_id":
                     continue
