@@ -1,0 +1,380 @@
+# CRS Relative-Geometry Contract and Character Realization Plan IR
+
+**Date:** 2026-12-27  
+**Status:** Phase 1 design specification — proposed, awaiting user review  
+**Scope:** Contract and intermediate-representation design only  
+**Repository branch:** `research/three-layer-agi`  
+**Normative language:** “MUST”, “MUST NOT”, “SHOULD” and “MAY” express proposed requirements for a future implementation. They do not mean the repository currently implements them.
+
+## 1. Purpose and boundary
+
+Define a Layer-3 CRS contract capable of generating calligraphic form from relative geometric constraints and character structure, rather than replaying copied font geometry. Define the Character Realization Plan (CRP) intermediate representation that connects CRS notation to geometric construction, gesture/brush simulation and rendering.
+
+This document is a design contract, not a final JSON Schema, implementation specification for a particular artist, or claim that all calligraphic features can already be inferred. Phase 1 does not authorize code, schema, taxonomy, score, fixture or simulator changes.
+
+### 1.1 Ownership
+
+| Data | Owner | Contract |
+|---|---|---|
+| Work identity, notation concepts, character/stroke/component identity, event sequence and WORK/RHYTHM/PERFORMANCE intentions | Layer 2 CWSR | Semantic notation; no copied font outlines, sampled centreline arrays or pre-rendered glyph paths. |
+| Relative geometry constraints, coordinate frames, anchors, proportions, spatial/topological relations and continuity constraints required by realization | Layer 3 CRS | Renderer-neutral, relative, typed and provenance-bearing. |
+| Character/component planning, resolved transforms, generated paths, dense trajectories, absolute coordinates, simulated brush/ink state | Layer 3 runtime | Derived at execution. Keep outside source CWSR. Persist only as a separately identified execution artifact when audit/reproducibility requires it. |
+| External font geometry and exemplar measurements | External reference/evidence layer | Optional comparison/evidence only. Never silently use as target calligraphic geometry or fallback rendering. |
+
+The existing source-linked `median_points` and `geometry_path` material must not be consumed by the normal target-realization path. If retained for historical or comparative analysis, isolate it behind an explicitly opt-in reference-analysis adapter, with source/license/provenance labels.
+
+## 2. Coordinate-frame contract
+
+### 2.1 Frame types
+
+A geometry item MUST declare the frame in which its values are expressed.
+
+| Frame | Meaning | Parent |
+|---|---|---|
+| `CHARACTER` | Logical normalized writing cell for one character | Character plan root |
+| `COMPONENT` | Local coordinate system for a verified structural component/region | Character or parent component |
+| `STROKE` | Optional local system for a stroke or compound-stroke segment | Component or character |
+| `GRID` | Optional writing-grid/reference coordinate system | Character or page/layout context |
+
+A grid is a reference/constraint frame, not a glyph template. Traditional grid types (e.g. 九宫格, 米字格, 田字格, 回字格) must retain their distinct definitions; a computational refinement grid is a separate implementation setting, not a redefinition of a traditional grid.
+
+### 2.2 Canonical character frame
+
+The default character frame is:
+
+- origin at upper-left;
+- +x points right;
+- +y points down;
+- normalized coordinate domain [0,1] × [0,1];
+- units are dimensionless normalized units;
+- the frame describes the logical writing cell; geometry may occupy only part of it or extend beyond it when explicitly allowed.
+
+The convention MUST be recorded, not assumed from array ordering. Implementations MUST reject or explicitly convert incompatible axis/handedness conventions.
+
+### 2.3 Frame declaration
+
+Conceptual fields:
+
+| Field | Required | Meaning |
+|---|---:|---|
+| `frame_id` | yes | Stable ID unique within the plan/score namespace |
+| `frame_type` | yes | CHARACTER / COMPONENT / STROKE / GRID |
+| `parent_frame_id` | except root | Parent frame |
+| `origin` | yes | Origin definition or anchor reference |
+| `axis_convention` | yes | Axis directions and handedness |
+| `units` | yes | normalized, grid-unit, or explicitly declared physical unit |
+| `domain` | yes | Valid coordinate bounds or unbounded declaration |
+| `transform_to_parent` | except root | Local-to-parent transform |
+| `provenance` | yes | Source/status of frame and transform |
+
+A component frame SHOULD be attached to a verified component region or named anchors. If the component region is not established, its frame and transform remain unresolved; do not invent a bounding box from an unverified decomposition.
+
+### 2.4 Transform mathematics
+
+Use a single documented convention. Proposed convention: column vectors and homogeneous 3×3 affine matrices in 2D.
+
+For local point p in frame F, its parent-frame point is:
+
+`p_parent = T_parent_from_F · p_F`
+
+For nested frames F0 → F1 → … → Character:
+
+`T_character_from_F0 = T_character_from_Fn · … · T_F2_from_F1 · T_F1_from_F0`
+
+The multiplication order MUST be implemented and tested consistently. Translation, rotation, reflection (if allowed), and scale must be explicit. Reflection SHOULD be prohibited for ordinary calligraphy realization unless a named transformation explicitly permits it.
+
+**Scale rule:** normalized character geometry is mapped to the target character cell exactly once. Component/stroke transforms are local transforms; they must not reapply the character-cell scale. Runtime must distinguish normalized coordinates from output pixel/device coordinates.
+
+### 2.5 Frame invariants
+
+- A frame ID resolves to exactly one frame declaration in the relevant scope.
+- Parent references are acyclic; all non-root frames have a valid parent.
+- Transform composition is deterministic and dimensionally valid.
+- Units and axis conventions are compatible or explicitly converted.
+- Changing target cell dimensions while preserving normalized inputs changes only the final mapping scale/translation, not normalized shape.
+- Component-local geometry follows its component transform; unrelated sibling transforms do not mutate it.
+
+## 3. Relative-geometry constraint model
+
+CRS geometry describes relationships and construction constraints, not a stored finished glyph path.
+
+### 3.1 Geometry object identity
+
+Every constrained object MUST have a stable `object_id` and a declared kind, such as `character_region`, `component_region`, `stroke`, `stroke_segment`, `anchor`, `junction`, `gap_region` or `grid_reference`. Object identity MUST link to the source CRS/CWSR event where applicable.
+
+### 3.2 Constraint record
+
+Conceptual fields:
+
+| Field | Required | Meaning |
+|---|---:|---|
+| `constraint_id` | yes | Stable unique identifier |
+| `kind` | yes | Typed relation/measurement/shape/topology constraint |
+| `subject_ref` | yes | Object or anchor being constrained |
+| `relation` | yes | Typed relation/operator |
+| `object_ref` | when binary | Related object/anchor |
+| `value` | when applicable | Scalar, vector, interval, ratio, region or typed value |
+| `frame_ref` | yes | Coordinate frame for value |
+| `scope` | yes | Character/component/stroke/page/layout scope |
+| `strength` | yes | HARD / SOFT / BOUNDED / ADVISORY |
+| `tolerance` | when applicable | Explicit tolerance and units |
+| `status` | yes | Epistemic status from §5 |
+| `provenance_refs` | yes | One or more provenance records; may be empty only for explicitly unresolved items |
+| `alternative_group_id` | optional | Links competing interpretations |
+| `notes` | optional | Human-readable rationale/limitations |
+
+The contract MUST NOT rely on unlabelled positional arrays where element meaning, units, frame or ordering cannot be recovered.
+
+### 3.3 Constraint vocabulary
+
+The initial vocabulary should cover:
+
+1. **Anchors and landmarks:** top/bottom/left/right extent, centre, component corners, stroke start/end, turning point, junction, crossing, extremum.
+2. **Relative placement:** left/right/above/below/inside/overlap/adjacent/near, with optional offset, interval or tolerance.
+3. **Proportion and extent:** width, height, length, distance, spacing, relative scale, bounding interval, ratio.
+4. **Direction and orientation:** direction vector, angular interval, tangent/normal relation, relation to frame axis.
+5. **Shape tendencies:** straight/curved tendency, bend/turn landmark, curvature interval, monotonicity, tangent continuity, permitted control region. These are construction constraints, not sampled font polylines.
+6. **Topology and interaction:** starts_at, ends_at, joins, crosses_over, crosses_under, touches, separates_from, continues_into, shares_junction, remains_disconnected.
+7. **Order and continuity:** global stroke order, component-local order, geometric continuity, sequence dependency, compound-stroke transition.
+8. **Negative space and composition:** gap width, enclosure/opening, region occupancy, alignment, balance and whitespace relationships.
+
+Vocabulary expansion requires semantic definitions, units/frame behavior, validation rules and tests. Avoid adding a relation merely because it is convenient for one example character.
+
+### 3.4 Hard, soft and bounded constraints
+
+- **HARD:** must be satisfied. Conflict or impossibility is a planning error; never silently relax.
+- **SOFT:** preference to optimize. The solver may trade off soft constraints only under a named objective/profile and must report residuals.
+- **BOUNDED:** value must remain within an explicit interval/tolerance; outside range is invalid.
+- **ADVISORY:** informs construction but does not constrain solver feasibility; it must remain visible in diagnostics and provenance.
+
+A solver MUST distinguish infeasible, underdetermined, conflicting and merely low-confidence cases. It MUST NOT silently convert hard constraints to soft constraints.
+
+### 3.5 Topology before path geometry
+
+Joins, crossings, shared junctions, separation and continuity are semantic/topological relations. They must be represented independently of final coordinates. A crossing relation must distinguish over/under ordering when that information is authored or otherwise supported; if not, retain it as unresolved rather than guessing.
+
+The plan must preserve both:
+- whole-character/global event sequence; and
+- component-local sequence.
+
+A geometric dependency order used internally by a solver must not overwrite the notation's original sequence.
+
+## 4. Character Realization Plan (CRP) intermediate representation
+
+The CRP is a Layer-3 execution representation, not a new notation layer or taxonomy. It references CWSR/CRS identifiers and preserves traceability.
+
+### 4.1 Design properties
+
+The CRP MUST be:
+- typed and versioned;
+- immutable within each planning stage (a later stage emits a new derived value);
+- deterministic for identical inputs, profile/algorithm versions and seed;
+- source-traceable down to notation event and constraint;
+- explicit about evidence, configured assumptions, inference and unresolved items;
+- independent of renderer-specific path encodings.
+
+### 4.2 Top-level plan
+
+Conceptual structure:
+
+```text
+CharacterRealizationPlan
+  plan_id
+  contract_version
+  source_refs
+  execution_profile_ref
+  character: CharacterPlan
+  components: ComponentPlan[]
+  strokes: StrokePlan[]
+  relation_graph: RelationGraph
+  uncertainty_set: UncertaintySet
+  provenance_graph: ProvenanceGraph
+  diagnostics: Diagnostic[]
+  planning_metadata
+```
+
+### 4.3 CharacterPlan
+
+Required conceptual fields:
+
+- `character_event_ref`: exact CRS/CWSR character event identity.
+- `character_identity`: character/text identity as supplied by source; not inferred from a font glyph.
+- `script_style_ref`: selected notation/style context.
+- `target_cell_ref`: layout target and its frame.
+- `character_frame_ref`: canonical character frame.
+- `composition_mode`: VERIFIED_COMPONENTS, WHOLE_CHARACTER, or UNRESOLVED.
+- `component_root_refs`: verified component roots, if available.
+- `global_stroke_sequence`: ordered source event references.
+- `inherited_context_refs`: scoped WORK/RHYTHM/PERFORMANCE values with source scope preserved.
+- `constraint_refs`: applicable character-level constraints.
+- `status` and `diagnostics`.
+
+The planner must not force component decomposition. WHOLE_CHARACTER is a legitimate mode when decomposition is unsupported or unverified, provided the available constraints support the requested operation.
+
+### 4.4 ComponentPlan
+
+Each component plan contains:
+
+- `component_event_ref` / stable component identity;
+- `evidence_status` and decomposition provenance;
+- `parent_component_ref` and child component references;
+- `local_frame_ref` and transform to parent;
+- `region_constraints` (not a copied glyph outline);
+- `component_relations` to siblings/character;
+- `member_stroke_refs`;
+- `component_local_order`;
+- `status` and diagnostics.
+
+Component membership and component regions must be evidence-labelled. A resolver may return no decomposition. The planner must then choose explicit whole-character mode or return unresolved according to caller policy.
+
+### 4.5 StrokePlan
+
+Each stroke plan contains:
+
+- `source_stroke_event_ref` and original event ID;
+- `semantic_stroke_type_ref` (Layer-2 taxonomy concept);
+- `global_sequence_index`;
+- optional `component_ref` and `component_local_index`;
+- optional `compound_group_ref` and segment index;
+- `frame_ref` and applicable geometry constraint references;
+- `start_anchor_ref`, `end_anchor_ref`, and junction/crossing refs;
+- `dependency_refs`;
+- `constructor_family_ref` (Layer-3 algorithm registry, not a notation concept);
+- scoped WORK/RHYTHM/PERFORMANCE context references;
+- `status`, uncertainty and diagnostics.
+
+A stroke constructor must receive the complete relevant CharacterPlan and ComponentPlan context, not only a flat source stroke node. The selected constructor family is implementation metadata and must not redefine the semantic stroke type.
+
+### 4.6 RelationGraph
+
+Represent relationships as typed directed or undirected edges with stable IDs, endpoints, scope, frame (when spatial), evidence/status, and provenance.
+
+Required edge families:
+- containment/component hierarchy;
+- relative placement and alignment;
+- global and component-local ordering;
+- joins/shared junctions/continuations;
+- crossings with optional over-under ordering;
+- separation/non-contact;
+- compound-stroke segment continuity;
+- dependencies for planning/construction.
+
+The graph must preserve relations that are not reducible to a simple stroke list. Cycles are allowed only where the relation semantics permit them; ordering/dependency cycles must be diagnosed.
+
+### 4.7 UncertaintySet and Diagnostic
+
+An uncertainty item records:
+- affected object/constraint;
+- uncertainty kind (missing evidence, competing interpretation, unsupported feature, solver ambiguity, conflicting constraints);
+- alternatives, if any;
+- confidence/evidence grade where meaningful;
+- what decision or evidence would resolve it;
+- whether it blocks full or partial rendering.
+
+A diagnostic records stable code, severity, stage, affected refs, concise explanation and remediation. Do not hide unresolved inputs in warning logs alone.
+
+### 4.8 ProvenanceGraph
+
+Every plan item must trace to one or more of:
+- source notation event/field;
+- CRS geometry constraint;
+- reviewed evidence record;
+- named profile parameter;
+- named/versioned algorithm output.
+
+Record source identifier/location, source version/checksum when available, retrieval date where relevant, license/attribution, transformation history and evidence limitations. Profile configuration is not authored evidence. Algorithm output is not review. Static image evidence cannot be promoted into measured brush dynamics.
+
+## 5. Epistemic status model
+
+Use one primary status per value/constraint:
+
+| Status | Meaning |
+|---|---|
+| `AUTHORED` | Explicitly supplied in the CRS score by an identified author/process |
+| `REVIEWED` | Explicitly reviewed/accepted, with reviewer and review record |
+| `PROFILE_CONFIGURED` | Supplied by a named, versioned realization profile |
+| `ALGORITHM_INFERRED` | Derived by a named/versioned algorithm from declared inputs |
+| `UNRESOLVED` | Required value/relation is not known or supported |
+
+Competing interpretations are represented by an `alternative_group_id` and multiple alternative records, each with its own primary status and provenance; ALTERNATIVE is not itself an epistemic status.
+
+Status changes must be auditable. A configured or inferred value must never be relabelled AUTHORED or REVIEWED simply because it looks plausible. Confidence values, if used, require a defined scale and calibration; otherwise use qualitative evidence grades and explicit rationale.
+
+### 5.1 Brush-performance evidence boundary
+
+A static image may support observations of visible shape, placement, width and relative form, subject to image quality and source reliability. It does not by itself establish physical pressure, speed, brush angle, contact/lift timing or ink deposition. Such values remain UNRESOLVED unless directly evidenced or explicitly supplied as PROFILE_CONFIGURED simulation assumptions. Reports must distinguish simulated behavior from historical fact.
+
+## 6. Planning pipeline contract
+
+The planner is a first-class stage between CRS validation and stroke construction.
+
+1. **Validate and bind:** verify hierarchy, IDs, source references, profile compatibility, event sequence, frame references, component membership and provenance.
+2. **Choose composition mode:** use verified exact-character component decomposition only when evidence supports it. Otherwise use explicit WHOLE_CHARACTER or return UNRESOLVED according to policy.
+3. **Build relation graph:** preserve topology, component structure, global order and local order.
+4. **Instantiate frames:** build character/component/stroke frames and validate transforms.
+5. **Solve constraints:** satisfy hard constraints, then optimize soft constraints under named solver/objective; report residuals and conflicts.
+6. **Plan dependencies:** determine construction dependencies without rewriting source sequence.
+7. **Emit StrokePlans:** bind semantic stroke identities to supported constructor families using script/style/profile context.
+8. **Validate composition:** bounds, proportions, component relationships, spacing, topology, continuity and negative-space constraints.
+9. **Return plan and diagnostics:** full or partial result only under explicit caller policy; all omitted/inferred/unresolved items remain visible.
+
+## 7. Stage interfaces
+
+These are conceptual responsibilities; names are not yet committed Python APIs.
+
+| Stage | Input | Output | Must not do |
+|---|---|---|---|
+| CRS validator/binder | CRS score, profile, source refs | Validated bound score + diagnostics | Fill unknown values silently |
+| Component resolver | Character identity, evidence sources, decomposition policy | Verified tree or explicit no-decomposition result | Guess a component tree |
+| Character planner | Bound character, frames, constraints, component result, scoped notation context | CRP | Flatten structure to a stroke loop |
+| Constraint/frame solver | Frames, relation graph, constraints, solver profile | Resolved transforms/constraint residuals + diagnostics | Relax hard constraints silently |
+| Stroke constructor registry | Semantic stroke type, script/style, profile | Constructor family/version or unsupported result | Treat implementation names as Layer-2 taxonomy |
+| Geometric constructor | StrokePlan + CharacterPlan/ComponentPlan + constraints | Renderer-neutral geometric path model | Read font medians as target geometry |
+| Gesture planner | Geometry + RHYTHM/PERFORMANCE + explicit profile | Time-indexed gesture plan with status/provenance | Claim unsupported historical physical facts |
+| Brush/material simulator | Gesture plan + named brush/paper/ink model | Simulated deposits/marks | Change notation semantics |
+| Renderer | Simulation result | SVG and raster output + traceability | Add semantic assumptions or font fallback |
+
+## 8. Determinism, failure and output rules
+
+- Missing relative geometry MUST NOT trigger a font-glyph fallback.
+- Unverified component decomposition MUST NOT enter component-aware mode silently.
+- Conflicting hard constraints MUST produce a non-success result.
+- Underdetermined constraints MUST be reported; any profile-based completion is PROFILE_CONFIGURED or ALGORITHM_INFERRED and traceable.
+- Unsupported stroke/compound forms MUST return explicit unsupported diagnostics.
+- Partial rendering is allowed only when requested by policy and must identify omitted/unresolved content.
+- Record profile, solver, constructor, gesture, physics and renderer names/versions; configuration; random seed (if any); numeric precision; dependency versions.
+- Keep source CRS immutable. Generated absolute coordinates and trajectories belong to a separate execution artifact/report.
+- SVG and PNG/JPEG outputs should link each rendered stroke to its source event and plan item.
+
+## 9. Phase 1 review checklist and acceptance criteria
+
+Phase 1 is ready for user review when the following can be decided without implementation assumptions:
+
+- [ ] Approve or amend the canonical character-frame convention.
+- [ ] Approve transform convention and the “character scale exactly once” rule.
+- [ ] Approve frame types and parent/child semantics.
+- [ ] Approve the initial geometry-constraint vocabulary and hard/soft/bounded/advisory semantics.
+- [ ] Approve topology and ordering as first-class relations.
+- [ ] Approve epistemic statuses and alternative-group model.
+- [ ] Approve CharacterPlan, ComponentPlan, StrokePlan, RelationGraph, UncertaintySet and ProvenanceGraph responsibilities.
+- [ ] Approve WHOLE_CHARACTER fallback as an explicit mode, not an invented decomposition.
+- [ ] Approve the no-font-geometry-fallback guarantee.
+- [ ] Approve deterministic execution and source-event traceability requirements.
+
+## 10. Deferred decisions
+
+The following are deliberately not fixed in Phase 1:
+- final JSON Schema field names, required/optional details and version number;
+- concrete Python class/module names and public APIs;
+- exact solver algorithm and optimization objective;
+- numeric tolerances for particular scripts/styles;
+- specific constructor algorithms for individual stroke families;
+- brush, ink and paper physical models;
+- a particular artist's geometry/performance profile;
+- whether and how execution artifacts are persisted.
+
+These require focused follow-up design and user approval. No sample constraint in this document should be copied as factual geometry for a particular character.
+
+## 11. Change-control statement
+
+This document is a design proposal for Phase 1 review only. It does not authorize implementation, schema migration, taxonomy changes, CWSR/CRS score edits, fixture changes, simulator/renderer changes or generated images. No source code or data artifacts are changed by this specification. Implementation phases require separate scope approval. Work remains on `research/three-layer-agi`; `master` remains untouched.
