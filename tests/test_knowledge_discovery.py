@@ -6,6 +6,7 @@ import unittest
 
 from layer1_intelligence.knowledge.knowledge_discovery import (
     assess_local_knowledge_coverage,
+    assess_source_reliability,
     attach_reviewed_claim,
     build_web_search_queries,
     classify_unresolved_gap,
@@ -96,6 +97,44 @@ class TestKnowledgeDiscovery(unittest.TestCase):
         result = collect_web_candidates(requests, provider)
         self.assertEqual(0, result["candidate_count"])
         self.assertEqual(1, len(result["errors"]))
+
+    def test_source_reliability_assessment_is_scoped_and_never_promotes_claims(self):
+        source = {"url": "https://example.org/standard", "title": "Example standard"}
+        assessment = assess_source_reliability(
+            source,
+            dimension_scores={
+                "institutional_authority": 5,
+                "claim_specificity": 4,
+                "method_transparency": 5,
+                "editorial_review": 4,
+                "independence_and_stability": 5,
+            },
+            rationale="Official standard with a direct entry and stable publication.",
+            reviewer="test reviewer",
+            purpose="Modern standardized stroke order",
+            assessed_at="2026-12-28T00:00:00Z",
+        )
+        self.assertEqual(4.6, assessment["overall_score"])
+        self.assertEqual("none", assessment["promotion_effect"])
+        self.assertIn("not the truth", assessment["limitation"])
+
+    def test_source_reliability_requires_all_dimensions_and_valid_scores(self):
+        with self.assertRaises(ValueError):
+            assess_source_reliability(
+                {"url": "https://example.org"},
+                dimension_scores={"institutional_authority": 5},
+                rationale="x", reviewer="y", purpose="z",
+            )
+        scores = {
+            "institutional_authority": 5, "claim_specificity": 5,
+            "method_transparency": 5, "editorial_review": 5,
+            "independence_and_stability": 6,
+        }
+        with self.assertRaises(ValueError):
+            assess_source_reliability(
+                {"url": "https://example.org"}, dimension_scores=scores,
+                rationale="x", reviewer="y", purpose="z",
+            )
 
     def test_verified_claim_requires_corroboration_and_rights_clearance(self):
         candidate = {"candidate_id": "web-1", "rights": {"status": "unknown"}}
