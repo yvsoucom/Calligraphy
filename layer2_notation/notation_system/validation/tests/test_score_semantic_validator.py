@@ -63,7 +63,7 @@ class TestScoreSemanticValidator(unittest.TestCase):
         score = candidate_score()
         stroke = score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"][0]
         del stroke["component_membership"]
-        errors = validate_score(score, allow_proposed=True)
+        errors = validate_score(score, allow_proposed=True, require_component_membership=True)
         self.assertTrue(any("explicit ASSIGNED or UNRESOLVED membership" in error for error in errors))
 
     def test_assigned_membership_requires_declared_component_and_local_order(self):
@@ -74,7 +74,7 @@ class TestScoreSemanticValidator(unittest.TestCase):
             "component_sequence_index": 1, "character_sequence_index": 1,
             "review_required": False,
         }
-        errors = validate_score(score, allow_proposed=True)
+        errors = validate_score(score, allow_proposed=True, require_component_membership=True)
         self.assertTrue(any("must reference a declared character component" in error for error in errors))
 
     def test_missing_stroke_plan_fails(self):
