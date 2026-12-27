@@ -6824,3 +6824,19 @@ Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-compone
   - CNS11643 Unicode query: https://www.cns11643.gov.tw/search.jsp?ID=12&SN=&lang=tw
   - CNS11643 IDS query and decomposition rules: https://www.cns11643.gov.tw/searchI.jsp?la=1
   - CNS11643 introduction and repertoire description: https://www.cns11643.gov.tw/pageView.jsp?ID=2&la=1
+
+
+## 2026-12-28 — CNS11643 provider and recursive composer integration
+
+- User approved implementing CNS11643 as the primary per-character external decomposition reference and asked to save this discussion.
+- Added `layer1_intelligence/notation_authoring/cns11643_provider.py`: exact-Unicode lookup against the official CNS11643 Unicode query/detail pages; exact code-point verification; CNS code, raw IDS, detail URL, retrieval timestamp and HTML SHA-256 capture; local JSON cache; recursive IDS parsing and child lookups; unresolved leaves; and cycle/depth/record-count guards.
+- The provider supports the 14 CNS-documented IDC operators and preserves operator/operand order. Unsupported modifier-bearing expressions (`↔`, `〾`), malformed expressions and non-ideograph tokens are not guessed into a normalized tree.
+- The general composer now consults CNS11643 for character occurrences when `use_cns11643` is enabled (default). It uses the local cache by default; `--cns11643-online` enables live official-site retrieval. Exact authored trees and reviewed local exact-scope trees take precedence; CNS-derived trees fill only missing occurrences.
+- CNS trees remain `candidate`, not `verified_exact_glyph`, because the standard database record does not establish the precise calligraphy-script/exemplar form. Raw source IDS records are retained separately from the recursively expanded tree in the score schema.
+- Added `tests/test_cns11643_provider.py` for parsing, exact Unicode checking, cache persistence, recursive expansion, unresolved leaves, nested positions and precedence over existing trees.
+- Added detailed implementation report: `layer1_intelligence/docs/research_decisions/2026-12-28-cns11643-provider-composer-integration.md`.
+- Official sources: CNS11643 Unicode query https://www.cns11643.gov.tw/search.jsp?ID=12&SN=&lang=tw ; IDS query/rules https://www.cns11643.gov.tw/searchI.jsp?la=1 ; component decomposition principles https://www.cns11643.gov.tw/pageView.jsp?ID=104&SN=&lang=tw .
+- Live external retrieval could not be exercised in this environment because outbound DNS resolution is unavailable. Deterministic mocked-page tests were added; live network verification is explicitly outstanding until connected CI/host testing.
+- No authoritative Li Bai v1.2.1 source score or candidate, Layer 3, geometry, stroke ownership, stroke partition, or CRS acceptance gate was changed. No font/TTF files were downloaded.
+- Implementation and test status are pending GitHub Actions verification for the resulting branch commits.
+- Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-cns11643-provider-composer-integration.md`.
