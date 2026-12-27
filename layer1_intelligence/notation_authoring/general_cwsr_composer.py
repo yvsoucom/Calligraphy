@@ -1145,6 +1145,7 @@ def compose_score(
             if key in request.composition:
                 pages[0].setdefault("information", {})[key] = request.composition[key]
     score = {
+        "$comment": "Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the LICENSE file in the project root for details.",
         "schema_id": SCHEMA_ID,
         "schema_version": SCHEMA_VERSION,
         "score_id": request.score_id or f"cwsr-{work_slug}-{request.script_profile}-{_slug(request.scenario) if request.scenario else 'general'}-v1-2-1",
@@ -1295,6 +1296,11 @@ def compose_score(
         for line in page.get("lines", [])
         for character in line.get("characters", [])
         if character.get("stroke_plan")
+    )
+    coverage["$comment"] = (
+        "Copyright (c) 2025-2026 Lican Huang. "
+        "SPDX-License-Identifier: MIT. "
+        "See the LICENSE file in the project root for details."
     )
     coverage.update({
         "request_normalization": {
