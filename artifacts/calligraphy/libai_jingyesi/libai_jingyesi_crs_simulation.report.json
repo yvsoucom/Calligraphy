@@ -1,5 +1,5 @@
 {
-  "execution_run_id": "crs-run-1350b541a093ab0b2b58",
+  "execution_run_id": "crs-run-4c684cfabc0e6243f570",
   "status": "partial",
   "source_score": {
     "score_id": "cwsr-libai-jingyesi-kaishu-v1-2-1",
@@ -10,7 +10,7 @@
   "crs_instance": {
     "instance_id": "crs-cwsr-libai-jingyesi-kaishu-v1-2-1-ad085185b287",
     "schema_version": "0.3.0",
-    "sha256": "6d7d20a8566fdb2cc2d3c84246c56283fafd06cc7593b7d8fe7738d4ff05d067"
+    "sha256": "2560bea0630c3900f287591462f8fa7c0e6ca41e95b3155fd135508730991efd"
   },
   "simulation_profile": {
     "simulator": "HierarchicalCRSSimulator",

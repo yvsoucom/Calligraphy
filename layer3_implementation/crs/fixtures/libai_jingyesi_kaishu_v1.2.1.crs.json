@@ -4,7 +4,7 @@
   "instance_id": "crs-cwsr-libai-jingyesi-kaishu-v1-2-1-ad085185b287",
   "instance_version": "0.1.0",
   "profile_id": "crs.profile.calligraphy",
-  "profile_version": "0.2.0",
+  "profile_version": "0.3.0",
   "source_score": {
     "score_id": "cwsr-libai-jingyesi-kaishu-v1-2-1",
     "score_version": "1.2.1-draft",
@@ -26,8 +26,8 @@
   },
   "compiler": {
     "name": "cwsr-v1.2.1-to-crs",
-    "version": "0.2.0",
-    "mapping_ruleset": "cwsr-v1.2.1-hierarchical-realization-mapping-v2"
+    "version": "0.3.0",
+    "mapping_ruleset": "cwsr-v1.2.1-hierarchical-spatial-realization-mapping-v3"
   },
   "source_hierarchy": {
     "node_id": "src-work-authored-work",
@@ -8636,7 +8636,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -8697,7 +8697,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -8758,7 +8758,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -8819,7 +8819,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -8880,7 +8880,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -8941,7 +8941,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9002,7 +9002,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9063,7 +9063,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9124,7 +9124,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9185,7 +9185,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9246,7 +9246,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9307,7 +9307,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9368,7 +9368,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9429,7 +9429,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9490,7 +9490,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9551,7 +9551,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9612,7 +9612,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9673,7 +9673,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9734,7 +9734,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9795,7 +9795,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9856,7 +9856,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9917,7 +9917,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -9978,7 +9978,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10039,7 +10039,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10100,7 +10100,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10161,7 +10161,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10222,7 +10222,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10283,7 +10283,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10344,7 +10344,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10405,7 +10405,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10466,7 +10466,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10527,7 +10527,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10588,7 +10588,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10649,7 +10649,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10710,7 +10710,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10784,7 +10784,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10886,7 +10886,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -10960,7 +10960,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -11030,7 +11030,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -11100,7 +11100,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -11190,7 +11190,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -11256,7 +11256,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -11354,7 +11354,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -11420,7 +11420,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -11510,7 +11510,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -11584,7 +11584,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -11658,7 +11658,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -11740,7 +11740,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -11822,7 +11822,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -11883,7 +11883,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -11944,7 +11944,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12005,7 +12005,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12066,7 +12066,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12127,7 +12127,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12188,7 +12188,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12249,7 +12249,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12310,7 +12310,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12371,7 +12371,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12432,7 +12432,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12493,7 +12493,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12554,7 +12554,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12615,7 +12615,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12676,7 +12676,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12737,7 +12737,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12798,7 +12798,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12859,7 +12859,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12920,7 +12920,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -12994,7 +12994,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -13068,7 +13068,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -13158,7 +13158,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -13232,7 +13232,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -13298,7 +13298,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -13364,7 +13364,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -13430,7 +13430,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -13496,7 +13496,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -13566,7 +13566,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -13644,7 +13644,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -13722,7 +13722,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -13788,7 +13788,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -13866,7 +13866,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -13952,7 +13952,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14022,7 +14022,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14092,7 +14092,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14166,7 +14166,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14227,7 +14227,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14288,7 +14288,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14349,7 +14349,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14410,7 +14410,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14471,7 +14471,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14532,7 +14532,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14593,7 +14593,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14654,7 +14654,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14715,7 +14715,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14776,7 +14776,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14837,7 +14837,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14898,7 +14898,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -14959,7 +14959,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15020,7 +15020,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15086,7 +15086,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15160,7 +15160,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15250,7 +15250,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15328,7 +15328,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15422,7 +15422,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15496,7 +15496,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15566,7 +15566,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15636,7 +15636,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15710,7 +15710,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15780,7 +15780,7 @@
             "prov-knowledge-hanzi-writer-data-arphic"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15858,7 +15858,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15919,7 +15919,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -15980,7 +15980,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16041,7 +16041,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16102,7 +16102,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16163,7 +16163,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16224,7 +16224,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16285,7 +16285,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16346,7 +16346,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16407,7 +16407,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16468,7 +16468,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16529,7 +16529,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16590,7 +16590,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16651,7 +16651,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16712,7 +16712,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16773,7 +16773,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16834,7 +16834,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16895,7 +16895,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -16956,7 +16956,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17017,7 +17017,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17078,7 +17078,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17139,7 +17139,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17200,7 +17200,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17261,7 +17261,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17322,7 +17322,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17383,7 +17383,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17444,7 +17444,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17505,7 +17505,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17566,7 +17566,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17627,7 +17627,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17688,7 +17688,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17749,7 +17749,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17810,7 +17810,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17871,7 +17871,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17932,7 +17932,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -17993,7 +17993,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -18054,7 +18054,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -18115,7 +18115,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -18176,7 +18176,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -18237,7 +18237,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -18298,7 +18298,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -18359,7 +18359,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -18420,7 +18420,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -18481,7 +18481,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -18542,7 +18542,7 @@
             "prov-knowledge-moe-gf0023-2020"
           ],
           "derivation_rule": "cwsr-v1.2.1.stroke-realization-task.v1",
-          "derivation_version": "0.2.0",
+          "derivation_version": "0.3.0",
           "notes": "The task links the source stroke. The generic task category is compiler-generated and does not assert a brush action, trajectory, timing, or historical performance."
         },
         "unresolved_features": [
@@ -18642,6 +18642,19 @@
                   "source_pointer": "/work/pages/0/lines/0/characters/0",
                   "information_pointer": "/work/pages/0/lines/0/characters/0/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-1-char-1-stroke-1",
@@ -18654,7 +18667,7 @@
                           "line-1-char-1-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18671,7 +18684,7 @@
                           "line-1-char-1-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18688,7 +18701,7 @@
                           "line-1-char-1-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18705,7 +18718,7 @@
                           "line-1-char-1-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18722,7 +18735,7 @@
                           "line-1-char-1-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18739,7 +18752,7 @@
                           "line-1-char-1-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18756,7 +18769,7 @@
                           "line-1-char-1-stroke-7"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18772,6 +18785,19 @@
                   "source_pointer": "/work/pages/0/lines/0/characters/1",
                   "information_pointer": "/work/pages/0/lines/0/characters/1/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-1-char-2-stroke-1",
@@ -18784,7 +18810,7 @@
                           "line-1-char-2-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18801,7 +18827,7 @@
                           "line-1-char-2-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18818,7 +18844,7 @@
                           "line-1-char-2-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18835,7 +18861,7 @@
                           "line-1-char-2-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18852,7 +18878,7 @@
                           "line-1-char-2-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18869,7 +18895,7 @@
                           "line-1-char-2-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18886,7 +18912,7 @@
                           "line-1-char-2-stroke-7"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18903,7 +18929,7 @@
                           "line-1-char-2-stroke-8"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18920,7 +18946,7 @@
                           "line-1-char-2-stroke-9"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18936,6 +18962,19 @@
                   "source_pointer": "/work/pages/0/lines/0/characters/2",
                   "information_pointer": "/work/pages/0/lines/0/characters/2/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-1-char-3-stroke-1",
@@ -18948,7 +18987,7 @@
                           "line-1-char-3-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18965,7 +19004,7 @@
                           "line-1-char-3-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18982,7 +19021,7 @@
                           "line-1-char-3-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -18999,7 +19038,7 @@
                           "line-1-char-3-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19016,7 +19055,7 @@
                           "line-1-char-3-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19033,7 +19072,7 @@
                           "line-1-char-3-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19050,7 +19089,7 @@
                           "line-1-char-3-stroke-7"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19067,7 +19106,7 @@
                           "line-1-char-3-stroke-8"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19083,6 +19122,19 @@
                   "source_pointer": "/work/pages/0/lines/0/characters/3",
                   "information_pointer": "/work/pages/0/lines/0/characters/3/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-1-char-4-stroke-1",
@@ -19095,7 +19147,7 @@
                           "line-1-char-4-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19112,7 +19164,7 @@
                           "line-1-char-4-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19129,7 +19181,7 @@
                           "line-1-char-4-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19146,7 +19198,7 @@
                           "line-1-char-4-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19162,6 +19214,19 @@
                   "source_pointer": "/work/pages/0/lines/0/characters/4",
                   "information_pointer": "/work/pages/0/lines/0/characters/4/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-1-char-5-stroke-1",
@@ -19174,7 +19239,7 @@
                           "line-1-char-5-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19191,7 +19256,7 @@
                           "line-1-char-5-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19208,7 +19273,7 @@
                           "line-1-char-5-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19225,7 +19290,7 @@
                           "line-1-char-5-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19242,7 +19307,7 @@
                           "line-1-char-5-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19259,7 +19324,7 @@
                           "line-1-char-5-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19285,6 +19350,19 @@
                   "source_pointer": "/work/pages/0/lines/1/characters/0",
                   "information_pointer": "/work/pages/0/lines/1/characters/0/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-2-char-1-stroke-1",
@@ -19297,7 +19375,7 @@
                           "line-2-char-1-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19314,7 +19392,7 @@
                           "line-2-char-1-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19331,7 +19409,7 @@
                           "line-2-char-1-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19348,7 +19426,7 @@
                           "line-2-char-1-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19365,7 +19443,7 @@
                           "line-2-char-1-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19382,7 +19460,7 @@
                           "line-2-char-1-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19399,7 +19477,7 @@
                           "line-2-char-1-stroke-7"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19416,7 +19494,7 @@
                           "line-2-char-1-stroke-8"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19433,7 +19511,7 @@
                           "line-2-char-1-stroke-9"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19450,7 +19528,7 @@
                           "line-2-char-1-stroke-10"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19467,7 +19545,7 @@
                           "line-2-char-1-stroke-11"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19484,7 +19562,7 @@
                           "line-2-char-1-stroke-12"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19501,7 +19579,7 @@
                           "line-2-char-1-stroke-13"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19518,7 +19596,7 @@
                           "line-2-char-1-stroke-14"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19534,6 +19612,19 @@
                   "source_pointer": "/work/pages/0/lines/1/characters/1",
                   "information_pointer": "/work/pages/0/lines/1/characters/1/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-2-char-2-stroke-1",
@@ -19546,7 +19637,7 @@
                           "line-2-char-2-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19563,7 +19654,7 @@
                           "line-2-char-2-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19580,7 +19671,7 @@
                           "line-2-char-2-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19597,7 +19688,7 @@
                           "line-2-char-2-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19614,7 +19705,7 @@
                           "line-2-char-2-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19631,7 +19722,7 @@
                           "line-2-char-2-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19648,7 +19739,7 @@
                           "line-2-char-2-stroke-7"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19665,7 +19756,7 @@
                           "line-2-char-2-stroke-8"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19682,7 +19773,7 @@
                           "line-2-char-2-stroke-9"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19698,6 +19789,19 @@
                   "source_pointer": "/work/pages/0/lines/1/characters/2",
                   "information_pointer": "/work/pages/0/lines/1/characters/2/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-2-char-3-stroke-1",
@@ -19710,7 +19814,7 @@
                           "line-2-char-3-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19727,7 +19831,7 @@
                           "line-2-char-3-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19744,7 +19848,7 @@
                           "line-2-char-3-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19761,7 +19865,7 @@
                           "line-2-char-3-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19778,7 +19882,7 @@
                           "line-2-char-3-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19795,7 +19899,7 @@
                           "line-2-char-3-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19811,6 +19915,19 @@
                   "source_pointer": "/work/pages/0/lines/1/characters/3",
                   "information_pointer": "/work/pages/0/lines/1/characters/3/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-2-char-4-stroke-1",
@@ -19823,7 +19940,7 @@
                           "line-2-char-4-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19840,7 +19957,7 @@
                           "line-2-char-4-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19857,7 +19974,7 @@
                           "line-2-char-4-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19873,6 +19990,19 @@
                   "source_pointer": "/work/pages/0/lines/1/characters/4",
                   "information_pointer": "/work/pages/0/lines/1/characters/4/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-2-char-5-stroke-1",
@@ -19885,7 +20015,7 @@
                           "line-2-char-5-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19902,7 +20032,7 @@
                           "line-2-char-5-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19919,7 +20049,7 @@
                           "line-2-char-5-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19936,7 +20066,7 @@
                           "line-2-char-5-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19953,7 +20083,7 @@
                           "line-2-char-5-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19970,7 +20100,7 @@
                           "line-2-char-5-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -19987,7 +20117,7 @@
                           "line-2-char-5-stroke-7"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20004,7 +20134,7 @@
                           "line-2-char-5-stroke-8"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20021,7 +20151,7 @@
                           "line-2-char-5-stroke-9"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20038,7 +20168,7 @@
                           "line-2-char-5-stroke-10"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20055,7 +20185,7 @@
                           "line-2-char-5-stroke-11"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20072,7 +20202,7 @@
                           "line-2-char-5-stroke-12"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20089,7 +20219,7 @@
                           "line-2-char-5-stroke-13"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20106,7 +20236,7 @@
                           "line-2-char-5-stroke-14"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20123,7 +20253,7 @@
                           "line-2-char-5-stroke-15"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20140,7 +20270,7 @@
                           "line-2-char-5-stroke-16"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20157,7 +20287,7 @@
                           "line-2-char-5-stroke-17"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20183,6 +20313,19 @@
                   "source_pointer": "/work/pages/0/lines/2/characters/0",
                   "information_pointer": "/work/pages/0/lines/2/characters/0/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-3-char-1-stroke-1",
@@ -20195,7 +20338,7 @@
                           "line-3-char-1-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20212,7 +20355,7 @@
                           "line-3-char-1-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20229,7 +20372,7 @@
                           "line-3-char-1-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20246,7 +20389,7 @@
                           "line-3-char-1-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20263,7 +20406,7 @@
                           "line-3-char-1-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20280,7 +20423,7 @@
                           "line-3-char-1-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20297,7 +20440,7 @@
                           "line-3-char-1-stroke-7"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20314,7 +20457,7 @@
                           "line-3-char-1-stroke-8"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20331,7 +20474,7 @@
                           "line-3-char-1-stroke-9"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20347,6 +20490,19 @@
                   "source_pointer": "/work/pages/0/lines/2/characters/1",
                   "information_pointer": "/work/pages/0/lines/2/characters/1/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-3-char-2-stroke-1",
@@ -20359,7 +20515,7 @@
                           "line-3-char-2-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20376,7 +20532,7 @@
                           "line-3-char-2-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20393,7 +20549,7 @@
                           "line-3-char-2-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20410,7 +20566,7 @@
                           "line-3-char-2-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20427,7 +20583,7 @@
                           "line-3-char-2-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20443,6 +20599,19 @@
                   "source_pointer": "/work/pages/0/lines/2/characters/2",
                   "information_pointer": "/work/pages/0/lines/2/characters/2/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-3-char-3-stroke-1",
@@ -20455,7 +20624,7 @@
                           "line-3-char-3-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20472,7 +20641,7 @@
                           "line-3-char-3-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20489,7 +20658,7 @@
                           "line-3-char-3-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20506,7 +20675,7 @@
                           "line-3-char-3-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20523,7 +20692,7 @@
                           "line-3-char-3-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20540,7 +20709,7 @@
                           "line-3-char-3-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20557,7 +20726,7 @@
                           "line-3-char-3-stroke-7"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20574,7 +20743,7 @@
                           "line-3-char-3-stroke-8"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20591,7 +20760,7 @@
                           "line-3-char-3-stroke-9"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20608,7 +20777,7 @@
                           "line-3-char-3-stroke-10"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20625,7 +20794,7 @@
                           "line-3-char-3-stroke-11"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20641,6 +20810,19 @@
                   "source_pointer": "/work/pages/0/lines/2/characters/3",
                   "information_pointer": "/work/pages/0/lines/2/characters/3/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-3-char-4-stroke-1",
@@ -20653,7 +20835,7 @@
                           "line-3-char-4-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20670,7 +20852,7 @@
                           "line-3-char-4-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20687,7 +20869,7 @@
                           "line-3-char-4-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20704,7 +20886,7 @@
                           "line-3-char-4-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20721,7 +20903,7 @@
                           "line-3-char-4-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20738,7 +20920,7 @@
                           "line-3-char-4-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20755,7 +20937,7 @@
                           "line-3-char-4-stroke-7"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20772,7 +20954,7 @@
                           "line-3-char-4-stroke-8"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20788,6 +20970,19 @@
                   "source_pointer": "/work/pages/0/lines/2/characters/4",
                   "information_pointer": "/work/pages/0/lines/2/characters/4/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-3-char-5-stroke-1",
@@ -20800,7 +20995,7 @@
                           "line-3-char-5-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20817,7 +21012,7 @@
                           "line-3-char-5-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20834,7 +21029,7 @@
                           "line-3-char-5-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20851,7 +21046,7 @@
                           "line-3-char-5-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20877,6 +21072,19 @@
                   "source_pointer": "/work/pages/0/lines/3/characters/0",
                   "information_pointer": "/work/pages/0/lines/3/characters/0/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-4-char-1-stroke-1",
@@ -20889,7 +21097,7 @@
                           "line-4-char-1-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20906,7 +21114,7 @@
                           "line-4-char-1-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20923,7 +21131,7 @@
                           "line-4-char-1-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20940,7 +21148,7 @@
                           "line-4-char-1-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20957,7 +21165,7 @@
                           "line-4-char-1-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20974,7 +21182,7 @@
                           "line-4-char-1-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -20991,7 +21199,7 @@
                           "line-4-char-1-stroke-7"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21007,6 +21215,19 @@
                   "source_pointer": "/work/pages/0/lines/3/characters/1",
                   "information_pointer": "/work/pages/0/lines/3/characters/1/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-4-char-2-stroke-1",
@@ -21019,7 +21240,7 @@
                           "line-4-char-2-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21036,7 +21257,7 @@
                           "line-4-char-2-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21053,7 +21274,7 @@
                           "line-4-char-2-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21070,7 +21291,7 @@
                           "line-4-char-2-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21087,7 +21308,7 @@
                           "line-4-char-2-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21103,6 +21324,19 @@
                   "source_pointer": "/work/pages/0/lines/3/characters/2",
                   "information_pointer": "/work/pages/0/lines/3/characters/2/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-4-char-3-stroke-1",
@@ -21115,7 +21349,7 @@
                           "line-4-char-3-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21132,7 +21366,7 @@
                           "line-4-char-3-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21149,7 +21383,7 @@
                           "line-4-char-3-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21166,7 +21400,7 @@
                           "line-4-char-3-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21183,7 +21417,7 @@
                           "line-4-char-3-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21200,7 +21434,7 @@
                           "line-4-char-3-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21217,7 +21451,7 @@
                           "line-4-char-3-stroke-7"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21234,7 +21468,7 @@
                           "line-4-char-3-stroke-8"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21251,7 +21485,7 @@
                           "line-4-char-3-stroke-9"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21267,6 +21501,19 @@
                   "source_pointer": "/work/pages/0/lines/3/characters/3",
                   "information_pointer": "/work/pages/0/lines/3/characters/3/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-4-char-4-stroke-1",
@@ -21279,7 +21526,7 @@
                           "line-4-char-4-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21296,7 +21543,7 @@
                           "line-4-char-4-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21313,7 +21560,7 @@
                           "line-4-char-4-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21330,7 +21577,7 @@
                           "line-4-char-4-stroke-4"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21347,7 +21594,7 @@
                           "line-4-char-4-stroke-5"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21364,7 +21611,7 @@
                           "line-4-char-4-stroke-6"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21381,7 +21628,7 @@
                           "line-4-char-4-stroke-7"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21398,7 +21645,7 @@
                           "line-4-char-4-stroke-8"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21415,7 +21662,7 @@
                           "line-4-char-4-stroke-9"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21431,6 +21678,19 @@
                   "source_pointer": "/work/pages/0/lines/3/characters/4",
                   "information_pointer": "/work/pages/0/lines/3/characters/4/information"
                 },
+                "spatial_frame": {
+                  "coordinate_space": "character_local_normalized",
+                  "origin": "top_left",
+                  "x_axis": "right",
+                  "y_axis": "down",
+                  "normalized_extent": {
+                    "width": 1.0,
+                    "height": 1.0
+                  },
+                  "relative_scale": 1.0,
+                  "scale_origin": "composer_default",
+                  "scale_applied_to_local_points": true
+                },
                 "strokes": [
                   {
                     "source_node_ref": "src-line-4-char-5-stroke-1",
@@ -21443,7 +21703,7 @@
                           "line-4-char-5-stroke-1"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21460,7 +21720,7 @@
                           "line-4-char-5-stroke-2"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
@@ -21477,7 +21737,7 @@
                           "line-4-char-5-stroke-3"
                         ],
                         "derivation_rule": "cwsr-v1.2.1.generic-stroke-task-label.v1",
-                        "derivation_version": "0.2.0",
+                        "derivation_version": "0.3.0",
                         "notes": "Generic CRS task label only. It is not a detailed brush instruction or a claim that a computer must execute the stroke."
                       }
                     },
