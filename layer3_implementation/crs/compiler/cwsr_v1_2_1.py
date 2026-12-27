@@ -210,6 +210,307 @@ def _compile_relative_geometry(geometry: dict, relative_scale: float) -> dict:
     return result
 
 
+CRP_MAPPING_RULESET_ID = "cwsr-v1.2.1-to-crp-semantic-binding"
+CRP_MAPPING_RULESET_VERSION = "1.0.0"
+CRP_SEMANTIC_MAPPING_RULES = {
+    "WORK": "cwsr-v1.2.1.work-semantic-binding",
+    "RHYTHM": "cwsr-v1.2.1.rhythm-semantic-binding",
+    "PERFORMANCE": "cwsr-v1.2.1.performance-semantic-binding",
+}
+
+
+def compile_cwsr_score_to_crp_mapping(score: dict) -> dict:
+    """Create a deterministic, source-traceable Layer-2 semantic binding map.
+
+    This is a separate Phase-C mapping artifact; it does not change the legacy
+    v0.3.0 CRS compiler output. It preserves semantic concept identity and
+    source location but does not invent geometric relations or executable
+    constraints. Such materialization requires an explicit supported relation
+    mapping and is deliberately left unresolved here.
+    """
+    if not isinstance(score, dict):
+        raise CWSRCompilationError("score must be a JSON object")
+    if score.get("schema_id") != SUPPORTED_SCHEMA_ID:
+        raise CWSRCompilationError(f"schema_id must be {SUPPORTED_SCHEMA_ID!r}")
+    if score.get("schema_version") != SUPPORTED_SCHEMA_VERSION:
+        raise CWSRCompilationError(
+            f"schema_version must be {SUPPORTED_SCHEMA_VERSION!r}; "
+            "this mapping does not silently adapt other CWSR versions"
+        )
+    work = score.get("work")
+    if not isinstance(work, dict):
+        raise CWSRCompilationError("score.work must be an object")
+
+    score_id = _required_id(score, "score_id", "")
+    score_version = _required_id(score, "score_version", "")
+    work_id = _required_id(work, "work_id", "/work")
+    taxonomy_versions = score.get("taxonomy_versions")
+    if not isinstance(taxonomy_versions, dict):
+        raise CWSRCompilationError("/taxonomy_versions must be an object")
+    domain_versions = taxonomy_versions.get("domains")
+    if not isinstance(domain_versions, dict):
+        raise CWSRCompilationError("/taxonomy_versions/domains must be an object")
+
+    bindings: list[dict] = []
+    scope_records: list[dict] = []
+    seen_scope_ids: set[tuple[str, str]] = set()
+
+    def add_scope(scope_type: str, scope_id: str, pointer: str) -> None:
+        key = (scope_type, scope_id)
+        if key in seen_scope_ids:
+            raise CWSRCompilationError(
+                f"duplicate source scope identity {scope_type}:{scope_id}"
+            )
+        seen_scope_ids.add(key)
+        scope_records.append({
+            "scope_type": scope_type,
+            "scope_id": scope_id,
+            "source_pointer": pointer,
+            "source_order": len(scope_records),
+        })
+
+    def add_binding(
+        concept_id: str,
+        concept_pointer: str,
+        object_pointer: str,
+        scope_type: str,
+        scope_id: str,
+        source_event_id: str | None,
+        source_kind: str,
+    ) -> None:
+        refs = _taxonomy_concept_refs({"stroke_type_concept_id": concept_id})
+        if not refs:
+            raise CWSRCompilationError(
+                f"{concept_pointer} must contain a supported Layer-2 concept ID"
+            )
+        domain = refs[0]["domain"]
+        taxonomy_version = domain_versions.get(domain)
+        if not isinstance(taxonomy_version, str) or not taxonomy_version.strip():
+            raise CWSRCompilationError(
+                f"/taxonomy_versions/domains/{domain} must pin a non-empty version"
+            )
+        mapping_rule_id = CRP_SEMANTIC_MAPPING_RULES[domain]
+        stable_material = f"{concept_pointer}\\n{concept_id}\\n{mapping_rule_id}\\n{CRP_MAPPING_RULESET_VERSION}"
+        binding_id = "binding-" + hashlib.sha256(
+            stable_material.encode("utf-8")
+        ).hexdigest()[:20]
+        bindings.append({
+            "binding_id": binding_id,
+            "mapping_kind": "semantic_binding",
+            "taxonomy_domain": domain,
+            "concept_id": concept_id,
+            "taxonomy_version": taxonomy_version,
+            "taxonomy_manifest_version": taxonomy_versions.get(
+                "taxonomy_manifest_version"
+            ),
+            "mapping_rule_id": mapping_rule_id,
+            "mapping_rule_version": CRP_MAPPING_RULESET_VERSION,
+            "source_score_event_id": source_event_id,
+            "source_field_pointer": concept_pointer,
+            "source_object_pointer": object_pointer,
+            "source_scope_type": scope_type,
+            "source_scope_id": scope_id,
+            "source_record_kind": source_kind,
+            "source_order": len(bindings),
+        })
+
+    def scan_semantics(
+        value: Any,
+        pointer: str,
+        scope_type: str,
+        scope_id: str,
+        inherited_event_id: str | None = None,
+        inherited_kind: str = "scope_annotation",
+    ) -> None:
+        if isinstance(value, dict):
+            local_event_id = next((
+                value.get(key) for key in ("event_id", "annotation_id", "relation_id")
+                if isinstance(value.get(key), str) and value.get(key)
+            ), inherited_event_id)
+            local_kind = (
+                "performance_event" if value.get("event_id") else
+                "annotation" if value.get("annotation_id") else
+                "relation" if value.get("relation_id") else inherited_kind
+            )
+            concept_id = value.get("concept_id")
+            if concept_id is not None:
+                if not isinstance(concept_id, str) or not concept_id:
+                    raise CWSRCompilationError(
+                        f"{pointer}/concept_id must be a non-empty string"
+                    )
+                add_binding(
+                    concept_id,
+                    _pointer_join(pointer, "concept_id"),
+                    pointer,
+                    scope_type,
+                    scope_id,
+                    local_event_id,
+                    local_kind,
+                )
+            for key, child in value.items():
+                if key == "concept_id":
+                    continue
+                scan_semantics(
+                    child, _pointer_join(pointer, key), scope_type, scope_id,
+                    local_event_id, local_kind,
+                )
+        elif isinstance(value, list):
+            for index, child in enumerate(value):
+                scan_semantics(
+                    child, _pointer_join(pointer, index), scope_type, scope_id,
+                    inherited_event_id, inherited_kind,
+                )
+
+    def scan_scope_content(
+        node: dict,
+        pointer: str,
+        scope_type: str,
+        scope_id: str,
+        excluded_keys: set[str],
+    ) -> None:
+        for key, value in node.items():
+            if key in excluded_keys:
+                continue
+            if key == "stroke_type_concept_id":
+                if not isinstance(value, str) or not value:
+                    raise CWSRCompilationError(
+                        f"{_pointer_join(pointer, key)} must be a non-empty string"
+                    )
+                add_binding(
+                    value, _pointer_join(pointer, key), pointer,
+                    scope_type, scope_id,
+                    node.get("stroke_id") if scope_type == "STROKE" else None,
+                    "stroke_type",
+                )
+                continue
+            scan_semantics(
+                value, _pointer_join(pointer, key), scope_type, scope_id,
+                None, "scope_annotation",
+            )
+
+    def visit_stroke(stroke: dict, pointer: str, character_id: str) -> None:
+        stroke_id = _required_id(stroke, "stroke_id", pointer)
+        add_scope("STROKE", stroke_id, pointer)
+        scan_scope_content(stroke, pointer, "STROKE", stroke_id, set())
+
+    def visit_component(component: dict, pointer: str, character_id: str) -> None:
+        component_id = _required_id(component, "component_id", pointer)
+        add_scope("COMPONENT", component_id, pointer)
+        scan_scope_content(component, pointer, "COMPONENT", component_id, set())
+
+    def visit_character(character: dict, pointer: str) -> None:
+        character_id = _required_id(character, "character_id", pointer)
+        add_scope("CHARACTER", character_id, pointer)
+        excluded = {"components", "stroke_plan"}
+        scan_scope_content(character, pointer, "CHARACTER", character_id, excluded)
+        components = character.get("components", [])
+        if not isinstance(components, list):
+            raise CWSRCompilationError(f"{pointer}/components must be an array")
+        for index, component in enumerate(components):
+            if not isinstance(component, dict):
+                raise CWSRCompilationError(
+                    f"{pointer}/components/{index} must be an object"
+                )
+            visit_component(
+                component, _pointer_join(_pointer_join(pointer, "components"), index),
+                character_id,
+            )
+        stroke_plan = character.get("stroke_plan", {})
+        if not isinstance(stroke_plan, dict):
+            raise CWSRCompilationError(f"{pointer}/stroke_plan must be an object")
+        strokes = stroke_plan.get("strokes", [])
+        if not isinstance(strokes, list):
+            raise CWSRCompilationError(
+                f"{pointer}/stroke_plan/strokes must be an array"
+            )
+        for index, stroke in enumerate(strokes):
+            if not isinstance(stroke, dict):
+                raise CWSRCompilationError(
+                    f"{pointer}/stroke_plan/strokes/{index} must be an object"
+                )
+            visit_stroke(
+                stroke,
+                _pointer_join(
+                    _pointer_join(_pointer_join(pointer, "stroke_plan"), "strokes"),
+                    index,
+                ),
+                character_id,
+            )
+
+    def visit_line(line: dict, pointer: str) -> None:
+        line_id = _required_id(line, "line_id", pointer)
+        add_scope("LINE", line_id, pointer)
+        scan_scope_content(line, pointer, "LINE", line_id, {"characters"})
+        characters = line.get("characters", [])
+        if not isinstance(characters, list):
+            raise CWSRCompilationError(f"{pointer}/characters must be an array")
+        for index, character in enumerate(characters):
+            if not isinstance(character, dict):
+                raise CWSRCompilationError(
+                    f"{pointer}/characters/{index} must be an object"
+                )
+            visit_character(character, _pointer_join(_pointer_join(pointer, "characters"), index))
+
+    def visit_page(page: dict, pointer: str) -> None:
+        page_id = _required_id(page, "page_id", pointer)
+        add_scope("PAGE", page_id, pointer)
+        scan_scope_content(page, pointer, "PAGE", page_id, {"lines"})
+        lines = page.get("lines", [])
+        if not isinstance(lines, list):
+            raise CWSRCompilationError(f"{pointer}/lines must be an array")
+        for index, line in enumerate(lines):
+            if not isinstance(line, dict):
+                raise CWSRCompilationError(
+                    f"{pointer}/lines/{index} must be an object"
+                )
+            visit_line(line, _pointer_join(_pointer_join(pointer, "lines"), index))
+
+    add_scope("WORK", work_id, "/work")
+    scan_scope_content(work, "/work", "WORK", work_id, {"pages"})
+    # Score-level rhythm/performance declarations are scoped to the WORK event.
+    for key in ("rhythm", "performance"):
+        if key in score:
+            scan_semantics(
+                score[key], _pointer_join("", key), "WORK", work_id,
+                None, "score_level_annotation",
+            )
+    pages = work.get("pages", [])
+    if not isinstance(pages, list):
+        raise CWSRCompilationError("/work/pages must be an array")
+    for index, page in enumerate(pages):
+        if not isinstance(page, dict):
+            raise CWSRCompilationError(f"/work/pages/{index} must be an object")
+        visit_page(page, _pointer_join("/work/pages", index))
+
+    return {
+        "mapping_schema_id": "crs.cwsr_semantic_source_mapping",
+        "mapping_schema_version": "1.0.0",
+        "source_score": {
+            "score_id": score_id,
+            "score_version": score_version,
+            "schema_id": SUPPORTED_SCHEMA_ID,
+            "schema_version": SUPPORTED_SCHEMA_VERSION,
+            "sha256": _digest(score),
+            "taxonomy_versions": deepcopy(taxonomy_versions),
+        },
+        "compiler": {
+            "name": "cwsr-v1.2.1-to-crp-semantic-mapping",
+            "version": CRP_MAPPING_RULESET_VERSION,
+            "mapping_ruleset_id": CRP_MAPPING_RULESET_ID,
+            "mapping_ruleset_version": CRP_MAPPING_RULESET_VERSION,
+        },
+        "source_scopes": scope_records,
+        "semantic_bindings": bindings,
+        "executable_constraints": [],
+        "mapping_boundary": (
+            "Semantic concept identity is bound to its exact source field and "
+            "taxonomy revision. No spatial or temporal CRS relation is emitted "
+            "unless a separately specified, versioned relation mapping exists."
+        ),
+    }
+
+
+
 def compile_cwsr_score(
     score: dict,
     *,
