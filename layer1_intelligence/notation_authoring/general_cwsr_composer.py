@@ -6,7 +6,8 @@ stroke segmentation is available, Layer 2 retains stable identities and order
 without copying execution geometry or inventing stroke labels. Unsupported
 stroke classification and brush execution remain explicit. Exact-glyph IDS
 snapshots are compared across attributed sources; the highest-trust applicable
-description is selected as a candidate while conflicting records are retained.
+description is selected as a candidate while conflicting, atomic and unparsed
+source assertions are retained for review.
 """
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
