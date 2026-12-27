@@ -642,3 +642,97 @@ class StrokeComponentMembershipTests(unittest.TestCase):
         self.assertTrue(strokes[1]["component_membership"]["review_required"])
         self.assertEqual(coverage["strokes_with_component_assignment"], 1)
         self.assertEqual(coverage["strokes_with_unresolved_component_membership"], 1)
+
+
+class ReviewedCalligraphyEvidenceIntegrationTests(unittest.TestCase):
+    def _plan(self, count):
+        return {
+            "plan_status": "complete",
+            "authoring": {"author": "reviewed-evidence integration test", "origin": "human_authored"},
+            "strokes": [{
+                "stroke_id": f"template-{index}",
+                "stroke_index": index,
+                "stroke_type_concept_id": "cwsr.work.stroke.family.horizontal",
+                "rhythm": {},
+                "performance": {},
+            } for index in range(1, count + 1)],
+        }
+
+    def test_reviewed_exact_glyph_component_map_assigns_both_sequence_scopes(self):
+        request = AuthoringRequest(
+            text="明", script_profile="kaishu",
+            stroke_plans={"明": self._plan(8)},
+        )
+        score, report = compose_score(
+            request,
+            knowledge_root=ROOT / "layer1_intelligence" / "knowledge",
+            use_web_research=False,
+        )
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        self.assertEqual(
+            ["日", "月"], [component["glyph"] for component in character["components"]]
+        )
+        strokes = character["stroke_plan"]["strokes"]
+        self.assertEqual(8, report["component_membership"]["strokes_with_component_assignment"])
+        self.assertEqual(
+            [1, 2, 3, 4, 1, 2, 3, 4],
+            [stroke["component_membership"]["component_sequence_index"] for stroke in strokes],
+        )
+        self.assertEqual(list(range(1, 9)), [
+            stroke["component_membership"]["character_sequence_index"] for stroke in strokes
+        ])
+        self.assertTrue(all(
+            stroke["component_membership"]["status"] == "ASSIGNED"
+            and not stroke["component_membership"]["review_required"]
+            for stroke in strokes
+        ))
+        self.assertEqual(
+            ["明"], report["reviewed_component_evidence"]["applied_glyphs"]
+        )
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        self.assertEqual([], list(Draft202012Validator(schema).iter_errors(score)))
+
+    def test_candidate_component_partition_never_assigns_membership(self):
+        request = AuthoringRequest(
+            text="床", script_profile="kaishu",
+            stroke_plans={"床": self._plan(7)},
+        )
+        score, report = compose_score(
+            request,
+            knowledge_root=ROOT / "layer1_intelligence" / "knowledge",
+            use_web_research=False,
+        )
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        self.assertEqual(0, report["reviewed_component_evidence"]["applied_occurrences"])
+        self.assertTrue(all(
+            stroke["component_membership"]["status"] == "UNRESOLVED"
+            for stroke in character["stroke_plan"]["strokes"]
+        ))
+
+    def test_compound_constituents_require_exact_reviewed_evidence(self):
+        from layer1_intelligence.knowledge.reviewed_calligraphy_evidence import (
+            apply_reviewed_compound_stroke_evidence,
+        )
+        score = {"work": {"pages": [{"lines": [{"characters": [{
+            "glyph": "永", "stroke_plan": {"strokes": [{
+                "stroke_index": 1, "stroke_id": "s1",
+            }]}
+        }]}]}]}}
+        record = {
+            "glyph": "永", "script_profile": "kaishu", "stroke_index": 1,
+            "review_status": "mapped_reviewed",
+            "verification_status": "reviewed_exact_scope",
+            "reviewer": "reviewer", "source_refs": ["gf-test"],
+            "constituent_ids": ["segment-a", "segment-b"],
+        }
+        mismatch = apply_reviewed_compound_stroke_evidence(
+            score, [record], script_profile="xingshu"
+        )
+        self.assertEqual(0, mismatch["reviewed_compound_records_applied"])
+        match = apply_reviewed_compound_stroke_evidence(
+            score, [record], script_profile="kaishu"
+        )
+        self.assertEqual(1, match["reviewed_compound_records_applied"])
+        stroke = score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"][0]
+        self.assertEqual(["segment-a", "segment-b"], stroke["compound_stroke_structure"]["constituent_stroke_ids"])
+        self.assertFalse(stroke["compound_stroke_structure"]["review_required"])
