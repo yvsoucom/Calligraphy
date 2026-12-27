@@ -179,6 +179,7 @@ def apply_multi_source_decomposition(
                     continue
                 report["matched_occurrences"] += 1
                 source_candidates = []
+                source_assertions = []
                 retained_records = []
                 for source_item in entry.get("sources", []):
                     if not isinstance(source_item, dict):
@@ -197,30 +198,62 @@ def apply_multi_source_decomposition(
                             "content_sha256": source_item.get("snapshot_sha256"),
                             "source_profile": source_id or "unknown",
                         })
-                        if variant.get("usable_for_tree", True):
-                            parsed = parse_ids_expression(ids)
-                            if parsed:
-                                source_candidates.append({
-                                    "source_id": source_id, "rating": rating,
-                                    "ids": ids, "parsed": parsed,
-                                    "regions": variant.get("regions", []),
-                                    "lineage": metadata.get("lineage", ""),
-                                })
-                if not source_candidates:
-                    report["atomic_or_unexpanded"] += 1
-                    continue
-                source_candidates.sort(key=lambda item: (item["rating"], item["source_id"]), reverse=True)
-                winner = source_candidates[0]
+                        parsed = parse_ids_expression(ids) if variant.get("usable_for_tree", True) else None
+                        if parsed:
+                            source_candidates.append({
+                                "source_id": source_id, "rating": rating,
+                                "ids": ids, "parsed": parsed,
+                                "regions": variant.get("regions", []),
+                                "lineage": metadata.get("lineage", ""),
+                            })
+                            assertion_status = "parsed_decomposition"
+                        else:
+                            cleaned = _clean_ids(ids)
+                            assertion_status = (
+                                "atomic_or_unexpanded"
+                                if cleaned == glyph or not any(operator in cleaned for operator in IDC_ARITY)
+                                else "unparsed_source_expression"
+                            )
+                        source_assertions.append({
+                            "source_id": source_id, "rating": rating,
+                            "ids": ids, "evidence_status": assertion_status,
+                            "regions": variant.get("regions", []),
+                        })
+
                 normalized = {json.dumps(item["parsed"], ensure_ascii=False, sort_keys=True)
                               for item in source_candidates}
-                has_conflict = len(normalized) > 1
+                has_structural_conflict = len(normalized) > 1
+                has_atomic_conflict = (
+                    bool(source_candidates)
+                    and any(item["evidence_status"] in {"atomic_or_unexpanded", "unparsed_source_expression"}
+                            for item in source_assertions)
+                )
+                has_unparsed_vs_atomic_conflict = (
+                    not source_candidates
+                    and any(item["evidence_status"] == "atomic_or_unexpanded" for item in source_assertions)
+                    and any(item["evidence_status"] == "unparsed_source_expression" for item in source_assertions)
+                )
+                has_conflict = has_structural_conflict or has_atomic_conflict or has_unparsed_vs_atomic_conflict
+
+                if not source_candidates:
+                    report["atomic_or_unexpanded"] += 1
+                    if has_conflict:
+                        report["conflict_occurrences"].append({
+                            "character_id": character.get("character_id"), "glyph": glyph,
+                            "selected_source": None, "selected_rating": None,
+                            "alternatives": source_assertions,
+                            "resolution": "conflict_retained; no parseable highest-trust tree available; no tree emitted",
+                        })
+                    continue
+
+                source_candidates.sort(key=lambda item: (item["rating"], item["source_id"]), reverse=True)
+                winner = source_candidates[0]
                 if has_conflict:
                     report["conflict_occurrences"].append({
                         "character_id": character.get("character_id"), "glyph": glyph,
                         "selected_source": winner["source_id"], "selected_rating": winner["rating"],
-                        "alternatives": [{"source_id": item["source_id"], "rating": item["rating"],
-                                          "ids": item["ids"]} for item in source_candidates],
-                        "resolution": "highest_rated_applicable_source_selected; alternatives retained",
+                        "alternatives": source_assertions,
+                        "resolution": "highest_rated_applicable_parseable_source_selected; all source assertions retained",
                     })
                 occurrence_id = character.get("character_id", f"character-{ord(glyph):X}")
                 tree = _tree_node(winner["parsed"], occurrence_id)
@@ -242,9 +275,9 @@ def apply_multi_source_decomposition(
                     "script_profile": script_profile,
                     "source_profile": "multi-source IDS comparison; source trust used only for preferred representation",
                     "root": tree,
-                    "source_refs": sorted({f"knowledge.source.{item['source_id']}" for item in source_candidates}),
+                    "source_refs": sorted({f"knowledge.source.{item['source_id']}" for item in source_assertions}),
                     "source_records": retained_records,
-                    "provenance_refs": sorted({f"prov-decomposition-{item['source_id']}" for item in source_candidates}),
+                    "provenance_refs": sorted({f"prov-decomposition-{item['source_id']}" for item in source_assertions}),
                     "notes": tree["notes"],
                 }
                 report["trees_attached"] += 1
