@@ -12,6 +12,11 @@ on:
       - ".github/workflows/generate-libai-score.yml"
       - "layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt"
       - "layer1_intelligence/notation_authoring/general_cwsr_composer.py"
+      - "tools/generate_cwsr_score.py"
+      - "layer1_intelligence/knowledge/character_form_research.py"
+      - "layer1_intelligence/knowledge/knowledge_discovery.py"
+      - "layer1_intelligence/knowledge/sources/calligraphy/source_registry/sources.json"
+      - "layer1_intelligence/knowledge/sources/calligraphy/foundations/character_form_resolution_policy_v1.json"
       - "layer1_intelligence/notation_authoring/tests/test_character_form_classification.py"
       - "layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json"
       - "layer1_intelligence/knowledge/sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json"
@@ -39,6 +44,8 @@ jobs:
           PYTHONPATH=. python -m unittest layer1_intelligence.notation_authoring.tests.test_character_form_classification -v
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
       - name: Generate and validate authoritative score with the general composer
+        env:
+          BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
         run: |
           PYTHONPATH=. python tools/generate_cwsr_score.py \
             --request layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt \
