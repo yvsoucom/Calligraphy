@@ -1,3 +1,5 @@
+<!-- Copyright (c) 2025–2026 Lican Huang. SPDX-License-Identifier: MIT. See the repository-root LICENSE file. -->
+
 # East Asian Calligraphy Component-Parts Taxonomy
 **Status:** Architecture proposal; not a claim of completed script catalogues or implementation  
 **Project:** Calligraphy  
