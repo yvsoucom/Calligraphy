@@ -1094,7 +1094,7 @@ def _apply_component_stroke_sequence_inference(score: dict[str, Any], request: A
                     stroke["stroke_index"] = index
                     stroke["stroke_id"] = f"{character['character_id']}-stroke-{index}"
                     info = stroke.setdefault("information", {})
-                    info.setdefault("epistemic_status", "inferred")
+                    info.setdefault("epistemic_status", "sourced")
                     attrs = info.setdefault("attributes", {})
                     attrs["component_sequence_source"] = {
                         "component_glyph": item["component_glyph"],
