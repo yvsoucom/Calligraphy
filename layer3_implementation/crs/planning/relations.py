@@ -22,6 +22,7 @@ class OperandKind(str, Enum):
     DISTANCE = "DISTANCE"
     RATIO = "RATIO"
     AREA = "AREA"
+    PATH = "PATH"
     INTERVAL = "INTERVAL"
 
 
@@ -38,7 +39,6 @@ class RelationKind(str, Enum):
     SPACING = "spacing"
     PROPORTION = "proportion"
     NEGATIVE_SPACE = "negative_space"
-    ALIGNED = "aligned"
 
 
 @dataclass(frozen=True)
@@ -86,29 +86,48 @@ class Relation:
         if self.kind in {RelationKind.INSIDE, RelationKind.CONTAINS, RelationKind.OVERLAPS,
                          RelationKind.NEAR, RelationKind.ADJACENT, RelationKind.TOUCHES,
                          RelationKind.CROSSES, RelationKind.CROSSES_OVER, RelationKind.CROSSES_UNDER,
-                         RelationKind.SPACING, RelationKind.PROPORTION, RelationKind.ALIGNED}:
+                         RelationKind.SPACING, RelationKind.PROPORTION}:
             if len(self.operands) != 2:
                 raise ValueError(f"{self.kind.value} requires exactly two operands")
         elif self.kind == RelationKind.NEGATIVE_SPACE:
             if len(self.operands) not in {1, 2}:
                 raise ValueError("negative_space requires one region or a pair of bounding operands")
-        if self.kind in {RelationKind.INSIDE, RelationKind.CONTAINS, RelationKind.OVERLAPS,
-                         RelationKind.ADJACENT, RelationKind.TOUCHES}:
+        region_relations = {RelationKind.INSIDE, RelationKind.CONTAINS, RelationKind.OVERLAPS,
+                            RelationKind.ADJACENT, RelationKind.TOUCHES}
+        if self.kind in region_relations:
             if any(o.kind not in {OperandKind.REGION, OperandKind.FRAME} for o in self.operands):
                 raise ValueError(f"{self.kind.value} requires region/frame operands")
+        if self.kind in {RelationKind.CROSSES, RelationKind.CROSSES_OVER, RelationKind.CROSSES_UNDER}:
+            if any(o.kind != OperandKind.PATH for o in self.operands):
+                raise ValueError(f"{self.kind.value} requires path operands")
+        if self.kind in {RelationKind.NEAR, RelationKind.SPACING}:
+            if any(o.kind not in {OperandKind.FRAME, OperandKind.REGION, OperandKind.POINT} for o in self.operands):
+                raise ValueError(f"{self.kind.value} requires geometric operands")
+        if self.kind == RelationKind.PROPORTION:
+            if any(o.kind not in {OperandKind.FRAME, OperandKind.REGION} for o in self.operands):
+                raise ValueError("proportion requires comparable region/frame operands")
+        if self.kind == RelationKind.NEGATIVE_SPACE:
+            if any(o.kind != OperandKind.REGION for o in self.operands):
+                raise ValueError("negative_space requires region operands")
         if self.kind in {RelationKind.NEAR, RelationKind.SPACING}:
             if not self.units:
                 raise ValueError(f"{self.kind.value} requires explicit distance units")
             if self.value is None:
                 raise ValueError(f"{self.kind.value} requires an explicit distance value or interval")
+            if isinstance(self.value, (float, int)) and self.value < 0:
+                raise ValueError(f"{self.kind.value} distance cannot be negative")
+            if isinstance(self.value, Interval) and self.value.lower < 0:
+                raise ValueError(f"{self.kind.value} interval cannot include negative distances")
         if self.kind == RelationKind.PROPORTION:
             if not isinstance(self.value, (float, int)) or self.value <= 0:
                 raise ValueError("proportion requires a positive numeric ratio")
             if self.units not in {None, "ratio"}:
                 raise ValueError("proportion units must be omitted or 'ratio'")
         if self.kind == RelationKind.NEGATIVE_SPACE and self.value is not None:
-            if not isinstance(self.value, (float, int)) or self.value < 0:
-                raise ValueError("negative-space area must be non-negative")
+            if not isinstance(self.value, (float, int)) or self.value < 0 or not self.units:
+                raise ValueError("quantified negative-space area requires a non-negative value and explicit units")
+        if isinstance(self.value, Interval) and self.units and self.value.units not in {None, self.units}:
+            raise ValueError("relation and interval units must agree")
         if self.tolerance is not None and (not isfinite(self.tolerance) or self.tolerance < 0):
             raise ValueError("tolerance must be finite and non-negative")
         if isinstance(self.value, (float, int)) and not isfinite(float(self.value)):
@@ -118,7 +137,6 @@ class Relation:
 SYMMETRIC_RELATIONS = frozenset({
     RelationKind.OVERLAPS, RelationKind.NEAR, RelationKind.ADJACENT,
     RelationKind.TOUCHES, RelationKind.CROSSES, RelationKind.SPACING,
-    RelationKind.PROPORTION, RelationKind.ALIGNED,
 })
 INVERSE_RELATIONS = {
     RelationKind.INSIDE: RelationKind.CONTAINS,
