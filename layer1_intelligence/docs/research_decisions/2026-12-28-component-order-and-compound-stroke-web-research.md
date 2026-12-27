@@ -77,3 +77,17 @@ The standard is a graphic-form classification standard, not a record of an indiv
 - Li & Zhang, JMCLE 2(1), 2013, pp. 26–41, especially sections 2.1–2.3, section 4, and appendix: https://www.amcle.org/files/file/19-04-%E7%8E%B0%E4%BB%A3%E6%B1%89%E5%AD%97%E7%9A%84%E9%83%A8%E4%BB%B6%E7%AC%94%E9%A1%BA%E4%B8%8E%E9%83%A8%E4%BB%B6%E5%BA%8F/
 - Chen Zijiao, Dalian Education College Journal 27(1), 2011, abstract: https://dljy.cbpt.cnki.net/portal/journal/portal/client/paper/1048b934768499c04514e641ba9c2c80
 - Ministry of Education / State Language Commission, announcement on GF 0013—2009 and GF 0014—2009: https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/tnull_45766.html
+
+
+## 8. Additional exact-glyph finding: 霜
+
+A second targeted search found two stronger sources for the exact component tree of 霜:
+
+- **GF 3001—1997, 信息处理用 GB 13000.1 字符集汉字部件规范 — 5/5.** Official State Language Commission standard. Clause 3.8 explicitly gives 相 as a compound component in characters including 霜; clause 3.1 defines a stroke as the minimum continuous stroke unit. URL: https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112165337190.pdf
+- **Taiwan Ministry of Education, Dictionary of Chinese Character Variants, A04487 霜 — 5/5.** The exact entry describes the upper portion as 雨 and lower portion as 相, then describes 相 as left 木 and right 目. URL: https://dict.variants.moe.edu.tw/dictView.jsp?ID=49483&powerMode=2
+
+Together with GF 0014—2009's explicit 相 = 木 + 目 decomposition, the structural tree **霜 → 雨 + 相 → 雨 + (木 + 目)** is now supported for the standard-form graph 霜. The graph is shared between simplified and traditional Chinese forms; nevertheless, the Taiwan dictionary's form scope is recorded rather than silently generalized.
+
+**Important boundary:** the exact whole-character 霜 stroke sequence and a total, unique mapping of its global strokes to the nested components have not yet been verified against GF 0023—2020 in this review. Therefore this is a component-tree research finding only. No stroke memberships have been assigned, no reviewed component record has been promoted, and no Li Bai candidate was regenerated.
+
+GF 3001—1997 and GF 0014—2009 are distinct component standards (1997 GB13000.1 information-processing standard versus 2009 common-component standard). Their concepts may corroborate the tree, but the two standard inventories must not be merged as though they were one standard.
