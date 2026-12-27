@@ -59,9 +59,14 @@
       "path": "stroke_types/kaishu.json",
       "role": "script_specific_stroke_types",
       "concept_count": 32
+    },
+    {
+      "path": "spatial_geometry.json",
+      "role": "spatial_geometry_and_grids",
+      "concept_count": 8
     }
   ],
-  "concept_count": 158,
+  "concept_count": 166,
   "governance": {
     "concept_owns_optional_symbol": true,
     "standalone_symbol_registry": false,

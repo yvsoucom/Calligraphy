@@ -688,6 +688,9 @@
           "items": {
             "$ref": "#/$defs/component"
           }
+        },
+        "geometry": {
+          "$ref": "#/$defs/relativeGeometry"
         }
       }
     },
@@ -796,6 +799,9 @@
         },
         "component_stroke_ids": {
           "$ref": "#/$defs/stringArray"
+        },
+        "geometry": {
+          "$ref": "#/$defs/relativeGeometry"
         }
       }
     },
@@ -991,6 +997,9 @@
         },
         "notes": {
           "type": "string"
+        },
+        "grid": {
+          "$ref": "#/$defs/grid"
         }
       }
     },
@@ -1107,6 +1116,9 @@
         },
         "notes": {
           "type": "string"
+        },
+        "geometry": {
+          "$ref": "#/$defs/relativeGeometry"
         }
       }
     },
@@ -1280,6 +1292,259 @@
         },
         "provenance_refs": {
           "$ref": "#/$defs/stringArray"
+        }
+      }
+    },
+    "relativePoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "anchor": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system"
+      ],
+      "properties": {
+        "system": {
+          "enum": [
+            "jiugongge",
+            "mizige",
+            "tianzige",
+            "huizige",
+            "custom"
+          ]
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "guide_lines": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "axis",
+              "position"
+            ],
+            "properties": {
+              "axis": {
+                "enum": [
+                  "horizontal",
+                  "vertical",
+                  "diagonal"
+                ]
+              },
+              "position": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "label": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "origin": {
+          "enum": [
+            "explicit",
+            "sourced",
+            "inferred",
+            "composer_default"
+          ]
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "relativeGeometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coordinate_space": {
+          "enum": [
+            "character_normalized",
+            "component_normalized",
+            "grid_relative"
+          ]
+        },
+        "frame_ref": {
+          "type": "string"
+        },
+        "start": {
+          "$ref": "#/$defs/relativePoint"
+        },
+        "end": {
+          "$ref": "#/$defs/relativePoint"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/relativePoint"
+          },
+          "minItems": 1
+        },
+        "landmarks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "landmark_id",
+              "point"
+            ],
+            "properties": {
+              "landmark_id": {
+                "$ref": "#/$defs/id"
+              },
+              "point": {
+                "$ref": "#/$defs/relativePoint"
+              },
+              "description": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "relations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "relation",
+              "subject"
+            ],
+            "properties": {
+              "relation": {
+                "enum": [
+                  "above",
+                  "below",
+                  "left_of",
+                  "right_of",
+                  "nearer_to",
+                  "farther_from",
+                  "aligned_with",
+                  "offset_from",
+                  "touches",
+                  "separated_from",
+                  "inside",
+                  "outside"
+                ]
+              },
+              "subject": {
+                "type": "string"
+              },
+              "reference": {
+                "type": "string"
+              },
+              "axis": {
+                "enum": [
+                  "horizontal",
+                  "vertical",
+                  "diagonal",
+                  "radial"
+                ]
+              },
+              "direction": {
+                "enum": [
+                  "up",
+                  "down",
+                  "left",
+                  "right",
+                  "up_left",
+                  "up_right",
+                  "down_left",
+                  "down_right",
+                  "inward",
+                  "outward"
+                ]
+              },
+              "magnitude": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "unit": {
+                "type": "string"
+              },
+              "uncertainty": {
+                "type": "string"
+              },
+              "notes": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "visual_weight": {
+          "enum": [
+            "thin",
+            "medium",
+            "thick"
+          ]
+        },
+        "evidence": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "epistemic_status": {
+              "enum": [
+                "authored",
+                "observed",
+                "sourced",
+                "inferred",
+                "unknown"
+              ]
+            },
+            "source_refs": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "provenance_refs": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "notes": {
+              "type": "string"
+            }
+          }
+        },
+        "notes": {
+          "type": "string"
         }
       }
     }
