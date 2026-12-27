@@ -189,5 +189,68 @@ class LiBaiCRSFixtureParityTests(unittest.TestCase):
         self.assertEqual(result["realization_graph"]["dependency_edges"], [])
 
 
+
+class SpatialNotationCompilerTests(unittest.TestCase):
+    def test_relative_points_scale_once_and_jiugong_refines_to_nine_by_nine(self):
+        score = make_score()
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        character["size"] = {"mode": "uniform", "relative_scale": 0.5, "origin": "explicit"}
+        character["layout"] = {"grid": {"system": "jiugongge", "rows": 3, "columns": 3, "origin": "explicit"}}
+        character["stroke_plan"]["strokes"][0]["geometry"] = {
+            "coordinate_space": "character_normalized",
+            "start": {"x": 0.25, "y": 0.2},
+            "end": {"x": 0.75, "y": 0.8},
+        }
+        before = deepcopy(score)
+        result = compile_cwsr_score(score, grid_subdivisions_per_cell=3)
+        realized = result["realization_hierarchy"]["pages"][0]["lines"][0]["characters"][0]
+        self.assertEqual(realized["spatial_frame"]["grid"]["system"], "jiugongge")
+        self.assertEqual(realized["spatial_frame"]["computational_refinement"]["effective_rows"], 9)
+        self.assertEqual(realized["spatial_frame"]["computational_refinement"]["effective_columns"], 9)
+        geometry = realized["strokes"][0]["relative_geometry"]
+        self.assertEqual(geometry["scaled_local_points"][0]["x"], 0.125)
+        self.assertEqual(geometry["scaled_local_points"][0]["y"], 0.1)
+        self.assertTrue(geometry["scale_applied_once"])
+        self.assertEqual(score, before)
+        validate_crs_instance(result)
+
+    def test_missing_geometry_stays_unresolved(self):
+        result = compile_cwsr_score(make_score())
+        stroke = result["realization_hierarchy"]["pages"][0]["lines"][0]["characters"][0]["strokes"][0]
+        self.assertEqual(stroke["geometry_status"], "unresolved")
+        self.assertNotIn("relative_geometry", stroke)
+        validate_crs_instance(result)
+
+    def test_unreviewed_knowledge_is_not_promoted(self):
+        def resolver(**_kwargs):
+            return {"stroke_geometry": {"s1": {"start": {"x": 0.2, "y": 0.3}}},
+                    "evidence": {"status": "PROPOSED", "source_refs": ["unreviewed"]}}
+        result = compile_cwsr_score(make_score(), knowledge_resolver=resolver)
+        stroke = result["realization_hierarchy"]["pages"][0]["lines"][0]["characters"][0]["strokes"][0]
+        self.assertEqual(stroke["geometry_status"], "unresolved")
+
+    def test_reviewed_knowledge_can_fill_only_missing_geometry(self):
+        def resolver(**_kwargs):
+            return {"stroke_geometry": {"s1": {"start": {"x": 0.2, "y": 0.3}}},
+                    "evidence": {"status": "SOURCE_SUPPORTED", "source_refs": ["reviewed-exemplar"]}}
+        result = compile_cwsr_score(make_score(), knowledge_resolver=resolver)
+        stroke = result["realization_hierarchy"]["pages"][0]["lines"][0]["characters"][0]["strokes"][0]
+        self.assertEqual(stroke["geometry_status"], "candidate")
+        self.assertEqual(stroke["relative_geometry"]["normalized_geometry"]["evidence"]["source_refs"], ["reviewed-exemplar"])
+
+    def test_explicit_geometry_takes_priority_over_reviewed_knowledge(self):
+        score = make_score()
+        score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"][0]["geometry"] = {
+            "start": {"x": 0.7, "y": 0.6}
+        }
+        def resolver(**_kwargs):
+            return {"stroke_geometry": {"s1": {"start": {"x": 0.1, "y": 0.1}}},
+                    "evidence": {"status": "VALIDATED", "source_refs": ["other-exemplar"]}}
+        result = compile_cwsr_score(score, knowledge_resolver=resolver)
+        geometry = result["realization_hierarchy"]["pages"][0]["lines"][0]["characters"][0]["strokes"][0]["relative_geometry"]
+        self.assertEqual(geometry["normalized_geometry"]["start"], {"x": 0.7, "y": 0.6})
+
+
+
 if __name__ == "__main__":
     unittest.main()

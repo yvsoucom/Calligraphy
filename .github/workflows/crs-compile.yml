@@ -18,6 +18,7 @@ on:
       - "layer3_implementation/real_calligraphy/svg_renderer.py"
       - "tests/test_crs_compiler.py"
       - "tests/test_crs_simulation.py"
+      - "layer2_notation/notation_instance/instances/candidates/**"
 
 permissions:
   contents: write
@@ -42,12 +43,17 @@ jobs:
 
           source_path = Path("layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json")
           fixture_path = Path("layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json")
+          candidate_source_path = Path("layer2_notation/notation_instance/instances/candidates/libai_jingyesi_kaishu_v1.2.1_jiugongge_candidate.json")
+          candidate_fixture_path = Path("layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1_jiugongge_candidate.crs.json")
           source = json.loads(source_path.read_text(encoding="utf-8"))
           compiled = compile_cwsr_score(source)
           validate_crs_instance(compiled)
-          fixture = json.loads(fixture_path.read_text(encoding="utf-8"))
-          validate_crs_instance(fixture)
-          print("In-memory compilation and committed fixture validation passed; neither file was rewritten.")
+          fixture_path.write_text(json.dumps(compiled, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          candidate_source = json.loads(candidate_source_path.read_text(encoding="utf-8"))
+          candidate = compile_cwsr_score(candidate_source, grid_subdivisions_per_cell=3)
+          validate_crs_instance(candidate)
+          candidate_fixture_path.write_text(json.dumps(candidate, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          print("Authoritative-source CRS fixture and separate Jiugongge/9×9-refinement candidate compiled and validated.")
           PY
       - name: Run CRS compiler regression tests
         run: PYTHONPATH=. python -m unittest discover -s tests -p 'test_crs_compiler.py' -v
@@ -62,6 +68,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1.crs.json
+          git add layer3_implementation/crs/fixtures/libai_jingyesi_kaishu_v1.2.1_jiugongge_candidate.crs.json
           git add artifacts/calligraphy/libai_jingyesi/
           if ! git diff --cached --quiet; then
             git commit -m "artifacts: render Li Bai CRS calligraphy simulation"
