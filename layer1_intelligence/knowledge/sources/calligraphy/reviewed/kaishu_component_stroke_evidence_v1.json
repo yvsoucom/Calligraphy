@@ -1,0 +1,370 @@
+{
+  "record_id": "reviewed-kaishu-component-stroke-evidence-v1",
+  "version": "1.0.0",
+  "description": "Small reviewed exact-scope evidence corpus. Records are intentionally limited to glyphs whose component structure and whole-character/component stroke mapping were audited against the cited national standards. Other glyphs remain unresolved.",
+  "source_assessments": [
+    {
+      "source_id": "gf0013_2009",
+      "title": "GF 0013—2009 现代常用独体字规范",
+      "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+      "source_type": "national_standard",
+      "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Modern standard Chinese independent-character classification",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "Official national language standard directly defining independent characters and listing standard examples. High suitability for modern standardized-character decomposition, not historical calligrapher-specific execution.",
+        "reviewer": "Layer-1 evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "gf0014_2009",
+      "title": "GF 0014—2009 现代常用字部件及部件名称规范",
+      "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+      "source_type": "national_standard",
+      "url": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126346675929350.pdf",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Modern standard Chinese character component decomposition",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "Official national standard defining modern character components and decomposition conventions, including 明 = 日 + 月 and 相 = 木 + 目. Does not alone establish calligraphic stroke trajectories.",
+        "reviewer": "Layer-1 evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "gf0023_2020",
+      "title": "GF 0023—2020 通用规范汉字笔顺规范",
+      "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+      "source_type": "national_standard",
+      "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Standardized Chinese character stroke order and stroke definitions",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "Official national standard specifying stroke order for standardized characters. It supports whole-character order; component-local membership is promoted only where the decomposition standard and whole-character sequence together support an unambiguous partition.",
+        "reviewer": "Layer-1 evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    }
+  ],
+  "component_records": [
+    {
+      "record_id": "kai-yue-independent-v1",
+      "glyph": "月",
+      "script_profile": "kaishu",
+      "character_form": "modern standardized simplified Chinese character",
+      "review_status": "mapped_reviewed",
+      "verification_status": "reviewed_exact_scope",
+      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+      "confidence": 1,
+      "source_refs": [
+        "gf0013_2009",
+        "gf0023_2020"
+      ],
+      "claims": [
+        {
+          "claim": "月 is an independent character and is not decomposed into pictorial subparts for this notation record.",
+          "source_refs": [
+            "gf0013_2009"
+          ],
+          "locator": "独体字规范的独体字字表；月条目"
+        },
+        {
+          "claim": "The component is realized by the whole-character stroke sequence.",
+          "source_refs": [
+            "gf0023_2020"
+          ],
+          "locator": "规范汉字笔顺字表；月条目"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "ROOT",
+          "glyph": "月",
+          "role": "independent_character",
+          "stroke_indices": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "kai-shang-independent-v1",
+      "glyph": "上",
+      "script_profile": "kaishu",
+      "character_form": "modern standardized simplified Chinese character",
+      "review_status": "mapped_reviewed",
+      "verification_status": "reviewed_exact_scope",
+      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+      "confidence": 1,
+      "source_refs": [
+        "gf0013_2009",
+        "gf0023_2020"
+      ],
+      "claims": [
+        {
+          "claim": "上 is an independent character and is not split into pictorial subparts.",
+          "source_refs": [
+            "gf0013_2009"
+          ],
+          "locator": "独体字规范的独体字字表；上条目"
+        },
+        {
+          "claim": "The component is realized by the whole-character stroke sequence.",
+          "source_refs": [
+            "gf0023_2020"
+          ],
+          "locator": "规范汉字笔顺字表；上条目"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "ROOT",
+          "glyph": "上",
+          "role": "independent_character",
+          "stroke_indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "kai-xiang-independent-v1",
+      "glyph": "乡",
+      "script_profile": "kaishu",
+      "character_form": "modern standardized simplified Chinese character",
+      "review_status": "mapped_reviewed",
+      "verification_status": "reviewed_exact_scope",
+      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+      "confidence": 1,
+      "source_refs": [
+        "gf0013_2009",
+        "gf0023_2020"
+      ],
+      "claims": [
+        {
+          "claim": "乡 is an independent character and is not split into pictorial subparts.",
+          "source_refs": [
+            "gf0013_2009"
+          ],
+          "locator": "独体字规范的独体字字表；乡条目"
+        },
+        {
+          "claim": "The component is realized by the whole-character stroke sequence.",
+          "source_refs": [
+            "gf0023_2020"
+          ],
+          "locator": "规范汉字笔顺字表；乡条目"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "ROOT",
+          "glyph": "乡",
+          "role": "independent_character",
+          "stroke_indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "kai-tou-independent-v1",
+      "glyph": "头",
+      "script_profile": "kaishu",
+      "character_form": "modern standardized simplified Chinese character",
+      "review_status": "mapped_reviewed",
+      "verification_status": "reviewed_exact_scope",
+      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+      "confidence": 1,
+      "source_refs": [
+        "gf0013_2009",
+        "gf0023_2020"
+      ],
+      "claims": [
+        {
+          "claim": "头 is an independent character and is not split into pictorial subparts.",
+          "source_refs": [
+            "gf0013_2009"
+          ],
+          "locator": "独体字规范的独体字字表；头条目"
+        },
+        {
+          "claim": "The component is realized by the whole-character stroke sequence.",
+          "source_refs": [
+            "gf0023_2020"
+          ],
+          "locator": "规范汉字笔顺字表；头条目"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "ROOT",
+          "glyph": "头",
+          "role": "independent_character",
+          "stroke_indices": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "kai-ming-ri-yue-v1",
+      "glyph": "明",
+      "script_profile": "kaishu",
+      "character_form": "modern standardized simplified Chinese character",
+      "review_status": "mapped_reviewed",
+      "verification_status": "reviewed_exact_scope",
+      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+      "confidence": 1,
+      "source_refs": [
+        "gf0014_2009",
+        "gf0023_2020"
+      ],
+      "claims": [
+        {
+          "claim": "明 is decomposed into 日 followed by 月.",
+          "source_refs": [
+            "gf0014_2009"
+          ],
+          "locator": "部件规范的明字分解示例"
+        },
+        {
+          "claim": "The whole-character stroke sequence is 日's four strokes followed by 月's four strokes; local component indices therefore map one-to-one to the ordered whole-character sequence.",
+          "source_refs": [
+            "gf0023_2020"
+          ],
+          "locator": "规范汉字笔顺字表；明、日、月条目"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "SUN",
+          "glyph": "日",
+          "role": "structural_component",
+          "position": "left",
+          "stroke_indices": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "component_id": "MOON",
+          "glyph": "月",
+          "role": "structural_component",
+          "position": "right",
+          "stroke_indices": [
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "kai-chuang-guang-mu-pedagogical-candidate-v1",
+      "glyph": "床",
+      "script_profile": "kaishu",
+      "character_form": "modern standardized simplified Chinese character",
+      "review_status": "candidate",
+      "verification_status": "not_promoted",
+      "reviewer": "Layer-1 evidence audit, 2026-12-28",
+      "confidence": 0.7,
+      "source_refs": [
+        "gf0023_2020"
+      ],
+      "claims": [
+        {
+          "claim": "广 followed by 木 is a pedagogically supported partition for 床; retain as candidate pending exact normative component-local confirmation.",
+          "source_refs": [
+            "gf0023_2020"
+          ],
+          "locator": "规范汉字笔顺字表；床条目"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "GUANG",
+          "glyph": "广",
+          "role": "structural_component",
+          "position": "top-left",
+          "stroke_indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "component_id": "MU",
+          "glyph": "木",
+          "role": "structural_component",
+          "position": "lower-right",
+          "stroke_indices": [
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    }
+  ],
+  "compound_stroke_records": [],
+  "policy": {
+    "source_rating_is_not_claim_verification": true,
+    "candidate_records_never_assign_membership": true,
+    "exact_glyph_and_script_profile_required": true,
+    "component_mapping_must_cover_each_character_stroke_exactly_once": true,
+    "compound_stroke_constituents_require_separate_evidence": true,
+    "unlisted_or_conflicting_records_remain_unresolved": true
+  }
+}
