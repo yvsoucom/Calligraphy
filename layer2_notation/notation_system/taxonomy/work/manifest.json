@@ -33,12 +33,12 @@
     {
       "path": "components.json",
       "role": "components",
-      "concept_count": 11
+      "concept_count": 12
     },
     {
       "path": "character_structure.json",
       "role": "character_structure",
-      "concept_count": 28
+      "concept_count": 30
     },
     {
       "path": "line_composition.json",
@@ -63,10 +63,10 @@
     {
       "path": "spatial_geometry.json",
       "role": "spatial_geometry_and_grids",
-      "concept_count": 8
+      "concept_count": 11
     }
   ],
-  "concept_count": 166,
+  "concept_count": 172,
   "governance": {
     "concept_owns_optional_symbol": true,
     "standalone_symbol_registry": false,
@@ -91,7 +91,18 @@
       ],
       "rule": "Do not promote an editorial or inferred category to a historical or authoritative fact without supporting evidence and review. Typed layout and component fields record authored notation; Composer defaults are not historical evidence and candidate registries do not prove exact-glyph decomposition."
     },
-    "note": "This domain taxonomy is a draft target structure. PROPOSED concepts and embedded glyphs are not approved production semantics until reviewed."
+    "note": "This domain taxonomy is a draft target structure. PROPOSED concepts and embedded glyphs are not approved production semantics until reviewed.",
+    "component_structure_policy": {
+      "notation": "Unicode IDS operator vocabulary with recursive ordered component tree",
+      "scope": "Exact glyph form and declared script/source profile",
+      "geometry": "Optional metric bounding boxes require exemplar-bound measurement_context",
+      "separation_rules": [
+        "IDS operators encode qualitative topology, not quantitative geometry.",
+        "Component tree does not establish stroke ownership or stroke order.",
+        "Historical etymology, semantic/phonetic function, and external graphic decomposition remain separate.",
+        "A taxonomy concept does not prove that a particular glyph contains that component."
+      ]
+    }
   },
   "stroke_types": {
     "directory": "stroke_types/",
