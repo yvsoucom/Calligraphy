@@ -5623,3 +5623,41 @@ The existing deferred list remains appropriate: JSON Schema serialization/versio
 ### Change-control
 
 The specification's acceptance checklist remains unchecked; this review is a recommendation, not the user's acceptance of the criteria. The specification's review-status section records the findings. No code, schema, taxonomy, CWSR/CRS score, fixture, simulator, renderer or generated artifact was changed. No implementation phase is authorized. Work remains on `research/three-layer-agi`; `master` remains untouched.
+
+## 2026-12-27 — Phase 1 CRS contract review and remaining design decisions
+
+**Record type:** Technical review of Phase 1 acceptance criteria; documentation only; implementation not authorized
+**Branch:** research/three-layer-agi
+**Specification:** layer1_intelligence/docs/research_decisions/2026-12-27-crs-relative-geometry-contract-and-character-plan-ir.md
+
+### User direction
+
+The user approved reviewing the Phase 1 acceptance criteria and remaining design decisions, and asked that this discussion be saved. This authorization is limited to reviewing and documenting the design. It does not approve the checklist, freeze the contract, or authorize implementation.
+
+### Review outcome
+
+The current Phase 1 specification is internally coherent at the architectural level and suitable for focused user review, but it is not yet implementation-ready. The checklist remains unchecked. The review recommends retaining the Layer-2 semantic vocabulary / Layer-3 executable instantiation boundary, sparse score-instance policy, normalized character frame, explicit transform convention and single-scale rule, first-class topology/order, epistemic statuses, no-font-geometry-fallback guarantee, and explicit unresolved/partial-result behavior.
+
+### Remaining decisions recorded in the specification
+
+1. **Page/layout frames:** reconcile GRID parent contexts and page/layout constraint scopes with the current frame-type list; define page-to-character/grid transform semantics.
+2. **Taxonomy-to-constraint binding:** define how a CRS constraint preserves the exact Layer-2 concept ID, taxonomy version, scope and mapping rule.
+3. **Typed relation/value semantics:** define operand types, directionality, symmetry/inverses, units, interval semantics and required operands for spatial/topological relations.
+4. **Scope and inheritance:** define precedence and conflict behavior across work/page/line/character/component/stroke scopes; inheritance must be explicit and concept-specific, never inferred from omission.
+5. **Alternative lifecycle:** define alternative-group identity, candidate selection/rejection, dependencies, review and supersession with audit history.
+6. **Whole-character mode:** specify minimum evidence/constraints for construction and when the planner must return unresolved/unsupported rather than guess.
+7. **Provenance identity/completeness:** stabilize source event/taxonomy/evidence/algorithm/profile references and define multi-input provenance for derived values.
+
+The specification recommends resolving the first five before schema/API design, with items six and seven resolved in the same focused pass or explicitly retained as pre-implementation acceptance conditions. A subsequent implementation proposal must still be separately approved path-by-path.
+
+### Files changed and verification boundary
+
+- Updated the existing Phase 1 specification in place with a dated technical-review section and a more explicit distinction between contract-level blockers and implementation-specific deferred choices.
+- Appended this review record to the existing continuous dialogue log.
+- No new file was created. Existing MIT Markdown attribution headers were preserved.
+- No code, JSON, schema, taxonomy, CWSR/CRS score, fixture, simulator, renderer, test, or generated artifact was changed or run.
+- Work remains on research/three-layer-agi; master remains untouched.
+
+### Change-control
+
+This is documentation-only work authorized by the user's request. The review does not mark any acceptance criterion as user-approved and does not authorize Phase 2 or any other implementation.
