@@ -7087,3 +7087,10 @@ The user instructed completion of the two remaining tasks: integrate GF 0013—2
 ### Validation boundary
 The list's counts, uniqueness and grouped-index consistency were checked in the authoring script before writing. Python tests, complete composer execution, score regeneration, JSON Schema validation against a newly generated score, and semantic validation have not yet run. Do not claim these runtime checks passed until CI or a repository checkout runs them. Work remains scoped to `research/three-layer-agi`; `master` is untouched.
 
+### Integration refinement after CI compatibility review
+- The composer itself always emits both `character_form_type` and `character_form_evidence` for every character occurrence. The schema exposes these fields but does not make them required for every low-level/partial analysis carrier; this preserves existing tests and intermediate objects that are not complete authored score occurrences. Saved outputs from the general composer still carry both fields.
+- Verified GF 0013 positive members have all pictorial/IDS component structures removed, consistent with stroke-only decomposition.
+- For provisional classifications, unreviewed decomposition remains available only as explicitly marked candidate knowledge. It does not become a verified component tree and does not establish compound status.
+- Compound verification counts distinct reviewed component IDs rather than distinct component glyphs, so repeated components such as 木+木 can still establish a compound character when each occurrence is separately reviewed.
+- The initial full-suite run exposed the schema/partial-carrier and candidate-preservation compatibility issues. Focused classification tests now include repeated same-glyph components and expect candidate evidence to remain explicitly unverified. The complete suite is being rerun.
+
