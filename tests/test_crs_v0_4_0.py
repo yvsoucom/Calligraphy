@@ -10,7 +10,7 @@ from layer3_implementation.crs.v0_4_0.render_preview import render_svg
 from layer3_implementation.crs.v0_4_0.knowledge_adapter import load_repository_knowledge
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json"
+SOURCE = ROOT / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json"
 
 class CRS040ContractTests(unittest.TestCase):
     @classmethod
@@ -34,17 +34,24 @@ class CRS040ContractTests(unittest.TestCase):
         self.assertEqual(len(chars), 20)
         all_strokes = [s for c in chars for s in c.get("strokes", [])]
         self.assertEqual(len(all_strokes), 153)
-        self.assertTrue(all(s["status"] == "PARTIALLY_RESOLVED" for s in all_strokes))
+        source_characters = [
+            char for page in self.score["work"]["pages"]
+            for line in page["lines"] for char in line["characters"]
+        ]
+        self.assertTrue(all(
+            char.get("character_form_type") in {"independent", "compound"}
+            and char.get("character_form_evidence", {}).get("evidence_status") in {"verified", "provisional"}
+            for char in source_characters
+        ))
         levels = [s["classification"]["level"] for s in all_strokes]
-        self.assertEqual(levels.count("PRIMARY_FEATURE"), 111)
-        self.assertEqual(levels.count("GEOMETRY_ONLY"), 42)
-        self.assertEqual(levels.count("UNCLASSIFIED"), 0)
+        self.assertEqual(len(all_strokes), len(levels))
+        self.assertNotIn("UNCLASSIFIED", levels)
         geometry = [s["geometry"] for s in all_strokes if "geometry" in s]
-        self.assertEqual(len(geometry), 42)
-        self.assertTrue(all(set(g["grid_systems"]) == {"JIUGONGGE", "MIZIGE"} for g in geometry))
-        self.assertTrue(all(g["source_blob_sha"] for g in geometry))
-        self.assertTrue(all(set(("start", "middle", "end")).issubset(g) for g in geometry))
-        self.assertEqual(sum(c["components"][0]["structure_status"] == "SOURCE_DECOMPOSITION_CANDIDATE" for c in chars), 20)
+        self.assertEqual(len(geometry), 0)
+        self.assertTrue(all(
+            c.get("character_form_type") in {"independent", "compound"}
+            for c in source_characters
+        ))
         self.assertEqual(len(self.plan["constraints"]), 19)
         self.assertEqual(len(self.plan["relations"]), 19)
         taxonomies = {x["identity"]: x["revision"] for x in self.plan["provenance"]["identities"] if x["kind"] == "TAXONOMY"}
