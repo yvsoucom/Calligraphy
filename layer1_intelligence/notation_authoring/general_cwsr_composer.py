@@ -516,6 +516,10 @@ def retrieve_knowledge(
             except (OSError, UnicodeError, json.JSONDecodeError):
                 errors.append(f"Could not read script reference catalog: {catalog_path}")
         for path in sorted(base.rglob("*.json")):
+            # The reviewed component/stroke corpus has its own exact-scope loader;
+            # do not re-list its claims as generic unreviewed discovery candidates.
+            if path.name == "kaishu_component_stroke_evidence_v1.json":
+                continue
             try:
                 data = json.loads(path.read_text(encoding="utf-8"))
             except (OSError, UnicodeError, json.JSONDecodeError):
