@@ -51,6 +51,7 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
     geometry_strokes = 0
     compound_strokes = 0
     decomposition_fallbacks = 0
+    decomposition_candidates = 0
     source_provenance = score.get("provenance", [])
     evidence_ids = {p.get("provenance_id") for p in source_provenance if isinstance(p, dict) and isinstance(p.get("provenance_id"), str)}
     evidence_ids.add("prov:cwsr-source")
@@ -190,6 +191,7 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                 decomposition = knowledge.get("character_decompositions", {}).get(glyph)
                 component_records = []
                 if isinstance(decomposition, dict) and decomposition.get("components"):
+                    decomposition_candidates += 1
                     source_status = decomposition.get("structure_status", "SOURCE_DECOMPOSITION_CANDIDATE")
                     source_ref = decomposition.get("provenance_ref", "prov:cwsr-source")
                     source_id = decomposition.get("source_id")
@@ -331,7 +333,7 @@ def compile_cwsr_to_crp(score: dict, knowledge_bundle: dict | None = None) -> di
                 "source_refs": [score_id]
             }, {"diagnostic_id": "diag:character-decomposition-pending", "severity": "WARNING",
                 "code": "EXACT_GLYPH_DECOMPOSITION_PENDING",
-                "message": f"{decomposition_fallbacks} character occurrences do not yet have an evidence-backed component tree.",
+                "message": f"{decomposition_candidates} character occurrences have only sourced pictorial decomposition candidates pending exact-glyph/script review; {decomposition_fallbacks} have no component candidate.",
                 "source_refs": [score_id]},
                 {"diagnostic_id": "diag:score-instance-generation-blocked", "severity": "ERROR",
                 "code": "CRS_SCORE_INSTANCE_BLOCKED_UNRESOLVED_STROKES",
