@@ -6838,5 +6838,5 @@ Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-compone
 - Official sources: CNS11643 Unicode query https://www.cns11643.gov.tw/search.jsp?ID=12&SN=&lang=tw ; IDS query/rules https://www.cns11643.gov.tw/searchI.jsp?la=1 ; component decomposition principles https://www.cns11643.gov.tw/pageView.jsp?ID=104&SN=&lang=tw .
 - Live external retrieval could not be exercised in this environment because outbound DNS resolution is unavailable. Deterministic mocked-page tests were added; live network verification is explicitly outstanding until connected CI/host testing.
 - No authoritative Li Bai v1.2.1 source score or candidate, Layer 3, geometry, stroke ownership, stroke partition, or CRS acceptance gate was changed. No font/TTF files were downloaded.
-- Implementation and test status are pending GitHub Actions verification for the resulting branch commits.
+- GitHub Actions run 52162722413 passed on the implementation commit: the CWSR v1.2.1 schema/semantic conformance stage and the complete repository unittest suite both succeeded. https://github.com/yvsoucom/Calligraphy/actions/runs/52162722413
 - Detailed report: `layer1_intelligence/docs/research_decisions/2026-12-28-cns11643-provider-composer-integration.md`.
