@@ -6208,3 +6208,64 @@ The final artifact therefore contains SVG, CRP and report, **not PNG**. Structur
 This is a successful first CRS v0.4.0 **typographic/layout preview**, not a brush-stroke realization, not a reconstruction of historical handwriting, and not a claim that the 153 source stroke units have target trajectories. The generated CRP preserves source provenance, taxonomy pins and relative spacing constraints without reading source `median_points` or `geometry_path`.
 
 The next human-review iteration is to inspect the SVG in a CJK-capable browser/system and assess vertical column order, cell spacing, margins and title treatment. Any later stroke-realization iteration must first add evidence-backed constraints/geometry; it must not invent paths or brush mechanics. The authoritative Layer-2 original remains unchanged.
+
+
+## 2026-12-28 — CRS v0.4.0 compiler enrichment: component trees, stroke classes and relative landmarks
+
+**User direction:** Enrich the compiler first from Layer-1 knowledge and external sources; do not update the simulator until the compiler output is reviewed. Decompose characters into components and strokes, prefer compound stroke types, retain character structure and relative geometry, and use Jiugongge/Mizige or other useful guides. New files require the repository MIT copyright/SPDX header. Preserve the authoritative Layer-2 Li Bai score and `master`.
+
+### Decision record and research sources
+
+Created `layer1_intelligence/docs/research_decisions/2026-12-28-crs-v0.4.0-evidence-backed-character-stroke-enrichment.md`.
+
+Research established these distinctions:
+- GF 0023-2020 provides exact-glyph primary stroke-feature sequences for the relevant standardized simplified Kaishu forms, but its own records state that full compound subtype mapping is pending. Do not promote 横/竖/撇/点/折 into compound labels without additional evidence.
+- The existing Hanzi Writer Data 2.0.1 fallback records provide ordered, font-derived vector medians for 疑、霜、望. These are not calligrapher-specific brush trajectories. Preserve the Arphic Public License, exact upstream record URL and blob SHA.
+- The `amake/cjk-decomp` source repository offers six alternative licenses including MIT. A curated 17-glyph subset was added under the selected MIT option with attribution to Gavin Grover and source revision `c29b391fd6267e7a3541387e03a3dd60b1cd34d1`. The upstream README warns that the data needs further quality checking; every decomposition is therefore marked `SOURCE_DECOMPOSITION_CANDIDATE` and `review_required=true`, not verified fact.
+- Taiwan MOE 2025 stroke-order rules support structural ordering but do not themselves supply every compound stroke label or per-stroke point geometry.
+- CHISE IDS is useful for research but its upstream data is GPL-2.0-or-later; no CHISE data was copied into this MIT repository.
+
+### Files and implementation
+
+New files (all carry copyright/SPDX headers):
+- `layer1_intelligence/knowledge/sources/calligraphy/foundations/character_decomposition_cjk_decomp_mit_2026.json`
+- `layer3_implementation/crs/v0_4_0/knowledge_adapter.py`
+- `layer1_intelligence/docs/research_decisions/2026-12-28-crs-v0.4.0-evidence-backed-character-stroke-enrichment.md`
+
+Updated:
+- `layer3_implementation/crs/v0_4_0/compiler.py` (compiler revision 0.4.1)
+- `layer3_implementation/crs/v0_4_0/validation.py` unchanged in this iteration
+- `layer3_implementation/crs/schemas/crs-core-v0.4.0.schema.json`
+- `layer3_implementation/crs/v0_4_0/render_preview.py` report now distinguishes source landmarks from target brush trajectories
+- `tests/test_crs_v0_4_0.py`
+
+The adapter reads only committed repository knowledge; it does not download data at compile time. The compiler accepts an explicit knowledge bundle and by default loads the GF 0023-2020 sequence file, Hanzi Writer geometry fallback, and curated decomposition candidates. It compiles recursive component trees, source stroke order, primary-feature classification, and normalized start/middle/end landmarks with Jiugongge cells and Mizige axis/diagonal relationships where vector medians exist. Exact compound types can override the primary feature when a reviewed mapping is supplied.
+
+### Current Li Bai coverage
+
+The latest generated CRP contains:
+- 20 character occurrences and 153 stroke records.
+- 111 strokes with source-backed primary-feature labels.
+- 42 strokes with source-backed font-derived geometry landmarks; these are marked `GEOMETRY_ONLY`, not compound stroke names or brush execution.
+- 0 unclassified stroke records in this candidate; all are represented as partially resolved rather than silently dropped.
+- 20 character-occurrence component trees (17 distinct glyphs) from the selected MIT-licensed decomposition source; all are still review-required candidates.
+- 0 resolved target brush trajectories. The 42 font-derived landmarks do not count as calligraphy stroke trajectories.
+- No compound-stroke subtype mapping has yet been added for this Li Bai candidate. This remains the next compiler research task, not a completed feature.
+
+The current CRP/report correctly distinguishes stroke inventory coverage, primary feature classification, geometry-only landmarks, decomposition candidates, and target brush trajectory status. The simulator and typographic preview drawing logic were not changed.
+
+### Verification
+
+- Full repository test suite: GitHub Actions run `52139886209`, success — 231 tests, 2 skipped.
+- CRS v0.4.0 candidate compile/preview workflow: run `52139886175`, success; artifact contains CRP JSON, SVG preview and report.
+- Latest code commit at time of this entry: `7eb0747c97dd8ae298ad695ef34c5f9e782ad8be`.
+- Branch `research/three-layer-agi`; `master` remains `76a2e6903aeb2ac9edb8d440dc6e74e85aa55121`.
+- The authoritative Layer-2 Li Bai v1.2.1 score remains unchanged.
+
+### Next compiler-only loop
+
+1. Review the 17 decomposition candidates against exact simplified Kaishu glyphs; correct any questionable decomposition and retain alternatives/notes.
+2. Research exact compound stroke types for each stroke from authoritative per-character stroke-order references and script-specific taxonomy; retain the primary-feature source separately.
+3. Add evidence-backed start/middle/end relative landmarks for strokes where suitable source geometry exists. Keep the 111 primary-feature-only strokes distinct from the 42 geometry-only records.
+4. Add claim-level evidence, source locators, license and confidence; validate all 153 stroke occurrences and all component references.
+5. Only after the enriched CRP is reviewed and compiler completeness criteria pass, begin simulator changes. Do not infer pressure, speed, brush angle or historical brush execution from font outlines.
