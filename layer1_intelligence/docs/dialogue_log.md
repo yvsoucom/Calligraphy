@@ -5455,3 +5455,54 @@ At the user's direction, Phase 1 was developed into a standalone technical speci
 **Important unresolved/review items:** final JSON Schema, field-level serialization details, Python API names, solver/objective, numeric tolerances, stroke-family algorithms and brush/material models remain deferred. This is intentional: Phase 1 establishes the contract before implementation decisions.
 
 **Change-control:** This authorization covers the detailed design document and recording this discussion only. No implementation, schema, taxonomy, CWSR/CRS score, fixture, simulator, renderer or generated image was changed. The specification is awaiting user review; no Phase 2 implementation is authorized. `master` remains untouched.
+
+## 2026-12-27 — Layer-2 taxonomy capability, optional score fields, and Layer-3 completion
+
+**Record type:** Cross-layer data-ownership clarification and realization policy  
+**Branch:** `research/three-layer-agi`  
+**Baseline branch head:** `e9cab39f5acfb8c6bf08506414cd6562d10581ad`
+
+### User clarification
+
+The user clarified that most concepts needed for realization should be represented in Layer-2 taxonomies, while their corresponding fields in individual Layer-2 score instances should generally remain optional. The user also asked that character- or stroke-level attributes (including qualitative distinctions such as slight/light) be represented in the Layer-2 taxonomy but not be mandatory in every score, with Layer 3 resolving missing information when realization requires it. This discussion is to be saved.
+
+### Decision: taxonomy capability is not score-instance obligation
+
+1. **Layer-2 taxonomies define the available notation vocabulary and semantic meaning.** They should contain the reusable concepts and typed distinctions that an author may need to express for realization, including applicable character/stroke attributes, structural distinctions, qualitative proportions or emphasis, and relations that can legitimately be expressed as notation semantics.
+2. **A Layer-2 score instance is sparse by design.** A field or concept being available in the taxonomy does not make it mandatory in every score. The score records only what is authored, evidenced, reviewed, or intentionally specified for that work. Omission is valid and must not be interpreted as an explicit negative value.
+3. **Layer 3 completes the realization input, not the authored score.** When execution requires information omitted from the score, Layer 3 may resolve it from explicit score information, verified character/component structure, applicable named realization profiles, and documented deterministic algorithms. It must not silently write inferred values back into the Layer-2 score or relabel them as authored facts.
+4. **Layer-3 completion is conditional.** Not every optional field must be filled. Resolve only what the selected realization algorithm actually needs. If the value is not safely derivable, preserve it as unresolved, expose alternatives, request a profile/user decision, or produce an explicitly partial result according to execution policy.
+5. **Character and stroke scope are both supported.** Taxonomy concepts may be applicable at character scope, stroke scope, or both, as their semantics warrant. A score may specify an attribute at either scope and leave it absent at the other. Layer 3 may inherit or derive an effective value only through explicit scope/inheritance rules, preserving its origin and scope.
+
+### Boundary between Layer-2 semantics and Layer-3 geometry
+
+The Layer-2 taxonomy should own reusable notation semantics and their vocabulary. Layer 2 may express a qualitative intention or relationship when that is part of the notation language. It should not become a mandatory geometric blueprint.
+
+The CRS contract and Layer 3 own the executable geometric formalism: coordinate-frame instances and transforms, numeric anchors, relative placements/proportions, solved spatial constraints, path construction, trajectories, and realization-time topology/continuity solutions. Where a concept has a genuine notation-semantic meaning, Layer 2 may define that concept and its optional reference; Layer 3 defines how the reference is operationalized. Do not duplicate one semantic concept as two competing taxonomies.
+
+Examples:
+- A Layer-2 WORK or PERFORMANCE concept can define a qualitative stroke-weight/intensity distinction (for example slight/light, medium or heavy) where the meaning is supported by the notation model. A score may omit it. Layer 3 may select a named profile value or derive a rendering parameter if required, while marking it `PROFILE_CONFIGURED` or `ALGORITHM_INFERRED`, not `AUTHORED`.
+- A score may contain character/component/stroke identity and sequence without explicitly specifying every anchor, proportion, direction or join. Layer 3 can construct the required relative geometry from verified structural evidence and declared CRS constraints; missing facts must remain unresolved if no justified derivation exists.
+- A qualitative notation concept is not itself a measured physical quantity. Layer-2 pressure/weight intention must not be confused with calibrated brush force, brush diameter, stroke width, ink deposition or other Layer-3 simulation parameters.
+
+### Required provenance and resolution states
+
+Every value used to complete an omitted score field must retain its origin and derivation. Preserve the established distinctions:
+- `AUTHORED`: explicitly present in the score.
+- `REVIEWED`: accepted through a recorded review.
+- `PROFILE_CONFIGURED`: supplied by a named, versioned realization profile.
+- `ALGORITHM_INFERRED`: derived by a named/versioned algorithm from declared inputs.
+- `UNRESOLVED`: not justified or not available.
+
+Do not treat an absent optional score field as zero, false, neutral, or a universal default unless the relevant taxonomy/schema explicitly defines that interpretation. Do not infer historical brush performance or artist-specific intent from a static image alone.
+
+### Consequences for the Phase 1 CRS specification and later implementation
+
+- Keep Layer-2 taxonomy coverage broad enough to express reusable notation semantics, but keep score-instance requirements minimal and conditional.
+- Define applicability and scope for concepts (work/page/line/character/component/stroke) without requiring every scope in every score.
+- Keep CRS geometric constraints and numeric realization data in Layer 3; Layer-2 concepts may be referenced where they express genuine notation semantics.
+- Add a resolution policy to the planner: determine required inputs per selected algorithm/profile, resolve only justified omissions, track provenance/status, and report unresolved dependencies.
+- Make optionality explicit in schemas and validators. Validation should distinguish malformed supplied values from legitimately absent optional values.
+- Do not modify the authoritative Li Bai CWSR score merely to populate optional fields. Any experiment must use a separate candidate.
+- This is a design clarification only. It does not authorize taxonomy/schema/code/score/fixture/simulator changes. Such implementation requires a separately reviewed path list, risk assessment, validation plan and explicit approval. `master` remains untouched.
+
