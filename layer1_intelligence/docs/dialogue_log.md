@@ -7094,3 +7094,56 @@ The list's counts, uniqueness and grouped-index consistency were checked in the 
 - Compound verification counts distinct reviewed component IDs rather than distinct component glyphs, so repeated components such as 木+木 can still establish a compound character when each occurrence is separately reviewed.
 - The initial full-suite run exposed the schema/partial-carrier and candidate-preservation compatibility issues. Focused classification tests now include repeated same-glyph components and expect candidate evidence to remain explicitly unverified. The complete suite is being rerun.
 
+
+## 2026-12-28 — GF 0013 classification integration, full-list validation, and fixture archival
+
+### User direction
+The user requested completion of GF 0013—2009 integration into the general CWSR composer, transcription and validation of the complete official 256-character list, archival of older test fixtures, use of the plain-text request file as the sole input for the Li Bai regeneration workflow, and preservation of this discussion.
+
+### Existing implementation audited
+- `general_cwsr_composer.py` loads the Layer-1 GF 0013 knowledge record and applies character-form classification after reviewed component evidence is applied.
+- Every authored character occurrence receives `character_form_type` (`independent` or `compound`) and a separate `character_form_evidence` object.
+- Exact positive GF 0013 membership for `zh-Hans`/`zh-CN` is verified independent evidence. A compound requires reviewed exact-glyph component evidence. All other cases receive provisional independent classification with `review_required=true`; absence from the standard is not treated as compound evidence.
+- Unreviewed IDS/CNS candidates do not establish compound status. Positive GF 0013 independent members have their pictorial/component decomposition removed from the character structure, consistent with stroke-only decomposition.
+- The CLI generation workflow reads the UTF-8 `.txt` request and calls the same general `compose(text)` entry point. The JSON request loader remains only as a compatibility API; it is not used by the current Li Bai regeneration workflow.
+
+### Complete GF 0013—2009 list validation
+The machine-readable record `layer1_intelligence/knowledge/sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json` contains:
+- 256 declared entries and 256 single-code-point glyphs;
+- 256 unique glyphs, with no duplicate entries;
+- 22 pinyin-initial groups, with group counts summing to 256;
+- each group's actual length matching its declared count;
+- grouped-index total and unique count both equal to 256; and
+- exact set agreement between the flat list and grouped index.
+
+The transcription identifies GF 0013—2009 section 6 and Appendix A as its source. The official Ministry PDF remains controlling for glyph-level disputes because PDF text extraction has OCR inconsistencies; the record explicitly preserves this limitation.
+
+### Schema and tests
+- Updated the CWSR v1.2.1 character schema so `character_form_type` and `character_form_evidence` are required on each complete character object.
+- Added a regression assertion that the schema requires both fields and restricts the structural enum to exactly `independent` and `compound`.
+- The dedicated classification tests cover full-list integrity, malformed-list rejection, positive membership examples 月、上、头、乡, provisional fallback, reviewed compound evidence, repeated same-glyph components, and exact language-form scope.
+
+### Legacy fixture cleanup
+- Moved the obsolete Lishu symbolic-score fixture `practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json` from `tests/fixtures/notation_instances/` to `legacy/test_fixtures/notation_instances/`. Updated the renderer regression test to read it from the legacy archive; the test itself remains active as a compatibility test.
+- Moved the superseded structured JSON Li Bai request from `notation_authoring/requests/` to `notation_authoring/legacy/examples/requests/`.
+- Kept `notation_authoring/requests/libai_jingyesi_kaishu.txt` as the only active Li Bai request input. Updated its comments to match the workflow's authoritative output target after CI validation.
+- Updated the authoring and legacy READMEs to explain this boundary. Older poem-specific generators and fixtures are not active composer dependencies.
+
+### Files changed in this implementation pass
+- `layer1_intelligence/notation_authoring/README.md`
+- `layer1_intelligence/notation_authoring/legacy/README.md`
+- `layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt`
+- `layer1_intelligence/notation_authoring/legacy/examples/requests/libai_jingyesi_kaishu.json` (moved from active requests)
+- `layer1_intelligence/notation_authoring/tests/test_character_form_classification.py`
+- `layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.json` (removed from active requests)
+- `layer1_intelligence/knowledge/sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json` (full list audited; unchanged in this pass)
+- `layer1_intelligence/notation_authoring/general_cwsr_composer.py` (integration audited; unchanged in this pass)
+- `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json`
+- `tests/test_cwsr_score_renderer.py`
+- `tests/fixtures/notation_instances/practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json` (moved to legacy)
+- `legacy/test_fixtures/notation_instances/practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json`
+
+### Validation boundary
+- The complete list's counts, uniqueness, code-point width, pinyin-group counts, and grouped/flat set agreement were executed against the committed JSON data and passed.
+- Python unit tests, full repository CI, composer regeneration from the `.txt` request, and validation of the regenerated score have not yet been observed for this implementation pass. The workflow is expected to run from the branch updates; report its actual result before calling runtime integration validated.
+- All changes remain on `research/three-layer-agi`; `master` is untouched.
