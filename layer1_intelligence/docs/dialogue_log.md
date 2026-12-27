@@ -7159,3 +7159,35 @@ The transcription identifies GF 0013—2009 section 6 and Appendix A as its sour
 - Coverage report confirms 20 occurrences and the same 6/2/12 classification breakdown. The authoritative score remains geometry-free under its existing output policy.
 - The temporary schema-required experiment was reverted before the final successful full-suite run. The active schema exposes the binary class and evidence definitions but does not require them on partial/historical carrier objects; complete composer outputs are tested to include both for every character.
 - Final full-suite status: passed. No pending runtime validation remains for this implementation pass.
+## 2026-12-28 — Remove legacy score compatibility; enforce character classification as a required contract
+
+### User correction
+The user clarified that this is an active development stage and backward compatibility with older candidate/partial score formats is not required. The CWSR schema must require binary character classification and separate evidence for every character occurrence. Obsolete score candidates and dependent stale tests should be removed or updated rather than weakening the active contract.
+
+### Contract change
+- `layer2_notation/notation_system/schemas/cwsr-score-v1.2.1.schema.json`: `$defs.character.required` now includes both `character_form_type` and `character_form_evidence`. The structural enum remains exactly `independent` and `compound`.
+- `layer1_intelligence/notation_authoring/tests/test_character_form_classification.py`: schema regression now asserts both fields are required, not merely declared.
+- The composer continues to emit a binary class and independent evidence status for every authored character occurrence.
+
+### Obsolete score cleanup and active workflow migration
+- Deleted the superseded Jiugongge candidate score `layer2_notation/notation_instance/instances/candidates/libai_jingyesi_kaishu_v1.2.1_jiugongge_candidate.json`.
+- Deleted the superseded geometry-free candidate score `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json` and its associated `.coverage.json` report.
+- Retained the current authoritative `libai_jingyesi_kaishu_v1.2.1.json` and the Yan Zhenqing Layer-2 score; both already satisfy the required classification/evidence fields.
+- Migrated the CRS v0.4.0 Li Bai review workflow and its test to use the authoritative classified, geometry-free CWSR score rather than the deleted candidate. Layer-3 CRS-derived geometry remains generated in the CRP/render stage; it is not written back into Layer 2.
+
+### Active test data updated to the new contract
+- Updated `tests/test_hierarchical_knowledge_analysis.py` synthetic character occurrences with provisional binary classification and explicit synthetic evidence.
+- Updated `tests/test_cwsr_v1_2_1_pdf_renderer.py` minimal score fixture in the same way.
+- Updated `tests/test_crs_v0_4_0.py` to use the authoritative score and verify classification coverage and CRS-derived geometry.
+- Updated `.github/workflows/crs-v0.4.0-review.yml` to compile/render the authoritative classified score and renamed the workflow/artifact description accordingly.
+
+### Validation and CI
+- One intermediate full-suite run correctly exposed active test fixtures that lacked the newly required fields, plus the CRS preview test's stale reference to the deleted candidate. These were fixed by updating current test data and moving the CRS workflow to the authoritative score; the schema requirement was not relaxed.
+- Final full repository CI run `52172227866`: schema/semantic conformance passed; 258 tests passed, 2 skipped (`OK`).
+- Final CRS v0.4.0 review run `52172114368`: all 7 focused contract tests passed, authoritative score compiled and rendered, and preview/report artifacts uploaded successfully.
+- The final full-suite log reports 17 Layer-2 validation tests and 63 renderer tests passed, followed by all 258 tests passing.
+
+### Final status
+- Branch: `research/three-layer-agi`; `master` untouched.
+- No backward-compatibility allowance remains in the active CWSR character schema. Current active score/test data must carry both fields for every character.
+- Discussion saved here; obsolete candidate artifacts removed; active authoritative score retained.
