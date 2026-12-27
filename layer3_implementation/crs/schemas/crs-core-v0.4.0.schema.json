@@ -806,7 +806,8 @@
             "EXACT_GLYPH_IDS",
             "REVIEWED_CHARACTER_STUDY",
             "WHOLE_GLYPH_FALLBACK",
-            "RESEARCH_NEEDED"
+            "RESEARCH_NEEDED",
+            "SOURCE_DECOMPOSITION_CANDIDATE"
           ]
         },
         "position": {
@@ -821,6 +822,9 @@
         },
         "license": {
           "type": "string"
+        },
+        "review_required": {
+          "type": "boolean"
         }
       }
     },
