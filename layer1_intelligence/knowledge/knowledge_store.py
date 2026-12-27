@@ -350,7 +350,6 @@ def _main() -> None:
     ch=sub.add_parser("add-character"); ch.add_argument("glyph"); ch.add_argument("--script-profile"); ch.add_argument("--language"); ch.add_argument("--notes")
     so=sub.add_parser("add-source"); so.add_argument("--source-id",required=True); so.add_argument("--title",required=True); so.add_argument("--url",required=True); so.add_argument("--publisher"); so.add_argument("--license"); so.add_argument("--rights-status",default="unknown"); so.add_argument("--rights-notes")
     cl=sub.add_parser("add-claim"); cl.add_argument("--subject-type",required=True); cl.add_argument("--subject-id",required=True); cl.add_argument("--predicate",required=True); cl.add_argument("--text",required=True); cl.add_argument("--created-by")
-    db=open_knowledge_database(parser.parse_args().database) if False else None
     args=parser.parse_args()
     db=open_knowledge_database(args.database)
     try:
