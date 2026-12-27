@@ -343,7 +343,7 @@ class CWSRToCRPSemanticMappingTests(unittest.TestCase):
         self.assertEqual(result["source_score"]["taxonomy_versions"], score["taxonomy_versions"])
         self.assertEqual(result["compiler"]["mapping_ruleset_version"], "1.0.0")
         self.assertEqual(result["executable_constraints"], [])
-        self.assertEqual(len(result["semantic_bindings"]), 10)
+        self.assertEqual(len(result["semantic_bindings"]), 11)
 
         by_pointer = {
             item["source_field_pointer"]: item
@@ -391,7 +391,7 @@ class CWSRToCRPSemanticMappingTests(unittest.TestCase):
         })
         self.assertEqual(
             [item["source_order"] for item in result["semantic_bindings"]],
-            list(range(10)),
+            list(range(11)),
         )
 
     def test_mapping_is_deterministic_and_does_not_create_constraints(self):
