@@ -1,0 +1,336 @@
+{
+  "registry_version": "1.0.0",
+  "assessed_on": "2026-12-28",
+  "branch": "research/three-layer-agi",
+  "title": "Character decomposition and glyph-structure source registry",
+  "rating_scale": {
+    "range": "0-5",
+    "meaning": "Purpose-specific source trust, not a probability that every individual decomposition is correct.",
+    "dimensions": [
+      "provenance_and_documentation",
+      "editorial_or_institutional_standing",
+      "data_transparency_and_traceability",
+      "maintenance_and_correction_process",
+      "fitness_for_declared_use"
+    ],
+    "bands": {
+      "4.5-5.0": "A — strong source for its stated scope; still verify glyph-specific entries",
+      "3.5-4.4": "B — useful trusted research source; cross-check important entries",
+      "2.5-3.4": "C — supplementary or legacy source; do not rely on it alone"
+    },
+    "separate_axes": [
+      "source_trust",
+      "entry_level_agreement",
+      "calligraphic_applicability",
+      "license_and_reuse_clearance"
+    ]
+  },
+  "sources": [
+    {
+      "id": "chise_ids",
+      "name": "CHISE-IDS",
+      "url": "https://gitlab.chise.org/CHISE/ids",
+      "source_type": "primary_research_dataset",
+      "trust_rating": 4.7,
+      "band": "A",
+      "supports": [
+        "IDS structures for Han ideographs",
+        "abstract-character and glyph IDS files",
+        "functional and apparent structure distinctions",
+        "extended CJK coverage"
+      ],
+      "strengths": [
+        "Dedicated character-information research project",
+        "Explicit data format and scope documentation",
+        "Extensive coverage across CJK extensions"
+      ],
+      "limitations": [
+        "IDS is structural description, not calligraphic analysis",
+        "Functional and apparent structures can differ",
+        "Some component references use non-Unicode entities or abstract equivalences"
+      ],
+      "lineage": "Core CHISE IDS corpus; some data are derived from or expanded using CDP materials.",
+      "license": "GPL-2.0-or-later for the IDS package as documented by CHISE-derived distributions; confirm exact file terms before redistribution.",
+      "recommended_use": "High-priority structural reference; retain exact IDS and entity references."
+    },
+    {
+      "id": "kanji_database_project_ids",
+      "name": "Kanji Database Project — IDS Data",
+      "url": "https://kanji-database.sourceforge.net/ids/ids.html?lang=en",
+      "project_url": "https://kanji-database.sourceforge.net/",
+      "source_type": "research_database_and_curated_branch",
+      "trust_rating": 4.5,
+      "band": "A",
+      "supports": [
+        "IDS descriptions of CJK unified ideographs",
+        "character matching and duplicate/unifiable-character analysis",
+        "specialized Japanese and rare-character data"
+      ],
+      "strengths": [
+        "Research project begun with JSPS database-development support",
+        "Documents its relationship to CHISE",
+        "Used in character standardization and comparison work"
+      ],
+      "limitations": [
+        "IDS data are explicitly based on and branched from CHISE-IDS",
+        "Not independent confirmation of CHISE entries"
+      ],
+      "lineage": "Branch project of CHISE Kanji Structure Information Database.",
+      "license": "IDS data GPL; 解字IDS and other non-IDS data have separate MIT terms. Check file-level license.",
+      "recommended_use": "Useful second distribution and provenance/reference route, not an independent vote when data are inherited from CHISE."
+    },
+    {
+      "id": "cjkvi_ids",
+      "name": "cjkvi-ids",
+      "url": "https://github.com/cjkvi/cjkvi-ids",
+      "source_type": "maintained_community_and_standardization_dataset",
+      "trust_rating": 4.4,
+      "band": "B",
+      "supports": [
+        "IDS descriptions for CJK Unified Ideographs",
+        "component descriptions and non-Unicode component references",
+        "normalization and character identification workflows"
+      ],
+      "strengths": [
+        "Large, widely used corpus",
+        "README describes IDS conventions and ambiguity",
+        "Maintainer recommends it over archived cjk-decomp"
+      ],
+      "limitations": [
+        "README identifies ids.txt as CHISE-derived",
+        "PUA and source-specific glyph distinctions require careful handling",
+        "Repository activity and issue backlog should be considered"
+      ],
+      "lineage": "CHISE-derived IDS data, with additional project curation and extensions.",
+      "license": "ids.txt follows CHISE terms; other data are documented as GPL-2.0. Check file-specific terms.",
+      "recommended_use": "Strong practical IDS source; count inherited CHISE data as one lineage, not an independent corroboration."
+    },
+    {
+      "id": "babelstone_ids",
+      "name": "BabelStone IDS Database",
+      "url": "https://github.com/mandel59/babelstone-ids/",
+      "original_site": "https://www.babelstone.co.uk/CJK/IDS.TXT",
+      "source_type": "expert_curated_ids_database",
+      "trust_rating": 4.6,
+      "band": "A",
+      "supports": [
+        "IDS for encoded CJK Unified Ideographs",
+        "source-region distinctions and component descriptions",
+        "large-scale character structure lookup"
+      ],
+      "strengths": [
+        "Curated by Andrew West, an established specialist in East Asian scripts and Unicode",
+        "README reports 97,680 entries through Unicode 16.0",
+        "History and regional-source distinctions are preserved in the mirror"
+      ],
+      "limitations": [
+        "GitHub repository is an unofficial preservation mirror",
+        "Original curator died in 2025; mirror maintenance is not equivalent to original editorial review",
+        "Unencoded components and region-specific readings need careful interpretation"
+      ],
+      "lineage": "Built on earlier IDS work, including Kawabata/cjkvi data, IRG submissions, and Andrew West's own work; not wholly independent of those lineages.",
+      "license": "Mirror metadata does not establish a simple blanket license; verify original BabelStone terms and each data file before redistribution.",
+      "recommended_use": "High-value expert-curated cross-check; trace per-entry source region and avoid treating inherited entries as independent."
+    },
+    {
+      "id": "hfhchan_ids",
+      "name": "Henry Chan — Ideographic Description Sequences",
+      "url": "https://github.com/hfhchan/ids",
+      "source_type": "manually_curated_and_glyphwiki_export_ids",
+      "trust_rating": 4.1,
+      "band": "B",
+      "supports": [
+        "IDS descriptions following IRG PNP principles",
+        "manually created descriptions",
+        "compositions exported from GlyphWiki hkcs glyphs"
+      ],
+      "strengths": [
+        "README clearly states manual and GlyphWiki-export origins",
+        "Explicit decomposition policy, including productive-component treatment",
+        "MIT license; project history and releases are visible"
+      ],
+      "limitations": [
+        "Some records are exported from community glyph drawings rather than independently researched",
+        "IRG PNP component boundaries may differ from calligraphic or etymological analysis"
+      ],
+      "lineage": "Manual editorial work plus GlyphWiki hkcs namespace exports.",
+      "license": "MIT, as declared by repository.",
+      "recommended_use": "Useful distinct editorial stream; preserve whether a record was manually described or exported from GlyphWiki."
+    },
+    {
+      "id": "yi_bai_ids",
+      "name": "Yi Bai — Yet another IDS",
+      "url": "https://github.com/yi-bai/ids",
+      "source_type": "independent_variant_aware_ids_dataset",
+      "trust_rating": 4,
+      "band": "B",
+      "supports": [
+        "Primary and alternative IDS readings",
+        "three levels of variant normalization",
+        "distinguishing stroke-level and UCV-level differences"
+      ],
+      "strengths": [
+        "Explicitly provides alternative IDS strings",
+        "Documents three normalization levels and variant merging",
+        "Active public repository with MIT license"
+      ],
+      "limitations": [
+        "Individual editorial methodology and expert review are less fully documented than institutional/standardization sources",
+        "Normalization levels intentionally merge distinctions at different thresholds"
+      ],
+      "lineage": "Yi Bai's separately maintained IDS list; do not assume every entry is independent of all other traditions without entry-level comparison.",
+      "license": "MIT, as declared by repository.",
+      "recommended_use": "Valuable alternative-reading source, especially for glyph variants and decomposition ambiguity."
+    },
+    {
+      "id": "glyphwiki_kage",
+      "name": "GlyphWiki / KAGE glyph construction data",
+      "url": "https://glyphwiki.org/",
+      "engine_url": "https://github.com/kurgm/kage-engine",
+      "source_type": "community_glyph_construction_database",
+      "trust_rating": 4,
+      "band": "B",
+      "supports": [
+        "glyph-specific component references",
+        "component placement and transformation in glyph construction",
+        "stroke-level glyph construction records where present"
+      ],
+      "strengths": [
+        "Represents registered glyph constructions rather than only abstract IDS strings",
+        "Component references and transformations help inspect spatial relations",
+        "Versioned glyph records can preserve variant-specific forms"
+      ],
+      "limitations": [
+        "Community-contributed; quality and source attribution vary by glyph",
+        "Glyph construction is not automatically calligraphic component theory",
+        "Version, namespace, related-glyph and license details must be retained"
+      ],
+      "lineage": "GlyphWiki contributor-created glyph records; some IDS datasets export from or compare against it.",
+      "license": "GlyphWiki custom data license; inspect current license and dump-specific terms before reuse.",
+      "recommended_use": "Glyph-specific structural and spatial evidence; do not generalize one registered glyph's composition to every script or historical form."
+    },
+    {
+      "id": "cjk_decomp_gavin_grover_amake",
+      "name": "CJK Decomposition Data (Gavin Grover; amake archive)",
+      "url": "https://github.com/amake/cjk-decomp",
+      "source_type": "pictorial_decomposition_dataset",
+      "trust_rating": 3.6,
+      "band": "B",
+      "supports": [
+        "pictorial constituent decomposition for approximately 75,000 CJK ideographs",
+        "component configuration and positional relations",
+        "intermediate non-Unicode decomposition nodes"
+      ],
+      "strengths": [
+        "Explicitly describes graphical/pictorial rather than semantic decomposition",
+        "Defines relation codes and component counts",
+        "Provides broad historical Unicode coverage and multiple license choices"
+      ],
+      "limitations": [
+        "Repository archived in 2018 and explicitly unmaintained",
+        "README acknowledges duplicates, overlong component sequences, configuration reanalysis and quality checking still needed",
+        "Selects only one configuration where multiple are possible"
+      ],
+      "lineage": "Originally compiled by Gavin Grover; amake fork with fixes; not an independent authority from all other IDS sources.",
+      "license": "README offers Apache-2.0, LGPL-3.0, CC BY-SA 3.0, MIT, ODC-By 1.0 or EPL; select and preserve one applicable license after checking exact distribution.",
+      "recommended_use": "Trusted as a source of its own pictorial decomposition statements; cross-check important entries and do not infer calligraphic stroke ownership."
+    },
+    {
+      "id": "chise_isd",
+      "name": "CHISE-ISD (Ideographic Structure Dataset, RDF/Turtle)",
+      "url": "https://github.com/chise/isd",
+      "source_type": "machine_readable_representation",
+      "trust_rating": 4.4,
+      "band": "B",
+      "supports": [
+        "RDF/Turtle representation of CHISE-IDS",
+        "machine-readable character structure graph"
+      ],
+      "strengths": [
+        "Structured RDF/Turtle form",
+        "Makes CHISE structure data easier to query and integrate"
+      ],
+      "limitations": [
+        "Explicitly a representation of CHISE-IDS, not an independent decomposition source"
+      ],
+      "lineage": "Directly derived from CHISE-IDS.",
+      "license": "Follow CHISE-IDS GPL-2.0-or-later terms as documented by the package.",
+      "recommended_use": "Use as a machine-readable representation; do not count as independent corroboration."
+    },
+    {
+      "id": "cjkvi_ids_unicode",
+      "name": "Unicode-only CJKV IDS data",
+      "url": "https://github.com/Transfusion/cjkvi-ids-unicode",
+      "source_type": "normalized_derived_dataset",
+      "trust_rating": 3.7,
+      "band": "B",
+      "supports": [
+        "Unicode-oriented IDS data with reduced entity references",
+        "component-based CJK search and lookup"
+      ],
+      "strengths": [
+        "Documents transformation goal and source lineage",
+        "MIT OR GPL-2.0-or-later license declaration"
+      ],
+      "limitations": [
+        "Derived from CHISE and Kanji Database Project GPL IDS data",
+        "README acknowledges some substitution heuristics are known to be incorrect"
+      ],
+      "lineage": "Derived from CHISE and Kanji Database Project IDS; not independent evidence.",
+      "license": "IDS data GPL-2.0-or-later; code dual MIT/GPL-2.0-or-later as stated in README.",
+      "recommended_use": "Convenient normalized derivative; retain parent lineage and do not use heuristic substitutions as authoritative structure."
+    },
+    {
+      "id": "gundram_cjk_decomposition",
+      "name": "CJK-decomposition Java tool/data",
+      "url": "https://github.com/gundramleifert/CJK-decomposition",
+      "source_type": "algorithmic_derivative_and_reduction_tool",
+      "trust_rating": 3.2,
+      "band": "C",
+      "supports": [
+        "recursive decomposition and reduction of IDS",
+        "Unicode-only component decomposition output",
+        "algorithmic experiments with IDS trees"
+      ],
+      "strengths": [
+        "Documents that its basis is cjkvi-ids ids.txt",
+        "Publishes examples and a reproducible Java tool"
+      ],
+      "limitations": [
+        "A transformed subset/tool, not an independent source of component truth",
+        "Reduction steps may discard IDC structure or make remapping difficult",
+        "Published example data cover a limited subset"
+      ],
+      "lineage": "Based on a copy of cjkvi/cjkvi-ids ids.txt.",
+      "license": "Inspect repository license and upstream IDS obligations before reuse; do not assume copied data inherit the code license.",
+      "recommended_use": "Algorithmic utility and comparison target only; not a primary authority."
+    }
+  ],
+  "excluded_or_non_decomposition_sources": [
+    {
+      "name": "Unicode Unihan Database",
+      "url": "https://www.unicode.org/reports/tr38/",
+      "reason": "Authoritative for many encoded Han character properties, but not a general IDS decomposition dataset."
+    },
+    {
+      "name": "CNS11643 Full Character Library",
+      "url": "https://www.cns11643.gov.tw/",
+      "reason": "Useful government character and stroke-property data; not established by this review as a component decomposition dataset."
+    },
+    {
+      "name": "Hanzi Writer Data / Make Me a Hanzi",
+      "url": "https://github.com/chanind/hanzi-writer-data",
+      "reason": "Stroke paths and sequence data, not component decomposition authority."
+    }
+  ],
+  "cross_source_rules": [
+    "Do not count CHISE-IDS, CHISE-ISD, cjkvi-ids, Kanji Database Project IDS, and cjkvi-ids-unicode as five independent confirmations; record lineage.",
+    "Do not count GlyphWiki exports in hfhchan/ids as independent of GlyphWiki for those entries.",
+    "Treat BabelStone inherited records separately from its own contributions where entry-level provenance is available.",
+    "An IDS or pictorial decomposition is a source-backed graphic/structural description, not automatically semantic etymology or calligraphic component assignment.",
+    "Do not infer stroke ownership, local stroke sequence, brush movement, or historical execution from decomposition data alone.",
+    "Preserve alternative decompositions and script/region/glyph variants rather than flattening them into one universal structure.",
+    "Rights clearance is separate from trust rating; do not redistribute data until file-level license obligations are resolved."
+  ],
+  "license_notice": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License."
+}
