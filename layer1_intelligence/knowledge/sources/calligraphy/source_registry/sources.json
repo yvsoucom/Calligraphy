@@ -209,9 +209,11 @@
       "supports": [
         "Traditional Chinese CNS11643 character-to-Unicode mapping",
         "Character-specific conventional stroke counts",
-        "Character-specific numeric primary-feature sequences using 1=橫, 2=豎, 3=撇, 4=點, 5=折"
+        "Character-specific numeric primary-feature sequences using 1=橫, 2=豎, 3=撇, 4=點, 5=折",
+        "Traditional Chinese character identity and variants across CNS planes",
+        "Official component lookup and component-splitting search, including exact/fuzzy component modes"
       ],
-      "limitations": "Conventional character-form stroke order, not an exemplar-specific historical calligraphic sequence. Does not encode complete subordinate stroke subtypes, brush geometry, pressure, speed or actual brush-tip trajectory.",
+      "limitations": "Conventional character-form stroke order, not an exemplar-specific historical calligraphic sequence. Does not encode complete subordinate stroke subtypes, brush geometry, pressure, speed or actual brush-tip trajectory. Component-splitting results must be checked against the exact glyph and the relevant character-form scope; database availability is not a license to scrape the website.",
       "accessed_date": "2026-12-23",
       "review_status": "source_tables_inspected_and_sequence_lengths_checked"
     },
@@ -269,6 +271,104 @@
       "access_terms": "Use the upstream dataset and its declared APL terms; do not copy HanziStroke site content or automate extraction from HanziStroke.",
       "accessed_date": "2026-12-23",
       "review_status": "source_records_retrieved_and_sequence_counts_checked"
+    },
+    {
+      "id": "moe_gf0013_2009_independent_characters",
+      "title": "现代常用独体字规范 / Specification of the Undecomposable Characters Commonly Used in Modern Chinese",
+      "publisher": "Ministry of Education of the PRC; National Language Commission",
+      "standard": "GF 0013—2009",
+      "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+      "announcement_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/tnull_45766.html",
+      "supports": [
+        "Positive exact-glyph membership in the official list of 256 modern commonly used independent characters",
+        "Definition and determination principles for 独体字"
+      ],
+      "limitations": "A bounded modern common-character list, not an exhaustive classification of all simplified, traditional, historical, regional or calligraphic glyphs. Positive membership is evidence of independent status within scope; non-membership is not proof of 合体字.",
+      "source_type": "official_government_language_standard",
+      "license": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+      "review_status": "official_document_and_scope_inspected",
+      "accessed_date": "2026-12-28"
+    },
+    {
+      "id": "moe_modern_common_component_standard_2009",
+      "title": "现代常用字部件及部件名称规范",
+      "publisher": "Ministry of Education of the PRC; National Language Commission",
+      "url": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+      "announcement_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/tnull_45766.html",
+      "supports": [
+        "Modern common-character component segmentation principles",
+        "Official component and component-name standards",
+        "Published 514 components grouped into 441 groups; common primary-form components and decomposition examples"
+      ],
+      "limitations": "Mainland modern common-character scope. Component vocabulary and published examples do not by themselves establish the decomposition of every target glyph or a historical calligraphic form.",
+      "source_type": "official_government_language_standard",
+      "license": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+      "review_status": "official_announcement_inspected",
+      "accessed_date": "2026-12-28"
+    },
+    {
+      "id": "moe_tw_dictionary_character_variants_ids",
+      "title": "教育部《異體字字典》— Character Structure / IDS Search",
+      "publisher": "Taiwan Ministry of Education, National Academy for Educational Research",
+      "url": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+      "system_description_url": "https://dict.variants.moe.edu.tw/page.jsp?ID=2&la=1",
+      "search_instructions_url": "https://dict.variants.moe.edu.tw/page.jsp?ID=344",
+      "supports": [
+        "Traditional-form and variant-character lookup",
+        "Character-structure/IDS search and component order for records available in the dictionary",
+        "Large historical character and variant repertoire; standard forms and variant relationships"
+      ],
+      "limitations": "IDS coverage is explicitly incomplete and continuously updated. The dictionary is a research lookup source, not a comprehensive machine-downloadable open dataset; some source materials are not public. Do not scrape or redistribute without permission. Not an explicit exhaustive traditional 独体字 list.",
+      "source_type": "official_government_dictionary",
+      "license": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+      "review_status": "official_scope_and_search_documentation_inspected",
+      "accessed_date": "2026-12-28"
+    },
+    {
+      "id": "chise_ids_database",
+      "title": "CHISE IDS Database",
+      "publisher": "CHISE Project",
+      "url": "https://gitlab.chise.org/CHISE/ids",
+      "supports": [
+        "Unicode Han character IDS structural candidates",
+        "Multiple source-specific IDS files and glyph/character distinctions"
+      ],
+      "limitations": "IDS alternatives and entity references may be ambiguous or incomplete; data are not a normative character-form classification and do not prove brush-written component ownership. Respect per-file lineage and licensing.",
+      "source_type": "research_dataset",
+      "license": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+      "review_status": "repository_and_dataset_scope_inspected",
+      "accessed_date": "2026-12-28"
+    },
+    {
+      "id": "cjkvi_ids_dataset",
+      "title": "cjkvi-ids — IDS data for CJK Unified Ideographs",
+      "publisher": "cjkvi project",
+      "url": "https://github.com/cjkvi/cjkvi-ids",
+      "supports": [
+        "Alternative IDS expressions for CJK unified ideographs",
+        "Supplementary candidate decomposition and cross-source comparison"
+      ],
+      "limitations": "IDS expressions can be ambiguous, regional and source-specific; not an authoritative independent/compound classification or proof of script-specific calligraphic segmentation. Some files are CHISE-derived, so do not count derivative lineages as independent corroboration.",
+      "source_type": "community_research_dataset",
+      "license": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+      "review_status": "repository_readme_and_license_scope_inspected",
+      "accessed_date": "2026-12-28"
+    },
+    {
+      "id": "unicode_unihan_database",
+      "title": "Unicode Unihan Database / UAX #38",
+      "publisher": "Unicode Consortium",
+      "url": "https://www.unicode.org/charts/unihan.html",
+      "specification_url": "https://www.unicode.org/reports/tr38/",
+      "supports": [
+        "Stable Unicode Han code-point identity and selected regional/source mappings",
+        "Character variants, radical-stroke and dictionary-reference properties documented by Unihan"
+      ],
+      "limitations": "Unihan is not a complete character-component IDS decomposition corpus and does not classify characters as 独体字 or 合体字. Use for identity/variant normalization and metadata, not structural truth.",
+      "source_type": "official_unicode_character_database",
+      "license": "Follow the Unicode data files and terms accompanying the downloaded release.",
+      "review_status": "official_database_documentation_inspected",
+      "accessed_date": "2026-12-28"
     }
   ],
   "accessed_date": "2026-12-23",
