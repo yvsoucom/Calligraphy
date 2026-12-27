@@ -1429,857 +1429,6 @@
     "compound_provisional": 12,
     "occurrences": 20
   },
-  "character_form_web_research": {
-    "policy_record_id": "knowledge.policy.character_form_resolution.v1",
-    "source_registry_path": "sources/calligraphy/source_registry/sources.json",
-    "positive_independent_list": {
-      "source_id": "moe_gf0013_2009_independent_characters",
-      "available": true,
-      "scope": "PRC modern common simplified Chinese forms only",
-      "positive_glyph_count": 256
-    },
-    "unique_glyph_count": 17,
-    "search_request_count": 39,
-    "variant_mapping_policy": "No counterpart glyph is guessed or converted. The same exact input scalar is searched in both language/jurisdiction contexts; any mapped counterpart must be supported by a registered Unicode/official variant record and then searched as a separate exact-glyph target.",
-    "query_contexts": {
-      "character-form-5E8A-simplified_zh_Hans_official": {
-        "exact_glyph": "床",
-        "code_point": "U+5E8A",
-        "query_form": "simplified_zh_Hans_official",
-        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_gf0013_2009_independent_characters",
-          "moe_modern_common_component_standard_2009"
-        ],
-        "registered_source_urls": {
-          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
-        },
-        "registered_license_notes": {
-          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
-        }
-      },
-      "character-form-5E8A-traditional_zh_Hant_official": {
-        "exact_glyph": "床",
-        "code_point": "U+5E8A",
-        "query_form": "traditional_zh_Hant_official",
-        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_modern_common_component_standard_2009",
-          "moe_tw_dictionary_character_variants_ids",
-          "cns11643_full_character_library"
-        ],
-        "registered_source_urls": {
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
-          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
-          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
-        },
-        "registered_license_notes": {
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
-          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
-          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
-        }
-      },
-      "character-form-5E8A-cross_script_ids_supplementary": {
-        "exact_glyph": "床",
-        "code_point": "U+5E8A",
-        "query_form": "cross_script_ids_supplementary",
-        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "chise_ids_database",
-          "cjkvi_ids_dataset",
-          "unicode_unihan_database"
-        ],
-        "registered_source_urls": {
-          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
-          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
-          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
-        },
-        "registered_license_notes": {
-          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
-          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
-          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
-        }
-      },
-      "character-form-524D-simplified_zh_Hans_official": {
-        "exact_glyph": "前",
-        "code_point": "U+524D",
-        "query_form": "simplified_zh_Hans_official",
-        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_gf0013_2009_independent_characters",
-          "moe_modern_common_component_standard_2009"
-        ],
-        "registered_source_urls": {
-          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
-        },
-        "registered_license_notes": {
-          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
-        }
-      },
-      "character-form-524D-traditional_zh_Hant_official": {
-        "exact_glyph": "前",
-        "code_point": "U+524D",
-        "query_form": "traditional_zh_Hant_official",
-        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_modern_common_component_standard_2009",
-          "moe_tw_dictionary_character_variants_ids",
-          "cns11643_full_character_library"
-        ],
-        "registered_source_urls": {
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
-          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
-          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
-        },
-        "registered_license_notes": {
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
-          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
-          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
-        }
-      },
-      "character-form-524D-cross_script_ids_supplementary": {
-        "exact_glyph": "前",
-        "code_point": "U+524D",
-        "query_form": "cross_script_ids_supplementary",
-        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "chise_ids_database",
-          "cjkvi_ids_dataset",
-          "unicode_unihan_database"
-        ],
-        "registered_source_urls": {
-          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
-          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
-          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
-        },
-        "registered_license_notes": {
-          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
-          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
-          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
-        }
-      },
-      "character-form-660E-simplified_zh_Hans_official": {
-        "exact_glyph": "明",
-        "code_point": "U+660E",
-        "query_form": "simplified_zh_Hans_official",
-        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_gf0013_2009_independent_characters",
-          "moe_modern_common_component_standard_2009"
-        ],
-        "registered_source_urls": {
-          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
-        },
-        "registered_license_notes": {
-          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
-        }
-      },
-      "character-form-660E-traditional_zh_Hant_official": {
-        "exact_glyph": "明",
-        "code_point": "U+660E",
-        "query_form": "traditional_zh_Hant_official",
-        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_modern_common_component_standard_2009",
-          "moe_tw_dictionary_character_variants_ids",
-          "cns11643_full_character_library"
-        ],
-        "registered_source_urls": {
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
-          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
-          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
-        },
-        "registered_license_notes": {
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
-          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
-          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
-        }
-      },
-      "character-form-660E-cross_script_ids_supplementary": {
-        "exact_glyph": "明",
-        "code_point": "U+660E",
-        "query_form": "cross_script_ids_supplementary",
-        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "chise_ids_database",
-          "cjkvi_ids_dataset",
-          "unicode_unihan_database"
-        ],
-        "registered_source_urls": {
-          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
-          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
-          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
-        },
-        "registered_license_notes": {
-          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
-          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
-          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
-        }
-      },
-      "character-form-5149-simplified_zh_Hans_official": {
-        "exact_glyph": "光",
-        "code_point": "U+5149",
-        "query_form": "simplified_zh_Hans_official",
-        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_gf0013_2009_independent_characters",
-          "moe_modern_common_component_standard_2009"
-        ],
-        "registered_source_urls": {
-          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
-        },
-        "registered_license_notes": {
-          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
-        }
-      },
-      "character-form-5149-traditional_zh_Hant_official": {
-        "exact_glyph": "光",
-        "code_point": "U+5149",
-        "query_form": "traditional_zh_Hant_official",
-        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_modern_common_component_standard_2009",
-          "moe_tw_dictionary_character_variants_ids",
-          "cns11643_full_character_library"
-        ],
-        "registered_source_urls": {
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
-          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
-          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
-        },
-        "registered_license_notes": {
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
-          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
-          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
-        }
-      },
-      "character-form-5149-cross_script_ids_supplementary": {
-        "exact_glyph": "光",
-        "code_point": "U+5149",
-        "query_form": "cross_script_ids_supplementary",
-        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "chise_ids_database",
-          "cjkvi_ids_dataset",
-          "unicode_unihan_database"
-        ],
-        "registered_source_urls": {
-          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
-          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
-          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
-        },
-        "registered_license_notes": {
-          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
-          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
-          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
-        }
-      },
-      "character-form-7591-simplified_zh_Hans_official": {
-        "exact_glyph": "疑",
-        "code_point": "U+7591",
-        "query_form": "simplified_zh_Hans_official",
-        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_gf0013_2009_independent_characters",
-          "moe_modern_common_component_standard_2009"
-        ],
-        "registered_source_urls": {
-          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
-        },
-        "registered_license_notes": {
-          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
-        }
-      },
-      "character-form-7591-traditional_zh_Hant_official": {
-        "exact_glyph": "疑",
-        "code_point": "U+7591",
-        "query_form": "traditional_zh_Hant_official",
-        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_modern_common_component_standard_2009",
-          "moe_tw_dictionary_character_variants_ids",
-          "cns11643_full_character_library"
-        ],
-        "registered_source_urls": {
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
-          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
-          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
-        },
-        "registered_license_notes": {
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
-          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
-          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
-        }
-      },
-      "character-form-7591-cross_script_ids_supplementary": {
-        "exact_glyph": "疑",
-        "code_point": "U+7591",
-        "query_form": "cross_script_ids_supplementary",
-        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "chise_ids_database",
-          "cjkvi_ids_dataset",
-          "unicode_unihan_database"
-        ],
-        "registered_source_urls": {
-          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
-          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
-          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
-        },
-        "registered_license_notes": {
-          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
-          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
-          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
-        }
-      },
-      "character-form-662F-simplified_zh_Hans_official": {
-        "exact_glyph": "是",
-        "code_point": "U+662F",
-        "query_form": "simplified_zh_Hans_official",
-        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_gf0013_2009_independent_characters",
-          "moe_modern_common_component_standard_2009"
-        ],
-        "registered_source_urls": {
-          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
-        },
-        "registered_license_notes": {
-          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
-        }
-      },
-      "character-form-662F-traditional_zh_Hant_official": {
-        "exact_glyph": "是",
-        "code_point": "U+662F",
-        "query_form": "traditional_zh_Hant_official",
-        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_modern_common_component_standard_2009",
-          "moe_tw_dictionary_character_variants_ids",
-          "cns11643_full_character_library"
-        ],
-        "registered_source_urls": {
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
-          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
-          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
-        },
-        "registered_license_notes": {
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
-          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
-          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
-        }
-      },
-      "character-form-662F-cross_script_ids_supplementary": {
-        "exact_glyph": "是",
-        "code_point": "U+662F",
-        "query_form": "cross_script_ids_supplementary",
-        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "chise_ids_database",
-          "cjkvi_ids_dataset",
-          "unicode_unihan_database"
-        ],
-        "registered_source_urls": {
-          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
-          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
-          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
-        },
-        "registered_license_notes": {
-          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
-          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
-          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
-        }
-      },
-      "character-form-5730-simplified_zh_Hans_official": {
-        "exact_glyph": "地",
-        "code_point": "U+5730",
-        "query_form": "simplified_zh_Hans_official",
-        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_gf0013_2009_independent_characters",
-          "moe_modern_common_component_standard_2009"
-        ],
-        "registered_source_urls": {
-          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
-        },
-        "registered_license_notes": {
-          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
-        }
-      },
-      "character-form-5730-traditional_zh_Hant_official": {
-        "exact_glyph": "地",
-        "code_point": "U+5730",
-        "query_form": "traditional_zh_Hant_official",
-        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_modern_common_component_standard_2009",
-          "moe_tw_dictionary_character_variants_ids",
-          "cns11643_full_character_library"
-        ],
-        "registered_source_urls": {
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
-          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
-          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
-        },
-        "registered_license_notes": {
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
-          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
-          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
-        }
-      },
-      "character-form-5730-cross_script_ids_supplementary": {
-        "exact_glyph": "地",
-        "code_point": "U+5730",
-        "query_form": "cross_script_ids_supplementary",
-        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "chise_ids_database",
-          "cjkvi_ids_dataset",
-          "unicode_unihan_database"
-        ],
-        "registered_source_urls": {
-          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
-          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
-          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
-        },
-        "registered_license_notes": {
-          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
-          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
-          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
-        }
-      },
-      "character-form-971C-simplified_zh_Hans_official": {
-        "exact_glyph": "霜",
-        "code_point": "U+971C",
-        "query_form": "simplified_zh_Hans_official",
-        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_gf0013_2009_independent_characters",
-          "moe_modern_common_component_standard_2009"
-        ],
-        "registered_source_urls": {
-          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
-        },
-        "registered_license_notes": {
-          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
-        }
-      },
-      "character-form-971C-traditional_zh_Hant_official": {
-        "exact_glyph": "霜",
-        "code_point": "U+971C",
-        "query_form": "traditional_zh_Hant_official",
-        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_modern_common_component_standard_2009",
-          "moe_tw_dictionary_character_variants_ids",
-          "cns11643_full_character_library"
-        ],
-        "registered_source_urls": {
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
-          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
-          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
-        },
-        "registered_license_notes": {
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
-          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
-          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
-        }
-      },
-      "character-form-971C-cross_script_ids_supplementary": {
-        "exact_glyph": "霜",
-        "code_point": "U+971C",
-        "query_form": "cross_script_ids_supplementary",
-        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "chise_ids_database",
-          "cjkvi_ids_dataset",
-          "unicode_unihan_database"
-        ],
-        "registered_source_urls": {
-          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
-          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
-          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
-        },
-        "registered_license_notes": {
-          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
-          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
-          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
-        }
-      },
-      "character-form-4E3E-simplified_zh_Hans_official": {
-        "exact_glyph": "举",
-        "code_point": "U+4E3E",
-        "query_form": "simplified_zh_Hans_official",
-        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_gf0013_2009_independent_characters",
-          "moe_modern_common_component_standard_2009"
-        ],
-        "registered_source_urls": {
-          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
-        },
-        "registered_license_notes": {
-          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
-        }
-      },
-      "character-form-4E3E-traditional_zh_Hant_official": {
-        "exact_glyph": "举",
-        "code_point": "U+4E3E",
-        "query_form": "traditional_zh_Hant_official",
-        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_modern_common_component_standard_2009",
-          "moe_tw_dictionary_character_variants_ids",
-          "cns11643_full_character_library"
-        ],
-        "registered_source_urls": {
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
-          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
-          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
-        },
-        "registered_license_notes": {
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
-          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
-          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
-        }
-      },
-      "character-form-4E3E-cross_script_ids_supplementary": {
-        "exact_glyph": "举",
-        "code_point": "U+4E3E",
-        "query_form": "cross_script_ids_supplementary",
-        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "chise_ids_database",
-          "cjkvi_ids_dataset",
-          "unicode_unihan_database"
-        ],
-        "registered_source_urls": {
-          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
-          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
-          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
-        },
-        "registered_license_notes": {
-          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
-          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
-          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
-        }
-      },
-      "character-form-671B-simplified_zh_Hans_official": {
-        "exact_glyph": "望",
-        "code_point": "U+671B",
-        "query_form": "simplified_zh_Hans_official",
-        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_gf0013_2009_independent_characters",
-          "moe_modern_common_component_standard_2009"
-        ],
-        "registered_source_urls": {
-          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
-        },
-        "registered_license_notes": {
-          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
-        }
-      },
-      "character-form-671B-traditional_zh_Hant_official": {
-        "exact_glyph": "望",
-        "code_point": "U+671B",
-        "query_form": "traditional_zh_Hant_official",
-        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_modern_common_component_standard_2009",
-          "moe_tw_dictionary_character_variants_ids",
-          "cns11643_full_character_library"
-        ],
-        "registered_source_urls": {
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
-          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
-          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
-        },
-        "registered_license_notes": {
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
-          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
-          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
-        }
-      },
-      "character-form-671B-cross_script_ids_supplementary": {
-        "exact_glyph": "望",
-        "code_point": "U+671B",
-        "query_form": "cross_script_ids_supplementary",
-        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "chise_ids_database",
-          "cjkvi_ids_dataset",
-          "unicode_unihan_database"
-        ],
-        "registered_source_urls": {
-          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
-          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
-          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
-        },
-        "registered_license_notes": {
-          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
-          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
-          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
-        }
-      },
-      "character-form-4F4E-simplified_zh_Hans_official": {
-        "exact_glyph": "低",
-        "code_point": "U+4F4E",
-        "query_form": "simplified_zh_Hans_official",
-        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_gf0013_2009_independent_characters",
-          "moe_modern_common_component_standard_2009"
-        ],
-        "registered_source_urls": {
-          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
-        },
-        "registered_license_notes": {
-          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
-        }
-      },
-      "character-form-4F4E-traditional_zh_Hant_official": {
-        "exact_glyph": "低",
-        "code_point": "U+4F4E",
-        "query_form": "traditional_zh_Hant_official",
-        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_modern_common_component_standard_2009",
-          "moe_tw_dictionary_character_variants_ids",
-          "cns11643_full_character_library"
-        ],
-        "registered_source_urls": {
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
-          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
-          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
-        },
-        "registered_license_notes": {
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
-          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
-          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
-        }
-      },
-      "character-form-4F4E-cross_script_ids_supplementary": {
-        "exact_glyph": "低",
-        "code_point": "U+4F4E",
-        "query_form": "cross_script_ids_supplementary",
-        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "chise_ids_database",
-          "cjkvi_ids_dataset",
-          "unicode_unihan_database"
-        ],
-        "registered_source_urls": {
-          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
-          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
-          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
-        },
-        "registered_license_notes": {
-          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
-          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
-          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
-        }
-      },
-      "character-form-601D-simplified_zh_Hans_official": {
-        "exact_glyph": "思",
-        "code_point": "U+601D",
-        "query_form": "simplified_zh_Hans_official",
-        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_gf0013_2009_independent_characters",
-          "moe_modern_common_component_standard_2009"
-        ],
-        "registered_source_urls": {
-          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
-        },
-        "registered_license_notes": {
-          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
-        }
-      },
-      "character-form-601D-traditional_zh_Hant_official": {
-        "exact_glyph": "思",
-        "code_point": "U+601D",
-        "query_form": "traditional_zh_Hant_official",
-        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_modern_common_component_standard_2009",
-          "moe_tw_dictionary_character_variants_ids",
-          "cns11643_full_character_library"
-        ],
-        "registered_source_urls": {
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
-          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
-          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
-        },
-        "registered_license_notes": {
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
-          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
-          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
-        }
-      },
-      "character-form-601D-cross_script_ids_supplementary": {
-        "exact_glyph": "思",
-        "code_point": "U+601D",
-        "query_form": "cross_script_ids_supplementary",
-        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "chise_ids_database",
-          "cjkvi_ids_dataset",
-          "unicode_unihan_database"
-        ],
-        "registered_source_urls": {
-          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
-          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
-          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
-        },
-        "registered_license_notes": {
-          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
-          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
-          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
-        }
-      },
-      "character-form-6545-simplified_zh_Hans_official": {
-        "exact_glyph": "故",
-        "code_point": "U+6545",
-        "query_form": "simplified_zh_Hans_official",
-        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_gf0013_2009_independent_characters",
-          "moe_modern_common_component_standard_2009"
-        ],
-        "registered_source_urls": {
-          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
-        },
-        "registered_license_notes": {
-          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
-        }
-      },
-      "character-form-6545-traditional_zh_Hant_official": {
-        "exact_glyph": "故",
-        "code_point": "U+6545",
-        "query_form": "traditional_zh_Hant_official",
-        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "moe_modern_common_component_standard_2009",
-          "moe_tw_dictionary_character_variants_ids",
-          "cns11643_full_character_library"
-        ],
-        "registered_source_urls": {
-          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
-          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
-          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
-        },
-        "registered_license_notes": {
-          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
-          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
-          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
-        }
-      },
-      "character-form-6545-cross_script_ids_supplementary": {
-        "exact_glyph": "故",
-        "code_point": "U+6545",
-        "query_form": "cross_script_ids_supplementary",
-        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
-        "script_profile": "kaishu",
-        "registered_source_ids": [
-          "chise_ids_database",
-          "cjkvi_ids_dataset",
-          "unicode_unihan_database"
-        ],
-        "registered_source_urls": {
-          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
-          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
-          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
-        },
-        "registered_license_notes": {
-          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
-          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
-          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
-        }
-      }
-    },
-    "discovery_status": "search_unavailable",
-    "candidates": [],
-    "candidate_count": 0,
-    "inspected_sources": [],
-    "search_errors": [
-      {
-        "stage": "provider_configuration",
-        "error": "BRAVE_SEARCH_API_KEY is not configured; optional web research was skipped."
-      }
-    ],
-    "promotion": "blocked_until_claim_level_review",
-    "evidence_policy": "Web research was skipped because no search credential is configured. The composer continues with local reviewed knowledge; no web candidate or character-form claim was created or promoted.",
-    "database_persistence": {
-      "status": "stored",
-      "run_id": 3,
-      "candidate_rows": 0
-    }
-  },
   "script_component_registry": {
     "script_profile": "kaishu",
     "registry_path": "layer2_notation/notation_system/taxonomy/kaishu_component_registry_v1.1.json",
@@ -2424,6 +1573,52 @@
     "ambiguous": [],
     "unresolved": []
   },
+  "sqlite_knowledge": {
+    "database_path": "/home/runner/work/Calligraphy/Calligraphy/data/layer1_intelligence/knowledge.sqlite3",
+    "script_profile": "kaishu",
+    "requested_glyphs": [
+      "上",
+      "举",
+      "乡",
+      "低",
+      "光",
+      "前",
+      "地",
+      "头",
+      "床",
+      "思",
+      "故",
+      "明",
+      "是",
+      "月",
+      "望",
+      "疑",
+      "霜"
+    ],
+    "reviewed_claims": [],
+    "unreviewed_claims": [],
+    "approved_decompositions": [],
+    "candidate_decompositions": [],
+    "character_form_assessments": [],
+    "retrieval_mode": "read_only",
+    "promotion_performed": false,
+    "score_mutation_performed": false,
+    "status": "retrieved",
+    "counts": {
+      "reviewed_claims": 0,
+      "unreviewed_claims": 0,
+      "approved_decompositions": 0,
+      "candidate_decompositions": 0,
+      "character_form_assessments": 0
+    },
+    "warning": "SQLite retrieval is context only; no candidate is verified and no record is automatically applied to the score."
+  },
+  "knowledge_retrieval_order": [
+    "shared_layer1_sqlite_database",
+    "local_layer1_file_records",
+    "reviewed_knowledge_gap_analysis",
+    "external_web_research_for_remaining_gaps"
+  ],
   "character_knowledge": {
     "resolver": "exact_glyph_layer1_knowledge_with_cwsr_taxonomy_checks",
     "script_profile": "kaishu",
@@ -9000,6 +8195,10 @@
     "node_count": 179,
     "traversal_order": "source_order_depth_first_with_parent_return",
     "stroke_nodes_included": true
+  },
+  "sqlite_partial_evidence": {
+    "record_count": 0,
+    "coverage_effect": "partial_evidence_only; cannot close a task gap or be applied to the score"
   },
   "local_knowledge_coverage": {
     "coverage_policy": "Only reviewed/verified records with matching domain and scope and coverage_complete=true count as task coverage. Framework-only and partial records remain context.",
@@ -50667,6 +49866,857 @@
     }
   ],
   "web_discovery_policy": "Requests are generated only for task/domain gaps not covered by reviewed Layer-1 knowledge. An external search provider must collect candidates; candidates require claim-level review before use or corpus promotion.",
+  "character_form_web_research": {
+    "policy_record_id": "knowledge.policy.character_form_resolution.v1",
+    "source_registry_path": "sources/calligraphy/source_registry/sources.json",
+    "positive_independent_list": {
+      "source_id": "moe_gf0013_2009_independent_characters",
+      "available": true,
+      "scope": "PRC modern common simplified Chinese forms only",
+      "positive_glyph_count": 256
+    },
+    "unique_glyph_count": 17,
+    "search_request_count": 39,
+    "variant_mapping_policy": "No counterpart glyph is guessed or converted. The same exact input scalar is searched in both language/jurisdiction contexts; any mapped counterpart must be supported by a registered Unicode/official variant record and then searched as a separate exact-glyph target.",
+    "query_contexts": {
+      "character-form-5E8A-simplified_zh_Hans_official": {
+        "exact_glyph": "床",
+        "code_point": "U+5E8A",
+        "query_form": "simplified_zh_Hans_official",
+        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_gf0013_2009_independent_characters",
+          "moe_modern_common_component_standard_2009"
+        ],
+        "registered_source_urls": {
+          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
+        },
+        "registered_license_notes": {
+          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
+        }
+      },
+      "character-form-5E8A-traditional_zh_Hant_official": {
+        "exact_glyph": "床",
+        "code_point": "U+5E8A",
+        "query_form": "traditional_zh_Hant_official",
+        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_modern_common_component_standard_2009",
+          "moe_tw_dictionary_character_variants_ids",
+          "cns11643_full_character_library"
+        ],
+        "registered_source_urls": {
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
+        },
+        "registered_license_notes": {
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
+        }
+      },
+      "character-form-5E8A-cross_script_ids_supplementary": {
+        "exact_glyph": "床",
+        "code_point": "U+5E8A",
+        "query_form": "cross_script_ids_supplementary",
+        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "chise_ids_database",
+          "cjkvi_ids_dataset",
+          "unicode_unihan_database"
+        ],
+        "registered_source_urls": {
+          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
+          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
+          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
+        },
+        "registered_license_notes": {
+          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
+        }
+      },
+      "character-form-524D-simplified_zh_Hans_official": {
+        "exact_glyph": "前",
+        "code_point": "U+524D",
+        "query_form": "simplified_zh_Hans_official",
+        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_gf0013_2009_independent_characters",
+          "moe_modern_common_component_standard_2009"
+        ],
+        "registered_source_urls": {
+          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
+        },
+        "registered_license_notes": {
+          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
+        }
+      },
+      "character-form-524D-traditional_zh_Hant_official": {
+        "exact_glyph": "前",
+        "code_point": "U+524D",
+        "query_form": "traditional_zh_Hant_official",
+        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_modern_common_component_standard_2009",
+          "moe_tw_dictionary_character_variants_ids",
+          "cns11643_full_character_library"
+        ],
+        "registered_source_urls": {
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
+        },
+        "registered_license_notes": {
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
+        }
+      },
+      "character-form-524D-cross_script_ids_supplementary": {
+        "exact_glyph": "前",
+        "code_point": "U+524D",
+        "query_form": "cross_script_ids_supplementary",
+        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "chise_ids_database",
+          "cjkvi_ids_dataset",
+          "unicode_unihan_database"
+        ],
+        "registered_source_urls": {
+          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
+          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
+          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
+        },
+        "registered_license_notes": {
+          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
+        }
+      },
+      "character-form-660E-simplified_zh_Hans_official": {
+        "exact_glyph": "明",
+        "code_point": "U+660E",
+        "query_form": "simplified_zh_Hans_official",
+        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_gf0013_2009_independent_characters",
+          "moe_modern_common_component_standard_2009"
+        ],
+        "registered_source_urls": {
+          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
+        },
+        "registered_license_notes": {
+          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
+        }
+      },
+      "character-form-660E-traditional_zh_Hant_official": {
+        "exact_glyph": "明",
+        "code_point": "U+660E",
+        "query_form": "traditional_zh_Hant_official",
+        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_modern_common_component_standard_2009",
+          "moe_tw_dictionary_character_variants_ids",
+          "cns11643_full_character_library"
+        ],
+        "registered_source_urls": {
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
+        },
+        "registered_license_notes": {
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
+        }
+      },
+      "character-form-660E-cross_script_ids_supplementary": {
+        "exact_glyph": "明",
+        "code_point": "U+660E",
+        "query_form": "cross_script_ids_supplementary",
+        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "chise_ids_database",
+          "cjkvi_ids_dataset",
+          "unicode_unihan_database"
+        ],
+        "registered_source_urls": {
+          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
+          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
+          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
+        },
+        "registered_license_notes": {
+          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
+        }
+      },
+      "character-form-5149-simplified_zh_Hans_official": {
+        "exact_glyph": "光",
+        "code_point": "U+5149",
+        "query_form": "simplified_zh_Hans_official",
+        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_gf0013_2009_independent_characters",
+          "moe_modern_common_component_standard_2009"
+        ],
+        "registered_source_urls": {
+          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
+        },
+        "registered_license_notes": {
+          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
+        }
+      },
+      "character-form-5149-traditional_zh_Hant_official": {
+        "exact_glyph": "光",
+        "code_point": "U+5149",
+        "query_form": "traditional_zh_Hant_official",
+        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_modern_common_component_standard_2009",
+          "moe_tw_dictionary_character_variants_ids",
+          "cns11643_full_character_library"
+        ],
+        "registered_source_urls": {
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
+        },
+        "registered_license_notes": {
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
+        }
+      },
+      "character-form-5149-cross_script_ids_supplementary": {
+        "exact_glyph": "光",
+        "code_point": "U+5149",
+        "query_form": "cross_script_ids_supplementary",
+        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "chise_ids_database",
+          "cjkvi_ids_dataset",
+          "unicode_unihan_database"
+        ],
+        "registered_source_urls": {
+          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
+          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
+          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
+        },
+        "registered_license_notes": {
+          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
+        }
+      },
+      "character-form-7591-simplified_zh_Hans_official": {
+        "exact_glyph": "疑",
+        "code_point": "U+7591",
+        "query_form": "simplified_zh_Hans_official",
+        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_gf0013_2009_independent_characters",
+          "moe_modern_common_component_standard_2009"
+        ],
+        "registered_source_urls": {
+          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
+        },
+        "registered_license_notes": {
+          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
+        }
+      },
+      "character-form-7591-traditional_zh_Hant_official": {
+        "exact_glyph": "疑",
+        "code_point": "U+7591",
+        "query_form": "traditional_zh_Hant_official",
+        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_modern_common_component_standard_2009",
+          "moe_tw_dictionary_character_variants_ids",
+          "cns11643_full_character_library"
+        ],
+        "registered_source_urls": {
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
+        },
+        "registered_license_notes": {
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
+        }
+      },
+      "character-form-7591-cross_script_ids_supplementary": {
+        "exact_glyph": "疑",
+        "code_point": "U+7591",
+        "query_form": "cross_script_ids_supplementary",
+        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "chise_ids_database",
+          "cjkvi_ids_dataset",
+          "unicode_unihan_database"
+        ],
+        "registered_source_urls": {
+          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
+          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
+          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
+        },
+        "registered_license_notes": {
+          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
+        }
+      },
+      "character-form-662F-simplified_zh_Hans_official": {
+        "exact_glyph": "是",
+        "code_point": "U+662F",
+        "query_form": "simplified_zh_Hans_official",
+        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_gf0013_2009_independent_characters",
+          "moe_modern_common_component_standard_2009"
+        ],
+        "registered_source_urls": {
+          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
+        },
+        "registered_license_notes": {
+          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
+        }
+      },
+      "character-form-662F-traditional_zh_Hant_official": {
+        "exact_glyph": "是",
+        "code_point": "U+662F",
+        "query_form": "traditional_zh_Hant_official",
+        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_modern_common_component_standard_2009",
+          "moe_tw_dictionary_character_variants_ids",
+          "cns11643_full_character_library"
+        ],
+        "registered_source_urls": {
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
+        },
+        "registered_license_notes": {
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
+        }
+      },
+      "character-form-662F-cross_script_ids_supplementary": {
+        "exact_glyph": "是",
+        "code_point": "U+662F",
+        "query_form": "cross_script_ids_supplementary",
+        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "chise_ids_database",
+          "cjkvi_ids_dataset",
+          "unicode_unihan_database"
+        ],
+        "registered_source_urls": {
+          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
+          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
+          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
+        },
+        "registered_license_notes": {
+          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
+        }
+      },
+      "character-form-5730-simplified_zh_Hans_official": {
+        "exact_glyph": "地",
+        "code_point": "U+5730",
+        "query_form": "simplified_zh_Hans_official",
+        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_gf0013_2009_independent_characters",
+          "moe_modern_common_component_standard_2009"
+        ],
+        "registered_source_urls": {
+          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
+        },
+        "registered_license_notes": {
+          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
+        }
+      },
+      "character-form-5730-traditional_zh_Hant_official": {
+        "exact_glyph": "地",
+        "code_point": "U+5730",
+        "query_form": "traditional_zh_Hant_official",
+        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_modern_common_component_standard_2009",
+          "moe_tw_dictionary_character_variants_ids",
+          "cns11643_full_character_library"
+        ],
+        "registered_source_urls": {
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
+        },
+        "registered_license_notes": {
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
+        }
+      },
+      "character-form-5730-cross_script_ids_supplementary": {
+        "exact_glyph": "地",
+        "code_point": "U+5730",
+        "query_form": "cross_script_ids_supplementary",
+        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "chise_ids_database",
+          "cjkvi_ids_dataset",
+          "unicode_unihan_database"
+        ],
+        "registered_source_urls": {
+          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
+          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
+          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
+        },
+        "registered_license_notes": {
+          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
+        }
+      },
+      "character-form-971C-simplified_zh_Hans_official": {
+        "exact_glyph": "霜",
+        "code_point": "U+971C",
+        "query_form": "simplified_zh_Hans_official",
+        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_gf0013_2009_independent_characters",
+          "moe_modern_common_component_standard_2009"
+        ],
+        "registered_source_urls": {
+          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
+        },
+        "registered_license_notes": {
+          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
+        }
+      },
+      "character-form-971C-traditional_zh_Hant_official": {
+        "exact_glyph": "霜",
+        "code_point": "U+971C",
+        "query_form": "traditional_zh_Hant_official",
+        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_modern_common_component_standard_2009",
+          "moe_tw_dictionary_character_variants_ids",
+          "cns11643_full_character_library"
+        ],
+        "registered_source_urls": {
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
+        },
+        "registered_license_notes": {
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
+        }
+      },
+      "character-form-971C-cross_script_ids_supplementary": {
+        "exact_glyph": "霜",
+        "code_point": "U+971C",
+        "query_form": "cross_script_ids_supplementary",
+        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "chise_ids_database",
+          "cjkvi_ids_dataset",
+          "unicode_unihan_database"
+        ],
+        "registered_source_urls": {
+          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
+          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
+          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
+        },
+        "registered_license_notes": {
+          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
+        }
+      },
+      "character-form-4E3E-simplified_zh_Hans_official": {
+        "exact_glyph": "举",
+        "code_point": "U+4E3E",
+        "query_form": "simplified_zh_Hans_official",
+        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_gf0013_2009_independent_characters",
+          "moe_modern_common_component_standard_2009"
+        ],
+        "registered_source_urls": {
+          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
+        },
+        "registered_license_notes": {
+          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
+        }
+      },
+      "character-form-4E3E-traditional_zh_Hant_official": {
+        "exact_glyph": "举",
+        "code_point": "U+4E3E",
+        "query_form": "traditional_zh_Hant_official",
+        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_modern_common_component_standard_2009",
+          "moe_tw_dictionary_character_variants_ids",
+          "cns11643_full_character_library"
+        ],
+        "registered_source_urls": {
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
+        },
+        "registered_license_notes": {
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
+        }
+      },
+      "character-form-4E3E-cross_script_ids_supplementary": {
+        "exact_glyph": "举",
+        "code_point": "U+4E3E",
+        "query_form": "cross_script_ids_supplementary",
+        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "chise_ids_database",
+          "cjkvi_ids_dataset",
+          "unicode_unihan_database"
+        ],
+        "registered_source_urls": {
+          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
+          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
+          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
+        },
+        "registered_license_notes": {
+          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
+        }
+      },
+      "character-form-671B-simplified_zh_Hans_official": {
+        "exact_glyph": "望",
+        "code_point": "U+671B",
+        "query_form": "simplified_zh_Hans_official",
+        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_gf0013_2009_independent_characters",
+          "moe_modern_common_component_standard_2009"
+        ],
+        "registered_source_urls": {
+          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
+        },
+        "registered_license_notes": {
+          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
+        }
+      },
+      "character-form-671B-traditional_zh_Hant_official": {
+        "exact_glyph": "望",
+        "code_point": "U+671B",
+        "query_form": "traditional_zh_Hant_official",
+        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_modern_common_component_standard_2009",
+          "moe_tw_dictionary_character_variants_ids",
+          "cns11643_full_character_library"
+        ],
+        "registered_source_urls": {
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
+        },
+        "registered_license_notes": {
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
+        }
+      },
+      "character-form-671B-cross_script_ids_supplementary": {
+        "exact_glyph": "望",
+        "code_point": "U+671B",
+        "query_form": "cross_script_ids_supplementary",
+        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "chise_ids_database",
+          "cjkvi_ids_dataset",
+          "unicode_unihan_database"
+        ],
+        "registered_source_urls": {
+          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
+          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
+          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
+        },
+        "registered_license_notes": {
+          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
+        }
+      },
+      "character-form-4F4E-simplified_zh_Hans_official": {
+        "exact_glyph": "低",
+        "code_point": "U+4F4E",
+        "query_form": "simplified_zh_Hans_official",
+        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_gf0013_2009_independent_characters",
+          "moe_modern_common_component_standard_2009"
+        ],
+        "registered_source_urls": {
+          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
+        },
+        "registered_license_notes": {
+          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
+        }
+      },
+      "character-form-4F4E-traditional_zh_Hant_official": {
+        "exact_glyph": "低",
+        "code_point": "U+4F4E",
+        "query_form": "traditional_zh_Hant_official",
+        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_modern_common_component_standard_2009",
+          "moe_tw_dictionary_character_variants_ids",
+          "cns11643_full_character_library"
+        ],
+        "registered_source_urls": {
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
+        },
+        "registered_license_notes": {
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
+        }
+      },
+      "character-form-4F4E-cross_script_ids_supplementary": {
+        "exact_glyph": "低",
+        "code_point": "U+4F4E",
+        "query_form": "cross_script_ids_supplementary",
+        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "chise_ids_database",
+          "cjkvi_ids_dataset",
+          "unicode_unihan_database"
+        ],
+        "registered_source_urls": {
+          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
+          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
+          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
+        },
+        "registered_license_notes": {
+          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
+        }
+      },
+      "character-form-601D-simplified_zh_Hans_official": {
+        "exact_glyph": "思",
+        "code_point": "U+601D",
+        "query_form": "simplified_zh_Hans_official",
+        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_gf0013_2009_independent_characters",
+          "moe_modern_common_component_standard_2009"
+        ],
+        "registered_source_urls": {
+          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
+        },
+        "registered_license_notes": {
+          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
+        }
+      },
+      "character-form-601D-traditional_zh_Hant_official": {
+        "exact_glyph": "思",
+        "code_point": "U+601D",
+        "query_form": "traditional_zh_Hant_official",
+        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_modern_common_component_standard_2009",
+          "moe_tw_dictionary_character_variants_ids",
+          "cns11643_full_character_library"
+        ],
+        "registered_source_urls": {
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
+        },
+        "registered_license_notes": {
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
+        }
+      },
+      "character-form-601D-cross_script_ids_supplementary": {
+        "exact_glyph": "思",
+        "code_point": "U+601D",
+        "query_form": "cross_script_ids_supplementary",
+        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "chise_ids_database",
+          "cjkvi_ids_dataset",
+          "unicode_unihan_database"
+        ],
+        "registered_source_urls": {
+          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
+          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
+          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
+        },
+        "registered_license_notes": {
+          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
+        }
+      },
+      "character-form-6545-simplified_zh_Hans_official": {
+        "exact_glyph": "故",
+        "code_point": "U+6545",
+        "query_form": "simplified_zh_Hans_official",
+        "query_intent": "simplified Chinese exact-glyph independent-character and component standards",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_gf0013_2009_independent_characters",
+          "moe_modern_common_component_standard_2009"
+        ],
+        "registered_source_urls": {
+          "moe_gf0013_2009_independent_characters": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html"
+        },
+        "registered_license_notes": {
+          "moe_gf0013_2009_independent_characters": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying."
+        }
+      },
+      "character-form-6545-traditional_zh_Hant_official": {
+        "exact_glyph": "故",
+        "code_point": "U+6545",
+        "query_form": "traditional_zh_Hant_official",
+        "query_intent": "traditional Chinese exact-glyph official dictionary and component lookup",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "moe_modern_common_component_standard_2009",
+          "moe_tw_dictionary_character_variants_ids",
+          "cns11643_full_character_library"
+        ],
+        "registered_source_urls": {
+          "moe_modern_common_component_standard_2009": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+          "moe_tw_dictionary_character_variants_ids": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+          "cns11643_full_character_library": "https://www.cns11643.gov.tw/"
+        },
+        "registered_license_notes": {
+          "moe_modern_common_component_standard_2009": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+          "moe_tw_dictionary_character_variants_ids": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+          "cns11643_full_character_library": "Taiwan Open Government Data License, Version 1.0"
+        }
+      },
+      "character-form-6545-cross_script_ids_supplementary": {
+        "exact_glyph": "故",
+        "code_point": "U+6545",
+        "query_form": "cross_script_ids_supplementary",
+        "query_intent": "supplementary IDS and Unicode variant metadata cross-check",
+        "script_profile": "kaishu",
+        "registered_source_ids": [
+          "chise_ids_database",
+          "cjkvi_ids_dataset",
+          "unicode_unihan_database"
+        ],
+        "registered_source_urls": {
+          "chise_ids_database": "https://gitlab.chise.org/CHISE/ids",
+          "cjkvi_ids_dataset": "https://github.com/cjkvi/cjkvi-ids",
+          "unicode_unihan_database": "https://www.unicode.org/charts/unihan.html"
+        },
+        "registered_license_notes": {
+          "chise_ids_database": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+          "cjkvi_ids_dataset": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+          "unicode_unihan_database": "Follow the Unicode data files and terms accompanying the downloaded release."
+        }
+      }
+    },
+    "discovery_status": "search_unavailable",
+    "candidates": [],
+    "candidate_count": 0,
+    "inspected_sources": [],
+    "search_errors": [
+      {
+        "stage": "provider_configuration",
+        "error": "BRAVE_SEARCH_API_KEY is not configured; optional web research was skipped."
+      }
+    ],
+    "promotion": "blocked_until_claim_level_review",
+    "evidence_policy": "Web research was skipped because no search credential is configured. The composer continues with local reviewed knowledge; no web candidate or character-form claim was created or promoted.",
+    "database_persistence": {
+      "status": "stored",
+      "run_id": 3,
+      "candidate_rows": 0
+    }
+  },
   "$comment": "Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the LICENSE file in the project root for details.",
   "request_normalization": {
     "script_profile": "explicit",
