@@ -32,7 +32,10 @@ try:
         assess_taxonomy_candidates, select_ranked_applicable_findings,
     )
     from layer1_intelligence.notation_authoring.external_instance_evidence import apply_provisional_external_evidence
-    from layer1_intelligence.knowledge.knowledge_discovery import (
+    from layer1_intelligence.knowledge.reviewed_calligraphy_evidence import (
+    apply_reviewed_component_evidence, apply_reviewed_compound_stroke_evidence,
+)
+from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
         execute_web_discovery, load_reviewed_knowledge,
     )
@@ -113,6 +116,33 @@ class AuthoringRequest:
     external_character_evidence: list[dict[str, Any]] = field(default_factory=list)
     # Records whether optional request values were explicit, inferred, or defaulted.
     request_normalization: dict[str, str] = field(default_factory=dict)
+
+
+
+def _load_reviewed_calligraphy_evidence(knowledge_root: Path) -> dict[str, Any]:
+    """Load the curated exact-glyph component/compound evidence corpus."""
+    path = (
+        Path(knowledge_root) / "sources" / "calligraphy" / "reviewed"
+        / "kaishu_component_stroke_evidence_v1.json"
+    )
+    if not path.is_file():
+        return {"sources": [], "component_records": [], "compound_stroke_records": [],
+                "source_available": False}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read reviewed calligraphy evidence corpus: {path}") from exc
+    for key in ("sources", "component_records", "compound_stroke_records"):
+        if not isinstance(data.get(key, []), list):
+            raise ValueError(f"Reviewed calligraphy evidence field {key!r} must be a list")
+    return {
+        "sources": data.get("sources", data.get("source_assessments", [])),
+        "component_records": data.get("component_records", []),
+        "compound_stroke_records": data.get("compound_stroke_records", []),
+        "source_available": True,
+        "record_id": data.get("record_id"),
+        "version": data.get("version"),
+    }
 
 
 def _slug(value: str) -> str:
@@ -813,17 +843,30 @@ def _annotate_stroke_component_membership(score: dict[str, Any]) -> dict[str, in
                     isinstance(item, dict) and item.get("decomposition_status") != "verified_exact_glyph"
                     for item in components
                 )
+                reviewed_membership_by_stroke = {}
+                if components and not candidate_components:
+                    for component in components:
+                        for local_index, stroke_ref in enumerate(component.get("stroke_refs", []), start=1):
+                            if stroke_ref in reviewed_membership_by_stroke:
+                                reviewed_membership_by_stroke = {}
+                                break
+                            reviewed_membership_by_stroke[stroke_ref] = (
+                                component.get("component_id"), local_index,
+                                list(component.get("source_refs", [])),
+                                list(component.get("provenance_refs", [])),
+                            )
                 for stroke in strokes:
                     character_index = stroke.get("character_sequence_index", stroke.get("stroke_index"))
                     supplied_membership = stroke.get("component_membership", {})
+                    derived = reviewed_membership_by_stroke.get(stroke.get("stroke_id"))
                     component_id = stroke.get("component_id") or (
                         supplied_membership.get("component_id")
                         if isinstance(supplied_membership, dict) else None
-                    )
+                    ) or (derived[0] if derived else None)
                     component_index = stroke.get("component_sequence_index") or (
                         supplied_membership.get("component_sequence_index")
                         if isinstance(supplied_membership, dict) else None
-                    )
+                    ) or (derived[1] if derived else None)
                     if isinstance(component_id, str) and component_id in known_component_ids and isinstance(component_index, int) and not isinstance(component_index, bool) and component_index >= 1:
                         assigned += 1
                         membership = {
@@ -832,7 +875,8 @@ def _annotate_stroke_component_membership(score: dict[str, Any]) -> dict[str, in
                             "component_sequence_index": component_index,
                             "character_sequence_index": character_index,
                             "review_required": candidate_components or stroke.get("component_membership_review_required", False),
-                            "source_refs": list(stroke.get("source_refs", [])),
+                            "source_refs": list(stroke.get("source_refs", [])) or (derived[2] if derived else []),
+                            "provenance_refs": derived[3] if derived else [],
                         }
                     else:
                         unresolved += 1
@@ -1180,7 +1224,11 @@ def compose_score(
     component_structure_coverage = _attach_character_component_candidates(
         score, effective_knowledge_root
     )
-    compound_structure_coverage = _annotate_compound_stroke_structures(score)
+    reviewed_evidence = _load_reviewed_calligraphy_evidence(effective_knowledge_root)
+    reviewed_component_coverage = apply_reviewed_component_evidence(
+        score, reviewed_evidence["component_records"], reviewed_evidence["sources"],
+        script_profile=request.script_profile,
+    )
     _apply_spatial_annotations(score, request)
     if request.rhythm is None:
         _materialize_default_rhythm_events(score)
@@ -1190,12 +1238,21 @@ def compose_score(
         else request.external_character_evidence,
         script_profile=request.script_profile,
     )
+    # Run the compound-stroke audit after all stroke-plan enrichment. Component
+    # evidence and compound constituent evidence remain independent tracks.
+    compound_structure_coverage = _annotate_compound_stroke_structures(score)
+    reviewed_compound_coverage = apply_reviewed_compound_stroke_evidence(
+        score, reviewed_evidence["compound_stroke_records"],
+        script_profile=request.script_profile,
+    )
     # External evidence may add or replace stroke plans; annotate membership
     # only after all plan-authoring stages have completed.
     component_membership_coverage = _annotate_stroke_component_membership(score)
     coverage = retrieve_knowledge(request, knowledge_root)
     coverage["character_component_structure"] = component_structure_coverage
+    coverage["reviewed_component_evidence"] = reviewed_component_coverage
     coverage["compound_stroke_structure"] = compound_structure_coverage
+    coverage["reviewed_compound_stroke_evidence"] = reviewed_compound_coverage
     coverage["component_membership"] = component_membership_coverage
     coverage["character_knowledge"] = character_knowledge
     coverage["external_instance_evidence"] = coverage_external_evidence
