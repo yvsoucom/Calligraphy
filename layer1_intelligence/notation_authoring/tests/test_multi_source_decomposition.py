@@ -60,6 +60,10 @@ class MultiSourceDecompositionTests(unittest.TestCase):
             item["provenance_id"] == "prov-decomposition-babelstone_ids"
             for item in score["provenance"]
         ))
+        self.assertTrue(any(
+            item["evidence_status"] == "unparsed_source_expression"
+            for item in conflict["alternatives"]
+        ))
 
     def test_atomic_glyph_is_not_forced_into_component_tree(self):
         repo_root = Path(__file__).resolve().parents[3]
@@ -73,6 +77,8 @@ class MultiSourceDecompositionTests(unittest.TestCase):
         character = score["work"]["pages"][0]["lines"][0]["characters"][0]
         self.assertEqual(report["atomic_or_unexpanded"], 1)
         self.assertNotIn("component_tree", character)
+        self.assertEqual(len(report["conflict_occurrences"]), 1)
+        self.assertIsNone(report["conflict_occurrences"][0]["selected_source"])
 
 
 if __name__ == "__main__":
