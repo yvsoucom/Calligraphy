@@ -7643,3 +7643,16 @@ The user approved implementation of the previously saved character-form research
 - The failure was a stale expected request count: traditional-scope research correctly creates three contexts (simplified official, traditional official, supplementary IDS/Unicode), not two. Updated the test expectation to three in commit `075c45478fc03fa5f3ac63502733ed19c52a8ba4`.
 - The Actions push also started the existing Li Bai regeneration workflow as a repository automation side effect. Its focused tests passed and score generation/validation completed, but its automated push was rejected because the branch had advanced concurrently. Therefore its generated score and coverage were not committed to the branch; no authoritative Layer-2 score file was changed by that run.
 - The full suite must be rerun after the request-count correction. The Li Bai regeneration workflow's uncommitted runner output is not accepted as a score update.
+
+
+### Final validation — all checks passed
+- Corrected the traditional-scope request-count test in commit `075c45478fc03fa5f3ac63502733ed19c52a8ba4`: the applicable search plan contains three separate research contexts.
+- Triggered final test run #2410 (`52181830056`) on commit `7028dc58ab62efb4b382017b1c6b8a887af1ab8a`.
+- **GitHub Actions conclusion: success.**
+  - CWSR v1.2.1 schema and semantic conformance tests: passed.
+  - Layer-1 notation-authoring focused tests: passed.
+  - Complete repository unittest suite: passed.
+- Run URL: https://github.com/yvsoucom/Calligraphy/actions/runs/52181830056
+- The earlier Li Bai regeneration workflow was an automatic path-triggered side effect of changing composer/classification files. It generated and validated a score in its runner, but its attempted push was rejected because the branch had moved; no score or coverage update from that run reached the branch. This task therefore leaves the authoritative Li Bai score unchanged.
+- No Li Bai score was regenerated or committed as part of this repair. No Layer-2 score instance was changed by the repair. `master` remains untouched.
+- Corrective source/test commits: `8c523300003a9747ef0f266b770db9931ceff74b`, `0f6679b2ac53b6c444bb4e7fa5e42f841829b48b`, `96dae60ffdb7169bdcba691d9747830004f0f145`, `6fa2cc1810c2d077fd8a9d802c563aadb77f0e46`, `075c45478fc03fa5f3ac63502733ed19c52a8ba4`.
