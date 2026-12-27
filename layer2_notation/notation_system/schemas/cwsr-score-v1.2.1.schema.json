@@ -802,6 +802,23 @@
         },
         "geometry": {
           "$ref": "#/$defs/relativeGeometry"
+        },
+        "component_membership": {
+          "$ref": "#/$defs/componentMembership"
+        },
+        "component_sequence_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "character_sequence_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "compound_stroke_structure": {
+          "$ref": "#/$defs/compoundStrokeStructure"
         }
       }
     },
@@ -1119,6 +1136,15 @@
         },
         "geometry": {
           "$ref": "#/$defs/relativeGeometry"
+        },
+        "parent_component_id": {
+          "$ref": "#/$defs/id"
+        },
+        "child_component_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/stringArray"
         }
       }
     },
@@ -1547,6 +1573,92 @@
           "type": "string"
         }
       }
+    },
+    "componentMembership": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "component_id",
+        "review_required"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "ASSIGNED",
+            "UNRESOLVED"
+          ]
+        },
+        "component_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "component_sequence_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "character_sequence_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "provenance_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "compoundStrokeStructure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "constituent_stroke_ids",
+        "sequence_order",
+        "review_required"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "CONSTITUENT_SEQUENCE_AUTHORED",
+            "UNRESOLVED_CONSTITUENT_SEQUENCE"
+          ]
+        },
+        "constituent_stroke_ids": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "sequence_order": {
+          "enum": [
+            "explicit_order",
+            "unknown"
+          ]
+        },
+        "review_required": {
+          "type": "boolean"
+        },
+        "authoring_origin": {
+          "type": "string"
+        },
+        "source_refs": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
     }
-  }
+  },
+  "$comment": "Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the LICENSE file in the project root for details."
 }
