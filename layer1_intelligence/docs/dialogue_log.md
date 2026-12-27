@@ -7201,3 +7201,40 @@ The user approved checking the full-suite workflow triggered by the dialogue-log
 - This confirms the documentation/log commit itself also passed the repository CI workflow; the earlier implementation validation remains recorded above.
 - No code or schema changes were needed in this follow-up. The strict CWSR character contract and removal of obsolete candidate artifacts remain as recorded above.
 - Branch remains `research/three-layer-agi`; `master` remains untouched.
+
+## 2026-12-28 — Regenerate authoritative Li Bai CWSR v1.2.1 Layer-2 score
+
+### Request and execution
+- Updated `layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt` to remove the stale candidate-output instruction and align it with the strict development-stage contract: regenerate the canonical authoritative score in place; no backward compatibility; every character must carry a binary `character_form_type` and a separate evidence object.
+- The request retains the four-line poem as ordinary text input and uses the reusable `general_cwsr_composer.py` through `tools/generate_cwsr_score.py`. No poem-specific fixture generator was used.
+- GitHub Actions regeneration run `52173121184` completed successfully: https://github.com/yvsoucom/Calligraphy/actions/runs/52173121184
+- The workflow ran focused resolver/composer/classification/schema tests, generated the score, passed schema and semantic validation, and committed the regenerated score plus coverage report.
+- Full repository test workflow `52173121273` also completed successfully: https://github.com/yvsoucom/Calligraphy/actions/runs/52173121273
+
+### Regenerated Layer-2 artifacts
+- Authoritative score: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`
+- Coverage report: `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`
+- Generation commit: `95a65f2c0d68f777656e098b74eab12002000741`
+- Score blob: `a675eb48988e22b3c10208f0389161f67a2186d0`
+- Coverage blob: `2970e8e2fee37250b9b84803262bfabf78da7217`
+- Score remains CWSR `1.2.1`, ID `cwsr-libai-jingyesi-kaishu-v1-2-1`, on branch `research/three-layer-agi`.
+
+### Structural and evidence checks
+- 1 page, 4 lines, 20 character occurrences, 17 distinct glyphs.
+- All 20 character occurrences carry the required binary class and separate evidence object:
+  - 6 independent / verified
+  - 2 compound / verified
+  - 12 independent / provisional (review required)
+- 153 stroke instances were regenerated. Every stroke carries a character-global sequence index and component-membership object; 137 memberships remain explicitly unresolved/review-required rather than inferred from pictorial decomposition.
+- 172 RHYTHM events are present.
+- No stroke geometry fields (paths, medians, coordinates, trajectories or bounding boxes) were found in the Layer-2 score.
+
+### Remaining authoring/knowledge gaps (do not treat regeneration success as full semantic completion)
+- The coverage report's hierarchical knowledge analysis plan remains pending: 0 of 179 tasks completed. It is a coverage/review plan, not evidence that all WORK/RHYTHM/PERFORMANCE knowledge has been researched.
+- The score currently has no `performance.events`; it contains the six neutral preparation actions/resources only. No unsupported brush-execution details were invented.
+- These gaps should be addressed in subsequent Layer-1 knowledge research and score authoring, not hidden by weakening the schema or fabricating performance data.
+
+### Final status
+- Regeneration, focused tests, schema/semantic validation and full repository CI succeeded.
+- Canonical Layer-2 score and its coverage report are committed on `research/three-layer-agi`.
+- `master` was not modified.
