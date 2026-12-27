@@ -98,11 +98,15 @@
           "glyph": "𠤕"
         },
         {
-          "glyph": "龴",
+          "glyph": "intermediate:39595",
           "operator": "d",
           "components": [
-            "龴",
-            "疋"
+            {
+              "glyph": "龴"
+            },
+            {
+              "glyph": "疋"
+            }
           ]
         }
       ],
@@ -178,11 +182,15 @@
           "glyph": "兴"
         },
         {
-          "glyph": "二+㇑",
+          "glyph": "intermediate:37024",
           "operator": "lock",
           "components": [
-            "二",
-            "㇑"
+            {
+              "glyph": "二"
+            },
+            {
+              "glyph": "㇑"
+            }
           ]
         }
       ],
@@ -270,10 +278,12 @@
       "operator": "d/t",
       "components": [
         {
-          "glyph": "㇛",
+          "glyph": "intermediate:99836",
           "operator": "rd",
           "components": [
-            "㇛"
+            {
+              "glyph": "㇛"
+            }
           ]
         },
         {
