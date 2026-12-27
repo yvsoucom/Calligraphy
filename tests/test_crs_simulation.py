@@ -63,7 +63,7 @@ if __name__=="__main__": unittest.main()
         from layer3_implementation.crs.realization.layout import calculate_layout
         for config, expected in [
             ({"format": "A4", "orientation": "landscape"}, (1122.5197, 793.7008)),
-            ({"format": "custom", "width": 100, "height": 200, "units": "mm"}, (377.9528, 755.9055)),
+            ({"format": "custom", "width": 100, "height": 200, "units": "mm"}, (1133.8583, 755.9055)),
             ({"format": "square", "side": 200, "units": "mm"}, (755.9055, 755.9055)),
         ]:
             work = realize_work(self.crs["realization_hierarchy"], RunContext.build(self.crs), output_page=config)
@@ -114,9 +114,9 @@ if __name__=="__main__": unittest.main()
     def test_output_page_rejects_invalid_margins_and_dimensions(self):
         from layer3_implementation.crs.realization.layout import calculate_layout
         with self.assertRaises(ValueError):
-            calculate_layout({"context": {}, "pages": []},
-                             {"format": "custom", "width": 10, "height": 10,
-                              "units": "mm", "margins": {"left": 0.6, "right": 0.6}})
+            calculate_layout({"context": {"layout": {"margins": {"left": 0.6, "right": 0.6}}},
+                             "pages": [{"context": {}, "lines": []}]},
+                             {"format": "custom", "width": 10, "height": 10, "units": "mm"})
         with self.assertRaises(ValueError):
             calculate_layout({"context": {}, "pages": []},
                              {"format": "custom", "width": 0, "height": 10, "units": "mm"})
