@@ -1093,18 +1093,18 @@ def compose_score(
         "source_segmented_stroke_units": sum(
             len(
                 character.get("information", {}).get("attributes", {})
-                .get("source_stroke_segmentation", {}).get("strokes", [])
+                .get("source_stroke_segmentation", {}).get("stroke_count", 0)
             )
             for page in score["work"]["pages"]
             for line in page["lines"]
             for character in line["characters"]
         ),
         "reason": (
-            "Every character occurrence has either a determinate typed stroke plan or an exact "
-            "source-supported segmentation-only record. Segmentation-only records preserve "
-            "stroke identity/order without geometry or stroke-type claims. Source-derived "
-            "primary-feature plans may still disclose unresolved subordinate subtype detail; "
-            "human-authored or human-edited plans remain instance-specific and provenance-backed."
+            "Every character occurrence has a determinate ordered stroke plan. Source-segmented "
+            "units retain their stable identity and order without copying path coordinates or "
+            "claiming a Chinese stroke-name/subtype. Source-derived primary-feature plans may "
+            "still disclose unresolved subordinate subtype detail; human-authored or human-edited "
+            "plans remain instance-specific and provenance-backed."
         ),
     })
     # Append Composer-default provenance after knowledge provenance so the
