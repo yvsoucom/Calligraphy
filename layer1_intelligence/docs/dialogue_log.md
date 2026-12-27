@@ -6451,3 +6451,56 @@ The Li Bai CRS score instance was **not** regenerated. The existing Li Bai evide
 
 ### Validation status
 The preceding CI run `52144626038` failed on the two integration issues recorded above (schema rejection of `compound_stroke_structure` and unsupported `sourced_candidate` provenance enum), plus tests exercising those paths. The schema/composer corrections and a focused membership test have since been committed. No successful CI result for the latest patch head has yet been observed; do not treat validation as passed until a fresh workflow completes successfully.
+
+
+## 2026-12-28 — Required stroke component membership, Li Bai candidate regeneration, and CRS gate review
+
+### User direction
+The user clarified that stroke notation must state not only stroke sequence but also which character component each stroke belongs to. The user approved patching CWSR v1.2.1, updating the generic composer, regenerating the Li Bai 《静夜思》 score candidate, reviewing the evidence, and saving this discussion.
+
+### CWSR v1.2.1 contract
+- Stroke sequence is represented at two distinct scopes: `character_sequence_index` for the whole-character order and `component_sequence_index` for the order within the assigned component.
+- Every newly composed/saved score carries `component_membership` with either `ASSIGNED` (component ID plus local sequence index) or `UNRESOLVED` (null component and local index, with review required).
+- An assigned component ID must exist in the character's declared component tree. A candidate decomposition forces review-required status; an assignment is not CRS-ready until the component tree and assignment are reviewed.
+- JSON Schema keeps these fields optional for legacy artifact readability. The semantic validator exposes strict `require_component_membership=True` mode, and the generic composer and score-save path invoke that strict mode. Legacy scores remain readable under non-strict semantic validation.
+- Compound-stroke constituent grouping remains separately explicit; no sequence is inferred from a compound name.
+
+### Composer changes
+- The generic composer materializes recursive CJK decomposition data as typed Layer-2 component candidates, retaining source attribution, license and review limitations.
+- The composer annotates component membership only after all source/external stroke-plan enrichment has completed. It does not infer stroke membership from a pictorial decomposition or reusable component inventory.
+- If a human-edited plan is saved, the save path adds explicit unresolved membership where no reviewed assignment exists.
+- Generated score and coverage JSON include a top-level `$comment` carrying the repository MIT notice.
+
+### Li Bai candidate regeneration
+The generic composer workflow succeeded (GitHub Actions run [52147824847](https://github.com/yvsoucom/Calligraphy/actions/runs/52147824847)) and committed the separate candidate:
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.json`
+- `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.geometry_free_candidate.coverage.json`
+- Generated score ID: `cwsr-libai-jingyesi-kaishu-v1-2-1-component-membership-candidate`
+- Generated commit: `85b26044c6f8b282380abe81b8dd0b0afa3dd37b`
+- Both JSON artifacts contain the required MIT `$comment` notice.
+
+Candidate counts:
+- 20 character occurrences; 17 distinct glyphs.
+- 153 stroke occurrences.
+- 20 sourced pictorial component-tree candidates across the 20 occurrences; all remain candidates pending exact-glyph/script review.
+- 0 stroke-to-component assignments; all 153 component memberships are explicitly `UNRESOLVED`.
+- The local GF 0023-2020 transcription provides primary-feature sequences for 14 of the 17 distinct glyphs. The remaining three (疑、霜、望) use Hanzi Writer Data 2.0.1 source-ordered font-derived segmentation/geometry evidence only.
+- Compiler preview classifies 111 strokes as primary-feature-only and 42 as geometry-only. No reviewed compound-stroke classifications or calligraphic target trajectories are present.
+
+### CRS preview and readiness
+- CRS v0.4.0 review preview succeeded on run [52148178024](https://github.com/yvsoucom/Calligraphy/actions/runs/52148178024).
+- The preview is a typographic/layout preview, not a calligraphy simulation.
+- Its CRP diagnostic reports 153 strokes unresolved for CRS generation, including all 153 with unresolved component membership.
+- The corrected decomposition diagnostic reports 20 sourced pictorial candidates pending exact-glyph/script review and 0 glyphs without any component candidate.
+- The fail-closed diagnostic `CRS_SCORE_INSTANCE_BLOCKED_UNRESOLVED_STROKES` remains an ERROR. No CRS score instance was generated.
+
+### Full validation and preservation
+- Full CWSR conformance and repository unittest workflow passed on run [52148178036](https://github.com/yvsoucom/Calligraphy/actions/runs/52148178036).
+- Focused CRS contract tests and preview rendering passed on run [52148178024](https://github.com/yvsoucom/Calligraphy/actions/runs/52148178024).
+- The authoritative Li Bai CWSR v1.2.1 source score remains unchanged.
+- No simulator or renderer implementation was changed; the preview renderer only consumes the compiled candidate.
+- Work remains on `research/three-layer-agi`; `master` is untouched.
+- No stroke membership, detailed subtype, compound decomposition, brush trajectory, or calligraphic geometry was invented.
+
+### Remaining evidence work
+For each of the 17 distinct glyphs, promote a component tree only after exact-glyph and script-applicable review. Then establish each stroke's component membership and component-local sequence from direct evidence, independently verify compound-stroke classification and source-specific calligraphic realization geometry, and rerun the fail-closed CRS readiness gate. Until then, the candidate is useful as a structured review artifact but not a ready CRS score instance.
