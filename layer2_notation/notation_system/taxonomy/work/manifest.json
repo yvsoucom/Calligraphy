@@ -38,7 +38,7 @@
     {
       "path": "character_structure.json",
       "role": "character_structure",
-      "concept_count": 30
+      "concept_count": 31
     },
     {
       "path": "line_composition.json",
@@ -66,7 +66,7 @@
       "concept_count": 11
     }
   ],
-  "concept_count": 172,
+  "concept_count": 173,
   "governance": {
     "concept_owns_optional_symbol": true,
     "standalone_symbol_registry": false,

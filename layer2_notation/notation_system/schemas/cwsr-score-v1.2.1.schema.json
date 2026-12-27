@@ -1858,6 +1858,25 @@
         },
         "geometry": {
           "$ref": "#/$defs/relativeGeometry"
+        },
+        "position": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "top",
+            "bottom",
+            "middle",
+            "upper_left",
+            "lower_left",
+            "upper_right",
+            "lower_right",
+            "enclosing",
+            "enclosed",
+            "overlay",
+            "underlay"
+          ],
+          "description": "Qualitative positional role of this child under its parent IDS operator."
         }
       },
       "allOf": [
@@ -1988,6 +2007,15 @@
         },
         "notes": {
           "type": "string"
+        },
+        "character_form_type": {
+          "type": "string",
+          "enum": [
+            "independent",
+            "compound",
+            "undetermined"
+          ],
+          "description": "Reviewed classification of the exact glyph as an independent or compound character."
         }
       }
     }

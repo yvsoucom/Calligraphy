@@ -24,6 +24,11 @@ from typing import Any, Iterable
 from jsonschema import Draft202012Validator
 
 try:
+    from layer1_intelligence.notation_authoring.component_decomposition import apply_reviewed_component_trees
+except ImportError:
+    from component_decomposition import apply_reviewed_component_trees
+
+try:
     from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
         build_hierarchical_analysis_plan, complete_hierarchical_analysis,
     )
@@ -119,6 +124,8 @@ class AuthoringRequest:
     external_character_evidence: list[dict[str, Any]] = field(default_factory=list)
     # Explicit IDS trees keyed by character_id (preferred) or glyph; never inferred from candidates.
     component_trees: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # Recursively use reviewed exact-scope component records unless disabled.
+    auto_decompose_components: bool = True
     # Records whether optional request values were explicit, inferred, or defaulted.
     request_normalization: dict[str, str] = field(default_factory=dict)
 
@@ -588,6 +595,8 @@ def _validate_request(request: AuthoringRequest) -> None:
     for key, tree in request.component_trees.items():
         if not isinstance(key, str) or not key or not isinstance(tree, dict):
             raise ValueError("component_trees entries require non-empty string keys and object values")
+    if not isinstance(request.auto_decompose_components, bool):
+        raise ValueError("auto_decompose_components must be a boolean")
 
 
 def apply_human_stroke_plan(
@@ -1334,6 +1343,11 @@ def compose_score(
         character_form=target_character_form,
     )
     component_tree_coverage = _apply_explicit_component_trees(score, request)
+    component_tree_coverage["reviewed_auto_decomposition"] = apply_reviewed_component_trees(
+        score, reviewed_evidence["component_records"],
+        script_profile=request.script_profile, character_form=target_character_form,
+        enabled=request.auto_decompose_components,
+    )
     _apply_spatial_annotations(score, request)
     if request.rhythm is None:
         _materialize_default_rhythm_events(score)

@@ -695,6 +695,28 @@
         "review_required": true
       },
       "relations": []
+    },
+    {
+      "id": "cwsr.work.character.structure.compound_character",
+      "domain": "WORK",
+      "family": "character.structure",
+      "name": {
+        "zh": "合体字结构",
+        "en": "Compound-character structure"
+      },
+      "definition": {
+        "zh": "由两个或更多可识别图形部件组合形成的字形结构；须记录部件层级与相对位置，并绑定具体字形、书体和证据。",
+        "en": "A character form composed of two or more identifiable graphic components; record component hierarchy and relative positions, tied to a specific glyph form, script profile, and evidence."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "SOURCE_SUPPORTED",
+      "evidence": {
+        "basis": "CWSR recursive component-tree model; CNS11643 component decomposition guidance; Unicode IDS operator model.",
+        "review_required": true
+      },
+      "relations": []
     }
   ],
   "ids_operator_registry": {

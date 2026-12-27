@@ -157,6 +157,11 @@ def validate_score(
         if tree_script != score_script:
             errors.append(f"{path}.script_profile: must match score metadata script_profile {score_script!r}")
         root_node = tree.get("root")
+        character_form_type = tree.get("character_form_type")
+        if character_form_type == "independent" and isinstance(root_node, dict) and root_node.get("children"):
+            errors.append(f"{path}.character_form_type: independent characters cannot have component children")
+        if character_form_type == "compound" and isinstance(root_node, dict) and not root_node.get("children"):
+            errors.append(f"{path}.character_form_type: compound characters require component children")
         if not isinstance(root_node, dict):
             errors.append(f"{path}.root: must be an object")
             return
@@ -176,6 +181,16 @@ def validate_score(
                 errors.append(f"{node_path}.component_id: must reference a declared character component")
             children = node.get("children", [])
             operator = node.get("relation_operator")
+            expected_positions = {
+                "⿰": ["left", "right"], "⿱": ["top", "bottom"],
+                "⿲": ["left", "middle", "right"], "⿳": ["top", "middle", "bottom"],
+            }
+            if operator in expected_positions and isinstance(children, list):
+                for position_index, child in enumerate(children):
+                    if isinstance(child, dict) and child.get("position") is not None:
+                        expected = expected_positions[operator][position_index]
+                        if child.get("position") != expected:
+                            errors.append(f"{node_path}.children[{position_index}].position: inconsistent with IDS operator {operator!r} operand order")
             if children:
                 if operator is None:
                     errors.append(f"{node_path}.relation_operator: required for a non-leaf node")
