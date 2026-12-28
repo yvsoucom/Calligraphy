@@ -9103,3 +9103,31 @@ Do not add reported headline coverage figures together: sources overlap and some
 
 This is a recommendation, not an implementation decision. No dataset was downloaded or acquired; no source license was independently cleared; no parser or importer was written; no schema, table, migration or database record was changed; no import was run. The current schema-v5 `character_decomposition_parts` design appears suitable for parsed IDS trees with the limitations above, but a read-only schema/data audit and isolated pilot are recommended before any production import. The user must explicitly approve a concrete implementation plan and affected paths before changes to the tracked database or project files beyond this discussion log. `master` remains untouched.
 
+
+
+## 2026-12-29 — Updated importer authorization and Layer-2 taxonomy reconciliation
+
+**User direction**
+
+The user authorized use of the updated trusted-data importer to update the tracked SQLite knowledge database on `research/three-layer-agi`. If import-time conflicts with Layer-2 taxonomies are found, the user authorized patching the affected taxonomies. The user also requested that this discussion be saved here. `master` is not the target branch for this work.
+
+**Importer and package audit**
+
+- The updated importer is `layer1_intelligence/knowledge/trusted_data_import.py`; it accepts package schema versions 1.0.0 and 2.0.0 and retains source/document/record identity safeguards. Imported claims remain unreviewed unless separately reviewed.
+- The existing apply workflow is `.github/workflows/apply-layer1-resource-import.yml`. It invokes the importer against the tracked SQLite database, validates schema version 6, SQLite integrity and foreign keys, then commits and pushes only the database to the triggering branch. It currently requires a `workflow_dispatch` event and the explicit confirmation string `APPLY_AND_PUBLISH`.
+- Three candidate packages were inspected: (1) GF0013 plus project registries: 7 sources, 7 documents, 257 claims, 256 characters, 256 character-form assessments and 394 component-registry entries; (2) GF0014 component inventory: 1 source, 1 document, 1 claim and 514 component-registry entries; (3) GF0014 structural knowledge: 1 source, 1 document, 21 claims, 8 character records and 3 decomposition candidates.
+- The three GF0014 decomposition records remain explicitly marked `ocr_transcription_candidate_unverified`: 分 → 八 + 刀, 相 → 木 + 目, and 朋 → 月 + 月. They must remain candidate/unverified; do not promote them to verified facts or infer additional decompositions from component inventory membership.
+- The existing connected GitHub integration does not expose a workflow-dispatch operation, and this execution environment does not contain a local clone of the repository. Therefore no importer run or SQLite mutation is claimed in this entry. The database import remains pending an available authorized execution path. Do not substitute a preview result or claim success without inspecting the actual importer run and resulting database commit.
+
+**Layer-2 taxonomy conflict patch**
+
+- The current WORK manifest at `layer2_notation/notation_system/taxonomy/work/manifest.json` declares 9 concept files and 173 concepts (including the Kaishu-specific stroke-type file and spatial-geometry/grid concepts).
+- The taxonomy README was stale: it reported 7 family partitions and 119 concepts and omitted the two current partitions. The README has now been corrected to report 9 concept files and 173 concepts and to enumerate the full WORK taxonomy coverage.
+- This is a documentation reconciliation only. No canonical concept IDs, definitions, status values, or taxonomy manifest records were changed.
+- A separate previously audited duplicate remains: the 32-entry supporting Kaishu stroke-type registry uses `KAI.STROKE.*` identifiers for the same stroke-name inventory represented by canonical `cwsr.work.stroke.type.kaishu.*` concepts. Preserve the canonical CWSR IDs; do not maintain two competing authoritative ID systems. Any metadata merge/crosswalk must be reviewed record-by-record before modifying or deleting supporting entries.
+
+**Validation and safety boundary**
+
+- README correction was made on `research/three-layer-agi` only. `master` was not modified.
+- Before or after the authorized importer run, verify package-level conflict handling, all imported record categories, idempotency, SQLite `PRAGMA integrity_check`, `PRAGMA foreign_key_check`, schema version 6, WAL checkpointing, and preservation of existing production data. A successful preview alone is not evidence that the tracked database was updated.
+- Keep source provenance, duplicate source-specific component identities, alternative decompositions and unresolved records. Trusted source status is not the same as factual review or Layer-2 promotion.
