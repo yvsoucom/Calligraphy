@@ -8916,3 +8916,35 @@ The repository-wide test suite must also be checked on the post-reconciliation b
 - The test workflow persisted the validated SQLite binary in database-only commit 9884ad8077549c4ea94c58e9fd6a880338edca74. Current database Git blob SHA: 4d5c933d1bd3312f947e516fabf6bb7b3f59f2f1. This is a SQLite binary re-publication by the successful schema-v4 CI workflow; the run reported no migration/integrity/FK error.
 - Final source/test changes remain on research/three-layer-agi. The branch comparison reports 122 commits ahead and 1 behind master; this is a diverged branch state, not a merge. master remains untouched.
 
+
+
+## 2026-12-29 — Policy for retiring schema-v3 compatibility tables after v4 migration
+
+**User question:** Should schema-v3 tables be removed if all their data has already been migrated to schema-v4 tables? The user also requested that this discussion be saved.
+
+### Decision and recommendation
+
+Adopt a **retire-after-verification** policy rather than keeping duplicate v3 tables indefinitely or deleting them immediately after a row copy.
+
+- Schema-v4 normalized tables are the authoritative representation for current application reads and writes.
+- A v3 table that is fully and losslessly represented in v4, has no remaining application/test/workflow dependencies, and is not needed for provenance, recovery or migration compatibility should be retired from the active database schema.
+- Do not delete migration history, source/evidence provenance, stable legacy identifiers/crosswalks, or other information needed to explain where migrated records came from.
+- A legacy compatibility table or field may remain temporarily while a fallback reader, importer, external consumer or rollback requirement still depends on it. Such retention must be explicit, documented, and time-bounded where practical; it must not be mistaken for a second authoritative data model.
+- In particular, the current v4 design retained the old `components` table and `parts_json` as compatibility/archive surfaces, while normalized component entities/forms and `character_decomposition_parts` are authoritative for new retrieval. The discovery reader was reported to prefer normalized part rows and use `parts_json` only as a fallback. This means those legacy surfaces have not yet been proven safe to remove solely by the earlier migration-preservation audit.
+
+### Required pre-deletion audit
+
+Before dropping any v3 table or column, perform a table-by-table dependency and data-equivalence audit on the current research branch:
+
+1. Inventory every v3-era table/column and classify it as authoritative, compatibility fallback, provenance/archive, migration metadata, or obsolete.
+2. Search application code, SQL, tests, fixtures, views, triggers, importers, reports and CI workflows for reads/writes and foreign-key dependencies.
+3. Verify complete row/field equivalence and relationship preservation in the v4 representation, including duplicate occurrences, ordering, unresolved identities, nulls, source-specific records and legacy-ID traceability. Row counts alone are insufficient.
+4. Confirm that all supported readers and writers use v4 and that no required fallback path remains.
+5. Test a migration on a copy of the tracked database, including foreign-key and integrity checks, full tests, and repeated initialization. Confirm transaction/rollback behavior and document the recovery path.
+6. Drop only the individually approved obsolete tables/columns in a new versioned migration. Keep migration scripts and schema migration history; never rewrite historical migrations already applied to published databases.
+7. Re-run the real-data preservation audit against the resulting database and verify the tracked SQLite artifact and CI workflow.
+
+### Current scope and safety
+
+This is an architectural policy and audit requirement, **not authorization to drop tables now**. The earlier schema-v3-to-v4 audit established preservation and integrity, but did not prove that every legacy compatibility surface is dependency-free or unnecessary for provenance/recovery. No database, schema, code, tests or workflow files were changed as part of this discussion. Work remains confined to `research/three-layer-agi`; `master` is not to be modified or merged.
+
