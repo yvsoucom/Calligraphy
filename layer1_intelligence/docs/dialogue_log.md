@@ -8556,3 +8556,10 @@ The focused `test_missing_brave_key_skips_web_candidates_without_failing` also i
 ### Validation
 
 Implementation commit and GitHub Actions run details are to be appended after the workflow and focused tests complete. A successful generation is not considered sufficient by itself: verify the database guard, the canonical-score-only publication gate, and full Calligraphy CI separately.
+
+
+### Follow-up verification: mutation remains; isolate the responsible stage
+
+The first verification after commit `e3a3d2eed7ae4f6b14efa346dd9818fcf78ec14c` (Li Bai run #65, GitHub run ID `52358025412`) still failed at the final database unchanged guard. Focused tests, score generation and ephemeral coverage validation all passed, but the tracked SQLite binary still differed. Therefore the newly gated character-form research persistence path was one confirmed write path, but it was not the only cause of the observed mutation.
+
+No database or coverage report was published. The database guard remains enabled. Added an intermediate guard immediately after the focused test step and before score generation. The next run will establish whether the remaining mutation is already present after the focused tests or is introduced during generation. Do not bypass or weaken either guard. The full Calligraphy CI run `52358025404` was still in progress at this log update; its final result must be checked separately.
