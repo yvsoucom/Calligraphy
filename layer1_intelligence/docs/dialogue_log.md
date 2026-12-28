@@ -8507,3 +8507,21 @@ The separate general Calligraphy suite run `52353170913` was cancelled while the
 ### Final status
 
 Li Bai 《静夜思》 has now been regenerated through the general CWSR composer on GitHub, validated, and its generated coverage/database updates published. The canonical score file is byte-identical to its prior version because this run produced the same score content; no forced rewrite was made. The first failed trigger attempt and its correction are retained above for auditability. `master` was not changed.
+
+
+## 2026-12-29 — Li Bai regeneration workflow: score-only publication
+
+The user clarified the publication boundary: keep publishing the canonical Li Bai CWSR score JSON when its contents change, but remove the workflow's database import/publication and coverage-report publication.
+
+Updated `.github/workflows/generate-libai-score.yml` on `research/three-layer-agi` (workflow edit commit `0737bce155de710f366290223a126dea2d39a3a5`):
+
+- Kept the focused resolver/composer/schema tests and the general-composer generation/validation command.
+- Kept coverage-report generation and added a JSON readability check, but redirected the report to `$RUNNER_TEMP/libai_jingyesi_kaishu_v1.2.1.coverage.json`; it is ephemeral to the CI run and is not committed.
+- Removed the SQLite checkpoint, journal-mode normalization, and database publication steps.
+- Removed coverage-report publication.
+- Kept conditional publication of only `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`; the workflow creates a commit and pushes only when that canonical score has a diff.
+- Added a fail-closed check that the tracked `data/layer1_intelligence/knowledge.sqlite3` has not changed, and that no generated workspace changes exist other than the canonical score.
+
+The composer may still consult the Layer-1 SQLite database as read-only context: `retrieve_sqlite_knowledge` opens it with SQLite `mode=ro` and explicitly reports no promotion or score mutation. This is retrieval, not import. The workflow no longer writes, checkpoints, or publishes the database. The database remains a tracked repository artifact; this change does not remove it or alter the separate knowledge-import tooling.
+
+At the time of this log entry, the workflow edit is committed. A post-edit Actions run has not yet been used to verify the revised workflow end-to-end; that validation status must be recorded separately after a run completes.
