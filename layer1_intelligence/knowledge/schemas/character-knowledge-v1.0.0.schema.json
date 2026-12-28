@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the repository-root LICENSE file.",
   "$id": "https://github.com/yvsoucom/Calligraphy/blob/research/three-layer-agi/layer1_intelligence/knowledge/schemas/character-knowledge-v1.0.0.schema.json",
   "title": "Layer-1 Character Knowledge Document",
   "description": "Extensible character-level knowledge. Stable identities, claims, evidence, decomposition relations and review decisions remain relational in SQLite.",
