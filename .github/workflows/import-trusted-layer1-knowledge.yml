@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: trusted-layer1-import-\${{ github.ref }}
+  group: trusted-layer1-import-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -26,7 +26,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: \${{ github.ref_name }}
+          ref: ${{ github.ref_name }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -36,11 +36,11 @@ jobs:
           set -euo pipefail
           shopt -s nullglob
           packages=(layer1_intelligence/knowledge/import_packages/*.json)
-          if [ \${#packages[@]} -eq 0 ]; then
+          if [ ${#packages[@]} -eq 0 ]; then
             echo "No trusted import packages found."
             exit 0
           fi
-          for package in "\${packages[@]}"; do
+          for package in "${packages[@]}"; do
             echo "Importing $package"
             python -m layer1_intelligence.knowledge.trusted_data_import "$package"
           done
@@ -95,4 +95,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- "$database"
           git commit -m "Import reviewed-source candidates into Layer-1 knowledge database"
-          git push origin "HEAD:\${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
