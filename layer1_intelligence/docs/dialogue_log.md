@@ -8254,3 +8254,27 @@ The user requested conversion of all four official standard PDFs into both UTF-8
 - The first conversion run `52280000762` installed Poppler and Tesseract successfully but failed on the first OCR-required page. Inspection of the traceback identified a Python path-construction bug: `Path.with_suffix(".png")` replaced the page-number suffix instead of appending the image extension.
 - Corrected the image path to append `.png` to the complete rendered-page prefix in commit `9231b4ddd0c988d81b22a2a05044b25dc16abed8`.
 - The first attempt stopped before output verification/publication. A fresh run on the corrected converter is required. No generated outputs were published by that failed attempt; source PDFs remained unchanged.
+
+
+## 2026-12-29 — Candidate ingestion of converted GF 0011–GF 0014 text
+
+**Topic:** Whether the converted TXT/HTML transcriptions should be imported into the tracked Layer-1 SQLite database when some extracted text may contain errors.
+
+### Decision and rationale
+- Yes, the converted text should be represented in the database as **unreviewed extraction candidates**, so that it can be searched, compared, corrected and reviewed. It must not be imported as verified knowledge or promoted into Layer 2.
+- Do not reuse the existing `trusted_data_import.py` claim-import path as a shortcut. That importer creates source-backed claims (initially `unreviewed`) and explicitly assesses source trust; it does not model the distinct uncertainty of OCR/text extraction. Source authority and transcription accuracy are separate dimensions.
+- Add a dedicated candidate-staging model/table for page-level extracted text. Each record should retain at least: standard ID/edition; exact source PDF path and SHA-256; physical PDF page number; printed page label when identifiable; extraction method (`pdftotext` embedded text or Tesseract OCR); source TXT/HTML path and content hash; extracted page text; extraction timestamp/tool versions; candidate status (`unreviewed`, `reviewed`, `corrected`, or `rejected`); reviewer, review timestamp and notes when reviewed.
+- Keep the original PDF immutable. Keep the adjacent TXT/HTML outputs as reproducible artifacts. The database candidate record should point back to the exact PDF and converted output rather than replacing either source.
+- Import page-level text first, not automatically segmented radical/component/character rows or factual claims. After visual comparison with the PDF, reviewed content can be transformed into structured row candidates with exact printed glyphs and page/table/row locators. A separate claim-level review is still required before any factual claim is approved.
+- Preserve extraction-method distinctions: GF 0011 and GF 0014 used OCR and must be flagged as OCR candidates; GF 0012 and GF 0013 used embedded PDF text but remain extraction candidates pending completeness/formatting review. OCR confidence is a triage signal only, not proof of correctness.
+- Do not infer Layer-2 calligraphic components from radical identity/assignment records, and do not conflate GF 0011 radical identities with GF 0012 character-to-radical assignments. GF 0013 non-membership is not evidence that a character is compound. GF 0014's aggregate counts do not substitute for verified individual component rows.
+
+### Repository audit
+- Audited branch `research/three-layer-agi` at HEAD `4c194de73462ed78bf8d95faa66db96d1973a6cc`.
+- Confirmed all eight adjacent TXT/HTML outputs exist in the branch alongside their original PDFs.
+- Confirmed the current tracked SQLite database is `data/layer1_intelligence/knowledge.sqlite3`.
+- Reviewed `layer1_intelligence/knowledge/trusted_data_import.py`, its tests and the GF 0011/GF 0012 extraction protocol. The current importer requires a source trust assessment and imports claims/evidence; it has no dedicated page-transcription candidate record with extraction method and transcription-review state. Therefore it is not sufficient, without an explicit schema extension, to represent these conversions faithfully.
+- The current extraction protocol says OCR outputs do not write to SQLite. This decision proposes a controlled change: page-level extracted text may be ingested into a distinct candidate table, while the prohibition on automatically creating trusted/approved claims remains.
+
+### Scope of this decision
+This entry records the recommended data model and ingestion boundary. No SQLite rows, schema, importer, conversion outputs, or Layer-2 resources were changed in this discussion. Implementation should begin with a schema/migration and tests, followed by a dry-run count/hash audit for all four standards, then an explicitly validated import. The `master` branch remains untouched.
