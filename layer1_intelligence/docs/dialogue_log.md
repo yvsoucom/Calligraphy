@@ -8007,3 +8007,30 @@ Next implementation should create a GF 0014-specific canonical Layer-1 import pa
 The authoritative PDF has now been acquired and sampled pages inspected, but this execution did **not** complete a defensible row-by-row verification of all 514 entries. No GF 0014 rows or character decomposition links were imported into SQLite, because the available machine transcription explicitly disclaims row-level verification and the sampled visual inspection does not justify claiming all rows were checked. No existing GF 0013 data was changed. No Layer-2 taxonomy, score, or composer output was changed; `master` remains untouched.
 
 Next safe execution: build a canonical 514-row transcription with all official columns and per-row printed-page/table-row locators; reconcile every row against the PDF, explicitly resolving all 30 IDS-only forms and pinyin/name variants; run count, sequence uniqueness, group consistency and glyph/form validation. Separately curate exact-glyph decomposition evidence with source-specific rights and component crosswalks. Only then import as a source-backed candidate batch with unreviewed claims and run DB integrity and full CI.
+
+
+## 2026-12-28 — Audit of four Chinese character standards (GF 0011–0014)
+
+**User request:** Audit four Baidu share links for GF 0012—2009, GF 0014—2009, GF 0013—2009 and GF 0011—2009, and assess their usefulness to Calligraphy.
+
+### Link-access result
+- The four supplied Baidu Pan share URLs could not be opened by the available web reader. Their actual PDF bytes, page counts, checksums, and completeness therefore remain unverified. Do not record the Baidu copies as acquired or trusted documents until the files are downloaded/uploaded and checked.
+- Independently located public references and official Ministry of Education material for the standards. The Ministry release confirms GF 0014's modern-common-character component analysis scope and its relationship to GF 0013. The Ministry's explanation distinguishes GF 0014's education/dictionary component analysis from GF 3001's information-processing component standard.
+- Located an official Ministry-hosted GF 0013 PDF and a publicly accessible GF 0011 PDF copy. The latter describes 201 principal radicals and attached forms; a separate Ministry press-conference transcript gives a different attached-form count. The actual standard PDF must govern the final transcription/count; retain this discrepancy as a source note until checked against the official copy.
+- Bibliographic reference for GF 0012 identifies it as a 2009 standard, issued 2009-01-12 and implemented 2009-05-01, with a 233-page publication. This is bibliographic corroboration, not a substitute for row-level inspection of the supplied PDF.
+
+### Semantic roles and Layer-1 data separation
+1. **GF 0011—2009《汉字部首表》:** radical catalogue: principal/attached radical identities, forms, fixed ordering and usage rules.
+2. **GF 0012—2009《GB13000.1字符集汉字部首归部规范》:** character-to-radical assignment rules over the GB13000.1 character set. This is an assignment dataset, not a component decomposition table.
+3. **GF 0013—2009《现代常用独体字规范》:** positive list of 256 modern commonly used independent characters. Its verified classification is scoped to that standard and its specified character domain; absence from the list does not prove a character is compound.
+4. **GF 0014—2009《现代常用字部件及部件名称规范》:** component forms, groups, names and modern-common-character component analysis/decomposition principles. Its example-character column is illustrative and must not be treated as a complete decomposition edge list.
+
+### Project modelling decisions
+- Keep radical catalogue, character-radical assignments, independent-character assessments, component catalogue, and character-specific component decompositions as distinct Layer-1 source domains/tables or record types.
+- Do not conflate radicals, components and independent characters. A radical may also function as a component in some context, but any such relationship requires an explicit, evidence-backed crosswalk.
+- Do not infer GF 0014 decompositions from GF 0012 radical assignments or from GF 0014 example-character membership.
+- Preserve exact glyph/code point, standard scope, source/document identity, page/table locator, source-specific method, review state and rights metadata. Keep variant glyphs and calligraphic script forms distinct; any mapping to Layer-2 script registries must be explicit and reviewable.
+- No source rows, SQLite records, Layer-2 taxonomies, score instances or composer outputs were changed by this audit. No Baidu PDF was marked acquired or verified. All earlier GF 0014 row-level verification limits remain in force. `master` remains untouched.
+
+### Next safe step
+Obtain the four actual PDFs (preferably official Ministry-hosted copies where available), record SHA-256 and document metadata, then inspect their contents. For GF 0011 and GF 0012, transcribe radical definitions and character assignments separately with page-level locators. Keep GF 0014's 514-row verification as its own task and GF 0013's 256-glyph positive list as its own scoped evidence package. Do not merge the four standards into a single undifferentiated component inventory.
