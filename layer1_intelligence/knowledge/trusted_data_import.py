@@ -27,6 +27,8 @@ from .knowledge_store import (
     add_decomposition_candidate,
     add_decomposition_evidence,
     upsert_component,
+    upsert_component_entity,
+    upsert_component_form,
 )
 
 PACKAGE_SCHEMA_VERSION = "1.0.0"
@@ -313,7 +315,8 @@ def import_trusted_package(
         counts = {"sources": len(source_rows), "documents": len(document_rows),
                   "claims": len(normalized["claims"]), "claim_evidence": 0,
                   "characters": 0, "character_forms": 0,
-                  "component_registry_entries": 0, "decompositions": 0, "decomposition_evidence": 0}
+                  "component_registry_entries": 0, "component_entities": 0, "component_forms": 0,
+                  "decompositions": 0, "decomposition_parts": 0, "decomposition_evidence": 0}
         db.execute(
             "INSERT INTO trusted_import_batches VALUES(?,?,?,?,?)",
             (batch_id, package_sha, normalized["imported_by"], imported_at, _canonical(counts)),
@@ -339,6 +342,21 @@ def import_trusted_package(
                 db, glyph=glyph, script_profile=character.get("script_profile"),
                 language=character.get("language"), notes=character.get("notes"),
             )
+            registry_entity_id = 'registry:' + cid
+            registry_form_id = 'registry-form:' + cid
+            upsert_component_entity(
+                db, component_entity_id=registry_entity_id, canonical_label=component['glyph'],
+                source_id=component['source_id'], identity_status='candidate',
+                metadata={'registry_component_id': cid, 'registry_version': component['registry_version']},
+            )
+            upsert_component_form(
+                db, component_form_id=registry_form_id, component_entity_id=registry_entity_id,
+                glyph=component['glyph'], script_profile=component['script_profile'],
+                form_kind='registry_form', form_status=component['registry_status'],
+                metadata={'source_id': component['source_id'], 'document_id': doc_id},
+            )
+            db.execute('UPDATE component_registry_entries SET component_entity_id=?,component_form_id=? WHERE component_id=?',
+                       (registry_entity_id, registry_form_id, cid))
             db.execute(
                 """INSERT INTO trusted_import_entity_records
                    (batch_id,record_type,external_id,local_id,payload_sha256)
@@ -396,35 +414,45 @@ def import_trusted_package(
                 (batch_id, "component_registry_entry", cid, cid, _sha256(component)),
             )
             counts["component_registry_entries"] += 1
+            counts["component_entities"] += 1
+            counts["component_forms"] += 1
 
         for item in normalized["decompositions"]:
             source_id = item["source_id"]
+            enriched_parts = []
             for part in item["parts"]:
                 part_glyph = part["glyph"]
+                # Keep the old components table as a compatibility mirror.
                 component_id = f"GF.COMP.U+{ord(part_glyph):04X}"
-                existing_part = db.execute(
-                    "SELECT glyph FROM components WHERE component_id=?", (component_id,)
-                ).fetchone()
+                existing_part = db.execute("SELECT glyph FROM components WHERE component_id=?", (component_id,)).fetchone()
                 if existing_part and existing_part["glyph"] != part_glyph:
                     raise ValueError(f"component identity collision for {component_id}")
-                upsert_component(
-                    db, component_id=component_id, glyph=part_glyph,
-                    description="Component glyph introduced by a source-backed candidate decomposition",
-                    metadata={"source_id": source_id, "candidate_only": True},
-                )
-            decomposition_id = add_decomposition_candidate(
-                db, glyph=item["glyph"], script_profile=item["script_profile"],
-                parts=item["parts"], source_ids=[source_id], method=item["method"],
-                notes=item.get("notes"), created_by=normalized["imported_by"],
-            )
-            add_decomposition_evidence(
-                db, decomposition_id=decomposition_id, source_id=source_id,
+                upsert_component(db, component_id=component_id, glyph=part_glyph,
+                    description="Legacy compatibility mirror for a source-backed candidate component",
+                    metadata={"source_id": source_id, "candidate_only": True})
+                entity_digest = hashlib.sha256((source_id + chr(0) + part_glyph).encode("utf-8")).hexdigest()[:20]
+                form_digest = hashlib.sha256((source_id + chr(0) + item["script_profile"] + chr(0) + part_glyph).encode("utf-8")).hexdigest()[:20]
+                entity_id = "source-component:" + entity_digest
+                form_id = "source-component-form:" + form_digest
+                upsert_component_entity(db, component_entity_id=entity_id, canonical_label=part_glyph,
+                    source_id=source_id, identity_status="candidate",
+                    metadata={"origin": "trusted_decomposition_candidate", "script_profile": item["script_profile"]})
+                upsert_component_form(db, component_form_id=form_id, component_entity_id=entity_id,
+                    glyph=part_glyph, script_profile=item["script_profile"],
+                    form_kind="decomposition_candidate_form", form_status="candidate",
+                    metadata={"source_id": source_id})
+                enriched_parts.append({**part, "component_entity_id": entity_id, "component_form_id": form_id})
+            decomposition_id = add_decomposition_candidate(db, glyph=item["glyph"],
+                script_profile=item["script_profile"], parts=enriched_parts, source_ids=[source_id],
+                method=item["method"], notes=item.get("notes"), created_by=normalized["imported_by"])
+            add_decomposition_evidence(db, decomposition_id=decomposition_id, source_id=source_id,
                 evidence_text=item["evidence_text"], locator=item["locator"],
-                relation=item.get("relation", "supports"),
-            )
+                relation=item.get("relation", "supports"))
             counts["decompositions"] += 1
+            counts["decomposition_parts"] += len(enriched_parts)
+            counts["component_entities"] += len({p["component_entity_id"] for p in enriched_parts})
+            counts["component_forms"] += len(enriched_parts)
             counts["decomposition_evidence"] += 1
-
         for claim in normalized["claims"]:
             claim_id = add_claim(
                 db, subject_type=claim["subject_type"], subject_id=claim["subject_id"],

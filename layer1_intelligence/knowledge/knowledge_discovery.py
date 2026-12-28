@@ -88,7 +88,17 @@ def retrieve_sqlite_knowledge(
             decomposition_rows = []
             for row in decompositions:
                 item = dict(row)
-                item["parts"] = json.loads(item.pop("parts_json"))
+                legacy_parts = json.loads(item.pop("parts_json"))
+                normalized_parts = db.execute(
+                    """SELECT part_id,parent_part_id,sequence,node_type,
+                              component_glyph AS glyph,operator_glyph,role,position,
+                              component_entity_id,component_form_id,source_registry_entry_id,
+                              taxonomy_concept_id,raw_token,metadata_json
+                       FROM character_decomposition_parts
+                       WHERE decomposition_id=? ORDER BY part_id""",
+                    (row["decomposition_id"],),
+                ).fetchall()
+                item["parts"] = [dict(part) for part in normalized_parts] if normalized_parts else legacy_parts
                 item["source_ids"] = json.loads(item.pop("source_ids_json"))
                 item["evidence"] = [dict(e) for e in db.execute(
                     """SELECT de.relation,de.evidence_text,de.locator,de.source_id,
