@@ -8694,3 +8694,44 @@ The diagnostic is read-only and does not modify the database, score, source reco
 - Comparison against the 12 Li Bai target glyphs (`床、前、光、疑、是、地、霜、举、望、低、思、故`): **no glyph overlap** and therefore **no matching decomposition IDs**. There are no additional IDs or alternate script-profile rows for any of those 12 glyphs. The Li Bai score's 12 candidate decompositions remain separate file-based records and are not represented in this SQLite table.
 - The three existing rows all have the different script profile `standardized_simplified`, not `kaishu`; this profile mismatch is an additional reason they would not attach to the Li Bai kaishu score, even if one of their glyphs overlapped. Current result remains 0 matches, 0 attachable records, 0 skipped matching records.
 - No SQLite rows, source records, review statuses, or score contents were modified. The full inventory was printed in the successful workflow log and included in the uploaded JSON artifact.
+
+
+## 2026-12-29 — Layer-1 SQLite schema v4: normalized components and decomposition parts
+
+The user approved implementing the discussed Layer-1 database redesign on `research/three-layer-agi`, preserving foreign-key relationships and aligning database references with the existing Layer-2 WORK taxonomy. The user also asked that this discussion be saved and that CI be checked. `master` is not a target.
+
+### Implemented schema model
+
+- Bumped the Layer-1 SQLite schema to version 4.
+- Added `notation_concept_refs` to register canonical Layer-2 concept IDs and their taxonomy file/domain references.
+- Added `component_entities` for reusable abstract component identities and `component_forms` for exact glyph/script forms.
+- Retained `components` and `component_registry_entries` as legacy/source-native records rather than conflating identity with registry entry identity.
+- Added nullable foreign-key links from form assessments and registry entries to taxonomy concepts, component entities and component forms.
+- Added `character_decomposition_parts` as child occurrences of `character_decompositions`, with self-referencing parent IDs for nested structures, node types for components/operators/unknown nodes, and foreign keys to component identities/forms, source registry entries and Layer-2 taxonomy references.
+- Retained `character_decompositions.parts_json` as a compatibility snapshot while the normalized child table is populated. New candidate authoring writes both representations. This means the normalized table is available, but the discovery reader still needs a follow-up cutover to make it authoritative rather than continuing to read only `parts_json`.
+- Added helpers to create component entities/forms and load normalized decomposition parts.
+- The migration preserves legacy component and registry rows as distinct unreviewed/candidate entities; equal glyphs are not automatically merged.
+
+### Initial CI failure and correction
+
+Schema-v4 implementation commit: `edd49c7c4c9c853d504664580c0e6f6284fea2d2`.
+
+GitHub Actions runs for that commit failed:
+- Calligraphy test suite run #2545, run ID `52378837998`.
+- Trusted Layer-1 import run #14, run ID `52378838059`.
+
+Both failures were caused by a literal `\\n` sequence accidentally inserted into the Python argument tuple in `record_character_form_assessment()` (line 496), producing a SyntaxError during module import. The error was confirmed from the Actions job logs, not inferred from the status alone.
+
+Correction commit: `28d6459f6e552daae6298e1b33338b0a9cbf18d9` replaces that literal escape sequence with a real source line break. The branch head was verified to point to this correction commit. No CI run was returned for the correction commit at the time this entry was written; therefore the fix is recorded as applied, but a passing CI result is **not yet established**.
+
+### Remaining validation and design checks
+
+- Re-run the Calligraphy test suite and trusted-data import workflow against the corrected branch head.
+- Add dedicated migration tests using a real schema-v3 fixture, asserting preservation of all legacy rows and parts, idempotent re-opening, and foreign-key validity.
+- Add tests for nested IDS parent/child relationships, repeated component occurrences, unresolved component identities, and rejection of cross-decomposition parent references.
+- Verify that each Layer-2 concept ID and taxonomy file path exists in the current manifest-driven taxonomy.
+- Consider tightening the self-reference relationship so `parent_part_id` cannot point to a part from another decomposition; the current single-column self-FK only guarantees that the parent part exists.
+- Update `knowledge_discovery.py` to read the normalized decomposition tree as the authoritative representation, retaining JSON only for migration/audit compatibility.
+- Confirm migration transaction/rollback behavior and run `PRAGMA foreign_key_check` and `PRAGMA integrity_check` against a copy of the tracked database before accepting the migration.
+
+The SQLite database remains Git-tracked. No live production database migration or data rewrite is claimed by this source-code change. 
