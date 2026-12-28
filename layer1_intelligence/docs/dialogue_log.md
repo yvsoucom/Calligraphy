@@ -8155,3 +8155,40 @@ Added `layer1_intelligence/knowledge/import_packages/gf0011_gf0012_scope_metadat
 - The import package is structured for the existing trusted-data importer; the branch workflow must run and the resulting SQLite database must pass `PRAGMA integrity_check`, `PRAGMA foreign_key_check`, and WAL/sidecar checks before claiming successful database publication.
 - The four standards are not yet fully row-imported. The immediate next extraction work is to independently verify GF 0011–0013 PDF bytes/page identity, OCR/inspect the scanned tables where needed, and build validated row-level transcriptions with precise page/section locators. For GF 0012, a 20,902-row import requires a reproducible transcription pipeline and count/uniqueness/completeness checks.
 - No Layer-2 registry, Li Bai score, or master-branch content was modified by this session.
+
+## 2026-12-28 — Official-standard authority policy and GF 0011–0014 follow-up
+
+**Record type:** User-approved research direction, source-authority clarification, import continuation  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user confirmed that GF 0011—2009, GF 0012—2009, GF 0013—2009 and GF 0014—2009 are trustworthy because they are official Chinese national language standards. For source assessment, treat each official standard as an authoritative normative source within its stated jurisdiction, scope and edition. Do not downgrade the authority of a standard merely because an individual repository PDF copy still needs byte-level verification.
+
+### Adopted distinction
+Maintain two independent assessments:
+1. **Source authority:** official Chinese national language standard — trusted/authoritative within its stated scope and edition.
+2. **Artifact/transcription integrity:** repository PDF byte identity, page completeness, OCR quality, row-level transcription and database validation — separately verified and recorded.
+
+An OCR uncertainty or pending checksum is a processing/provenance issue, not a reason to describe the official standard itself as untrustworthy. Conversely, official status does not make an unverified OCR transcription automatically correct. Extracted rows should become trusted structured data only after deterministic validation against the official standard's page/table content.
+
+### Package update
+Updated `layer1_intelligence/knowledge/import_packages/gf0011_gf0012_scope_metadata_v1.json`:
+- Batch ID: `gf0011-gf0012-authoritative-source-scope-2026-12-28-v2`
+- Both GF 0011 and GF 0012 source assessments now explicitly state official-standard authority within scope, independently of repository PDF checksum completion.
+- Document metadata now separately records source authority, repository file identity and transcription validation status.
+- No table rows were fabricated or added.
+
+Package update commit: `098052cbc1b51c703eea390e4bfa9056827f57b7`.
+
+### Automated validation
+The existing Calligraphy test-suite run `52269837188` was triggered for the package update. The dedicated trusted Layer-1 import workflow `52269837164` was also triggered. At the time this log entry was written, both runs were queued/in progress; their final outcomes must be checked before claiming the updated SQLite import passed.
+
+The prior full unit-test run `52268567834` completed successfully, including CWSR v1.2.1 conformance and the complete unittest suite. That run preceded this latest authority-metadata package update.
+
+### Remaining extraction work
+- GF 0011: verify the committed PDF artifact against its recorded Git blob SHA-1 and byte size, establish page count, then transcribe radical catalogue/variants/order with page and table locators.
+- GF 0012: same artifact verification, then extract the 20,902 GB 13000.1 character-to-indexing-radical assignments. Validate exact row count, unique character coverage, radical references against GF 0011, and unresolved/duplicate rows.
+- GF 0013: preserve the existing 256 positive-list entries; audit exact PDF artifact identity and source locators. Do not infer that unlisted characters are compound.
+- GF 0014: verify the PDF and extract all 514 components / 441 groups / 311 commonly used character-forming components, with exact table/page locators and cross-checks against aggregate counts.
+- Keep indexing radicals, radical assignments, independent-character membership and character components as distinct concepts in SQLite.
+- Do not promote extracted records or use them to automatically determine a specific calligraphic glyph's decomposition without the relevant scope and allograph evidence.
