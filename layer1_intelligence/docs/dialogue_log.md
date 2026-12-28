@@ -8624,3 +8624,26 @@ Audit of `general_cwsr_composer.py` and `knowledge_discovery.py` at branch head 
 - The database remains read-only during composition. This change must not import, mutate, checkpoint, or publish SQLite.
 
 Before changing score behavior, clarify whether database candidate decompositions should be visibly attached as provisional component parts in the generated score (with explicit candidate status and review-required metadata), taking precedence over file-based IDS candidates for the same exact glyph/script, or whether SQLite should remain retrieval/analysis context only until a human reviews and approves a decomposition. No composer code or score behavior was changed in this audit.
+
+### Composer update — database candidate parts visibly attached provisionally (2026-12-29)
+
+The user approved attaching Layer-1 SQLite candidate decompositions visibly to generated CWSR scores as provisional components.
+
+Implementation on `research/three-layer-agi`:
+
+- Added `_apply_sqlite_candidate_decompositions()` to `general_cwsr_composer.py`. It consumes the exact-glyph, exact-script records already retrieved through the read-only SQLite query.
+- Only database records with status `candidate` or `needs_review` are attached. Rejected records are not attached; approved records remain handled by reviewed-evidence pathways.
+- Each part is emitted through the CWSR v1.2.1 `character.components` contract with `decomposition_status: candidate`, `origin: sourced`, source IDs, provenance references and explicit review notes.
+- The character's `information.attributes.character_component_structure` records `SQLITE_DECOMPOSITION_CANDIDATE`, `SOURCED_CANDIDATE`, `review_required: true`, all candidate record metadata, source evidence, review metadata and limitations.
+- Multiple candidate records remain separate alternatives in metadata; their parts are not represented as one verified/merged decomposition.
+- The database candidate stage runs immediately after SQLite retrieval and before file-based candidate attachment. File-based pictorial candidates do not overwrite existing database-attached typed parts.
+- Human-supplied component trees take precedence. Exact positive membership in GF 0013—2009 still suppresses candidate parts for applicable simplified Chinese scope.
+- Script-specific Layer-2 registry validation still applies to typed component identities. No stroke membership, component-local stroke order, geometry, brush execution, or verified character-form status is inferred.
+- SQLite remains opened read-only; no DB writes, promotion, checkpointing, or publication were introduced.
+- Added an integration test using a temporary SQLite database for 床 with candidate parts 广 + 木, checking that candidate status/evidence are visible, the DB candidate takes precedence over the file-based candidate, and the generated score conforms to the v1.2.1 JSON schema.
+
+Commits:
+- Composer implementation: `ef54e30ea500a5094f5685ecf0e57b5b81fda390`
+- Integration test: `c38700e896202d7f42440499f2010f950540d600`
+
+Validation was triggered by the test commit. Full CI run #2537 (`52362383198`) was in progress when this log entry was prepared; its result must be checked before claiming the change passed. No master-branch changes were made.
