@@ -24,6 +24,9 @@ from .knowledge_store import (
     upsert_source,
     upsert_character,
     record_character_form_assessment,
+    add_decomposition_candidate,
+    add_decomposition_evidence,
+    upsert_component,
 )
 
 PACKAGE_SCHEMA_VERSION = "1.0.0"
@@ -65,8 +68,9 @@ def validate_package(package: dict[str, Any]) -> dict[str, Any]:
     characters = package.get("characters", [])
     character_forms = package.get("character_forms", [])
     component_entries = package.get("component_registry_entries", [])
-    if not all(isinstance(x, list) for x in (sources, documents, claims, characters, character_forms, component_entries)):
-        raise ValueError("sources, documents, claims, characters, character_forms and component_registry_entries must be arrays")
+    decompositions = package.get("decompositions", [])
+    if not all(isinstance(x, list) for x in (sources, documents, claims, characters, character_forms, component_entries, decompositions)):
+        raise ValueError("sources, documents, claims, characters, character_forms, component_registry_entries and decompositions must be arrays")
     if not sources or not documents or not claims:
         raise ValueError("trusted import requires at least one source, document and claim")
 
@@ -163,6 +167,39 @@ def validate_package(package: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"{cid} refers to an unknown document_key")
         _required(item.get("registry_version"), f"{cid}.registry_version")
 
+    decomposition_keys: set[str] = set()
+    for item in decompositions:
+        if not isinstance(item, dict):
+            raise ValueError("each decomposition must be an object")
+        key = _required(item.get("record_id"), "decomposition.record_id")
+        if key in decomposition_keys:
+            raise ValueError(f"duplicate decomposition record_id: {key}")
+        decomposition_keys.add(key)
+        glyph = _required(item.get("glyph"), f"{key}.glyph")
+        if len(glyph) != 1:
+            raise ValueError(f"{key}.glyph must be exactly one Unicode code point")
+        if glyph not in character_keys:
+            raise ValueError(f"{key} must reference a character declared in this package")
+        _required(item.get("script_profile"), f"{key}.script_profile")
+        _required(item.get("method"), f"{key}.method")
+        parts = item.get("parts")
+        if not isinstance(parts, list) or not parts:
+            raise ValueError(f"{key}.parts must be a non-empty array")
+        for part in parts:
+            if not isinstance(part, dict):
+                raise ValueError(f"{key}.parts entries must be objects")
+            part_glyph = _required(part.get("glyph"), f"{key}.part.glyph")
+            if len(part_glyph) != 1:
+                raise ValueError(f"{key}.part.glyph must be exactly one Unicode code point")
+            if part.get("position") is not None:
+                _required(part.get("position"), f"{key}.part.position")
+        if item.get("source_id") not in source_ids_set:
+            raise ValueError(f"{key} refers to an undeclared source_id")
+        if item.get("document_key") not in document_keys:
+            raise ValueError(f"{key} refers to an unknown document_key")
+        _required(item.get("evidence_text"), f"{key}.evidence_text")
+        _required(item.get("locator"), f"{key}.locator")
+
     claim_keys: set[str] = set()
     for claim in claims:
         if not isinstance(claim, dict):
@@ -189,7 +226,8 @@ def validate_package(package: dict[str, Any]) -> dict[str, Any]:
     return {"imported_by": imported_by, "sources": sources,
             "documents": documents, "claims": claims,
             "characters": characters, "character_forms": character_forms,
-            "component_registry_entries": component_entries}
+            "component_registry_entries": component_entries,
+            "decompositions": decompositions}
 
 
 def import_trusted_package(
@@ -275,7 +313,7 @@ def import_trusted_package(
         counts = {"sources": len(source_rows), "documents": len(document_rows),
                   "claims": len(normalized["claims"]), "claim_evidence": 0,
                   "characters": 0, "character_forms": 0,
-                  "component_registry_entries": 0}
+                  "component_registry_entries": 0, "decompositions": 0, "decomposition_evidence": 0}
         db.execute(
             "INSERT INTO trusted_import_batches VALUES(?,?,?,?,?)",
             (batch_id, package_sha, normalized["imported_by"], imported_at, _canonical(counts)),
@@ -358,6 +396,34 @@ def import_trusted_package(
                 (batch_id, "component_registry_entry", cid, cid, _sha256(component)),
             )
             counts["component_registry_entries"] += 1
+
+        for item in normalized["decompositions"]:
+            source_id = item["source_id"]
+            for part in item["parts"]:
+                part_glyph = part["glyph"]
+                component_id = f"GF.COMP.U+{ord(part_glyph):04X}"
+                existing_part = db.execute(
+                    "SELECT glyph FROM components WHERE component_id=?", (component_id,)
+                ).fetchone()
+                if existing_part and existing_part["glyph"] != part_glyph:
+                    raise ValueError(f"component identity collision for {component_id}")
+                upsert_component(
+                    db, component_id=component_id, glyph=part_glyph,
+                    description="Component glyph introduced by a source-backed candidate decomposition",
+                    metadata={"source_id": source_id, "candidate_only": True},
+                )
+            decomposition_id = add_decomposition_candidate(
+                db, glyph=item["glyph"], script_profile=item["script_profile"],
+                parts=item["parts"], source_ids=[source_id], method=item["method"],
+                notes=item.get("notes"), created_by=normalized["imported_by"],
+            )
+            add_decomposition_evidence(
+                db, decomposition_id=decomposition_id, source_id=source_id,
+                evidence_text=item["evidence_text"], locator=item["locator"],
+                relation=item.get("relation", "supports"),
+            )
+            counts["decompositions"] += 1
+            counts["decomposition_evidence"] += 1
 
         for claim in normalized["claims"]:
             claim_id = add_claim(
