@@ -8525,3 +8525,34 @@ Updated `.github/workflows/generate-libai-score.yml` on `research/three-layer-ag
 The composer may still consult the Layer-1 SQLite database as read-only context: `retrieve_sqlite_knowledge` opens it with SQLite `mode=ro` and explicitly reports no promotion or score mutation. This is retrieval, not import. The workflow no longer writes, checkpoints, or publishes the database. The database remains a tracked repository artifact; this change does not remove it or alter the separate knowledge-import tooling.
 
 The workflow was then triggered for verification by adding a metadata-only comment to the request header (commit `d04c6d85c6dd38933adf0b29796a2f29e2ccacf3`); poem text and authoring instructions were not changed. Li Bai regeneration run #64 (`52356437270`) was created from that push and was still `queued` when this log was updated. The full Calligraphy CI run #2526 (`52356437201`) was `in_progress`. End-to-end workflow success is therefore pending; do not infer validation from the successful file commits alone.
+
+
+## 2026-12-29 — Diagnose and prevent database writes in score-only Li Bai workflow
+
+The user approved investigating and fixing the database mutation detected by Li Bai regeneration run #64, and asked that this discussion be saved. The intended workflow boundary remains: read the tracked Layer-1 SQLite knowledge as context, do not import or persist research data into it, do not publish the database or coverage report, and publish only the canonical Li Bai score JSON when it changes. Keep the database unchanged guard. `master` remains untouched.
+
+### Root cause found
+
+The failure was not caused by `retrieve_sqlite_knowledge()`: that function opens the database with SQLite URI `mode=ro`.
+
+The write came from the separate character-form research persistence path:
+
+1. The composer detects uncovered exact-glyph WORK/character tasks and calls `execute_character_form_research()`.
+2. If `BRAVE_SEARCH_API_KEY` is absent, web searching is correctly skipped.
+3. Despite there being no search results, the missing-credential branch still called `_persist_research_report()`.
+4. That helper called `ingest_web_research_report()`, which opens the default shared SQLite database for writing and inserts a `research_runs` row even when there are zero candidates.
+
+The focused `test_missing_brave_key_skips_web_candidates_without_failing` also invoked this path with the default database, so it could mutate the tracked database before score generation. Thus the guard was correctly detecting an unintended persistence side effect, not a failed read-only SELECT.
+
+### Fix implemented
+
+- Added an explicit `persist_report` control to `execute_character_form_research()`. When false, the report records persistence status as disabled and does not call the SQLite ingestion function.
+- Added `persist_research_reports` propagation through `compose_score()`.
+- Added `--no-research-persistence` to `tools/generate_cwsr_score.py`.
+- Updated the Li Bai workflow to pass that flag. The workflow can still perform optional web discovery when configured, but it does not persist attempts or candidates into the shared Layer-1 database.
+- Updated the missing-credential regression test to assert that the persistence helper is not called and the report marks persistence as disabled.
+- Kept read-only SQLite knowledge retrieval and the database unchanged guard. No database import, checkpoint, or database/coverage publication was reintroduced.
+
+### Validation
+
+Implementation commit and GitHub Actions run details are to be appended after the workflow and focused tests complete. A successful generation is not considered sufficient by itself: verify the database guard, the canonical-score-only publication gate, and full Calligraphy CI separately.

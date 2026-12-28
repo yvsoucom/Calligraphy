@@ -26,6 +26,10 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--coverage-report", type=Path, required=True)
     parser.add_argument("--reject-proposed", action="store_true")
+    parser.add_argument(
+        "--no-research-persistence", action="store_true",
+        help="Do not write character-form research attempts or candidates to the Layer-1 SQLite database.",
+    )
     args = parser.parse_args()
 
     allow_proposed = not args.reject_proposed
@@ -34,12 +38,14 @@ def main() -> int:
             args.request.read_text(encoding="utf-8"),
             allow_proposed=allow_proposed,
             use_web_research=True,
+            persist_research_reports=not args.no_research_persistence,
         )
     else:
         score, coverage = compose_score(
             load_request(args.request),
             allow_proposed=allow_proposed,
             use_web_research=True,
+            persist_research_reports=not args.no_research_persistence,
         )
     output = save_score_instance(
         score, args.output, allow_proposed=allow_proposed

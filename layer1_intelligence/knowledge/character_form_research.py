@@ -30,6 +30,18 @@ def _persist_research_report(report: dict[str, Any], *, context: dict[str, Any])
     except Exception as exc:
         return {"status": "storage_unavailable", "candidate_rows": 0, "error": str(exc)}
 
+
+def _research_persistence_result(
+    report: dict[str, Any], context: dict[str, Any], *, enabled: bool,
+) -> dict[str, Any]:
+    """Persist a discovery report only when the caller explicitly permits it."""
+    if not enabled:
+        return {
+            "status": "disabled", "candidate_rows": 0,
+            "reason": "Research-report persistence was disabled by the caller.",
+        }
+    return _persist_research_report(report, context=context)
+
 INDEPENDENT_SOURCE_IDS = ("moe_gf0013_2009_independent_characters",)
 COMPOUND_SOURCE_IDS = (
     "moe_modern_common_component_standard_2009",
@@ -204,6 +216,7 @@ def execute_character_form_research(
     score: dict[str, Any], *, language: str | None, script_profile: str,
     knowledge_root: Path, enabled: bool = True, read_limit: int = 5,
     provider: Any = None, reader: Any = None,
+    persist_report: bool = True,
 ) -> dict[str, Any]:
     """Search exact glyphs automatically; keep candidates unreviewed and rights-aware.
 
@@ -291,7 +304,9 @@ def execute_character_form_research(
                 "or character-form claim was created or promoted."
             ),
         }
-        report["database_persistence"] = _persist_research_report(report, context=context)
+        report["database_persistence"] = _research_persistence_result(
+            report, context, enabled=persist_report,
+        )
         return report
     try:
         result = execute_web_discovery(
@@ -304,7 +319,9 @@ def execute_character_form_research(
             "inspected_sources": [], "search_errors": [{"error": str(exc)}],
             "promotion": "blocked_until_claim_level_review",
         }
-        report["database_persistence"] = _persist_research_report(report, context=context)
+        report["database_persistence"] = _research_persistence_result(
+            report, context, enabled=persist_report,
+        )
         return report
     for candidate in result.get("candidates", []):
         task_id = candidate.get("task_id")
@@ -332,5 +349,7 @@ def execute_character_form_research(
             "They cannot change character_form_type, verify decomposition, or add component parts."
         ),
     }
-    report["database_persistence"] = _persist_research_report(report, context=context)
+    report["database_persistence"] = _research_persistence_result(
+        report, context, enabled=persist_report,
+    )
     return report

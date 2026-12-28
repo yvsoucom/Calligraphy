@@ -1638,6 +1638,7 @@ def compose_score(
     external_character_evidence: list[dict[str, Any]] | None = None,
     cns11643_online: bool = False,
     knowledge_database_path: Path | None = None,
+    persist_research_reports: bool = True,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
     _validate_request(request)
@@ -1932,6 +1933,7 @@ def compose_score(
             script_profile=request.script_profile,
             knowledge_root=effective_knowledge_root, enabled=use_web_research,
             read_limit=research_read_limit,
+            persist_report=persist_research_reports,
         )
     else:
         character_form_web_research = {

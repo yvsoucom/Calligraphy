@@ -56,7 +56,8 @@ jobs:
           PYTHONPATH=. python tools/generate_cwsr_score.py \
             --request layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt \
             --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json \
-            --coverage-report "$RUNNER_TEMP/libai_jingyesi_kaishu_v1.2.1.coverage.json"
+            --coverage-report "$RUNNER_TEMP/libai_jingyesi_kaishu_v1.2.1.coverage.json" \
+            --no-research-persistence
       - name: Validate ephemeral coverage report
         run: |
           test -s "$RUNNER_TEMP/libai_jingyesi_kaishu_v1.2.1.coverage.json"
@@ -67,9 +68,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # The composer may retrieve Layer-1 SQLite knowledge, but retrieval is
-          # read-only. Fail if the tracked database changes; never import into,
-          # checkpoint, or publish the database from this workflow.
+          # Layer-1 SQLite is read-only context for this workflow. Research
+          # attempts/candidates are not persisted; fail if the tracked database
+          # changes and never import, checkpoint, or publish it here.
           git diff --exit-code -- data/layer1_intelligence/knowledge.sqlite3
 
           # Only the authoritative score is a publishable generated artifact.
