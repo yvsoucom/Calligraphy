@@ -48,7 +48,7 @@ def parse_tesseract_tsv(tsv: str) -> list[dict]:
     """Parse word-level TSV and retain coordinates and OCR confidence."""
     words = []
     for line in tsv.splitlines()[1:]:
-        cells = line.split("\\t", 11)
+        cells = line.split("\t", 11)
         if len(cells) != 12 or not cells[11].strip():
             continue
         try:
