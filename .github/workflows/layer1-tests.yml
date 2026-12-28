@@ -52,12 +52,18 @@ jobs:
 
       - name: Persist migrated tracked SQLite database
         run: |
-          if git diff --quiet -- data/layer1_intelligence/knowledge.sqlite3; then
-            echo "Tracked database already matches schema v4."
+          git fetch origin "$GITHUB_REF_NAME"
+          if git show "origin/$GITHUB_REF_NAME:data/layer1_intelligence/knowledge.sqlite3" > /tmp/remote-knowledge.sqlite3 && cmp -s /tmp/remote-knowledge.sqlite3 data/layer1_intelligence/knowledge.sqlite3; then
+            echo "Remote tracked database already contains the validated schema v4 migration."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/layer1_intelligence/knowledge.sqlite3
-            git commit -m "chore: migrate tracked knowledge database to schema v4 [skip ci]"
-            git push
+            git reset --soft "origin/$GITHUB_REF_NAME"
+            git add -- data/layer1_intelligence/knowledge.sqlite3
+            if git diff --cached --quiet; then
+              echo "No database delta remains after synchronizing with the branch head."
+            else
+              git commit -m "chore: migrate tracked knowledge database to schema v4 [skip ci]"
+              git push origin "HEAD:$GITHUB_REF_NAME"
+            fi
           fi
