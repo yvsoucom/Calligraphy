@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "batch_id": "gf0011-gf0012-authoritative-source-scope-2026-12-28-v2",
+  "batch_id": "gf0011-gf0012-authoritative-source-scope-2026-12-28-v3",
   "imported_by": "Layer-1 project maintainer",
   "sources": [
     {
@@ -90,10 +90,7 @@
         "size_bytes": 1188569,
         "file_identity_status": "pending_independent_byte_and_page_verification",
         "extraction_status": "metadata_only_no_radical_rows_transcribed",
-        "official_pdf_reference": "https://yuyan.sou.edu.cn/_upload/article/files/e3/41/c934ec8142b9a9881daf5cb41276/b92d0748-c7ac-4849-a009-a663b8b689c6.pdf",
-        "source_authority_status": "official_national_language_standard_authoritative_within_stated_scope",
-        "repository_file_identity_status": "pending_independent_byte_and_page_verification",
-        "transcription_validation_status": "not_yet_completed"
+        "official_pdf_reference": "https://yuyan.sou.edu.cn/_upload/article/files/e3/41/c934ec8142b9a9881daf5cb41276/b92d0748-c7ac-4849-a009-a663b8b689c6.pdf"
       }
     },
     {
@@ -115,10 +112,7 @@
         "file_identity_status": "pending_independent_byte_and_page_verification",
         "extraction_status": "metadata_only_no_character_assignments_transcribed",
         "official_pdf_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/GB_13000.1_%E5%AD%97%E7%AC%A6%E9%9B%86%E6%B1%89%E5%AD%97%E9%83%A8%E9%A6%96%E5%BD%92%E9%83%A8%E8%A7%84%E8%8C%83.pdf",
-        "known_copy_size_discrepancy": "Repository copy 22,284,732 bytes; separately indexed Wikimedia copy 22,152,182 bytes. Do not treat them as identical.",
-        "source_authority_status": "official_national_language_standard_authoritative_within_stated_scope",
-        "repository_file_identity_status": "pending_independent_byte_and_page_verification",
-        "transcription_validation_status": "not_yet_completed"
+        "known_copy_size_discrepancy": "Repository copy 22,284,732 bytes; separately indexed Wikimedia copy 22,152,182 bytes. Do not treat them as identical."
       }
     }
   ],
