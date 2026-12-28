@@ -1,9 +1,7 @@
-"""Regression tests for the first evidence-backed character knowledge seed.
-
+"""Regression tests for the first evidence-backed character knowledge seed."""
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
-"""
 import json
 import tempfile
 import unittest
