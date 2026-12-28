@@ -8566,3 +8566,6 @@ No database or coverage report was published. The database guard remains enabled
 
 
 The full Calligraphy test-suite run `52358025404` (run #2528) completed successfully on commit `e3a3d2eed7ae4f6b14efa346dd9818fcf78ec14c`. The intermediate database guard is now added after the focused tests to distinguish test-side from generation-side mutation. A code-path trigger commit follows so the revised Li Bai workflow runs under the new guard.
+
+
+A metadata-only request-header comment was added to trigger the Li Bai workflow with the intermediate post-test database guard. The poem text and authoring directives are unchanged. The score-generation CLI docstring was normalized to real line breaks; no behavior changed in that documentation-only correction.

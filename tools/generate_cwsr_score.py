@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Generate and validate a Layer-2 CWSR score from a generic authoring request.\n\nThe --no-research-persistence option keeps this score-generation run from writing\ncharacter-form research attempts or candidates into the shared Layer-1 database.\n"""
+"""Generate and validate a Layer-2 CWSR score from a generic authoring request.
+
+The --no-research-persistence option keeps this score-generation run from writing
+character-form research attempts or candidates into the shared Layer-1 database.
+"""
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
@@ -52,7 +56,8 @@ def main() -> int:
     )
     args.coverage_report.parent.mkdir(parents=True, exist_ok=True)
     args.coverage_report.write_text(
-        json.dumps(coverage, ensure_ascii=False, indent=2) + "\n",
+        json.dumps(coverage, ensure_ascii=False, indent=2) + "
+",
         encoding="utf-8",
     )
     print(f"Generated and validated: {output}")
