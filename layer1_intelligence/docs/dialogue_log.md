@@ -8905,3 +8905,14 @@ The audit does not certify that every candidate fact is semantically correct or 
 
 The repository-wide test suite must also be checked on the post-reconciliation branch head after this dialogue-log update. Do not treat the successful database audit as a substitute for that CI result.
 
+
+
+### Follow-up verification — final post-reconciliation CI
+
+- The audit workflow was rerun with an explicit assertion that the historical baseline is exactly schema versions [1, 2, 3] and the current database is exactly [1, 2, 3, 4]. Run 52384265334 completed successfully.
+- The final audit artifact again reports all 19 historical tables present, no missing baseline rows, no substantive shared-column differences, only five character and one source updated_at drifts, SQLite integrity/quick checks ok, and zero foreign-key violations. The current schema contains 23 tables.
+- The normalized relationship counts remain: 908 registry entries with complete entity/form links; five legacy components with complete entity/form mappings; six normalized decomposition parts; zero decomposition records without normalized parts; zero missing required component-entity links; ten Layer-2 taxonomy references.
+- Full Calligraphy test suite run 52384265322 completed successfully on the audit-code commit: CWSR/Layer-2 conformance 17 tests passed; Layer-1 authoring suite 100 tests passed; complete unittest suite 264 tests passed, 2 skipped. The schema-v4 database migration/integrity step and database persistence step also passed.
+- The test workflow persisted the validated SQLite binary in database-only commit 9884ad8077549c4ea94c58e9fd6a880338edca74. Current database Git blob SHA: 4d5c933d1bd3312f947e516fabf6bb7b3f59f2f1. This is a SQLite binary re-publication by the successful schema-v4 CI workflow; the run reported no migration/integrity/FK error.
+- Final source/test changes remain on research/three-layer-agi. The branch comparison reports 122 commits ahead and 1 behind master; this is a diverged branch state, not a merge. master remains untouched.
+
