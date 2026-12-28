@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DB = ROOT / "data/layer1_intelligence/knowledge.sqlite3"
 SCORE = ROOT / "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json"
 GF0013 = ROOT / "layer1_intelligence/knowledge/sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json"
-BASELINE_COMMIT = "a40117a4cb80034c663762e1b019baed57c5e4da"
+BASELINE_COMMIT = "76aec5fbd18c8a658f49e037574f3baa05428e95"
 GLYPHS = list("床前光疑是地霜举望低思故")
 PROFILE, LANGUAGE = "kaishu", "zh-Hans"
 
