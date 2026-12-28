@@ -8477,3 +8477,33 @@ This entry records approval, the audited workflow contract and the execution pla
 GitHub Actions run `52353068225` (run #62) started from the approved request-file push but failed in the first focused test command, before score generation, SQLite checkpointing or publication. The failing test was `test_general_composer_generates_geometry_free_candidate_with_all_source_stroke_ids` in `test_hanzi_writer_geometry_fallback.py`. The error showed the comment-only trigger line had been appended after the request's `---TEXT---` delimiter and was therefore parsed as additional poem text. This was an execution-trigger placement error, not a score-generation or data-validation result. No authoritative score, coverage report or database was modified by this failed run.
 
 Corrected the request file by moving the trigger comment into its metadata header before `---TEXT---`; the four poem lines and all authoring directives remain unchanged. The corrective commit is `126f73a9fb3653baadf2e18ffba3e437851a3aab`, which should start a fresh run through the same declared push trigger. The corrected run's status and validation results remain pending.
+
+### Corrected run #63 — completed and published
+
+GitHub Actions run `52353170911` (run #63) completed successfully on `research/three-layer-agi`.
+
+- Focused resolver, Hanzi Writer fallback, general-composer, character-form classification and Layer-2 validation tests: **passed**.
+- General composer generation from the ordinary UTF-8 poem request: **passed**.
+- Schema/semantic validation performed by the generation command: **passed**.
+- Tracked Layer-1 SQLite database: `PRAGMA integrity_check`, `PRAGMA foreign_key_check`, migration-version check, WAL checkpoint and read-only reopen integrity check: **passed**.
+- Publication step: **passed**; no unexpected workspace changes were found.
+
+The workflow published commit `bef7d037e39265c22bfe2631a207cac5d3a03c83` (`data: publish Li Bai CWSR score and Layer-1 knowledge updates`). It modified only the tracked SQLite database and the canonical coverage report. The regenerated canonical score JSON was byte-identical to the score already at the pre-run branch head (same Git blob SHA `4098dafca7030dcd2ada508eb79fd87b93ef6233`), so Git correctly produced no score-file diff. The current canonical score remains at `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`; the refreshed coverage report is `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`.
+
+### Generated score audit
+
+The published canonical score was read back from GitHub and structurally inspected:
+
+- 4 lines, 20 character occurrences, 17 distinct glyphs.
+- 153 ordered stroke events; all 20 character stroke plans have `plan_status=complete`.
+- Character-form classification: 6 independent glyphs verified by positive GF 0013-2009 membership; 2 compound glyphs with reviewed exact-glyph structure; 12 compound fallback labels remain provisional and require review. These provisional labels are routing classifications, not verified decompositions.
+- Component membership: 16 stroke events assigned; 137 remain explicitly `UNRESOLVED` with review required.
+- Three characters use source-supported stroke-unit segmentation only: 疑 (14 units), 霜 (17 units) and 望 (11 units), totaling 42 units. Their source geometry was not copied into Layer 2 and their units are not falsely assigned Chinese stroke-name subtypes.
+- The score and coverage report both carry the repository MIT notice in top-level `$comment`.
+- Coverage report: 86 candidates; all 17 distinct poem glyphs matched and none unmatched. The optional external web-search stage was unavailable because `BRAVE_SEARCH_API_KEY` is not configured; generation continued from local knowledge. No web-derived claim was created or promoted.
+
+The separate general Calligraphy suite run `52353170913` was cancelled while the focused regeneration workflow ran. Therefore this entry claims the workflow's explicitly listed focused tests and generation validation passed; it does not claim that the entire repository test suite passed.
+
+### Final status
+
+Li Bai 《静夜思》 has now been regenerated through the general CWSR composer on GitHub, validated, and its generated coverage/database updates published. The canonical score file is byte-identical to its prior version because this run produced the same score content; no forced rewrite was made. The first failed trigger attempt and its correction are retained above for auditability. `master` was not changed.
