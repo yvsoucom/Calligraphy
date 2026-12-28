@@ -2,6 +2,7 @@
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
+import json
 import sqlite3
 import tempfile
 import unittest
@@ -84,6 +85,21 @@ class KnowledgeStoreTests(unittest.TestCase):
         row = self.db.execute("SELECT taxonomy_concept_id FROM character_form_assessments WHERE glyph='木'").fetchone()
         self.assertEqual("cwsr.work.character.structure.single_component", row[0])
         self.assertIsNotNone(self.db.execute("SELECT 1 FROM notation_concept_refs WHERE concept_id=?", (row[0],)).fetchone())
+
+    def test_all_database_taxonomy_refs_resolve_to_layer2_manifest_files(self):
+        root = Path(__file__).resolve().parents[3]
+        refs = self.db.execute("SELECT concept_id,taxonomy_file FROM notation_concept_refs").fetchall()
+        self.assertTrue(refs)
+        cache = {}
+        for ref in refs:
+            taxonomy_path = root / ref["taxonomy_file"]
+            self.assertTrue(taxonomy_path.is_file(), f"missing taxonomy file: {taxonomy_path}")
+            if ref["taxonomy_file"] not in cache:
+                cache[ref["taxonomy_file"]] = {
+                    item["id"] for item in json.loads(taxonomy_path.read_text(encoding="utf-8"))["concepts"]
+                }
+            self.assertIn(ref["concept_id"], cache[ref["taxonomy_file"]],
+                f"{ref['concept_id']} missing from {ref['taxonomy_file']}")
 
     def test_schema_v3_migration_preserves_records_and_is_idempotent(self):
         with tempfile.TemporaryDirectory() as temp:
