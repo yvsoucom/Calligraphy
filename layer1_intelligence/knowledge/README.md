@@ -140,3 +140,16 @@ Imports are transactional and content-hash idempotent. Repeating an identical pa
 ### First imported trusted-source package
 
 The first committed package is `import_packages/gf0023_2020_trusted_subset_v1.json`. It imports the 15 existing Kaishu character rows marked `primary_feature_transcribed` from the local GF 0023-2020 transcription. The four rows marked `unverified_pending_source_row_extraction` are deliberately excluded. The 15 imported claims remain unreviewed because the repository metadata still requires individual row-level verification against the official PDF. The source is trusted only for its official identity and declared Mainland China standardized regular-script scope; the database records rights as unknown and does not claim redistribution permission. The initial import added one source, one source-document record, 15 claims and 15 evidence records to the tracked SQLite database.
+
+
+## Character-form and script-scoped component registry import
+
+The trusted importer also accepts `characters`, `character_forms`, and `component_registry_entries` arrays. Character-form assessments are exact-glyph and source-scoped. Component registry entries are keyed by their script-specific registry ID and retain the glyph, script profile, role, candidate/review status, source document and original registry record. This avoids collapsing the same component glyph across different calligraphic scripts and permits multi-codepoint composite candidates.
+
+The first package `import_packages/gf0013_independent_and_component_registries_v1.json` contains:
+
+- The complete 256-character positive list from GF 0013—2009, imported as character records and exact-glyph `independent / verified` assessments for the modern common standardized simplified-Chinese scope. Each glyph has a claim and Appendix A / section 6 evidence locator. Absence from the list is not used to classify any character as compound.
+- All 394 existing script-specific Layer-2 registry entries as Layer-1 component inventory records: Kaishu 100, Xingshu 73, Caoshu 73, Lishu 72, and Zhuanshu 76. Their original candidate statuses and registry provenance are preserved. Registry membership does not establish that a component belongs to a particular character.
+- The GF 0014—2009 aggregate scope claim: 3,500 modern common characters, 514 components in 441 groups, and 311 common character-forming components. **The 514 individual standard component rows are not yet imported** because a complete, reliable row-level transcription has not been established. The existing script registries are a separate project candidate inventory, not a substitute for the GF 0014 table.
+
+The Layer-1 database stores script-specific registry identities separately from the older global `components` table. Imported component candidates do not automatically become verified character decompositions or modify Layer-2 registries. Traditional-character and regional variants require their own exact-glyph evidence; do not copy the simplified GF 0013 classification to them.
