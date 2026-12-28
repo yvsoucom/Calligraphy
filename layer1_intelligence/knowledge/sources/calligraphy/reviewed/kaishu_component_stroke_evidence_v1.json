@@ -1,0 +1,909 @@
+{
+  "record_id": "reviewed-kaishu-component-stroke-evidence-v1",
+  "version": "1.0.0",
+  "description": "Small reviewed exact-scope evidence corpus. Records are intentionally limited to glyphs whose component structure and whole-character/component stroke mapping were audited against the cited national standards. Other glyphs remain unresolved.",
+  "source_assessments": [
+    {
+      "source_id": "gf0013_2009",
+      "title": "GF 0013—2009 现代常用独体字规范",
+      "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+      "source_type": "national_standard",
+      "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Modern standard Chinese independent-character classification",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "Official national language standard directly defining independent characters and listing standard examples. High suitability for modern standardized-character decomposition, not historical calligrapher-specific execution.",
+        "reviewer": "Layer-1 evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      },
+      "publication_date": "2009",
+      "accessed_at": "2026-12-28",
+      "canonical_url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf"
+    },
+    {
+      "source_id": "gf0014_2009",
+      "title": "GF 0014—2009 现代常用字部件及部件名称规范",
+      "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+      "source_type": "national_standard",
+      "url": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126346675929350.pdf",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Modern standard Chinese character component decomposition",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "Official national standard defining modern character components and decomposition conventions, including 明 = 日 + 月 and 相 = 木 + 目. Does not alone establish calligraphic stroke trajectories.",
+        "reviewer": "Layer-1 evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      },
+      "publication_date": "2009",
+      "accessed_at": "2026-12-28",
+      "canonical_url": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126346675929350.pdf"
+    },
+    {
+      "source_id": "gf0023_2020",
+      "title": "GF 0023—2020 通用规范汉字笔顺规范",
+      "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+      "source_type": "national_standard",
+      "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Standardized Chinese character stroke order and stroke definitions",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "Official national standard specifying stroke order for standardized characters. It supports whole-character order; component-local membership is promoted only where the decomposition standard and whole-character sequence together support an unambiguous partition.",
+        "reviewer": "Layer-1 evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      },
+      "publication_date": "2020",
+      "accessed_at": "2026-12-28",
+      "canonical_url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf"
+    },
+    {
+      "source_id": "gf2001_2001_turning_stroke",
+      "title": "GF 2001—2001 GB 13000.1 字符集汉字折笔规范",
+      "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+      "source_type": "national_standard",
+      "url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+      "canonical_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112170016626.pdf",
+      "publication_date": "2001-12-19",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Formal classification, naming, and ordering of turning-stroke graphic forms in the GB 13000.1 character set",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "Official Ministry of Education / State Language Commission standard with explicit definitions, classification rules, naming rules, and a tabulated inventory. Its scope is printed Song-style glyph forms for the GB 13000.1 character set; it does not establish calligrapher-specific brush movement or pen-lift behavior.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "li_zhang_2013_component_order",
+      "title": "现代汉字的部件笔顺与部件序 / The Writing Order of Modern Chinese Character Components",
+      "publisher": "Association for Modernization of Chinese Language Education; authors affiliated with The Hong Kong Polytechnic University",
+      "source_type": "peer_reviewed_journal_article",
+      "url": "https://www.amcle.org/files/file/19-04-%E7%8E%B0%E4%BB%A3%E6%B1%89%E5%AD%97%E7%9A%84%E9%83%A8%E4%BB%B6%E7%AC%94%E9%A1%BA%E4%B8%8E%E9%83%A8%E4%BB%B6%E5%BA%8F/",
+      "canonical_url": "https://www.amcle.org/files/file/19-04-%E7%8E%B0%E4%BB%A3%E6%B1%89%E5%AD%97%E7%9A%84%E9%83%A8%E4%BB%B6%E7%AC%94%E9%A1%BA%E4%B8%8E%E9%83%A8%E4%BB%B6%E5%BA%8F/",
+      "publication_date": "2013-05",
+      "bibliographic_citation": "Li, Xiaotong, and Zhang Xiaoheng. 2013. “The Writing Order of Modern Chinese Character Components.” The Journal of Modernization of Chinese Language Education 2(1): 26–41.",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Modern standardized Chinese component sequence and component-level stroke-order reference",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 4,
+          "claim_specificity": 5,
+          "method_transparency": 4,
+          "editorial_review": 4,
+          "independence_and_stability": 4
+        },
+        "overall_score": 4,
+        "rationale": "Full 16-page journal article is available; authors are affiliated with The Hong Kong Polytechnic University. It compares two national component standards, explains component sequence, and supplies a stroke-order table for 514 components. It explicitly warns that the two standards differ and should not be naively merged. The appendix uses SimSun bitmap forms and is a modern teaching/standardization reference, not a historical calligraphy trajectory source.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "chen_2011_stroke_classification",
+      "title": "对外汉语教学视角下的汉字笔画分类",
+      "publisher": "大连教育学院学报; author affiliated with Dalian University of Foreign Languages",
+      "source_type": "journal_article_abstract_reviewed",
+      "url": "https://dljy.cbpt.cnki.net/portal/journal/portal/client/paper/1048b934768499c04514e641ba9c2c80",
+      "canonical_url": "https://dljy.cbpt.cnki.net/portal/journal/portal/client/paper/1048b934768499c04514e641ba9c2c80",
+      "publication_date": "2011-03-20",
+      "bibliographic_citation": "Chen Zijiao. 2011. “对外汉语教学视角下的汉字笔画分类.” 大连教育学院学报 27(1): 30–32.",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Secondary conceptual taxonomy of basic, special, and compound stroke forms for Chinese-character teaching",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 3,
+          "claim_specificity": 4,
+          "method_transparency": 2,
+          "editorial_review": 3,
+          "independence_and_stability": 3
+        },
+        "overall_score": 3,
+        "rationale": "Journal metadata and abstract are available through the journal/CNKI platform. The abstract explicitly distinguishes basic strokes, turning/hook/bend features, and compound stroke forms. Full text was not accessible in this review, so the source is suitable only as a provisional conceptual lead, not as evidence for a particular glyph's stroke constituents or movement continuity.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "gf3001_1997_component_standard",
+      "title": "GF 3001—1997 信息处理用 GB 13000.1 字符集汉字部件规范",
+      "publisher": "国家语言文字工作委员会",
+      "source_type": "national_standard",
+      "url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112165337190.pdf",
+      "canonical_url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/01/12/20150112165337190.pdf",
+      "publication_date": "1997-12-01",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Component identity, decomposition principles, and formal stroke-unit definitions for GB 13000.1 character set",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "Official State Language Commission standard with explicit component definitions, a 20,902-character source corpus, and rules for separable/touching/overlapping components. It explicitly lists 相 as a compound component in 霜-related characters and defines a stroke as the minimum continuous stroke unit. Its 1997 GB13000.1 information-processing scope is distinct from the 2009 common-component standard and must not be silently merged with it.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "tw_moe_variants_dictionary_shuang",
+      "title": "教育部《異體字字典》— A04487 霜",
+      "publisher": "Ministry of Education, Republic of China (Taiwan)",
+      "source_type": "official_orthographic_dictionary_entry",
+      "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=49483&powerMode=2",
+      "canonical_url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=49483&powerMode=2",
+      "publication_date": "2024 edition",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Exact standard-form component description and script-form details for the character 霜",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "Official Ministry of Education character-variant dictionary entry with explicit standard-form description. It identifies the upper part as 雨 and lower part as 相, and further describes 相 as left 木 and right 目, including shape-specific notes. The entry is for the Taiwan standard-form dictionary; the graph 霜 is shared, but the source should not be generalized to unrelated variant forms or calligrapher-specific execution.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "cns11643_component_decomposition_method",
+      "title": "全字庫 CNS11643 — 部件拆解說明",
+      "publisher": "中華民國政府全字庫 / CNS11643",
+      "source_type": "official_character_encoding_and_component_standard_guidance",
+      "url": "https://www.cns11643.gov.tw/pageView.jsp?ID=104&SN=&lang=tw",
+      "canonical_url": "https://www.cns11643.gov.tw/pageView.jsp?ID=104&SN=&lang=tw",
+      "publication_date": "2024 page",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Operational rules for modern glyph component decomposition, recursive compound-component analysis, and form-specific component selection",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 4,
+          "independence_and_stability": 5
+        },
+        "overall_score": 4.8,
+        "rationale": "Official CNS11643 character database documentation defines basic and compound components and explicitly gives 霜/廂/湘 with 相 = 木 + 目. It states recursive decomposition to basic components, standard glyph-form scope, analysis by actual written shape rather than etymology, use of transformed component forms where applicable, and preference for fewer basic components when alternatives exist. Strong procedural guidance, but its component inventory/profile is CNS11643 and must not be conflated with GF 0014 or GF 3001.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "morioka_2021_hanzi_structure",
+      "title": "Viewpoints on the Structural Description of Chinese Characters",
+      "publisher": "Fluxus Editions, Grapholinguistics in the 21st Century 2020, Vol. 5",
+      "source_type": "peer_reviewed_conference_proceedings_paper",
+      "url": "https://www.fluxus-editions.fr/gla5-mori.pdf",
+      "canonical_url": "https://www.fluxus-editions.fr/gla5-mori.pdf",
+      "publication_date": "2021",
+      "bibliographic_citation": "Morioka, Tomohiko. 2021. “Viewpoints on the Structural Description of Chinese Characters.” In Grapholinguistics in the 21st Century 2020, vol. 5, pp. 683–712. Fluxus Editions. https://doi.org/10.36824/2020-graf-mori.",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Methodology for visual and etymological Hanzi structure description, component identification, and ambiguity handling",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 4,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 4,
+          "independence_and_stability": 4
+        },
+        "overall_score": 4.4,
+        "rationale": "Full scholarly proceedings paper with explicit examples and discussion of IDS, visual versus etymological decomposition, component transformations, ambiguous segmentation, and corpus productivity. It specifically warns that purely visual detection is difficult when components are simplified, transformed, or demotivated. Strong methodological source, not a normative standard or exact mapping for every target glyph.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "kordek_2013_componential_structure",
+      "title": "On Some Quantitative Aspects of the Componential Structure of Chinese Characters",
+      "publisher": "Wydawnictwo Rys",
+      "source_type": "scholarly_monograph",
+      "url": "https://www.researchgate.net/publication/259502187_On_Some_Quantitative_Aspects_of_the_Componential_Structure_of_Chinese_Characters",
+      "canonical_url": "https://www.researchgate.net/publication/259502187_On_Some_Quantitative_Aspects_of_the_Componential_Structure_of_Chinese_Characters",
+      "publication_date": "2013",
+      "bibliographic_citation": "Kordek, Norbert. 2013. On Some Quantitative Aspects of the Componential Structure of Chinese Characters. Poznań: Wydawnictwo Rys. ISBN 978-83-63664-13-8.",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Comparative scholarly analysis of hierarchical modern Chinese character component decomposition and competing component inventories",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 3,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 4,
+          "independence_and_stability": 3
+        },
+        "overall_score": 4,
+        "rationale": "Full scholarly monograph text and bibliographic details are accessible; it includes a detailed four-tier decomposition of 疑 and discusses differences among Kawabata, Wenlin, CDP, and CHISE component analyses. It explicitly distinguishes external graphic decomposition from internal etymological/functional analysis and notes transformed component forms. Hosted full text is author-uploaded to ResearchGate; use as a scholarly comparative source and research lead, not as a national standard.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "tw_moe_dictionary_wang_variants",
+      "title": "教育部《異體字字典》— A01848 望及其異體",
+      "publisher": "Ministry of Education, Republic of China (Taiwan)",
+      "source_type": "official_orthographic_dictionary_entries",
+      "url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=20518&q=1",
+      "canonical_url": "https://dict.variants.moe.edu.tw/dictView.jsp?ID=20518&q=1",
+      "publication_date": "2024 edition",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Historical form and variant-form distinctions relevant to the character 望",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 4,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 4.8,
+        "rationale": "Official MOE variant dictionary entry provides cited historical explanations distinguishing 望 from 朢 and discusses forms derived from 亡 and 朢省聲, as well as 月/臣/壬 components in historical forms. It is reliable for historical orthographic evidence and variant distinctions, but not a direct modern simplified-form component tree or modern stroke partition.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "cns11643_exact_glyph_records",
+      "title": "全字庫 CNS11643 — exact glyph records for 霜, 疑 and 望",
+      "publisher": "中華民國政府全字庫 / CNS11643",
+      "source_type": "official_character_encoding_and_glyph_information_records",
+      "url": "https://www.cns11643.gov.tw/wordView.jsp?ID=95780&la=0",
+      "canonical_url": "https://www.cns11643.gov.tw/wordView.jsp?ID=95780&la=0",
+      "related_record_urls": [
+        "https://www.cns11643.gov.tw/wordView.jsp?ID=92522",
+        "https://www.cns11643.gov.tw/wordView.jsp?ID=88876"
+      ],
+      "publication_date": "2024 database",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Exact CNS11643 encoded glyph IDS descriptions, stroke counts and listed stroke sequences for 霜, 疑 and 望",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 4,
+          "editorial_review": 4,
+          "independence_and_stability": 5
+        },
+        "overall_score": 4.6,
+        "rationale": "Official CNS11643 database records provide code points, standard glyph previews, IDS descriptions, stroke counts and stroke-order strings for the exact characters. The records are highly suitable for claims about the CNS11643 glyph profile. They are not GF 0014/GF 0023 records, and the Taiwan CNS form/order must not be silently treated as identical to Mainland standards or historical calligraphy execution.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    },
+    {
+      "source_id": "unicode_16_ideographic_description_sequences",
+      "title": "The Unicode Standard, Version 16.0.0, Chapter 18.2 — Ideographic Description Characters and Sequences",
+      "publisher": "Unicode Consortium",
+      "source_type": "international_character_encoding_standard",
+      "url": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-18/",
+      "canonical_url": "https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-18/",
+      "publication_date": "2024",
+      "accessed_at": "2026-12-28",
+      "reliability_assessment": {
+        "assessment_status": "reviewed_source_suitability",
+        "purpose": "Formal definitions of IDC operators and IDS grammar for relative graphic component positions",
+        "scale": {
+          "minimum": 1,
+          "maximum": 5
+        },
+        "dimension_scores": {
+          "institutional_authority": 5,
+          "claim_specificity": 5,
+          "method_transparency": 5,
+          "editorial_review": 5,
+          "independence_and_stability": 5
+        },
+        "overall_score": 5,
+        "rationale": "The Unicode Consortium core specification defines the IDS grammar and explains that IDC operators encode relative graphic positions of operands, with examples for left-right, above-below, three-part, enclosure and overlay relationships. It is authoritative for IDS syntax and intended scope. It does not define quantitative component proportions, bounding boxes, or calligraphic placement measurements; those require a separate project-level geometry model.",
+        "reviewer": "Layer-1 web evidence audit, 2026-12-28",
+        "promotion_effect": "none"
+      }
+    }
+  ],
+  "component_records": [
+    {
+      "record_id": "kai-yue-independent-v1",
+      "glyph": "月",
+      "script_profile": "kaishu",
+      "character_form": "modern standardized simplified Chinese character",
+      "review_status": "mapped_reviewed",
+      "verification_status": "reviewed_exact_scope",
+      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+      "confidence": 1,
+      "source_refs": [
+        "gf0013_2009",
+        "gf0023_2020"
+      ],
+      "claims": [
+        {
+          "claim": "月 is an independent character and is not decomposed into pictorial subparts for this notation record.",
+          "source_refs": [
+            "gf0013_2009"
+          ],
+          "locator": "独体字规范的独体字字表；月条目",
+          "evidence_text": "月 is an independent character and is not decomposed into pictorial subparts for this notation record.",
+          "evidence_kind": "reviewer_paraphrase"
+        },
+        {
+          "claim": "The component is realized by the whole-character stroke sequence.",
+          "source_refs": [
+            "gf0023_2020"
+          ],
+          "locator": "规范汉字笔顺字表；月条目",
+          "evidence_text": "The component is realized by the whole-character stroke sequence.",
+          "evidence_kind": "reviewer_paraphrase"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "ROOT",
+          "glyph": "月",
+          "role": "independent_character",
+          "stroke_indices": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "kai-shang-independent-v1",
+      "glyph": "上",
+      "script_profile": "kaishu",
+      "character_form": "modern standardized simplified Chinese character",
+      "review_status": "mapped_reviewed",
+      "verification_status": "reviewed_exact_scope",
+      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+      "confidence": 1,
+      "source_refs": [
+        "gf0013_2009",
+        "gf0023_2020"
+      ],
+      "claims": [
+        {
+          "claim": "上 is an independent character and is not split into pictorial subparts.",
+          "source_refs": [
+            "gf0013_2009"
+          ],
+          "locator": "独体字规范的独体字字表；上条目",
+          "evidence_text": "上 is an independent character and is not split into pictorial subparts.",
+          "evidence_kind": "reviewer_paraphrase"
+        },
+        {
+          "claim": "The component is realized by the whole-character stroke sequence.",
+          "source_refs": [
+            "gf0023_2020"
+          ],
+          "locator": "规范汉字笔顺字表；上条目",
+          "evidence_text": "The component is realized by the whole-character stroke sequence.",
+          "evidence_kind": "reviewer_paraphrase"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "ROOT",
+          "glyph": "上",
+          "role": "independent_character",
+          "stroke_indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "kai-xiang-independent-v1",
+      "glyph": "乡",
+      "script_profile": "kaishu",
+      "character_form": "modern standardized simplified Chinese character",
+      "review_status": "mapped_reviewed",
+      "verification_status": "reviewed_exact_scope",
+      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+      "confidence": 1,
+      "source_refs": [
+        "gf0013_2009",
+        "gf0023_2020"
+      ],
+      "claims": [
+        {
+          "claim": "乡 is an independent character and is not split into pictorial subparts.",
+          "source_refs": [
+            "gf0013_2009"
+          ],
+          "locator": "独体字规范的独体字字表；乡条目",
+          "evidence_text": "乡 is an independent character and is not split into pictorial subparts.",
+          "evidence_kind": "reviewer_paraphrase"
+        },
+        {
+          "claim": "The component is realized by the whole-character stroke sequence.",
+          "source_refs": [
+            "gf0023_2020"
+          ],
+          "locator": "规范汉字笔顺字表；乡条目",
+          "evidence_text": "The component is realized by the whole-character stroke sequence.",
+          "evidence_kind": "reviewer_paraphrase"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "ROOT",
+          "glyph": "乡",
+          "role": "independent_character",
+          "stroke_indices": [
+            1,
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "kai-tou-independent-v1",
+      "glyph": "头",
+      "script_profile": "kaishu",
+      "character_form": "modern standardized simplified Chinese character",
+      "review_status": "mapped_reviewed",
+      "verification_status": "reviewed_exact_scope",
+      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+      "confidence": 1,
+      "source_refs": [
+        "gf0013_2009",
+        "gf0023_2020"
+      ],
+      "claims": [
+        {
+          "claim": "头 is an independent character and is not split into pictorial subparts.",
+          "source_refs": [
+            "gf0013_2009"
+          ],
+          "locator": "独体字规范的独体字字表；头条目",
+          "evidence_text": "头 is an independent character and is not split into pictorial subparts.",
+          "evidence_kind": "reviewer_paraphrase"
+        },
+        {
+          "claim": "The component is realized by the whole-character stroke sequence.",
+          "source_refs": [
+            "gf0023_2020"
+          ],
+          "locator": "规范汉字笔顺字表；头条目",
+          "evidence_text": "The component is realized by the whole-character stroke sequence.",
+          "evidence_kind": "reviewer_paraphrase"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "ROOT",
+          "glyph": "头",
+          "role": "independent_character",
+          "stroke_indices": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "kai-ming-ri-yue-v1",
+      "glyph": "明",
+      "script_profile": "kaishu",
+      "character_form": "modern standardized simplified Chinese character",
+      "review_status": "mapped_reviewed",
+      "verification_status": "reviewed_exact_scope",
+      "reviewer": "Layer-1 exact-glyph audit, 2026-12-28",
+      "confidence": 1,
+      "source_refs": [
+        "gf0014_2009",
+        "gf0023_2020"
+      ],
+      "claims": [
+        {
+          "claim": "明 is decomposed into 日 followed by 月.",
+          "source_refs": [
+            "gf0014_2009"
+          ],
+          "locator": "部件规范的明字分解示例",
+          "evidence_text": "明 is decomposed into 日 followed by 月.",
+          "evidence_kind": "reviewer_paraphrase"
+        },
+        {
+          "claim": "The whole-character stroke sequence is 日's four strokes followed by 月's four strokes; local component indices therefore map one-to-one to the ordered whole-character sequence.",
+          "source_refs": [
+            "gf0023_2020"
+          ],
+          "locator": "规范汉字笔顺字表；明、日、月条目",
+          "evidence_text": "The whole-character stroke sequence is 日's four strokes followed by 月's four strokes; local component indices therefore map one-to-one to the ordered whole-character sequence.",
+          "evidence_kind": "reviewer_paraphrase"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "SUN",
+          "glyph": "日",
+          "role": "structural_component",
+          "position": "left",
+          "stroke_indices": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "component_id": "MOON",
+          "glyph": "月",
+          "role": "structural_component",
+          "position": "right",
+          "stroke_indices": [
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "kai-chuang-guang-mu-pedagogical-candidate-v1",
+      "glyph": "床",
+      "script_profile": "kaishu",
+      "character_form": "modern standardized simplified Chinese character",
+      "review_status": "candidate",
+      "verification_status": "not_promoted",
+      "reviewer": "Layer-1 evidence audit, 2026-12-28",
+      "confidence": 0.7,
+      "source_refs": [
+        "gf0023_2020"
+      ],
+      "claims": [
+        {
+          "claim": "广 followed by 木 is a pedagogically supported partition for 床; retain as candidate pending exact normative component-local confirmation.",
+          "source_refs": [
+            "gf0023_2020"
+          ],
+          "locator": "规范汉字笔顺字表；床条目",
+          "evidence_text": "广 followed by 木 is a pedagogically supported partition for 床; retain as candidate pending exact normative component-local confirmation.",
+          "evidence_kind": "reviewer_paraphrase"
+        }
+      ],
+      "components": [
+        {
+          "component_id": "GUANG",
+          "glyph": "广",
+          "role": "structural_component",
+          "position": "top-left",
+          "stroke_indices": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "component_id": "MU",
+          "glyph": "木",
+          "role": "structural_component",
+          "position": "lower-right",
+          "stroke_indices": [
+            4,
+            5,
+            6,
+            7
+          ]
+        }
+      ]
+    }
+  ],
+  "compound_stroke_records": [],
+  "policy": {
+    "source_rating_is_not_claim_verification": true,
+    "candidate_records_never_assign_membership": true,
+    "exact_glyph_and_script_profile_required": true,
+    "component_mapping_must_cover_each_character_stroke_exactly_once": true,
+    "compound_stroke_constituents_require_separate_evidence": true,
+    "unlisted_or_conflicting_records_remain_unresolved": true,
+    "research_findings_are_not_component_mappings": true,
+    "component_tree_only_findings_do_not_assign_strokes": true,
+    "visual_component_analysis_requires_explicit_standard_and_glyph_profile": true,
+    "visual_decomposition_candidates_never_auto_assign_stroke_membership": true,
+    "etymological_and_external_graphic_decomposition_must_be_separate": true
+  },
+  "research_findings": [
+    {
+      "finding_id": "component-order-two-standards-not-interchangeable",
+      "status": "reviewed_research_finding_not_glyph_mapping",
+      "source_refs": [
+        "li_zhang_2013_component_order"
+      ],
+      "finding": "The 1997 GB13000.1 component specification and the 2009 common-component specification differ in component inventories and decomposition conventions. The paper explicitly cautions against simply merging them because the same character may receive different decompositions. Each Layer-2 component record must declare one named standard/profile; mappings from distinct standards must not be silently combined.",
+      "locator": "Li & Zhang 2013, sections 2.1 and 4, PDF pp. 27–34",
+      "scope": "modern standardized Chinese component analysis",
+      "promotion_effect": "none"
+    },
+    {
+      "finding_id": "514-component-local-stroke-order-reference",
+      "status": "reviewed_research_finding_not_glyph_mapping",
+      "source_refs": [
+        "li_zhang_2013_component_order"
+      ],
+      "finding": "The article provides a follow-follow component stroke-order table for 514 components under the 2009 common-component standard and describes a three-level system of stroke-order rules, component stroke order, and character-specific stroke-order tables. This can support local stroke order after an exact component identity and standard profile are independently established. Its bitmap construction uses SimSun and does not establish brush trajectories, historical forms, or calligrapher-specific execution.",
+      "locator": "Li & Zhang 2013, sections 2.1–2.3 and Appendix, PDF pp. 27–35 onward",
+      "scope": "modern common-component stroke order",
+      "promotion_effect": "none"
+    },
+    {
+      "finding_id": "turning-stroke-feature-not-constituent-strokes",
+      "status": "reviewed_research_finding_not_glyph_mapping",
+      "source_refs": [
+        "gf2001_2001_turning_stroke",
+        "chen_2011_stroke_classification"
+      ],
+      "finding": "GF 2001—2001 defines stroke as the minimum unit of a regular-script Chinese glyph and classifies 折 as a stroke-feature family. Its full names describe a sequence of geometric stroke segments and turning points (for example 横折竖 / 横折), while retaining the whole as a turning-stroke form. This is evidence for internal geometric/trajectory phases of a single formal stroke, not evidence that those phases are separate stroke primitives. Chen 2011 independently proposes a teaching-oriented taxonomy in which many compound stroke forms arise from basic strokes plus turning, hook, and bend features; because only its abstract was reviewed, it is a supporting lead, not a basis for constituent-level promotion.",
+      "locator": "GF 2001—2001, clauses 3.1–3.6 and 6.1–6.2; Chen 2011, journal abstract",
+      "scope": "formal stroke-feature taxonomy; not calligraphic pen-lift evidence",
+      "promotion_effect": "none"
+    },
+    {
+      "finding_id": "libai-glyphs-remain-unresolved-after-this-search",
+      "status": "reviewed_negative_search_result",
+      "source_refs": [
+        "li_zhang_2013_component_order"
+      ],
+      "finding": "The reviewed component-order article does not directly establish exact component trees or complete whole-character-to-component stroke partitions for the Li Bai target glyphs 疑、霜、望. Its text includes a discussion of a 矢-related component variant in the 疑 example, but this is insufficient to infer the full character tree. No new target-glyph component membership or compound-stroke constituent record is promoted from this source.",
+      "locator": "Li & Zhang 2013, section 2.2, PDF p. 28; full article text and appendix",
+      "scope": "Li Bai 静夜思 target glyphs",
+      "promotion_effect": "none"
+    },
+    {
+      "finding_id": "shuang-exact-component-tree-supported",
+      "status": "reviewed_exact_glyph_structure_finding_stroke_partition_pending",
+      "source_refs": [
+        "tw_moe_variants_dictionary_shuang",
+        "gf3001_1997_component_standard",
+        "gf0014_2009"
+      ],
+      "finding": "For the standard-form glyph 霜, the Taiwan Ministry of Education character-variant dictionary explicitly describes the upper part as 雨 and the lower part as 相; it further describes 相 as left 木 and right 目. GF 3001—1997 independently lists 相 as a compound component in 霜-related examples, and GF 0014—2009 explicitly defines 相 = 木 + 目. The nested structural tree 雨 + (木 + 目) is therefore supported for the shared graph 霜. However, the exact target-script whole-character stroke sequence and total unique global-to-local stroke partition have not yet been verified against GF 0023—2020 in this audit. Do not promote stroke memberships or regenerate the Li Bai score from this tree-only finding.",
+      "locator": "Taiwan MOE Variants Dictionary A04487 霜, 字樣說明; GF 3001—1997 clause 3.8; GF 0014—2009 明/相 component examples",
+      "scope": "standard-form 霜, component tree only; exact stroke partition pending",
+      "promotion_effect": "component_tree_research_only_no_stroke_membership"
+    },
+    {
+      "finding_id": "visual-decomposition-general-method-and-limits",
+      "status": "reviewed_methodology_policy_not_glyph_mapping",
+      "source_refs": [
+        "cns11643_component_decomposition_method",
+        "morioka_2021_hanzi_structure",
+        "gf0014_2009",
+        "gf3001_1997_component_standard"
+      ],
+      "finding": "The 霜 method can be generalized as a disciplined visual/structural decomposition workflow, not as arbitrary pictorial splitting. Start from the exact target glyph and named script/form profile; identify immediately visible components when their shapes remain recognizable; recursively decompose compound components under one explicitly named standard; use recurrence across other characters and source rules to test component identity; record component transformations and positional relations; and preserve ambiguity when components have been simplified, merged, transformed, or become symbolic. The CNS11643 guidance explicitly says to analyze actual written form rather than etymology, use the actual transformed component form where applicable, recursively decompose compound components, and prefer the result with fewer basic components when alternatives exist. Morioka warns that pure visual detection is difficult when forms are transformed or demotivated. Therefore this method can generate candidates for other glyphs, but cannot by itself establish historical etymology, semantic/phonetic function, exact stroke ownership, or pen movement.",
+      "locator": "CNS11643 部件拆解說明, lines 64–120; Morioka 2021, pp. 683–712, especially abstract and sections 1–3",
+      "scope": "general modern-form component analysis methodology",
+      "promotion_effect": "none"
+    },
+    {
+      "finding_id": "yi-four-tier-decomposition-literature-lead",
+      "status": "reviewed_scholarly_decomposition_candidate_not_promoted",
+      "source_refs": [
+        "kordek_2013_componential_structure",
+        "morioka_2021_hanzi_structure"
+      ],
+      "finding": "Kordek 2013 presents a four-tier external graphic decomposition for 疑. The first tier is represented as a left/central/right arrangement with bound-form component  (font-specific glyph), 龴, and 疋; the second tier includes 匕 and 矢; deeper tiers include 乚, 一, a transformed bound form within 矢, 大, 人 and 一. The monograph also explains that competing databases assign different component status and that component identity and transformed forms are problematic. This is a valuable candidate decomposition to test against the target modern Kaishu glyph and the chosen standard, but it is not a normative GF 0014 mapping and does not provide a complete target-specific stroke partition. Do not promote it as reviewed component membership yet.",
+      "locator": "Kordek 2013, pp. 69–74 and 84–86; ResearchGate full text lines 4244–4277 and 5411–5422",
+      "scope": "疑, modern external graphic decomposition candidate; script/form and stroke partition pending",
+      "promotion_effect": "none"
+    },
+    {
+      "finding_id": "wang-visual-tree-remains-unresolved",
+      "status": "reviewed_historical_evidence_not_modern_component_mapping",
+      "source_refs": [
+        "tw_moe_dictionary_wang_variants",
+        "morioka_2021_hanzi_structure"
+      ],
+      "finding": "The Taiwan MOE dictionary documents historical explanations that distinguish 望 from 朢 and refer to 望 as 从亡、朢省聲, while related 朢 forms are explained through 月、臣 and 壬/𡈼 elements. This is evidence that historical derivation and the modern visible shape cannot be conflated. It does not establish a single present-day component tree for the simplified Kaishu glyph 望. Candidate decompositions such as 亡 + 月 + 王 or 亡 + 𣍢 + 王 found in secondary online tools are inconsistent and are not promoted. Keep 望 unresolved pending direct standard-specific graphic component evidence.",
+      "locator": "MOE Dictionary A01848 variant entries; see cited historical explanations in the entry",
+      "scope": "望, historical form distinctions only; modern Kaishu component tree unresolved",
+      "promotion_effect": "none"
+    },
+    {
+      "finding_id": "visual-component-tree-not-equal-stroke-partition",
+      "status": "reviewed_methodology_policy_not_glyph_mapping",
+      "source_refs": [
+        "cns11643_component_decomposition_method",
+        "gf0023_2020",
+        "li_zhang_2013_component_order"
+      ],
+      "finding": "A confirmed visual component tree is only the first stage. Whole-character stroke sequence and component-local stroke order must be checked independently. A component may be transformed in the assembled glyph; touching strokes may be shared or interleaved; and a nested tree does not itself assign each whole-character stroke exactly once. For CRS use, require a target-form stroke sequence, a complete one-to-one global stroke-to-component partition, and geometry/performance evidence separately. The existing CRS fail-closed rule remains.",
+      "locator": "CNS11643 部件拆解說明; GF 0023—2020; Li & Zhang 2013, sections 2.1–2.3",
+      "scope": "general Layer-2 component-to-stroke mapping policy",
+      "promotion_effect": "none"
+    },
+    {
+      "finding_id": "shuang-cns11643-exact-ids-and-stroke-sequence",
+      "status": "reviewed_exact_cns_glyph_structure_and_sequence_partition_pending",
+      "source_refs": [
+        "cns11643_exact_glyph_records",
+        "cns11643_component_decomposition_method",
+        "gf0014_2009",
+        "gf3001_1997_component_standard",
+        "tw_moe_variants_dictionary_shuang"
+      ],
+      "finding": "The CNS11643 exact glyph record for 霜 (U+971C; CNS 1-7624; national character mapping includes CN G0-4B2A and TW T1-7624) gives IDS ⿱雨相 and the listed 17-stroke sequence 一丶乚丨丶丶丿丶一丨丿丶丨乚一一一. CNS11643 component guidance explicitly decomposes 相 = 木 + 目 and gives 霜 as an example of a compound component. Together these sources support the recursive structural tree 霜 → 雨 + 相 → 雨 + (木 + 目) within the CNS11643 profile. The sequence is now directly recorded, but no global-to-local index partition is promoted: it must first be aligned stroke-by-stroke with the exact CNS glyph image and component-local sequences, and must not be assumed interchangeable with GF 0023—2020. No component stroke ownership is assigned.",
+      "locator": "CNS11643 word record U+971C, fields IDS and 筆順序; CNS11643 部件拆解說明, section 一(二)–(三); compare GF 0023—2020 only as a separate standard",
+      "scope": "霜 U+971C; CNS11643 standard glyph profile; 17-stroke sequence; recursive tree supported; global-to-local partition pending",
+      "promotion_effect": "tree_only_no_stroke_membership"
+    },
+    {
+      "finding_id": "yi-cns11643-exact-ids-crosscheck",
+      "status": "reviewed_exact_cns_glyph_structure_candidate_not_gf_promoted",
+      "source_refs": [
+        "cns11643_exact_glyph_records",
+        "kordek_2013_componential_structure",
+        "morioka_2021_hanzi_structure"
+      ],
+      "finding": "The CNS11643 exact glyph record for 疑 (U+7591; CNS 1-696A; CN G0-5249, TW T1-696A) gives IDS ⿰𠤕⿱龴疋 and the listed 14-stroke sequence 一乚丿一一丿丶乚丶乚丨一丿丶. This is direct evidence for a CNS11643 external graphic description of the encoded glyph and offers an exact-form comparison point for Kordek's four-tier decomposition. It does not establish that the same component inventory is prescribed by GF 0014—2009, nor does it supply a component-local/global stroke partition. The earlier Kordek analysis remains a scholarly candidate for deeper decomposition; the CNS IDS should be stored as a source-specific tree rather than silently reconciled with it.",
+      "locator": "CNS11643 word record U+7591, fields IDS and 筆順序; Kordek 2013, pp. 69–74 and 84–86",
+      "scope": "疑 U+7591; CNS11643 standard glyph profile; 14-stroke sequence; exact IDS recorded; cross-standard reconciliation and stroke partition pending",
+      "promotion_effect": "source_scoped_tree_candidate_no_stroke_membership"
+    },
+    {
+      "finding_id": "wang-cns11643-exact-ids-with-encoded-component",
+      "status": "reviewed_exact_cns_glyph_ids_recorded_component_interpretation_pending",
+      "source_refs": [
+        "cns11643_exact_glyph_records",
+        "tw_moe_dictionary_wang_variants",
+        "morioka_2021_hanzi_structure"
+      ],
+      "finding": "The CNS11643 exact glyph record for 望 (U+671B; CNS 1-5B2C; CN G0-4D7B, TW T1-5B2C) provides two IDS representations: ⿱⿰亡&P4-03;𡈼 and ⿱⿰亡⿴𠂊⺀𡈼, together with the listed 11-stroke sequence 丶一㇕丿㇕丶丶丿一丨一. This is direct source-specific structural data and advances the case beyond historical etymology alone. However, P4-03 is a coded non-UCS component, and the record offers alternate IDS encodings; without decoding and reconciling the component inventory and exact glyph form, do not replace it with a simple tree such as 亡 + 月 + 王. Keep the tree source-scoped and component interpretation unresolved. No stroke partition is promoted.",
+      "locator": "CNS11643 word record U+671B, IDS and 筆順序 fields; Taiwan MOE variant dictionary A01848 for historical distinction",
+      "scope": "望 U+671B; CNS11643 standard glyph profile; alternate IDS encodings include P4-03; 11-stroke sequence; component interpretation pending",
+      "promotion_effect": "source_scoped_ids_only_no_stroke_membership"
+    },
+    {
+      "finding_id": "di-cns11643-exact-component-tree-and-stroke-order",
+      "status": "reviewed_exact_cns11643_glyph_tree",
+      "source_refs": [
+        "cns11643_exact_glyph_records"
+      ],
+      "finding": "The official CNS11643 record for 地 (U+5730; CNS 1-4762) gives IDS ⿰土也, identifies the component sequence 土、也, and lists six strokes with sequence 一丨一㇕丨㇕. This supports a source-scoped component tree with 土 as the left operand and 也 as the right operand. It does not provide quantitative component widths/heights or normalized positions, and it does not establish a stroke-to-component partition. Any such partition must be verified independently against the exact target glyph and component-local sequences.",
+      "locator": "CNS11643 word record 地, U+5730, CNS 1-4762, fields 字形資訊 / IDS / 部件 / 筆順序",
+      "scope": "地 U+5730; CNS11643 standard glyph profile; IDS ⿰土也; six-stroke sequence; quantitative geometry and stroke partition pending",
+      "promotion_effect": "tree_and_topological_relation_only_no_geometry_or_stroke_membership"
+    },
+    {
+      "finding_id": "ids-topology-versus-component-geometry-policy",
+      "status": "reviewed_layer2_representation_policy",
+      "source_refs": [
+        "unicode_16_ideographic_description_sequences",
+        "cns11643_exact_glyph_records",
+        "cns11643_component_decomposition_method"
+      ],
+      "finding": "IDC/IDS operators encode topological or qualitative relative graphic placement (for example left-to-right ⿰, above-to-below ⿱, three-part ⿲/⿳, enclosure ⿴–⿽, and overlay ⿻). They do not encode quantitative proportions, offsets, gaps, bounding boxes, or calligraphic execution. Therefore Layer 2 should represent component arrangement in two linked but distinct levels: (1) a recursive IDS-like structural tree whose operators preserve operand order and enclosure/overlap relations; and (2) an optional measured layout profile tied to an exact glyph form, script, source/font or exemplar, with normalized component bounding boxes and explicit uncertainty. A proposed normalized coordinate convention is x/y in [0,1] over the character cell, origin at top-left, plus width/height, anchor/center, and relation-specific constraints. For calligraphy, these measurements should be tied to the actual exemplar or approved standard glyph, not assumed universal across fonts or styles. Do not infer stroke ownership from either level.",
+      "locator": "Unicode 16.0.0 Chapter 18.2, IDS grammar and IDC relative-position definitions; CNS11643 部件拆解說明; CNS11643 地 record",
+      "scope": "general Layer-2 component spatial representation policy; qualitative IDS topology separated from quantitative glyph geometry",
+      "promotion_effect": "policy_only_no_glyph_geometry_or_stroke_membership"
+    }
+  ]
+}

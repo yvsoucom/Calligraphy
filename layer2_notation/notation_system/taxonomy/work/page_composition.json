@@ -399,6 +399,52 @@
         "review_required": true
       },
       "relations": []
+    },
+    {
+      "id": "cwsr.work.page.feature.page_format",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "页面规格",
+        "en": "Page format"
+      },
+      "definition": {
+        "zh": "Declared page format or normalized page frame; does not assert historical dimensions.",
+        "en": "Page format"
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR v1.2.1 layout and component schema extension",
+        "review_required": true,
+        "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.page.feature.margin_layout",
+      "domain": "WORK",
+      "family": "page_structure",
+      "name": {
+        "zh": "页边布局",
+        "en": "Page margins"
+      },
+      "definition": {
+        "zh": "Declared relative or measured page margins with units and provenance.",
+        "en": "Page margins"
+      },
+      "scope": [
+        "page"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR v1.2.1 layout and component schema extension",
+        "review_required": true,
+        "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
+      },
+      "relations": []
     }
   ]
 }

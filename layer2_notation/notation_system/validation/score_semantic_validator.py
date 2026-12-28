@@ -45,6 +45,7 @@ def validate_score(
     allow_proposed: bool = False,
     taxonomy: dict[str, dict[str, Any]] | None = None,
     manifest: dict[str, Any] | None = None,
+    require_component_membership: bool = False,
 ) -> list[str]:
     """Return semantic errors; an empty list means semantic checks passed.
 
@@ -93,6 +94,7 @@ def validate_score(
     # Collect all IDs that must be unique within the score.
     seen_ids: dict[str, str] = {}
     structural_ids: set[str] = set()
+    structural_kinds: dict[str, str] = {}
     provenance_ids: set[str] = set()
 
     def register(identifier: Any, path: str, structural: bool = False) -> None:
@@ -115,6 +117,7 @@ def validate_score(
                     pending_provenance.append((ref, path))
 
     pending_provenance: list[tuple[Any, str]] = []
+    adjacent_structural_pairs: dict[str, set[tuple[str, str]]] = {"page": set(), "line": set(), "character": set()}
     concept_uses: list[tuple[Any, str, str, str]] = []
 
     def add_annotation(annotation: dict[str, Any], domain: str, scope: str, path: str, id_key: str | None) -> None:
@@ -145,11 +148,91 @@ def validate_score(
 
     pending_targets: list[tuple[Any, str]] = []
 
+    def check_component_tree(tree: Any, character: dict[str, Any], path: str) -> None:
+        if not isinstance(tree, dict):
+            errors.append(f"{path}: component_tree must be an object")
+            return
+        tree_script = tree.get("script_profile")
+        score_script = score.get("metadata", {}).get("script_profile") if isinstance(score.get("metadata"), dict) else None
+        if tree_script != score_script:
+            errors.append(f"{path}.script_profile: must match score metadata script_profile {score_script!r}")
+        root_node = tree.get("root")
+        character_form_type = tree.get("character_form_type")
+        if character_form_type == "independent" and isinstance(root_node, dict) and root_node.get("children"):
+            errors.append(f"{path}.character_form_type: independent characters cannot have component children")
+        if character_form_type == "compound" and isinstance(root_node, dict) and not root_node.get("children"):
+            errors.append(f"{path}.character_form_type: compound characters require component children")
+        if not isinstance(root_node, dict):
+            errors.append(f"{path}.root: must be an object")
+            return
+        if root_node.get("glyph") != character.get("glyph"):
+            errors.append(f"{path}.root.glyph: must match character occurrence glyph {character.get('glyph')!r}")
+        declared_component_ids = {
+            item.get("component_id") for item in character.get("components", [])
+            if isinstance(item, dict) and isinstance(item.get("component_id"), str)
+        }
+        def visit_component(node: Any, node_path: str) -> None:
+            if not isinstance(node, dict):
+                errors.append(f"{node_path}: component tree node must be an object")
+                return
+            register(node.get("node_id"), f"{node_path}.node_id")
+            component_id = node.get("component_id")
+            if component_id is not None and component_id not in declared_component_ids:
+                errors.append(f"{node_path}.component_id: must reference a declared character component")
+            children = node.get("children", [])
+            operator = node.get("relation_operator")
+            expected_positions = {
+                "⿰": ["left", "right"], "⿱": ["top", "bottom"],
+                "⿲": ["left", "middle", "right"], "⿳": ["top", "middle", "bottom"],
+            }
+            if operator in expected_positions and isinstance(children, list):
+                for position_index, child in enumerate(children):
+                    if isinstance(child, dict) and child.get("position") is not None:
+                        expected = expected_positions[operator][position_index]
+                        if child.get("position") != expected:
+                            errors.append(f"{node_path}.children[{position_index}].position: inconsistent with IDS operator {operator!r} operand order")
+            if children:
+                if operator is None:
+                    errors.append(f"{node_path}.relation_operator: required for a non-leaf node")
+                expected_arity = 3 if operator in {"⿲", "⿳"} else 2
+                if operator is not None and len(children) != expected_arity:
+                    errors.append(f"{node_path}.children: operator {operator!r} requires {expected_arity} ordered operands")
+                operand_order = node.get("operand_order")
+                if operand_order is not None and operand_order != list(range(1, len(children) + 1)):
+                    errors.append(f"{node_path}.operand_order: must be the contiguous one-based order of children")
+            elif operator is not None:
+                errors.append(f"{node_path}.children: required when relation_operator is present")
+            if node.get("decomposition_status") == "verified_exact_glyph":
+                if not node.get("source_refs") and not node.get("provenance_refs"):
+                    errors.append(f"{node_path}: verified exact-glyph node requires source_refs or provenance_refs")
+            check_provenance_refs(node, node_path)
+            geometry = node.get("geometry")
+            if isinstance(geometry, dict) and "bounding_box" in geometry:
+                context = geometry.get("measurement_context")
+                if not isinstance(context, dict):
+                    errors.append(f"{node_path}.geometry.measurement_context: required for measured bounding_box")
+                else:
+                    if context.get("script_profile") != tree_script:
+                        errors.append(f"{node_path}.geometry.measurement_context.script_profile: must match component tree script_profile")
+                    if not context.get("source_refs") and not context.get("provenance_refs"):
+                        errors.append(f"{node_path}.geometry.measurement_context: measured geometry requires source_refs or provenance_refs")
+                    check_provenance_refs(context, f"{node_path}.geometry.measurement_context")
+                box = geometry.get("bounding_box", {})
+                if all(isinstance(box.get(key), (int, float)) and not isinstance(box.get(key), bool) for key in ("x", "y", "width", "height")):
+                    if box["x"] + box["width"] > 1.0000001 or box["y"] + box["height"] > 1.0000001:
+                        errors.append(f"{node_path}.geometry.bounding_box: box must remain within the normalized character cell")
+            for index, child in enumerate(children if isinstance(children, list) else []):
+                visit_component(child, f"{node_path}.children[{index}]")
+        visit_component(root_node, f"{path}.root")
+        check_provenance_refs(tree, path)
+
     def process_scope(node: dict[str, Any], kind: str, path: str) -> None:
         scope = SCOPE_BY_NODE[kind]
         id_key = {"work": "work_id", "page": "page_id", "line": "line_id",
                   "character": "character_id", "stroke": "stroke_id"}[kind]
         register(node.get(id_key), f"{path}.{id_key}", structural=True)
+        if isinstance(node.get(id_key), str):
+            structural_kinds[node[id_key]] = kind
         information = node.get("information")
         if isinstance(information, dict):
             check_provenance_refs(information, f"{path}.information")
@@ -164,6 +247,8 @@ def validate_score(
                     add_annotation(annotation, "WORK", scope, f"{path}.{special_key}[{i}]", "annotation_id")
         add_rhythm(node.get("rhythm"), scope, f"{path}.rhythm")
         add_performance(node.get("performance"), scope, f"{path}.performance")
+        if kind == "character" and "component_tree" in node:
+            check_component_tree(node["component_tree"], node, f"{path}.component_tree")
         # v1.2.1: explicit pairwise relations; never infer from adjacency.
         child_key = {"page": "lines", "line": "characters"}.get(kind)
         child_kind = {"page": "line", "line": "character"}.get(kind)
@@ -171,6 +256,14 @@ def validate_score(
         child_id_key = {"line": "line_id", "character": "character_id"}.get(child_kind)
         sibling_ids = [item.get(child_id_key) for item in child_nodes if isinstance(item, dict) and isinstance(item.get(child_id_key), str)]
         sibling_positions = {identifier: index for index, identifier in enumerate(sibling_ids)}
+        if child_kind in adjacent_structural_pairs:
+            adjacent_structural_pairs[child_kind].update(zip(sibling_ids, sibling_ids[1:]))
+        if kind == "work":
+            page_ids = [
+                item.get("page_id") for item in node.get("pages", [])
+                if isinstance(item, dict) and isinstance(item.get("page_id"), str)
+            ]
+            adjacent_structural_pairs["page"].update(zip(page_ids, page_ids[1:]))
         work_relations = node.get("work_relations", [])
         if work_relations and kind not in ("page", "line"): errors.append(f"{path}.work_relations: allowed only on page and line scopes")
         for i, relation in enumerate(work_relations if isinstance(work_relations, list) else []):
@@ -233,6 +326,38 @@ def validate_score(
                 expected_index = i + 1
                 if stroke.get("stroke_index") != expected_index:
                     errors.append(f"{path}.stroke_plan.strokes[{i}].stroke_index: expected {expected_index} to preserve the explicit stroke sequence")
+                if require_component_membership:
+                    stroke_path = f"{path}.stroke_plan.strokes[{i}]"
+                    if stroke.get("character_sequence_index") != expected_index:
+                        errors.append(f"{stroke_path}.character_sequence_index: must equal the authoritative whole-character stroke sequence position")
+                    membership = stroke.get("component_membership")
+                    if not isinstance(membership, dict):
+                        errors.append(f"{stroke_path}.component_membership: explicit ASSIGNED or UNRESOLVED membership is required")
+                    else:
+                        status = membership.get("status")
+                        component_id = membership.get("component_id")
+                        component_index = membership.get("component_sequence_index")
+                        membership_index = membership.get("character_sequence_index")
+                        review_required = membership.get("review_required")
+                        component_ids = {
+                            item.get("component_id") for item in node.get("components", [])
+                            if isinstance(item, dict) and isinstance(item.get("component_id"), str)
+                        }
+                        if membership_index != expected_index:
+                            errors.append(f"{stroke_path}.component_membership.character_sequence_index: must equal stroke_index")
+                        if status == "ASSIGNED":
+                            if component_id not in component_ids:
+                                errors.append(f"{stroke_path}.component_membership.component_id: must reference a declared character component")
+                            if not isinstance(component_index, int) or isinstance(component_index, bool) or component_index < 1:
+                                errors.append(f"{stroke_path}.component_membership.component_sequence_index: required for assigned membership")
+                        elif status == "UNRESOLVED":
+                            if component_id is not None or component_index is not None:
+                                errors.append(f"{stroke_path}.component_membership: unresolved membership must not claim a component or component-local index")
+                            if review_required is not True:
+                                errors.append(f"{stroke_path}.component_membership.review_required: unresolved membership must require review")
+                        else:
+                            errors.append(f"{stroke_path}.component_membership.status: must be ASSIGNED or UNRESOLVED")
+    
                 if not isinstance(stroke.get("stroke_type_concept_id"), str) or not stroke.get("stroke_type_concept_id"):
                     errors.append(f"{path}.stroke_plan.strokes[{i}].stroke_type_concept_id: determinate WORK stroke type is required")
                 if not isinstance(stroke.get("rhythm"), dict):
@@ -251,6 +376,90 @@ def validate_score(
         process_scope(root, "work", "$.work")
     add_rhythm(score.get("rhythm"), "whole_work", "$.rhythm")
     add_performance(score.get("performance"), "whole_work", "$.performance")
+
+    rhythm = score.get("rhythm", {})
+    rhythm_events = rhythm.get("events", []) if isinstance(rhythm, dict) else []
+    pending_rhythm_targets: list[tuple[Any, str]] = []
+    for i, event in enumerate(rhythm_events if isinstance(rhythm_events, list) else []):
+        if not isinstance(event, dict):
+            errors.append(f"$.rhythm.events[{i}]: must be an object")
+            continue
+        path = f"$.rhythm.events[{i}]"
+        register(event.get("event_id"), f"{path}.event_id")
+        if event.get("sequence_index") != i + 1:
+            errors.append(f"{path}.sequence_index: expected {i + 1} to preserve deterministic event order")
+        event_type = event.get("event_type")
+        derivation = event.get("derivation")
+        count = event.get("unit_count")
+        if event_type == "stroke_units":
+            target = event.get("target_id")
+            pending_rhythm_targets.append((target, f"{path}.target_id"))
+            if isinstance(target, str) and structural_kinds.get(target) not in (None, "stroke"):
+                errors.append(f"{path}.target_id: stroke_units must target a stroke occurrence")
+            if event.get("scope") != "stroke":
+                errors.append(f"{path}.scope: stroke_units events must use stroke scope")
+            if derivation == "simple_stroke" and count != 1:
+                errors.append(f"{path}.unit_count: a simple stroke must equal one relative unit")
+            elif derivation == "explicit_compound_components":
+                components = event.get("component_stroke_ids")
+                if not isinstance(components, list) or not components or count != len(components):
+                    errors.append(f"{path}: compound unit_count must equal the number of explicit component_stroke_ids")
+            elif derivation == "unresolved" and count is not None:
+                errors.append(f"{path}.unit_count: unresolved stroke decomposition must remain null")
+        elif event_type == "gap":
+            expected = {"character_gap": ("character", 1), "line_gap": ("line", 2), "page_gap": ("page", 4)}
+            scope = event.get("scope")
+            if scope not in expected:
+                errors.append(f"{path}.scope: unsupported structural gap scope")
+            else:
+                gap_type, units = expected[scope]
+                if event.get("gap_type") != gap_type or count != units or derivation != "structural_gap":
+                    errors.append(f"{path}: {scope} must use gap_type={gap_type!r}, unit_count={units}, derivation='structural_gap'")
+            start, finish = event.get("from_id"), event.get("to_id")
+            pending_rhythm_targets.extend([(start, f"{path}.from_id"), (finish, f"{path}.to_id")])
+            if start == finish:
+                errors.append(f"{path}: gap endpoints must be distinct")
+            elif isinstance(start, str) and isinstance(finish, str):
+                sibling_kind = {"character_gap": "character", "line_gap": "line", "page_gap": "page"}.get(event.get("scope"))
+                if sibling_kind and (start, finish) not in adjacent_structural_pairs[sibling_kind]:
+                    errors.append(f"{path}: gap endpoints must be adjacent {sibling_kind} occurrences in declared order")
+                if sibling_kind and (
+                    structural_kinds.get(start) not in (None, sibling_kind)
+                    or structural_kinds.get(finish) not in (None, sibling_kind)
+                ):
+                    errors.append(f"{path}: gap endpoints must identify {sibling_kind} occurrences")
+        else:
+            errors.append(f"{path}.event_type: unsupported rhythm event type {event_type!r}")
+        check_provenance_refs(event, path)
+
+    preparation = score.get("performance", {}).get("preparation", {}) if isinstance(score.get("performance"), dict) else {}
+    resources = preparation.get("resources", []) if isinstance(preparation, dict) else []
+    resource_ids: set[str] = set()
+    for i, resource in enumerate(resources if isinstance(resources, list) else []):
+        if not isinstance(resource, dict):
+            errors.append(f"$.performance.preparation.resources[{i}]: must be an object")
+            continue
+        rpath = f"$.performance.preparation.resources[{i}]"
+        rid = resource.get("resource_id")
+        register(rid, f"{rpath}.resource_id")
+        if isinstance(rid, str):
+            resource_ids.add(rid)
+        check_provenance_refs(resource, rpath)
+    actions = preparation.get("actions", []) if isinstance(preparation, dict) else []
+    for i, action in enumerate(actions if isinstance(actions, list) else []):
+        if not isinstance(action, dict):
+            errors.append(f"$.performance.preparation.actions[{i}]: must be an object")
+            continue
+        apath = f"$.performance.preparation.actions[{i}]"
+        register(action.get("action_id"), f"{apath}.action_id")
+        for resource_id in action.get("resource_ids", []):
+            if resource_id not in resource_ids:
+                errors.append(f"{apath}.resource_ids: unresolved preparation resource {resource_id!r}")
+        check_provenance_refs(action, apath)
+
+    for target, path in pending_rhythm_targets:
+        if target not in structural_ids:
+            errors.append(f"{path}: unresolved structural endpoint {target!r}")
 
     for i, record in enumerate(score.get("provenance", [])):
         if isinstance(record, dict):
@@ -283,5 +492,33 @@ def validate_score(
             errors.append(f"{path}: proposed concept {cid!r} requires explicit draft mode")
         elif status not in (APPROVED_STATUSES | ({"PROPOSED"} if allow_proposed else set())):
             errors.append(f"{path}: unsupported/unapproved concept status {status!r} for {cid!r}")
+
+    # Typed layout and character-size values must retain their origin.
+    allowed_origins = {"explicit", "composer_default", "inherited", "layer3_resolved"}
+    def check_typed_layout(node: Any, path: str) -> None:
+        if not isinstance(node, dict):
+            return
+        for field in ("layout", "size"):
+            value = node.get(field)
+            if isinstance(value, dict):
+                origin = value.get("origin")
+                if origin not in allowed_origins:
+                    errors.append(f"{path}.{field}.origin: missing or unsupported provenance origin {origin!r}")
+                if field == "size" and "relative_scale" in value:
+                    scale = value.get("relative_scale")
+                    if not isinstance(scale, (int, float)) or isinstance(scale, bool) or scale <= 0:
+                        errors.append(f"{path}.size.relative_scale: must be a positive number")
+        for i, component in enumerate(node.get("components", [])):
+            if not isinstance(component, dict):
+                errors.append(f"{path}.components[{i}]: must be an object")
+                continue
+            if component.get("decomposition_status") == "verified_exact_glyph":
+                if component.get("origin") not in {"explicit", "sourced"} or not component.get("source_refs"):
+                    errors.append(f"{path}.components[{i}]: verified exact-glyph decomposition requires explicit/sourced origin and source_refs")
+        for key in ("pages", "lines", "characters"):
+            for i, child in enumerate(node.get(key, [])):
+                check_typed_layout(child, f"{path}.{key}[{i}]")
+    if isinstance(root, dict):
+        check_typed_layout(root, "$.work")
 
     return errors

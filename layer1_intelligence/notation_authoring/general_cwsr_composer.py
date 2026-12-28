@@ -1,9 +1,13 @@
 """General-purpose CWSR v1.2.1 authoring pipeline.
 
 This composer turns user-supplied text into a schema-pinned hierarchical score.
-Exact local primary-feature sequences take priority; the Layer-1 resolver may use
-licensed source-ordered vector geometry as a Kaishu fallback when exact sequence
-records are absent. Unsupported stroke labels and brush execution remain explicit.
+Exact local primary-feature sequences take priority. When only source-reported
+stroke segmentation is available, Layer 2 retains stable identities and order
+without copying execution geometry or inventing stroke labels. Unsupported
+stroke classification and brush execution remain explicit. Exact-glyph IDS
+snapshots are compared across attributed sources; the highest-trust applicable
+description is selected as a candidate while conflicting, atomic and unparsed
+source assertions are retained for review.
 """
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
@@ -17,10 +21,24 @@ import re
 import textwrap
 import unicodedata
 from dataclasses import dataclass, field
+
+try:
+    from layer1_intelligence.notation_authoring.component_stroke_sequence_inference import infer_component_stroke_sequence
+except ImportError:
+    from component_stroke_sequence_inference import infer_component_stroke_sequence
 from copy import deepcopy
 from pathlib import Path
 from typing import Any, Iterable
 from jsonschema import Draft202012Validator
+
+try:
+    from layer1_intelligence.notation_authoring.component_decomposition import apply_reviewed_component_trees
+    from layer1_intelligence.notation_authoring.cns11643_provider import CNS11643Provider, apply_cns11643_component_trees
+    from layer1_intelligence.notation_authoring.multi_source_decomposition import apply_multi_source_decomposition
+except ImportError:
+    from component_decomposition import apply_reviewed_component_trees
+    from cns11643_provider import CNS11643Provider, apply_cns11643_component_trees
+    from multi_source_decomposition import apply_multi_source_decomposition
 
 try:
     from layer1_intelligence.notation_authoring.hierarchical_knowledge_analysis import (
@@ -31,18 +49,32 @@ try:
         assess_taxonomy_candidates, select_ranked_applicable_findings,
     )
     from layer1_intelligence.notation_authoring.external_instance_evidence import apply_provisional_external_evidence
+    from layer1_intelligence.knowledge.reviewed_calligraphy_evidence import (
+        apply_reviewed_component_evidence, apply_reviewed_compound_stroke_evidence,
+    )
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
-        execute_web_discovery, load_reviewed_knowledge,
+        execute_web_discovery, load_reviewed_knowledge, retrieve_sqlite_knowledge,
+        sqlite_claims_as_partial_knowledge,
+    )
+    from layer1_intelligence.knowledge.character_form_research import (
+        execute_character_form_research,
     )
 except ImportError:
     from hierarchical_knowledge_analysis import build_hierarchical_analysis_plan, complete_hierarchical_analysis
     from taxonomy_annotation_mapper import apply_explicit_taxonomy_annotations
     from taxonomy_mapping_agent import assess_taxonomy_candidates, select_ranked_applicable_findings
     from layer1_intelligence.notation_authoring.external_instance_evidence import apply_provisional_external_evidence
+    from layer1_intelligence.knowledge.reviewed_calligraphy_evidence import (
+        apply_reviewed_component_evidence, apply_reviewed_compound_stroke_evidence,
+    )
     from layer1_intelligence.knowledge.knowledge_discovery import (
         assess_local_knowledge_coverage, build_web_search_queries,
-        execute_web_discovery, load_reviewed_knowledge,
+        execute_web_discovery, load_reviewed_knowledge, retrieve_sqlite_knowledge,
+        sqlite_claims_as_partial_knowledge,
+    )
+    from layer1_intelligence.knowledge.character_form_research import (
+        execute_character_form_research,
     )
 
 try:
@@ -70,6 +102,11 @@ SCRIPT_NAMES = {"kaishu": {"kaishu", "楷书", "楷書"}, "xingshu": {"xingshu",
 SCHEMA_ID = "cwsr.calligraphy_score"
 SCHEMA_VERSION = "1.2.1"
 SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
+NEUTRAL_RHYTHM_PERFORMANCE_PROFILE_PATH = (
+    REPO_ROOT / "layer1_intelligence" / "notation_authoring" / "profiles"
+    / "cwsr_neutral_rhythm_performance_v1.0.0.json"
+)
+
 
 
 @dataclass
@@ -103,10 +140,372 @@ class AuthoringRequest:
     knowledge_roots: list[str] = field(default_factory=list)
     # Layer-2 instance-specific plans keyed by character_id or glyph.
     stroke_plans: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # Exact component-glyph local stroke sequences, keyed by component glyph.
+    component_stroke_sequences: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
+    # Sourced cross-component precedence edges; no spatial-order guess is implicit.
+    component_order_constraints: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     # Claim-level reviewed external evidence for provisional instance composition.
     external_character_evidence: list[dict[str, Any]] = field(default_factory=list)
+    # Explicit IDS trees keyed by character_id (preferred) or glyph; never inferred from candidates.
+    component_trees: dict[str, dict[str, Any]] = field(default_factory=dict)
+    # Recursively use reviewed exact-scope component records unless disabled.
+    auto_decompose_components: bool = True
+    # CNS11643 is consulted from the local cache by default; live lookup is opt-in.
+    use_cns11643: bool = True
     # Records whether optional request values were explicit, inferred, or defaulted.
     request_normalization: dict[str, str] = field(default_factory=dict)
+
+
+
+def _load_reviewed_calligraphy_evidence(knowledge_root: Path) -> dict[str, Any]:
+    """Load the curated exact-glyph component/compound evidence corpus."""
+    path = (
+        Path(knowledge_root) / "sources" / "calligraphy" / "reviewed"
+        / "kaishu_component_stroke_evidence_v1.json"
+    )
+    if not path.is_file():
+        return {"sources": [], "component_records": [], "compound_stroke_records": [],
+                "source_available": False}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read reviewed calligraphy evidence corpus: {path}") from exc
+    for key in ("component_records", "compound_stroke_records"):
+        if not isinstance(data.get(key, []), list):
+            raise ValueError(f"Reviewed calligraphy evidence field {key!r} must be a list")
+    sources = data.get("sources", data.get("source_assessments", []))
+    if not isinstance(sources, list):
+        raise ValueError("Reviewed calligraphy evidence source_assessments must be a list")
+    required_dimensions = {
+        "institutional_authority", "claim_specificity", "method_transparency",
+        "editorial_review", "independence_and_stability",
+    }
+    for source in sources:
+        assessment = source.get("reliability_assessment", {}) if isinstance(source, dict) else {}
+        dimensions = assessment.get("dimension_scores", {}) if isinstance(assessment, dict) else {}
+        if (not isinstance(source, dict) or not source.get("source_id")
+                or not isinstance(source.get("url"), str)
+                or not source["url"].startswith(("https://", "http://"))
+                or assessment.get("assessment_status") != "reviewed_source_suitability"
+                or assessment.get("promotion_effect") != "none"
+                or set(dimensions) != required_dimensions
+                or any(not isinstance(value, int) or isinstance(value, bool) or not 1 <= value <= 5
+                       for value in dimensions.values())
+                or not assessment.get("rationale") or not assessment.get("reviewer")):
+            raise ValueError("Each reviewed evidence source requires a URL and complete, non-promoting source reliability assessment")
+    return {
+        "sources": sources,
+        "component_records": data.get("component_records", []),
+        "compound_stroke_records": data.get("compound_stroke_records", []),
+        "source_available": True,
+        "record_id": data.get("record_id"),
+        "version": data.get("version"),
+    }
+
+
+
+GF0013_STANDARD_RELATIVE_PATH = (
+    Path("sources") / "calligraphy" / "foundations"
+    / "gf0013_2009_independent_character_standard.json"
+)
+GF0013_SOURCE_REF = "knowledge.standard.gf0013_2009.modern_common_independent_characters"
+
+
+def _load_gf0013_independent_characters(knowledge_root: Path) -> dict[str, Any]:
+    """Load and strictly validate the complete GF 0013—2009 positive list."""
+    path = Path(knowledge_root) / GF0013_STANDARD_RELATIVE_PATH
+    if not path.is_file():
+        return {"available": False, "characters": set(), "source_ref": GF0013_SOURCE_REF}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read GF 0013—2009 knowledge record: {path}") from exc
+    official = data.get("official_list", {})
+    characters = official.get("characters")
+    if (official.get("listed_character_count") != 256
+            or not isinstance(characters, list)
+            or len(characters) != 256
+            or any(not isinstance(item, str) or len(item) != 1 for item in characters)
+            or len(set(characters)) != 256):
+        raise ValueError(
+            "GF 0013—2009 list must contain exactly 256 unique single-code-point characters"
+        )
+    grouped = official.get("grouped_by_pinyin_initial")
+    group_counts = official.get("group_counts")
+    if not isinstance(grouped, dict) or not isinstance(group_counts, dict):
+        raise ValueError("GF 0013—2009 list requires grouped pinyin data and group counts")
+    grouped_chars = []
+    for initial, glyphs in grouped.items():
+        if not isinstance(glyphs, str) or len(glyphs) != group_counts.get(initial):
+            raise ValueError(f"GF 0013—2009 pinyin group {initial!r} has an invalid count")
+        grouped_chars.extend(glyphs)
+    if len(grouped_chars) != 256 or set(grouped_chars) != set(characters):
+        raise ValueError("GF 0013—2009 grouped index does not match the 256-character list")
+    return {
+        "available": True, "characters": set(characters),
+        "source_ref": GF0013_SOURCE_REF, "record_id": data.get("record_id"),
+        "standard_number": data.get("authority", {}).get("standard_number"),
+    }
+
+
+def _apply_character_form_classification(
+    score: dict[str, Any], request: AuthoringRequest, knowledge_root: Path
+) -> dict[str, Any]:
+    """Assign a binary structural class to every occurrence and keep evidence separate."""
+    standard = _load_gf0013_independent_characters(knowledge_root)
+    simplified_scope = request.language in {"zh-Hans", "zh-CN"}
+    counts = {
+        "independent_verified_gf0013": 0,
+        "compound_verified_reviewed_components": 0,
+        "compound_provisional": 0,
+        "occurrences": 0,
+    }
+    has_gf_provenance = False
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                glyph = character.get("glyph")
+                if not isinstance(glyph, str) or len(glyph) != 1:
+                    raise ValueError("Character-form classification requires one exact Unicode glyph")
+                counts["occurrences"] += 1
+                components = character.get("components", [])
+                verified_components = [
+                    item for item in components
+                    if isinstance(item, dict)
+                    and item.get("decomposition_status") == "verified_exact_glyph"
+                    and isinstance(item.get("component_id"), str)
+                    and item.get("component_id")
+                ] if isinstance(components, list) else []
+                component_ids = {item.get("component_id") for item in verified_components}
+                component_refs = sorted({
+                    ref for item in verified_components
+                    for ref in item.get("source_refs", []) if isinstance(ref, str)
+                })
+                component_provenance = sorted({
+                    ref for item in verified_components
+                    for ref in item.get("provenance_refs", []) if isinstance(ref, str)
+                })
+                is_gf_member = (
+                    standard["available"] and simplified_scope
+                    and glyph in standard["characters"]
+                )
+                if is_gf_member:
+                    character["character_form_type"] = "independent"
+                    character["character_form_evidence"] = {
+                        "evidence_status": "verified",
+                        "review_required": False,
+                        "evidence_kind": "positive_membership_gf0013_2009",
+                        "exact_glyph": glyph,
+                        "language_scope": request.language,
+                        "standard_number": "GF 0013—2009",
+                        "source_refs": [GF0013_SOURCE_REF],
+                        "provenance_refs": ["prov-gf0013-2009"],
+                        "rationale": "Exact modern simplified glyph is a positive member of the official 256-character independent-character list.",
+                    }
+                    # Independent characters may be analyzed as strokes only. Candidate or
+                    # conflicting pictorial/IDS trees must not survive as character components.
+                    character.pop("components", None)
+                    character.pop("component_tree", None)
+                    attrs = character.get("information", {}).get("attributes", {})
+                    if isinstance(attrs, dict):
+                        attrs.pop("character_component_structure", None)
+                    counts["independent_verified_gf0013"] += 1
+                    has_gf_provenance = True
+                elif len(component_ids) >= 2 and component_refs:
+                    character["character_form_type"] = "compound"
+                    character["character_form_evidence"] = {
+                        "evidence_status": "verified",
+                        "review_required": False,
+                        "evidence_kind": "reviewed_exact_glyph_component_structure",
+                        "exact_glyph": glyph,
+                        "language_scope": request.language or "unspecified",
+                        "source_refs": component_refs,
+                        "provenance_refs": component_provenance,
+                        "rationale": "At least two distinct components are supported by reviewed exact-glyph structural evidence for the authored script scope.",
+                    }
+                    counts["compound_verified_reviewed_components"] += 1
+                else:
+                    character["character_form_type"] = "compound"
+                    character["character_form_evidence"] = {
+                        "evidence_status": "provisional",
+                        "review_required": True,
+                        "evidence_kind": "binary_fallback_compound_pending_exact_decomposition",
+                        "exact_glyph": glyph,
+                        "language_scope": request.language or "unspecified",
+                        "source_refs": [],
+                        "provenance_refs": [],
+                        "rationale": (
+                            "The project requires a binary 独体字/合体字 output. No applicable positive "
+                            "independent-character authority or reviewed exact-glyph compound decomposition "
+                            "was available. 'compound' is therefore a provisional routing label for further "
+                            "research, not a verified structural claim. Search candidates remain unreviewed "
+                            "and do not authorize attaching unsupported component parts."
+                        ),
+                    }
+                    # Existing IDS/CNS material remains explicitly candidate-only;
+                    # it cannot verify the compound label or component ownership.
+                    counts["compound_provisional"] += 1
+    if has_gf_provenance:
+        provenance = score.setdefault("provenance", [])
+        if not any(item.get("provenance_id") == "prov-gf0013-2009"
+                   for item in provenance if isinstance(item, dict)):
+            provenance.append({
+                "provenance_id": "prov-gf0013-2009",
+                "epistemic_status": "sourced",
+                "source": "Ministry of Education of the PRC / National Language Commission",
+                "description": "GF 0013—2009《现代常用独体字规范》, section 6, complete 256-character list; exact modern simplified-form positive membership.",
+            })
+    return counts
+
+
+SCRIPT_COMPONENT_REGISTRY_FILES = {
+    "kaishu": "kaishu_component_registry_v1.1.json",
+    "xingshu": "xingshu_component_registry_v1.0.json",
+    "caoshu": "caoshu_component_registry_v1.0.json",
+    "lishu": "lishu_component_registry_v1.0.json",
+    "zhuanshu": "zhuanshu_component_registry_v1.0.json",
+}
+
+
+def _enforce_script_component_registry(
+    score: dict[str, Any], script_profile: str, repo_root: Path
+) -> dict[str, Any]:
+    """Canonicalize or reject typed component parts against the selected Layer-2 registry.
+
+    Registry membership establishes reusable component identity only. It does not
+    establish that a component belongs to a particular character; that still
+    requires the exact-glyph evidence carried by the component record.
+    """
+    filename = SCRIPT_COMPONENT_REGISTRY_FILES.get(script_profile)
+    if filename is None:
+        registry_path = None
+        allowed_by_glyph: dict[str, list[str]] = {}
+    else:
+        registry_path = (
+            Path(repo_root) / "layer2_notation" / "notation_system" / "taxonomy" / filename
+        )
+        try:
+            registry = json.loads(registry_path.read_text(encoding="utf-8"))
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            raise ValueError(
+                f"Cannot load required {script_profile} Layer-2 component registry: {registry_path}"
+            ) from exc
+        entries = registry.get("components")
+        if not isinstance(entries, list):
+            raise ValueError(f"Invalid components list in Layer-2 registry: {registry_path}")
+        allowed_by_glyph = {}
+        for entry in entries:
+            if not isinstance(entry, dict):
+                continue
+            component_id = entry.get("id") or entry.get("component_id")
+            glyph = entry.get("name") or entry.get("glyph")
+            if isinstance(component_id, str) and component_id and isinstance(glyph, str) and glyph:
+                allowed_by_glyph.setdefault(glyph, []).append(component_id)
+        if not allowed_by_glyph:
+            raise ValueError(f"Layer-2 component registry has no usable ID/glyph pairs: {registry_path}")
+
+    report = {
+        "script_profile": script_profile,
+        "registry_path": str(registry_path.relative_to(repo_root)) if registry_path else None,
+        "registry_glyph_count": len(allowed_by_glyph),
+        "components_examined": 0,
+        "components_retained": 0,
+        "components_canonicalized": 0,
+        "components_rejected": 0,
+        "rejected": [],
+        "policy": (
+            "A typed component part must resolve to an exact ID/glyph pair in the "
+            "selected script-specific Layer-2 registry. A unique registry identity "
+            "may replace a provisional local ID; ambiguous or absent glyphs are rejected. "
+            "Registry membership alone does not prove character-specific decomposition."
+        ),
+    }
+
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                components = character.get("components", [])
+                if not isinstance(components, list) or not components:
+                    continue
+                form_evidence = character.get("character_form_evidence", {})
+                if (character.get("character_form_type") == "independent"
+                        and isinstance(form_evidence, dict)
+                        and form_evidence.get("evidence_status") == "verified"):
+                    report["components_rejected"] += len(components)
+                    report["rejected"].extend({
+                        "character_id": character.get("character_id"),
+                        "glyph": character.get("glyph"),
+                        "component_glyph": item.get("glyph") if isinstance(item, dict) else None,
+                        "reason": "verified_independent_character_has_no_compound_parts",
+                    } for item in components)
+                    character.pop("components", None)
+                    character.pop("component_tree", None)
+                    continue
+
+                retained = []
+                id_map: dict[str, str] = {}
+                for item in components:
+                    report["components_examined"] += 1
+                    if not isinstance(item, dict):
+                        report["components_rejected"] += 1
+                        report["rejected"].append({
+                            "character_id": character.get("character_id"),
+                            "reason": "component_entry_not_object",
+                        })
+                        continue
+                    old_id = item.get("component_id")
+                    glyph = item.get("glyph")
+                    candidate_ids = allowed_by_glyph.get(glyph, [])
+                    if isinstance(old_id, str) and old_id in candidate_ids:
+                        canonical_id = old_id
+                    elif len(candidate_ids) == 1:
+                        canonical_id = candidate_ids[0]
+                    else:
+                        report["components_rejected"] += 1
+                        report["rejected"].append({
+                            "character_id": character.get("character_id"),
+                            "character_glyph": character.get("glyph"),
+                            "component_id": old_id,
+                            "component_glyph": glyph,
+                            "reason": (
+                                "component_glyph_not_in_script_registry"
+                                if not candidate_ids else
+                                "component_glyph_has_ambiguous_registry_identity"
+                            ),
+                        })
+                        continue
+                    if isinstance(old_id, str):
+                        id_map[old_id] = canonical_id
+                    if old_id != canonical_id:
+                        report["components_canonicalized"] += 1
+                        note = (
+                            f"Component identity normalized to {canonical_id} from the "
+                            "selected script-specific Layer-2 registry."
+                        )
+                        item["notes"] = (str(item.get("notes", "")).strip() + " " + note).strip()
+                        item["component_id"] = canonical_id
+                    retained.append(item)
+                    report["components_retained"] += 1
+
+                for item in retained:
+                    parent = item.get("parent_component_id")
+                    if isinstance(parent, str):
+                        if parent in id_map:
+                            item["parent_component_id"] = id_map[parent]
+                        else:
+                            item.pop("parent_component_id", None)
+                    children = item.get("child_component_ids")
+                    if isinstance(children, list):
+                        item["child_component_ids"] = [
+                            id_map[child] for child in children if child in id_map
+                        ]
+                        if not item["child_component_ids"]:
+                            item.pop("child_component_ids", None)
+                if retained:
+                    character["components"] = retained
+                else:
+                    character.pop("components", None)
+    return report
 
 
 def _slug(value: str) -> str:
@@ -202,9 +601,17 @@ def _trace_score_hierarchy(
         elif node_type == "line":
             children = [("character", item) for item in node.get("characters", [])]
         elif node_type == "character":
+            plan_strokes = (node.get("stroke_plan") or {}).get("strokes", [])
+            source_segmentation = (
+                node.get("information", {}).get("attributes", {})
+                .get("source_stroke_segmentation", {})
+            )
+            source_strokes = (
+                source_segmentation.get("strokes", [])
+                if isinstance(source_segmentation, dict) else []
+            )
             children = [
-                ("stroke", item)
-                for item in (node.get("stroke_plan") or {}).get("strokes", [])
+                ("stroke", item) for item in (plan_strokes or source_strokes)
             ]
         else:
             children = []
@@ -449,6 +856,10 @@ def retrieve_knowledge(
             except (OSError, UnicodeError, json.JSONDecodeError):
                 errors.append(f"Could not read script reference catalog: {catalog_path}")
         for path in sorted(base.rglob("*.json")):
+            # The reviewed component/stroke corpus has its own exact-scope loader;
+            # do not re-list its claims as generic unreviewed discovery candidates.
+            if path.name == "kaishu_component_stroke_evidence_v1.json":
+                continue
             try:
                 data = json.loads(path.read_text(encoding="utf-8"))
             except (OSError, UnicodeError, json.JSONDecodeError):
@@ -508,6 +919,15 @@ def _validate_request(request: AuthoringRequest) -> None:
         raise ValueError("rhythm must be an authored CWSR rhythm object")
     if request.performance is not None and not isinstance(request.performance, dict):
         raise ValueError("performance must be an authored CWSR performance object")
+    if not isinstance(request.composition, dict):
+        raise ValueError("composition must be an object containing optional layout/spatial annotations")
+    if not isinstance(request.component_trees, dict):
+        raise ValueError("component_trees must map character occurrences or glyphs to explicit IDS trees")
+    for key, tree in request.component_trees.items():
+        if not isinstance(key, str) or not key or not isinstance(tree, dict):
+            raise ValueError("component_trees entries require non-empty string keys and object values")
+    if not isinstance(request.auto_decompose_components, bool):
+        raise ValueError("auto_decompose_components must be a boolean")
 
 
 def apply_human_stroke_plan(
@@ -589,18 +1009,328 @@ def apply_human_stroke_plan(
 
 def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_proposed: bool = True) -> Path:
     """Persist a Layer-2 score only after schema and semantic validation."""
+    _annotate_stroke_component_membership(score)
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     schema_errors = list(Draft202012Validator(schema).iter_errors(score))
     if schema_errors:
         details = [f"{list(error.absolute_path)}: {error.message}" for error in schema_errors]
         raise ValueError("Cannot save invalid CWSR score instance: " + "; ".join(details))
-    semantic_errors = validate_score(score, allow_proposed=allow_proposed)
+    semantic_errors = validate_score(score, allow_proposed=allow_proposed, require_component_membership=True)
     if semantic_errors:
         raise ValueError("Cannot save semantically invalid CWSR score instance: " + "; ".join(semantic_errors))
     output_path = Path(output_path)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(score, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return output_path
+
+
+
+def _attach_character_component_candidates(
+    score: dict[str, Any], knowledge_root: Path
+) -> dict[str, Any]:
+    """Attach sourced decomposition candidates without promoting them to fact."""
+    source_path = (
+        Path(knowledge_root) / "sources" / "calligraphy" / "foundations"
+        / "character_decomposition_cjk_decomp_mit_2026.json"
+    )
+    if not source_path.is_file():
+        return {"source_available": False, "candidate_occurrences": 0, "candidate_glyphs": []}
+    try:
+        dataset = json.loads(source_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Cannot read character decomposition knowledge: {source_path}") from exc
+    records = dataset.get("records")
+    if not isinstance(records, list):
+        raise ValueError("Character decomposition knowledge must contain a records list")
+    by_glyph = {
+        item.get("glyph"): item for item in records
+        if isinstance(item, dict) and isinstance(item.get("glyph"), str)
+    }
+    provenance_id = "prov-character-decomposition-cjk-decomp-mit-2026"
+    provenance = score.setdefault("provenance", [])
+    if not any(
+        isinstance(item, dict) and item.get("provenance_id") == provenance_id
+        for item in provenance
+    ):
+        source = dataset.get("source", {})
+        provenance.append({
+            "provenance_id": provenance_id,
+            "epistemic_status": "sourced",
+            "source": source.get("repository", "curated Layer-1 knowledge record"),
+            "description": (
+                f"{source.get('title', 'Character decomposition data')} by "
+                f"{source.get('original_compiler', 'the upstream compiler')}; revision "
+                f"{source.get('source_revision', 'unspecified')}; selected license "
+                f"{source.get('license', 'unspecified')}. Pictorial decomposition only; "
+                "upstream quality review remains required."
+            ),
+        })
+    occurrences = 0
+    glyphs = set()
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                record = by_glyph.get(character.get("glyph"))
+                if not record:
+                    continue
+                attributes = character.setdefault("information", {}).setdefault("attributes", {})
+                # Also expose the recursive candidate through the typed v1.2.1
+                # character.components contract. These remain candidates, not verified
+                # calligraphic segmentation.
+                typed_components = []
+                source_refs = [provenance_id]
+                def flatten_component(node: Any, component_id: str, parent_id: str | None,
+                                      role: str, position: str | None = None) -> None:
+                    if isinstance(node, dict):
+                        glyph_value = node.get("glyph", "")
+                        children = node.get("components", [])
+                    else:
+                        glyph_value = str(node)
+                        children = []
+                    child_ids = [f"{component_id}:{index}" for index in range(1, len(children) + 1)]
+                    typed = {
+                        "component_id": component_id,
+                        "glyph": glyph_value,
+                        "role": role,
+                        "decomposition_status": "candidate",
+                        "origin": "sourced",
+                        "source_refs": [dataset.get("source", {}).get("repository", "cjk-decomp")],
+                        "provenance_refs": [provenance_id],
+                        "notes": "Pictorial decomposition candidate; requires exact-glyph and calligraphic review.",
+                    }
+                    if parent_id:
+                        typed["parent_component_id"] = parent_id
+                    if child_ids:
+                        typed["child_component_ids"] = child_ids
+                    if position:
+                        typed["position"] = position
+                    typed_components.append(typed)
+                    for child_index, child in enumerate(children):
+                        flatten_component(child, child_ids[child_index], component_id,
+                                          "structural_component")
+                for component_index, component_node in enumerate(record.get("components", []), 1):
+                    flatten_component(component_node, f"{character['character_id']}:component:{component_index}",
+                                      None, "structural_component")
+                if typed_components:
+                    character["components"] = typed_components
+                attributes["character_component_structure"] = {
+                    "status": "SOURCE_DECOMPOSITION_CANDIDATE",
+                    "epistemic_status": record.get("epistemic_status", "SOURCED_CANDIDATE"),
+                    "review_required": True,
+                    "operator": record.get("operator"),
+                    "components": deepcopy(record.get("components", [])),
+                    "source_line": record.get("source_line"),
+                    "source_record_id": dataset.get("record_id"),
+                    "source_revision": dataset.get("source", {}).get("source_revision"),
+                    "source_license": dataset.get("source", {}).get("license"),
+                    "provenance_refs": [provenance_id],
+                    "limitations": [
+                        "Pictorial decomposition candidate, not verified calligraphic component segmentation.",
+                        "Does not imply component stroke order or compound stroke composition.",
+                    ],
+                }
+                occurrences += 1
+                glyphs.add(character["glyph"])
+    return {
+        "source_available": True,
+        "candidate_occurrences": occurrences,
+        "candidate_glyphs": sorted(glyphs),
+        "source_record_count": len(records),
+        "review_required": True,
+    }
+
+
+def _apply_explicit_component_trees(
+    score: dict[str, Any], request: AuthoringRequest
+) -> dict[str, Any]:
+    """Attach only caller-supplied, provenance-bearing IDS trees to exact occurrences.
+
+    Character-occurrence keys take precedence over glyph keys. Node IDs are
+    namespaced per occurrence so a reusable glyph template cannot create
+    score-local duplicate IDs. No candidate decomposition is promoted here.
+    """
+    if not request.component_trees:
+        return {"provided_templates": 0, "attached_occurrences": 0, "unmatched_keys": []}
+    attached = 0
+    matched_keys: set[str] = set()
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                character_id = character.get("character_id")
+                glyph = character.get("glyph")
+                key = character_id if character_id in request.component_trees else glyph
+                if key not in request.component_trees:
+                    continue
+                tree = deepcopy(request.component_trees[key])
+                if tree.get("script_profile") != request.script_profile:
+                    raise ValueError(
+                        f"component tree for {key!r} has script_profile {tree.get('script_profile')!r}; "
+                        f"expected {request.script_profile!r}"
+                    )
+                root = tree.get("root")
+                if not isinstance(root, dict) or root.get("glyph") != glyph:
+                    raise ValueError(
+                        f"component tree for {key!r} must have root.glyph equal to occurrence glyph {glyph!r}"
+                    )
+                def namespace_node(node: dict[str, Any], parent_path: str = "root") -> None:
+                    old_id = node.get("node_id")
+                    if not isinstance(old_id, str) or not old_id:
+                        raise ValueError(f"component tree for {key!r} has a node without node_id")
+                    node["node_id"] = f"{character_id}:component-tree:{parent_path}:{old_id}"
+                    for index, child in enumerate(node.get("children", []), start=1):
+                        if not isinstance(child, dict):
+                            raise ValueError(f"component tree for {key!r} contains a non-object child")
+                        namespace_node(child, f"{parent_path}.{index}")
+                namespace_node(root)
+                character["component_tree"] = tree
+                matched_keys.add(key)
+                attached += 1
+    return {
+        "provided_templates": len(request.component_trees),
+        "attached_occurrences": attached,
+        "unmatched_keys": sorted(set(request.component_trees) - matched_keys),
+        "id_policy": "node IDs are deterministically namespaced by character occurrence",
+        "inference_policy": "explicit request input only; no tree is inferred from pictorial candidates or stroke data",
+    }
+
+
+def _annotate_compound_stroke_structures(score: dict[str, Any]) -> dict[str, int]:
+    """Expose authored compound constituent grouping without guessing segments."""
+    concepts = {
+        item.get("id"): item
+        for item in load_all_domain_taxonomies().get("WORK", {}).get("concepts", [])
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
+    compound_count = 0
+    unresolved_count = 0
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                plan = character.get("stroke_plan", {})
+                for stroke in plan.get("strokes", []) if isinstance(plan, dict) else []:
+                    concept_id = stroke.get("stroke_type_concept_id")
+                    concept = concepts.get(concept_id, {})
+                    is_compound = (
+                        concept.get("type_kind") == "COMPOUND"
+                        or (isinstance(concept_id, str) and concept_id.endswith(".compound"))
+                        or concept.get("family") == "compound"
+                    )
+                    if not is_compound:
+                        continue
+                    compound_count += 1
+                    components = stroke.get("component_stroke_ids")
+                    authoring = plan.get("authoring", {}) if isinstance(plan, dict) else {}
+                    if isinstance(components, list) and components:
+                        structure = {
+                            "status": "CONSTITUENT_SEQUENCE_AUTHORED",
+                            "constituent_stroke_ids": list(components),
+                            "sequence_order": "explicit_order",
+                            "review_required": True,
+                            "authoring_origin": authoring.get("origin", "unspecified"),
+                            "source_refs": stroke.get("information", {}).get("source_refs", []),
+                        }
+                    else:
+                        unresolved_count += 1
+                        structure = {
+                            "status": "UNRESOLVED_CONSTITUENT_SEQUENCE",
+                            "constituent_stroke_ids": [],
+                            "sequence_order": "unknown",
+                            "review_required": True,
+                            "reason": (
+                                "Compound taxonomy identity is present, but no explicit "
+                                "ordered constituent stroke IDs were supplied. The composer "
+                                "does not infer segmentation from the compound name."
+                            ),
+                        }
+                    stroke["compound_stroke_structure"] = structure
+    return {
+        "compound_stroke_records": compound_count,
+        "compound_stroke_records_without_constituent_sequence": unresolved_count,
+    }
+
+def _annotate_stroke_component_membership(score: dict[str, Any]) -> dict[str, int]:
+    """Record explicit stroke/component membership and both sequence scopes.
+
+    Missing membership remains unresolved; candidate character decomposition is
+    never used to assign a stroke to a component.
+    """
+    assigned = 0
+    unresolved = 0
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                plan = character.get("stroke_plan", {})
+                strokes = plan.get("strokes", []) if isinstance(plan, dict) else []
+                components = character.get("components", [])
+                known_component_ids = {
+                    item.get("component_id") for item in components
+                    if isinstance(item, dict) and isinstance(item.get("component_id"), str)
+                }
+                candidate_components = any(
+                    isinstance(item, dict) and item.get("decomposition_status") != "verified_exact_glyph"
+                    for item in components
+                )
+                reviewed_membership_by_stroke = {}
+                if components and not candidate_components:
+                    candidate_mapping = {}
+                    duplicate_ref = False
+                    for component in components:
+                        for local_index, stroke_ref in enumerate(component.get("stroke_refs", []), start=1):
+                            if stroke_ref in candidate_mapping:
+                                duplicate_ref = True
+                                break
+                            candidate_mapping[stroke_ref] = (
+                                component.get("component_id"), local_index,
+                                list(component.get("source_refs", [])),
+                                list(component.get("provenance_refs", [])),
+                            )
+                        if duplicate_ref:
+                            break
+                    expected_stroke_ids = {stroke.get("stroke_id") for stroke in strokes}
+                    if not duplicate_ref and set(candidate_mapping) == expected_stroke_ids:
+                        reviewed_membership_by_stroke = candidate_mapping
+                for stroke in strokes:
+                    character_index = stroke.get("character_sequence_index", stroke.get("stroke_index"))
+                    supplied_membership = stroke.get("component_membership", {})
+                    derived = reviewed_membership_by_stroke.get(stroke.get("stroke_id"))
+                    component_id = stroke.get("component_id") or (
+                        supplied_membership.get("component_id")
+                        if isinstance(supplied_membership, dict) else None
+                    ) or (derived[0] if derived else None)
+                    component_index = stroke.get("component_sequence_index") or (
+                        supplied_membership.get("component_sequence_index")
+                        if isinstance(supplied_membership, dict) else None
+                    ) or (derived[1] if derived else None)
+                    if (not candidate_components and isinstance(component_id, str)
+                            and component_id in known_component_ids
+                            and isinstance(component_index, int)
+                            and not isinstance(component_index, bool) and component_index >= 1):
+                        assigned += 1
+                        membership = {
+                            "status": "ASSIGNED",
+                            "component_id": component_id,
+                            "component_sequence_index": component_index,
+                            "character_sequence_index": character_index,
+                            "review_required": candidate_components or stroke.get("component_membership_review_required", False),
+                            "source_refs": list(stroke.get("source_refs", [])) or (derived[2] if derived else []),
+                            "provenance_refs": derived[3] if derived else [],
+                        }
+                    else:
+                        unresolved += 1
+                        membership = {
+                            "status": "UNRESOLVED",
+                            "component_id": None,
+                            "component_sequence_index": None,
+                            "character_sequence_index": character_index,
+                            "review_required": True,
+                            "reason": "No explicit evidence-backed component assignment was supplied; the composer does not infer membership from glyph decomposition.",
+                        }
+                    stroke["character_sequence_index"] = character_index
+                    stroke["component_membership"] = membership
+                    if component_index is not None:
+                        stroke["component_sequence_index"] = component_index
+    return {"strokes_with_component_assignment": assigned,
+            "strokes_with_unresolved_component_membership": unresolved}
 
 
 def _apply_request_stroke_plans(score: dict[str, Any], request: AuthoringRequest) -> None:
@@ -641,6 +1371,72 @@ def _apply_request_stroke_plans(score: dict[str, Any], request: AuthoringRequest
         raise ValueError(f"stroke_plans contains unknown glyph/character_id keys: {sorted(unknown)}")
 
 
+def _apply_component_stroke_sequence_inference(score: dict[str, Any], request: AuthoringRequest) -> dict[str, Any]:
+    """Infer only a unique whole-character order from verified component sequences."""
+    report = {"examined": 0, "inferred": 0, "ambiguous": [], "unresolved": []}
+    if not request.component_stroke_sequences:
+        return report
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                if isinstance(character.get("stroke_plan"), dict):
+                    continue
+                tree = character.get("component_tree")
+                if not isinstance(tree, dict):
+                    continue
+                report["examined"] += 1
+                result = infer_component_stroke_sequence(
+                    tree, request.component_stroke_sequences,
+                    request.component_order_constraints.get(character["character_id"],
+                        request.component_order_constraints.get(character["glyph"], [])),
+                )
+                if result.get("status") != "unique":
+                    target = report["ambiguous"] if result.get("status") == "ambiguous" else report["unresolved"]
+                    target.append({"character_id": character["character_id"],
+                                   "glyph": character["glyph"], **result})
+                    continue
+                provenance_id = "prov-component-sequence-" + re.sub(
+                    r"[^a-zA-Z0-9_-]+", "-", character["character_id"]
+                ).strip("-")
+                if not any(item.get("provenance_id") == provenance_id
+                           for item in score.setdefault("provenance", [])
+                           if isinstance(item, dict)):
+                    score["provenance"].append({
+                        "provenance_id": provenance_id, "epistemic_status": "sourced",
+                        "source": ", ".join(result.get("source_refs", [])) or "component-local sequence inputs",
+                        "description": "Whole-character sequence uniquely resolved by topological merge of verified component-local stroke chains and sourced cross-component precedence constraints.",
+                    })
+                strokes = []
+                for index, item in enumerate(result["ordered_strokes"], 1):
+                    stroke = deepcopy(item["stroke"])
+                    stroke["stroke_index"] = index
+                    stroke["stroke_id"] = f"{character['character_id']}-stroke-{index}"
+                    stroke["character_sequence_index"] = index
+                    stroke["component_sequence_index"] = item["component_sequence_index"]
+                    info = stroke.setdefault("information", {})
+                    info.setdefault("epistemic_status", "inferred")
+                    attrs = info.setdefault("attributes", {})
+                    attrs["component_sequence_source"] = {
+                        "component_glyph": item["component_glyph"],
+                        "component_sequence_index": item["component_sequence_index"],
+                        "ordering_method": result["ordering_method"],
+                    }
+                    refs = info.setdefault("provenance_refs", [])
+                    if provenance_id not in refs:
+                        refs.append(provenance_id)
+                    strokes.append(stroke)
+                character["stroke_plan"] = {
+                    "plan_status": "complete", "strokes": strokes,
+                    "source_refs": sorted(set(result.get("source_refs", [])) |
+                                          {ref for item in result["ordered_strokes"]
+                                           for ref in item["stroke"].get("source_refs", [])}),
+                    "authoring": {"origin": "source_derived",
+                                  "rationale": result["ordering_method"]},
+                }
+                report["inferred"] += 1
+    return report
+
+
 def _require_determinate_stroke_plans(score: dict[str, Any]) -> None:
     unresolved = []
     for page in score.get("work", {}).get("pages", []):
@@ -649,6 +1445,25 @@ def _require_determinate_stroke_plans(score: dict[str, Any]) -> None:
                 plan = character.get("stroke_plan")
                 strokes = plan.get("strokes") if isinstance(plan, dict) else None
                 if not isinstance(strokes, list) or not strokes or plan.get("plan_status") != "complete":
+                    segmentation = (
+                        character.get("information", {}).get("attributes", {})
+                        .get("source_stroke_segmentation")
+                    )
+                    source_strokes = segmentation.get("strokes") if isinstance(segmentation, dict) else None
+                    valid_source_segmentation = (
+                        isinstance(segmentation, dict)
+                        and segmentation.get("status") == "source_supported_segmentation_only"
+                        and isinstance(source_strokes, list)
+                        and bool(source_strokes)
+                        and segmentation.get("stroke_count") == len(source_strokes)
+                        and all(
+                            item.get("stroke_index") == index
+                            and item.get("stroke_id") == f"{character.get('character_id')}-stroke-{index}"
+                            for index, item in enumerate(source_strokes, start=1)
+                        )
+                    )
+                    if valid_source_segmentation:
+                        continue
                     unresolved.append(f"{character.get('character_id')} ({character.get('glyph')})")
                     continue
                 for index, stroke in enumerate(strokes, start=1):
@@ -660,10 +1475,10 @@ def _require_determinate_stroke_plans(score: dict[str, Any]) -> None:
                         break
     if unresolved:
         raise ValueError(
-            "Cannot generate a CWSR notation instance: determinate stroke type and sequence "
-            "with WORK, RHYTHM, and PERFORMANCE carriers are required. Resolve through reviewed "
-            "Layer-1 knowledge or an explicit human-authored Layer-2 stroke plan. Unresolved: "
-            + ", ".join(unresolved)
+            "Cannot generate a CWSR notation instance: determinate stroke type and sequence, "
+            "or an exact source-supported segmentation-only record, is required for each character. "
+            "Resolve through reviewed Layer-1 knowledge or an explicit human-authored Layer-2 "
+            "stroke plan. Unresolved: " + ", ".join(unresolved)
         )
 
 
@@ -739,6 +1554,78 @@ def _apply_hierarchical_findings(score: dict[str, Any], analysis: dict[str, Any]
         "taxonomy_annotations": taxonomy_application,
     }
 
+def _apply_layout_profile(score: dict[str, Any], request: AuthoringRequest) -> None:
+    """Apply configurable defaults without overwriting explicit author values."""
+    profile_path = REPO_ROOT / "layer1_intelligence" / "notation_authoring" / "layout_profiles" / "traditional_calligraphy_v1.json"
+    profile = {}
+    if profile_path.exists():
+        try:
+            profile = json.loads(profile_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            profile = {}
+    overrides = request.composition if isinstance(request.composition, dict) else {}
+
+    def assign(node: dict[str, Any], key: str, value: Any, origin: str) -> None:
+        if key not in node and value is not None:
+            node[key] = {**deepcopy(value), "origin": origin}
+
+    work = score.get("work", {})
+    assign(work, "layout", overrides.get("layout", profile.get("work_layout")), "explicit" if "layout" in overrides else "composer_default")
+    for page in work.get("pages", []):
+        page_value = overrides.get("page_layout", profile.get("page_layout"))
+        assign(page, "layout", page_value, "explicit" if "page_layout" in overrides else "composer_default")
+        for line in page.get("lines", []):
+            line_value = overrides.get("line_layout", profile.get("line_layout"))
+            assign(line, "layout", line_value, "explicit" if "line_layout" in overrides else "composer_default")
+            for character in line.get("characters", []):
+                by_glyph = overrides.get("character_sizes", {})
+                explicit_size = by_glyph.get(character.get("glyph")) if isinstance(by_glyph, dict) else None
+                default_size = profile.get("character_size", {"mode": "uniform", "relative_scale": 1.0})
+                value = explicit_size if isinstance(explicit_size, dict) else default_size
+                assign(character, "size", value, "explicit" if isinstance(explicit_size, dict) else "composer_default")
+
+
+
+def _apply_spatial_annotations(score: dict[str, Any], request: AuthoringRequest) -> None:
+    """Apply optional human-authored grids and relative geometry from composition input.
+
+    Supported keys: grid, character_geometry (keyed by character_id or glyph),
+    and stroke_geometry (keyed by stroke_id or '<glyph>:<stroke_index>').
+    No spatial data is invented when these keys are omitted.
+    """
+    options = request.composition if isinstance(request.composition, dict) else {}
+    grid = options.get("grid")
+    character_geometry = options.get("character_geometry", {})
+    stroke_geometry = options.get("stroke_geometry", {})
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                if isinstance(grid, dict):
+                    layout = character.get("layout")
+                    if not isinstance(layout, dict):
+                        layout = {"origin": "explicit"}
+                        character["layout"] = layout
+                    if "grid" not in layout:
+                        layout["grid"] = deepcopy(grid)
+                        layout.setdefault("origin", "explicit")
+                if isinstance(character_geometry, dict):
+                    geometry = character_geometry.get(character.get("character_id"))
+                    if geometry is None:
+                        geometry = character_geometry.get(character.get("glyph"))
+                    if isinstance(geometry, dict) and "geometry" not in character:
+                        character["geometry"] = deepcopy(geometry)
+                plan = character.get("stroke_plan", {})
+                for stroke in plan.get("strokes", []) if isinstance(plan, dict) else []:
+                    if isinstance(stroke_geometry, dict):
+                        geometry = stroke_geometry.get(stroke.get("stroke_id"))
+                        if geometry is None:
+                            geometry = stroke_geometry.get(
+                                f"{character.get('glyph')}:{stroke.get('stroke_index')}"
+                            )
+                        if isinstance(geometry, dict) and "geometry" not in stroke:
+                            stroke["geometry"] = deepcopy(geometry)
+
+
 def compose_score(
     request: AuthoringRequest,
     *,
@@ -749,6 +1636,8 @@ def compose_score(
     research_read_limit: int = 5,
     taxonomy_mapping_agent: Any = None,
     external_character_evidence: list[dict[str, Any]] | None = None,
+    cns11643_online: bool = False,
+    knowledge_database_path: Path | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
     _validate_request(request)
@@ -805,6 +1694,7 @@ def compose_score(
             if key in request.composition:
                 pages[0].setdefault("information", {})[key] = request.composition[key]
     score = {
+        "$comment": "Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the LICENSE file in the project root for details.",
         "schema_id": SCHEMA_ID,
         "schema_version": SCHEMA_VERSION,
         "score_id": request.score_id or f"cwsr-{work_slug}-{request.script_profile}-{_slug(request.scenario) if request.scenario else 'general'}-v1-2-1",
@@ -822,15 +1712,23 @@ def compose_score(
             *deepcopy(request.additional_provenance),
         ],
     }
-    if request.rhythm is not None:
-        score["rhythm"] = request.rhythm
-    if request.performance is not None:
-        score["performance"] = request.performance
+    _apply_neutral_rhythm_performance_defaults(score, request)
     _apply_scenario_profile(score, request)
+    _apply_layout_profile(score, request)
     effective_knowledge_root = knowledge_root or KNOWLEDGE_ROOT
-    # Layer 1 resolves exact local character records first, then its licensed
-    # source-ordered geometry fallback for unresolved Kaishu glyphs. The generic
-    # composer remains independent of any particular poem or work.
+    # Query shared Layer-1 SQLite before file-based knowledge resolution and
+    # before any external research. Results retain review state and provenance;
+    # this stage never imports candidates into the score or promotes to Layer 2.
+    database_path = knowledge_database_path or (
+        REPO_ROOT / "data" / "layer1_intelligence" / "knowledge.sqlite3"
+    )
+    sqlite_knowledge = retrieve_sqlite_knowledge(
+        database_path, glyphs=_calligraphic_glyphs(request.text),
+        script_profile=request.script_profile,
+    )
+    # Then resolve exact local file-based character records. Where only a
+    # source-ordered segmentation record exists, only stroke identities/order
+    # are retained; execution geometry remains in the Layer-1 evidence corpus.
     character_knowledge = resolve_character_knowledge(
         score,
         request,
@@ -838,13 +1736,90 @@ def compose_score(
         repo_root=REPO_ROOT,
     )
     _apply_request_stroke_plans(score, request)
+    component_structure_coverage = _attach_character_component_candidates(
+        score, effective_knowledge_root
+    )
+    reviewed_evidence = _load_reviewed_calligraphy_evidence(effective_knowledge_root)
+    target_character_form = (
+        "modern standardized simplified Chinese character"
+        if request.language in {"zh-Hans", "zh-CN"} else
+        "modern standardized traditional Chinese character"
+        if request.language in {"zh-Hant", "zh-TW", "zh-HK"} else None
+    )
+    reviewed_component_coverage = apply_reviewed_component_evidence(
+        score, reviewed_evidence["component_records"], reviewed_evidence["sources"],
+        script_profile=request.script_profile,
+        character_form=target_character_form,
+    )
+    component_tree_coverage = _apply_explicit_component_trees(score, request)
+    component_tree_coverage["reviewed_auto_decomposition"] = apply_reviewed_component_trees(
+        score, reviewed_evidence["component_records"],
+        script_profile=request.script_profile, character_form=target_character_form,
+        enabled=request.auto_decompose_components,
+    )
+    # Multi-source IDS comparison checks every exact-glyph occurrence, including
+    # those with pre-existing reviewed trees. It never overwrites explicit/reviewed
+    # trees; for other glyphs it selects the highest-rated applicable IDS candidate,
+    # retaining conflicting, atomic and unparsed assertions without assigning
+    # calligraphic stroke ownership or character-form class.
+    component_tree_coverage["multi_source_ids"] = apply_multi_source_decomposition(
+        score, effective_knowledge_root, script_profile=request.script_profile,
+        language=request.language, enabled=request.auto_decompose_components,
+    )
+    # Exact reviewed local records remain higher-specificity overrides. CNS11643
+    # fills remaining occurrences with standard-glyph IDS candidates only.
+    cns_provider = CNS11643Provider(online=cns11643_online)
+    component_tree_coverage["cns11643"] = apply_cns11643_component_trees(
+        score, script_profile=request.script_profile, provider=cns_provider,
+        enabled=request.auto_decompose_components and request.use_cns11643,
+    )
+    component_sequence_inference = _apply_component_stroke_sequence_inference(score, request)
+    _apply_spatial_annotations(score, request)
+    if request.rhythm is None:
+        _materialize_default_rhythm_events(score)
     coverage_external_evidence = apply_provisional_external_evidence(
         score,
         external_character_evidence if external_character_evidence is not None
         else request.external_character_evidence,
         script_profile=request.script_profile,
     )
+    # Run the compound-stroke audit after all stroke-plan enrichment. Component
+    # evidence and compound constituent evidence remain independent tracks.
+    compound_structure_coverage = _annotate_compound_stroke_structures(score)
+    reviewed_compound_coverage = apply_reviewed_compound_stroke_evidence(
+        score, reviewed_evidence["compound_stroke_records"], reviewed_evidence["sources"],
+        script_profile=request.script_profile,
+        character_form=target_character_form,
+    )
+    character_form_coverage = _apply_character_form_classification(
+        score, request, effective_knowledge_root
+    )
+    # Enforce script-specific Layer-2 component identity after character-form
+    # classification and before stroke membership is materialized. Verified
+    # independent characters therefore cannot regain compound parts.
+    component_registry_coverage = _enforce_script_component_registry(
+        score, request.script_profile, REPO_ROOT
+    )
+    # External evidence may add or replace stroke plans; annotate membership
+    # only after all plan-authoring stages have completed.
+    component_membership_coverage = _annotate_stroke_component_membership(score)
     coverage = retrieve_knowledge(request, knowledge_root)
+    coverage["character_component_structure"] = component_structure_coverage
+    coverage["reviewed_component_evidence"] = reviewed_component_coverage
+    coverage["component_trees"] = component_tree_coverage
+    coverage["compound_stroke_structure"] = compound_structure_coverage
+    coverage["reviewed_compound_stroke_evidence"] = reviewed_compound_coverage
+    coverage["component_membership"] = component_membership_coverage
+    coverage["character_form_classification"] = character_form_coverage
+    coverage["script_component_registry"] = component_registry_coverage
+    coverage["component_stroke_sequence_inference"] = component_sequence_inference
+    coverage["sqlite_knowledge"] = sqlite_knowledge
+    coverage["knowledge_retrieval_order"] = [
+        "shared_layer1_sqlite_database",
+        "local_layer1_file_records",
+        "reviewed_knowledge_gap_analysis",
+        "external_web_research_for_remaining_gaps",
+    ]
     coverage["character_knowledge"] = character_knowledge
     coverage["external_instance_evidence"] = coverage_external_evidence
     recursive_traversal = _trace_score_hierarchy(score["work"])
@@ -880,6 +1855,12 @@ def compose_score(
                 "gaps": glyph_knowledge.get("gaps", []),
             }
     reviewed_records = load_reviewed_knowledge(effective_knowledge_root)
+    sqlite_partial_records = sqlite_claims_as_partial_knowledge(sqlite_knowledge, analysis_plan)
+    reviewed_records.extend(sqlite_partial_records)
+    coverage["sqlite_partial_evidence"] = {
+        "record_count": len(sqlite_partial_records),
+        "coverage_effect": "partial_evidence_only; cannot close a task gap or be applied to the score",
+    }
     coverage["local_knowledge_coverage"] = assess_local_knowledge_coverage(
         analysis_plan, reviewed_records
     )
@@ -929,6 +1910,37 @@ def compose_score(
         "Layer-1 knowledge. An external search provider must collect candidates; "
         "candidates require claim-level review before use or corpus promotion."
     )
+    # Only after SQLite retrieval and local gap analysis, run character-form
+    # web research for exact glyphs whose WORK/character knowledge is still open.
+    gap_glyphs = {
+        str(item.get("scope_content"))
+        for item in coverage["local_knowledge_coverage"]["gaps"]
+        if item.get("scope") == "character" and item.get("domain") == "WORK"
+        and isinstance(item.get("scope_content"), str)
+        and len(item.get("scope_content")) == 1
+    }
+    research_score = deepcopy(score)
+    for research_page in research_score.get("work", {}).get("pages", []):
+        for research_line in research_page.get("lines", []):
+            research_line["characters"] = [
+                character for character in research_line.get("characters", [])
+                if character.get("glyph") in gap_glyphs
+            ]
+    if gap_glyphs:
+        character_form_web_research = execute_character_form_research(
+            research_score, language=request.language,
+            script_profile=request.script_profile,
+            knowledge_root=effective_knowledge_root, enabled=use_web_research,
+            read_limit=research_read_limit,
+        )
+    else:
+        character_form_web_research = {
+            "discovery_status": "not_required",
+            "reason": "No uncovered exact-glyph WORK/character tasks remain after local knowledge analysis.",
+            "unique_glyph_count": 0, "search_request_count": 0,
+            "candidates": [], "candidate_count": 0,
+        }
+    coverage["character_form_web_research"] = character_form_web_research
     if research_agent is not None:
         coverage["character_agent_research"] = run_notation_agent_for_character_gaps(
             character_knowledge,
@@ -945,13 +1957,20 @@ def compose_score(
         for character in line.get("characters", [])
         if character.get("stroke_plan")
     )
+    coverage["$comment"] = (
+        "Copyright (c) 2025-2026 Lican Huang. "
+        "SPDX-License-Identifier: MIT. "
+        "See the LICENSE file in the project root for details."
+    )
     coverage.update({
         "request_normalization": {
             "script_profile": request.request_normalization.get("script_profile", "explicit"),
             "scenario": request.request_normalization.get(
                 "scenario", "explicit" if request.scenario else "omitted"
             ),
-            "optional_fields": "omitted fields use generic defaults or remain unspecified; no RHYTHM/PERFORMANCE profile is inferred",
+            "optional_fields": "omitted whole-work RHYTHM/PERFORMANCE sections use the versioned neutral profile; other omitted fields remain unspecified",
+            "rhythm": request.request_normalization.get("rhythm", "omitted"),
+            "performance": request.request_normalization.get("performance", "omitted"),
             "authored_intent_sections": {
                 "composition": bool(request.composition_intent),
                 "rhythm": bool(request.rhythm_intent),
@@ -964,18 +1983,70 @@ def compose_score(
         "exemplar": request.exemplar,
         "score_level": "stroke",
         "stroke_plans_composed": stroke_plan_count,
+        "character_component_structure": component_structure_coverage,
+        "compound_stroke_structure": compound_structure_coverage,
         "stroke_instances_composed": sum(
-            len(character["stroke_plan"]["strokes"])
+            len(character.get("stroke_plan", {}).get("strokes", []))
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+        ),
+        "source_segmented_characters": sum(
+            1
+            for page in score["work"]["pages"]
+            for line in page["lines"]
+            for character in line["characters"]
+            if isinstance(
+                character.get("information", {}).get("attributes", {}).get("source_stroke_segmentation"),
+                dict,
+            )
+        ),
+        "source_segmented_stroke_units": sum(
+            character.get("information", {}).get("attributes", {})
+            .get("source_stroke_segmentation", {}).get("stroke_count", 0)
             for page in score["work"]["pages"]
             for line in page["lines"]
             for character in line["characters"]
         ),
         "reason": (
-            "Every character occurrence has a determinate ordered stroke plan. Source-derived "
-            "primary-feature plans may still disclose unresolved subordinate subtype detail; "
-            "human-authored or human-edited plans remain instance-specific and provenance-backed."
+            "Every character occurrence has a determinate ordered stroke plan. Source-segmented "
+            "units retain their stable identity and order without copying path coordinates or "
+            "claiming a Chinese stroke-name/subtype. Source-derived primary-feature plans may "
+            "still disclose unresolved subordinate subtype detail; human-authored or human-edited "
+            "plans remain instance-specific and provenance-backed."
         ),
     })
+    # Append Composer-default provenance after knowledge provenance so the
+    # established ordering of user-authored and reviewed knowledge records stays stable.
+    section_origins = (
+        score.get("work", {}).get("information", {}).get("attributes", {})
+        .get("rhythm_performance_authoring", {})
+    )
+    defaulted_sections = [
+        name for name, details in section_origins.items()
+        if isinstance(details, dict) and details.get("origin") == "composer_default"
+    ]
+    if defaulted_sections:
+        provenance_id = section_origins[defaulted_sections[0]]["provenance_id"]
+        provenance = score.setdefault("provenance", [])
+        if not any(
+            isinstance(item, dict) and item.get("provenance_id") == provenance_id
+            for item in provenance
+        ):
+            profile_id = section_origins[defaulted_sections[0]]["profile_id"]
+            profile_version = section_origins[defaulted_sections[0]]["profile_version"]
+            provenance.append({
+                "provenance_id": provenance_id,
+                "epistemic_status": "authored",
+                "source": str(NEUTRAL_RHYTHM_PERFORMANCE_PROFILE_PATH.relative_to(REPO_ROOT)),
+                "description": (
+                    f"Neutral Composer defaults profile {profile_id} version "
+                    f"{profile_version}; applied only to omitted whole-work sections: "
+                    + ", ".join(defaulted_sections)
+                    + ". Empty objects add no events, annotations, timing, choreography, "
+                    "or physical execution values."
+                ),
+            })
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     schema_errors = sorted(
         Draft202012Validator(schema).iter_errors(score),
@@ -984,10 +2055,167 @@ def compose_score(
     if schema_errors:
         details = [f"{list(error.absolute_path)}: {error.message}" for error in schema_errors]
         raise ValueError("Composed score failed CWSR JSON Schema validation:\n- " + "\n- ".join(details))
-    errors = validate_score(score, allow_proposed=allow_proposed)
+    errors = validate_score(score, allow_proposed=allow_proposed, require_component_membership=True)
     if errors:
         raise ValueError("Composed score failed CWSR semantic validation:\n- " + "\n- ".join(errors))
     return score, coverage
+
+
+
+def _apply_neutral_rhythm_performance_defaults(
+    score: dict[str, Any], request: AuthoringRequest
+) -> None:
+    """Materialize neutral whole-work defaults only for omitted RHYTHM/PERFORMANCE.
+
+    Typed neutral defaults are copied into the Layer-2 score. Relative stroke
+    units and structural gaps are materialized after explicit stroke plans exist.
+    Explicit request objects, including {}, take priority. Profile/origin metadata
+    remains in WORK information attributes.
+    """
+    try:
+        profile = json.loads(
+            NEUTRAL_RHYTHM_PERFORMANCE_PROFILE_PATH.read_text(encoding="utf-8")
+        )
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(
+            "Unable to load the versioned neutral RHYTHM/PERFORMANCE profile"
+        ) from exc
+
+    profile_id = profile.get("profile_id")
+    profile_version = profile.get("profile_version")
+    defaults = profile.get("defaults")
+    if (not isinstance(profile_id, str) or not profile_id
+            or not isinstance(profile_version, str) or not profile_version
+            or not isinstance(defaults, dict)):
+        raise ValueError("Neutral RHYTHM/PERFORMANCE profile is malformed")
+
+    work = score.setdefault("work", {})
+    information = work.setdefault("information", {})
+    attributes = information.setdefault("attributes", {})
+    section_origins: dict[str, dict[str, str]] = {}
+    defaulted_sections: list[str] = []
+
+    for section in ("rhythm", "performance"):
+        supplied = getattr(request, section)
+        if supplied is None:
+            value = defaults.get(section)
+            if not isinstance(value, dict):
+                raise ValueError(f"Neutral profile must define an object for {section}")
+            score[section] = deepcopy(value)
+            origin = "composer_default"
+            defaulted_sections.append(section)
+        else:
+            if not isinstance(supplied, dict):
+                raise ValueError(f"{section} must be an authored CWSR object")
+            score[section] = deepcopy(supplied)
+            origin = "explicit"
+        section_origins[section] = {"origin": origin}
+        if origin == "composer_default":
+            safe_version = re.sub(r"[^a-zA-Z0-9]+", "-", profile_version).strip("-")
+            section_origins[section].update({
+                "profile_id": profile_id,
+                "profile_version": profile_version,
+                "provenance_id": f"prov-cwsr-neutral-rhythm-performance-{safe_version}",
+            })
+
+    attributes["rhythm_performance_authoring"] = section_origins
+    request.request_normalization["rhythm"] = section_origins["rhythm"]["origin"]
+    request.request_normalization["performance"] = section_origins["performance"]["origin"]
+
+
+
+def _materialize_default_rhythm_events(score: dict[str, Any]) -> None:
+    """Add relative stroke-unit and structural-gap events to the Layer-2 score.
+
+    Stroke classification is conservative: only canonical WORK stroke-family
+    concepts are treated as simple; compound units require explicit component IDs.
+    """
+    rhythm = score.setdefault("rhythm", {})
+    if not isinstance(rhythm, dict):
+        raise ValueError("Default RHYTHM section must be an object")
+    events = rhythm.setdefault("events", [])
+    if not isinstance(events, list):
+        raise ValueError("RHYTHM events must be a list")
+    taxonomies = load_all_domain_taxonomies()
+    work_concepts = {
+        item.get("id"): item
+        for item in taxonomies.get("WORK", {}).get("concepts", [])
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
+
+    pages = score.get("work", {}).get("pages", [])
+    for page in pages:
+        lines = page.get("lines", [])
+        for line in lines:
+            characters = line.get("characters", [])
+            for character in characters:
+                plan = character.get("stroke_plan", {})
+                for stroke in plan.get("strokes", []) if isinstance(plan, dict) else []:
+                    stroke_id = stroke.get("stroke_id")
+                    concept_id = stroke.get("stroke_type_concept_id")
+                    concept = work_concepts.get(concept_id, {})
+                    name = concept.get("name", {})
+                    english_name = name.get("en", "") if isinstance(name, dict) else ""
+                    is_compound = (
+                        isinstance(concept_id, str) and concept_id.endswith(".compound")
+                    ) or "compound" in str(english_name).lower()
+                    components = stroke.get("component_stroke_ids")
+                    if is_compound:
+                        if isinstance(components, list) and components:
+                            count = len(components)
+                            derivation = "explicit_compound_components"
+                        else:
+                            count = None
+                            derivation = "unresolved"
+                    elif concept.get("family") == "stroke_family":
+                        count = 1
+                        derivation = "simple_stroke"
+                    else:
+                        count = None
+                        derivation = "unresolved"
+                    event = {
+                        "event_id": f"rhythm-stroke-units-{stroke_id}",
+                        "event_type": "stroke_units",
+                        "scope": "stroke",
+                        "target_id": stroke_id,
+                        "unit_count": count,
+                        "derivation": derivation,
+                    }
+                    if isinstance(components, list) and components:
+                        event["component_stroke_ids"] = list(components)
+                    events.append(event)
+
+    for page_index, page in enumerate(pages):
+        lines = page.get("lines", [])
+        for line in lines:
+            characters = line.get("characters", [])
+            for left, right in zip(characters, characters[1:]):
+                events.append({
+                    "event_id": f"rhythm-gap-character-{left['character_id']}-{right['character_id']}",
+                    "event_type": "gap", "scope": "character_gap",
+                    "gap_type": "character", "from_id": left["character_id"],
+                    "to_id": right["character_id"], "unit_count": 1,
+                    "derivation": "structural_gap",
+                })
+        for left, right in zip(lines, lines[1:]):
+            events.append({
+                "event_id": f"rhythm-gap-line-{left['line_id']}-{right['line_id']}",
+                "event_type": "gap", "scope": "line_gap",
+                "gap_type": "line", "from_id": left["line_id"],
+                "to_id": right["line_id"], "unit_count": 2,
+                "derivation": "structural_gap",
+            })
+    for left, right in zip(pages, pages[1:]):
+        events.append({
+            "event_id": f"rhythm-gap-page-{left['page_id']}-{right['page_id']}",
+            "event_type": "gap", "scope": "page_gap",
+            "gap_type": "page", "from_id": left["page_id"],
+            "to_id": right["page_id"], "unit_count": 4,
+            "derivation": "structural_gap",
+        })
+    for sequence_index, event in enumerate(events, start=1):
+        event["sequence_index"] = sequence_index
+
 
 
 def _apply_scenario_profile(score: dict[str, Any], request: AuthoringRequest) -> None:
@@ -1166,6 +2394,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True, help="Output score JSON")
     parser.add_argument("--coverage-report", type=Path, help="Optional knowledge coverage JSON")
     parser.add_argument("--approved-only", action="store_true", help="Reject PROPOSED taxonomy concepts")
+    parser.add_argument("--cns11643-online", action="store_true",
+                        help="Query the official CNS11643 Unicode lookup online; otherwise use the local cache only")
     parser.add_argument("--web-search", action="store_true",
                         help="Execute targeted public-web discovery for local knowledge gaps (requires BRAVE_SEARCH_API_KEY)")
     parser.add_argument("--web-read-limit", type=int, default=5,
@@ -1180,6 +2410,7 @@ def main(argv: list[str] | None = None) -> int:
         "research_agent": research_agent,
         "use_web_research": use_agent_web,
         "research_read_limit": max(1, min(args.web_read_limit, 20)),
+        "cns11643_online": args.cns11643_online,
     }
     if args.request.suffix.lower() == ".txt":
         score, coverage = compose(

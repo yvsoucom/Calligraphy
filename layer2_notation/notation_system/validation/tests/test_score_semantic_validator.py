@@ -28,8 +28,16 @@ def candidate_score():
                     "line_id": "line-1", "line_index": 1,
                     "characters": [{
                         "character_id": "char-1", "character_index": 1, "glyph": "永",
+                        "components": [],
                         "stroke_plan": {"plan_status": "complete", "strokes": [{
                             "stroke_id": "char-1-stroke-1", "stroke_index": 1,
+                            "character_sequence_index": 1,
+                            "component_membership": {
+                                "status": "UNRESOLVED", "component_id": None,
+                                "component_sequence_index": None,
+                                "character_sequence_index": 1,
+                                "review_required": True,
+                            },
                             "stroke_type_concept_id": concept_id("WORK", "stroke"),
                             "rhythm": {}, "performance": {},
                         }]},
@@ -49,6 +57,25 @@ class TestScoreSemanticValidator(unittest.TestCase):
     def test_determinate_stroke_candidate_passes_in_draft_mode(self):
         score = candidate_score()
         self.assertEqual([], validate_score(score, allow_proposed=True))
+
+
+    def test_missing_component_membership_fails(self):
+        score = candidate_score()
+        stroke = score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"][0]
+        del stroke["component_membership"]
+        errors = validate_score(score, allow_proposed=True, require_component_membership=True)
+        self.assertTrue(any("explicit ASSIGNED or UNRESOLVED membership" in error for error in errors))
+
+    def test_assigned_membership_requires_declared_component_and_local_order(self):
+        score = candidate_score()
+        stroke = score["work"]["pages"][0]["lines"][0]["characters"][0]["stroke_plan"]["strokes"][0]
+        stroke["component_membership"] = {
+            "status": "ASSIGNED", "component_id": "missing-component",
+            "component_sequence_index": 1, "character_sequence_index": 1,
+            "review_required": False,
+        }
+        errors = validate_score(score, allow_proposed=True, require_component_membership=True)
+        self.assertTrue(any("must reference a declared character component" in error for error in errors))
 
     def test_missing_stroke_plan_fails(self):
         score = candidate_score()
@@ -137,6 +164,22 @@ class TestScoreSemanticValidator(unittest.TestCase):
         errors = validate_score(score, allow_proposed=True)
         self.assertTrue(any("unresolved provenance ID" in e for e in errors))
 
+
+
+
+class TypedLayoutSemanticTests(unittest.TestCase):
+    def test_missing_layout_origin_is_rejected(self):
+        score = candidate_score()
+        score["work"]["layout"] = {"writing_mode":"vertical"}
+        errors = validate_score(score, allow_proposed=True)
+        self.assertTrue(any("layout.origin" in item for item in errors))
+
+    def test_positive_character_scale_is_accepted(self):
+        score = candidate_score()
+        char = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        char["size"] = {"mode":"relative","relative_scale":1.2,"origin":"explicit"}
+        errors = validate_score(score, allow_proposed=True)
+        self.assertFalse(any("size.relative_scale" in item for item in errors))
 
 if __name__ == "__main__":
     unittest.main()

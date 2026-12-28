@@ -1,0 +1,249 @@
+{
+  "knowledge_record_version": "0.1.0",
+  "record_id": "character-pictorial-decomposition-source-assessment-2026-12-28",
+  "title": "Trusted source assessment for CJK character decomposition and glyph structure",
+  "scope": {
+    "domain": "CJK ideographic character decomposition",
+    "primary_purpose": "Layer-1 research knowledge for character structure, pictorial components, and glyph composition",
+    "not_in_scope": [
+      "historical etymology unless separately evidenced",
+      "calligraphic component-to-stroke ownership",
+      "calligraphic stroke-local order",
+      "brush execution and physical trajectory"
+    ]
+  },
+  "assessment_method": {
+    "rating_range": "0-5",
+    "rating_meaning": "Purpose-specific source trust, not per-entry certainty",
+    "dimensions": [
+      "provenance",
+      "editorial_or_institutional_standing",
+      "data_transparency",
+      "maintenance",
+      "fitness_for_use"
+    ],
+    "important_separation": "Source trust, entry-level agreement, calligraphic applicability, and license clearance are separate axes."
+  },
+  "findings": [
+    {
+      "claim_id": "decomposition-source-ecosystem",
+      "claim": "Multiple documented IDS and pictorial decomposition datasets exist beyond the amake/cjk-decomp source. They include CHISE-IDS, Kanji Database Project IDS, cjkvi-ids, BabelStone IDS, hfhchan/ids, Yi Bai IDS, and GlyphWiki/KAGE construction data.",
+      "status": "source_supported",
+      "source_ids": [
+        "chise_ids",
+        "kanji_database_project_ids",
+        "cjkvi_ids",
+        "babelstone_ids",
+        "hfhchan_ids",
+        "yi_bai_ids",
+        "glyphwiki_kage"
+      ]
+    },
+    {
+      "claim_id": "decomposition-lineage-is-not-independent-confirmation",
+      "claim": "Several distributions share upstream data and must not be counted as independent corroboration.",
+      "status": "source_supported",
+      "relationships": [
+        {
+          "child": "chise_isd",
+          "parent": "chise_ids"
+        },
+        {
+          "child": "cjkvi_ids",
+          "parent": "chise_ids"
+        },
+        {
+          "child": "kanji_database_project_ids",
+          "parent": "chise_ids"
+        },
+        {
+          "child": "cjkvi_ids_unicode",
+          "parents": [
+            "chise_ids",
+            "kanji_database_project_ids"
+          ]
+        },
+        {
+          "child": "gundram_cjk_decomposition",
+          "parent": "cjkvi_ids"
+        },
+        {
+          "child": "hfhchan_ids",
+          "partial_parent": "glyphwiki_kage"
+        }
+      ]
+    },
+    {
+      "claim_id": "pictorial-versus-calligraphic-scope",
+      "claim": "A dataset may reliably state its own pictorial decomposition without establishing calligraphic component boundaries, stroke membership, component-local stroke order, or brush execution.",
+      "status": "methodological_rule",
+      "source_ids": [
+        "cjk_decomp_gavin_grover_amake",
+        "chise_ids",
+        "hfhchan_ids",
+        "glyphwiki_kage"
+      ]
+    },
+    {
+      "claim_id": "cjk-decomp-data-scope",
+      "claim": "The amake CJK Decomposition Data explicitly describes pictorial configurations, not semantic decompositions, and documents known quality limitations and archived status.",
+      "status": "source_supported",
+      "source_id": "cjk_decomp_gavin_grover_amake",
+      "trust_rating": 3.6,
+      "limitations": [
+        "archived and unmaintained",
+        "single configuration selected where alternatives exist",
+        "README calls for further quality checking and correction"
+      ]
+    },
+    {
+      "claim_id": "alternative-ids-sources",
+      "claim": "Yi Bai IDS provides primary and alternative IDS strings at three normalization levels, while hfhchan/ids combines manual descriptions and GlyphWiki hkcs exports.",
+      "status": "source_supported",
+      "source_ids": [
+        "yi_bai_ids",
+        "hfhchan_ids"
+      ]
+    },
+    {
+      "claim_id": "glyph-construction-evidence",
+      "claim": "GlyphWiki/KAGE data can supply glyph-specific component construction and placement evidence, but contributor-created glyph records are not automatically calligraphic theory.",
+      "status": "source_supported",
+      "source_id": "glyphwiki_kage"
+    }
+  ],
+  "li_bai_jingyesi_pictorial_decomposition_knowledge": {
+    "score_id": "cwsr-libai-jingyesi-kaishu-v1-2-1",
+    "source_id": "cjk_decomp_gavin_grover_amake",
+    "source_trust_rating": 3.6,
+    "evidence_status": "trusted_source_derived_pictorial_decomposition",
+    "interpretation": "These structures are recorded as the decomposition source's pictorial descriptions, not as speculative visual guesses. The source's own limitations remain attached.",
+    "entries": [
+      {
+        "character": "床",
+        "components": [
+          "广",
+          "木"
+        ],
+        "relation": "pictorial layout as represented by source"
+      },
+      {
+        "character": "前",
+        "components": [
+          "䒑",
+          "刖"
+        ],
+        "relation": "pictorial layout as represented by source"
+      },
+      {
+        "character": "光",
+        "components": [
+          "⺌",
+          "兀"
+        ],
+        "relation": "pictorial layout as represented by source"
+      },
+      {
+        "character": "疑",
+        "components": [
+          "𠤕",
+          "intermediate_component",
+          "龴",
+          "疋"
+        ],
+        "relation": "pictorial decomposition tree as represented by source; intermediate node preserved"
+      },
+      {
+        "character": "是",
+        "components": [
+          "日",
+          "𤴓"
+        ],
+        "relation": "pictorial layout as represented by source"
+      },
+      {
+        "character": "地",
+        "components": [
+          "土",
+          "也"
+        ],
+        "relation": "pictorial layout as represented by source"
+      },
+      {
+        "character": "霜",
+        "components": [
+          "雨",
+          "相"
+        ],
+        "relation": "pictorial layout as represented by source"
+      },
+      {
+        "character": "举",
+        "components": [
+          "兴",
+          "intermediate_component",
+          "二",
+          "㇑"
+        ],
+        "relation": "pictorial decomposition tree as represented by source; intermediate node preserved"
+      },
+      {
+        "character": "望",
+        "components": [
+          "肓",
+          "王"
+        ],
+        "relation": "pictorial layout as represented by source"
+      },
+      {
+        "character": "低",
+        "components": [
+          "亻",
+          "氐"
+        ],
+        "relation": "pictorial layout as represented by source"
+      },
+      {
+        "character": "思",
+        "components": [
+          "田",
+          "心"
+        ],
+        "relation": "pictorial layout as represented by source"
+      },
+      {
+        "character": "故",
+        "components": [
+          "古",
+          "攵"
+        ],
+        "relation": "pictorial layout as represented by source"
+      }
+    ],
+    "prohibited_inferences": [
+      "Do not automatically classify these characters as compound in the active CWSR independent/compound classification field solely from pictorial decomposition.",
+      "Do not infer component-to-stroke membership or component-local stroke order from this source alone.",
+      "Do not treat intermediate decomposition tokens as Unicode characters or semantic radicals.",
+      "Do not assert that these decompositions are universal across all script styles, historical forms, or regional glyph forms."
+    ],
+    "review_state": {
+      "status": "source_derived_knowledge_recorded",
+      "remaining_checks": [
+        "retrieve and preserve exact source rows for all twelve entries with source version/hash",
+        "compare against CHISE/BabelStone/hfhchan/Yi Bai and glyph-specific evidence where available",
+        "only then add component-to-stroke mappings where evidence supports them"
+      ],
+      "note": "Promotes decomposition statements from speculative visual candidates to source-derived knowledge while preserving entry-level and calligraphic limitations."
+    }
+  },
+  "source_registry_path": "layer1_intelligence/knowledge/sources/calligraphy/source_registry/decomposition_datasets.json",
+  "review": {
+    "status": "research_assessment_recorded",
+    "human_review_required_for": [
+      "entry-level cross-source conflict resolution",
+      "exact glyph and script-style applicability",
+      "calligraphic component-to-stroke assignment"
+    ]
+  },
+  "license_notice": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License."
+}

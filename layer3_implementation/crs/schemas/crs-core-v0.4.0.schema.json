@@ -1,0 +1,1075 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/crs/schemas/crs-core-v0.4.0.schema.json",
+  "title": "CRS Core 0.4.0",
+  "description": "Typed, implementation-neutral Character Realization Plan contract. Layer-2 notation remains the semantic source; this contract describes traceable Layer-3 planning inputs and outputs. It does not prescribe a renderer or infer physical brush behavior.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "crs_schema_id",
+    "crs_schema_version",
+    "plan_id",
+    "plan_version",
+    "source_score_ref",
+    "status",
+    "frames",
+    "transforms",
+    "constraints",
+    "characters",
+    "relations",
+    "provenance",
+    "uncertainty"
+  ],
+  "properties": {
+    "crs_schema_id": {
+      "const": "crs.realization_specification"
+    },
+    "crs_schema_version": {
+      "const": "0.4.0"
+    },
+    "plan_id": {
+      "$ref": "#/$defs/id"
+    },
+    "plan_version": {
+      "$ref": "#/$defs/id"
+    },
+    "source_score_ref": {
+      "$ref": "#/$defs/id"
+    },
+    "status": {
+      "$ref": "#/$defs/planStatus"
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/frame"
+      }
+    },
+    "transforms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/transform"
+      }
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/constraint"
+      }
+    },
+    "characters": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/character"
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/relation"
+      }
+    },
+    "provenance": {
+      "$ref": "#/$defs/provenance"
+    },
+    "uncertainty": {
+      "$ref": "#/$defs/uncertainty"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "planStatus": {
+      "enum": [
+        "READY",
+        "PARTIALLY_RESOLVED",
+        "UNRESOLVED",
+        "UNSUPPORTED"
+      ]
+    },
+    "frameKind": {
+      "enum": [
+        "PAGE",
+        "LAYOUT",
+        "LINE",
+        "CHARACTER",
+        "COMPONENT",
+        "STROKE",
+        "GRID"
+      ]
+    },
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frame_id",
+        "kind",
+        "origin",
+        "x_axis",
+        "y_axis",
+        "units"
+      ],
+      "properties": {
+        "frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/frameKind"
+        },
+        "parent_frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "grid_anchor_frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "origin": {
+          "enum": [
+            "upper_left",
+            "lower_left",
+            "center",
+            "declared"
+          ]
+        },
+        "x_axis": {
+          "enum": [
+            "right",
+            "left",
+            "declared"
+          ]
+        },
+        "y_axis": {
+          "enum": [
+            "down",
+            "up",
+            "declared"
+          ]
+        },
+        "units": {
+          "$ref": "#/$defs/id"
+        },
+        "domain": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            },
+            {
+              "type": "number"
+            }
+          ],
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "GRID"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "required": [
+              "grid_anchor_frame_id"
+            ],
+            "not": {
+              "required": [
+                "parent_frame_id"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "not": {
+                  "const": "GRID"
+                }
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "not": {
+              "required": [
+                "grid_anchor_frame_id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "transform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "transform_id",
+        "source_frame_id",
+        "target_frame_id",
+        "matrix"
+      ],
+      "properties": {
+        "transform_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "target_frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "matrix": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 6,
+          "maxItems": 6
+        }
+      }
+    },
+    "semanticBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "taxonomy_domain",
+        "concept_id",
+        "taxonomy_version",
+        "mapping_rule_id",
+        "mapping_rule_version"
+      ],
+      "properties": {
+        "taxonomy_domain": {
+          "enum": [
+            "WORK",
+            "RHYTHM",
+            "PERFORMANCE"
+          ]
+        },
+        "concept_id": {
+          "$ref": "#/$defs/id"
+        },
+        "taxonomy_version": {
+          "$ref": "#/$defs/id"
+        },
+        "mapping_rule_id": {
+          "$ref": "#/$defs/id"
+        },
+        "mapping_rule_version": {
+          "$ref": "#/$defs/id"
+        },
+        "source_score_event_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_field_pointer": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "source_scope": {
+          "$ref": "#/$defs/id"
+        },
+        "provenance_ref": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "operand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operand_id",
+        "kind",
+        "reference_id"
+      ],
+      "properties": {
+        "operand_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "FRAME",
+            "REGION",
+            "POINT",
+            "DISTANCE",
+            "RATIO",
+            "AREA",
+            "PATH",
+            "INTERVAL"
+          ]
+        },
+        "reference_id": {
+          "$ref": "#/$defs/id"
+        },
+        "frame_id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "interval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lower",
+        "upper",
+        "lower_inclusive",
+        "upper_inclusive"
+      ],
+      "properties": {
+        "lower": {
+          "type": "number"
+        },
+        "upper": {
+          "type": "number"
+        },
+        "lower_inclusive": {
+          "type": "boolean"
+        },
+        "upper_inclusive": {
+          "type": "boolean"
+        },
+        "units": {
+          "type": "string"
+        }
+      }
+    },
+    "relation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relation_id",
+        "kind",
+        "operands"
+      ],
+      "properties": {
+        "relation_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "inside",
+            "contains",
+            "overlaps",
+            "near",
+            "adjacent",
+            "touches",
+            "crosses",
+            "crosses_over",
+            "crosses_under",
+            "spacing",
+            "proportion",
+            "negative_space"
+          ]
+        },
+        "operands": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/operand"
+          },
+          "minItems": 1,
+          "maxItems": 2
+        },
+        "frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "type": "number"
+            },
+            {
+              "$ref": "#/$defs/interval"
+            }
+          ]
+        },
+        "units": {
+          "type": "string"
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "constraint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "constraint_id",
+        "scope_id",
+        "relation",
+        "epistemic_status"
+      ],
+      "properties": {
+        "constraint_id": {
+          "$ref": "#/$defs/id"
+        },
+        "scope_id": {
+          "$ref": "#/$defs/id"
+        },
+        "relation": {
+          "$ref": "#/$defs/relation"
+        },
+        "epistemic_status": {
+          "enum": [
+            "AUTHORED",
+            "REVIEWED",
+            "SOURCED",
+            "PROFILE_CONFIGURED",
+            "ALGORITHM_INFERRED",
+            "UNRESOLVED",
+            "UNSUPPORTED"
+          ]
+        },
+        "semantic_binding": {
+          "$ref": "#/$defs/semanticBinding"
+        },
+        "inheritance_policy_id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidate_id",
+        "revision",
+        "state",
+        "depends_on",
+        "review_event_ids"
+      ],
+      "properties": {
+        "candidate_id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/id"
+        },
+        "state": {
+          "enum": [
+            "PROPOSED",
+            "SELECTED",
+            "REJECTED",
+            "SUPERSEDED"
+          ]
+        },
+        "depends_on": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "review_event_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "alternativeGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "group_id",
+        "revision",
+        "selection_mode",
+        "candidates"
+      ],
+      "properties": {
+        "group_id": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/id"
+        },
+        "selection_mode": {
+          "enum": [
+            "SINGLE",
+            "MULTI"
+          ]
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/candidate"
+          },
+          "minItems": 1
+        },
+        "decision_revision": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "identity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "identity",
+        "revision"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "SOURCE_SCORE",
+            "SOURCE_EVENT",
+            "TAXONOMY",
+            "EVIDENCE",
+            "PROFILE",
+            "ALGORITHM",
+            "REVIEW",
+            "PLAN"
+          ]
+        },
+        "identity": {
+          "$ref": "#/$defs/id"
+        },
+        "revision": {
+          "$ref": "#/$defs/id"
+        },
+        "uri": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        }
+      }
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activity_id",
+        "algorithm",
+        "parent_refs",
+        "output_refs"
+      ],
+      "properties": {
+        "activity_id": {
+          "$ref": "#/$defs/id"
+        },
+        "algorithm": {
+          "$ref": "#/$defs/identity"
+        },
+        "parent_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1
+        },
+        "output_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1
+        },
+        "configuration_sha256": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_id",
+        "identities",
+        "activities"
+      ],
+      "properties": {
+        "record_id": {
+          "$ref": "#/$defs/id"
+        },
+        "identities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/identity"
+          }
+        },
+        "activities": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/activity"
+          }
+        }
+      }
+    },
+    "stroke": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stroke_id",
+        "source_event_ref",
+        "status"
+      ],
+      "properties": {
+        "stroke_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_event_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "$ref": "#/$defs/planStatus"
+        },
+        "constraint_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "provenance_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "stroke_type_concept_id": {
+          "$ref": "#/$defs/id"
+        },
+        "classification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "level",
+            "status"
+          ],
+          "properties": {
+            "level": {
+              "enum": [
+                "COMPOUND_TYPE",
+                "PRIMARY_FEATURE",
+                "GEOMETRY_ONLY",
+                "UNCLASSIFIED"
+              ]
+            },
+            "status": {
+              "enum": [
+                "SOURCED",
+                "REVIEWED",
+                "INFERRED",
+                "UNRESOLVED"
+              ]
+            },
+            "name_zh": {
+              "type": "string",
+              "minLength": 1
+            },
+            "name_en": {
+              "type": "string",
+              "minLength": 1
+            },
+            "concept_id": {
+              "$ref": "#/$defs/id"
+            },
+            "source_id": {
+              "$ref": "#/$defs/id"
+            },
+            "source_locator": {
+              "type": "string"
+            },
+            "confidence": {
+              "type": "string"
+            }
+          }
+        },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source_kind",
+            "coordinate_frame",
+            "grid_systems",
+            "start",
+            "middle",
+            "end"
+          ],
+          "properties": {
+            "source_kind": {
+              "enum": [
+                "FONT_DERIVED_CENTERLINE",
+                "CALLIGRAPHIC_EXEMPLAR",
+                "REVIEWED_RELATIVE_DESCRIPTION"
+              ]
+            },
+            "coordinate_frame": {
+              "$ref": "#/$defs/id"
+            },
+            "source_id": {
+              "$ref": "#/$defs/id"
+            },
+            "source_locator": {
+              "type": "string"
+            },
+            "license": {
+              "type": "string"
+            },
+            "not_brush_execution": {
+              "type": "boolean"
+            },
+            "grid_systems": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "JIUGONGGE",
+                  "MIZIGE",
+                  "TIANZIGE",
+                  "HUIZIGE"
+                ]
+              }
+            },
+            "start": {
+              "$ref": "#/$defs/relativeLandmark"
+            },
+            "middle": {
+              "$ref": "#/$defs/relativeLandmark"
+            },
+            "end": {
+              "$ref": "#/$defs/relativeLandmark"
+            },
+            "source_blob_sha": {
+              "type": "string",
+              "pattern": "^[A-Fa-f0-9]{40}$"
+            }
+          }
+        },
+        "character_sequence_index": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "component_sequence_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1
+        },
+        "component_membership": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status",
+            "component_id",
+            "component_sequence_index",
+            "character_sequence_index",
+            "review_required"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "ASSIGNED",
+                "UNRESOLVED"
+              ]
+            },
+            "component_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "component_sequence_index": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "character_sequence_index": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "review_required": {
+              "type": "boolean"
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "provenance_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "reason": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "component": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "component_id",
+        "source_event_ref",
+        "status"
+      ],
+      "properties": {
+        "component_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_event_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "$ref": "#/$defs/planStatus"
+        },
+        "child_component_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "stroke_plans": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stroke"
+          }
+        },
+        "constraint_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "provenance_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1
+        },
+        "structure_operator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "structure_status": {
+          "enum": [
+            "EXACT_GLYPH_IDS",
+            "REVIEWED_CHARACTER_STUDY",
+            "WHOLE_GLYPH_FALLBACK",
+            "RESEARCH_NEEDED",
+            "SOURCE_DECOMPOSITION_CANDIDATE"
+          ]
+        },
+        "position": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_locator": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        },
+        "review_required": {
+          "type": "boolean"
+        }
+      }
+    },
+    "character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "character_id",
+        "source_event_ref",
+        "target_frame_id",
+        "status"
+      ],
+      "properties": {
+        "character_id": {
+          "$ref": "#/$defs/id"
+        },
+        "source_event_ref": {
+          "$ref": "#/$defs/id"
+        },
+        "target_frame_id": {
+          "$ref": "#/$defs/id"
+        },
+        "method_id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "$ref": "#/$defs/planStatus"
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/component"
+          }
+        },
+        "strokes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stroke"
+          }
+        },
+        "constraint_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "unresolved_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "provenance_ref": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "diagnostic_id",
+        "severity",
+        "code",
+        "message"
+      ],
+      "properties": {
+        "diagnostic_id": {
+          "$ref": "#/$defs/id"
+        },
+        "severity": {
+          "enum": [
+            "INFO",
+            "WARNING",
+            "ERROR"
+          ]
+        },
+        "code": {
+          "$ref": "#/$defs/id"
+        },
+        "message": {
+          "$ref": "#/$defs/id"
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unresolved_constraint_ids",
+        "alternative_groups",
+        "diagnostics"
+      ],
+      "properties": {
+        "unresolved_constraint_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "alternative_groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/alternativeGroup"
+          }
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/diagnostic"
+          }
+        }
+      }
+    },
+    "relativeLandmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "x",
+        "y",
+        "direction_label",
+        "jiugongge_cell",
+        "mizige_relation"
+      ],
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "direction_label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "jiugongge_cell": {
+          "enum": [
+            "A1",
+            "A2",
+            "A3",
+            "B1",
+            "B2",
+            "B3",
+            "C1",
+            "C2",
+            "C3"
+          ]
+        },
+        "mizige_relation": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "LEFT_OF_CENTER",
+              "RIGHT_OF_CENTER",
+              "ABOVE_CENTER",
+              "BELOW_CENTER",
+              "ON_VERTICAL_AXIS",
+              "ON_HORIZONTAL_AXIS",
+              "MAIN_DIAGONAL",
+              "ANTI_DIAGONAL"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the LICENSE file in the project root for details."
+}

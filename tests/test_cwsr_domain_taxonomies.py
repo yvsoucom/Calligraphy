@@ -27,7 +27,7 @@ class TestCWSRDomainTaxonomies(unittest.TestCase):
         for path in m["domains"].values(): self.assertTrue((TAXONOMY_ROOT/path).is_file())
 
     def test_all_domain_concepts_load_once_with_canonical_ids(self):
-        expected={"WORK":151,"RHYTHM":37,"PERFORMANCE":31}
+        expected={"WORK":173,"RHYTHM":37,"PERFORMANCE":32}
         for domain,data in load_all_domain_taxonomies().items():
             with self.subTest(domain=domain):
                 ids=[x["id"] for x in data["concepts"]]
@@ -83,3 +83,14 @@ class TestLiBaiV1MigrationDraft(unittest.TestCase):
                         self.assertEqual(stroke["verification_status"],"primary_feature_transcribed")
 
 if __name__=="__main__": unittest.main()
+
+
+class DomainTaxonomyLayoutExtensionTests(unittest.TestCase):
+    def test_typed_layout_concepts_are_registered(self):
+        from layer2_notation.notation_system.validation.taxonomy_loader import load_all_domain_taxonomies
+        work = load_all_domain_taxonomies()["WORK"]
+        ids = {item["id"] for item in work["concepts"]}
+        self.assertIn("cwsr.work.whole_work.feature.writing_mode", ids)
+        self.assertIn("cwsr.work.page.feature.page_format", ids)
+        self.assertIn("cwsr.work.character.size_mode", ids)
+        self.assertIn("cwsr.work.character.component.evidence_status", ids)

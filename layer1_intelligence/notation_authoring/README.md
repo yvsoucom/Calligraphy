@@ -63,7 +63,7 @@ The generic PDF renderer requires ReportLab and configured CJK/symbol fonts. Whe
 
 ## Archived Li Bai 《静夜思》 experiments
 
-Li Bai-specific request files and score-generation experiments have been moved under `legacy/`. They are retained only for historical inspection and reproducibility. They are not canonical examples, trusted calligraphy references, or active composer inputs. The old poem-specific test has been moved outside the active test suite. Do not restore Li Bai-specific paths to CI or use these artifacts to establish stroke order, style, rhythm, or performance.
+Superseded Li Bai JSON requests and scenario/test fixtures are archived under `legacy/` for historical inspection and reproducibility. The single explicitly selected UTF-8 request `requests/libai_jingyesi_kaishu.txt` remains active only as the input to the dedicated regeneration workflow; it is ordinary text passed to the general composer, not a poem-specific composer mode. Do not import archived fixture generators or use archived artifacts as evidence for stroke order, style, rhythm, or performance.
 
 ## General-purpose CWSR v1.2.1 composer
 

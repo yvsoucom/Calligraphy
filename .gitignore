@@ -30,7 +30,6 @@ dist/
 !/outputs/**/
 !/outputs/**/README.md
 
-# Layer 1 local knowledge database (never commit private dialogue DB)
-data/layer1_intelligence/*.sqlite3
+# Layer 1 SQLite knowledge database is version-controlled; ignore transient SQLite sidecars.
 data/layer1_intelligence/*.sqlite3-shm
 data/layer1_intelligence/*.sqlite3-wal

@@ -2,7 +2,7 @@
   "taxonomy_system": "CWSR",
   "taxonomy_manifest_version": "1.0.0-draft",
   "status": "PROPOSED",
-  "description": "One canonical CWSR taxonomy composed of three domain manifests and shared resources.",
+  "description": "One canonical CWSR taxonomy composed of three domain manifests and shared resources. The WORK domain includes optional typed layout and character-scale/component concepts; Composer defaults remain provenance-labelled.",
   "domains": {
     "WORK": "work/manifest.json",
     "RHYTHM": "rhythm/manifest.json",

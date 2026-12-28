@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0.0",
+  "record_id": "knowledge.policy.character_form_resolution.v1",
+  "title": "Exact-Glyph Character-Form Resolution Policy",
+  "copyright": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License.",
+  "purpose": "A reusable Layer-1 policy for resolving 独体字 versus 合体字 for exact Unicode character forms across simplified and traditional Chinese. It guides the general CWSR composer and its web-research adapter.",
+  "user_decision": "Check 独体字 membership first. If the exact character form is not positively identified as 独体字, assign the binary character_form_type compound as a provisional fallback and search for exact-glyph decomposition evidence. Provisional classification must never be presented as verified fact.",
+  "core_principles": [
+    "Classify the exact Unicode glyph and regional/script form, not an approximate visual match.",
+    "Search positive independent-character authorities first.",
+    "A positive exact-scope independent-character entry verifies independent status within that authority's scope.",
+    "Non-membership is not factual proof of compound structure. The user's requested binary output may use compound with evidence_status provisional until positive compound evidence is found.",
+    "A verified compound classification requires exact-glyph structural decomposition evidence from a suitable source, not merely membership of its alleged parts in a reusable component registry.",
+    "Component registry membership validates component identity only; it does not establish that the component belongs to the target character.",
+    "Never copy decomposition, independent status, or component ownership across simplified/traditional variants solely by automatic conversion. Resolve each exact glyph separately and preserve variant mapping evidence.",
+    "Search results and snippets are discovery leads. Store source URL, title, publisher, exact glyph, variant/jurisdiction, retrieval date, evidence locator, quoted/paraphrased claim, and review status before promotion.",
+    "Preserve conflicting IDS/decomposition alternatives. Do not silently choose one or count derivative datasets as independent corroboration."
+  ],
+  "classification_sequence": [
+    {
+      "step": 1,
+      "action": "Normalize identity without changing the input glyph",
+      "requirements": [
+        "Record exact Unicode scalar/code point and original glyph",
+        "Resolve locale/script/jurisdiction from request or mark it unspecified",
+        "Use trusted variant mappings only to generate additional search targets; retain each target as a separate glyph"
+      ]
+    },
+    {
+      "step": 2,
+      "action": "Check positive independent-character authorities",
+      "sources": [
+        "moe_gf0013_2009_independent_characters"
+      ],
+      "applicability": "GF 0013—2009 is a bounded PRC modern common independent-character list of 256 characters. Use positive exact-glyph membership for its scope; do not treat absence as evidence.",
+      "result_if_match": "character_form_type=independent; evidence_status=verified; do not attach compound components or component_tree."
+    },
+    {
+      "step": 3,
+      "action": "If no applicable positive independent entry, search exact-glyph compound/decomposition authorities",
+      "sources": [
+        "moe_modern_common_component_standard_2009",
+        "moe_tw_dictionary_character_variants_ids",
+        "cns11643_full_character_library"
+      ],
+      "result_if_exact_decomposition_found": "character_form_type=compound; evidence_status=verified only after the exact glyph, decomposition and source locator are checked; component parts must also pass the selected script-specific Layer-2 component registry.",
+      "result_if_no_exact_decomposition": "character_form_type=compound; evidence_status=provisional; review_required=true; explain that this is the required binary fallback, not a verified compound finding; do not invent or attach component parts."
+    },
+    {
+      "step": 4,
+      "action": "Use research IDS datasets as supplementary discovery and conflict detection",
+      "sources": [
+        "chise_ids_database",
+        "cjkvi_ids_dataset"
+      ],
+      "constraints": [
+        "Keep each IDS expression and source lineage",
+        "Mark candidate only unless exact-scope review criteria are met",
+        "Do not treat IDS as brush-stroke ownership or calligraphic execution evidence"
+      ]
+    },
+    {
+      "step": 5,
+      "action": "Search both simplified and traditional forms",
+      "requirements": [
+        "For zh-Hans/zh-CN, search the exact simplified glyph and official PRC sources first; also query a verified traditional counterpart when one is identified.",
+        "For zh-Hant/zh-TW/zh-HK, search the exact traditional glyph and Taiwan MOE/CNS11643 sources first; also query a verified simplified counterpart when one is identified.",
+        "For unspecified language, search both forms where a trusted variant mapping exists and keep the findings scoped to each exact glyph.",
+        "Never transfer a classification or decomposition between variants without an explicit source-supported mapping."
+      ]
+    }
+  ],
+  "web_discovery": {
+    "trigger": "Local Layer-1 knowledge is missing, incomplete, contradictory, or does not cover the exact glyph/jurisdiction.",
+    "use_registered_urls": true,
+    "query_fields": [
+      "exact_glyph",
+      "Unicode_code_point",
+      "script_profile",
+      "language_or_jurisdiction",
+      "query_intent (independent-character status or exact decomposition)"
+    ],
+    "source_priority": [
+      "official government standards and government datasets",
+      "official university or national research-institution dictionaries/databases",
+      "Unicode/standards bodies for identity and variant metadata",
+      "maintained research datasets such as CHISE and cjkvi-ids as secondary candidates",
+      "maintained community-edited character reference databases such as Dong Chinese Wiki as secondary candidate sources; check per-entry verification and cited lineage"
+    ],
+    "minimum_capture": [
+      "source_id if registered, otherwise provisional source record",
+      "title",
+      "publisher",
+      "URL",
+      "accessed_at",
+      "exact_glyph",
+      "code_point",
+      "language_or_jurisdiction",
+      "script_profile",
+      "evidence_locator",
+      "claim",
+      "evidence_text or faithful paraphrase",
+      "license_or_access_terms",
+      "review_status",
+      "lineage/derivative_relationships"
+    ],
+    "promotion_rule": "A web result is not automatically accepted. The composer may attach provisional evidence and a review task; only validated exact-scope evidence can set evidence_status=verified."
+  },
+  "source_roles": {
+    "moe_gf0013_2009_independent_characters": "Primary positive evidence for modern common 独体字 within the PRC standard's stated scope.",
+    "moe_modern_common_component_standard_2009": "Primary PRC component segmentation principles and published modern common-character component vocabulary; character-specific applicability still needs exact evidence.",
+    "moe_tw_dictionary_character_variants_ids": "Primary Taiwan MOE lookup for traditional/variant glyphs and available IDS structure; incomplete coverage and access restrictions apply.",
+    "cns11643_full_character_library": "Official Taiwan character dataset for traditional glyph identity, component lookup and other character attributes; check exact record and dataset terms.",
+    "chise_ids_database": "Research IDS alternatives and broader character coverage; supplementary only.",
+    "cjkvi_ids_dataset": "Research IDS alternatives and cross-checking; supplementary only, with file-specific licensing and CHISE lineage caveats.",
+    "unicode_unihan_database": "Unicode identity, variant/source mappings and radical-stroke metadata; not a component decomposition or 独体/合体 classifier.",
+    "dong_chinese_character_wiki": "Supplementary character-origin and component-role reference with downloadable CC BY-SA 4.0 JSONL data; use entry-specific verification status and cited sources, and do not treat as an official standard or calligraphy-specific decomposition authority."
+  },
+  "output_contract": {
+    "character_form_type": [
+      "independent",
+      "compound"
+    ],
+    "character_form_evidence_status": [
+      "verified",
+      "provisional"
+    ],
+    "required_evidence_fields": [
+      "evidence_kind",
+      "exact_glyph",
+      "language_scope",
+      "source_refs",
+      "rationale"
+    ],
+    "provisional_requirements": [
+      "review_required=true",
+      "state why evidence is incomplete",
+      "do not claim verified compound structure",
+      "do not attach unsupported components"
+    ],
+    "verified_independent_requirements": [
+      "positive exact-scope independent-character evidence",
+      "components and component_tree absent"
+    ],
+    "verified_compound_requirements": [
+      "positive exact-glyph decomposition evidence",
+      "each component identity resolves in the selected script-specific Layer-2 registry",
+      "character-specific decomposition claim is separately evidenced"
+    ]
+  },
+  "important_limitations": [
+    "The sources registered here do not yet provide a complete, authoritative positive 独体字 list for every traditional Chinese jurisdiction and every historical/script form.",
+    "The Taiwan MOE Character Variants Dictionary explicitly says its IDS data are incomplete and continuously updated.",
+    "CNS11643 component search and a source IDS are not automatically equivalent to a calligraphic component decomposition.",
+    "The policy does not infer brush geometry, stroke trajectories, pressure, speed or historical performance.",
+    "Dong Chinese Wiki is a community-edited secondary source. Its CC BY-SA 4.0 dump license does not relicense third-party materials cited or embedded in individual entries; preserve attribution and distinguish etymological explanations from modern calligraphic component segmentation."
+  ],
+  "status": "research_policy_ready_for_composer_integration",
+  "created_date": "2026-12-28"
+}

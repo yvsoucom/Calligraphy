@@ -2,38 +2,67 @@
   "schema_version": "1.1.0",
   "sources": [
     {
-      "id": "moe_tw_stroke_order_2025",
-      "title": "Basic Rules of Stroke Order",
-      "publisher": "Taiwan Ministry of Education",
-      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1",
+      "id": "asian_art_scripts",
+      "title": "Five Basic Scripts",
+      "publisher": "Asian Art Museum Education Department",
+      "url": "https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf",
       "supports": [
-        "17 conventional stroke-order principles",
-        "character component ordering"
+        "distinctions among seal, clerical, standard, running, and cursive scripts"
       ],
-      "limitations": "Standard character-form guidance; not an exact transcription of historical xingshu or caoshu."
+      "limitations": "Broad script comparison."
     },
     {
-      "id": "moe_tw_stroke_order_faq",
-      "title": "Frequently Asked Questions",
-      "publisher": "Taiwan Ministry of Education",
-      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=47&la=1",
+      "id": "chise_ids_database",
+      "title": "CHISE IDS Database",
+      "publisher": "CHISE Project",
+      "url": "https://gitlab.chise.org/CHISE/ids",
       "supports": [
-        "stroke-order variants",
-        "reasons for sequence variation",
-        "acknowledgment of accepted alternatives"
+        "Unicode Han character IDS structural candidates",
+        "Multiple source-specific IDS files and glyph/character distinctions"
       ],
-      "limitations": "Pedagogical standardization; not an exemplar-specific historical sequence."
+      "limitations": "IDS alternatives and entity references may be ambiguous or incomplete; data are not a normative character-form classification and do not prove brush-written component ownership. Respect per-file lineage and licensing.",
+      "source_type": "research_dataset",
+      "license": "Inspect and preserve the license of each upstream file before reuse; do not assume one uniform license for all files.",
+      "review_status": "repository_and_dataset_scope_inspected",
+      "accessed_date": "2026-12-28"
     },
     {
-      "id": "yale_basic_strokes_excerpt",
-      "title": "Learn to Write Chinese — The Basic Strokes (excerpt)",
-      "publisher": "Yale University Press",
-      "url": "https://drupal.yalebooks.yale.edu/sites/default/files/files/Media/9780300057713_Bjorksten_Learn%20to%20Write%20Chinese/978030057713_Excerpt.pdf",
+      "id": "cjkvi_ids_dataset",
+      "title": "cjkvi-ids — IDS data for CJK Unified Ideographs",
+      "publisher": "cjkvi project",
+      "url": "https://github.com/cjkvi/cjkvi-ids",
       "supports": [
-        "traditional eight basic stroke families",
-        "basic stroke pedagogy"
+        "Alternative IDS expressions for CJK unified ideographs",
+        "Supplementary candidate decomposition and cross-source comparison"
       ],
-      "limitations": "Introductory instructional taxonomy."
+      "limitations": "IDS expressions can be ambiguous, regional and source-specific; not an authoritative independent/compound classification or proof of script-specific calligraphic segmentation. Some files are CHISE-derived, so do not count derivative lineages as independent corroboration.",
+      "source_type": "community_research_dataset",
+      "license": "The upstream README states ids.txt follows CHISE terms, ids-ext-cde.txt has separate terms, and other data are GPL-2.0; verify the exact file before redistribution.",
+      "review_status": "repository_readme_and_license_scope_inspected",
+      "accessed_date": "2026-12-28"
+    },
+    {
+      "id": "cns11643_full_character_library",
+      "title": "CNS11643 Full Character Library — character stroke-count and stroke-sequence attributes",
+      "publisher": "Taiwan Ministry of Digital Affairs; Taiwan Open Data Portal",
+      "url": "https://www.cns11643.gov.tw/",
+      "official_dataset": "https://data.gov.tw/dataset/5961",
+      "attribute_format_description": "https://www.cns11643.gov.tw/pageView.jsp?ID=59&la=1",
+      "mirror_repository": "https://github.com/yintzuyuan/CNS11643-OpenData",
+      "mirror_commit": "27a0ea7451215a4b4e5bad0fa1640977630e4b00",
+      "license": "Taiwan Open Government Data License, Version 1.0",
+      "attribution": "Source: Ministry of Digital Affairs, CNS11643 Full Character Library, https://www.cns11643.gov.tw/",
+      "source_type": "official_government_open_data",
+      "supports": [
+        "Traditional Chinese CNS11643 character-to-Unicode mapping",
+        "Character-specific conventional stroke counts",
+        "Character-specific numeric primary-feature sequences using 1=橫, 2=豎, 3=撇, 4=點, 5=折",
+        "Traditional Chinese character identity and variants across CNS planes",
+        "Official component lookup and component-splitting search, including exact/fuzzy component modes"
+      ],
+      "limitations": "Conventional character-form stroke order, not an exemplar-specific historical calligraphic sequence. Does not encode complete subordinate stroke subtypes, brush geometry, pressure, speed or actual brush-tip trajectory. Component-splitting results must be checked against the exact glyph and the relevant character-form scope; database availability is not a license to scrape the website.",
+      "accessed_date": "2026-12-23",
+      "review_status": "source_tables_inspected_and_sequence_lengths_checked"
     },
     {
       "id": "columbia_asia_for_educators",
@@ -45,124 +74,6 @@
         "brush movement explanation"
       ],
       "limitations": "Introductory teaching resource."
-    },
-    {
-      "id": "smithsonian_scripts",
-      "title": "Understanding Chinese Characters — Chinese Scripts",
-      "publisher": "Smithsonian National Museum of Asian Art",
-      "url": "https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/lesson-plans/understanding-chinese-characters/",
-      "supports": [
-        "xingshu stroke condensation and character linking",
-        "caoshu abbreviation and continuous brush movement",
-        "script distinctions"
-      ],
-      "limitations": "Broad script characteristics, not stroke-by-stroke dictionaries."
-    },
-    {
-      "id": "csu_calligraphy_pressbooks",
-      "title": "Introduction to Chinese Scripts and Basic Writing Skills",
-      "publisher": "Cleveland State University Pressbooks",
-      "url": "https://pressbooks.ulib.csuohio.edu/intro-to-chinese-calligraphy/chapter/introduction-to-scripts-skills/",
-      "supports": [
-        "character composition",
-        "general stroke-order rules",
-        "warning that calligraphic stroke order may differ from regular writing"
-      ],
-      "limitations": "Introductory learning resource; consult character-specific and specialist sources."
-    },
-    {
-      "id": "asian_art_scripts",
-      "title": "Five Basic Scripts",
-      "publisher": "Asian Art Museum Education Department",
-      "url": "https://education.asianart.org/wp-content/uploads/sites/6/2019/09/Chinese_Calligraphy_Scripts.pdf",
-      "supports": [
-        "distinctions among seal, clerical, standard, running, and cursive scripts"
-      ],
-      "limitations": "Broad script comparison."
-    },
-    {
-      "id": "moe_gf0023_2020",
-      "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
-      "publisher": "Ministry of Education and National Language Commission, People's Republic of China",
-      "standard": "GF 0023-2020",
-      "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf",
-      "supports": [
-        "stroke orders for 8,105 standardized characters",
-        "definitions of stroke, stroke feature, stroke order and stroke combination",
-        "five primary regular-script stroke features",
-        "character-specific numeric primary-feature sequences and standard stroke counts for located character rows"
-      ],
-      "limitations": "Applies to standardized forms in the Commonly Used Standard Chinese Character Table; not a historical or script-specific brush-execution sequence.",
-      "data_interpretation": "Sequence digits 1-5 represent primary feature codes (横、竖、撇、点、折). They are not full subordinate stroke-form labels."
-    },
-    {
-      "id": "moe_gf0017_2013",
-      "title": "识字教学用通用键盘汉字字形输入系统评测规则",
-      "publisher": "Ministry of Education and National Language Commission, People's Republic of China",
-      "standard": "GF 0017-2013",
-      "url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/03/02/20150302164910787.pdf",
-      "supports": [
-        "formal definitions of stroke, stroke feature and stroke order",
-        "references to GF 3002-1999 and character-component standards"
-      ],
-      "limitations": "Literacy-oriented input-system evaluation standard, not a complete calligraphy dictionary."
-    },
-    {
-      "id": "moe_tw_stroke_order_2025",
-      "title": "Basic Rules of Stroke Order — Learning Program for Stroke of Chinese Characters",
-      "publisher": "Taiwan Ministry of Education",
-      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1",
-      "supports": [
-        "17 basic stroke-order principles",
-        "component and character ordering examples"
-      ],
-      "limitations": "Taiwan regular-script teaching guidance; distinct from Mainland GF 0023-2020."
-    },
-    {
-      "id": "moe_tw_stroke_order_faq",
-      "title": "Frequently Asked Questions — Learning Program for Stroke of Chinese Characters",
-      "publisher": "Taiwan Ministry of Education",
-      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=47&la=1",
-      "supports": [
-        "stroke-order animations for 6,063 characters",
-        "scope of regular-script learning resource",
-        "accepted alternative sequences for some characters",
-        "character-specific and historical/script-dependent exceptions"
-      ],
-      "limitations": "Not a complete historical calligraphy sequence archive."
-    },
-    {
-      "id": "smithsonian_duobao_pagoda_f1976_26",
-      "title": "The Duobao Pagoda Stele in standard script",
-      "publisher": "Smithsonian National Museum of Asian Art, Freer Gallery of Art",
-      "url": "https://asia-archive.si.edu/object/F1976.26/",
-      "source_type": "museum_collection_record",
-      "supports": [
-        "Object identification for Yan Zhenqing's Duobao Pagoda Stele",
-        "Maker attribution as Yan Zhenqing (709–785)",
-        "Inscription dated 752; extant museum object is a 20th-century rubbing in ink on paper",
-        "Accession number F1976.26 and collection provenance"
-      ],
-      "limitations": "The museum object is a 20th-century rubbing of a Tang inscription, not the original stele or an autograph manuscript. Object metadata does not establish the exact brush gestures used in 752.",
-      "accessed_date": "2026-12-23",
-      "review_status": "reviewed"
-    },
-    {
-      "id": "met_chinese_calligraphy_delbanco_2008",
-      "title": "Chinese Calligraphy",
-      "publisher": "The Metropolitan Museum of Art; essay by Dawn Delbanco, Department of Art History and Archaeology, Columbia University",
-      "url": "https://www.metmuseum.org/essays/chinese-calligraphy",
-      "source_type": "museum_art_history_essay",
-      "publication_date": "2008-04-01",
-      "supports": [
-        "Five major script styles and their historical development",
-        "Kaishu articulated brushstrokes integrated into a dynamically balanced whole",
-        "Brush flexibility, tip/side use, speed and pressure as variables in brush effects",
-        "Stroke order, balance, proportion, uninterrupted flow and rhythm"
-      ],
-      "limitations": "A broad art-history overview. It does not provide measured timing or reconstruct the exact performance of a particular historical work.",
-      "accessed_date": "2026-12-23",
-      "review_status": "reviewed"
     },
     {
       "id": "columbia_asia_for_educators_calligraphy_technique",
@@ -180,74 +91,38 @@
       "review_status": "reviewed"
     },
     {
-      "id": "npm_ming_duobao_pagoda_rubbing_33063",
-      "title": "明拓唐顏真卿多寶塔墨拓本 冊 / Ming Dynasty Ink Rubbing of Tang Dynasty Yan Zhenqing's Duobao Pagoda Stele",
-      "publisher": "National Palace Museum, Taipei",
-      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/33063?dep=P",
-      "source_type": "museum_collection_record_and_digitized_text",
+      "id": "csu_calligraphy_pressbooks",
+      "title": "Introduction to Chinese Scripts and Basic Writing Skills",
+      "publisher": "Cleveland State University Pressbooks",
+      "url": "https://pressbooks.ulib.csuohio.edu/intro-to-chinese-calligraphy/chapter/introduction-to-scripts-skills/",
       "supports": [
-        "A separately identified Ming-dynasty rubbing of the Duobao Pagoda inscription",
-        "Full transcribed inscription including its dated colophon",
-        "Page-level usage terms distinguishing 1-megapixel CC0 image from 6-megapixel CC BY 4.0 image and CC BY 4.0 text attribution"
+        "character composition",
+        "general stroke-order rules",
+        "warning that calligraphic stroke order may differ from regular writing"
       ],
-      "limitations": "This is a Ming-dynasty rubbing, distinct from the Smithsonian's 20th-century rubbing. The displayed rights conditions are asset-specific; verify the exact selected image rendition before reuse.",
-      "accessed_date": "2026-12-23",
-      "review_status": "reviewed"
+      "limitations": "Introductory learning resource; consult character-specific and specialist sources."
     },
     {
-      "id": "cns11643_full_character_library",
-      "title": "CNS11643 Full Character Library — character stroke-count and stroke-sequence attributes",
-      "publisher": "Taiwan Ministry of Digital Affairs; Taiwan Open Data Portal",
-      "url": "https://www.cns11643.gov.tw/",
-      "official_dataset": "https://data.gov.tw/dataset/5961",
-      "attribute_format_description": "https://www.cns11643.gov.tw/pageView.jsp?ID=59&la=1",
-      "mirror_repository": "https://github.com/yintzuyuan/CNS11643-OpenData",
-      "mirror_commit": "27a0ea7451215a4b4e5bad0fa1640977630e4b00",
-      "license": "Taiwan Open Government Data License, Version 1.0",
-      "attribution": "Source: Ministry of Digital Affairs, CNS11643 Full Character Library, https://www.cns11643.gov.tw/",
-      "source_type": "official_government_open_data",
+      "id": "dong_chinese_character_wiki",
+      "title": "Chinese Character Wiki — Dong Chinese",
+      "publisher": "Dong Chinese; developed by Peter Olson; community-contributed and reviewed wiki",
+      "url": "https://www.dong-chinese.com/wiki",
+      "about_url": "https://blog.dong-chinese.com/2022/05/04/character-wiki.html",
+      "data_index_url": "https://www.dong-chinese.com/api/dictionary/dumps",
+      "source_type": "community_edited_character_encyclopedia_and_open_data",
+      "license": "CC BY-SA 4.0 for the downloadable JSONL dictionary dumps, as stated on the official Wiki. Attribute the source and comply with ShareAlike for adaptations. Do not assume that every third-party source cited within an entry has the same license; preserve per-entry source attribution and check upstream terms for extracted assets.",
       "supports": [
-        "Traditional Chinese CNS11643 character-to-Unicode mapping",
-        "Character-specific conventional stroke counts",
-        "Character-specific numeric primary-feature sequences using 1=橫, 2=豎, 3=撇, 4=點, 5=折"
+        "Chinese character origins and etymological explanations",
+        "Character component breakdowns and component roles, including meaning, sound, iconic, remnant, simplified, deleted, distinguishing and unknown",
+        "Character definitions, pronunciations and example sentences",
+        "Stroke-order data for characters where available",
+        "Historical character-form evolution and simplified/traditional display",
+        "Source references and per-character verification indicators"
       ],
-      "limitations": "Conventional character-form stroke order, not an exemplar-specific historical calligraphic sequence. Does not encode complete subordinate stroke subtypes, brush geometry, pressure, speed or actual brush-tip trajectory.",
-      "accessed_date": "2026-12-23",
-      "review_status": "source_tables_inspected_and_sequence_lengths_checked"
-    },
-    {
-      "id": "npm_yan_family_temple_stele_p1996_transcription",
-      "title": "顏氏家廟碑（一）冊 (P1996) — inscription transcription",
-      "publisher": "National Palace Museum, Taipei",
-      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/1996?dep=P",
-      "source_type": "museum_collection_record_and_transcription",
-      "license": "CC BY 4.0 text attribution as stated by the National Palace Museum",
-      "attribution": "顏氏家廟碑（一）冊。國立故宮博物院，台北，CC BY 4.0 @ www.npm.gov.tw",
-      "supports": [
-        "Kaishu identification",
-        "Inscription text transcription for the first album volume",
-        "Character sequence for an editorial transcription excerpt"
-      ],
-      "limitations": "This is a distinct museum album witness, not the Met 1977.375.14a–d rubbing. Do not treat its text transcription as pixel-level segmentation or proof of identical glyph forms in the Met photograph.",
-      "accessed_date": "2026-12-23",
-      "review_status": "institutional_record_inspected"
-    },
-    {
-      "id": "met_yan_family_temple_stele_64029",
-      "title": "Yan Family Temple Stele, object 64029",
-      "publisher": "The Metropolitan Museum of Art",
-      "url": "https://www.metmuseum.org/art/collection/search/64029?showOnly=openAccess",
-      "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/64029",
-      "object_number": "1977.375.14a–d",
-      "license": "Public Domain / The Met Open Access",
-      "supports": [
-        "Visual reference witness identification",
-        "20th-century rubbing of a stele dated 780",
-        "Object attribution, accession and museum provenance"
-      ],
-      "limitations": "The image is a 20th-century rubbing, not the original stele or an autograph sheet. Historical transmission/authenticity is debated. The object page is not the transcription source used for this excerpt.",
-      "accessed_date": "2026-12-23",
-      "review_status": "institutional_object_page_inspected"
+      "coverage": "The Wiki states manually verified origin information for selected high-frequency and curriculum lists and components in those lists; its broader downloadable dictionary contains many more records. Verification status is entry-specific, not universal.",
+      "limitations": "A useful secondary research and discovery source, not an official government standard. Community editing and a verified page indicator do not by themselves establish that a decomposition is correct for a particular calligraphic script, historical exemplar or regional glyph. Distinguish historical etymology from modern graphic decomposition and from Layer-2 calligraphic component segmentation. Do not infer brush-stroke ownership, stroke order for a particular exemplar, or Layer-3 geometry solely from an entry. Check exact simplified/traditional glyph identity, entry verification status, cited primary sources and lineage.",
+      "review_status": "official_wiki_scope_and_download_license_inspected; not yet integrated as an accepted evidence corpus",
+      "accessed_date": "2026-12-28"
     },
     {
       "id": "hanzi_writer_data_make_me_a_hanzi_arphic",
@@ -269,8 +144,327 @@
       "access_terms": "Use the upstream dataset and its declared APL terms; do not copy HanziStroke site content or automate extraction from HanziStroke.",
       "accessed_date": "2026-12-23",
       "review_status": "source_records_retrieved_and_sequence_counts_checked"
+    },
+    {
+      "id": "met_chinese_calligraphy_delbanco_2008",
+      "title": "Chinese Calligraphy",
+      "publisher": "The Metropolitan Museum of Art; essay by Dawn Delbanco, Department of Art History and Archaeology, Columbia University",
+      "url": "https://www.metmuseum.org/essays/chinese-calligraphy",
+      "source_type": "museum_art_history_essay",
+      "publication_date": "2008-04-01",
+      "supports": [
+        "Five major script styles and their historical development",
+        "Kaishu articulated brushstrokes integrated into a dynamically balanced whole",
+        "Brush flexibility, tip/side use, speed and pressure as variables in brush effects",
+        "Stroke order, balance, proportion, uninterrupted flow and rhythm"
+      ],
+      "limitations": "A broad art-history overview. It does not provide measured timing or reconstruct the exact performance of a particular historical work.",
+      "accessed_date": "2026-12-23",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "met_yan_family_temple_stele_64029",
+      "title": "Yan Family Temple Stele, object 64029",
+      "publisher": "The Metropolitan Museum of Art",
+      "url": "https://www.metmuseum.org/art/collection/search/64029?showOnly=openAccess",
+      "api_url": "https://collectionapi.metmuseum.org/public/collection/v1/objects/64029",
+      "object_number": "1977.375.14a–d",
+      "license": "Public Domain / The Met Open Access",
+      "supports": [
+        "Visual reference witness identification",
+        "20th-century rubbing of a stele dated 780",
+        "Object attribution, accession and museum provenance"
+      ],
+      "limitations": "The image is a 20th-century rubbing, not the original stele or an autograph sheet. Historical transmission/authenticity is debated. The object page is not the transcription source used for this excerpt.",
+      "accessed_date": "2026-12-23",
+      "review_status": "institutional_object_page_inspected"
+    },
+    {
+      "id": "moe_gf0011_2009_radical_table",
+      "title": "汉字部首表 / Table of Indexing Chinese Character Components",
+      "publisher": "Ministry of Education of the PRC; National Language Commission",
+      "standard": "GF 0011—2009",
+      "url": "https://www.moe.gov.cn/jyb_xwfb/xw_fbh/moe_2069/moe_2590/moe_2653/moe_2655/tnull_44653.html",
+      "source_type": "official_government_language_standard",
+      "license": "No redistribution license asserted; retain source metadata and verify document-specific terms before redistribution.",
+      "supports": [
+        "GF 0011—2009 radical catalogue and usage rules",
+        "Principal and associated radical forms and ordering, within the 2009 standard's scope"
+      ],
+      "limitations": "Historical 2009 edition. The Ministry later published a revised Hanzi Radical Table in 2022; do not use this 2009 edition as the current radical standard. GF 0012—2009 references the 2009 edition, so preserve that historical dependency.",
+      "accessed_date": "2026-12-28",
+      "review_status": "standard_identity_corroborated_pdf_file_identity_pending",
+      "official_pdf_reference": "https://yuyan.sou.edu.cn/_upload/article/files/e3/41/c934ec8142b9a9881daf5cb41276/b92d0748-c7ac-4849-a009-a663b8b689c6.pdf",
+      "repository_artifact": {
+        "repository": "yvsoucom/Calligraphy",
+        "branch": "research/three-layer-agi",
+        "commit": "7490d420bfe1cef75ca07b3a84efdb39f566ad11",
+        "file_integrity": "GitHub tree blob SHA-1 and byte size recorded; PDF SHA-256 not independently recomputed in this audit",
+        "path": "layer1_intelligence/knowledge/sources/documents/gf0011_2009/gf0011-2009.pdf",
+        "git_blob_sha1": "4745e24f580fee13b4703c16c7d605553a788ea8",
+        "size_bytes": 1188569
+      }
+    },
+    {
+      "id": "moe_gf0012_2009_character_radical_assignments",
+      "title": "GB13000.1字符集汉字部首归部规范 / Specification for Identifying Indexing Components of GB 13000.1 Chinese Characters Set",
+      "publisher": "Ministry of Education of the PRC; National Language Commission",
+      "standard": "GF 0012—2009",
+      "url": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/200901/t20090102_186104.html",
+      "official_pdf_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/GB_13000.1_%E5%AD%97%E7%AC%A6%E9%9B%86%E6%B1%89%E5%AD%97%E9%83%A8%E9%A6%96%E5%BD%92%E9%83%A8%E8%A7%84%E8%8C%83.pdf",
+      "source_type": "official_government_language_standard",
+      "license": "No redistribution license asserted for the repository copy; Wikimedia Commons asserts public-domain status for its separately hosted extracted standard. Verify the exact file copy and rights before redistribution.",
+      "supports": [
+        "Character-to-indexing-radical assignments for the GB13000.1 character set (20,902 characters)",
+        "Rules for selecting an indexing radical; not full component decomposition"
+      ],
+      "limitations": "This is an indexing assignment standard, not a character-component decomposition. It normatively depends on GF 0011—2009. The committed PDF's byte size differs from the separately indexed Wikimedia copy (22,284,732 vs 22,152,182 bytes), so file identity/page completeness and SHA-256 remain unverified.",
+      "accessed_date": "2026-12-28",
+      "review_status": "official_document_identity_corroborated_committed_pdf_identity_pending",
+      "repository_artifact": {
+        "repository": "yvsoucom/Calligraphy",
+        "branch": "research/three-layer-agi",
+        "commit": "7490d420bfe1cef75ca07b3a84efdb39f566ad11",
+        "file_integrity": "GitHub tree blob SHA-1 and byte size recorded; PDF SHA-256 not independently recomputed in this audit",
+        "path": "layer1_intelligence/knowledge/sources/documents/gf0012_2009/gf0012-2009.pdf",
+        "git_blob_sha1": "64c9c0582b60c959d9dd9fa591ff466e5348fd1a",
+        "size_bytes": 22284732
+      }
+    },
+    {
+      "id": "moe_gf0013_2009_independent_characters",
+      "title": "现代常用独体字规范 / Specification of the Undecomposable Characters Commonly Used in Modern Chinese",
+      "publisher": "Ministry of Education of the PRC; National Language Commission",
+      "standard": "GF 0013—2009",
+      "url": "https://www.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126347338503091.pdf",
+      "announcement_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/tnull_45766.html",
+      "supports": [
+        "Positive exact-glyph membership in the official list of 256 modern commonly used independent characters",
+        "Definition and determination principles for 独体字"
+      ],
+      "limitations": "A bounded modern common-character list, not an exhaustive classification of all simplified, traditional, historical, regional or calligraphic glyphs. Positive membership is evidence of independent status within scope; non-membership is not proof of 合体字.",
+      "source_type": "official_government_language_standard",
+      "license": "No redistribution license asserted; retain source metadata and cite the official document. Verify terms before copying the full standard.",
+      "review_status": "official_document_and_scope_inspected",
+      "accessed_date": "2026-12-28",
+      "repository_artifact": {
+        "repository": "yvsoucom/Calligraphy",
+        "branch": "research/three-layer-agi",
+        "commit": "7490d420bfe1cef75ca07b3a84efdb39f566ad11",
+        "file_integrity": "GitHub tree blob SHA-1 and byte size recorded; PDF SHA-256 not independently recomputed in this audit",
+        "path": "layer1_intelligence/knowledge/sources/documents/gf0013_2009/gf0013-2009.pdf",
+        "git_blob_sha1": "f4de5fe894c045e9acf43ee779926e4ac4152e72",
+        "size_bytes": 562999
+      },
+      "file_identity_status": "PDF SHA-256 and page-by-page identity check pending"
+    },
+    {
+      "id": "moe_gf0017_2013",
+      "title": "识字教学用通用键盘汉字字形输入系统评测规则",
+      "publisher": "Ministry of Education and National Language Commission, People's Republic of China",
+      "standard": "GF 0017-2013",
+      "url": "https://www.moe.gov.cn/ewebeditor/uploadfile/2015/03/02/20150302164910787.pdf",
+      "supports": [
+        "formal definitions of stroke, stroke feature and stroke order",
+        "references to GF 3002-1999 and character-component standards"
+      ],
+      "limitations": "Literacy-oriented input-system evaluation standard, not a complete calligraphy dictionary."
+    },
+    {
+      "id": "moe_gf0023_2020",
+      "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+      "publisher": "Ministry of Education and National Language Commission, People's Republic of China",
+      "standard": "GF 0023-2020",
+      "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf",
+      "supports": [
+        "stroke orders for 8,105 standardized characters",
+        "definitions of stroke, stroke feature, stroke order and stroke combination",
+        "five primary regular-script stroke features",
+        "character-specific numeric primary-feature sequences and standard stroke counts for located character rows"
+      ],
+      "limitations": "Applies to standardized forms in the Commonly Used Standard Chinese Character Table; not a historical or script-specific brush-execution sequence.",
+      "data_interpretation": "Sequence digits 1-5 represent primary feature codes (横、竖、撇、点、折). They are not full subordinate stroke-form labels."
+    },
+    {
+      "id": "moe_modern_common_component_standard_2009",
+      "title": "现代常用字部件及部件名称规范",
+      "publisher": "Ministry of Education of the PRC; National Language Commission",
+      "url": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/t20100115_75696.html",
+      "announcement_url": "https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/moe_1485/tnull_45766.html",
+      "supports": [
+        "Modern common-character component segmentation principles",
+        "Official component and component-name standards",
+        "Published 514 components grouped into 441 groups; common primary-form components and decomposition examples"
+      ],
+      "limitations": "Mainland modern common-character scope. Component vocabulary and published examples do not by themselves establish the decomposition of every target glyph or a historical calligraphic form.",
+      "source_type": "official_government_language_standard",
+      "license": "No redistribution license asserted; preserve source URL and inspect the attached standard's terms before copying.",
+      "review_status": "official_announcement_inspected",
+      "accessed_date": "2026-12-28",
+      "repository_artifact": {
+        "repository": "yvsoucom/Calligraphy",
+        "branch": "research/three-layer-agi",
+        "commit": "7490d420bfe1cef75ca07b3a84efdb39f566ad11",
+        "file_integrity": "GitHub tree blob SHA-1 and byte size recorded; PDF SHA-256 not independently recomputed in this audit",
+        "path": "layer1_intelligence/knowledge/sources/documents/gf0014_2009/现代常用字部件及部件名称规范.pdf",
+        "git_blob_sha1": "bb3923a5cab4c344217418b0ee4bebb548271bc6",
+        "size_bytes": 4751233
+      },
+      "file_identity_status": "SHA-256 previously verified from the user-uploaded PDF: bb554d91ac39dc10470e3186555ca1140c150b678190f63624ecf6f2298dffc6; committed file byte size matches that verified upload"
+    },
+    {
+      "id": "moe_tw_dictionary_character_variants_ids",
+      "title": "教育部《異體字字典》— Character Structure / IDS Search",
+      "publisher": "Taiwan Ministry of Education, National Academy for Educational Research",
+      "url": "https://dict.variants.moe.edu.tw/search.jsp?ID=1&la=1",
+      "system_description_url": "https://dict.variants.moe.edu.tw/page.jsp?ID=2&la=1",
+      "search_instructions_url": "https://dict.variants.moe.edu.tw/page.jsp?ID=344",
+      "supports": [
+        "Traditional-form and variant-character lookup",
+        "Character-structure/IDS search and component order for records available in the dictionary",
+        "Large historical character and variant repertoire; standard forms and variant relationships"
+      ],
+      "limitations": "IDS coverage is explicitly incomplete and continuously updated. The dictionary is a research lookup source, not a comprehensive machine-downloadable open dataset; some source materials are not public. Do not scrape or redistribute without permission. Not an explicit exhaustive traditional 独体字 list.",
+      "source_type": "official_government_dictionary",
+      "license": "Some data are available only by non-commercial academic/educational application; no general redistribution or automated scraping permission assumed.",
+      "review_status": "official_scope_and_search_documentation_inspected",
+      "accessed_date": "2026-12-28"
+    },
+    {
+      "id": "moe_tw_stroke_order_2025",
+      "title": "Basic Rules of Stroke Order",
+      "publisher": "Taiwan Ministry of Education",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1",
+      "supports": [
+        "17 conventional stroke-order principles",
+        "character component ordering"
+      ],
+      "limitations": "Standard character-form guidance; not an exact transcription of historical xingshu or caoshu."
+    },
+    {
+      "id": "moe_tw_stroke_order_2025",
+      "title": "Basic Rules of Stroke Order — Learning Program for Stroke of Chinese Characters",
+      "publisher": "Taiwan Ministry of Education",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=46&la=1",
+      "supports": [
+        "17 basic stroke-order principles",
+        "component and character ordering examples"
+      ],
+      "limitations": "Taiwan regular-script teaching guidance; distinct from Mainland GF 0023-2020."
+    },
+    {
+      "id": "moe_tw_stroke_order_faq",
+      "title": "Frequently Asked Questions",
+      "publisher": "Taiwan Ministry of Education",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=47&la=1",
+      "supports": [
+        "stroke-order variants",
+        "reasons for sequence variation",
+        "acknowledgment of accepted alternatives"
+      ],
+      "limitations": "Pedagogical standardization; not an exemplar-specific historical sequence."
+    },
+    {
+      "id": "moe_tw_stroke_order_faq",
+      "title": "Frequently Asked Questions — Learning Program for Stroke of Chinese Characters",
+      "publisher": "Taiwan Ministry of Education",
+      "url": "https://stroke-order.learningweb.moe.edu.tw/page.jsp?ID=47&la=1",
+      "supports": [
+        "stroke-order animations for 6,063 characters",
+        "scope of regular-script learning resource",
+        "accepted alternative sequences for some characters",
+        "character-specific and historical/script-dependent exceptions"
+      ],
+      "limitations": "Not a complete historical calligraphy sequence archive."
+    },
+    {
+      "id": "npm_ming_duobao_pagoda_rubbing_33063",
+      "title": "明拓唐顏真卿多寶塔墨拓本 冊 / Ming Dynasty Ink Rubbing of Tang Dynasty Yan Zhenqing's Duobao Pagoda Stele",
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/33063?dep=P",
+      "source_type": "museum_collection_record_and_digitized_text",
+      "supports": [
+        "A separately identified Ming-dynasty rubbing of the Duobao Pagoda inscription",
+        "Full transcribed inscription including its dated colophon",
+        "Page-level usage terms distinguishing 1-megapixel CC0 image from 6-megapixel CC BY 4.0 image and CC BY 4.0 text attribution"
+      ],
+      "limitations": "This is a Ming-dynasty rubbing, distinct from the Smithsonian's 20th-century rubbing. The displayed rights conditions are asset-specific; verify the exact selected image rendition before reuse.",
+      "accessed_date": "2026-12-23",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "npm_yan_family_temple_stele_p1996_transcription",
+      "title": "顏氏家廟碑（一）冊 (P1996) — inscription transcription",
+      "publisher": "National Palace Museum, Taipei",
+      "url": "https://digitalarchive.npm.gov.tw/Collection/Detail/1996?dep=P",
+      "source_type": "museum_collection_record_and_transcription",
+      "license": "CC BY 4.0 text attribution as stated by the National Palace Museum",
+      "attribution": "顏氏家廟碑（一）冊。國立故宮博物院，台北，CC BY 4.0 @ www.npm.gov.tw",
+      "supports": [
+        "Kaishu identification",
+        "Inscription text transcription for the first album volume",
+        "Character sequence for an editorial transcription excerpt"
+      ],
+      "limitations": "This is a distinct museum album witness, not the Met 1977.375.14a–d rubbing. Do not treat its text transcription as pixel-level segmentation or proof of identical glyph forms in the Met photograph.",
+      "accessed_date": "2026-12-23",
+      "review_status": "institutional_record_inspected"
+    },
+    {
+      "id": "smithsonian_duobao_pagoda_f1976_26",
+      "title": "The Duobao Pagoda Stele in standard script",
+      "publisher": "Smithsonian National Museum of Asian Art, Freer Gallery of Art",
+      "url": "https://asia-archive.si.edu/object/F1976.26/",
+      "source_type": "museum_collection_record",
+      "supports": [
+        "Object identification for Yan Zhenqing's Duobao Pagoda Stele",
+        "Maker attribution as Yan Zhenqing (709–785)",
+        "Inscription dated 752; extant museum object is a 20th-century rubbing in ink on paper",
+        "Accession number F1976.26 and collection provenance"
+      ],
+      "limitations": "The museum object is a 20th-century rubbing of a Tang inscription, not the original stele or an autograph manuscript. Object metadata does not establish the exact brush gestures used in 752.",
+      "accessed_date": "2026-12-23",
+      "review_status": "reviewed"
+    },
+    {
+      "id": "smithsonian_scripts",
+      "title": "Understanding Chinese Characters — Chinese Scripts",
+      "publisher": "Smithsonian National Museum of Asian Art",
+      "url": "https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/lesson-plans/understanding-chinese-characters/",
+      "supports": [
+        "xingshu stroke condensation and character linking",
+        "caoshu abbreviation and continuous brush movement",
+        "script distinctions"
+      ],
+      "limitations": "Broad script characteristics, not stroke-by-stroke dictionaries."
+    },
+    {
+      "id": "unicode_unihan_database",
+      "title": "Unicode Unihan Database / UAX #38",
+      "publisher": "Unicode Consortium",
+      "url": "https://www.unicode.org/charts/unihan.html",
+      "specification_url": "https://www.unicode.org/reports/tr38/",
+      "supports": [
+        "Stable Unicode Han code-point identity and selected regional/source mappings",
+        "Character variants, radical-stroke and dictionary-reference properties documented by Unihan"
+      ],
+      "limitations": "Unihan is not a complete character-component IDS decomposition corpus and does not classify characters as 独体字 or 合体字. Use for identity/variant normalization and metadata, not structural truth.",
+      "source_type": "official_unicode_character_database",
+      "license": "Follow the Unicode data files and terms accompanying the downloaded release.",
+      "review_status": "official_database_documentation_inspected",
+      "accessed_date": "2026-12-28"
+    },
+    {
+      "id": "yale_basic_strokes_excerpt",
+      "title": "Learn to Write Chinese — The Basic Strokes (excerpt)",
+      "publisher": "Yale University Press",
+      "url": "https://drupal.yalebooks.yale.edu/sites/default/files/files/Media/9780300057713_Bjorksten_Learn%20to%20Write%20Chinese/978030057713_Excerpt.pdf",
+      "supports": [
+        "traditional eight basic stroke families",
+        "basic stroke pedagogy"
+      ],
+      "limitations": "Introductory instructional taxonomy."
     }
   ],
-  "accessed_date": "2026-12-23",
+  "accessed_date": "2026-12-28",
   "license_notice": "Copyright (c) 2025-2026 Lican Huang. Licensed under the MIT License."
 }

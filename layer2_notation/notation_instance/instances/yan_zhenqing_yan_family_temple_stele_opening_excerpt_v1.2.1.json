@@ -426,6 +426,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "唐",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -741,6 +752,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "故",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -1120,6 +1142,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "通",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -1787,6 +1820,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "議",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -1910,6 +1954,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "大",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -2065,6 +2120,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "夫",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -2284,6 +2350,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "行",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -2855,6 +2932,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "薛",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -3010,6 +3098,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "王",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -3165,6 +3264,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "友",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -3480,6 +3590,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "柱",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -3859,6 +3980,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "國",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -4494,6 +4626,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "贈",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -4841,6 +4984,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "秘",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -5188,6 +5342,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "書",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -5343,6 +5508,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "少",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -5818,6 +5994,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "監",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -6197,6 +6384,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "國",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -6320,6 +6518,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "子",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -6699,6 +6908,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "祭",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -7046,6 +7266,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "酒",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               }
             ]
@@ -7218,6 +7449,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "太",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -7341,6 +7583,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "子",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -7496,6 +7749,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "少",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -7811,6 +8075,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "保",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -8414,6 +8689,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "顏",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -8665,6 +8951,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "君",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -9172,6 +9469,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "廟",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -9615,6 +9923,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "碑",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -10090,6 +10409,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "銘",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -10309,6 +10639,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "并",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               },
               {
@@ -10560,6 +10901,17 @@
                       ]
                     }
                   ]
+                },
+                "character_form_type": "independent",
+                "character_form_evidence": {
+                  "evidence_status": "provisional",
+                  "review_required": true,
+                  "evidence_kind": "insufficient_exact_glyph_structural_evidence",
+                  "exact_glyph": "序",
+                  "language_scope": "zh-Hant",
+                  "source_refs": [],
+                  "provenance_refs": [],
+                  "rationale": "Binary fallback required by project policy. Positive GF 0013—2009 membership was not established for this exact language form, and no reviewed exact-glyph compound structure was available. Absence from the standard is not evidence of compound structure; this provisional independent assignment requires review."
                 }
               }
             ]

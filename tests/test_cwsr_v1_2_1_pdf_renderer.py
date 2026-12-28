@@ -52,6 +52,15 @@ def minimal_score():
                     "characters": [
                         {
                             "character_id": f"char-{i}", "character_index": i, "glyph": glyph,
+                            "character_form_type": "independent",
+                            "character_form_evidence": {
+                                "evidence_status": "provisional",
+                                "review_required": True,
+                                "evidence_kind": "synthetic renderer fixture",
+                                "exact_glyph": glyph,
+                                "source_refs": [],
+                                "rationale": "Synthetic test glyph; no reviewed structural evidence is asserted.",
+                            },
                             "information": {"epistemic_status": "authored"},
                             "structure": [],
                             "stroke_plan": {
@@ -129,6 +138,18 @@ class CWSRV12PDFRendererTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "only CWSR schema_version 1.2.1"):
                 render_score({"schema_version": "1.0.0"}, Path(directory) / "bad.pdf")
 
+
+
+
+class CharacterScaleSchemaTests(unittest.TestCase):
+    def test_character_scale_is_part_of_typed_score_data(self):
+        score = minimal_score()
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        character["size"] = {"mode":"relative","relative_scale":1.3,"origin":"explicit"}
+        from jsonschema import Draft202012Validator
+        schema_path = Path(__file__).resolve().parents[1] / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
+        schema = json.loads(schema_path.read_text(encoding="utf-8"))
+        self.assertTrue(Draft202012Validator(schema).is_valid(score))
 
 if __name__ == "__main__":
     unittest.main()

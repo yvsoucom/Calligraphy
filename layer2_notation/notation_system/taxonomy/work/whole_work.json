@@ -113,6 +113,29 @@
         "review_required": true
       },
       "relations": []
+    },
+    {
+      "id": "cwsr.work.whole_work.feature.writing_mode",
+      "domain": "WORK",
+      "family": "whole_work_structure",
+      "name": {
+        "zh": "书写模式",
+        "en": "Writing mode"
+      },
+      "definition": {
+        "zh": "Overall vertical or horizontal organization of the authored work.",
+        "en": "Writing mode"
+      },
+      "scope": [
+        "whole_work"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "CWSR v1.2.1 layout and component schema extension",
+        "review_required": true,
+        "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
+      },
+      "relations": []
     }
   ]
 }

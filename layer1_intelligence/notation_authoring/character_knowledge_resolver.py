@@ -1,10 +1,10 @@
 """Exact-glyph knowledge retrieval and conservative CWSR character enrichment.
 
 The resolver prefers exact structured Layer-1 primary-feature sequences. For
-Kaishu glyphs without such a sequence, it can use the licensed Hanzi Writer Data
-fallback for source-ordered vector stroke geometry, while explicitly leaving
-Chinese stroke-name/subtype classification and brush execution unresolved.
-It never invents source claims or component decomposition.
+Kaishu glyphs without such a sequence, it may preserve source-reported stroke
+segmentation and order as Layer-2 structural evidence only. Source coordinates,
+paths and sampled geometry remain in the Layer-1 evidence corpus and are never
+copied into an active Layer-2 score. It never invents stroke types or execution.
 """
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
@@ -90,6 +90,10 @@ def _load_exact_glyph_records(
         if not root.exists():
             continue
         for path in sorted(root.rglob("*.json")):
+            # Exact component/stroke mapping records are consumed by the dedicated
+            # reviewed-evidence composer path, not as resolver sequence records.
+            if path.name == "kaishu_component_stroke_evidence_v1.json":
+                continue
             data = _read_json(path)
             if data is None or path.name.endswith(".schema.json"):
                 continue
@@ -131,8 +135,12 @@ def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, An
 
     script_registry = {}
     if script_profile == "kaishu":
-        registry_path = repo_root / "layer2_notation" / "notation_system" / "taxonomy" / "kaishu_stroke_type_registry_v1.1.json"
+        registry_path = (
+            repo_root / "layer2_notation" / "notation_system" / "taxonomy"
+            / "work" / "stroke_types" / "kaishu.json"
+        )
         registry = _read_json(registry_path) or {}
+        concepts = registry.get("concepts", [])
         from layer2_notation.notation_system.validation.kaishu_taxonomy import (
             validate_stroke_registry,
         )
@@ -140,10 +148,13 @@ def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, An
             "path": str(registry_path.relative_to(repo_root)),
             "script": registry.get("script"),
             "status": registry.get("status"),
-            "stroke_type_count": len(registry.get("stroke_types", [])),
+            "stroke_type_count": len(concepts),
             "feature_names_present": sorted({
-                item.get("name_zh") for item in registry.get("stroke_types", [])
-                if isinstance(item, dict) and item.get("name_zh")
+                item.get("name", {}).get("zh")
+                for item in concepts
+                if isinstance(item, dict)
+                and isinstance(item.get("name"), dict)
+                and item.get("name", {}).get("zh")
             }),
             "validation_errors": validate_stroke_registry(registry),
         }
@@ -160,23 +171,35 @@ def _load_taxonomy_context(script_profile: str, repo_root: Path) -> dict[str, An
 
 
 def _load_component_registry(script_profile: str, repo_root: Path) -> dict[str, Any]:
-    if script_profile != "kaishu":
+    """Load a script-specific candidate vocabulary, never a glyph decomposition."""
+    registry_files = {
+        "kaishu": "kaishu_component_registry_v1.1.json",
+        "xingshu": "xingshu_component_registry_v1.0.json",
+        "lishu": "lishu_component_registry_v1.0.json",
+        "caoshu": "caoshu_component_registry_v1.0.json",
+        "zhuanshu": "zhuanshu_component_registry_v1.0.json",
+    }
+    filename = registry_files.get(script_profile)
+    if not filename:
         return {"status": "not_available_for_script", "components": []}
-    path = repo_root / "layer2_notation" / "notation_system" / "taxonomy" / "kaishu_component_registry_v1.1.json"
+    path = repo_root / "layer2_notation" / "notation_system" / "taxonomy" / filename
     data = _read_json(path) or {}
-    from layer2_notation.notation_system.validation.kaishu_taxonomy import (
-        validate_component_registry,
-    )
+    components = data.get("components", [])
+    validation_errors = None
+    if script_profile == "kaishu":
+        from layer2_notation.notation_system.validation.kaishu_taxonomy import validate_component_registry
+        validation_errors = validate_component_registry(data)
     return {
         "status": data.get("status", "unavailable"),
-        "validation_errors": validate_component_registry(data),
-        "component_count": len(data.get("components", [])),
+        "validation_errors": validation_errors,
+        "component_count": len(components),
         "component_names": sorted({
             str(item.get("name") or item.get("label") or item.get("glyph"))
-            for item in data.get("components", [])
+            for item in components
             if isinstance(item, dict) and (item.get("name") or item.get("label") or item.get("glyph"))
         }),
         "contains_character_specific_decomposition": False,
+        "decomposition_policy": "candidate_registry_only_exact_glyph_evidence_required",
         "path": str(path.relative_to(repo_root)),
     }
 
@@ -281,8 +304,8 @@ def _validate_sequence(record: dict[str, Any], taxonomy: dict[str, Any]) -> list
     return errors
 
 
-def _load_hanzi_writer_geometry_record(glyph: str, knowledge_root: Path) -> tuple[Path, dict[str, Any]] | None:
-    """Load one exact-glyph ordered vector record from the licensed upstream fallback."""
+def _load_hanzi_writer_segmentation_record(glyph: str, knowledge_root: Path) -> tuple[Path, dict[str, Any]] | None:
+    """Load exact-glyph source evidence; callers may use count/order, never its geometry."""
     path = knowledge_root / "sources" / "calligraphy" / "foundations" / "hanzi_writer_stroke_geometry_fallback.json"
     data = _read_json(path)
     if not isinstance(data, dict):
@@ -301,7 +324,7 @@ def _load_hanzi_writer_geometry_record(glyph: str, knowledge_root: Path) -> tupl
     return None
 
 
-def _apply_hanzi_writer_geometry(
+def _apply_source_stroke_segmentation(
     score: dict[str, Any],
     glyph: str,
     character_id: str,
@@ -309,13 +332,14 @@ def _apply_hanzi_writer_geometry(
     *,
     source_id: str,
     provenance_id: str,
+    source_meta: dict[str, Any],
 ) -> None:
-    """Attach source-ordered glyph geometry without inventing stroke-name labels."""
-    strokes = []
-    for index, (path_data, median) in enumerate(
-        zip(record["stroke_paths"], record["medians"]), start=1
-    ):
-        strokes.append({
+    """Attach source-supported stroke identity/order without copying geometry."""
+    count = record.get("stroke_count")
+    if not isinstance(count, int) or count < 1:
+        raise ValueError(f"Invalid source stroke count for {glyph!r}")
+    source_strokes = [
+        {
             "stroke_id": f"{character_id}-stroke-{index}",
             "stroke_index": index,
             "stroke_type_concept_id": "cwsr.work.stroke.path_geometry",
@@ -324,64 +348,65 @@ def _apply_hanzi_writer_geometry(
             "information": {
                 "epistemic_status": "sourced",
                 "notes": (
-                    "The ordered stroke path and median are copied from the source data. "
-                    "This record does not supply a Chinese stroke-name/subtype label or "
-                    "a calligrapher-specific brush trajectory."
+                    "Source establishes this visible stroke unit and its order only. "
+                    "The path geometry is intentionally not copied into Layer 2; this "
+                    "record does not classify the Chinese stroke name/subtype or brush execution."
                 ),
                 "attributes": {
-                    "geometry_format": "Hanzi Writer SVG path data",
-                    "geometry_path": path_data,
-                    "median_points": median,
                     "source_stroke_index": index,
-                    "coordinate_space": "Hanzi Writer glyph canvas",
-                    "stroke_name_classification": "not_supplied_by_source",
+                    "classification_status": "not_supplied_by_source",
                 },
                 "source_refs": [source_id],
                 "provenance_refs": [provenance_id],
             },
             "source_refs": [source_id],
-        })
+        }
+        for index in range(1, count + 1)
+    ]
     for page in score.get("work", {}).get("pages", []):
         for line in page.get("lines", []):
             for character in line.get("characters", []):
                 if character.get("character_id") != character_id:
                     continue
                 if character.get("glyph") != glyph:
-                    raise ValueError("Character ID/glyph mismatch while applying source geometry")
+                    raise ValueError("Character ID/glyph mismatch while applying source segmentation")
                 if character.get("stroke_plan"):
                     return
+                information = character.setdefault("information", {})
+                information["epistemic_status"] = "sourced"
+                addition = (
+                    "The source supports stroke-unit segmentation and source order only. "
+                    "Its vector paths, coordinates and medians remain in the Layer-1 evidence "
+                    "corpus and are not part of this Layer-2 score. Chinese stroke-name/subtype "
+                    "classification and calligrapher-specific brush execution remain unresolved."
+                )
+                information["notes"] = (information.get("notes", "") + " " + addition).strip()
+                attributes = information.setdefault("attributes", {})
+                attributes["source_stroke_segmentation"] = {
+                    "status": "source_supported_segmentation_only",
+                    "stroke_count": count,
+                    "sequence_basis": "ordered_source_stroke_array",
+                    "source_id": source_id,
+                    "source_locator": record.get("upstream_path"),
+                    "source_record_url": record.get("upstream_record_url"),
+                    "source_blob_sha": record.get("upstream_blob_sha"),
+                    "character_form": record.get("character_form"),
+                    "source_title": source_meta.get("title"),
+                    "source_license": source_meta.get("license"),
+                }
                 character["stroke_plan"] = {
                     "plan_status": "complete",
                     "authoring": {"origin": "source_derived"},
                     "source_refs": [source_id],
-                    "strokes": strokes,
+                    "strokes": source_strokes,
                 }
-                information = character.setdefault("information", {})
-                information["epistemic_status"] = "sourced"
-                notes = information.get("notes", "")
-                addition = (
-                    "Stroke count, segmentation, order, vector paths and medians are source-derived "
-                    "from Hanzi Writer Data (Make Me a Hanzi / Arphic font lineage). The source is "
-                    "font-derived standard glyph geometry, not a historical calligrapher's exemplar. "
-                    "Chinese pedagogical stroke-name/subtype labels and brush execution are not "
-                    "provided; do not infer them from this geometry record."
-                )
-                information["notes"] = (notes + " " + addition).strip()
                 information.setdefault("source_refs", [])
                 if source_id not in information["source_refs"]:
                     information["source_refs"].append(source_id)
                 information.setdefault("provenance_refs", [])
                 if provenance_id not in information["provenance_refs"]:
                     information["provenance_refs"].append(provenance_id)
-                attributes = information.setdefault("attributes", {})
-                attributes["stroke_sequence_basis"] = "source_ordered_vector_geometry"
-                attributes["stroke_name_classification"] = "not_supplied_by_source"
-                attributes["source_dataset"] = "hanzi-writer-data 2.0.1"
-                attributes["source_glyph_record"] = record.get("upstream_record_url")
-                attributes["source_blob_sha"] = record.get("upstream_blob_sha")
-                attributes["source_stroke_count"] = record.get("stroke_count")
                 return
-
 
 def resolve_character_knowledge(
     score: dict[str, Any],
@@ -552,7 +577,7 @@ def resolve_character_knowledge(
                 glyph_row["gaps"].append("Full script-specific stroke subtype mapping remains unresolved.")
         elif not sequence_matches:
             geometry_match = (
-                _load_hanzi_writer_geometry_record(glyph, knowledge_root)
+                _load_hanzi_writer_segmentation_record(glyph, knowledge_root)
                 if request.script_profile == "kaishu" else None
             )
             if geometry_match:
@@ -570,9 +595,10 @@ def resolve_character_knowledge(
                         "epistemic_status": "sourced",
                         "source": source_meta.get("title") or source_id,
                         "description": (
-                            "Ordered vector stroke paths and median centerlines from Hanzi Writer "
-                            "Data 2.0.1, derived from Make Me a Hanzi and Arphic font data. "
-                            "The data provides stroke segmentation/order and geometry, not "
+                            "Source-reported stroke segmentation and order from Hanzi Writer Data 2.0.1, "
+                            "derived from Make Me a Hanzi and Arphic font data. Original vector "
+                            "paths and medians remain only in the Layer-1 evidence corpus and "
+                            "are not copied into this Layer-2 score. The source does not provide "
                             "pedagogical stroke-name labels or calligrapher-specific brush execution."
                         ),
                         "sha256": hashlib.sha256(geometry_path.read_bytes()).hexdigest(),
@@ -583,13 +609,14 @@ def resolve_character_knowledge(
                         for character in line.get("characters", []):
                             if character.get("glyph") != glyph or character.get("stroke_plan"):
                                 continue
-                            _apply_hanzi_writer_geometry(
+                            _apply_source_stroke_segmentation(
                                 score, glyph, character["character_id"], geometry_record,
                                 source_id=source_id, provenance_id=provenance_id,
+                                source_meta=source_meta,
                             )
                             added_for_glyph = True
                 glyph_row["stroke_plan_added"] = added_for_glyph
-                glyph_row["knowledge_status"] = "source_ordered_stroke_geometry"
+                glyph_row["knowledge_status"] = "source_ordered_segmentation_only"
                 glyph_row["source_records"].append({
                     "path": str(geometry_path.relative_to(repo_root)) if geometry_path.is_relative_to(repo_root) else str(geometry_path),
                     "source_id": source_id,
@@ -601,10 +628,10 @@ def resolve_character_knowledge(
                     "character_form": geometry_record.get("character_form"),
                     "stroke_count": geometry_record.get("stroke_count"),
                     "license": source_meta.get("license"),
-                    "sequence_basis": "ordered_source_vector_stroke_array",
+                    "sequence_basis": "ordered_source_stroke_array_without_geometry_copy",
                 })
                 glyph_row["gaps"].append(
-                    "Source stroke geometry is complete, but Chinese stroke-name/subtype labels and calligrapher-specific brush execution remain unresolved."
+                    "Source stroke segmentation/order is recorded without geometry or stroke-type classification; Chinese stroke-name/subtype labels and calligrapher-specific brush execution remain unresolved."
                 )
             else:
                 glyph_row["knowledge_status"] = "no_exact_character_sequence"
@@ -645,9 +672,10 @@ def resolve_character_knowledge(
         "occurrences": occurrences,
         "evidence_policy": (
             "Only exact structured glyph records are considered character-specific knowledge. "
-            "A primary-feature sequence can create a partial stroke plan, but no detailed stroke "
-            "subtype, component decomposition, geometry, pressure, speed, brush angle or trajectory "
-            "is inferred. Conflicts and missing knowledge remain explicit."
+            "A primary-feature sequence can create a typed stroke plan. When only a source segmentation "
+            "is available, only stable stroke identities and order are retained; no source geometry, "
+            "stroke type, component decomposition, pressure, speed, brush angle or trajectory is emitted. "
+            "Conflicts and missing knowledge remain explicit."
         ),
     }
 

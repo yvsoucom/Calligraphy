@@ -239,9 +239,47 @@
             }
           },
           "additionalProperties": false
+        },
+        "script": {
+          "type": "string"
+        },
+        "type_kind": {
+          "type": "string"
+        },
+        "broader_concept_id": {
+          "type": "string"
+        },
+        "review_status": {
+          "type": "string"
+        },
+        "composition": {
+          "type": [
+            "object",
+            "array",
+            "string"
+          ]
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "examples": {
+          "type": "array",
+          "items": {}
+        },
+        "source_refs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
         }
       },
-      "additionalProperties": false
+      "additionalProperties": true
     }
   },
   "additionalProperties": false,

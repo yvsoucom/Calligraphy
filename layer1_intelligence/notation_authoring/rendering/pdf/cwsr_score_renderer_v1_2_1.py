@@ -342,7 +342,14 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
                 chars = line.get("characters", [])
                 step = min(30, max(14, (y - bottom - 28) / max(1, len(chars))))
                 for pos, char in enumerate(chars):
-                    draw(x, y - 18 - pos * step, _obj(char).get("glyph", "?"), 13)
+                    char = _obj(char)
+                    size_data = _obj(char.get("size"))
+                    scale = size_data.get("relative_scale", 1.0)
+                    try:
+                        glyph_size = max(6.0, min(24.0, 13.0 * float(scale)))
+                    except (TypeError, ValueError):
+                        glyph_size = 13.0
+                    draw(x, y - 18 - pos * step, char.get("glyph", "?"), glyph_size)
                 draw(x, y - min(18 + len(chars) * 30, y - bottom),
                      f"line {line.get('line_index', line_pos + 1)}", 5, "Helvetica")
         else:
@@ -390,7 +397,13 @@ def render_score(score: dict[str, Any], output_path: Path) -> Path:
                     x = margin + 8
                 pdf.setStrokeColor(colors.lightgrey)
                 pdf.roundRect(x, y - 42, 62, 48, 3, stroke=1, fill=0)
-                draw(x + 5, y - 10, char.get("glyph", "?"), 14)
+                size_data = _obj(char.get("size"))
+                scale = size_data.get("relative_scale", 1.0)
+                try:
+                    glyph_size = max(6.0, min(24.0, 14.0 * float(scale)))
+                except (TypeError, ValueError):
+                    glyph_size = 14.0
+                draw(x + 5, y - 10, char.get("glyph", "?"), glyph_size)
                 draw(x + 5, y - 22, f"#{char.get('character_index', pos)}", 5, "Helvetica")
                 ann = _annotations(char)
                 if ann:

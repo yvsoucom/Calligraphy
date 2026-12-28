@@ -11,7 +11,7 @@
   },
   "catalogue_version": "0.2.0-draft",
   "status": "PROPOSED",
-  "description": "A 32-entry, non-exhaustive Kaishu stroke-name reference catalogue. Entries identify conventional named stroke forms for indexing; they do not prescribe brush execution or establish one universal form across all exemplars.",
+  "description": "A 32-entry, non-exhaustive Kaishu stroke-name reference catalogue. Entries identify conventional named stroke forms for indexing; they do not prescribe brush execution or establish one universal form across all exemplars. Compound stroke decomposition remains unresolved unless independently reviewed against an applicable standard or exact exemplar.",
   "id_namespace": "cwsr.work.stroke.type.kaishu.",
   "symbol_policy": {
     "field": "symbol",

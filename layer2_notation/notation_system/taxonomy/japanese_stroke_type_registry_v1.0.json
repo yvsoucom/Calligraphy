@@ -99,31 +99,31 @@
   "shared_han_concept_links": [
     {
       "localized_term": "点",
-      "candidate_shared_concept_id": "KAI.STROKE.DIAN",
+      "candidate_shared_concept_id": "cwsr.work.stroke.type.kaishu.dian",
       "relation": "provisional conceptual correspondence only; not an identity equivalence; verify against Japanese Kanji exemplars and the target shared-Han definition",
       "status": "candidate_crosswalk"
     },
     {
       "localized_term": "横画",
-      "candidate_shared_concept_id": "KAI.STROKE.HENG",
+      "candidate_shared_concept_id": "cwsr.work.stroke.type.kaishu.heng",
       "relation": "provisional conceptual correspondence only; not an identity equivalence; verify against Japanese Kanji exemplars and the target shared-Han definition",
       "status": "candidate_crosswalk"
     },
     {
       "localized_term": "縦画",
-      "candidate_shared_concept_id": "KAI.STROKE.SHU",
+      "candidate_shared_concept_id": "cwsr.work.stroke.type.kaishu.shu",
       "relation": "provisional conceptual correspondence only; not an identity equivalence; verify against Japanese Kanji exemplars and the target shared-Han definition",
       "status": "candidate_crosswalk"
     },
     {
       "localized_term": "左払い",
-      "candidate_shared_concept_id": "KAI.STROKE.PIE",
+      "candidate_shared_concept_id": "cwsr.work.stroke.type.kaishu.pie",
       "relation": "provisional conceptual correspondence only; not an identity equivalence; verify against Japanese Kanji exemplars and the target shared-Han definition",
       "status": "candidate_crosswalk"
     },
     {
       "localized_term": "右払い",
-      "candidate_shared_concept_id": "KAI.STROKE.NA",
+      "candidate_shared_concept_id": "cwsr.work.stroke.type.kaishu.na",
       "relation": "provisional conceptual correspondence only; not an identity equivalence; verify against Japanese Kanji exemplars and the target shared-Han definition",
       "status": "candidate_crosswalk"
     }

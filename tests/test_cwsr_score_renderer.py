@@ -231,7 +231,7 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
 
     def test_non_poem_lishu_practice_score_is_generic_and_schema_valid(self):
         practice_path = (
-            ROOT / "tests/fixtures/notation_instances/"
+            ROOT / "legacy/test_fixtures/notation_instances/"
             "practice_tiandixuanhuang_lishu_symbolic_score_v0.1.json"
         )
         practice = json.loads(practice_path.read_text(encoding="utf-8"))
