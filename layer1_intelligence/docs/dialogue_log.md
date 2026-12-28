@@ -7947,3 +7947,37 @@ No Layer-2 component registry, score instance, or composer output was changed by
 - Repository test workflow **52192724863** completed successfully: CWSR v1.2.1 schema/semantic conformance and the complete unittest suite both passed.
 - The import workflow's database publication retry/rebase was exercised and succeeded after the branch advanced. This fixes the earlier concurrent-push rejection observed in runs 52192479301, 52192515690 and 52192631802.
 - The 514 individual GF 0014—2009 component rows remain pending; only the aggregate count claim and existing script-specific candidate registries are in the database.
+
+
+## 2026-12-28 — GF 0014 component-table and character-decomposition import audit
+
+**User request:** Import the complete, verified GF 0014—2009 component table, link its components to exact character decompositions, and save this discussion.  
+**Branch:** `research/three-layer-agi`  
+**Execution status:** Source discovery and import-readiness audit completed; trusted row-level import and decomposition linking are blocked pending authoritative row-by-row verification. No unverified rows were imported.
+
+### Sources located and their evidentiary limits
+
+1. **Official GF 0014—2009 document:** The Ministry of Education source page identifies the standard and its PDF attachment. A 41-page copy is also available in the Unicode Ideographic Rapporteur Group archive at `https://www.unicode.org/irg/docs/n2739-GF0014-2009.pdf`. The standard states that its component analysis covers 3,500 modern common characters and produces 514 components in 441 groups; the common-component subset has 311 entries. It defines table fields including independent sequence number, group number, main-form component, attached-form components, component name, character-construction count and occurrence count. These fields must be retained rather than flattening the table to glyph-only records.
+
+2. **IRG N2733R, Table 2:** `https://www.unicode.org/irg/docs/n2733r-CJKComponents4IDS.pdf` provides a structured, machine-readable repertoire indexed 001–514 with glyphs and selected example characters. This is a 2024 IRG member submission/proposal, not the promulgated GF 0014 standard itself. It is useful as a cross-check for sequence/glyph coverage, but it does not reproduce all GF 0014 fields (notably the complete group/name/count data) and must not be treated as a replacement for the standard.
+
+3. **Zuxia IME transcription:** `27gscn/zuxia-ime/data-tools/sources/gf0014-components.txt` contains a useful transcription with columns for component, sequence number, group number, component name and example characters. Its own header explicitly says the examples were OCR-processed, names omit pinyin, and the file has not been checked item-by-item against the official standard. It also represents 30 unencoded composite forms using IDS expressions. This is a candidate transcription, not verified source data; its records must not be imported as trusted GF 0014 rows without comparison to the standard.
+
+4. **Zuxia character decompositions:** The Zuxia documentation describes a generated per-character parts file assembled from multiple sources: Make Me a Hanzi, CJKVI IDS/CHISE, GF 0013, GF 0014 component names, and project-maintained overrides. Its source documentation records LGPL/CHISE and other source-specific terms. Its component-name overrides include both manually reviewed entries and AI-selected entries explicitly marked as not individually reviewed. Therefore, this dataset cannot be treated as a pure GF 0014 decomposition table or as uniformly verified character-specific evidence.
+
+### Required import and linking policy
+
+- Do not equate the 514 component records with the 394 existing script-specific project registry entries. They are distinct inventories with different IDs, scopes and evidentiary status.
+- Preserve GF 0014 sequence number, group number, main/attached form relation, glyph, official name, pinyin/pronunciation, example characters, character-construction count and occurrence count where supplied. Preserve composite IDS-only forms without inventing Unicode code points.
+- Keep GF 0014 standard component identity separate from script-specific calligraphic allographs. Any crosswalk to Kaishu/Xingshu/Caoshu/Lishu/Zhuanshu registry entries must be explicit and reviewable; matching glyph alone is not sufficient to assert equivalence.
+- Character decompositions must be keyed by exact Unicode glyph and script/witness context. Each part link must point to an exact GF 0014 component record or an exact script-specific registry `(component_id, glyph)` pair, and must retain its own source, locator, method, and confidence/review state.
+- Example-character lists in GF 0014 component rows are examples, not complete decomposition statements. Do not infer that an example character decomposes into only the listed component, nor automatically create a decomposition from an example.
+- Keep source-derived candidates, human-reviewed claims, and hypotheses distinct. All imported claims remain unreviewed until separate claim review. No automatic promotion into Layer 2.
+
+### Audit outcome and next safe step
+
+The complete official standard was located, and a machine-readable 514-index glyph repertoire plus an OCR transcription candidate were found. However, the OCR transcription explicitly disclaims item-by-item verification, while the IRG repertoire omits required official table fields. The current evidence does not support honestly labelling all 514 complete rows as verified. The requested trusted import and decomposition links are therefore **not yet performed**; importing them now would violate the project's trusted-data and provenance rules.
+
+Next implementation should create a GF 0014-specific canonical Layer-1 import package and validator, transcribe all official rows with page/table locators, reconcile sequence and glyph coverage against IRG N2733R Table 2, then independently review the official group/name/count fields against the PDF. Decomposition candidates should be imported in a separate batch with source-level licensing and exact-glyph provenance, with no automatic approval. After validation, run database integrity/foreign-key checks and the full test suite before publishing the tracked SQLite database.
+
+**Changes in this task:** No SQLite rows, Layer-2 taxonomies, score instances, or composer outputs were changed. `master` was not touched.
