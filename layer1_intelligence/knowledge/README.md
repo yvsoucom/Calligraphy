@@ -267,3 +267,18 @@ database. Preview does not initialize or migrate the database. Routine CI tests
 never migrate, import into, or publish the tracked SQLite database. Production
 database application is a separately dispatched workflow and is not run by
 ordinary pushes or pull requests.
+
+
+### Validation commands
+
+Run the importer and Layer-1 regression tests without touching the tracked production
+database:
+
+```bash
+PYTHONPATH=. python -m unittest layer1_intelligence.notation_authoring.tests.test_trusted_data_import -v
+PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
+```
+
+The GitHub Actions test workflow runs the complete test suites with read-only
+repository permissions. It does not initialize, migrate, import into, or publish
+the tracked SQLite database.
