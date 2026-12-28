@@ -8450,3 +8450,24 @@ At the time of this change, the previously started all-four conversion run 52348
 The package was constructed from exactly 514 TSV rows and checked for sequence coverage 1–514 and exactly 441 distinct groups before commit. Import workflow run 52350713058 completed successfully and reported 514 component_registry_entries, 1 source, 1 document, 1 claim and 1 claim-evidence row; the claim remained unreviewed and Layer-2 promotion was false. The workflow passed SQLite integrity_check and foreign_key_check, checkpointed the tracked database, and committed it as 4d5699cd74bafec8b7f7bcd5f7cb56131535c416. The test-suite run 52350712608 was cancelled during its first attempt while concurrent branch updates were landing; its job was rerun as attempt 2 and completed successfully. The earlier all-four conversion run 52348776781 was still reported in progress at the final status check; the workflow file has been deleted, but that already-running job could not be cancelled through the available GitHub action interface.
 
 No numeric geometry, spatial coordinates, proportions, or per-character decomposition were inferred from the 514-row inventory. The component grouping and main/variant relationships are preserved as source inventory relationships only. No Layer-2 taxonomy or score instance was changed.
+
+## 2026-12-29 — User-approved GitHub regeneration of Li Bai CWSR v1.2.1
+
+The user confirmed: “yes, you do it in github, and save this discussion.” This authorizes execution of the existing GitHub regeneration workflow for 《静夜思》 and recording this decision on `research/three-layer-agi`. `master` remains untouched.
+
+### Audited starting state
+
+- Branch head at the start of this action: `8280b5c83ab4b4cd47ce4e2cca073206fccdfbf6`.
+- The active workflow is `.github/workflows/generate-libai-score.yml`, named “Regenerate and replace authoritative Li Bai CWSR score”.
+- The workflow runs focused Hanzi Writer fallback, general-composer, character-form classification and Layer-2 validation tests; then invokes `tools/generate_cwsr_score.py` with the UTF-8 request text as the sole input.
+- The request explicitly treats the poem as ordinary text input to the general composer, prohibits poem-specific fixture generation, and permits replacement of the canonical v1.2.1 score only after tests and schema/semantic validation pass.
+- Canonical publication targets are `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json` and its `.coverage.json` report. The workflow also validates/checkpoints the tracked Layer-1 SQLite database and fails closed on unrelated workspace changes.
+- The workflow is enabled. The connected GitHub interface exposes workflow/run reads and rerun operations but does not expose a workflow-dispatch action. The workflow's declared push trigger includes the request text file, so a non-semantic comment-only update to that input is the supported way to start the same workflow from GitHub without changing the poem or composer instructions.
+
+### Execution and publication gates
+
+The request file will receive only a comment recording this approved run trigger; its authoring instructions and poem text remain unchanged. That push should start the existing workflow. The generated score, coverage report and database must not be claimed as published until the run completes successfully and its job logs, output commit and resulting files are checked. If any focused test, schema/semantic check, SQLite check or publication step fails, preserve the prior authoritative score and report the failure; do not manually replace them.
+
+### Status at log creation
+
+This entry records approval, the audited workflow contract and the execution plan. It does not claim that regeneration, validation, database checkpointing or publication has completed. The workflow run ID, final status, commit SHA and generated score/coverage checks are to be appended after the GitHub run is inspected.
