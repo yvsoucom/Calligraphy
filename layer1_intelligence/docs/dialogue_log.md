@@ -8820,3 +8820,88 @@ Validation: GitHub Actions test run 52380254488 completed successfully.
 - No changes were made to master.
 
 An earlier test attempt exposed an importer insertion-placement error and a repeated-backfill issue; both were corrected before the successful complete run. The final CI run is green.
+
+
+## 2026-12-29 — Audit and reconcile real Layer-1 SQLite schema-v4 migration data
+
+**User request:** Audit and reconcile the current research/three-layer-agi Layer-1 SQLite database, determine whether the real-data migration is complete, and save this discussion. The audit and repair were confined to the research branch. master was not modified or merged.
+
+### Correct historical baseline identified
+
+An initial comparison used an intermediate snapshot that already contained schema version 4. That comparison established snapshot-to-snapshot preservation but was not a valid schema-v3 migration baseline. It was superseded by the correct historical baseline:
+
+- Baseline commit: 76aec5fbd18c8a658f49e037574f3baa05428e95 (the older master-branch database snapshot).
+- Baseline database schema migrations: versions 1, 2, 3.
+- Baseline database SHA-256: 662f7ed76f2829a8c231fed77264a8962e5213238f25334231b36a04b73ad775.
+- Current research database schema migrations: versions 1, 2, 3, 4.
+- Current database SHA-256 during the reconciliation audit: 2a8bef2d3d09133b1df18a652188772689446454c9d4df8a4fe16a88324ff6.
+
+### Real-data preservation findings
+
+The read-only audit compared every baseline table and every baseline row using primary keys and all shared substantive columns. Volatile updated_at values were reported separately rather than treated as content loss.
+
+- All 19 baseline tables are present in the current database.
+- No baseline row is missing.
+- No substantive shared-column differences remain after the note reconciliation below.
+- Timestamp-only drift: five character rows and one source row. No other shared content fields changed.
+- Additional current records are retained, including the GF 0014 candidate decompositions, source/claim/evidence imports, expanded script component registry, research runs/candidates and the schema-v4 migration record.
+
+Selected table counts (baseline → current):
+- characters: 256 → 259
+- character_form_assessments: 256 → 256
+- component_registry_entries: 394 → 908
+- character_decompositions: 0 → 3
+- character_decomposition_parts: 0 → 6
+- claims: 272 → 302
+- claim_evidence: 272 → 302
+- sources: 8 → 11
+- source_documents: 8 → 16
+- schema_migrations: 3 → 4
+
+### Data discrepancy found and reconciled
+
+The comparison identified five existing characters.notes fields that had been overwritten by a generic note about an OCR-derived GF 0014 candidate:
+
+- 八
+- 刀
+- 木
+- 目
+- 月
+
+The historical GF 0013—2009 positive-list notes were restored from the schema-v3 baseline. The newer OCR-derived candidate information and its provenance remain in the source/import/decomposition records; they were not deleted or promoted. The reconciliation script is conservative and idempotent: it changes a note only when the current value exactly matches the known generic OCR note, and refuses to overwrite any unexpected value.
+
+- Reconciliation script: scripts/reconcile_layer1_sqlite.py
+- Read-only audit script: scripts/diagnose_libai_sqlite_components.py
+- Workflow: .github/workflows/libai-sqlite-component-diagnostic.yml
+- Reconciliation/audit workflow run: 52383690607 — success.
+- Audit artifact: layer1-sqlite-real-data-migration-audit, artifact ID 18085774726.
+
+### Normalized schema-v4 relationship audit
+
+- Five legacy component rows: zero missing normalized component entities and zero missing forms.
+- 908 component registry rows: zero missing entity/form links.
+- Six normalized decomposition-part rows across the three candidate decompositions.
+- Zero decompositions without normalized parts.
+- Zero component decomposition parts missing a component entity where one is required.
+- Ten Layer-2 taxonomy concept references are present.
+- Baseline and current SQLite integrity checks: ok.
+- Current SQLite quick check: ok.
+- Foreign-key violations: zero.
+- The audit itself was read-only: the database SHA-256 before and after the audit was identical.
+
+### Reconciled database publication
+
+The workflow persisted the five restored notes to the tracked SQLite database on research/three-layer-agi:
+
+- Commit: d186daea5e7add6a97df4119a840e4abeaaa6ff4
+- Commit scope: only data/layer1_intelligence/knowledge.sqlite3.
+- New database Git blob SHA: f29a279d5734fc8d7aedf3c43cac398ff13e51cd.
+
+### Conclusion and remaining validation
+
+**The real-data schema-v3-to-v4 migration preservation audit passed:** every baseline row is present, substantive baseline fields are preserved after the five-note repair, normalized registry/decomposition links are complete for the audited records, and SQLite integrity/foreign-key checks pass. The tracked research-branch database is now reconciled and published.
+
+The audit does not certify that every candidate fact is semantically correct or reviewed. The 514 GF 0014 inventory rows and three OCR-derived decompositions retain their existing candidate/unreviewed status. No Layer-2 score, taxonomy or CRS realization was modified by this database reconciliation.
+
+The repository-wide test suite must also be checked on the post-reconciliation branch head after this dialogue-log update. Do not treat the successful database audit as a substitute for that CI result.
+
