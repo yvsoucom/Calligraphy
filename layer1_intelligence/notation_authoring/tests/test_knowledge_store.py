@@ -44,7 +44,7 @@ class KnowledgeStoreTests(unittest.TestCase):
             "epistemic_status": {"overall": "candidate", "limitations": ["test fixture"]},
             "evidence_refs": [],
         }
-        self.assertEqual(5, self.db.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0])
+        self.assertEqual(6, self.db.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0])
         upsert_character_knowledge(self.db, glyph="明", knowledge=knowledge,
                                    knowledge_schema_version="1.0.0",
                                    knowledge_status="candidate", actor="test")
@@ -205,7 +205,7 @@ class KnowledgeStoreTests(unittest.TestCase):
             """)
             try:
                 initialize_database(db)
-                self.assertEqual(5, db.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0])
+                self.assertEqual(6, db.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0])
                 self.assertEqual(1, db.execute("SELECT COUNT(*) FROM characters WHERE glyph='明'").fetchone()[0])
                 self.assertEqual(1, db.execute("SELECT COUNT(*) FROM components WHERE component_id='old-wood'").fetchone()[0])
                 self.assertEqual(1, db.execute("SELECT COUNT(*) FROM character_form_assessments WHERE glyph='明'").fetchone()[0])
