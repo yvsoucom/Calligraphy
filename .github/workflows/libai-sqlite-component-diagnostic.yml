@@ -34,6 +34,7 @@ jobs:
         run: |
           python scripts/diagnose_libai_sqlite_components.py --baseline-db /tmp/knowledge-v3-baseline.sqlite3
       - name: Upload audit report
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: layer1-sqlite-real-data-migration-audit
