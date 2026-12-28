@@ -1,0 +1,314 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "gf0023-2020-kaishu-reviewed-transcription-subset-2026-12-28-v1",
+  "imported_by": "project-maintainer",
+  "sources": [
+    {
+      "source_id": "moe_gf0023_2020",
+      "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+      "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf",
+      "publisher": "Ministry of Education and National Language Commission, People's Republic of China",
+      "source_type": "official_national_standard",
+      "license": null,
+      "rights_status": "unknown",
+      "rights_notes": "Retain source attribution and use only the minimum factual transcription needed. Do not assume that public accessibility grants permission to redistribute the complete standard or reproduce its tables.",
+      "trust_assessment": {
+        "status": "trusted",
+        "basis": "The repository's source metadata identifies GF 0023-2020 as an official national standard issued by the Ministry of Education and National Language Commission and records the official source identity and declared scope as reviewed. This trust assessment is limited to source identity and the stated Mainland China standardized regular-script scope; it does not validate every local character transcription.",
+        "assessed_by": "project-maintainer (individual reviewer not named in source metadata)",
+        "assessed_at": "2026-12-28",
+        "scope": {
+          "jurisdiction": "Mainland China",
+          "character_set": "Table of Commonly Used Standard Chinese Characters",
+          "script": "regular script (楷书)",
+          "form": "standardized simplified Chinese",
+          "provided_content": "five primary stroke-feature codes and character-specific sequences",
+          "excluded_content": [
+            "historical calligraphic variants",
+            "calligrapher-specific brush gestures",
+            "pressure, speed, brush angle or trajectory",
+            "detailed subordinate stroke subtypes"
+          ]
+        },
+        "metadata": {
+          "authority": "official_national_standard",
+          "publication_year": 2020,
+          "effective_year": 2021,
+          "rights_and_reuse": {
+            "license": "not_asserted",
+            "source_access": "publicly accessible official PDF",
+            "redistribution_permission": "not_verified",
+            "policy": "Retain source attribution and use only the minimum factual transcription needed. Do not assume that public accessibility grants permission to redistribute the complete standard or reproduce its tables."
+          },
+          "review_status": "reviewed_for_scope_and_source_identity"
+        }
+      }
+    }
+  ],
+  "documents": [
+    {
+      "document_key": "gf0023-official-pdf-local-transcription",
+      "source_id": "moe_gf0023_2020",
+      "url": "https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf",
+      "title": "通用规范汉字笔顺规范 / Stroke Orders of The Commonly Used Standard Chinese Characters",
+      "retrieved_at": "2026-12-23",
+      "content_sha256": null,
+      "excerpt": null,
+      "locator": "Official GF 0023-2020 PDF; individual character table locators are recorded per claim evidence.",
+      "metadata": {
+        "standard": "GF 0023-2020",
+        "source_access": "publicly accessible official PDF",
+        "excerpt_origin": "No PDF excerpt copied. Evidence text below describes the existing project transcription and is explicitly not represented as a verbatim quotation.",
+        "local_transcription_file": "layer1_intelligence/knowledge/sources/calligraphy/foundations/character_stroke_sequences_gf0023_2020.json",
+        "local_transcription_git_blob_sha1": "8ef2b70ec30ff2ba0ebcc22f0b6aa3b98b935a91",
+        "source_metadata_file": "layer1_intelligence/knowledge/sources/calligraphy/source_registry/gf0023_2020_dataset_metadata.json",
+        "source_metadata_git_blob_sha1": "793bf9cff92504536c55f7edbc90ca2b77d80eac",
+        "dataset_coverage": "curated character records for current project exemplars; not a complete transcription of all 8,105 standard entries",
+        "dataset_status": "reviewed_local_transcriptions_with_individual_source_locators",
+        "row_level_verification": "pending; imported claims remain unreviewed"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "record_id": "gf0023-kaishu-u+5e8a",
+      "subject_type": "character",
+      "subject_id": "床",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 床 as 7 primary stroke features: 点、横、撇、横、竖、撇、点 (numeric codes: 4,1,3,1,2,3,4). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 床; stroke count 7; numeric primary-feature sequence [4,1,3,1,2,3,4]; Chinese feature labels 点、横、撇、横、竖、撇、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 7画表, 床条目"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+524d",
+      "subject_type": "character",
+      "subject_id": "前",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 前 as 9 primary stroke features: 点、撇、横、竖、折、横、横、竖、竖 (numeric codes: 4,3,1,2,5,1,1,2,2). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 前; stroke count 9; numeric primary-feature sequence [4,3,1,2,5,1,1,2,2]; Chinese feature labels 点、撇、横、竖、折、横、横、竖、竖. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 9画表, 前条目; printed page 159"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+660e",
+      "subject_type": "character",
+      "subject_id": "明",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 明 as 8 primary stroke features: 竖、折、横、横、撇、折、横、横 (numeric codes: 2,5,1,1,3,5,1,1). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 明; stroke count 8; numeric primary-feature sequence [2,5,1,1,3,5,1,1]; Chinese feature labels 竖、折、横、横、撇、折、横、横. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 8画表, 明条目"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+6708",
+      "subject_type": "character",
+      "subject_id": "月",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 月 as 4 primary stroke features: 撇、折、横、横 (numeric codes: 3,5,1,1). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 月; stroke count 4; numeric primary-feature sequence [3,5,1,1]; Chinese feature labels 撇、折、横、横. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 4画表, 月条目"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+5149",
+      "subject_type": "character",
+      "subject_id": "光",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 光 as 6 primary stroke features: 竖、点、撇、横、撇、折 (numeric codes: 2,4,3,1,3,5). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 光; stroke count 6; numeric primary-feature sequence [2,4,3,1,3,5]; Chinese feature labels 竖、点、撇、横、撇、折. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 6画表, 光条目"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+662f",
+      "subject_type": "character",
+      "subject_id": "是",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 是 as 9 primary stroke features: 竖、折、横、横、横、竖、横、撇、点 (numeric codes: 2,5,1,1,1,2,1,3,4). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 是; stroke count 9; numeric primary-feature sequence [2,5,1,1,1,2,1,3,4]; Chinese feature labels 竖、折、横、横、横、竖、横、撇、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 9画表, 是条目"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+5730",
+      "subject_type": "character",
+      "subject_id": "地",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 地 as 6 primary stroke features: 横、竖、横、折、竖、折 (numeric codes: 1,2,1,5,2,5). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 地; stroke count 6; numeric primary-feature sequence [1,2,1,5,2,5]; Chinese feature labels 横、竖、横、折、竖、折. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 6画表, 地条目"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+4e0a",
+      "subject_type": "character",
+      "subject_id": "上",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 上 as 3 primary stroke features: 竖、横、横 (numeric codes: 2,1,1). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 上; stroke count 3; numeric primary-feature sequence [2,1,1]; Chinese feature labels 竖、横、横. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 3画表, 上条目"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+4e3e",
+      "subject_type": "character",
+      "subject_id": "举",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 举 as 9 primary stroke features: 点、点、撇、横、撇、点、横、横、竖 (numeric codes: 4,4,3,1,3,4,1,1,2). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 举; stroke count 9; numeric primary-feature sequence [4,4,3,1,3,4,1,1,2]; Chinese feature labels 点、点、撇、横、撇、点、横、横、竖. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 9画表, 举条目"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+5934",
+      "subject_type": "character",
+      "subject_id": "头",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 头 as 5 primary stroke features: 点、点、横、撇、点 (numeric codes: 4,4,1,3,4). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 头; stroke count 5; numeric primary-feature sequence [4,4,1,3,4]; Chinese feature labels 点、点、横、撇、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 5画表, 头条目"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+4f4e",
+      "subject_type": "character",
+      "subject_id": "低",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 低 as 7 primary stroke features: 撇、竖、撇、折、横、折、点 (numeric codes: 3,2,3,5,1,5,4). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 低; stroke count 7; numeric primary-feature sequence [3,2,3,5,1,5,4]; Chinese feature labels 撇、竖、撇、折、横、折、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 7画表, 低条目"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+601d",
+      "subject_type": "character",
+      "subject_id": "思",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 思 as 9 primary stroke features: 竖、折、横、竖、横、点、折、点、点 (numeric codes: 2,5,1,2,1,4,5,4,4). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 思; stroke count 9; numeric primary-feature sequence [2,5,1,2,1,4,5,4,4]; Chinese feature labels 竖、折、横、竖、横、点、折、点、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 9画表, 思条目"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+6545",
+      "subject_type": "character",
+      "subject_id": "故",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 故 as 9 primary stroke features: 横、竖、竖、折、横、撇、横、撇、点 (numeric codes: 1,2,2,5,1,3,1,3,4). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 故; stroke count 9; numeric primary-feature sequence [1,2,2,5,1,3,1,3,4]; Chinese feature labels 横、竖、竖、折、横、撇、横、撇、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 9画表, 故条目"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+4e61",
+      "subject_type": "character",
+      "subject_id": "乡",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 乡 as 3 primary stroke features: 折、折、撇 (numeric codes: 5,5,3). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 乡; stroke count 3; numeric primary-feature sequence [5,5,3]; Chinese feature labels 折、折、撇. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 3画表, 乡条目"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0023-kaishu-u+591c",
+      "subject_type": "character",
+      "subject_id": "夜",
+      "predicate": "WORK:primary_feature_sequence",
+      "claim_text": "For the GF 0023-2020 standardized simplified Kaishu form in Mainland China, the existing project transcription records 夜 as 8 primary stroke features: 点、横、撇、竖、撇、折、点、点 (numeric codes: 4,1,3,2,3,5,4,4). This is a transcription of the five primary feature classes only, not detailed stroke subtypes. Individual row verification against the official PDF remains pending; keep this claim unreviewed.",
+      "created_by": "trusted-data-import",
+      "evidence": [
+        {
+          "document_key": "gf0023-official-pdf-local-transcription",
+          "relation": "context",
+          "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 夜; stroke count 8; numeric primary-feature sequence [4,1,3,2,3,5,4,4]; Chinese feature labels 点、横、撇、竖、撇、折、点、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
+          "locator": "GF 0023-2020, 8画表, 夜条目; title character"
+        }
+      ]
+    }
+  ]
+}
