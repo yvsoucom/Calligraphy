@@ -37,19 +37,19 @@ def page_count(pdf):
 
 def meaningful_text(text):
     """Return text after removing known PDF boilerplate/footer material."""
-    value = text.replace("\\x0c", "\\n")
+    value = text.replace("\x0c", "\n")
     value = re.sub(
-        r"更多资源请访问\\s*[:：]?\\s*中国语言文字网\\s*https?://www?\\.china-language\\.gov\\.cn",
+        r"更多资源请访问\s*[:：]?\s*中国语言文字网\s*https?://www?\.china-language\.gov\.cn",
         " ", value, flags=re.IGNORECASE,
     )
-    value = re.sub(r"https?://www?\\.china-language\\.gov\\.cn", " ", value, flags=re.IGNORECASE)
-    return re.sub(r"\\s+", "", value)
+    value = re.sub(r"https?://www?\.china-language\.gov\.cn", " ", value, flags=re.IGNORECASE)
+    return re.sub(r"\s+", "", value)
 
 
 def has_usable_text(text):
     """Reject footer-only pages even when the PDF text layer is non-empty."""
     content = meaningful_text(text)
-    return len(content) >= 40 and bool(re.search(r"[\\u3400-\\u9fffA-Za-z0-9]", content))
+    return len(content) >= 40 and bool(re.search(r"[\u3400-\u9fffA-Za-z0-9]", content))
 
 
 def extract_page(pdf, page, temp_prefix):
