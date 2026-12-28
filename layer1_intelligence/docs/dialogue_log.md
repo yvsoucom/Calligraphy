@@ -7981,3 +7981,29 @@ The complete official standard was located, and a machine-readable 514-index gly
 Next implementation should create a GF 0014-specific canonical Layer-1 import package and validator, transcribe all official rows with page/table locators, reconcile sequence and glyph coverage against IRG N2733R Table 2, then independently review the official group/name/count fields against the PDF. Decomposition candidates should be imported in a separate batch with source-level licensing and exact-glyph provenance, with no automatic approval. After validation, run database integrity/foreign-key checks and the full test suite before publishing the tracked SQLite database.
 
 **Changes in this task:** No SQLite rows, Layer-2 taxonomies, score instances, or composer outputs were changed. `master` was not touched.
+
+
+## 2026-12-28 — Follow-up: GF 0014 official-PDF acquisition and row-verification pass
+
+**User confirmed the next step:** verify all 514 GF 0014—2009 component rows against the official PDF, retain every table field and page-level evidence, then link only source-supported exact-glyph character decompositions to explicit component IDs. Save this discussion.
+
+### Official document acquired and inspected
+- Acquired the complete 41-page PDF `GF 0014-2009 现代常用字部件及部件名称规范.pdf` from the public `docrealm/docs-standard-gf` repository (GitHub blob SHA `b1d2847cfbca85d9770052476424bbe3ef0407a8`; repository copy points to the Ministry of Education language-standard collection). Also inspected the Unicode IRG-hosted copy `https://www.unicode.org/irg/docs/n2739-GF0014-2009.pdf`.
+- The official PDF defines the main table's columns: component form, independent sequence number, group number, component name, and example characters. Section 7.4 further defines sequence number, group number, main form, attached form, component name, character-construction count and occurrence count. The explanatory pages also establish the 514/441/311 counts and that example characters are not exhaustive decompositions.
+- Visually inspected printed page 7 (PDF zero-based page 9), which shows rows 1–36; printed page 9 (PDF page 11), rows 74–110; and printed page 10 (PDF page 12), rows 111–147. These establish the table layout and page-to-sequence mapping for sampled pages, not a full 514-row verification.
+- Ministry of Education's 2009 release confirms the scope: 3,500 modern common characters, 514 components grouped into 441 groups, and the 256 independent-character list under GF 0013. The official source explains decomposition principles and grouping rules.
+
+### Candidate transcription audit
+- Retrieved `27gscn/zuxia-ime/data-tools/sources/gf0014-components.txt` (blob SHA `271c62e27bb14448bc1661946678a208eb54de79`, 8,929 bytes). It has 514 numbered lines with columns component, sequence, group, name and examples, but its own header states that examples are OCR-derived, names omit pinyin, and the file has not been checked item-by-item against the official standard. It also represents 30 non-Unicode component forms as IDS expressions.
+- The transcription is therefore useful as a comparison index only. It is not a verified complete table: its glyph field sometimes encodes a constructed IDS rather than the standard's displayed component form, and the missing pinyin/official form distinctions must be recovered from the PDF. The sampled official pages confirm why row-by-row glyph and name checks are required.
+- IRG N2733R is a separate 2024 member submission for encoding 131 components, not an authoritative complete transcription of GF 0014; it cannot validate all 514 GF 0014 rows.
+
+### Character decomposition policy reaffirmed
+- The GF 0014 table's example-character column is illustrative. It is not a decomposition edge list and must not be used to create character-to-component links.
+- Each decomposition requires its own exact-glyph evidence and locator, a specific source record and licensing/rights metadata, and exact component identity. Links to calligraphic script registries require explicit crosswalk records and exact `(component_id, glyph, script_profile)` matching; no glyph-only joins or inferred script equivalence.
+- Simplified/traditional/variant glyphs and script-specific calligraphic forms remain distinct. Claims remain unreviewed until a separate review decision. No automatic Layer-2 promotion.
+
+### Outcome
+The authoritative PDF has now been acquired and sampled pages inspected, but this execution did **not** complete a defensible row-by-row verification of all 514 entries. No GF 0014 rows or character decomposition links were imported into SQLite, because the available machine transcription explicitly disclaims row-level verification and the sampled visual inspection does not justify claiming all rows were checked. No existing GF 0013 data was changed. No Layer-2 taxonomy, score, or composer output was changed; `master` remains untouched.
+
+Next safe execution: build a canonical 514-row transcription with all official columns and per-row printed-page/table-row locators; reconcile every row against the PDF, explicitly resolving all 30 IDS-only forms and pinyin/name variants; run count, sequence uniqueness, group consistency and glyph/form validation. Separately curate exact-glyph decomposition evidence with source-specific rights and component crosswalks. Only then import as a source-backed candidate batch with unreviewed claims and run DB integrity and full CI.
