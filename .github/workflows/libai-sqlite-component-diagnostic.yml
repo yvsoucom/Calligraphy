@@ -1,4 +1,4 @@
-name: Li Bai SQLite component diagnostic
+name: Layer-1 SQLite real-data migration audit
 
 on:
   push:
@@ -19,18 +19,24 @@ jobs:
   diagnose:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out research branch
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Run read-only SQLite diagnostic
-        run: python scripts/diagnose_libai_sqlite_components.py
-      - name: Upload diagnostic report
+      - name: Retrieve pre-migration production database snapshot
+        run: |
+          git fetch --no-tags origin 75e8beec5daa7af339813e3c1fce7805c449df61
+          git show FETCH_HEAD:data/layer1_intelligence/knowledge.sqlite3 > /tmp/knowledge-v3-baseline.sqlite3
+          test -s /tmp/knowledge-v3-baseline.sqlite3
+      - name: Run read-only real-data migration audit
+        run: |
+          python scripts/diagnose_libai_sqlite_components.py --baseline-db /tmp/knowledge-v3-baseline.sqlite3
+      - name: Upload audit report
         uses: actions/upload-artifact@v4
         with:
-          name: libai-sqlite-component-diagnostic
-          path: libai_sqlite_component_diagnostic.json
+          name: layer1-sqlite-real-data-migration-audit
+          path: layer1_sqlite_migration_audit.json
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 30
