@@ -27,7 +27,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-freefont-ttf fonts-dejavu-core
           python -m pip install reportlab jsonschema
-      - name: Migrate tracked Layer-1 knowledge database to schema v4
+      - name: Migrate tracked Layer-1 knowledge database to schema v5
         run: |
           PYTHONPATH=. python -m layer1_intelligence.knowledge.knowledge_store init
           python - <<'PY'
@@ -38,7 +38,7 @@ jobs:
               foreign_keys = db.execute("PRAGMA foreign_key_check").fetchall()
               version = db.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0]
               print({"schema_version": version, "integrity_check": integrity, "foreign_key_violations": len(foreign_keys)})
-              if version != 4 or integrity != "ok" or foreign_keys:
+              if version != 5 or integrity != "ok" or foreign_keys:
                   raise SystemExit("Layer-1 database migration validation failed")
           finally:
               db.close()
@@ -54,7 +54,7 @@ jobs:
         run: |
           git fetch origin "$GITHUB_REF_NAME"
           if git show "origin/$GITHUB_REF_NAME:data/layer1_intelligence/knowledge.sqlite3" > /tmp/remote-knowledge.sqlite3 && cmp -s /tmp/remote-knowledge.sqlite3 data/layer1_intelligence/knowledge.sqlite3; then
-            echo "Remote tracked database already contains the validated schema v4 migration."
+            echo "Remote tracked database already contains the validated schema v5 migration."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -63,7 +63,7 @@ jobs:
             if git diff --cached --quiet; then
               echo "No database delta remains after synchronizing with the branch head."
             else
-              git commit -m "chore: migrate tracked knowledge database to schema v4 [skip ci]"
+              git commit -m "chore: migrate tracked knowledge database to schema v5 [skip ci]"
               git push origin "HEAD:$GITHUB_REF_NAME"
             fi
           fi
