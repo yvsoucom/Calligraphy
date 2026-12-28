@@ -27,9 +27,37 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-freefont-ttf fonts-dejavu-core
           python -m pip install reportlab jsonschema
+      - name: Migrate tracked Layer-1 knowledge database to schema v4
+        run: |
+          PYTHONPATH=. python -m layer1_intelligence.knowledge.knowledge_store init
+          python - <<'PY'
+          import sqlite3
+          db = sqlite3.connect("data/layer1_intelligence/knowledge.sqlite3")
+          try:
+              integrity = db.execute("PRAGMA integrity_check").fetchone()[0]
+              foreign_keys = db.execute("PRAGMA foreign_key_check").fetchall()
+              version = db.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0]
+              print({"schema_version": version, "integrity_check": integrity, "foreign_key_violations": len(foreign_keys)})
+              if version != 4 or integrity != "ok" or foreign_keys:
+                  raise SystemExit("Layer-1 database migration validation failed")
+          finally:
+              db.close()
+          PY
       - name: Run CWSR v1.2.1 schema and semantic conformance tests
         run: |
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
       - name: Run complete unittest suite
         run: python -m unittest discover -s tests -v
+
+      - name: Persist migrated tracked SQLite database
+        run: |
+          if git diff --quiet -- data/layer1_intelligence/knowledge.sqlite3; then
+            echo "Tracked database already matches schema v4."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/layer1_intelligence/knowledge.sqlite3
+            git commit -m "chore: migrate tracked knowledge database to schema v4 [skip ci]"
+            git push
+          fi
