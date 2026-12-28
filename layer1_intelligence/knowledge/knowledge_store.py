@@ -57,16 +57,16 @@ def _migrate_schema_v4(db: sqlite3.Connection) -> None:
     _ensure_column(db, 'component_registry_entries', 'component_form_id',
                    'TEXT REFERENCES component_forms(component_form_id)')
     concepts = [
-        ('cwsr.work.character.structure.single_component','WORK','work/character_structure.json','PROPOSED'),
-        ('cwsr.work.character.structure.compound_character','WORK','work/character_structure.json','SOURCE_SUPPORTED'),
-        ('cwsr.work.character.component.unit','WORK','work/components.json','PROPOSED'),
-        ('cwsr.work.character.component.subcomponent','WORK','work/components.json','PROPOSED'),
-        ('cwsr.work.character.component.positional_allograph','WORK','work/components.json','PROPOSED'),
-        ('cwsr.work.character.component.historical_allograph','WORK','work/components.json','PROPOSED'),
-        ('cwsr.work.character.component.position','WORK','work/components.json','PROPOSED'),
-        ('cwsr.work.character.component.decomposition_tree','WORK','work/components.json','SOURCE_SUPPORTED'),
-        ('cwsr.work.character.structure.ids_topological_operator','WORK','work/character_structure.json','SOURCE_SUPPORTED'),
-        ('cwsr.work.character.structure.operand_order','WORK','work/character_structure.json','SOURCE_SUPPORTED'),
+        ('cwsr.work.character.structure.single_component','WORK','layer2_notation/notation_system/taxonomy/work/character_structure.json','PROPOSED'),
+        ('cwsr.work.character.structure.compound_character','WORK','layer2_notation/notation_system/taxonomy/work/character_structure.json','SOURCE_SUPPORTED'),
+        ('cwsr.work.character.component.unit','WORK','layer2_notation/notation_system/taxonomy/work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.subcomponent','WORK','layer2_notation/notation_system/taxonomy/work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.positional_allograph','WORK','layer2_notation/notation_system/taxonomy/work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.historical_allograph','WORK','layer2_notation/notation_system/taxonomy/work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.position','WORK','layer2_notation/notation_system/taxonomy/work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.decomposition_tree','WORK','layer2_notation/notation_system/taxonomy/work/components.json','SOURCE_SUPPORTED'),
+        ('cwsr.work.character.structure.ids_topological_operator','WORK','layer2_notation/notation_system/taxonomy/work/character_structure.json','SOURCE_SUPPORTED'),
+        ('cwsr.work.character.structure.operand_order','WORK','layer2_notation/notation_system/taxonomy/work/character_structure.json','SOURCE_SUPPORTED'),
     ]
     db.executemany('INSERT OR IGNORE INTO notation_concept_refs(concept_id,domain,taxonomy_file,taxonomy_status) VALUES(?,?,?,?)', concepts)
     # Keep every legacy component and source registry entry distinct; glyph equality is not identity.
@@ -247,6 +247,30 @@ def initialize_database(db: sqlite3.Connection) -> None:
       component_glyph TEXT, operator_glyph TEXT, role TEXT, position TEXT, raw_token TEXT,
       metadata_json TEXT NOT NULL DEFAULT '{}', UNIQUE(decomposition_id,parent_part_id,sequence));
     CREATE INDEX IF NOT EXISTS idx_decomposition_parts_parent ON character_decomposition_parts(decomposition_id,parent_part_id,sequence);
+    CREATE TRIGGER IF NOT EXISTS trg_decomposition_part_parent_same_decomposition_insert
+    BEFORE INSERT ON character_decomposition_parts
+    WHEN NEW.parent_part_id IS NOT NULL AND NOT EXISTS (
+      SELECT 1 FROM character_decomposition_parts p
+      WHERE p.part_id=NEW.parent_part_id AND p.decomposition_id=NEW.decomposition_id)
+    BEGIN SELECT RAISE(ABORT,'parent part must belong to the same decomposition'); END;
+    CREATE TRIGGER IF NOT EXISTS trg_decomposition_part_parent_same_decomposition_update
+    BEFORE UPDATE OF parent_part_id,decomposition_id ON character_decomposition_parts
+    WHEN NEW.parent_part_id IS NOT NULL AND NOT EXISTS (
+      SELECT 1 FROM character_decomposition_parts p
+      WHERE p.part_id=NEW.parent_part_id AND p.decomposition_id=NEW.decomposition_id)
+    BEGIN SELECT RAISE(ABORT,'parent part must belong to the same decomposition'); END;
+    CREATE TRIGGER IF NOT EXISTS trg_decomposition_part_form_entity_match_insert
+    BEFORE INSERT ON character_decomposition_parts
+    WHEN NEW.component_form_id IS NOT NULL AND NEW.component_entity_id IS NOT NULL AND NOT EXISTS (
+      SELECT 1 FROM component_forms f WHERE f.component_form_id=NEW.component_form_id
+      AND f.component_entity_id=NEW.component_entity_id)
+    BEGIN SELECT RAISE(ABORT,'component form must belong to the referenced component entity'); END;
+    CREATE TRIGGER IF NOT EXISTS trg_decomposition_part_form_entity_match_update
+    BEFORE UPDATE OF component_form_id,component_entity_id ON character_decomposition_parts
+    WHEN NEW.component_form_id IS NOT NULL AND NEW.component_entity_id IS NOT NULL AND NOT EXISTS (
+      SELECT 1 FROM component_forms f WHERE f.component_form_id=NEW.component_form_id
+      AND f.component_entity_id=NEW.component_entity_id)
+    BEGIN SELECT RAISE(ABORT,'component form must belong to the referenced component entity'); END;
     CREATE INDEX IF NOT EXISTS idx_component_entities_label ON component_entities(canonical_label);
     CREATE INDEX IF NOT EXISTS idx_component_forms_glyph ON component_forms(glyph,script_profile);
     CREATE INDEX IF NOT EXISTS idx_component_registry_glyph ON component_registry_entries(glyph,script_profile);
@@ -256,10 +280,16 @@ def initialize_database(db: sqlite3.Connection) -> None:
       external_id TEXT NOT NULL, local_id TEXT NOT NULL, payload_sha256 TEXT NOT NULL,
       UNIQUE(batch_id,record_type,external_id));
     """)
-    _migrate_schema_v4(db)
-    if db.execute("SELECT 1 FROM schema_migrations WHERE version=?", (SCHEMA_VERSION,)).fetchone() is None:
-        db.execute("INSERT INTO schema_migrations VALUES(?,?)", (SCHEMA_VERSION,_now()))
-    db.commit()
+    # DDL above creates missing tables; all versioned data migration work below is atomic.
+    db.execute("BEGIN IMMEDIATE")
+    try:
+        _migrate_schema_v4(db)
+        if db.execute("SELECT 1 FROM schema_migrations WHERE version=?", (SCHEMA_VERSION,)).fetchone() is None:
+            db.execute("INSERT INTO schema_migrations VALUES(?,?)", (SCHEMA_VERSION,_now()))
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
 
 
 def open_knowledge_database(path: str | Path | None = None) -> sqlite3.Connection:
