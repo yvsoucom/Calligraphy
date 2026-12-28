@@ -8990,3 +8990,16 @@ The data model must keep four concepts distinct:
 - Existing schema-v4 tables, compatibility fields and historical migration records are retained. No v3/v4 compatibility table was dropped.
 - The implementation and regression tests were committed on `research/three-layer-agi`. The tracked SQLite binary must be migrated and its integrity/foreign-key checks and full test suite must be verified by the repository's CI/database-publication workflow before calling the database artifact fully updated.
 - `master` is not modified or merged.
+
+
+### Schema-v5 implementation verification
+
+The schema-v5 implementation and tracked database migration completed successfully on the research branch.
+
+- CI run: 52387481640 — **success**.
+- Layer-2 CWSR conformance: 17 tests passed.
+- Layer-1 authoring tests: 102 tests passed.
+- Complete unittest suite: 264 tests passed, 2 skipped.
+- Database migration step reported schema version 5, SQLite integrity `ok`, and zero foreign-key violations.
+- The CI persistence step committed only `data/layer1_intelligence/knowledge.sqlite3` in database-publication commit `b1fc548706d9ba8d30aec351a48a194ae1b1f2ad`.
+- The branch head after database publication is `b1fc548706d9ba8d30aec351a48a194ae1b1f2ad`. No changes were made to or merged into `master`.
