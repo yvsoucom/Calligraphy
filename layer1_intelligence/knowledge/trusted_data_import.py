@@ -22,6 +22,8 @@ from .knowledge_store import (
     add_claim_evidence,
     open_knowledge_database,
     upsert_source,
+    upsert_character,
+    record_character_form_assessment,
 )
 
 PACKAGE_SCHEMA_VERSION = "1.0.0"
@@ -60,8 +62,11 @@ def validate_package(package: dict[str, Any]) -> dict[str, Any]:
     sources = package.get("sources")
     documents = package.get("documents")
     claims = package.get("claims")
-    if not all(isinstance(x, list) for x in (sources, documents, claims)):
-        raise ValueError("sources, documents and claims must be arrays")
+    characters = package.get("characters", [])
+    character_forms = package.get("character_forms", [])
+    component_entries = package.get("component_registry_entries", [])
+    if not all(isinstance(x, list) for x in (sources, documents, claims, characters, character_forms, component_entries)):
+        raise ValueError("sources, documents, claims, characters, character_forms and component_registry_entries must be arrays")
     if not sources or not documents or not claims:
         raise ValueError("trusted import requires at least one source, document and claim")
 
@@ -108,6 +113,56 @@ def validate_package(package: dict[str, Any]) -> dict[str, Any]:
         if not isinstance(document.get("metadata", {}), dict):
             raise ValueError(f"{key}.metadata must be an object")
 
+    source_ids_set = source_ids
+    character_keys: set[str] = set()
+    for item in characters:
+        if not isinstance(item, dict):
+            raise ValueError("each character must be an object")
+        glyph = _required(item.get("glyph"), "character.glyph")
+        if len(glyph) != 1:
+            raise ValueError("character.glyph must be exactly one Unicode code point")
+        if glyph in character_keys:
+            raise ValueError(f"duplicate character glyph: {glyph}")
+        character_keys.add(glyph)
+        if item.get("document_key") not in document_keys:
+            raise ValueError(f"character {glyph} refers to an unknown document_key")
+
+    form_keys: set[str] = set()
+    for item in character_forms:
+        if not isinstance(item, dict):
+            raise ValueError("each character_form must be an object")
+        glyph = _required(item.get("glyph"), "character_form.glyph")
+        if glyph not in character_keys:
+            raise ValueError(f"character_form {glyph} must reference a character in this package")
+        if item.get("character_form_type") not in {"independent", "compound"}:
+            raise ValueError(f"character_form {glyph} has invalid binary class")
+        if item.get("evidence_status") not in {"provisional", "verified"}:
+            raise ValueError(f"character_form {glyph} has invalid evidence_status")
+        source_ids = item.get("source_ids")
+        if not isinstance(source_ids, list) or not source_ids or any(s not in source_ids_set for s in source_ids):
+            raise ValueError(f"character_form {glyph} must reference declared sources")
+        if glyph in form_keys:
+            raise ValueError(f"duplicate character_form glyph: {glyph}")
+        form_keys.add(glyph)
+        _required(item.get("rationale"), f"character_form {glyph}.rationale")
+
+    component_keys: set[str] = set()
+    for item in component_entries:
+        if not isinstance(item, dict):
+            raise ValueError("each component_registry_entry must be an object")
+        cid = _required(item.get("component_id"), "component_registry_entry.component_id")
+        if cid in component_keys:
+            raise ValueError(f"duplicate component_id: {cid}")
+        component_keys.add(cid)
+        _required(item.get("glyph"), f"{cid}.glyph")
+        _required(item.get("script_profile"), f"{cid}.script_profile")
+        _required(item.get("registry_status"), f"{cid}.registry_status")
+        if item.get("source_id") not in source_ids_set:
+            raise ValueError(f"{cid} refers to an undeclared source_id")
+        if item.get("document_key") not in document_keys:
+            raise ValueError(f"{cid} refers to an unknown document_key")
+        _required(item.get("registry_version"), f"{cid}.registry_version")
+
     claim_keys: set[str] = set()
     for claim in claims:
         if not isinstance(claim, dict):
@@ -132,7 +187,9 @@ def validate_package(package: dict[str, Any]) -> dict[str, Any]:
             _required(item.get("locator"), f"{key}.locator")
 
     return {"imported_by": imported_by, "sources": sources,
-            "documents": documents, "claims": claims}
+            "documents": documents, "claims": claims,
+            "characters": characters, "character_forms": character_forms,
+            "component_registry_entries": component_entries}
 
 
 def import_trusted_package(
@@ -216,7 +273,9 @@ def import_trusted_package(
             document_rows[key] = doc_id
 
         counts = {"sources": len(source_rows), "documents": len(document_rows),
-                  "claims": len(normalized["claims"]), "claim_evidence": 0}
+                  "claims": len(normalized["claims"]), "claim_evidence": 0,
+                  "characters": 0, "character_forms": 0,
+                  "component_registry_entries": 0}
         db.execute(
             "INSERT INTO trusted_import_batches VALUES(?,?,?,?,?)",
             (batch_id, package_sha, normalized["imported_by"], imported_at, _canonical(counts)),
@@ -236,6 +295,70 @@ def import_trusted_package(
                 (batch_id, "document", document["document_key"],
                  str(document_rows[document["document_key"]]), _sha256(document)),
             )
+        for character in normalized["characters"]:
+            glyph = character["glyph"]
+            upsert_character(
+                db, glyph=glyph, script_profile=character.get("script_profile"),
+                language=character.get("language"), notes=character.get("notes"),
+            )
+            db.execute(
+                """INSERT INTO trusted_import_entity_records
+                   (batch_id,record_type,external_id,local_id,payload_sha256)
+                   VALUES(?,?,?,?,?)""",
+                (batch_id, "character", glyph, glyph, _sha256(character)),
+            )
+            counts["characters"] += 1
+
+        for form in normalized["character_forms"]:
+            glyph = form["glyph"]
+            record_character_form_assessment(
+                db, glyph=glyph, character_form_type=form["character_form_type"],
+                evidence_status=form["evidence_status"], rationale=form["rationale"],
+                source_ids=form["source_ids"], reviewer=form.get("reviewer"),
+            )
+            db.execute(
+                """INSERT INTO trusted_import_entity_records
+                   (batch_id,record_type,external_id,local_id,payload_sha256)
+                   VALUES(?,?,?,?,?)""",
+                (batch_id, "character_form", glyph, glyph, _sha256(form)),
+            )
+            counts["character_forms"] += 1
+
+        for component in normalized["component_registry_entries"]:
+            cid = component["component_id"]
+            doc_id = document_rows[component["document_key"]]
+            now = imported_at
+            existing_component = db.execute(
+                "SELECT glyph,script_profile,source_id,document_id,registry_version FROM component_registry_entries WHERE component_id=?",
+                (cid,),
+            ).fetchone()
+            expected = (component["glyph"], component["script_profile"],
+                        component["source_id"], doc_id, component["registry_version"])
+            if existing_component:
+                actual = tuple(existing_component[k] for k in
+                               ("glyph", "script_profile", "source_id", "document_id", "registry_version"))
+                if actual != expected:
+                    raise ValueError(f"component_id {cid} already exists with different registry identity")
+            else:
+                db.execute(
+                    """INSERT INTO component_registry_entries
+                       (component_id,glyph,script_profile,label,role,registry_status,
+                        source_id,document_id,registry_version,metadata_json,created_at,updated_at)
+                       VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    (cid, component["glyph"], component["script_profile"],
+                     component.get("label"), component.get("role"),
+                     component["registry_status"], component["source_id"], doc_id,
+                     component["registry_version"], _canonical(component.get("metadata", {})),
+                     now, now),
+                )
+            db.execute(
+                """INSERT INTO trusted_import_entity_records
+                   (batch_id,record_type,external_id,local_id,payload_sha256)
+                   VALUES(?,?,?,?,?)""",
+                (batch_id, "component_registry_entry", cid, cid, _sha256(component)),
+            )
+            counts["component_registry_entries"] += 1
+
         for claim in normalized["claims"]:
             claim_id = add_claim(
                 db, subject_type=claim["subject_type"], subject_id=claim["subject_id"],
