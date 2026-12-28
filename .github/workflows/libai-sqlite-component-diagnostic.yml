@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: layer1-sqlite-reconcile-\${{ github.ref }}
+  group: layer1-sqlite-reconcile-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
