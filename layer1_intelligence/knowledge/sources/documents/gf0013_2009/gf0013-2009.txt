@@ -5,36 +5,151 @@ Pages: 7
 NOTE: OCR text, where used, is an unverified transcription candidate.
 
 
-===== PDF PAGE 1 | method=pdftotext =====
+===== PDF PAGE 1 | method=tesseract-ocr =====
 
-更多资源请访问: 中国语言文字网   http://www.china-language.gov.cn
-
-
-===== PDF PAGE 2 | method=pdftotext =====
-
-更多资源请访问: 中国语言文字网   http://www.china-language.gov.cn
-
-
-===== PDF PAGE 3 | method=pdftotext =====
-
-更多资源请访问: 中国语言文字网   http://www.china-language.gov.cn
-
-
-===== PDF PAGE 4 | method=pdftotext =====
-
-更多资源请访问: 中国语言文字网   http://www.china-language.gov.cn
+»           . 。        全         oe                 一重重-全
+fr.     —-                               时
+la      rt     又     —¥f-     规     (U,
+GF 0013—2009
+an                ms       ——
+QA Rm SF RM Se
+Specification of the Undecomposable Characters Commonly Used
+in the Modern Chinese
+2009-03-24 发布                                2009-07-01 试行
+中华人民共和国教育部 公章
+国家语言文字工作委员会
+更多资源请访问: 中国语言文字网                                                      http://www.china-lanquage.gov.cn
 
 
-===== PDF PAGE 5 | method=pdftotext =====
+===== PDF PAGE 2 | method=tesseract-ocr =====
 
-更多资源请访问: 中国语言文字网   http://www.china-language.gov.cn
+GF 0013—2009
+A    次
+i 76 ssemeamoeeeneeer epee |
+? BERBER canna emma I
+3. RBM. sncnnnmannnmma casi uatticnamnaiaiaamasenee I
+4 BANU seeceesceeseesccssceseeereeeescseseeeessceeaseoesesesasenesesecseceaseesseesesesseesseesscsssessceesserssersserse |
+5 《现代常用独体字表》 说明 .ee 2
+附录和《资料性附录) 现代常用独体字表音序检索表 0-0 ceseoeseseeserenssveeeeessstertenseneeone 4
+I
+更多资源请访问: 中国语言文字网                                                           http://www.china-lanquage.gov.cn
 
 
-===== PDF PAGE 6 | method=pdftotext =====
+===== PDF PAGE 3 | method=tesseract-ocr =====
 
-更多资源请访问: 中国语言文字网   http://www.china-language.gov.cn
+GF 0013—2009
+前     言
+本规范的附录 A 为资料性附录。
+本规范由教育部语言文字信息管理司归口。
+本规范由国家语言文字工作委员会语言文字规范 (标准) 审定委员会审定。
+本规范由教育部、国家语言文字工作委员会发布。
+本规范起草单位: 中央电化教育馆、清华大学、郑州汉文华软件开发有限公司。
+本规范主要起草人: 陈庆贵 、别良峰、徐谦恕、武祥村、别长福、邢西深、郭柯、徐奕灵。
+il
+更多资源请访问: 中国语言文字网                                                           http://www.china-lanquage.gov.cn
 
 
-===== PDF PAGE 7 | method=pdftotext =====
+===== PDF PAGE 4 | method=tesseract-ocr =====
 
-更多资源请访问: 中国语言文字网   http://www.china-language.gov.cn
+GF 0013—2009
+现代常用独体字规范
+1 范围
+本规范规定了现代汉字中常用的独体字，给出了《现代常用独体字表》。
+本规范适用于识字教育 、辞书编咎，也可供汉字信息处理等参考。
+2 规范性引用文件
+下列文件中的条款通过本规范的引用而成为本规范的条款。凡是注明日期的引用文件，其随后
+所有的修改单 〈不包括勘误的内容) 或修订版均不适用于本规范。凡是不注明日期的引用文件，其
+最新版本适用于本规范。
+GF3001 - 1997 信息处理用 GB13000. 1 字符集汉字部件规范
+GF3003 - 1999 GB13000. 1 字符集汉字字序 (笔画序) 规范
+3 术语和定义
+下列术语和定义适用于本规范。
+3.1 笔画 stroke (GB/T 12200. 2)
+构成汉字楷书字形的最小书写单位。
+3.2 汉字部件 Chinese character component (GB/T 12200.2)
+由笔画组成的具有组配汉字功能的构字单位。
+3.3 成字部件 Character formation component (GF 3001—1997 )
+可以独立成字的部件。
+3.4 汉字结构 Chinese character structure
+部件构成汉字的方式和规则。汉字结构有独体结构和合体结构之分。汉字的合体结构有 12 种，
+分为: EF. EPP. 2G, BPH. Abe. Ab. Ba, AP bef, FH. eh
+Al, ea FY.
+3.5 独体字 undecomposable Chinese character
+由笔画组成、不能或不宜再行拆分、可以构成合体字的汉字。
+4 总则
+4.1 现代常用独体字规范的制定原则
+现代常用独体字规范的制定原则是: 尊重字理、从形出发、立足现代、面向应用。
+]
+更多资源请访问: 中国语言文字网                                                           http://www.china-lanquage.gov.cn
+
+
+===== PDF PAGE 5 | method=tesseract-ocr =====
+
+GF 0013—2009
+4.2 “现代常用独体字的确定规则
+4. 2. 1 “字形结构符合字理和独体字定义的汉字
+如: 一乙日月水火山石田土
+4. 2.2 ”符合独体字定义的草书楷化的简化字
+如: 专书东乐农
+4.2.3 ”交重结构，不能拆分的汉字
+5 《现代常用独体字表》说明
+5.1 本规范根据总则中的原则和规则，在现代汉字的范围内确定了 256 个现代常用独体字，形成
+了《现代常用独体字表》。
+5. 2 《现代常用独体字表》按《GB13000. 1 字符集汉字字序〈笔画序) 规范》的定序规则排序。
+5. 3 ”为方便查检和使用，本规范提供了现代常用独体字表的音序检索表。本表按汉语拼音音序排
+列。多音字取其常用音，同音字按《GB13000.1 字符集汉字字序 (笔画序) 规范》的定序规则排
+序。见附录 A〈资料性附录) 。
+6现代常用独体字表
+ wee | ma
+2
+,
+| [=] |SFFLALAETALS
+3     48 | [J] |千川个夕久么凡丸及
+| fx] |[renyx2
+[+] |PRBBSFRHETKEARES
+|
+i XE
+fl) [kPa a Pak
+.    S | (1 [Fe FREER KH TMRLA RDS
+| Ls] | ARH AW AP
+2
+更多资源请访问: 中国语言文字网                                                           http://www.china-language.gov.cn
+
+
+===== PDF PAGE 6 | method=tesseract-ocr =====
+
+GF 0013一2009
+，
+人首
+a
+a
+Po fs: fiie SY
+
+3
+
+更多资源请访问: 中国语言文字网                                                        htp:Mwwwchina-language.govcn
+
+
+===== PDF PAGE 7 | method=tesseract-ocr =====
+
+GF 0013一2009
+附录 A ( 资料性附录)
+现代常用独体字表音序检索表
+apie CS
+pe AAW AR RREORAR® |
+polo lxymnemarRe
+pete femme
+下nz
+| 5|女下FEPk
+下| xmexnawwnnyxa |
+rm
+pu[o[SerankmemARA
+jnnwsrkk
+poo lexrenemme
+put [WAgmomA
+PW | 16 [RAW EEWBARRGRREDR |
+x ol smaKs eho
+RERAA BK
+了 | 146 |再年丈正之止中重舟州朱主爪专子自
+4
+更多资源请访问: 中国语言文字网                     http://www.china-language.gov.cn
