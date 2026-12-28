@@ -35,6 +35,39 @@ Initialize from the repository root:
 python -m layer1_intelligence.knowledge.knowledge_store init
 ```
 
+### Character knowledge documents (SQLite schema v5)
+
+Schema v5 adds `character_knowledge_documents`, a one-current-document-per-glyph
+store for versioned JSON character knowledge. Its JSON contract is
+`schemas/character-knowledge-v1.0.0.schema.json`. The document can represent:
+
+- character identity and Unicode identity;
+- multiple language-scoped meanings/senses and readings;
+- structural knowledge and references to normalized decomposition records;
+- script-specific forms and observations;
+- epistemic status, uncertainty, conflicts and limitations;
+- references to relational claims, sources and evidence.
+
+The JSON document is deliberately extensible. It is **not** a replacement for
+relational tables: character identity, source/document records, claims and claim
+evidence, component entities/forms, decomposition parts, review decisions and
+revision history remain relational. JSON should refer to those records by ID
+rather than copy their provenance or relationship data. A character knowledge
+document must not be treated as verified merely because it is stored; its
+`knowledge_status` is explicit (`unknown`, `candidate`,
+`source_supported`, `reviewed`, or `validated`).
+
+Python callers can use `upsert_character_knowledge(...)` and
+`get_character_knowledge(...)`. The upsert requires an existing character,
+validates the status and records before/after snapshots in
+`knowledge_revisions`. It does not create semantic facts, approve claims,
+or promote any data into Layer 2.
+
+Schema v5 is an additive migration after v4. The v4 migration remains immutable
+and is still applied first on a fresh/older database. Existing v4 tables and
+legacy compatibility surfaces are retained; no character knowledge is
+fabricated or bulk-populated by this migration.
+
 Human additions are supported from the command line:
 
 ```bash
