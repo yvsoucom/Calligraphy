@@ -249,6 +249,7 @@ class TrustedDataImportTests(unittest.TestCase):
             "script_profile": "standardized_simplified",
             "method": "official_standard_transcription_candidate",
             "raw_expression": "⿰日月",
+            "script_scope": {"script": "standardized_simplified", "region": "CN"},
             "tree": [{"node_type": "operator", "operator_glyph": "⿰", "raw_token": "⿰",
                       "children": [{"node_type": "component", "glyph": "日", "raw_token": "日"},
                                    {"node_type": "component", "glyph": "月", "raw_token": "月"}]}],
@@ -278,6 +279,11 @@ class TrustedDataImportTests(unittest.TestCase):
                 ).fetchall()
                 self.assertEqual(len(rows), 2)
                 self.assertTrue(all(row["status"] == "candidate" for row in rows))
+                self.assertEqual(rows[0]["raw_expression"], "⿰日月")
+                self.assertEqual(
+                    __import__("json").loads(rows[0]["script_scope_json"]),
+                    {"region": "CN", "script": "standardized_simplified"},
+                )
                 self.assertEqual(db.execute(
                     "SELECT COUNT(*) FROM trusted_import_decomposition_records"
                 ).fetchone()[0], 2)
@@ -378,6 +384,9 @@ class TrustedDataImportTests(unittest.TestCase):
             try:
                 before = db.execute("SELECT decomposition_id,parts_json FROM character_decompositions").fetchall()
                 db.execute("DROP TABLE trusted_import_decomposition_records")
+                db.execute("ALTER TABLE character_decompositions DROP COLUMN raw_expression")
+                db.execute("ALTER TABLE character_decompositions DROP COLUMN script_scope_json")
+                db.execute("ALTER TABLE decomposition_evidence DROP COLUMN document_id")
                 db.execute("DELETE FROM schema_migrations WHERE version=6")
                 db.commit()
             finally:
@@ -386,9 +395,14 @@ class TrustedDataImportTests(unittest.TestCase):
             try:
                 after = db.execute("SELECT decomposition_id,parts_json FROM character_decompositions").fetchall()
                 self.assertEqual([tuple(row) for row in before], [tuple(row) for row in after])
-                self.assertEqual(1, db.execute(
+                self.assertEqual(6, db.execute(
                     "SELECT MAX(version) FROM schema_migrations"
                 ).fetchone()[0])
+                columns = {row["name"] for row in db.execute("PRAGMA table_info(character_decompositions)")}
+                self.assertIn("raw_expression", columns)
+                self.assertIn("script_scope_json", columns)
+                evidence_columns = {row["name"] for row in db.execute("PRAGMA table_info(decomposition_evidence)")}
+                self.assertIn("document_id", evidence_columns)
                 self.assertIsNotNone(db.execute(
                     "SELECT 1 FROM sqlite_master WHERE type='table' AND name='trusted_import_decomposition_records'"
                 ).fetchone())

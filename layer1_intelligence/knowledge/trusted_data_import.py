@@ -301,7 +301,13 @@ def _prepare_decomposition_nodes(
     for node in nodes:
         node_type = node.get("node_type", "component")
         result = {key: value for key, value in node.items()
-                  if key not in {"children", "glyph", "operator_glyph", "node_type"}}
+                  if key not in {"children", "glyph", "operator_glyph", "node_type", "metadata"}}
+        metadata = dict(node.get("metadata", {}))
+        for extra_key, extra_value in node.items():
+            if extra_key not in {"children", "glyph", "operator_glyph", "node_type",
+                                 "metadata", "sequence", "role", "position", "raw_token"}:
+                metadata[extra_key] = extra_value
+        result["metadata"] = metadata
         result["node_type"] = node_type
         if node_type == "component":
             glyph = _required(node.get("glyph"), "component glyph")
@@ -571,6 +577,12 @@ def import_trusted_package(
                 parts=enriched_nodes, source_ids=[source_id], method=item["method"],
                 notes=notes, created_by=normalized["imported_by"],
             )
+            if normalized["schema_version"] == PACKAGE_SCHEMA_VERSION_V2:
+                db.execute(
+                    """UPDATE character_decompositions
+                       SET raw_expression=?,script_scope_json=? WHERE decomposition_id=?""",
+                    (item["raw_expression"], _canonical(item.get("script_scope", {})), decomposition_id),
+                )
             for evidence in evidence_items:
                 evidence_source = evidence.get("source_id", source_id)
                 evidence_document_id = document_rows[evidence.get("document_key", item["document_key"])]
@@ -589,8 +601,12 @@ def import_trusted_package(
                  decomposition_id, payload_sha, imported_at),
             )
             def node_counts(nodes):
-                return (sum(1 for node in nodes if node["node_type"] == "component"),
-                        len(nodes) + sum(node_counts(node.get("children", []))[1] for node in nodes))
+                component_total, node_total = 0, 0
+                for node in nodes:
+                    child_components, child_nodes = node_counts(node.get("children", []))
+                    component_total += (1 if node["node_type"] == "component" else 0) + child_components
+                    node_total += 1 + child_nodes
+                return component_total, node_total
             component_count, node_count = node_counts(enriched_nodes)
             counts["decompositions"] += 1
             counts["decomposition_parts"] += node_count

@@ -150,6 +150,8 @@ def _migrate_schema_v6(db: sqlite3.Connection) -> None:
         db, "decomposition_evidence", "document_id",
         "INTEGER REFERENCES source_documents(document_id)",
     )
+    _ensure_column(db, "character_decompositions", "raw_expression", "TEXT")
+    _ensure_column(db, "character_decompositions", "script_scope_json", "TEXT")
     db.execute("""CREATE TABLE IF NOT EXISTS trusted_import_decomposition_records(
       record_id INTEGER PRIMARY KEY,
       batch_id TEXT NOT NULL REFERENCES trusted_import_batches(batch_id),
