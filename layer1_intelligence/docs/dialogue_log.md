@@ -8583,3 +8583,30 @@ The test is an offline score-composition/validation test, not a test of web disc
 ### Generator syntax correction
 
 Li Bai run #68 (`52358616471`) confirmed that the post-focused-test database guard passes, proving the focused test suite no longer changes the tracked database. The generation step then stopped on a Python syntax error in `tools/generate_cwsr_score.py`: while normalizing the CLI docstring's escaped newlines, the same replacement unintentionally converted the coverage-output string literal `"\\n"` into a literal line break. Corrected that one string literal; no generation logic or database policy changed. The next workflow run will recheck generation, the final database guard, ephemeral coverage validation and score-only publication.
+
+
+### Final verification — Li Bai score-only workflow passes
+
+GitHub Actions Li Bai regeneration run #69 (`52358792522`) completed successfully on commit `d9f0629ad29313e32c0e80d6dd3f27547c941c3a`.
+
+- Focused Hanzi Writer fallback, general composer, character-form classification and Layer-2 schema/semantic tests: **passed**.
+- Intermediate guard immediately after focused tests: **passed**; the tests left `data/layer1_intelligence/knowledge.sqlite3` unchanged.
+- General composer regeneration of the canonical Li Bai score: **passed** (20 characters, 20 stroke plans, 153 stroke instances).
+- Ephemeral coverage report: **passed** JSON readability validation; it remained under `RUNNER_TEMP` and was not published.
+- Final database unchanged guard after generation: **passed**.
+- Workspace allowlist and score-only publication step: **passed**.
+- No generated score commit was needed because the canonical score remained byte-identical (Git blob SHA `4098dafca7030dcd2ada508eb79fd87b93ef6233`). The branch head remained `d9f0629ad29313e32c0e80d6dd3f27547c941c3a` after the workflow, confirming no generated database, coverage, or score commit was pushed.
+
+Full Calligraphy CI run #2533 (`52358792540`) also completed successfully, including the CWSR schema/semantic conformance tests and complete unittest suite.
+
+### Final outcome
+
+The unintended database writes were traced to two test/research persistence paths: the missing-credential character-form research branch and the offline Yan family-stele composer integration test. The score-generation CLI now exposes `--no-research-persistence`, and the Li Bai workflow uses it. The offline integration test explicitly disables web research and research-report persistence. The intermediate and final database guards both pass. Read-only retrieval from the tracked Layer-1 database remains available; no database import/checkpoint/publication or coverage publication occurs in the Li Bai workflow. The canonical score remains conditionally publishable only when it changes.
+
+Relevant commits:
+- Implementation and persistence control: `e3a3d2eed7ae4f6b14efa346dd9818fcf78ec14c`.
+- Intermediate test-stage guard: `16552695035a87e03e3d31ef1a7b2db8a2f0b83b`.
+- Offline composer integration-test isolation: `4749448af357b79301d54776dc6f8803cb5f1acb`.
+- Coverage-output newline correction: `d9f0629ad29313e32c0e80d6dd3f27547c941c3a`.
+
+All changes were made on `research/three-layer-agi`; `master` was not modified.
