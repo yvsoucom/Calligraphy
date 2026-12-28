@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "batch_id": "gf0011-gf0012-metadata-and-scope-candidates-2026-12-28-v1",
+  "batch_id": "gf0011-gf0012-authoritative-source-scope-2026-12-28-v2",
   "imported_by": "Layer-1 project maintainer",
   "sources": [
     {
@@ -14,7 +14,7 @@
       "rights_notes": "No redistribution permission asserted. This import stores source metadata and scoped catalogue facts only; exact repository PDF identity remains pending.",
       "trust_assessment": {
         "status": "trusted",
-        "basis": "The project source registry identifies this as an official Ministry of Education / National Language Commission standard and records its scope and historical status. This assessment authenticates source identity and metadata only; it does not certify a transcription of the PDF tables.",
+        "basis": "AUTHORITY ASSESSMENT: This is an official Chinese national language standard issued by the Ministry of Education / National Language Commission. The standard is trusted and authoritative for its stated normative scope and edition. The authority of the standard does not depend on whether a particular repository copy's bytes have yet been independently re-hashed. Repository-file identity, page completeness, OCR accuracy, and row-level transcription are separate provenance/processing checks and must be recorded separately; they do not downgrade the standard's authority.",
         "assessed_by": "Layer-1 source metadata audit",
         "assessed_at": "2026-12-28T00:00:00Z",
         "scope": {
@@ -29,7 +29,9 @@
           "repository_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf0011_2009/gf0011-2009.pdf",
           "git_blob_sha1": "4745e24f580fee13b4703c16c7d605553a788ea8",
           "size_bytes": 1188569,
-          "file_identity_status": "standard_identity_corroborated_pdf_file_identity_pending"
+          "file_identity_status": "standard_identity_corroborated_pdf_file_identity_pending",
+          "authority_status": "official_national_language_standard_authoritative_within_stated_scope",
+          "transcription_validation_status": "not_yet_completed"
         }
       }
     },
@@ -44,7 +46,7 @@
       "rights_notes": "No redistribution permission asserted for the repository PDF. The separate Wikimedia-hosted copy's public-domain assertion is not transferred to this repository copy.",
       "trust_assessment": {
         "status": "trusted",
-        "basis": "The project source registry identifies this as an official Ministry of Education / National Language Commission standard and records its stated GB 13000.1 assignment scope and normative dependency on GF 0011—2009. This assessment authenticates source identity and metadata only; it does not certify a transcription of the 20,902 assignments.",
+        "basis": "AUTHORITY ASSESSMENT: This is an official Chinese national language standard issued by the Ministry of Education / National Language Commission. The standard is trusted and authoritative for its stated normative scope and edition. The authority of the standard does not depend on whether a particular repository copy's bytes have yet been independently re-hashed. Repository-file identity, page completeness, OCR accuracy, and row-level transcription are separate provenance/processing checks and must be recorded separately; they do not downgrade the standard's authority.",
         "assessed_by": "Layer-1 source metadata audit",
         "assessed_at": "2026-12-28T00:00:00Z",
         "scope": {
@@ -62,7 +64,9 @@
           "git_blob_sha1": "64c9c0582b60c959d9dd9fa591ff466e5348fd1a",
           "size_bytes": 22284732,
           "file_identity_status": "official_document_identity_corroborated_committed_pdf_identity_pending",
-          "repository_pdf_identity_note": "This is an indexing assignment standard, not a character-component decomposition. It normatively depends on GF 0011—2009. The committed PDF's byte size differs from the separately indexed Wikimedia copy (22,284,732 vs 22,152,182 bytes), so file identity/page completeness and SHA-256 remain unverified."
+          "repository_pdf_identity_note": "This is an indexing assignment standard, not a character-component decomposition. It normatively depends on GF 0011—2009. The committed PDF's byte size differs from the separately indexed Wikimedia copy (22,284,732 vs 22,152,182 bytes), so file identity/page completeness and SHA-256 remain unverified.",
+          "authority_status": "official_national_language_standard_authoritative_within_stated_scope",
+          "transcription_validation_status": "not_yet_completed"
         }
       }
     }
@@ -86,7 +90,10 @@
         "size_bytes": 1188569,
         "file_identity_status": "pending_independent_byte_and_page_verification",
         "extraction_status": "metadata_only_no_radical_rows_transcribed",
-        "official_pdf_reference": "https://yuyan.sou.edu.cn/_upload/article/files/e3/41/c934ec8142b9a9881daf5cb41276/b92d0748-c7ac-4849-a009-a663b8b689c6.pdf"
+        "official_pdf_reference": "https://yuyan.sou.edu.cn/_upload/article/files/e3/41/c934ec8142b9a9881daf5cb41276/b92d0748-c7ac-4849-a009-a663b8b689c6.pdf",
+        "source_authority_status": "official_national_language_standard_authoritative_within_stated_scope",
+        "repository_file_identity_status": "pending_independent_byte_and_page_verification",
+        "transcription_validation_status": "not_yet_completed"
       }
     },
     {
@@ -108,7 +115,10 @@
         "file_identity_status": "pending_independent_byte_and_page_verification",
         "extraction_status": "metadata_only_no_character_assignments_transcribed",
         "official_pdf_url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/GB_13000.1_%E5%AD%97%E7%AC%A6%E9%9B%86%E6%B1%89%E5%AD%97%E9%83%A8%E9%A6%96%E5%BD%92%E9%83%A8%E8%A7%84%E8%8C%83.pdf",
-        "known_copy_size_discrepancy": "Repository copy 22,284,732 bytes; separately indexed Wikimedia copy 22,152,182 bytes. Do not treat them as identical."
+        "known_copy_size_discrepancy": "Repository copy 22,284,732 bytes; separately indexed Wikimedia copy 22,152,182 bytes. Do not treat them as identical.",
+        "source_authority_status": "official_national_language_standard_authoritative_within_stated_scope",
+        "repository_file_identity_status": "pending_independent_byte_and_page_verification",
+        "transcription_validation_status": "not_yet_completed"
       }
     }
   ],
