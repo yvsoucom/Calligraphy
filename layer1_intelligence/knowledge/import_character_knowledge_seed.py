@@ -39,17 +39,25 @@ def _load_json(path: Path) -> dict[str, Any]:
 def _ensure_source_documents(db: sqlite3.Connection, sources: list[dict[str, Any]]) -> dict[str, int]:
     document_ids: dict[str, int] = {}
     for source in sources:
-        upsert_source(
-            db,
-            source_id=source["source_id"],
-            title=source["title"],
-            url=source["url"],
-            publisher=source.get("publisher"),
-            source_type=source.get("source_type", "unspecified"),
-            license=source.get("license"),
-            rights_status=source.get("rights_status", "unknown"),
-            rights_notes=source.get("rights_notes"),
-        )
+        existing_source = db.execute(
+            "SELECT url FROM sources WHERE source_id=?", (source["source_id"],)
+        ).fetchone()
+        if existing_source is None:
+            upsert_source(
+                db,
+                source_id=source["source_id"],
+                title=source["title"],
+                url=source["url"],
+                publisher=source.get("publisher"),
+                source_type=source.get("source_type", "unspecified"),
+                license=source.get("license"),
+                rights_status=source.get("rights_status", "unknown"),
+                rights_notes=source.get("rights_notes"),
+            )
+        elif existing_source["url"] != source["url"]:
+            raise ValueError(
+                f"Source ID collision for {source['source_id']}: refusing to replace its URL"
+            )
         db.execute(
             """INSERT OR IGNORE INTO source_documents
                (source_id,url,title,retrieved_at,content_sha256,excerpt,locator,metadata_json)
@@ -150,13 +158,17 @@ def import_seed(database_path: str | Path | None = None, seed_path: str | Path =
 
         for item in characters:
             glyph = item["glyph"]
-            upsert_character(
-                db,
-                glyph=glyph,
-                script_profile="kaishu",
-                language="zh-Hans",
-                notes="Included in the Li Bai 静夜思 poem-body character knowledge seed; see the versioned JSON package.",
-            )
+            character_exists = db.execute(
+                "SELECT 1 FROM characters WHERE glyph=?", (glyph,)
+            ).fetchone()
+            if character_exists is None:
+                upsert_character(
+                    db,
+                    glyph=glyph,
+                    script_profile="kaishu",
+                    language="zh-Hans",
+                    notes="Included in the Li Bai 静夜思 poem-body character knowledge seed; see the versioned JSON package.",
+                )
             dictionary_source_id = item["dictionary_source_id"]
             dictionary_source = source_by_id[dictionary_source_id]
             claim_ids: list[int] = []
@@ -323,12 +335,7 @@ def import_seed(database_path: str | Path | None = None, seed_path: str | Path =
                 raise ValueError(f"Knowledge schema validation failed for {glyph}: {errors[0].message}")
 
             existing = get_character_knowledge(db, glyph=glyph)
-            if (
-                existing is None
-                or existing["knowledge_schema_version"] != seed["knowledge_schema_version"]
-                or existing["knowledge_status"] != seed["knowledge_status"]
-                or existing["knowledge"] != knowledge
-            ):
+            if existing is None:
                 upsert_character_knowledge(
                     db,
                     glyph=glyph,
@@ -338,6 +345,15 @@ def import_seed(database_path: str | Path | None = None, seed_path: str | Path =
                     actor="seed-importer",
                 )
                 changed_documents += 1
+            elif (
+                existing["knowledge_schema_version"] != seed["knowledge_schema_version"]
+                or existing["knowledge_status"] != seed["knowledge_status"]
+                or existing["knowledge"] != knowledge
+            ):
+                raise ValueError(
+                    f"Existing knowledge document for {glyph} differs from this seed; "
+                    "refusing to overwrite existing knowledge. Review and merge explicitly."
+                )
 
         db.commit()
         return {
