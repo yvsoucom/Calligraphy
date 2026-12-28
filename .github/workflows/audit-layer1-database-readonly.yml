@@ -1,0 +1,117 @@
+name: Read-only Layer-1 database audit
+
+on:
+  push:
+    branches:
+      - research/three-layer-agi
+    paths:
+      - .github/workflows/audit-layer1-database-readonly.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+        with:
+          ref: research/three-layer-agi
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Audit tracked SQLite database without writes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import sqlite3
+          from pathlib import Path
+          from datetime import datetime, timezone
+
+          path = Path("data/layer1_intelligence/knowledge.sqlite3")
+          if not path.is_file():
+              raise SystemExit(f"Database not found: {path}")
+
+          uri = path.resolve().as_uri() + "?mode=ro"
+          db = sqlite3.connect(uri, uri=True)
+          db.row_factory = sqlite3.Row
+
+          report = {
+              "database": str(path),
+              "audit_time": datetime.now(timezone.utc).isoformat(),
+              "file_size_bytes": path.stat().st_size,
+          }
+
+          try:
+              report["integrity_check"] = [
+                  row[0] for row in db.execute("PRAGMA integrity_check")
+              ]
+              report["foreign_key_violations"] = [
+                  dict(row) for row in db.execute("PRAGMA foreign_key_check")
+              ]
+
+              tables = [
+                  row["name"] for row in db.execute("""
+                      SELECT name FROM sqlite_master
+                      WHERE type='table' AND name NOT LIKE 'sqlite_%'
+                      ORDER BY name
+                  """)
+              ]
+
+              report["tables"] = {}
+              for table in tables:
+                  quoted = '"' + table.replace('"', '""') + '"'
+                  report["tables"][table] = db.execute(
+                      f"SELECT COUNT(*) FROM {quoted}"
+                  ).fetchone()[0]
+
+              report["schema_migrations"] = [
+                  dict(row) for row in db.execute(
+                      "SELECT * FROM schema_migrations ORDER BY version"
+                  )
+              ] if "schema_migrations" in tables else None
+
+              report["schema_objects"] = [
+                  dict(row) for row in db.execute("""
+                      SELECT type, name, tbl_name, sql
+                      FROM sqlite_master
+                      WHERE type IN ('table', 'index', 'trigger')
+                      ORDER BY type, name
+                  """)
+              ]
+
+          finally:
+              db.close()
+
+          report["checks"] = {
+              "integrity_ok": report["integrity_check"] == ["ok"],
+              "foreign_keys_ok": not report["foreign_key_violations"],
+          }
+
+          Path("database-audit-report.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2),
+              encoding="utf-8"
+          )
+
+          print(json.dumps(report["checks"], indent=2))
+
+          if not all(report["checks"].values()):
+              raise SystemExit("Database audit detected integrity or FK problems.")
+          PY
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layer1-read-only-database-audit
+          path: database-audit-report.json
+          if-no-files-found: warn

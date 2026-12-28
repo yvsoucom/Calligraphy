@@ -1025,6 +1025,202 @@ def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_propo
 
 
 
+def _apply_sqlite_candidate_decompositions(
+    score: dict[str, Any], sqlite_report: dict[str, Any], request: AuthoringRequest,
+    knowledge_root: Path,
+) -> dict[str, Any]:
+    """Attach exact-glyph Layer-1 SQLite decompositions as visibly provisional parts.
+
+    SQLite remains read-only. Candidate status, evidence, reviewer metadata and
+    limitations are retained; no candidate is promoted or used to assign strokes.
+    """
+    report = {
+        "database_status": sqlite_report.get("status"),
+        "candidate_records_examined": 0,
+        "candidate_occurrences_attached": 0,
+        "candidate_glyphs": [],
+        "components_attached": 0,
+        "independent_glyphs_skipped": [],
+        "explicit_occurrences_preferred": [],
+        "policy": (
+            "Exact glyph and script-profile match; non-rejected, non-approved database "
+            "decompositions are attached as candidate parts before file-based candidates. "
+            "Human-supplied component trees take precedence. Candidate parts never "
+            "establish stroke ownership or verified character form."
+        ),
+    }
+    if sqlite_report.get("status") != "retrieved":
+        report["status"] = "sqlite_candidates_unavailable"
+        return report
+
+    standard = _load_gf0013_independent_characters(knowledge_root)
+    simplified_scope = request.language in {"zh-Hans", "zh-CN"}
+    candidates_by_glyph: dict[str, list[dict[str, Any]]] = {}
+    for record in sqlite_report.get("candidate_decompositions", []):
+        if not isinstance(record, dict):
+            continue
+        # Rejected records are retained in the DB for audit but are not candidates
+        # for authoring. Only explicit candidate/review-needed states are eligible.
+        if record.get("status") not in {"candidate", "needs_review"}:
+            continue
+        if record.get("script_profile") != request.script_profile:
+            continue
+        glyph = record.get("glyph")
+        if not isinstance(glyph, str) or len(glyph) != 1:
+            continue
+        report["candidate_records_examined"] += 1
+        candidates_by_glyph.setdefault(glyph, []).append(record)
+
+    provenance = score.setdefault("provenance", [])
+    attached_glyphs: set[str] = set()
+    for page in score.get("work", {}).get("pages", []):
+        for line in page.get("lines", []):
+            for character in line.get("characters", []):
+                glyph = character.get("glyph")
+                records = candidates_by_glyph.get(glyph, [])
+                if not records:
+                    continue
+                if standard["available"] and simplified_scope and glyph in standard["characters"]:
+                    report["independent_glyphs_skipped"].append(glyph)
+                    continue
+                character_id = character.get("character_id", "character")
+                if (character_id in request.component_trees or glyph in request.component_trees):
+                    report["explicit_occurrences_preferred"].append(character_id)
+                    continue
+
+                attributes = character.setdefault("information", {}).setdefault("attributes", {})
+                candidate_sets = []
+                typed_components = []
+                for record in records:
+                    decomposition_id = record.get("decomposition_id")
+                    provenance_id = f"prov-layer1-sqlite-decomposition-{decomposition_id}"
+                    source_ids = list(dict.fromkeys(
+                        item for item in record.get("source_ids", []) if isinstance(item, str) and item
+                    ))
+                    evidence = [
+                        deepcopy(item) for item in record.get("evidence", [])
+                        if isinstance(item, dict)
+                    ]
+                    provenance_description = (
+                        f"SQLite decomposition candidate {decomposition_id} for exact glyph {glyph!r}, "
+                        f"script {request.script_profile}; status={record.get('status')}; "
+                        f"method={record.get('method')}; source IDs={source_ids}; "
+                        f"reviewer={record.get('reviewed_by')!r}; reviewed_at={record.get('reviewed_at')!r}; "
+                        f"review rationale={record.get('review_rationale')!r}. "
+                        "Attached provisionally; review is not approval."
+                    )
+                    if not any(
+                        isinstance(item, dict) and item.get("provenance_id") == provenance_id
+                        for item in provenance
+                    ):
+                        provenance.append({
+                            "provenance_id": provenance_id,
+                            "epistemic_status": "sourced",
+                            "source": "Layer-1 SQLite knowledge database",
+                            "description": provenance_description,
+                        })
+                    parts = record.get("parts", [])
+                    if not isinstance(parts, list) or not parts:
+                        continue
+                    part_ids: dict[int, str] = {}
+                    for part in parts:
+                        if not isinstance(part, dict):
+                            continue
+                        sequence = part.get("sequence")
+                        if isinstance(sequence, int) and not isinstance(sequence, bool):
+                            part_ids[sequence] = (
+                                f"{character_id}:sqlite-decomposition:{decomposition_id}:part:{sequence}"
+                            )
+                    local_components = []
+                    for part in parts:
+                        if not isinstance(part, dict):
+                            continue
+                        sequence = part.get("sequence")
+                        part_glyph = part.get("glyph")
+                        if (not isinstance(sequence, int) or isinstance(sequence, bool)
+                                or not isinstance(part_glyph, str) or len(part_glyph) != 1):
+                            continue
+                        component_id = part_ids[sequence]
+                        child_ids = [
+                            part_ids[child.get("sequence")]
+                            for child in parts
+                            if isinstance(child, dict)
+                            and child.get("parent_sequence") == sequence
+                            and child.get("sequence") in part_ids
+                        ]
+                        typed = {
+                            "component_id": component_id,
+                            "glyph": part_glyph,
+                            "role": part.get("role") or "structural_component",
+                            "decomposition_status": "candidate",
+                            "origin": "sourced",
+                            "source_refs": source_ids,
+                            "provenance_refs": [provenance_id],
+                            "notes": (
+                                f"Layer-1 SQLite candidate decomposition {decomposition_id}, part {sequence}; "
+                                "provisional only, requires human review. No stroke ownership is inferred."
+                            ),
+                        }
+                        parent_sequence = part.get("parent_sequence")
+                        if parent_sequence in part_ids:
+                            typed["parent_component_id"] = part_ids[parent_sequence]
+                        if child_ids:
+                            typed["child_component_ids"] = child_ids
+                        if isinstance(part.get("position"), str) and part["position"]:
+                            typed["position"] = part["position"]
+                        local_components.append(typed)
+                    typed_components.extend(local_components)
+                    candidate_sets.append({
+                        "decomposition_id": decomposition_id,
+                        "status": record.get("status"),
+                        "method": record.get("method"),
+                        "notes": record.get("notes"),
+                        "parts": deepcopy(parts),
+                        "source_ids": source_ids,
+                        "evidence": evidence,
+                        "created_by": record.get("created_by"),
+                        "created_at": record.get("created_at"),
+                        "reviewed_by": record.get("reviewed_by"),
+                        "reviewed_at": record.get("reviewed_at"),
+                        "review_rationale": record.get("review_rationale"),
+                        "provenance_refs": [provenance_id],
+                        "review_required": True,
+                        "epistemic_status": "SOURCED_CANDIDATE",
+                        "limitations": [
+                            "Database candidate is not a reviewed or approved character decomposition.",
+                            "Candidate component parts do not establish calligraphic component membership of strokes.",
+                            "No component-local stroke order, geometry, or brush execution is inferred.",
+                        ],
+                    })
+                if not typed_components:
+                    continue
+                # Preserve competing DB records as separate candidate sets in the
+                # metadata. The typed parts remain individually marked candidate.
+                character["components"] = typed_components
+                attributes["character_component_structure"] = {
+                    "status": "SQLITE_DECOMPOSITION_CANDIDATE",
+                    "epistemic_status": "SOURCED_CANDIDATE",
+                    "review_required": True,
+                    "script_profile": request.script_profile,
+                    "candidate_decompositions": candidate_sets,
+                    "provenance_refs": list(dict.fromkeys(
+                        ref for item in candidate_sets for ref in item["provenance_refs"]
+                    )),
+                    "limitations": [
+                        "Database candidates are displayed for review, not promoted to verified structure.",
+                        "Multiple candidate records are alternatives, not a merged decomposition.",
+                        "No stroke ownership, component-local stroke order, geometry, or brush execution is inferred.",
+                    ],
+                }
+                report["candidate_occurrences_attached"] += 1
+                report["components_attached"] += len(typed_components)
+                attached_glyphs.add(glyph)
+
+    report["candidate_glyphs"] = sorted(attached_glyphs)
+    report["status"] = "attached" if report["candidate_occurrences_attached"] else "no_applicable_candidates"
+    return report
+
+
 def _attach_character_component_candidates(
     score: dict[str, Any], knowledge_root: Path
 ) -> dict[str, Any]:
@@ -1072,6 +1268,10 @@ def _attach_character_component_candidates(
             for character in line.get("characters", []):
                 record = by_glyph.get(character.get("glyph"))
                 if not record:
+                    continue
+                # A matching SQLite candidate is the preferred database-first
+                # decomposition; do not replace its typed parts with file candidates.
+                if character.get("components"):
                     continue
                 attributes = character.setdefault("information", {}).setdefault("attributes", {})
                 # Also expose the recursive candidate through the typed v1.2.1
@@ -1638,6 +1838,7 @@ def compose_score(
     external_character_evidence: list[dict[str, Any]] | None = None,
     cns11643_online: bool = False,
     knowledge_database_path: Path | None = None,
+    persist_research_reports: bool = True,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
     _validate_request(request)
@@ -1725,6 +1926,9 @@ def compose_score(
     sqlite_knowledge = retrieve_sqlite_knowledge(
         database_path, glyphs=_calligraphic_glyphs(request.text),
         script_profile=request.script_profile,
+    )
+    sqlite_component_coverage = _apply_sqlite_candidate_decompositions(
+        score, sqlite_knowledge, request, effective_knowledge_root,
     )
     # Then resolve exact local file-based character records. Where only a
     # source-ordered segmentation record exists, only stroke identities/order
@@ -1814,6 +2018,7 @@ def compose_score(
     coverage["script_component_registry"] = component_registry_coverage
     coverage["component_stroke_sequence_inference"] = component_sequence_inference
     coverage["sqlite_knowledge"] = sqlite_knowledge
+    coverage["sqlite_component_decompositions"] = sqlite_component_coverage
     coverage["knowledge_retrieval_order"] = [
         "shared_layer1_sqlite_database",
         "local_layer1_file_records",
@@ -1932,6 +2137,7 @@ def compose_score(
             script_profile=request.script_profile,
             knowledge_root=effective_knowledge_root, enabled=use_web_research,
             read_limit=research_read_limit,
+            persist_report=persist_research_reports,
         )
     else:
         character_form_web_research = {

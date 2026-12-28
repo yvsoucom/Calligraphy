@@ -1,0 +1,603 @@
+{
+  "$comment": "Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the repository-root LICENSE file. Original concise paraphrases; third-party source rights are recorded separately.",
+  "package_schema_version": "1.0.0",
+  "package_id": "libai-jingyesi-character-knowledge-seed-v1.0.0",
+  "title": "Li Bai — 静夜思: first evidence-backed character knowledge seed",
+  "scope": {
+    "work": "静夜思",
+    "author": "李白",
+    "period": "Tang dynasty",
+    "included_text": "poem body only",
+    "included_glyph_count": 17,
+    "excluded_title_glyphs": [
+      "静",
+      "夜"
+    ],
+    "script_profile": "kaishu score context only; no calligraphic form claims are made"
+  },
+  "knowledge_schema_version": "1.0.0",
+  "knowledge_status": "source_supported",
+  "sources": [
+    {
+      "source_id": "zdic-5e8a",
+      "title": "汉典：床 字条",
+      "url": "https://zdic.net/hans/%E5%BA%8A",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-524d",
+      "title": "汉典：前 字条",
+      "url": "https://zdic.net/hans/%E5%89%8D",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-660e",
+      "title": "汉典：明 字条",
+      "url": "https://zdic.net/hans/%E6%98%8E",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-6708",
+      "title": "汉典：月 字条",
+      "url": "https://zdic.net/hans/%E6%9C%88",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-5149",
+      "title": "汉典：光 字条",
+      "url": "https://zdic.net/hans/%E5%85%89",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-7591",
+      "title": "汉典：疑 字条",
+      "url": "https://zdic.net/hans/%E7%96%91",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-662f",
+      "title": "汉典：是 字条",
+      "url": "https://zdic.net/hans/%E6%98%AF",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-5730",
+      "title": "汉典：地 字条",
+      "url": "https://zdic.net/hans/%E5%9C%B0",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-4e0a",
+      "title": "汉典：上 字条",
+      "url": "https://zdic.net/hans/%E4%B8%8A",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-971c",
+      "title": "汉典：霜 字条",
+      "url": "https://zdic.net/hans/%E9%9C%9C",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-4e3e",
+      "title": "汉典：举 字条",
+      "url": "https://zdic.net/hans/%E4%B8%BE",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-5934",
+      "title": "汉典：头 字条",
+      "url": "https://zdic.net/hans/%E5%A4%B4",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-671b",
+      "title": "汉典：望 字条",
+      "url": "https://zdic.net/hans/%E6%9C%9B",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-4f4e",
+      "title": "汉典：低 字条",
+      "url": "https://zdic.net/hans/%E4%BD%8E",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-601d",
+      "title": "汉典：思 字条",
+      "url": "https://zdic.net/hans/%E6%80%9D",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-6545",
+      "title": "汉典：故 字条",
+      "url": "https://zdic.net/hans/%E6%95%85",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "zdic-4e61",
+      "title": "汉典：乡 字条",
+      "url": "https://zdic.net/hans/%E4%B9%A1",
+      "publisher": "汉典 (zdic.net)",
+      "source_type": "dictionary_entry",
+      "rights_status": "unknown",
+      "rights_notes": "Concise lexical metadata is paraphrased, not reproduced. Website reuse terms have not been independently cleared.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "拼音；基本解释",
+      "excerpt": "Entry provides modern Mandarin reading(s) and core lexical senses; consult the cited entry for full scope.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "modern lexical reference",
+        "trust_note": "secondary dictionary aggregator; not sole authority for historical or calligraphic claims"
+      }
+    },
+    {
+      "source_id": "wikisource-libai-jingyesi",
+      "title": "静夜思 — 维基文库校录页面",
+      "url": "https://zh.wikisource.org/zh-hans/%E9%9D%99%E5%A4%9C%E6%80%9D",
+      "publisher": "维基文库 contributors",
+      "source_type": "literary_text_compilation",
+      "rights_status": "unknown",
+      "rights_notes": "Li Bai's Tang poem is public domain; compilation/editorial apparatus has separate rights status and is not reproduced.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "汇编版；各版本",
+      "excerpt": "The page records the commonly circulated text and variant readings including 看月光 and 望山月.",
+      "metadata": {
+        "language": "zh-Hans",
+        "use_scope": "textual witness and variant discovery",
+        "trust_note": "compilation of cited witnesses, not an autograph manuscript"
+      }
+    },
+    {
+      "source_id": "hk-edb-jingyesi-commentary-20250308",
+      "title": "中國文言經典名篇賞析（六）：《靜夜思》鑑賞",
+      "url": "https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/chi-edu/resources/primary/lang/pdp/20250308_PDF.pdf",
+      "publisher": "Education Bureau, Hong Kong SAR",
+      "source_type": "government_education_commentary",
+      "rights_status": "unknown",
+      "rights_notes": "Government education publication; reuse terms not independently cleared. Only factual notes and paraphrases are recorded.",
+      "retrieved_at": "2026-12-29T00:00:00+08:00",
+      "locator": "PDF p.19; 靜夜思注釋及賞析",
+      "excerpt": "Commentary notes several proposed interpretations of 床 and explains the poem as homesickness; it also glosses 疑 and 舉頭.",
+      "metadata": {
+        "language": "zh-Hant",
+        "use_scope": "poem-specific commentary and interpretive uncertainty",
+        "trust_note": "official education authority publication; interpretive commentary, not a primary Tang manuscript"
+      }
+    }
+  ],
+  "characters": [
+    {
+      "glyph": "床",
+      "codepoint": "U+5E8A",
+      "pinyin": "chuáng",
+      "gloss_en": "bed; sleeping furniture",
+      "gloss_zh": "供人睡卧的家具；字典亦列出井上围栏一义。",
+      "phrase": "床前",
+      "dictionary_source_id": "zdic-5e8a",
+      "claim_text": "In modern Mandarin, 床 is read chuáng; a core lexical sense relevant to 床前 is “bed; sleeping furniture”.",
+      "claim_evidence": "The 汉典 entry for 床 gives the modern Mandarin reading chuáng and lexical senses paraphrased here as “bed; sleeping furniture”.",
+      "dictionary_locator": "拼音；基本解释",
+      "context_note": "The poem-specific referent remains disputed in the cited commentary; preserve the competing readings rather than selecting one as settled."
+    },
+    {
+      "glyph": "前",
+      "codepoint": "U+524D",
+      "pinyin": "qián",
+      "gloss_en": "front; before; the space ahead",
+      "gloss_zh": "空间上面向的一侧；也可表示时间上的先前。",
+      "phrase": "床前",
+      "dictionary_source_id": "zdic-524d",
+      "claim_text": "In modern Mandarin, 前 is read qián; a core lexical sense relevant to 床前 is “front; before; the space ahead”.",
+      "claim_evidence": "The 汉典 entry for 前 gives the modern Mandarin reading qián and lexical senses paraphrased here as “front; before; the space ahead”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "明",
+      "codepoint": "U+660E",
+      "pinyin": "míng",
+      "gloss_en": "bright; luminous; clear",
+      "gloss_zh": "明亮；清楚。",
+      "phrase": "明月光",
+      "dictionary_source_id": "zdic-660e",
+      "claim_text": "In modern Mandarin, 明 is read míng; a core lexical sense relevant to 明月光 is “bright; luminous; clear”.",
+      "claim_evidence": "The 汉典 entry for 明 gives the modern Mandarin reading míng and lexical senses paraphrased here as “bright; luminous; clear”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "月",
+      "codepoint": "U+6708",
+      "pinyin": "yuè",
+      "gloss_en": "moon; lunar month",
+      "gloss_zh": "月亮；也可作计时单位。",
+      "phrase": "明月光",
+      "dictionary_source_id": "zdic-6708",
+      "claim_text": "In modern Mandarin, 月 is read yuè; a core lexical sense relevant to 明月光 is “moon; lunar month”.",
+      "claim_evidence": "The 汉典 entry for 月 gives the modern Mandarin reading yuè and lexical senses paraphrased here as “moon; lunar month”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "光",
+      "codepoint": "U+5149",
+      "pinyin": "guāng",
+      "gloss_en": "light; radiance",
+      "gloss_zh": "光线或明亮的光辉。",
+      "phrase": "月光",
+      "dictionary_source_id": "zdic-5149",
+      "claim_text": "In modern Mandarin, 光 is read guāng; a core lexical sense relevant to 月光 is “light; radiance”.",
+      "claim_evidence": "The 汉典 entry for 光 gives the modern Mandarin reading guāng and lexical senses paraphrased here as “light; radiance”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "疑",
+      "codepoint": "U+7591",
+      "pinyin": "yí",
+      "gloss_en": "to doubt; to suspect; seemingly",
+      "gloss_zh": "怀疑、猜度；在某些句式中可表示仿佛、好像。",
+      "phrase": "疑是",
+      "dictionary_source_id": "zdic-7591",
+      "claim_text": "In modern Mandarin, 疑 is read yí; a core lexical sense relevant to 疑是 is “to doubt; to suspect; seemingly”.",
+      "claim_evidence": "The 汉典 entry for 疑 gives the modern Mandarin reading yí and lexical senses paraphrased here as “to doubt; to suspect; seemingly”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "是",
+      "codepoint": "U+662F",
+      "pinyin": "shì",
+      "gloss_en": "to be; to be so; this/that",
+      "gloss_zh": "表示判断、确认或指示。",
+      "phrase": "疑是",
+      "dictionary_source_id": "zdic-662f",
+      "claim_text": "In modern Mandarin, 是 is read shì; a core lexical sense relevant to 疑是 is “to be; to be so; this/that”.",
+      "claim_evidence": "The 汉典 entry for 是 gives the modern Mandarin reading shì and lexical senses paraphrased here as “to be; to be so; this/that”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "地",
+      "codepoint": "U+5730",
+      "pinyin": "dì",
+      "gloss_en": "earth; ground; land",
+      "gloss_zh": "地面、土地或所在区域。",
+      "phrase": "地上",
+      "dictionary_source_id": "zdic-5730",
+      "claim_text": "In modern Mandarin, 地 is read dì; a core lexical sense relevant to 地上 is “earth; ground; land”.",
+      "claim_evidence": "The 汉典 entry for 地 gives the modern Mandarin reading dì and lexical senses paraphrased here as “earth; ground; land”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "上",
+      "codepoint": "U+4E0A",
+      "pinyin": "shàng",
+      "gloss_en": "above; on; upon",
+      "gloss_zh": "位置较高；也可表示处所关系中的上面。",
+      "phrase": "地上",
+      "dictionary_source_id": "zdic-4e0a",
+      "claim_text": "In modern Mandarin, 上 is read shàng; a core lexical sense relevant to 地上 is “above; on; upon”.",
+      "claim_evidence": "The 汉典 entry for 上 gives the modern Mandarin reading shàng and lexical senses paraphrased here as “above; on; upon”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "霜",
+      "codepoint": "U+971C",
+      "pinyin": "shuāng",
+      "gloss_en": "frost",
+      "gloss_zh": "近地面水汽凝结形成的白色冰晶。",
+      "phrase": "地上霜",
+      "dictionary_source_id": "zdic-971c",
+      "claim_text": "In modern Mandarin, 霜 is read shuāng; a core lexical sense relevant to 地上霜 is “frost”.",
+      "claim_evidence": "The 汉典 entry for 霜 gives the modern Mandarin reading shuāng and lexical senses paraphrased here as “frost”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "举",
+      "codepoint": "U+4E3E",
+      "pinyin": "jǔ",
+      "gloss_en": "to raise; to lift",
+      "gloss_zh": "向上抬起或托起。",
+      "phrase": "举头",
+      "dictionary_source_id": "zdic-4e3e",
+      "claim_text": "In modern Mandarin, 举 is read jǔ; a core lexical sense relevant to 举头 is “to raise; to lift”.",
+      "claim_evidence": "The 汉典 entry for 举 gives the modern Mandarin reading jǔ and lexical senses paraphrased here as “to raise; to lift”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "头",
+      "codepoint": "U+5934",
+      "pinyin": "tóu",
+      "gloss_en": "head; top; end",
+      "gloss_zh": "人体最上部；也可指物体顶端。",
+      "phrase": "举头",
+      "dictionary_source_id": "zdic-5934",
+      "claim_text": "In modern Mandarin, 头 is read tóu; a core lexical sense relevant to 举头 is “head; top; end”.",
+      "claim_evidence": "The 汉典 entry for 头 gives the modern Mandarin reading tóu and lexical senses paraphrased here as “head; top; end”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "望",
+      "codepoint": "U+671B",
+      "pinyin": "wàng",
+      "gloss_en": "to look toward; gaze into the distance",
+      "gloss_zh": "向远处看、眺望。",
+      "phrase": "望明月",
+      "dictionary_source_id": "zdic-671b",
+      "claim_text": "In modern Mandarin, 望 is read wàng; a core lexical sense relevant to 望明月 is “to look toward; gaze into the distance”.",
+      "claim_evidence": "The 汉典 entry for 望 gives the modern Mandarin reading wàng and lexical senses paraphrased here as “to look toward; gaze into the distance”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "低",
+      "codepoint": "U+4F4E",
+      "pinyin": "dī",
+      "gloss_en": "low; to lower; to bow",
+      "gloss_zh": "位置较低；动词用法可表示俯下、垂下。",
+      "phrase": "低头",
+      "dictionary_source_id": "zdic-4f4e",
+      "claim_text": "In modern Mandarin, 低 is read dī; a core lexical sense relevant to 低头 is “low; to lower; to bow”.",
+      "claim_evidence": "The 汉典 entry for 低 gives the modern Mandarin reading dī and lexical senses paraphrased here as “low; to lower; to bow”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "思",
+      "codepoint": "U+601D",
+      "pinyin": "sī",
+      "gloss_en": "to think; to miss; to long for",
+      "gloss_zh": "思考；想念、挂念。",
+      "phrase": "思故乡",
+      "dictionary_source_id": "zdic-601d",
+      "claim_text": "In modern Mandarin, 思 is read sī; a core lexical sense relevant to 思故乡 is “to think; to miss; to long for”.",
+      "claim_evidence": "The 汉典 entry for 思 gives the modern Mandarin reading sī and lexical senses paraphrased here as “to think; to miss; to long for”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "故",
+      "codepoint": "U+6545",
+      "pinyin": "gù",
+      "gloss_en": "old; former; former/ancestral",
+      "gloss_zh": "旧的、过去的；在故乡一词中表示原有或本来的。",
+      "phrase": "故乡",
+      "dictionary_source_id": "zdic-6545",
+      "claim_text": "In modern Mandarin, 故 is read gù; a core lexical sense relevant to 故乡 is “old; former; former/ancestral”.",
+      "claim_evidence": "The 汉典 entry for 故 gives the modern Mandarin reading gù and lexical senses paraphrased here as “old; former; former/ancestral”.",
+      "dictionary_locator": "拼音；基本解释"
+    },
+    {
+      "glyph": "乡",
+      "codepoint": "U+4E61",
+      "pinyin": "xiāng",
+      "gloss_en": "hometown; native place; rural locality",
+      "gloss_zh": "自己生长或祖籍所在之地；也指城市以外的区域。",
+      "phrase": "故乡",
+      "dictionary_source_id": "zdic-4e61",
+      "claim_text": "In modern Mandarin, 乡 is read xiāng; a core lexical sense relevant to 故乡 is “hometown; native place; rural locality”.",
+      "claim_evidence": "The 汉典 entry for 乡 gives the modern Mandarin reading xiāng and lexical senses paraphrased here as “hometown; native place; rural locality”.",
+      "dictionary_locator": "拼音；基本解释"
+    }
+  ],
+  "work_context": {
+    "work_source_id": "wikisource-libai-jingyesi",
+    "commentary_source_id": "hk-edb-jingyesi-commentary-20250308",
+    "text_version": "床前明月光，疑是地上霜。举头望明月，低头思故乡。",
+    "textual_variants": [
+      {
+        "location": "first line",
+        "base_phrase": "明月光",
+        "variant_phrase": "看月光",
+        "note": "The compilation records 看 as a variant for 明 in the first line; witness-level variant, not an adjudication of the author's original wording.",
+        "source_id": "wikisource-libai-jingyesi",
+        "locator": "汇编版"
+      },
+      {
+        "location": "third line",
+        "base_phrase": "望明月",
+        "variant_phrase": "望山月",
+        "note": "The compilation records 山月 as a variant for 明月 in the third line; witness-level variant, not an adjudication of the author's original wording.",
+        "source_id": "wikisource-libai-jingyesi",
+        "locator": "各版本"
+      }
+    ],
+    "interpretive_notes": [
+      {
+        "glyph": "床",
+        "note": "The Education Bureau commentary lists several interpretations: sleeping furniture, well platform, well railing, a loan for 窗, and a folding stool. It calls sleeping furniture the common explanation but records alternatives; keep the poem-specific referent unresolved.",
+        "source_id": "hk-edb-jingyesi-commentary-20250308",
+        "locator": "PDF p.19, note 2"
+      },
+      {
+        "glyph": "疑",
+        "note": "The commentary glosses 疑 as 懷疑. The dictionary entry also records a ‘seem/as if’ use. Preserve uncertainty/appearance nuance in contextual translation.",
+        "source_id": "hk-edb-jingyesi-commentary-20250308",
+        "locator": "PDF p.19, note 4"
+      },
+      {
+        "glyph": "思",
+        "note": "The commentary gives a Cantonese literary reading for 思 in the title (si3); this is distinct from the modern Mandarin pinyin in the character entry. Keep dialect and occurrence scope explicit.",
+        "source_id": "hk-edb-jingyesi-commentary-20250308",
+        "locator": "PDF p.19, note 1"
+      }
+    ],
+    "interpretation_scope": "These are character-level lexical seeds, not a complete translation. Sentence-level and literary interpretations remain attached to this work context and must not be promoted as universal character meanings."
+  },
+  "limitations": [
+    "The dictionary is a secondary lexical aggregator; entries are a starting point, not sole authority for historical semantics.",
+    "Modern Mandarin readings are not Tang-dynasty pronunciation reconstructions.",
+    "No component decomposition, etymology, stroke sequence, brush performance, geometry, or calligraphic style forms are asserted.",
+    "Textual variants are recorded as variants in a compilation; no autograph or stemmatic adjudication is claimed.",
+    "All claims remain unreviewed until a human reviewer examines the cited source passages and scope."
+  ]
+}

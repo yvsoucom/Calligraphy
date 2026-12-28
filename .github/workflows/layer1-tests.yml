@@ -5,18 +5,22 @@
 name: Calligraphy test suite
 
 concurrency:
-  group: calligraphy-pdf-${{ github.ref }}
+  group: calligraphy-tests-${{ github.ref }}
   cancel-in-progress: true
+
 on:
   push:
     branches: [research/three-layer-agi]
   pull_request:
     branches: [research/three-layer-agi]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,7 +31,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-freefont-ttf fonts-dejavu-core
           python -m pip install reportlab jsonschema
-      - name: Run CWSR v1.2.1 schema and semantic conformance tests
+      - name: Run CWSR schema and semantic conformance tests
         run: |
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v

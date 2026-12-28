@@ -2,6 +2,10 @@
 # Reviewed evidence policy: source ratings are claim-scoped only; exact component mappings require reviewed glyph + Kaishu + zh-Hans form and total ordered stroke coverage. Compound-stroke movement continuity is audited separately.
 # General-composer request: the poem is ordinary input, not a special composer mode.
 # Sole input for this regeneration: this UTF-8 request text file. No JSON request or poem-specific fixture generator is used.
+# 2026-12-29: user-approved GitHub Actions regeneration trigger; this comment is request metadata and does not alter poem text.
+# 2026-12-29: verify score-only workflow publication; no database import or coverage publication.
+# 2026-12-29: rerun after isolating Layer-1 SQLite mutation between focused tests and score generation.
+# 2026-12-29: disable optional web research and research persistence in offline composer integration test.
 # Regeneration target: regenerate and replace the authoritative v1.2.1 score instance in place only after focused tests and schema/semantic validation pass. Do not create a legacy-format candidate.
 # Membership policy: keep component-local and character-global stroke sequence distinct; unresolved membership is valid in this Layer-2 candidate but blocks CRS realization.
 
@@ -22,4 +26,3 @@ Use the patched CWSR v1.2.1 contract. Regenerate the authoritative Li Bai v1.2.1
 疑是地上霜
 举头望明月
 低头思故乡
-

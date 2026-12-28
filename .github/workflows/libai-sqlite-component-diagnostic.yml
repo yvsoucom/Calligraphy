@@ -1,0 +1,67 @@
+name: Layer-1 SQLite real-data reconciliation and audit
+
+on:
+  push:
+    branches:
+      - research/three-layer-agi
+    paths:
+      - "scripts/diagnose_libai_sqlite_components.py"
+      - "scripts/reconcile_layer1_sqlite.py"
+      - ".github/workflows/libai-sqlite-component-diagnostic.yml"
+      - "data/layer1_intelligence/knowledge.sqlite3"
+      - "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json"
+      - "layer1_intelligence/knowledge/sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: layer1-sqlite-reconcile-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  reconcile-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Retrieve historical master database snapshot
+        run: |
+          git fetch --no-tags origin 76aec5fbd18c8a658f49e037574f3baa05428e95
+          git show FETCH_HEAD:data/layer1_intelligence/knowledge.sqlite3 > /tmp/knowledge-v3-baseline.sqlite3
+          test -s /tmp/knowledge-v3-baseline.sqlite3
+      - name: Restore overwritten GF0013 character notes
+        run: |
+          python scripts/reconcile_layer1_sqlite.py --baseline-db /tmp/knowledge-v3-baseline.sqlite3
+      - name: Run real-data migration preservation audit
+        run: |
+          python scripts/diagnose_libai_sqlite_components.py --baseline-db /tmp/knowledge-v3-baseline.sqlite3
+      - name: Upload reconciliation and audit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: layer1-sqlite-real-data-migration-audit
+          path: |
+            layer1_sqlite_reconciliation.json
+            layer1_sqlite_migration_audit.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Persist reconciled tracked SQLite database
+        if: success()
+        run: |
+          git fetch origin "$GITHUB_REF_NAME"
+          git reset --mixed "origin/$GITHUB_REF_NAME"
+          git add -- data/layer1_intelligence/knowledge.sqlite3
+          if git diff --cached --quiet; then
+            echo "Tracked SQLite database already contains the reconciled notes."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "fix(layer1): restore GF0013 character notes after OCR import [skip ci]"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi

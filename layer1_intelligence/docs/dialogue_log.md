@@ -8113,3 +8113,993 @@ Keep five separate data domains: (1) GF 0011 radical catalogue; (2) GF 0012 char
 5. Run the trusted importer, SQLite integrity/foreign-key checks and full CI before committing database changes.
 
 **Changes in this audit:** source-registry metadata and this dialogue log only. No SQLite data or Layer-2 data changed. `master` remains untouched.
+
+## 2026-12-28 — GF 0011–0014 standards: SQLite import and evidence boundaries
+
+**Record type:** Source audit, metadata import, and extraction plan  
+**Branch:** `research/three-layer-agi`  
+**Baseline branch head before this session:** `4e798126954ef4b17de9b6132d6a3354e0ee2d71`
+
+### User request
+Continue research-branch work; import data from four pushed standards (GF 0011—2009 through GF 0014—2009) into the Layer-1 SQLite knowledge database; preserve the discussion.
+
+### Database and existing imports
+- Target database: `data/layer1_intelligence/knowledge.sqlite3`; the research branch tracks this database and has a GitHub Actions workflow that imports curated packages, validates SQLite integrity and foreign keys, checkpoints WAL, and publishes only the database file.
+- The existing package `gf0013_independent_and_component_registries_v1.json` already represents GF 0013—2009's 256 exact-glyph positive independent-character list, the five script-specific candidate component registries (394 entries total), and one GF 0014—2009 aggregate statistics claim.
+- GF 0013 scope is limited to exact positive-list membership in modern common standardized simplified Chinese. Absence from the 256-character list is not evidence that a character is compound.
+- GF 0014 package content is aggregate-only: 3,500 modern common characters; 514 components in 441 groups; 311 common character-forming components. The 514 individual component rows have not been transcribed or imported.
+- The package's existing GF 0013 and GF 0014 records were not duplicated or rewritten in this session.
+
+### PDF integrity observation
+- The locally available file `现代常用字部件及部件名称规范.pdf` is 4,751,233 bytes and 41 pages. Its SHA-256 is `bb554d91ac39dc10470e3186555ca1140c150b678190f63624ecf6f2298dffc6`; its computed Git blob SHA-1 is `bb3923a5cab4c344217418b0ee4bebb548271bc6`, matching the source registry's GF 0014 repository artifact entry exactly.
+- The GF 0014 PDF is image-scanned; `pdftotext` returned no text. OCR was attempted but did not complete within the execution window. No table rows were inferred from that failed OCR attempt.
+- The source registry records repository artifact paths, Git blob SHA-1 values and byte sizes for GF 0011, GF 0012 and GF 0013, but this session did not independently retrieve and recompute their raw-byte hashes or complete page-by-page identity checks.
+- GF 0012's repository PDF size (22,284,732 bytes) differs from the separately indexed Wikimedia-hosted copy (22,152,182 bytes). They must not be treated as byte-identical or assumed to have identical pagination/content.
+
+### New SQLite import package prepared
+Added `layer1_intelligence/knowledge/import_packages/gf0011_gf0012_scope_metadata_v1.json` in this branch (commit `b3c56db76ef9b80828eb469a40df7dc00cab07d4`).
+- Two source records and two source-document records for GF 0011 and GF 0012.
+- Four unreviewed evidence records capture only the source-registry-described scope, the historical status of GF 0011, GF 0012's 20,902-character GB 13000.1 assignment scope, its distinction from full component decomposition, and its recorded normative dependency on GF 0011.
+- These are explicitly metadata-derived context claims, not claims that the underlying PDF tables have been extracted. PDF content SHA-256 remains null; exact repository PDF identity is marked pending.
+- No 20,902-row assignment table or full GF 0011 radical table was invented or loaded.
+- Source trust assessments authenticate the official standard identity and metadata only. The imported claims remain unreviewed and must not be promoted automatically.
+
+### Semantic boundaries retained
+- GF 0011 is the indexing-radical catalogue and usage/order standard within its historical 2009 scope; it is not the current revised 2022 radical standard.
+- GF 0012 assigns indexing radicals to GB 13000.1 characters; it is not a full character-component decomposition standard.
+- GF 0013 provides positive independent-character membership only within its bounded modern common simplified-Chinese scope.
+- GF 0014 provides modern common component analysis/naming and aggregate scope; individual component rows require direct extraction and validation.
+- Indexing radicals, character components, and independent-character status remain separate data concepts. None should be silently substituted for another.
+
+### Validation and remaining work
+- The import package is structured for the existing trusted-data importer; the branch workflow must run and the resulting SQLite database must pass `PRAGMA integrity_check`, `PRAGMA foreign_key_check`, and WAL/sidecar checks before claiming successful database publication.
+- The four standards are not yet fully row-imported. The immediate next extraction work is to independently verify GF 0011–0013 PDF bytes/page identity, OCR/inspect the scanned tables where needed, and build validated row-level transcriptions with precise page/section locators. For GF 0012, a 20,902-row import requires a reproducible transcription pipeline and count/uniqueness/completeness checks.
+- No Layer-2 registry, Li Bai score, or master-branch content was modified by this session.
+
+## 2026-12-28 — Official-standard authority policy and GF 0011–0014 follow-up
+
+**Record type:** User-approved research direction, source-authority clarification, import continuation  
+**Branch:** `research/three-layer-agi`
+
+### User clarification
+The user confirmed that GF 0011—2009, GF 0012—2009, GF 0013—2009 and GF 0014—2009 are trustworthy because they are official Chinese national language standards. For source assessment, treat each official standard as an authoritative normative source within its stated jurisdiction, scope and edition. Do not downgrade the authority of a standard merely because an individual repository PDF copy still needs byte-level verification.
+
+### Adopted distinction
+Maintain two independent assessments:
+1. **Source authority:** official Chinese national language standard — trusted/authoritative within its stated scope and edition.
+2. **Artifact/transcription integrity:** repository PDF byte identity, page completeness, OCR quality, row-level transcription and database validation — separately verified and recorded.
+
+An OCR uncertainty or pending checksum is a processing/provenance issue, not a reason to describe the official standard itself as untrustworthy. Conversely, official status does not make an unverified OCR transcription automatically correct. Extracted rows should become trusted structured data only after deterministic validation against the official standard's page/table content.
+
+### Package update
+Updated `layer1_intelligence/knowledge/import_packages/gf0011_gf0012_scope_metadata_v1.json`:
+- Batch ID: `gf0011-gf0012-authoritative-source-scope-2026-12-28-v2`
+- Both GF 0011 and GF 0012 source assessments now explicitly state official-standard authority within scope, independently of repository PDF checksum completion.
+- Document metadata now separately records source authority, repository file identity and transcription validation status.
+- No table rows were fabricated or added.
+
+Package update commit: `098052cbc1b51c703eea390e4bfa9056827f57b7`.
+
+### Automated validation
+The existing Calligraphy test-suite run `52269837188` was triggered for the package update. The dedicated trusted Layer-1 import workflow `52269837164` was also triggered. At the time this log entry was written, both runs were queued/in progress; their final outcomes must be checked before claiming the updated SQLite import passed.
+
+The prior full unit-test run `52268567834` completed successfully, including CWSR v1.2.1 conformance and the complete unittest suite. That run preceded this latest authority-metadata package update.
+
+### Remaining extraction work
+- GF 0011: verify the committed PDF artifact against its recorded Git blob SHA-1 and byte size, establish page count, then transcribe radical catalogue/variants/order with page and table locators.
+- GF 0012: same artifact verification, then extract the 20,902 GB 13000.1 character-to-indexing-radical assignments. Validate exact row count, unique character coverage, radical references against GF 0011, and unresolved/duplicate rows.
+- GF 0013: preserve the existing 256 positive-list entries; audit exact PDF artifact identity and source locators. Do not infer that unlisted characters are compound.
+- GF 0014: verify the PDF and extract all 514 components / 441 groups / 311 commonly used character-forming components, with exact table/page locators and cross-checks against aggregate counts.
+- Keep indexing radicals, radical assignments, independent-character membership and character components as distinct concepts in SQLite.
+- Do not promote extracted records or use them to automatically determine a specific calligraphic glyph's decomposition without the relevant scope and allograph evidence.
+
+### Follow-up: import retry and immutable provenance correction
+
+- The first attempt to re-import the revised GF 0011/GF 0012 package failed in the importer because the existing document keys `gf0011-2009-repository-pdf` and `gf0012-2009-repository-pdf` already exist with immutable provenance metadata. This is a correct collision safeguard; the failure was not evidence against the standards or their authority.
+- Corrected the package by keeping the original document provenance fields byte-for-byte/semantically unchanged and limiting the authority clarification to the source assessments. New batch ID: `gf0011-gf0012-authoritative-source-scope-2026-12-28-v3`.
+- Correction commit: `04d93a9fa148f75f517274a983963c44967477bb`.
+- A new import workflow run `52269945797` and test-suite run `52269945771` were queued for the corrected commit. Their final results were not yet available when this note was appended. The failed earlier import run is `52269837164`; see its job log for the document-provenance collision.
+- No claim is made that the revised source assessments have reached SQLite until the queued import run succeeds and the resulting database commit is verified.
+
+### Follow-up: confirmed GF 0011/GF 0012 scope import and tracked database publication
+
+- Corrected import workflow `52269945797` completed successfully on source commit `04d93a9fa148f75f517274a983963c44967477bb`.
+- Importer result for batch `gf0011-gf0012-authoritative-source-scope-2026-12-28-v3`: 2 sources, 2 documents, 4 claims and 4 claim-evidence records imported. The claims remain `unreviewed`; no Layer-2 promotion occurred. This is scope/authority metadata import only, not the 201+100 GF 0011 rows or 20,902 GF 0012 assignments.
+- Existing GF 0013 batch was recognized as already imported: 256 characters, 256 character forms, 257 claims/evidence records, 394 component-registry entries, 7 sources and 7 documents. The existing GF 0014 aggregate claim remains aggregate metadata, not the 514 individual component rows.
+- Import workflow passed SQLite `PRAGMA integrity_check`, `PRAGMA foreign_key_check`, WAL checkpoint/sidecar checks, and its database-only publication guard.
+- GitHub Actions then committed only `data/layer1_intelligence/knowledge.sqlite3` as `bb661dc99bcc4e51a3b56ad0bd554b5d19bfb46d` (commit message: “Import reviewed-source candidates into Layer-1 knowledge database”). Compare against parent `2f1df9d31e14db9286f56ed543d6e1c76d36c995` confirms that this database was the sole changed file. The branch head was verified as `bb661dc99bcc4e51a3b56ad0bd554b5d19bfb46d`.
+- The first test run `52269945771` was cancelled because the workflow's concurrency group uses `cancel-in-progress: true`; the database-import workflow's bot commit triggered a new push and cancelled the test run. The cancelled job was explicitly rerun as job `161649146025`; the rerun completed successfully, including CWSR v1.2.1 schema/semantic conformance tests and the complete unittest suite. The test run checked out source commit `04d93a9fa148f75f517274a983963c44967477bb`; it predates the database-only commit and documentation-only follow-up, but no code files changed in those later commits.
+- This reveals a CI orchestration issue: the test workflow's concurrency cancellation can interrupt a test run when the import workflow publishes its database commit. Consider changing concurrency grouping or cancellation behavior in a separately reviewed change; no workflow code was changed in this continuation.
+- The full GF 0011–0014 row-level extraction remains outstanding. No claim is made that any complete radical catalogue, radical assignment table or GF 0014 component list has been imported.
+- No master-branch changes, Layer-2 notation changes, or content outside the tracked Layer-1 SQLite database were made by the automated import publication.
+### Follow-up: reproducible GF 0011/GF 0012 OCR candidate pipeline
+
+- Added `layer1_intelligence/knowledge/extract_gf_standard_ocr.py`. It verifies PDF page count, computes SHA-256 of the exact local source PDF, renders selected physical pages with Poppler at configurable DPI, runs Tesseract Simplified Chinese OCR, and emits page text plus word-level bounding boxes/confidence in JSON. Default candidates are generated under `build/gf_standard_ocr/` and are not committed.
+- Added unit tests for Tesseract TSV parsing at `layer1_intelligence/notation_authoring/tests/test_gf_standard_ocr.py`.
+- Added `layer1_intelligence/knowledge/sources/documents/GF0011_GF0012_EXTRACTION.md` and linked it from the Layer-1 knowledge README. The protocol separates GF 0011's 201 main radicals and 100 associated forms from GF 0012's character-to-radical assignments; requires printed and physical PDF page locators, table/row locators, exact glyphs, independent review and validation gates. OCR remains a non-authoritative candidate and cannot write SQLite or auto-create approved claims.
+- Added `.github/workflows/gf-standard-ocr.yml` to run the two standards in parallel and upload unreviewed candidate JSON as 14-day workflow artifacts. It supports workflow dispatch for both or a selected standard and optional physical-page ranges.
+- The OCR candidate workflow `52274430380` is running on commit `2412e3cfcd5429f4f242407b816c5dabda80ae50`; both GF 0011 and GF 0012 extraction jobs started. No candidate artifact or row-level transcription is claimed until both jobs finish and artifacts are inspected.
+- The test workflow `52274430202` is running on the same commit; its CWSR v1.2.1 conformance stage was in progress at the time of this note. Its final result must be checked separately.
+- No new trusted import package or SQLite mutation was made. No rows from GF 0011 or GF 0012 have been imported. No Layer-2 files or master branch were changed.
+- Initial CI validation caught a TSV parser defect: the first implementation split on the two-character string `\\t` rather than an actual tab. The regression test exposed it before any candidate was accepted. Corrected in commit `034311cd94f7762b7b2a9122a51a981e4fba7ecc`; the push triggers fresh extraction and test runs. The earlier OCR run used the defective parser and must be treated as invalid even if it uploads an artifact.
+- The test run `52274430202` failed at CWSR/Layer-1 test discovery because of this single new parser test (`Ran 89 tests; 1 failure`); complete unittest stage was skipped. No pre-existing test failure was identified in the captured log. A fresh run on the corrected parser is required before considering this pipeline validated.
+
+## 2026-12-28 — Convert GF 0011–GF 0014 source PDFs to adjacent TXT and HTML
+
+**Record type:** Reproducible source-document conversion; output publication pending  
+**Branch:** `research/three-layer-agi`  
+**Source PDFs:** GF 0011—2009, GF 0012—2009, GF 0013—2009 and GF 0014—2009
+
+### User requirement
+The user requested conversion of all four official standard PDFs into both UTF-8 TXT and HTML, with each pair of outputs placed in the same directory as its source PDF. The four original PDFs must remain unchanged. This discussion and implementation decision are recorded here.
+
+### Implementation
+- Added `layer1_intelligence/knowledge/convert_gf_standards.py` to convert all four known PDF paths.
+- The converter uses Poppler `pdftotext -layout` for pages with a usable text layer and Tesseract Simplified Chinese OCR for pages without enough extractable text.
+- TXT output preserves page boundaries using explicit physical PDF page markers. HTML output is page-addressable, escapes extracted text safely, and identifies the extraction method for each page.
+- Both formats record the source PDF SHA-256 and page count. OCR-derived text is explicitly labelled as an unverified transcription candidate.
+- The converter hashes each source PDF before and after processing and fails if the hash changes.
+- Added `.github/workflows/gf-standard-convert.yml` to install Poppler/Tesseract, run the converter, verify all eight outputs, and publish the generated TXT/HTML files beside their PDFs on this branch. It does not modify the PDFs, SQLite database, or Layer-2 resources.
+- Converter implementation commit: `52d006d555b278ed72b3928fe04786e4a3589ca8`.
+- Workflow commit: `0ee392344092c6b67f886b2bcb31c5b0c60d7569`.
+
+### Validation status at log entry
+- GitHub Actions conversion run `52280000762` was queued; completion and generated outputs are not yet confirmed.
+- The repository test workflow `52280000566` was also queued due to the branch push.
+- No claim is made yet that the TXT/HTML outputs have been generated or published. The run must complete successfully, and the eight files and source-PDF hashes must be checked before calling the conversion complete.
+- No SQLite import, claim promotion, or Layer-2 change is part of this task. The `master` branch remains untouched.
+
+
+### First conversion attempt — failure and correction
+- The first conversion run `52280000762` installed Poppler and Tesseract successfully but failed on the first OCR-required page. Inspection of the traceback identified a Python path-construction bug: `Path.with_suffix(".png")` replaced the page-number suffix instead of appending the image extension.
+- Corrected the image path to append `.png` to the complete rendered-page prefix in commit `9231b4ddd0c988d81b22a2a05044b25dc16abed8`.
+- The first attempt stopped before output verification/publication. A fresh run on the corrected converter is required. No generated outputs were published by that failed attempt; source PDFs remained unchanged.
+
+
+## 2026-12-29 — Candidate ingestion of converted GF 0011–GF 0014 text
+
+**Topic:** Whether the converted TXT/HTML transcriptions should be imported into the tracked Layer-1 SQLite database when some extracted text may contain errors.
+
+### Decision and rationale
+- Yes, the converted text should be represented in the database as **unreviewed extraction candidates**, so that it can be searched, compared, corrected and reviewed. It must not be imported as verified knowledge or promoted into Layer 2.
+- Do not reuse the existing `trusted_data_import.py` claim-import path as a shortcut. That importer creates source-backed claims (initially `unreviewed`) and explicitly assesses source trust; it does not model the distinct uncertainty of OCR/text extraction. Source authority and transcription accuracy are separate dimensions.
+- Add a dedicated candidate-staging model/table for page-level extracted text. Each record should retain at least: standard ID/edition; exact source PDF path and SHA-256; physical PDF page number; printed page label when identifiable; extraction method (`pdftotext` embedded text or Tesseract OCR); source TXT/HTML path and content hash; extracted page text; extraction timestamp/tool versions; candidate status (`unreviewed`, `reviewed`, `corrected`, or `rejected`); reviewer, review timestamp and notes when reviewed.
+- Keep the original PDF immutable. Keep the adjacent TXT/HTML outputs as reproducible artifacts. The database candidate record should point back to the exact PDF and converted output rather than replacing either source.
+- Import page-level text first, not automatically segmented radical/component/character rows or factual claims. After visual comparison with the PDF, reviewed content can be transformed into structured row candidates with exact printed glyphs and page/table/row locators. A separate claim-level review is still required before any factual claim is approved.
+- Preserve extraction-method distinctions: GF 0011 and GF 0014 used OCR and must be flagged as OCR candidates; GF 0012 and GF 0013 used embedded PDF text but remain extraction candidates pending completeness/formatting review. OCR confidence is a triage signal only, not proof of correctness.
+- Do not infer Layer-2 calligraphic components from radical identity/assignment records, and do not conflate GF 0011 radical identities with GF 0012 character-to-radical assignments. GF 0013 non-membership is not evidence that a character is compound. GF 0014's aggregate counts do not substitute for verified individual component rows.
+
+### Repository audit
+- Audited branch `research/three-layer-agi` at HEAD `4c194de73462ed78bf8d95faa66db96d1973a6cc`.
+- Confirmed all eight adjacent TXT/HTML outputs exist in the branch alongside their original PDFs.
+- Confirmed the current tracked SQLite database is `data/layer1_intelligence/knowledge.sqlite3`.
+- Reviewed `layer1_intelligence/knowledge/trusted_data_import.py`, its tests and the GF 0011/GF 0012 extraction protocol. The current importer requires a source trust assessment and imports claims/evidence; it has no dedicated page-transcription candidate record with extraction method and transcription-review state. Therefore it is not sufficient, without an explicit schema extension, to represent these conversions faithfully.
+- The current extraction protocol says OCR outputs do not write to SQLite. This decision proposes a controlled change: page-level extracted text may be ingested into a distinct candidate table, while the prohibition on automatically creating trusted/approved claims remains.
+
+### Scope of this decision
+This entry records the recommended data model and ingestion boundary. No SQLite rows, schema, importer, conversion outputs, or Layer-2 resources were changed in this discussion. Implementation should begin with a schema/migration and tests, followed by a dry-run count/hash audit for all four standards, then an explicitly validated import. The `master` branch remains untouched.
+
+
+### Clarification — structured entity/decomposition candidates, not merely page-text candidates
+
+The user's intended import is **row-level structured knowledge**, for example a character entity with a candidate decomposition into two or more component glyphs. The earlier page-level staging proposal is not the primary requested outcome; retain page text only as provenance/supporting source material where useful.
+
+Repository schema audit found that the existing SQLite schema already includes:
+- `characters` for character entities;
+- `components` for component glyph entities;
+- `character_decompositions` with `status='candidate'`, script profile, method, ordered `parts_json`, source IDs, notes, creator and review fields;
+- `decomposition_evidence` for source-backed supporting/contradicting/context evidence;
+- review-decision and knowledge-revision tables.
+
+The existing `add_decomposition_candidate()` API can store a decomposition such as a glyph split into ordered parts, including optional part role, position and parent sequence. Therefore, a new generic page-text candidate table is not required to express the user's example. The next implementation should audit and use this existing decomposition model, adding only missing fields/migrations if a concrete gap is demonstrated.
+
+**Candidate-import policy:**
+1. Create/resolve the character and component entities, preserving exact glyphs and script profile.
+2. Insert each proposed character-to-parts decomposition as `candidate` (never approved by the importer).
+3. Preserve part order, role and positional relationship where the source explicitly provides them. Do not invent a two-part split just because OCR text or a visual guess suggests one.
+4. Attach exact standard/document/page/table/row locators and verbatim supporting text to the decomposition evidence. Record source PDF SHA-256, extraction method and output hash in source/document metadata or a suitable structured provenance field.
+5. If a decomposition is only inferred from a diagram/table and the standard does not explicitly define the relation, mark its method and rationale as inferred and keep it for review; distinguish direct transcription from interpretation.
+6. Keep transcription uncertainty separate from source authority: official publication does not make OCR glyphs or inferred decomposition correct. OCR-derived candidates remain explicitly flagged and unreviewed.
+7. Do not promote candidate decompositions to approved or Layer 2 automatically. Human review against the PDF is required. Keep GF 0011 radical identity, GF 0012 character-to-radical assignment, GF 0013 independent-character classification, and GF 0014 component inventory/decomposition semantics distinct.
+
+This clarification supersedes the earlier suggestion that page-level extracted text must be the main database candidate record. Page-level text may be retained as a supporting transcription artifact, but the requested knowledge rows should be structured entities and relationships—especially character decomposition candidates—with provenance and review state.
+
+No database data or schema was changed in this clarification. It is a design correction and implementation direction only; the master branch remains untouched.
+
+
+## 2026-12-29 — GF standards: structured knowledge, character structure and Layer-3-useful spatial data
+
+**Record type:** Structured Layer-1 knowledge import scope and source audit  
+**Branch:** `research/three-layer-agi`
+
+### User request and clarified scope
+
+The user approved proceeding with structured import from the four converted GF standards and asked to capture as much useful information as possible, including character/component structure and relative spatial properties (for example left/right relations), for later use by Layer 3. The user also asked to save this discussion.
+
+The target is not a bulk OCR dump. It is reusable, structured Layer-1 knowledge: exact entities, component identities, character-to-component relationships, character-form classifications, structural rules, position/arrangement relations, and source-backed claims. Keep source transcription, interpretation and inference distinct.
+
+### Existing repository assets found — do not duplicate
+
+- The shared, tracked SQLite database is `data/layer1_intelligence/knowledge.sqlite3`; the repository README explicitly says the database binary is version-controlled. Its current GitHub blob is present (not a local-only database).
+- The existing trusted package `layer1_intelligence/knowledge/import_packages/gf0013_independent_and_component_registries_v1.json` already defines 256 exact-glyph GF 0013 independent-character records and assessments, 256 claims, 394 script-specific component registry entries (楷书 100, 行书 73, 草书 73, 隶书 72, 篆书 76), and one GF 0014 aggregate inventory claim. The package records GF 0013 classifications only for the standard's positive list; absence from the list is explicitly not evidence of a compound character.
+- The 394 registry records include reusable component identities, candidate roles, aliases and script profiles. They include positional variants (for example 亻, 刂, 氵, 灬, 宀, 扌) and enclosure candidates (for example 囗), but registry membership does not establish membership in any particular character.
+- The existing GF 0014 package claim records aggregate scope only: 3,500 modern common characters, 514 components grouped into 441 groups, and 311 common character-forming components. It explicitly does not claim that all 514 individual rows have been transcribed.
+- Existing schema already supports character entities, components, character-form assessments, candidate character decompositions with ordered parts, decomposition evidence, claims/evidence and review decisions. The existing `add_decomposition_candidate()` API creates `candidate` records. Do not create a duplicate generic page-text table or duplicate the existing 256/394 records.
+- Existing Layer-2 WORK taxonomy already proposes component unit/subcomponent, positional allograph, component position/order, decomposition tree, component reduction, structural classes, topology and geometry descriptors. It remains the notation-semantic owner; Layer 1 supplies source-backed knowledge and evidence, while Layer 3 consumes Layer-2 references and implements coordinates/geometry/trajectories.
+
+### New extraction defect found
+
+The adjacent GF 0012 and GF 0013 TXT files contain only a repeated website footer on their pages, despite the converter labelling those pages as `pdftotext` extraction. The converter currently treats any page with at least 40 non-whitespace characters as usable; the footer passes that threshold. This is a false-positive text-layer test. The existing `extract_gf_standard_ocr.py` already supports page-level OCR with TSV word boxes/confidence for GF 0011 and GF 0012, but the published TXT/HTML conversion needs a stronger page-content check that strips known boilerplate before deciding whether OCR is required.
+
+Required correction: treat pages as text-extractable only when meaningful page content remains after boilerplate removal; otherwise OCR the page. Add regression tests using footer-only and genuine-content examples. Keep OCR status explicit and never treat confidence as proof of transcription correctness.
+
+### GF 0014 content useful for structured import
+
+The OCR transcription of GF 0014—2009 contains the following potentially useful rules and definitions. Since the relevant pages were OCRed, all new claims and any row-level decompositions must remain unreviewed candidates until checked against the rendered PDF.
+
+- **Component definition and types:** a component is a construction unit made from strokes that can participate in character formation; the standard distinguishes character-forming/non-character-forming, primitive/compound and single-stroke components.
+- **Character structure:** defined as the way and rules by which components form a Chinese character.
+- **Structure motivation:** an etymological/character-origin explanation inferred from component combinations; it is distinct from the visible graphic decomposition and should not be conflated with a Layer-3 geometric description.
+- **Decomposition principles:** according to the standard's wording, use structure motivation where the glyph structure supports it; otherwise decompose by visible form. Intersecting/overlapping strokes are not split; do not split where the resulting pieces are all non-character-forming or do not themselves form other characters; where construction separates portions of one primitive component, recombine those portions and preserve the component's original form.
+- **Grouping:** related component forms, including variants/reductions and corresponding simplified/traditional forms, may be grouped under a principal form while preserving distinct entries and identities.
+- **Position vocabulary:** the standard names parts in upper, lower, left, right, enclosing, center, middle/waist and corner positions; it also names transformed and abbreviated components. These provide categorical spatial/structural relations that can be represented as Layer-1 claims and later mapped to Layer-2 WORK concepts.
+- **Inventory statistics:** 514 components in 441 groups; 311 commonly used character-forming components; the inventory is based on analysis of 3,500 modern common characters. The existing package already records these aggregate counts.
+- **Examples visible in the OCR text:** 分 → 八 + 刀; 相 → 木 + 目; 朋 → 月 + 月; 执 → 手 + 丸; and non-decomposition examples such as 串 and 非. These are OCR-derived examples, not yet visually verified. If imported, represent them only as candidate decompositions with page/clause evidence and no invented part positions. Ambiguous OCR examples must be omitted rather than guessed.
+
+### Spatial/geometry boundary for Layer 3
+
+GF 0014 supports categorical placement and structural rules, not calibrated numeric geometry. It does not, in the inspected text, provide universal relative-width/height ratios, coordinates, bounding boxes, visual-weight measurements or brush trajectories. Do not invent these values.
+
+Store distinct fields/concepts for:
+1. qualitative topology/structure (left-right, top-bottom, enclosure, overlay/intersection, nesting);
+2. component position/role (left part, right part, top, bottom, center, waist, corner, enclosure);
+3. component identity and positional/allographic variant;
+4. measured geometry (coordinates, bounding boxes, width/height/area ratios, displacement, visual weight and negative-space measurements), which must come from a specific glyph image/exemplar and be implemented or measured in Layer 3;
+5. performance/trajectory (brush action, pressure and movement), which cannot be inferred from component position.
+
+Preserve the separation between component decomposition, character stroke order, component-local stroke order, semantic/phonetic function, radical indexing, historical etymology and calligraphic performance. One does not automatically prove another.
+
+### Standard-specific import boundaries
+
+- GF 0011: radical identities and associated radical forms; not character decomposition.
+- GF 0012: character-to-radical assignments; not component decomposition. Its current converted text is unusable due to the footer-only extraction defect; OCR and row-level verification are required.
+- GF 0013: the 256-character positive list is already represented in the existing package. Do not infer compound status from non-membership.
+- GF 0014: component definitions, decomposition rules, naming/position vocabulary and aggregate inventory. The 514 individual table rows are not yet reliably transcribed; do not pretend the 394 project component candidates are a substitute for those 514 standard rows.
+
+### Proposed implementation and validation plan
+
+1. Fix page-level text usability detection in `convert_gf_standards.py`; add regression tests; rerun the conversion workflow and confirm GF 0012/0013 page content is OCRed where appropriate, with source PDF hashes unchanged.
+2. Build a separate, versioned GF 0014 structural-knowledge package. Add evidence-backed claims for the definitions, decomposition principles, grouping, naming and position categories, retaining PDF hash, physical/printed page, clause/table locator, extraction method and OCR uncertainty.
+3. Extend the trusted importer only as needed to accept source-backed decomposition candidates, validate their parts/evidence and insert them through the existing decomposition API with `status='candidate'`. Test atomic rollback, idempotency, evidence locators and the no-auto-approval boundary.
+4. Add only clear OCR examples as candidate decomposition rows; omit ambiguous rows until checked against the PDF. Do not assign positions unless the standard explicitly supplies them.
+5. Run OCR review/transcription for GF 0014's 514 individual component rows and GF 0011/0012 tables. Import the rows only after row-count, glyph, numbering, page-locator and second-review gates are satisfied.
+6. Verify the tracked SQLite database before/after import: batch idempotency, row counts, source/document hashes, all new claims unreviewed, all decompositions candidate, no Layer-2 edits, no unrelated file changes, and full relevant tests/CI.
+7. Save the implementation decisions and exact validation results here.
+
+### Scope and approval gate
+
+This entry records the audit and implementation plan. No database rows, schemas, import packages, conversion scripts, workflows, Layer-2 taxonomy or generated OCR outputs were changed in this discussion. The existing database and existing 256/394 package data must be audited rather than duplicated. Before implementing the listed multi-file changes and committing the generated SQLite binary, obtain approval of the exact affected paths, risks and validation plan. `master` remains untouched.
+
+
+## 2026-12-29 — Approval and first implementation of GF 0014 structured knowledge import
+
+The user explicitly approved the previously proposed implementation scope on `research/three-layer-agi` and requested that this approval and discussion be saved. `master` remains untouched.
+
+### Implemented
+
+1. Fixed `convert_gf_standards.py` so footer-only pages are rejected as unusable text-layer output and sent to Tesseract OCR. Added a regression test module covering footer-only pages, real content with a footer, and short/empty pages. A first test run exposed that the 40-character threshold rejected a concise but meaningful test page; the threshold was reduced to 20 after boilerplate removal. The follow-up complete test suite passed.
+2. Extended `trusted_data_import.py` with optional evidence-backed `decompositions` records. Validation requires a declared character, source, document, non-empty ordered one-code-point parts, extraction method, evidence text and locator. Import uses the existing `add_decomposition_candidate()` and `add_decomposition_evidence()` APIs, creates/reuses component entities, counts decomposition/evidence rows, and preserves the no-auto-approval/no-Layer-2-promotion boundary.
+3. Added importer regression tests for candidate status, ordered parts, evidence locator, component creation, idempotency and invalid document references.
+4. Added `import_packages/gf0014_structural_knowledge_v1.json` with 21 unreviewed claims, 8 character/component entities and 3 OCR-derived candidate decompositions: 分 → 八 + 刀; 相 → 木 + 目; 朋 → 月 + 月. Claims cover component/character-structure definitions, decomposition principles and constraints, component grouping, positional categories (top/head, bottom/base, left, right, enclosure, center, waist and corner), transformed/abbreviated component naming, and inventory scope. No part position or numeric proportion was inferred for the three example decompositions.
+5. Updated the trusted-import workflow to record the exact SHA-256 hashes of the GF 0014 TXT and HTML conversion outputs in the source-document metadata, alongside the source PDF SHA-256 and extraction/review status. This metadata update runs with database integrity/foreign-key checks and the tracked-database checkpoint.
+6. Updated the Layer-1 Knowledge README to document the new candidate decomposition package, importer contract, and boundary between categorical structure and measured geometry.
+
+### Database import result
+
+GitHub Actions run `52348564489` (workflow: Import trusted Layer-1 knowledge) completed successfully. It imported the GF 0014 package with:
+- 1 source and 1 source document;
+- 21 claims and 21 claim-evidence rows;
+- 8 character entities;
+- 3 candidate decompositions and 3 decomposition-evidence rows;
+- 0 character-form assessments and 0 component-registry entries in this new batch.
+
+The same run confirmed the existing GF 0013 batch was already imported (256 characters, 256 character-form assessments, 394 component-registry entries and 257 claims/evidence), and the existing GF 0011/GF 0012 and GF 0023 batches were idempotently recognized. No duplicate import of those existing batches occurred.
+
+The tracked SQLite database was checkpointed, passed `PRAGMA integrity_check` and `PRAGMA foreign_key_check`, had no WAL/SHM sidecars, and was committed to this branch. Database import commit: `0965575d` (the run's commit). The subsequent provenance-metadata update also completed successfully and was committed as `51a33304`. The metadata update recorded:
+- source PDF SHA-256: `bb554d91ac39dc10470e3186555ca1140c150b678190f63624ecf6f2298dffc6`;
+- conversion TXT SHA-256: `626a63bcbb4478336b918976e78adde2d07974daf544bc5e6f8863cc0f8eded1`;
+- conversion HTML SHA-256: `c02c12411b53327ab5049f05a0ad5d0037de26dcfbfdc51f5a7d8b24267f4449`;
+- extraction method: `tesseract-ocr`;
+- transcription status: `unverified_ocr_candidate`.
+
+### Validation status and remaining work
+
+- The first test run found one test-fixture threshold failure; the detector threshold was corrected.
+- GitHub Actions run `52348882762` (Calligraphy test suite) then completed successfully.
+- The corrected all-four-standard conversion run `52348776781` was still running at the time of this log update. It must complete before claiming GF 0012/GF 0013 footer-only pages have been OCRed and before final conversion-output hashes are considered current. The import workflow is configured to run again when the GF 0014 TXT/HTML outputs change, so the database conversion hashes will be refreshed after publication.
+- All three decomposition examples and the 21 structural claims remain unreviewed because the relevant source pages were OCRed. Human visual comparison against the PDF is still required before review or promotion.
+- The 514 individual GF 0014 component-table rows have not been imported; the 394 pre-existing project registry entries are not a substitute for those 514 source rows. Row-level import requires transcription and count/glyph/sequence/locator validation.
+- No Layer-2 taxonomy or score instance was modified. No numeric relative geometry, proportions, bounding boxes, visual weights or trajectories were invented. The source currently supports categorical structure and position terms only.
+
+## 2026-12-29 — Import all 514 GF 0014 component rows as candidates; remove four-standard OCR regeneration
+
+The user explicitly approved importing the complete GF 0014 component inventory as candidate knowledge and asked that this discussion be saved. The user confirmed that candidate errors can be corrected in a later database revision when discovered during use. The user also requested removal of the all-four-standard OCR regeneration; master remains untouched.
+
+### Component inventory package
+
+Added 'layer1_intelligence/knowledge/import_packages/gf0014_component_inventory_514_candidates_v1.json'.
+
+- 514 component-table records, sequence numbers 1–514.
+- 441 group numbers.
+- 484 Unicode component forms and 30 IDS-form descriptions (retained as descriptions, not misrepresented as single Unicode glyphs).
+- Every record has a stable ID 'GF0014.COMP.NNNN', source/document references, exact table sequence-row locator and group number, component name, main/variant role, main-form reference, and the source's character-forming flag.
+- Every row has registry_status='candidate' and review_required=true. No row was approved, and no character decomposition or Layer-2 entry was generated from inventory membership.
+- The package uses a structured third-party transcription cross-reference (jon-gyt/zilin, file data/sources/gf0014-2009/composants.tsv, commit ddf503f1602b0f9a1ec9a9572cd385ddb12757b, blob 0619e8f99903a67c26e2c6e5e6239451adf2fbd1). That transcription reports 514 rows/441 groups and reconciliation of two transcriptions against a facsimile. Its underlying source repositories do not state a license; the package preserves provenance and does not infer reuse permission. The project has not independently rechecked every imported row against the official PDF, so all entries remain candidates.
+- The official GF 0014 PDF SHA-256 is recorded as bb554d91ac39dc10470e3186555ca1140c150b678190f63624ecf6f2298dffc6. Each row is addressable by its §9 table sequence number and group number. Errors are to be corrected through explicit review and a new database/package revision, not silent promotion.
+
+Package commit: 1bda8baf59510e73b28732a92d14a73978d229c6.
+
+### OCR workflow change
+
+Deleted .github/workflows/gf-standard-convert.yml (commit d6e14a8fd9b4fc4bcc7fd9619611224321d44f00). Existing TXT/HTML conversions remain in the repository. OCR is no longer regenerated for all four standards as a routine action; use targeted OCR only when a particular page has no usable embedded text or a specific row requires image-based rechecking. The converter script itself is retained for controlled/manual use.
+
+At the time of this change, the previously started all-four conversion run 52348776781 was still reported as in progress. The available GitHub connection exposed run/job reads but no cancel action, so this deletion prevents future workflow triggers but does not guarantee cancellation of that already-running job. Its final status and any output commit must be checked separately.
+
+### Validation and follow-up
+
+The package was constructed from exactly 514 TSV rows and checked for sequence coverage 1–514 and exactly 441 distinct groups before commit. Import workflow run 52350713058 completed successfully and reported 514 component_registry_entries, 1 source, 1 document, 1 claim and 1 claim-evidence row; the claim remained unreviewed and Layer-2 promotion was false. The workflow passed SQLite integrity_check and foreign_key_check, checkpointed the tracked database, and committed it as 4d5699cd74bafec8b7f7bcd5f7cb56131535c416. The test-suite run 52350712608 was cancelled during its first attempt while concurrent branch updates were landing; its job was rerun as attempt 2 and completed successfully. The earlier all-four conversion run 52348776781 was still reported in progress at the final status check; the workflow file has been deleted, but that already-running job could not be cancelled through the available GitHub action interface.
+
+No numeric geometry, spatial coordinates, proportions, or per-character decomposition were inferred from the 514-row inventory. The component grouping and main/variant relationships are preserved as source inventory relationships only. No Layer-2 taxonomy or score instance was changed.
+
+## 2026-12-29 — User-approved GitHub regeneration of Li Bai CWSR v1.2.1
+
+The user confirmed: “yes, you do it in github, and save this discussion.” This authorizes execution of the existing GitHub regeneration workflow for 《静夜思》 and recording this decision on `research/three-layer-agi`. `master` remains untouched.
+
+### Audited starting state
+
+- Branch head at the start of this action: `8280b5c83ab4b4cd47ce4e2cca073206fccdfbf6`.
+- The active workflow is `.github/workflows/generate-libai-score.yml`, named “Regenerate and replace authoritative Li Bai CWSR score”.
+- The workflow runs focused Hanzi Writer fallback, general-composer, character-form classification and Layer-2 validation tests; then invokes `tools/generate_cwsr_score.py` with the UTF-8 request text as the sole input.
+- The request explicitly treats the poem as ordinary text input to the general composer, prohibits poem-specific fixture generation, and permits replacement of the canonical v1.2.1 score only after tests and schema/semantic validation pass.
+- Canonical publication targets are `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json` and its `.coverage.json` report. The workflow also validates/checkpoints the tracked Layer-1 SQLite database and fails closed on unrelated workspace changes.
+- The workflow is enabled. The connected GitHub interface exposes workflow/run reads and rerun operations but does not expose a workflow-dispatch action. The workflow's declared push trigger includes the request text file, so a non-semantic comment-only update to that input is the supported way to start the same workflow from GitHub without changing the poem or composer instructions.
+
+### Execution and publication gates
+
+The request file will receive only a comment recording this approved run trigger; its authoring instructions and poem text remain unchanged. That push should start the existing workflow. The generated score, coverage report and database must not be claimed as published until the run completes successfully and its job logs, output commit and resulting files are checked. If any focused test, schema/semantic check, SQLite check or publication step fails, preserve the prior authoritative score and report the failure; do not manually replace them.
+
+### Status at log creation
+
+This entry records approval, the audited workflow contract and the execution plan. It does not claim that regeneration, validation, database checkpointing or publication has completed. The workflow run ID, final status, commit SHA and generated score/coverage checks are to be appended after the GitHub run is inspected.
+
+### First GitHub run result and correction
+
+GitHub Actions run `52353068225` (run #62) started from the approved request-file push but failed in the first focused test command, before score generation, SQLite checkpointing or publication. The failing test was `test_general_composer_generates_geometry_free_candidate_with_all_source_stroke_ids` in `test_hanzi_writer_geometry_fallback.py`. The error showed the comment-only trigger line had been appended after the request's `---TEXT---` delimiter and was therefore parsed as additional poem text. This was an execution-trigger placement error, not a score-generation or data-validation result. No authoritative score, coverage report or database was modified by this failed run.
+
+Corrected the request file by moving the trigger comment into its metadata header before `---TEXT---`; the four poem lines and all authoring directives remain unchanged. The corrective commit is `126f73a9fb3653baadf2e18ffba3e437851a3aab`, which should start a fresh run through the same declared push trigger. The corrected run's status and validation results remain pending.
+
+### Corrected run #63 — completed and published
+
+GitHub Actions run `52353170911` (run #63) completed successfully on `research/three-layer-agi`.
+
+- Focused resolver, Hanzi Writer fallback, general-composer, character-form classification and Layer-2 validation tests: **passed**.
+- General composer generation from the ordinary UTF-8 poem request: **passed**.
+- Schema/semantic validation performed by the generation command: **passed**.
+- Tracked Layer-1 SQLite database: `PRAGMA integrity_check`, `PRAGMA foreign_key_check`, migration-version check, WAL checkpoint and read-only reopen integrity check: **passed**.
+- Publication step: **passed**; no unexpected workspace changes were found.
+
+The workflow published commit `bef7d037e39265c22bfe2631a207cac5d3a03c83` (`data: publish Li Bai CWSR score and Layer-1 knowledge updates`). It modified only the tracked SQLite database and the canonical coverage report. The regenerated canonical score JSON was byte-identical to the score already at the pre-run branch head (same Git blob SHA `4098dafca7030dcd2ada508eb79fd87b93ef6233`), so Git correctly produced no score-file diff. The current canonical score remains at `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`; the refreshed coverage report is `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json`.
+
+### Generated score audit
+
+The published canonical score was read back from GitHub and structurally inspected:
+
+- 4 lines, 20 character occurrences, 17 distinct glyphs.
+- 153 ordered stroke events; all 20 character stroke plans have `plan_status=complete`.
+- Character-form classification: 6 independent glyphs verified by positive GF 0013-2009 membership; 2 compound glyphs with reviewed exact-glyph structure; 12 compound fallback labels remain provisional and require review. These provisional labels are routing classifications, not verified decompositions.
+- Component membership: 16 stroke events assigned; 137 remain explicitly `UNRESOLVED` with review required.
+- Three characters use source-supported stroke-unit segmentation only: 疑 (14 units), 霜 (17 units) and 望 (11 units), totaling 42 units. Their source geometry was not copied into Layer 2 and their units are not falsely assigned Chinese stroke-name subtypes.
+- The score and coverage report both carry the repository MIT notice in top-level `$comment`.
+- Coverage report: 86 candidates; all 17 distinct poem glyphs matched and none unmatched. The optional external web-search stage was unavailable because `BRAVE_SEARCH_API_KEY` is not configured; generation continued from local knowledge. No web-derived claim was created or promoted.
+
+The separate general Calligraphy suite run `52353170913` was cancelled while the focused regeneration workflow ran. Therefore this entry claims the workflow's explicitly listed focused tests and generation validation passed; it does not claim that the entire repository test suite passed.
+
+### Final status
+
+Li Bai 《静夜思》 has now been regenerated through the general CWSR composer on GitHub, validated, and its generated coverage/database updates published. The canonical score file is byte-identical to its prior version because this run produced the same score content; no forced rewrite was made. The first failed trigger attempt and its correction are retained above for auditability. `master` was not changed.
+
+
+## 2026-12-29 — Li Bai regeneration workflow: score-only publication
+
+The user clarified the publication boundary: keep publishing the canonical Li Bai CWSR score JSON when its contents change, but remove the workflow's database import/publication and coverage-report publication.
+
+Updated `.github/workflows/generate-libai-score.yml` on `research/three-layer-agi` (workflow edit commit `0737bce155de710f366290223a126dea2d39a3a5`):
+
+- Kept the focused resolver/composer/schema tests and the general-composer generation/validation command.
+- Kept coverage-report generation and added a JSON readability check, but redirected the report to `$RUNNER_TEMP/libai_jingyesi_kaishu_v1.2.1.coverage.json`; it is ephemeral to the CI run and is not committed.
+- Removed the SQLite checkpoint, journal-mode normalization, and database publication steps.
+- Removed coverage-report publication.
+- Kept conditional publication of only `layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json`; the workflow creates a commit and pushes only when that canonical score has a diff.
+- Added a fail-closed check that the tracked `data/layer1_intelligence/knowledge.sqlite3` has not changed, and that no generated workspace changes exist other than the canonical score.
+
+The composer may still consult the Layer-1 SQLite database as read-only context: `retrieve_sqlite_knowledge` opens it with SQLite `mode=ro` and explicitly reports no promotion or score mutation. This is retrieval, not import. The workflow no longer writes, checkpoints, or publishes the database. The database remains a tracked repository artifact; this change does not remove it or alter the separate knowledge-import tooling.
+
+The workflow was then triggered for verification by adding a metadata-only comment to the request header (commit `d04c6d85c6dd38933adf0b29796a2f29e2ccacf3`); poem text and authoring instructions were not changed. Li Bai regeneration run #64 (`52356437270`) was created from that push and was still `queued` when this log was updated. The full Calligraphy CI run #2526 (`52356437201`) was `in_progress`. End-to-end workflow success is therefore pending; do not infer validation from the successful file commits alone.
+
+
+## 2026-12-29 — Diagnose and prevent database writes in score-only Li Bai workflow
+
+The user approved investigating and fixing the database mutation detected by Li Bai regeneration run #64, and asked that this discussion be saved. The intended workflow boundary remains: read the tracked Layer-1 SQLite knowledge as context, do not import or persist research data into it, do not publish the database or coverage report, and publish only the canonical Li Bai score JSON when it changes. Keep the database unchanged guard. `master` remains untouched.
+
+### Root cause found
+
+The failure was not caused by `retrieve_sqlite_knowledge()`: that function opens the database with SQLite URI `mode=ro`.
+
+The write came from the separate character-form research persistence path:
+
+1. The composer detects uncovered exact-glyph WORK/character tasks and calls `execute_character_form_research()`.
+2. If `BRAVE_SEARCH_API_KEY` is absent, web searching is correctly skipped.
+3. Despite there being no search results, the missing-credential branch still called `_persist_research_report()`.
+4. That helper called `ingest_web_research_report()`, which opens the default shared SQLite database for writing and inserts a `research_runs` row even when there are zero candidates.
+
+The focused `test_missing_brave_key_skips_web_candidates_without_failing` also invoked this path with the default database, so it could mutate the tracked database before score generation. Thus the guard was correctly detecting an unintended persistence side effect, not a failed read-only SELECT.
+
+### Fix implemented
+
+- Added an explicit `persist_report` control to `execute_character_form_research()`. When false, the report records persistence status as disabled and does not call the SQLite ingestion function.
+- Added `persist_research_reports` propagation through `compose_score()`.
+- Added `--no-research-persistence` to `tools/generate_cwsr_score.py`.
+- Updated the Li Bai workflow to pass that flag. The workflow can still perform optional web discovery when configured, but it does not persist attempts or candidates into the shared Layer-1 database.
+- Updated the missing-credential regression test to assert that the persistence helper is not called and the report marks persistence as disabled.
+- Kept read-only SQLite knowledge retrieval and the database unchanged guard. No database import, checkpoint, or database/coverage publication was reintroduced.
+
+### Validation
+
+Implementation commit and GitHub Actions run details are to be appended after the workflow and focused tests complete. A successful generation is not considered sufficient by itself: verify the database guard, the canonical-score-only publication gate, and full Calligraphy CI separately.
+
+
+### Follow-up verification: mutation remains; isolate the responsible stage
+
+The first verification after commit `e3a3d2eed7ae4f6b14efa346dd9818fcf78ec14c` (Li Bai run #65, GitHub run ID `52358025412`) still failed at the final database unchanged guard. Focused tests, score generation and ephemeral coverage validation all passed, but the tracked SQLite binary still differed. Therefore the newly gated character-form research persistence path was one confirmed write path, but it was not the only cause of the observed mutation.
+
+No database or coverage report was published. The database guard remains enabled. Added an intermediate guard immediately after the focused test step and before score generation. The next run will establish whether the remaining mutation is already present after the focused tests or is introduced during generation. Do not bypass or weaken either guard. The full Calligraphy CI run `52358025404` was still in progress at this log update; its final result must be checked separately.
+
+
+The full Calligraphy test-suite run `52358025404` (run #2528) completed successfully on commit `e3a3d2eed7ae4f6b14efa346dd9818fcf78ec14c`. The intermediate database guard is now added after the focused tests to distinguish test-side from generation-side mutation. A code-path trigger commit follows so the revised Li Bai workflow runs under the new guard.
+
+
+A metadata-only request-header comment was added to trigger the Li Bai workflow with the intermediate post-test database guard. The poem text and authoring directives are unchanged. The score-generation CLI docstring was normalized to real line breaks; no behavior changed in that documentation-only correction.
+
+
+### Remaining test-side write identified
+
+Li Bai run #66 (`52358324089`) passed the focused test commands but failed the new intermediate guard immediately after them; score generation was skipped. This isolates the remaining mutation to the focused tests, not the score-generation command.
+
+The responsible integration test is `test_source_transcription_composes_real_yan_family_temple_excerpt` in `test_general_cwsr_composer.py`. It called `compose_score()` with the real Layer-1 knowledge root and default web-research settings. With no Brave key, the character-form research branch skipped searching but persisted a zero-candidate research run into the default shared SQLite database. The earlier missing-key unit test was already changed to disable persistence; this separate integration test still had the side effect.
+
+The test is an offline score-composition/validation test, not a test of web discovery or persistence. It now explicitly sets `use_web_research=False` and `persist_research_reports=False`. The intermediate post-test database guard remains in place to prove that focused tests no longer mutate the tracked database before generation. A metadata-only request-header update triggers the next workflow run; poem text and authoring directives remain unchanged.
+
+
+### Generator syntax correction
+
+Li Bai run #68 (`52358616471`) confirmed that the post-focused-test database guard passes, proving the focused test suite no longer changes the tracked database. The generation step then stopped on a Python syntax error in `tools/generate_cwsr_score.py`: while normalizing the CLI docstring's escaped newlines, the same replacement unintentionally converted the coverage-output string literal `"\\n"` into a literal line break. Corrected that one string literal; no generation logic or database policy changed. The next workflow run will recheck generation, the final database guard, ephemeral coverage validation and score-only publication.
+
+
+### Final verification — Li Bai score-only workflow passes
+
+GitHub Actions Li Bai regeneration run #69 (`52358792522`) completed successfully on commit `d9f0629ad29313e32c0e80d6dd3f27547c941c3a`.
+
+- Focused Hanzi Writer fallback, general composer, character-form classification and Layer-2 schema/semantic tests: **passed**.
+- Intermediate guard immediately after focused tests: **passed**; the tests left `data/layer1_intelligence/knowledge.sqlite3` unchanged.
+- General composer regeneration of the canonical Li Bai score: **passed** (20 characters, 20 stroke plans, 153 stroke instances).
+- Ephemeral coverage report: **passed** JSON readability validation; it remained under `RUNNER_TEMP` and was not published.
+- Final database unchanged guard after generation: **passed**.
+- Workspace allowlist and score-only publication step: **passed**.
+- No generated score commit was needed because the canonical score remained byte-identical (Git blob SHA `4098dafca7030dcd2ada508eb79fd87b93ef6233`). The branch head remained `d9f0629ad29313e32c0e80d6dd3f27547c941c3a` after the workflow, confirming no generated database, coverage, or score commit was pushed.
+
+Full Calligraphy CI run #2533 (`52358792540`) also completed successfully, including the CWSR schema/semantic conformance tests and complete unittest suite.
+
+### Final outcome
+
+The unintended database writes were traced to two test/research persistence paths: the missing-credential character-form research branch and the offline Yan family-stele composer integration test. The score-generation CLI now exposes `--no-research-persistence`, and the Li Bai workflow uses it. The offline integration test explicitly disables web research and research-report persistence. The intermediate and final database guards both pass. Read-only retrieval from the tracked Layer-1 database remains available; no database import/checkpoint/publication or coverage publication occurs in the Li Bai workflow. The canonical score remains conditionally publishable only when it changes.
+
+Relevant commits:
+- Implementation and persistence control: `e3a3d2eed7ae4f6b14efa346dd9818fcf78ec14c`.
+- Intermediate test-stage guard: `16552695035a87e03e3d31ef1a7b2db8a2f0b83b`.
+- Offline composer integration-test isolation: `4749448af357b79301d54776dc6f8803cb5f1acb`.
+- Coverage-output newline correction: `d9f0629ad29313e32c0e80d6dd3f27547c941c3a`.
+
+All changes were made on `research/three-layer-agi`; `master` was not modified.
+
+### Database-first component decomposition — composer audit and pending behavior decision (2026-12-29)
+
+The user asked whether the general CWSR composer should use the Layer-1 SQLite database first when using candidate character parts, and requested that this discussion be saved.
+
+Audit of `general_cwsr_composer.py` and `knowledge_discovery.py` at branch head `b572450d9fd6cae773d21cb2682fcd50ab440147` found:
+
+- The composer already calls `retrieve_sqlite_knowledge()` before file-based character resolution and external research. Retrieval is read-only and exact-glyph/script scoped.
+- SQLite returns `approved_decompositions` and `candidate_decompositions` separately, including parts, source IDs and evidence. However, the composer currently uses SQLite claims only as partial evidence for the analysis plan; its own coverage explicitly says candidate records are not applied to the score.
+- Candidate component structures currently attached to the score are supplied by file-based Layer-1 datasets and multi-source IDS/CNS processing, not by the SQLite decomposition-candidate table. Therefore, “database first” is currently true for retrieval order, but not for the source of candidate parts attached to a score.
+- The existing safety rules must remain: exact glyph and script-profile matching; retain source/evidence/review metadata; candidate structures stay provisional and review-required; no automatic promotion to verified Layer-2 structure; no inference of stroke ownership, component-local stroke order, geometry or brush execution; GF 0013 verified independent-character membership must continue to suppress compound parts in its exact scope.
+- The database remains read-only during composition. This change must not import, mutate, checkpoint, or publish SQLite.
+
+Before changing score behavior, clarify whether database candidate decompositions should be visibly attached as provisional component parts in the generated score (with explicit candidate status and review-required metadata), taking precedence over file-based IDS candidates for the same exact glyph/script, or whether SQLite should remain retrieval/analysis context only until a human reviews and approves a decomposition. No composer code or score behavior was changed in this audit.
+
+### Composer update — database candidate parts visibly attached provisionally (2026-12-29)
+
+The user approved attaching Layer-1 SQLite candidate decompositions visibly to generated CWSR scores as provisional components.
+
+Implementation on `research/three-layer-agi`:
+
+- Added `_apply_sqlite_candidate_decompositions()` to `general_cwsr_composer.py`. It consumes the exact-glyph, exact-script records already retrieved through the read-only SQLite query.
+- Only database records with status `candidate` or `needs_review` are attached. Rejected records are not attached; approved records remain handled by reviewed-evidence pathways.
+- Each part is emitted through the CWSR v1.2.1 `character.components` contract with `decomposition_status: candidate`, `origin: sourced`, source IDs, provenance references and explicit review notes.
+- The character's `information.attributes.character_component_structure` records `SQLITE_DECOMPOSITION_CANDIDATE`, `SOURCED_CANDIDATE`, `review_required: true`, all candidate record metadata, source evidence, review metadata and limitations.
+- Multiple candidate records remain separate alternatives in metadata; their parts are not represented as one verified/merged decomposition.
+- The database candidate stage runs immediately after SQLite retrieval and before file-based candidate attachment. File-based pictorial candidates do not overwrite existing database-attached typed parts.
+- Human-supplied component trees take precedence. Exact positive membership in GF 0013—2009 still suppresses candidate parts for applicable simplified Chinese scope.
+- Script-specific Layer-2 registry validation still applies to typed component identities. No stroke membership, component-local stroke order, geometry, brush execution, or verified character-form status is inferred.
+- SQLite remains opened read-only; no DB writes, promotion, checkpointing, or publication were introduced.
+- Added an integration test using a temporary SQLite database for 床 with candidate parts 广 + 木, checking that candidate status/evidence are visible, the DB candidate takes precedence over the file-based candidate, and the generated score conforms to the v1.2.1 JSON schema.
+
+Commits:
+- Composer implementation: `ef54e30ea500a5094f5685ecf0e57b5b81fda390`
+- Integration test: `c38700e896202d7f42440499f2010f950540d600`
+
+Validation: Full CI run #2537 (`52362383198`), attempt 2, completed successfully. CWSR v1.2.1 schema and semantic conformance passed; the complete unittest suite passed (264 tests, 2 skipped). The new `test_sqlite_candidate_decomposition_is_attached_before_file_candidates` passed. Attempt 1 was cancelled during cleanup after the test suite had reported success; attempt 2 completed cleanly. No master-branch changes were made.
+
+
+### Li Bai SQLite candidate-component diagnostic (2026-12-29)
+
+The user requested a narrowly scoped, read-only diagnostic for the 12 glyphs whose candidate components were previously attributed to file-based sources: 床、前、光、疑、是、地、霜、举、望、低、思、故.
+
+Implemented and ran a dedicated GitHub Actions diagnostic on `research/three-layer-agi`:
+
+- Script: `scripts/diagnose_libai_sqlite_components.py`
+- Workflow: `.github/workflows/libai-sqlite-component-diagnostic.yml`
+- Script commit: `d70ff38305be7a2dabe441d1692f3bc83a86c73a`
+- Workflow commit / diagnostic HEAD: `b583f6f446bc7895a59f092084db1f78a59a06f0`
+- Workflow run # (ID): `52367698106`, completed successfully.
+- Artifact: `libai-sqlite-component-diagnostic`, artifact ID `18080186893`, retained through 2027-01-11.
+- Run URL: https://github.com/yvsoucom/Calligraphy/actions/runs/52367698106
+
+The diagnostic inventories every `character_decompositions` row for those glyphs across **all statuses and script profiles**, rather than applying the composer's narrower exact-profile query first. For each record it reports decomposition ID, status, script profile, method, parts, source IDs, review metadata, evidence-independent attachment eligibility, and explicit skip reasons. It then projects the number of score occurrences/components that would be attached under the current composer filters.
+
+Result:
+
+- SQLite integrity check: `ok`.
+- Database SHA-256 before and after: `72fb8e3ae381af02c6351d0d00cafd25f21a4f509d1ba53232fa191de2589099` (identical).
+- Matching SQLite decomposition records across all 12 glyphs, all statuses and all profiles: **0**.
+- Eligible records: **0**; skipped records: **0** (there were no matching records to filter).
+- Projected SQLite-derived components for the canonical score: **0**.
+- SQLite-derived components already in the canonical score: **0**.
+- All 12 glyphs occur once in the canonical score; none is in the GF 0013—2009 independent-character positive list.
+
+This resolves the earlier ambiguity: the lack of SQLite components is **not** caused by rejected status, a script-profile mismatch, or GF 0013 suppression. The tracked SQLite database simply has no `character_decompositions` rows for these 12 glyphs. The previously attached provisional parts therefore remain file-based candidates; the database-first code path has no matching database records to attach for this Li Bai instance.
+
+The diagnostic is read-only and does not modify the database, score, source records, or review statuses. Its JSON report is available from the linked Actions run artifact. No candidate promotion or score regeneration was performed as part of this diagnostic.
+
+
+## 2026-12-29 — Full SQLite character-decomposition row inventory
+
+- User requested all rows in the tracked SQLite `character_decompositions` table and a comparison of stored glyphs and decomposition IDs against the Li Bai audit glyphs.
+- Extended `scripts/diagnose_libai_sqlite_components.py` to enumerate every row in `character_decompositions`, including decomposition ID, glyph, script profile, status, method, notes, parts, source IDs, and review metadata. It also emits a sorted glyph-to-ID inventory. The diagnostic remains read-only and retains the database SHA-256 before/after guard.
+- Commit: `d6511f5de6902a52617125c0f8f43b694018a842`.
+- Diagnostic workflow run: [52368655427](https://github.com/yvsoucom/Calligraphy/actions/runs/52368655427), completed successfully. Artifact ID `18081600319`, name `libai-sqlite-component-diagnostic`.
+- Actual table row count: **3**. All are provisional `candidate` records with script profile `standardized_simplified`, method `ocr_transcription_candidate_unverified`, and source ID `gf0014_2009`. No row has review metadata.
+  - ID `1`: `分` → `八` (sequence 1) + `刀` (sequence 2). Notes say OCR transcription is unverified and positions are deliberately omitted pending visual verification.
+  - ID `2`: `相` → `木` (sequence 1) + `目` (sequence 2). Notes say OCR transcription is unverified and positions are omitted pending visual confirmation.
+  - ID `3`: `朋` → `月` (sequence 1) + `月` (sequence 2). Notes say OCR transcription is unverified and positions are omitted pending visual confirmation.
+- Sorted glyph/ID inventory: `分:[1]`, `朋:[3]`, `相:[2]`.
+- Comparison against the 12 Li Bai target glyphs (`床、前、光、疑、是、地、霜、举、望、低、思、故`): **no glyph overlap** and therefore **no matching decomposition IDs**. There are no additional IDs or alternate script-profile rows for any of those 12 glyphs. The Li Bai score's 12 candidate decompositions remain separate file-based records and are not represented in this SQLite table.
+- The three existing rows all have the different script profile `standardized_simplified`, not `kaishu`; this profile mismatch is an additional reason they would not attach to the Li Bai kaishu score, even if one of their glyphs overlapped. Current result remains 0 matches, 0 attachable records, 0 skipped matching records.
+- No SQLite rows, source records, review statuses, or score contents were modified. The full inventory was printed in the successful workflow log and included in the uploaded JSON artifact.
+
+
+## 2026-12-29 — Layer-1 SQLite schema v4: normalized components and decomposition parts
+
+The user approved implementing the discussed Layer-1 database redesign on `research/three-layer-agi`, preserving foreign-key relationships and aligning database references with the existing Layer-2 WORK taxonomy. The user also asked that this discussion be saved and that CI be checked. `master` is not a target.
+
+### Implemented schema model
+
+- Bumped the Layer-1 SQLite schema to version 4.
+- Added `notation_concept_refs` to register canonical Layer-2 concept IDs and their taxonomy file/domain references.
+- Added `component_entities` for reusable abstract component identities and `component_forms` for exact glyph/script forms.
+- Retained `components` and `component_registry_entries` as legacy/source-native records rather than conflating identity with registry entry identity.
+- Added nullable foreign-key links from form assessments and registry entries to taxonomy concepts, component entities and component forms.
+- Added `character_decomposition_parts` as child occurrences of `character_decompositions`, with self-referencing parent IDs for nested structures, node types for components/operators/unknown nodes, and foreign keys to component identities/forms, source registry entries and Layer-2 taxonomy references.
+- Retained `character_decompositions.parts_json` as a compatibility snapshot while the normalized child table is populated. New candidate authoring writes both representations. This means the normalized table is available, but the discovery reader still needs a follow-up cutover to make it authoritative rather than continuing to read only `parts_json`.
+- Added helpers to create component entities/forms and load normalized decomposition parts.
+- The migration preserves legacy component and registry rows as distinct unreviewed/candidate entities; equal glyphs are not automatically merged.
+
+### Initial CI failure and correction
+
+Schema-v4 implementation commit: `edd49c7c4c9c853d504664580c0e6f6284fea2d2`.
+
+GitHub Actions runs for that commit failed:
+- Calligraphy test suite run #2545, run ID `52378837998`.
+- Trusted Layer-1 import run #14, run ID `52378838059`.
+
+Both failures were caused by a literal `\\n` sequence accidentally inserted into the Python argument tuple in `record_character_form_assessment()` (line 496), producing a SyntaxError during module import. The error was confirmed from the Actions job logs, not inferred from the status alone.
+
+Correction commit: `28d6459f6e552daae6298e1b33338b0a9cbf18d9` replaces that literal escape sequence with a real source line break. The branch head was verified to point to this correction commit. No CI run was returned for the correction commit at the time this entry was written; therefore the fix is recorded as applied, but a passing CI result is **not yet established**.
+
+### Remaining validation and design checks
+
+- Re-run the Calligraphy test suite and trusted-data import workflow against the corrected branch head.
+- Add dedicated migration tests using a real schema-v3 fixture, asserting preservation of all legacy rows and parts, idempotent re-opening, and foreign-key validity.
+- Add tests for nested IDS parent/child relationships, repeated component occurrences, unresolved component identities, and rejection of cross-decomposition parent references.
+- Verify that each Layer-2 concept ID and taxonomy file path exists in the current manifest-driven taxonomy.
+- Consider tightening the self-reference relationship so `parent_part_id` cannot point to a part from another decomposition; the current single-column self-FK only guarantees that the parent part exists.
+- Update `knowledge_discovery.py` to read the normalized decomposition tree as the authoritative representation, retaining JSON only for migration/audit compatibility.
+- Confirm migration transaction/rollback behavior and run `PRAGMA foreign_key_check` and `PRAGMA integrity_check` against a copy of the tracked database before accepting the migration.
+
+The SQLite database remains Git-tracked. No live production database migration or data rewrite is claimed by this source-code change. 
+
+## 2026-12-29 — Layer-1 component/decomposition schema v4 decision and implementation
+
+The user approved implementing the normalized component/decomposition design and saving this discussion on research/three-layer-agi.
+
+### Architecture decisions
+
+- 独体字 and 合体字 remain two classification outcomes in one character_form_assessments table, not separate tables. Each assessment has a foreign key to the corresponding Layer-2 WORK taxonomy concept.
+- component_entities represents reusable component-identity candidates/identities; component_forms represents exact glyph/script forms; component_registry_entries preserves source-native registry records. These are distinct entities and are linked by foreign keys. Matching glyphs alone never trigger identity merging.
+- character_decompositions remains the parent assertion (one source-/method-specific analysis); character_decomposition_parts stores each component/operator occurrence. The latter has a self-FK parent_part_id for nested trees and a sibling sequence for order.
+- The old components table and parts_json are retained as compatibility/archive surfaces during migration. Normalized occurrence rows are authoritative for new retrieval.
+- Unknown component identity links remain NULL until supported. Candidate data is not automatically approved or promoted to Layer 2.
+
+### Layer-2 taxonomy alignment
+
+Schema v4 references existing canonical WORK taxonomy concepts; it does not duplicate or edit taxonomy definitions. Important references include:
+- cwsr.work.character.structure.single_component
+- cwsr.work.character.structure.compound_character
+- cwsr.work.character.component.unit
+- cwsr.work.character.component.subcomponent
+- cwsr.work.character.component.positional_allograph
+- cwsr.work.character.component.historical_allograph
+- cwsr.work.character.component.position
+- cwsr.work.character.component.decomposition_tree
+- cwsr.work.character.structure.ids_topological_operator
+- cwsr.work.character.structure.operand_order
+
+The database stores taxonomy ID, domain, source taxonomy file and taxonomy status in notation_concept_refs. A PROPOSED taxonomy concept reference does not mean the associated factual record is verified.
+
+### Migration and validation requirements
+
+- Increment SQLite schema version from 3 to 4.
+- Preserve all existing data and migrate legacy components, source registry entries, form assessments and every existing parts_json decomposition into normalized tables.
+- Preserve registry records as distinct source-specific entities; do not merge by glyph.
+- Update trusted import and database retrieval to write/read normalized part rows, while retaining legacy compatibility fields.
+- Run unit tests, PRAGMA foreign_key_check, and PRAGMA integrity_check.
+- Keep the tracked SQLite database in Git and keep all work on research/three-layer-agi; do not touch master.
+
+Implementation commits and CI migration/validation results will be appended below.
+
+
+## 2026-12-29 — Schema-v4 integrity hardening and validation follow-up
+
+Following the user's approval to complete the schema-v4 safeguards and obtain a fresh CI result, the following changes were applied on `research/three-layer-agi`:
+
+- Wrapped the versioned schema-v4 data migration and migration-version insert in an explicit `BEGIN IMMEDIATE` / commit / rollback block. Base `CREATE TABLE IF NOT EXISTS` statements still run before that block; the data migration itself is atomic.
+- Added SQLite insert/update triggers enforcing that a decomposition part's parent belongs to the same decomposition. The existing self-FK alone only guaranteed that the parent row existed.
+- Added SQLite insert/update triggers ensuring a selected `component_form_id` belongs to the same `component_entity_id` recorded on the part.
+- Corrected the taxonomy reference paths in `notation_concept_refs`: the actual repository paths use lowercase `taxonomy/work/`, not the previous uppercase `taxonomy/WORK/` or shortened `work/` paths.
+- Added a schema-v3 fixture migration test covering preservation of characters, legacy components, form assessments, decompositions and registry entries; conversion of two legacy decomposition parts; schema version 4; FK and integrity checks; and idempotent re-initialization.
+- Added a cross-decomposition parent rejection test.
+- Added a test that reads every registered Layer-2 concept reference and verifies that its taxonomy file exists and actually contains the concept ID.
+
+Relevant commits:
+- `6068cf3af7054146ddf8324b569d5f53a197eaa4` — migration atomicity, relationship triggers and corrected taxonomy paths.
+- `49a90da2ae934ee4618d18e4f249bf60c92d5e9b` — schema-v3 migration and decomposition-integrity tests.
+- `bc106a140cdd26cdb85782744e7b862205eb32f4` — Layer-2 taxonomy manifest-resolution test.
+
+The current discovery reader was re-inspected and already prefers `character_decomposition_parts` when normalized rows exist, using `parts_json` only as a fallback for legacy records. No additional reader cutover was required.
+
+### CI status
+
+The current branch head after these changes is `bc106a140cdd26cdb85782744e7b862205eb32f4`. GitHub Actions returned no workflow runs and no combined status for this head when queried. Therefore the new tests and migration safeguards are committed, but **passing CI has not yet been verified**. Do not report the full test suite as passing until a run against this head (or a later head containing these changes) completes successfully.
+
+The tracked database remains a separate workflow responsibility: the branch workflow includes a schema-v4 migration step and database integrity/FK checks before it persists any migrated SQLite artifact. No local runtime execution or direct binary-level inspection is claimed in this follow-up.
+
+### Implementation and validation completion (2026-12-29)
+
+Schema v4 implementation and the tracked SQLite migration are complete on research/three-layer-agi.
+
+- Layer-1 schema version: 4.
+- Added normalized component identity, component form, Layer-2 taxonomy reference, and decomposition-part tables with explicit foreign keys. Added database triggers to ensure a nested parent part belongs to the same decomposition and a component form belongs to the referenced component entity.
+- Existing source registry entries remain source-specific; matching glyph strings are not used to infer identity. Legacy components and parts_json remain preserved as compatibility/archive representations.
+- Trusted import now links registry entries and candidate decomposition parts to source-scoped component entities/forms. Database retrieval reads normalized decomposition rows first.
+- The migration is atomic and runs once; repeated database opens do not reclassify later compatibility rows as migrated legacy entities.
+- Layer-2 WORK taxonomy IDs are checked against the current taxonomy files by tests. Layer-2 taxonomy definitions themselves were not modified.
+
+Validation: GitHub Actions test run 52380254488 completed successfully.
+- Layer-1 tracked database migration check: schema_version=4, integrity_check=ok, foreign_key_violations=0.
+- CWSR v1.2.1 schema and semantic conformance tests: passed.
+- Complete unittest suite: 264 tests passed, 2 skipped.
+- The tracked database was persisted in commit 1c33964 (data/layer1_intelligence/knowledge.sqlite3).
+- No changes were made to master.
+
+An earlier test attempt exposed an importer insertion-placement error and a repeated-backfill issue; both were corrected before the successful complete run. The final CI run is green.
+
+
+## 2026-12-29 — Audit and reconcile real Layer-1 SQLite schema-v4 migration data
+
+**User request:** Audit and reconcile the current research/three-layer-agi Layer-1 SQLite database, determine whether the real-data migration is complete, and save this discussion. The audit and repair were confined to the research branch. master was not modified or merged.
+
+### Correct historical baseline identified
+
+An initial comparison used an intermediate snapshot that already contained schema version 4. That comparison established snapshot-to-snapshot preservation but was not a valid schema-v3 migration baseline. It was superseded by the correct historical baseline:
+
+- Baseline commit: 76aec5fbd18c8a658f49e037574f3baa05428e95 (the older master-branch database snapshot).
+- Baseline database schema migrations: versions 1, 2, 3.
+- Baseline database SHA-256: 662f7ed76f2829a8c231fed77264a8962e5213238f25334231b36a04b73ad775.
+- Current research database schema migrations: versions 1, 2, 3, 4.
+- Current database SHA-256 during the reconciliation audit: 2a8bef2d3d09133b1df18a652188772689446454c9d4df8a4fe16a88324ff6.
+
+### Real-data preservation findings
+
+The read-only audit compared every baseline table and every baseline row using primary keys and all shared substantive columns. Volatile updated_at values were reported separately rather than treated as content loss.
+
+- All 19 baseline tables are present in the current database.
+- No baseline row is missing.
+- No substantive shared-column differences remain after the note reconciliation below.
+- Timestamp-only drift: five character rows and one source row. No other shared content fields changed.
+- Additional current records are retained, including the GF 0014 candidate decompositions, source/claim/evidence imports, expanded script component registry, research runs/candidates and the schema-v4 migration record.
+
+Selected table counts (baseline → current):
+- characters: 256 → 259
+- character_form_assessments: 256 → 256
+- component_registry_entries: 394 → 908
+- character_decompositions: 0 → 3
+- character_decomposition_parts: 0 → 6
+- claims: 272 → 302
+- claim_evidence: 272 → 302
+- sources: 8 → 11
+- source_documents: 8 → 16
+- schema_migrations: 3 → 4
+
+### Data discrepancy found and reconciled
+
+The comparison identified five existing characters.notes fields that had been overwritten by a generic note about an OCR-derived GF 0014 candidate:
+
+- 八
+- 刀
+- 木
+- 目
+- 月
+
+The historical GF 0013—2009 positive-list notes were restored from the schema-v3 baseline. The newer OCR-derived candidate information and its provenance remain in the source/import/decomposition records; they were not deleted or promoted. The reconciliation script is conservative and idempotent: it changes a note only when the current value exactly matches the known generic OCR note, and refuses to overwrite any unexpected value.
+
+- Reconciliation script: scripts/reconcile_layer1_sqlite.py
+- Read-only audit script: scripts/diagnose_libai_sqlite_components.py
+- Workflow: .github/workflows/libai-sqlite-component-diagnostic.yml
+- Reconciliation/audit workflow run: 52383690607 — success.
+- Audit artifact: layer1-sqlite-real-data-migration-audit, artifact ID 18085774726.
+
+### Normalized schema-v4 relationship audit
+
+- Five legacy component rows: zero missing normalized component entities and zero missing forms.
+- 908 component registry rows: zero missing entity/form links.
+- Six normalized decomposition-part rows across the three candidate decompositions.
+- Zero decompositions without normalized parts.
+- Zero component decomposition parts missing a component entity where one is required.
+- Ten Layer-2 taxonomy concept references are present.
+- Baseline and current SQLite integrity checks: ok.
+- Current SQLite quick check: ok.
+- Foreign-key violations: zero.
+- The audit itself was read-only: the database SHA-256 before and after the audit was identical.
+
+### Reconciled database publication
+
+The workflow persisted the five restored notes to the tracked SQLite database on research/three-layer-agi:
+
+- Commit: d186daea5e7add6a97df4119a840e4abeaaa6ff4
+- Commit scope: only data/layer1_intelligence/knowledge.sqlite3.
+- New database Git blob SHA: f29a279d5734fc8d7aedf3c43cac398ff13e51cd.
+
+### Conclusion and remaining validation
+
+**The real-data schema-v3-to-v4 migration preservation audit passed:** every baseline row is present, substantive baseline fields are preserved after the five-note repair, normalized registry/decomposition links are complete for the audited records, and SQLite integrity/foreign-key checks pass. The tracked research-branch database is now reconciled and published.
+
+The audit does not certify that every candidate fact is semantically correct or reviewed. The 514 GF 0014 inventory rows and three OCR-derived decompositions retain their existing candidate/unreviewed status. No Layer-2 score, taxonomy or CRS realization was modified by this database reconciliation.
+
+The repository-wide test suite must also be checked on the post-reconciliation branch head after this dialogue-log update. Do not treat the successful database audit as a substitute for that CI result.
+
+
+
+### Follow-up verification — final post-reconciliation CI
+
+- The audit workflow was rerun with an explicit assertion that the historical baseline is exactly schema versions [1, 2, 3] and the current database is exactly [1, 2, 3, 4]. Run 52384265334 completed successfully.
+- The final audit artifact again reports all 19 historical tables present, no missing baseline rows, no substantive shared-column differences, only five character and one source updated_at drifts, SQLite integrity/quick checks ok, and zero foreign-key violations. The current schema contains 23 tables.
+- The normalized relationship counts remain: 908 registry entries with complete entity/form links; five legacy components with complete entity/form mappings; six normalized decomposition parts; zero decomposition records without normalized parts; zero missing required component-entity links; ten Layer-2 taxonomy references.
+- Full Calligraphy test suite run 52384265322 completed successfully on the audit-code commit: CWSR/Layer-2 conformance 17 tests passed; Layer-1 authoring suite 100 tests passed; complete unittest suite 264 tests passed, 2 skipped. The schema-v4 database migration/integrity step and database persistence step also passed.
+- The test workflow persisted the validated SQLite binary in database-only commit 9884ad8077549c4ea94c58e9fd6a880338edca74. Current database Git blob SHA: 4d5c933d1bd3312f947e516fabf6bb7b3f59f2f1. This is a SQLite binary re-publication by the successful schema-v4 CI workflow; the run reported no migration/integrity/FK error.
+- Final source/test changes remain on research/three-layer-agi. The branch comparison reports 122 commits ahead and 1 behind master; this is a diverged branch state, not a merge. master remains untouched.
+
+
+
+## 2026-12-29 — Policy for retiring schema-v3 compatibility tables after v4 migration
+
+**User question:** Should schema-v3 tables be removed if all their data has already been migrated to schema-v4 tables? The user also requested that this discussion be saved.
+
+### Decision and recommendation
+
+Adopt a **retire-after-verification** policy rather than keeping duplicate v3 tables indefinitely or deleting them immediately after a row copy.
+
+- Schema-v4 normalized tables are the authoritative representation for current application reads and writes.
+- A v3 table that is fully and losslessly represented in v4, has no remaining application/test/workflow dependencies, and is not needed for provenance, recovery or migration compatibility should be retired from the active database schema.
+- Do not delete migration history, source/evidence provenance, stable legacy identifiers/crosswalks, or other information needed to explain where migrated records came from.
+- A legacy compatibility table or field may remain temporarily while a fallback reader, importer, external consumer or rollback requirement still depends on it. Such retention must be explicit, documented, and time-bounded where practical; it must not be mistaken for a second authoritative data model.
+- In particular, the current v4 design retained the old `components` table and `parts_json` as compatibility/archive surfaces, while normalized component entities/forms and `character_decomposition_parts` are authoritative for new retrieval. The discovery reader was reported to prefer normalized part rows and use `parts_json` only as a fallback. This means those legacy surfaces have not yet been proven safe to remove solely by the earlier migration-preservation audit.
+
+### Required pre-deletion audit
+
+Before dropping any v3 table or column, perform a table-by-table dependency and data-equivalence audit on the current research branch:
+
+1. Inventory every v3-era table/column and classify it as authoritative, compatibility fallback, provenance/archive, migration metadata, or obsolete.
+2. Search application code, SQL, tests, fixtures, views, triggers, importers, reports and CI workflows for reads/writes and foreign-key dependencies.
+3. Verify complete row/field equivalence and relationship preservation in the v4 representation, including duplicate occurrences, ordering, unresolved identities, nulls, source-specific records and legacy-ID traceability. Row counts alone are insufficient.
+4. Confirm that all supported readers and writers use v4 and that no required fallback path remains.
+5. Test a migration on a copy of the tracked database, including foreign-key and integrity checks, full tests, and repeated initialization. Confirm transaction/rollback behavior and document the recovery path.
+6. Drop only the individually approved obsolete tables/columns in a new versioned migration. Keep migration scripts and schema migration history; never rewrite historical migrations already applied to published databases.
+7. Re-run the real-data preservation audit against the resulting database and verify the tracked SQLite artifact and CI workflow.
+
+### Current scope and safety
+
+This is an architectural policy and audit requirement, **not authorization to drop tables now**. The earlier schema-v3-to-v4 audit established preservation and integrity, but did not prove that every legacy compatibility surface is dependency-free or unnecessary for provenance/recovery. No database, schema, code, tests or workflow files were changed as part of this discussion. Work remains confined to `research/three-layer-agi`; `master` is not to be modified or merged.
+
+
+
+## 2026-12-29 — Hybrid relational/JSON model for character meaning and knowledge (schema v5)
+
+**User request:** The user asked whether storing JSON in a database row would be better for future notation-aware knowledge, including understanding the meaning of a character. The user then asked to implement the design in the current schema and save this discussion.
+
+### Architectural decision
+
+Adopt a **hybrid relational + versioned JSON document** model. Do not replace the SQLite knowledge store with a single JSON blob and do not rewrite the already-published schema-v4 migration.
+
+The data model must keep four concepts distinct:
+
+1. **Character identity** — the abstract character/glyph identity and its Unicode identity.
+2. **Character meaning** — one or more language- and context-scoped senses, glosses, definitions and usage domains. A character can have multiple meanings; a Unicode code point alone is not a complete semantic model.
+3. **Script-specific glyph form** — the realization/shape of the character in a particular script, style, historical period, exemplar or source witness. This is not the same thing as its abstract identity or meaning.
+4. **Written occurrence** — a particular appearance of the character in a work, page, line or score instance. Occurrence-level performance/notation belongs to the Layer-2 instance and its associated realization process, not to the abstract character record.
+
+### Storage responsibilities
+
+- Keep stable identities, foreign-key relationships, source/document provenance, claims, claim evidence, component entities/forms, normalized decomposition parts, review decisions and revision history in relational tables.
+- Store extensible character-level knowledge as a versioned JSON document. It may hold semantic senses, readings, structural summaries, script-specific form observations, uncertainty, contradictions and links to relational records.
+- JSON references relational claim/source/document/decomposition IDs; it must not duplicate provenance or become a second competing relationship database.
+- Multiple senses and script forms must be representable without assuming one glyph has only one meaning or one universal form.
+- Preserve explicit epistemic states: `unknown`, `candidate`, `source_supported`, `reviewed`, and `validated`. A generated or imported JSON record is not thereby factual or approved.
+- No illustrative examples in design discussion are to be imported as real character facts. Evidence and rights remain claim/source scoped.
+
+### Implementation completed on research/three-layer-agi
+
+1. Kept schema-v4 migration code intact and introduced **schema v5** as a new additive migration. Fresh/older databases apply v4 first and then v5; already-v4 databases apply only v5.
+2. Added `character_knowledge_documents`, keyed by the existing character glyph, with a schema-version string, explicit knowledge status, JSON payload, and creation/update timestamps.
+3. Added an index for knowledge-status retrieval.
+4. Added `upsert_character_knowledge` and `get_character_knowledge` APIs. Upsert requires an existing character, a JSON object and an allowed epistemic status. It records before/after snapshots in the existing `knowledge_revisions` table.
+5. Added `layer1_intelligence/knowledge/schemas/character-knowledge-v1.0.0.schema.json`, defining identity, semantic senses, readings, structure, script forms, epistemic status and relational evidence references.
+6. Added regression tests for schema-v5 initialization, JSON round-trip, revision history, status validation and the existing-character requirement.
+7. Updated the Layer-1 knowledge README to explain the hybrid model and its Layer-1/Layer-2 boundary.
+
+### Scope and validation limits
+
+- This migration adds a storage capability only. It does **not** populate or assert meanings for 明 or any other character, approve candidate decompositions, change Layer-2 taxonomy/notation instances, or create stroke/geometry facts.
+- Existing schema-v4 tables, compatibility fields and historical migration records are retained. No v3/v4 compatibility table was dropped.
+- The implementation and regression tests were committed on `research/three-layer-agi`. The tracked SQLite binary must be migrated and its integrity/foreign-key checks and full test suite must be verified by the repository's CI/database-publication workflow before calling the database artifact fully updated.
+- `master` is not modified or merged.
+
+
+### Schema-v5 implementation verification
+
+The schema-v5 implementation and tracked database migration completed successfully on the research branch.
+
+- CI run: 52387481640 — **success**.
+- Layer-2 CWSR conformance: 17 tests passed.
+- Layer-1 authoring tests: 102 tests passed.
+- Complete unittest suite: 264 tests passed, 2 skipped.
+- Database migration step reported schema version 5, SQLite integrity `ok`, and zero foreign-key violations.
+- The CI persistence step committed only `data/layer1_intelligence/knowledge.sqlite3` in database-publication commit `b1fc548706d9ba8d30aec351a48a194ae1b1f2ad`.
+- The branch head after database publication is `b1fc548706d9ba8d30aec351a48a194ae1b1f2ad`. No changes were made to or merged into `master`.
+
+## 2026-12-29 — Character-decomposition dataset acquisition and schema-v5 import recommendation
+
+**Record type:** Design recommendation only; no dataset acquisition, import, schema/code change, or database mutation authorized or performed  
+**Branch:** `research/three-layer-agi`
+
+### User direction
+
+The user identified public decomposition resources for a scalable character-knowledge corpus and requested a recommendation for importing their data into SQLite schema v5, specifically the character table, component records, and decomposition-parts references. The user explicitly requested that this remain a recommendation, not an implementation, and asked to save this discussion.
+
+Candidate source priority supplied by the user:
+
+1. Chinese-Mandarin-Dictionaries (combined CHISE / 白易 IDS / Radically resources; reported 93,888 characters).
+2. Hanzi Chaizi (reported 20,000+ characters; underlying 漢語拆字字典, CC BY 3.0 as reported).
+3. CJKVI-IDS (IDS data derived from CHISE; other files have distinct licensing, reported generally GPLv2).
+4. Make Me a Hanzi (additional common-character resource; dictionary and graphics have different source licenses).
+5. CJK Decomposition Data / cjk-decomp (older/archived; inspect its successor rather than assuming it is a current independent source).
+
+All reported coverage and license statements are discovery leads, not yet independently verified findings. Before acquisition, inspect each repository's current upstream status, commit/tag, actual files, data-level license notices, attribution requirements, and derivation relationships. Do not count derived datasets as independent corroboration.
+
+### Schema-v5 structures inspected
+
+The current `layer1_intelligence/knowledge/knowledge_store.py` declares `SCHEMA_VERSION = 5`. The existing relational model includes:
+
+- `characters`: exact one-code-point glyph identity.
+- `components`: legacy table with a globally unique glyph constraint.
+- `component_entities`: component identity records, with taxonomy reference, source, identity status and metadata.
+- `component_forms`: glyph/script/form records linked to component entities.
+- `character_decompositions`: character- and script-scoped decomposition assertions, with method, status, parts JSON compatibility field and source metadata.
+- `character_decomposition_parts`: normalized ordered nodes, with parent-child references, node type (`component`, `operator`, `unknown`), optional component entity/form/registry-entry references, taxonomy concept, component/operator glyph, role, position, raw token and metadata.
+- `decomposition_evidence`: source-specific supporting, contradicting or contextual evidence linked to a decomposition.
+- `sources`, `source_documents`, trusted import batch/record tables and claim/evidence/review tables.
+
+Schema-v4 migration code converts legacy `parts_json` into normalized `character_decomposition_parts` rows when no normalized rows already exist. The v5 migration itself adds versioned character-knowledge JSON documents; the decomposition/component structures predate v5 and remain available in the current v5 database.
+
+### Recommended source-to-table mapping
+
+| External information | Recommended v5 destination | Rule |
+|---|---|---|
+| Exact character identity | `characters` | One Unicode code point per character row. Do not infer independent/compound status from dataset inclusion or omission. |
+| Reusable component identity | `component_entities` | Initially retain source-specific identities. Do not merge merely because glyphs or labels match. |
+| Component glyph, script and variant | `component_forms` | Preserve script scope, form kind, variant and source metadata separately from identity. |
+| One source's decomposition assertion | `character_decompositions` | One candidate assertion per source record/method and applicable character/script scope. Preserve source/version identity. |
+| Ordered IDS expression/tree | `character_decomposition_parts` | Parse into ordered operator/operand nodes and parent-child relationships; retain the original IDS string and raw tokens. |
+| Source support/disagreement | `decomposition_evidence` | Link evidence to the exact decomposition assertion with source, document, locator, excerpt and relation. |
+| Original record and import identity | `source_documents` plus trusted import record metadata | Preserve raw source record, source version/commit, retrieval time, hashes and external record IDs. |
+
+### Recommendation on the parts-table reference design
+
+The normalized `character_decomposition_parts` table is the correct target for parsed IDS trees. Its `decomposition_id` foreign key keeps every part under one specific decomposition assertion. Its self-reference `parent_part_id` supports nested trees, and the same-decomposition triggers prevent a parent from belonging to a different decomposition. The optional `component_entity_id` and `component_form_id` references separate component identity from its script/glyph form; the existing trigger checks that a referenced form belongs to the referenced entity.
+
+Recommended interpretation:
+
+- Operator nodes reference the relevant WORK IDS/topological-operator concept where justified; operands are component nodes or explicitly unknown/raw nodes.
+- A component node should reference both the resolved `component_entity_id` and the applicable `component_form_id` only when the identity/form mapping is supported. Unresolved nodes retain `component_glyph` and/or `raw_token` without a fabricated component FK.
+- Preserve operand order, operator, nesting, source-specific IDS string, and parser/version metadata.
+- Keep `source_registry_entry_id` for a genuine link to an existing source-specific registry record; do not misuse it as a generic source ID.
+- Keep the original `parts_json` compatibility field synchronized only through the established API/migration contract; the normalized rows should be the queryable structural representation.
+
+Important limitation to investigate before large imports: the legacy `components` table enforces globally unique glyph identity, which is too restrictive as a canonical identity model for script-specific, source-specific or semantically distinct component records. Do not import the large datasets into that table as the primary component store. Use `component_entities` and `component_forms`, retaining legacy `components` only for compatibility until an explicit migration decision.
+
+Another limitation: `characters.glyph` and `component_forms.glyph` are currently constrained to one Unicode code point. IDS data can include multi-codepoint sequences, non-Unicode/PUA tokens, variant selectors, and unencoded components. Do not silently split or discard these. Preserve exact source strings and unknown tokens in raw fields/metadata; assess whether a separately modeled token/sequence representation is needed before attempting full-fidelity import. This is a design gap to measure, not authorization for a schema change.
+
+### Required acquisition and audit metrics
+
+For every source, before import, produce a source-specific audit report covering:
+
+1. Actual unique character count and actual count with a parseable, usable decomposition.
+2. Simplified/traditional coverage, regional variants and any script-specific coverage explicitly supported by the source.
+3. IDS grammar/parser validity, operator coverage, operand ordering and recursive tree completeness.
+4. Duplicate records, same-source alternatives and cross-source conflicts.
+5. Unencoded components, PUA/private-use values, multi-codepoint tokens and unknown/placeholder markers.
+6. Source repository, commit/tag/release, data-file path, data-level license, attribution and derivation lineage.
+7. Raw-record preservation, deterministic IDs, content hashes and repeat-import/idempotency behavior.
+
+Do not add reported headline coverage figures together: sources overlap and some are derived from others. Distinguish dictionary-entry coverage from decomposition coverage.
+
+### Source roles and epistemic boundaries
+
+- IDS decomposition records visible structural analysis; it is not, by itself, historical etymology.
+- Historical etymology must be represented as a separate claim/evidence type with its own sources and review.
+- A source's decomposition is a source assertion, not a universal truth. Different decomposition conventions and levels of granularity may be legitimate.
+- Do not infer calligraphic stroke order, component geometry, proportions, or historical origin from an IDS string.
+- Source trust, factual review, and redistribution rights are independent assessments. A trusted or useful source is not automatically licensed for redistribution.
+- All newly imported decomposition assertions should begin as `candidate` or `needs_review`; no automatic approval or promotion to Layer 2.
+
+### Recommended phased workflow
+
+1. **Read-only source audit:** inspect repositories and data files, licenses, versions, provenance and derivation; compute the actual coverage/quality metrics.
+2. **Parser and mapping prototype:** test representative simple, nested, alternative, unknown and nonstandard IDS records from each source. No writes to the shared database.
+3. **Conflict analysis:** compare source assertions by exact character, script/convention and normalized tree; retain each original assertion and report disagreements.
+4. **Import-package design:** specify stable source-scoped external IDs, raw payload/hash, deterministic local IDs, source/document links and idempotency rules.
+5. **Small isolated-database pilot:** import a bounded sample into a disposable copy/test database; validate all foreign keys, parent-tree constraints, source links and round-trip fidelity.
+6. **Review and approval:** present coverage, license, conflict and schema-gap reports for user review before any production database import.
+7. **Production import only after explicit approval:** transactional, additive, reproducible and limited to approved source/data paths; checkpoint and verify the tracked SQLite database and full tests.
+
+### Decision status and authorization boundary
+
+This is a recommendation, not an implementation decision. No dataset was downloaded or acquired; no source license was independently cleared; no parser or importer was written; no schema, table, migration or database record was changed; no import was run. The current schema-v5 `character_decomposition_parts` design appears suitable for parsed IDS trees with the limitations above, but a read-only schema/data audit and isolated pilot are recommended before any production import. The user must explicitly approve a concrete implementation plan and affected paths before changes to the tracked database or project files beyond this discussion log. `master` remains untouched.
+

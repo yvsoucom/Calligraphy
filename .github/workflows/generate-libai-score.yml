@@ -46,6 +46,8 @@ jobs:
           PYTHONPATH=. python -m unittest layer1_intelligence.notation_authoring.tests.test_general_cwsr_composer -v
           PYTHONPATH=. python -m unittest layer1_intelligence.notation_authoring.tests.test_character_form_classification -v
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
+      - name: Verify focused tests leave Layer-1 SQLite unchanged
+        run: git diff --exit-code -- data/layer1_intelligence/knowledge.sqlite3
       - name: Generate and validate authoritative score with the general composer
         env:
           BRAVE_SEARCH_API_KEY: ${{ secrets.BRAVE_SEARCH_API_KEY }}
@@ -56,66 +58,29 @@ jobs:
           PYTHONPATH=. python tools/generate_cwsr_score.py \
             --request layer1_intelligence/notation_authoring/requests/libai_jingyesi_kaishu.txt \
             --output layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json \
-            --coverage-report layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json
-      - name: Checkpoint and validate shared Layer-1 SQLite database
+            --coverage-report "$RUNNER_TEMP/libai_jingyesi_kaishu_v1.2.1.coverage.json" \
+            --no-research-persistence
+      - name: Validate ephemeral coverage report
         run: |
-          DB="data/layer1_intelligence/knowledge.sqlite3"
-          test -f "$DB"
-          git ls-files --error-unmatch "$DB" >/dev/null
-          python - <<'PY'
-          import sqlite3
-          from pathlib import Path
-
-          path = Path("data/layer1_intelligence/knowledge.sqlite3").resolve()
-          db = sqlite3.connect(path)
-          try:
-              result = db.execute("PRAGMA integrity_check").fetchall()
-              if result != [("ok",)]:
-                  raise SystemExit(f"SQLite integrity_check failed: {result!r}")
-              violations = db.execute("PRAGMA foreign_key_check").fetchall()
-              if violations:
-                  raise SystemExit(f"SQLite foreign_key_check failed: {violations[:10]!r}")
-              migrations = db.execute(
-                  "SELECT MAX(version) FROM schema_migrations"
-              ).fetchone()[0]
-              if migrations is None or migrations < 1:
-                  raise SystemExit("SQLite schema migration is missing")
-              mode = db.execute("PRAGMA journal_mode").fetchone()[0].lower()
-              if mode == "wal":
-                  checkpoint = db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
-                  if checkpoint and checkpoint[0] != 0:
-                      raise SystemExit(f"SQLite WAL checkpoint remained busy: {checkpoint!r}")
-                  db.execute("PRAGMA journal_mode=DELETE").fetchone()
-              print(f"SQLite validated; schema migration={migrations}; journal mode normalized.")
-          finally:
-              db.close()
-
-          # Re-open read-only after closing the writer to verify the committed image.
-          check = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
-          try:
-              result = check.execute("PRAGMA integrity_check").fetchall()
-              if result != [("ok",)]:
-                  raise SystemExit(f"Post-checkpoint SQLite integrity_check failed: {result!r}")
-          finally:
-              check.close()
-          PY
-          test ! -e "$DB-wal"
-          test ! -e "$DB-shm"
-      - name: Commit validated database, score and coverage report
+          test -s "$RUNNER_TEMP/libai_jingyesi_kaishu_v1.2.1.coverage.json"
+          python -m json.tool "$RUNNER_TEMP/libai_jingyesi_kaishu_v1.2.1.coverage.json" >/dev/null
+      - name: Publish canonical Li Bai score JSON when changed
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          # Generation may update the tracked SQLite DB as well as the two
-          # declared Layer-2 outputs. Fail closed on any unrelated workspace
-          # mutation instead of allowing it to poison the rebase.
+          # Layer-1 SQLite is read-only context for this workflow. Research
+          # attempts/candidates are not persisted; fail if the tracked database
+          # changes and never import, checkpoint, or publish it here.
+          git diff --exit-code -- data/layer1_intelligence/knowledge.sqlite3
+
+          # Only the authoritative score is a publishable generated artifact.
+          # Coverage remains available for this CI run under RUNNER_TEMP.
           python - <<'PY'
           import subprocess
           allowed = {
-              "data/layer1_intelligence/knowledge.sqlite3",
               "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json",
-              "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json",
           }
           raw = subprocess.check_output(["git", "status", "--porcelain", "-z"])
           unexpected = []
@@ -129,14 +94,10 @@ jobs:
               raise SystemExit(f"Unexpected generated workspace changes: {unexpected!r}")
           PY
 
-          git add data/layer1_intelligence/knowledge.sqlite3
           git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json
-          git add layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.coverage.json
 
-          # All expected changes must be staged; the working tree must be
-          # clean before rebasing onto concurrent dialogue/code commits.
           if ! git diff --quiet; then
-            echo "Unexpected unstaged tracked changes remain after staging publication outputs."
+            echo "Unexpected unstaged tracked changes remain after staging the canonical score."
             git status --short
             exit 1
           fi
@@ -147,12 +108,12 @@ jobs:
           fi
 
           if ! git diff --cached --quiet; then
-            git commit -m "data: publish Li Bai CWSR score and Layer-1 knowledge updates"
+            git commit -m "data: publish canonical Li Bai CWSR score"
             for attempt in 1 2 3; do
               git fetch origin "$GITHUB_REF_NAME"
               if ! git rebase FETCH_HEAD; then
                 git rebase --abort || true
-                echo "Rebase conflict while publishing generated data."
+                echo "Rebase conflict while publishing the canonical score."
                 exit 1
               fi
               if git push origin "HEAD:$GITHUB_REF_NAME"; then
@@ -161,6 +122,6 @@ jobs:
               echo "Push raced with another branch update; retrying ($attempt/3)."
               sleep 2
             done
-            echo "Unable to publish generated data after three attempts."
+            echo "Unable to publish the canonical score after three attempts."
             exit 1
           fi

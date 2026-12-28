@@ -136,16 +136,21 @@ class OptionalCharacterFormWebResearchTests(unittest.TestCase):
             {"glyph": "床"}
         ]}]}]}}
         with patch.dict(os.environ, {"BRAVE_SEARCH_API_KEY": ""}, clear=False):
-            result = execute_character_form_research(
-                score, language="zh-Hans", script_profile="kaishu",
-                knowledge_root=KNOWLEDGE, enabled=True,
-            )
+            with patch(
+                "layer1_intelligence.knowledge.character_form_research._persist_research_report"
+            ) as persist:
+                result = execute_character_form_research(
+                    score, language="zh-Hans", script_profile="kaishu",
+                    knowledge_root=KNOWLEDGE, enabled=True, persist_report=False,
+                )
+                persist.assert_not_called()
         self.assertEqual("search_unavailable", result["discovery_status"])
         self.assertGreater(result["search_request_count"], 0)
         self.assertEqual([], result["candidates"])
         self.assertEqual(0, result["candidate_count"])
         self.assertEqual("provider_configuration", result["search_errors"][0]["stage"])
         self.assertIn("continues with local reviewed knowledge", result["evidence_policy"])
+        self.assertEqual("disabled", result["database_persistence"]["status"])
 
 
 if __name__ == "__main__":

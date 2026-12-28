@@ -1,0 +1,507 @@
+{
+  "schema_version": "1.0.0",
+  "batch_id": "gf0014-structural-knowledge-v1-20261229",
+  "imported_by": "Layer-1 GF 0014 structured import",
+  "sources": [
+    {
+      "source_id": "gf0014_2009",
+      "title": "GF 0014—2009 现代常用字部件及部件名称规范",
+      "url": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126346675929350.pdf",
+      "publisher": "中华人民共和国教育部 / 国家语言文字工作委员会",
+      "source_type": "official_national_language_standard",
+      "license": null,
+      "rights_status": "unknown",
+      "rights_notes": "Official standard; no redistribution permission is inferred.",
+      "trust_assessment": {
+        "status": "trusted",
+        "basis": "Official national standard; trust assessment applies to the source's authority and declared modern common-character component-analysis scope only. It does not certify OCR transcription accuracy or individual extracted claims.",
+        "assessed_by": "Layer-1 source audit",
+        "assessed_at": "2026-12-29T00:00:00Z",
+        "scope": {
+          "jurisdiction": "Mainland China",
+          "language": "zh-Hans",
+          "standard": "GF 0014—2009",
+          "purpose": "modern common Chinese component analysis, decomposition principles, and component naming",
+          "transcription_status": "OCR transcription unverified; every claim and decomposition remains unreviewed"
+        }
+      }
+    }
+  ],
+  "documents": [
+    {
+      "document_key": "gf0014-ocr-structural-pages-4-8",
+      "source_id": "gf0014_2009",
+      "url": "https://hudong.moe.gov.cn/jyb_xwfb/moe_2082/siju/yywzxxgls/ztzl_yywzgfbz/201001/W020261126346675929350.pdf",
+      "title": "GF 0014—2009, OCR transcription of physical PDF pages 4–8",
+      "retrieved_at": "2026-12-29T00:00:00Z",
+      "content_sha256": "bb554d91ac39dc10470e3186555ca1140c150b678190f63624ecf6f2298dffc6",
+      "excerpt": "OCR-derived transcription from GF 0014—2009 PDF physical pages 4–8. All excerpts below remain unverified transcription candidates and must be checked against the original PDF.",
+      "locator": "Physical PDF pages 4–8; printed pages 1–5; clauses 3.1–7.4",
+      "metadata": {
+        "source_pdf_path": "layer1_intelligence/knowledge/sources/documents/gf0014_2009/现代常用字部件及部件名称规范.pdf",
+        "source_pdf_sha256": "bb554d91ac39dc10470e3186555ca1140c150b678190f63624ecf6f2298dffc6",
+        "conversion_txt_path": "layer1_intelligence/knowledge/sources/documents/gf0014_2009/现代常用字部件及部件名称规范.txt",
+        "conversion_html_path": "layer1_intelligence/knowledge/sources/documents/gf0014_2009/现代常用字部件及部件名称规范.html",
+        "extraction_method": "tesseract-ocr",
+        "conversion_output_sha256": null,
+        "transcription_status": "unverified_ocr_candidate",
+        "review_required": true
+      }
+    }
+  ],
+  "characters": [
+    {
+      "glyph": "分",
+      "script_profile": "standardized_simplified",
+      "language": "zh-Hans",
+      "notes": "Entity referenced by an OCR-derived GF 0014 candidate; not independently verified.",
+      "document_key": "gf0014-ocr-structural-pages-4-8"
+    },
+    {
+      "glyph": "相",
+      "script_profile": "standardized_simplified",
+      "language": "zh-Hans",
+      "notes": "Entity referenced by an OCR-derived GF 0014 candidate; not independently verified.",
+      "document_key": "gf0014-ocr-structural-pages-4-8"
+    },
+    {
+      "glyph": "朋",
+      "script_profile": "standardized_simplified",
+      "language": "zh-Hans",
+      "notes": "Entity referenced by an OCR-derived GF 0014 candidate; not independently verified.",
+      "document_key": "gf0014-ocr-structural-pages-4-8"
+    },
+    {
+      "glyph": "八",
+      "script_profile": "standardized_simplified",
+      "language": "zh-Hans",
+      "notes": "Entity referenced by an OCR-derived GF 0014 candidate; not independently verified.",
+      "document_key": "gf0014-ocr-structural-pages-4-8"
+    },
+    {
+      "glyph": "刀",
+      "script_profile": "standardized_simplified",
+      "language": "zh-Hans",
+      "notes": "Entity referenced by an OCR-derived GF 0014 candidate; not independently verified.",
+      "document_key": "gf0014-ocr-structural-pages-4-8"
+    },
+    {
+      "glyph": "木",
+      "script_profile": "standardized_simplified",
+      "language": "zh-Hans",
+      "notes": "Entity referenced by an OCR-derived GF 0014 candidate; not independently verified.",
+      "document_key": "gf0014-ocr-structural-pages-4-8"
+    },
+    {
+      "glyph": "目",
+      "script_profile": "standardized_simplified",
+      "language": "zh-Hans",
+      "notes": "Entity referenced by an OCR-derived GF 0014 candidate; not independently verified.",
+      "document_key": "gf0014-ocr-structural-pages-4-8"
+    },
+    {
+      "glyph": "月",
+      "script_profile": "standardized_simplified",
+      "language": "zh-Hans",
+      "notes": "Entity referenced by an OCR-derived GF 0014 candidate; not independently verified.",
+      "document_key": "gf0014-ocr-structural-pages-4-8"
+    }
+  ],
+  "claims": [
+    {
+      "record_id": "gf0014-definition-component",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:component.definition",
+      "claim_text": "GF 0014 defines a Chinese-character component as a construction unit made of strokes that has the function of combining to form Chinese characters.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "由笔画组成的具有组配汉字功能的构字单位。简称“部件”。",
+          "locator": "Physical PDF p. 4, printed p. 1, clause 3.1"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-definition-character-structure",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:character_structure.definition",
+      "claim_text": "GF 0014 defines Chinese-character structure as the ways and rules by which components form a character.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "部件构成汉字的方式和规则。",
+          "locator": "Physical PDF p. 5, printed p. 2, clause 3.8"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-definition-structure-motivation",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:structure_motivation.definition",
+      "claim_text": "GF 0014 distinguishes structure motivation (字理)—an account of character-making intention analyzed from component combinations with reference to character origin—from the graphic component decomposition itself.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "根据字源或参考字源，从汉字的部件组合中分析出的造字意图。简称“字理”。",
+          "locator": "Physical PDF p. 5, printed p. 2, clause 3.9"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-decomposition-principle",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:decomposition.principle",
+      "claim_text": "GF 0014 states the decomposition principles as considering character rationale, starting from visible form, respecting system, and serving application.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "根据字理、从形出发、尊重系统、面向应用。",
+          "locator": "Physical PDF p. 5, printed p. 2, clause 4.1"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-decomposition-rationale-first",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:decomposition.rule.rationale_first",
+      "claim_text": "Where the glyph structure accords with the character rationale, GF 0014 says to decompose according to that rationale.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "字形结构符合理据的，按理据进行拆分。",
+          "locator": "Physical PDF p. 5, printed p. 2, clause 4.2.1"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-decomposition-visible-form",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:decomposition.rule.visible_form",
+      "claim_text": "Where rationale cannot be analyzed or the glyph conflicts with it, GF 0014 says to decompose according to visible form.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "无法分析理据或字形与字理矛盾的，依形进行拆分。",
+          "locator": "Physical PDF p. 5, printed p. 2, clause 4.2.2"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-decomposition-no-crossing-split",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:decomposition.rule.no_crossing_split",
+      "claim_text": "GF 0014 says intersecting or overlapping strokes are not to be split into separate components.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "笔画交叉重叠的，不拆分。",
+          "locator": "Physical PDF p. 5, printed p. 2, clause 4.2.3"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-decomposition-no-nonforming-fragments",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:decomposition.rule.no_nonforming_fragments",
+      "claim_text": "GF 0014 says not to split when all resulting parts are non-character-forming components or none of them independently form other Chinese characters.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "拆开后的各部分均为非成字部件或均不再构成其他汉字的，不拆分。",
+          "locator": "Physical PDF p. 6, printed p. 3, clause 4.2.4"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-decomposition-recombine-primitive",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:decomposition.rule.recombine_primitive",
+      "claim_text": "When character construction makes portions of a primitive component spatially separate, GF 0014 says to recombine those portions after decomposition and preserve the original component form.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "因构字造成基础部件相离的，拆分后仍将相离部分合一，保留部件原形。",
+          "locator": "Physical PDF p. 6, printed p. 3, clause 4.2.5"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-component-grouping-variants",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:component.grouping.variant",
+      "claim_text": "GF 0014 groups components with the same construction rationale, slightly different writing forms, abbreviated forms, or positional variants into a common group; grouped variants remain distinct component forms.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "部件构字理据相同，或写法稍异、或有所省减、或置身不同的变体归入一组。",
+          "locator": "Physical PDF p. 6, printed p. 3, clause 5.1"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-component-grouping-simplified-traditional",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:component.grouping.simplified_traditional",
+      "claim_text": "GF 0014 groups corresponding simplified-character and traditional-character components together while preserving their distinct forms.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "对应的简化字、繁体字部件归和人一组。",
+          "locator": "Physical PDF p. 6, printed p. 3, clause 5.2"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-position-top",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:component_position.top",
+      "claim_text": "For upper-lower and upper-middle-lower structures, a component in the upper position is named as an x字头 (component head).",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "位于上下、上中下结构上部的部件称“x字头”。",
+          "locator": "Physical PDF p. 7, printed p. 4, clause 6.4.1"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-position-bottom",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:component_position.bottom",
+      "claim_text": "For upper-lower and upper-middle-lower structures, a component in the lower position is named as an x字底 (component base).",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "位于上下、上中下结构下部的部件称“x字底”。",
+          "locator": "Physical PDF p. 7, printed p. 4, clause 6.4.2"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-position-left",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:component_position.left",
+      "claim_text": "In a left-right structure, the component on the left is named as an x字旁 (side component).",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "位于左右结构左部的部件称“x字旁”。",
+          "locator": "Physical PDF p. 7, printed p. 4, clause 6.4.3"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-position-right",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:component_position.right",
+      "claim_text": "In a left-right structure, the component on the right is named as an x字边 (right-side component).",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "位于左右结构右部的部件称“x字边”。",
+          "locator": "Physical PDF p. 7, printed p. 4, clause 6.4.4"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-position-enclosure",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:component_position.enclosure",
+      "claim_text": "A component outside a semi-enclosed structure is named as an x字框 (enclosing frame component).",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "位于包半结构外部的部件称“x字框”。",
+          "locator": "Physical PDF p. 7, printed p. 4, clause 6.4.5"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-position-center",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:component_position.center",
+      "claim_text": "GF 0014 names a component located at the center of a character as an x字心 component.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "位于汉字中心部位的部件称“x字心”。",
+          "locator": "Physical PDF p. 7, printed p. 4, clause 6.4.6; OCR text needs visual review"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-position-waist",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:component_position.waist",
+      "claim_text": "A component in the middle of an upper-middle-lower or semi-enclosed structure is named as an x字腰 (waist component).",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "位于上中下结构或半包围结构中部的部件称“x字腰”。",
+          "locator": "Physical PDF p. 8, printed p. 5, clause 6.4.7"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-position-corner",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:component_position.corner",
+      "claim_text": "GF 0014 distinguishes corner-position component names, including left-upper, right-upper and right-lower corner positions.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "位于汉字四角部位的部件称“x（字）角”；并分别说明左上角、右上角、右下角部件。",
+          "locator": "Physical PDF p. 8, printed p. 5, clause 6.4.8"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-position-variant-name",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:component_position.transformed_variant",
+      "claim_text": "A component derived by transforming another component is named using the source component plus its common position; an abbreviated component is named with an x省 pattern.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "由某字变形而来的部件，用本字加部件常出现的部位命名；由某些部件省简而成的部件，以“x省”命名。",
+          "locator": "Physical PDF p. 8, printed p. 5, clauses 6.4.9–6.4.10"
+        }
+      ]
+    },
+    {
+      "record_id": "gf0014-inventory-limits",
+      "subject_type": "standard",
+      "subject_id": "GF0014-2009",
+      "predicate": "WORK:component_inventory.scope",
+      "claim_text": "GF 0014 states that its 514-component table was derived by decomposing and grouping 3,500 modern common Chinese characters into 441 component groups; a separate common character-forming-component table contains 311 entries.",
+      "created_by": "gf0014-structured-import",
+      "evidence": [
+        {
+          "document_key": "gf0014-ocr-structural-pages-4-8",
+          "relation": "supports",
+          "evidence_text": "对现代汉语3500常用汉字逐个进行部件拆分、归纳与统计；共包括441组514个部件；简表只包括311个常用的成字部件。",
+          "locator": "Physical PDF p. 8, printed p. 5, clauses 7.1–7.2"
+        }
+      ]
+    }
+  ],
+  "decompositions": [
+    {
+      "record_id": "gf0014-decomp-fen",
+      "glyph": "分",
+      "script_profile": "standardized_simplified",
+      "method": "ocr_transcription_candidate_unverified",
+      "notes": "The standard's OCR transcription gives 分 → 八 + 刀. Part positions are deliberately omitted; visually verify the printed example before review.",
+      "parts": [
+        {
+          "glyph": "八"
+        },
+        {
+          "glyph": "刀"
+        }
+      ],
+      "source_id": "gf0014_2009",
+      "document_key": "gf0014-ocr-structural-pages-4-8",
+      "evidence_text": "分——拆分为“八”“刀”",
+      "locator": "Physical PDF p. 5, printed p. 2, clause 4.2.1"
+    },
+    {
+      "record_id": "gf0014-decomp-xiang",
+      "glyph": "相",
+      "script_profile": "standardized_simplified",
+      "method": "ocr_transcription_candidate_unverified",
+      "notes": "The standard's OCR transcription gives 相 → 木 + 目. Part positions are omitted pending visual confirmation.",
+      "parts": [
+        {
+          "glyph": "木"
+        },
+        {
+          "glyph": "目"
+        }
+      ],
+      "source_id": "gf0014_2009",
+      "document_key": "gf0014-ocr-structural-pages-4-8",
+      "evidence_text": "相——拆分为“木”“目”",
+      "locator": "Physical PDF p. 5, printed p. 2, clause 4.2.1"
+    },
+    {
+      "record_id": "gf0014-decomp-peng",
+      "glyph": "朋",
+      "script_profile": "standardized_simplified",
+      "method": "ocr_transcription_candidate_unverified",
+      "notes": "The standard's OCR transcription gives 朋 → 月 + 月. Part positions are omitted pending visual confirmation.",
+      "parts": [
+        {
+          "glyph": "月"
+        },
+        {
+          "glyph": "月"
+        }
+      ],
+      "source_id": "gf0014_2009",
+      "document_key": "gf0014-ocr-structural-pages-4-8",
+      "evidence_text": "朋——拆分为“月”“月”",
+      "locator": "Physical PDF p. 5, printed p. 2, clause 4.2.2"
+    }
+  ]
+}

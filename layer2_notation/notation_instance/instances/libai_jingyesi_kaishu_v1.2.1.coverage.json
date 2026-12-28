@@ -1,5 +1,5 @@
 {
-  "candidate_count": 84,
+  "candidate_count": 86,
   "script_reference_count": 0,
   "script_references": [],
   "style_reference_count": 0,
@@ -70,6 +70,26 @@
       "record_path": "layer1_intelligence/knowledge/import_packages/gf0013_independent_and_component_registries_v1.json",
       "record_pointer": "$.component_registry_entries[7]",
       "script_match": true,
+      "style_match": false,
+      "epistemic_status": "unclassified",
+      "review_required": true,
+      "stroke_plan_imported": false
+    },
+    {
+      "glyph": "月",
+      "record_path": "layer1_intelligence/knowledge/import_packages/gf0014_structural_knowledge_v1.json",
+      "record_pointer": "$.decompositions[2].parts[0]",
+      "script_match": null,
+      "style_match": false,
+      "epistemic_status": "unclassified",
+      "review_required": true,
+      "stroke_plan_imported": false
+    },
+    {
+      "glyph": "月",
+      "record_path": "layer1_intelligence/knowledge/import_packages/gf0014_structural_knowledge_v1.json",
+      "record_pointer": "$.decompositions[2].parts[1]",
+      "script_match": null,
       "style_match": false,
       "epistemic_status": "unclassified",
       "review_required": true,
@@ -51231,7 +51251,7 @@
     "evidence_policy": "Web research was skipped because no search credential is configured. The composer continues with local reviewed knowledge; no web candidate or character-form claim was created or promoted.",
     "database_persistence": {
       "status": "stored",
-      "run_id": 6,
+      "run_id": 9,
       "candidate_rows": 0
     }
   },
