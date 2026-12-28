@@ -8471,3 +8471,9 @@ The request file will receive only a comment recording this approved run trigger
 ### Status at log creation
 
 This entry records approval, the audited workflow contract and the execution plan. It does not claim that regeneration, validation, database checkpointing or publication has completed. The workflow run ID, final status, commit SHA and generated score/coverage checks are to be appended after the GitHub run is inspected.
+
+### First GitHub run result and correction
+
+GitHub Actions run `52353068225` (run #62) started from the approved request-file push but failed in the first focused test command, before score generation, SQLite checkpointing or publication. The failing test was `test_general_composer_generates_geometry_free_candidate_with_all_source_stroke_ids` in `test_hanzi_writer_geometry_fallback.py`. The error showed the comment-only trigger line had been appended after the request's `---TEXT---` delimiter and was therefore parsed as additional poem text. This was an execution-trigger placement error, not a score-generation or data-validation result. No authoritative score, coverage report or database was modified by this failed run.
+
+Corrected the request file by moving the trigger comment into its metadata header before `---TEXT---`; the four poem lines and all authoring directives remain unchanged. The corrective commit is `126f73a9fb3653baadf2e18ffba3e437851a3aab`, which should start a fresh run through the same declared push trigger. The corrected run's status and validation results remain pending.
