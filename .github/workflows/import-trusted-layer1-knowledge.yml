@@ -8,6 +8,7 @@ on:
   push:
     branches: [research/three-layer-agi]
     paths:
+      - ".github/workflows/import-trusted-layer1-knowledge.yml"
       - "layer1_intelligence/knowledge/import_packages/**"
       - "layer1_intelligence/knowledge/trusted_data_import.py"
       - "layer1_intelligence/knowledge/knowledge_store.py"
