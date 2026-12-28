@@ -54,6 +54,15 @@ def main():
              parts_json,source_ids_json,created_by,created_at,reviewed_by,reviewed_at,review_rationale
              FROM character_decompositions WHERE glyph IN ({marks})
              ORDER BY glyph,script_profile,decomposition_id""",GLYPHS).fetchall()
+        all_rows=db.execute("""SELECT decomposition_id,glyph,script_profile,status,method,notes,
+             parts_json,source_ids_json,created_by,created_at,reviewed_by,reviewed_at,review_rationale
+             FROM character_decompositions ORDER BY glyph,script_profile,decomposition_id""").fetchall()
+        all_records=[]
+        for row in all_rows:
+            item=dict(row)
+            item["parts"]=json.loads(item.pop("parts_json") or "[]")
+            item["source_ids"]=json.loads(item.pop("source_ids_json") or "[]")
+            all_records.append(item)
         records=[]; projected_occurrences=0; projected_components=0
         for row in rows:
             r=dict(row); parts=json.loads(r.pop("parts_json") or "[]")
@@ -79,6 +88,9 @@ def main():
       "database_sha256_after":after,"database_unchanged":before==after,
       "score_id":score.get("score_id"),"script_profile":PROFILE,"language_scope":LANGUAGE,
       "glyphs_audited":GLYPHS,
+      "all_character_decompositions_row_count":len(all_records),
+      "all_character_decompositions_rows":all_records,
+      "glyph_and_id_inventory":[{"glyph":g,"decomposition_ids":[x["decomposition_id"] for x in all_records if x["glyph"]==g]} for g in sorted({x["glyph"] for x in all_records})],
       "glyphs":[{"glyph":g,"score_occurrences":occurrences[g],
         "gf0013_independent_positive":g in independent,
         "matching_sqlite_record_count":sum(x["glyph"]==g for x in records),
@@ -100,6 +112,6 @@ def main():
     if before!=after: raise SystemExit("Database SHA-256 changed during read-only diagnostic.")
     out=ROOT/"libai_sqlite_component_diagnostic.json"
     out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps(report["summary"],ensure_ascii=False,indent=2))
+    print(json.dumps({"summary":report["summary"],"all_character_decompositions_row_count":len(all_records),"all_character_decompositions_rows":all_records,"glyph_and_id_inventory":report["glyph_and_id_inventory"]},ensure_ascii=False,indent=2))
     print(f"REPORT={out}")
 if __name__=="__main__": main()
