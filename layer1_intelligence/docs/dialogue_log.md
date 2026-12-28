@@ -8305,3 +8305,77 @@ The existing `add_decomposition_candidate()` API can store a decomposition such 
 This clarification supersedes the earlier suggestion that page-level extracted text must be the main database candidate record. Page-level text may be retained as a supporting transcription artifact, but the requested knowledge rows should be structured entities and relationships—especially character decomposition candidates—with provenance and review state.
 
 No database data or schema was changed in this clarification. It is a design correction and implementation direction only; the master branch remains untouched.
+
+
+## 2026-12-29 — GF standards: structured knowledge, character structure and Layer-3-useful spatial data
+
+**Record type:** Structured Layer-1 knowledge import scope and source audit  
+**Branch:** `research/three-layer-agi`
+
+### User request and clarified scope
+
+The user approved proceeding with structured import from the four converted GF standards and asked to capture as much useful information as possible, including character/component structure and relative spatial properties (for example left/right relations), for later use by Layer 3. The user also asked to save this discussion.
+
+The target is not a bulk OCR dump. It is reusable, structured Layer-1 knowledge: exact entities, component identities, character-to-component relationships, character-form classifications, structural rules, position/arrangement relations, and source-backed claims. Keep source transcription, interpretation and inference distinct.
+
+### Existing repository assets found — do not duplicate
+
+- The shared, tracked SQLite database is `data/layer1_intelligence/knowledge.sqlite3`; the repository README explicitly says the database binary is version-controlled. Its current GitHub blob is present (not a local-only database).
+- The existing trusted package `layer1_intelligence/knowledge/import_packages/gf0013_independent_and_component_registries_v1.json` already defines 256 exact-glyph GF 0013 independent-character records and assessments, 256 claims, 394 script-specific component registry entries (楷书 100, 行书 73, 草书 73, 隶书 72, 篆书 76), and one GF 0014 aggregate inventory claim. The package records GF 0013 classifications only for the standard's positive list; absence from the list is explicitly not evidence of a compound character.
+- The 394 registry records include reusable component identities, candidate roles, aliases and script profiles. They include positional variants (for example 亻, 刂, 氵, 灬, 宀, 扌) and enclosure candidates (for example 囗), but registry membership does not establish membership in any particular character.
+- The existing GF 0014 package claim records aggregate scope only: 3,500 modern common characters, 514 components grouped into 441 groups, and 311 common character-forming components. It explicitly does not claim that all 514 individual rows have been transcribed.
+- Existing schema already supports character entities, components, character-form assessments, candidate character decompositions with ordered parts, decomposition evidence, claims/evidence and review decisions. The existing `add_decomposition_candidate()` API creates `candidate` records. Do not create a duplicate generic page-text table or duplicate the existing 256/394 records.
+- Existing Layer-2 WORK taxonomy already proposes component unit/subcomponent, positional allograph, component position/order, decomposition tree, component reduction, structural classes, topology and geometry descriptors. It remains the notation-semantic owner; Layer 1 supplies source-backed knowledge and evidence, while Layer 3 consumes Layer-2 references and implements coordinates/geometry/trajectories.
+
+### New extraction defect found
+
+The adjacent GF 0012 and GF 0013 TXT files contain only a repeated website footer on their pages, despite the converter labelling those pages as `pdftotext` extraction. The converter currently treats any page with at least 40 non-whitespace characters as usable; the footer passes that threshold. This is a false-positive text-layer test. The existing `extract_gf_standard_ocr.py` already supports page-level OCR with TSV word boxes/confidence for GF 0011 and GF 0012, but the published TXT/HTML conversion needs a stronger page-content check that strips known boilerplate before deciding whether OCR is required.
+
+Required correction: treat pages as text-extractable only when meaningful page content remains after boilerplate removal; otherwise OCR the page. Add regression tests using footer-only and genuine-content examples. Keep OCR status explicit and never treat confidence as proof of transcription correctness.
+
+### GF 0014 content useful for structured import
+
+The OCR transcription of GF 0014—2009 contains the following potentially useful rules and definitions. Since the relevant pages were OCRed, all new claims and any row-level decompositions must remain unreviewed candidates until checked against the rendered PDF.
+
+- **Component definition and types:** a component is a construction unit made from strokes that can participate in character formation; the standard distinguishes character-forming/non-character-forming, primitive/compound and single-stroke components.
+- **Character structure:** defined as the way and rules by which components form a Chinese character.
+- **Structure motivation:** an etymological/character-origin explanation inferred from component combinations; it is distinct from the visible graphic decomposition and should not be conflated with a Layer-3 geometric description.
+- **Decomposition principles:** according to the standard's wording, use structure motivation where the glyph structure supports it; otherwise decompose by visible form. Intersecting/overlapping strokes are not split; do not split where the resulting pieces are all non-character-forming or do not themselves form other characters; where construction separates portions of one primitive component, recombine those portions and preserve the component's original form.
+- **Grouping:** related component forms, including variants/reductions and corresponding simplified/traditional forms, may be grouped under a principal form while preserving distinct entries and identities.
+- **Position vocabulary:** the standard names parts in upper, lower, left, right, enclosing, center, middle/waist and corner positions; it also names transformed and abbreviated components. These provide categorical spatial/structural relations that can be represented as Layer-1 claims and later mapped to Layer-2 WORK concepts.
+- **Inventory statistics:** 514 components in 441 groups; 311 commonly used character-forming components; the inventory is based on analysis of 3,500 modern common characters. The existing package already records these aggregate counts.
+- **Examples visible in the OCR text:** 分 → 八 + 刀; 相 → 木 + 目; 朋 → 月 + 月; 执 → 手 + 丸; and non-decomposition examples such as 串 and 非. These are OCR-derived examples, not yet visually verified. If imported, represent them only as candidate decompositions with page/clause evidence and no invented part positions. Ambiguous OCR examples must be omitted rather than guessed.
+
+### Spatial/geometry boundary for Layer 3
+
+GF 0014 supports categorical placement and structural rules, not calibrated numeric geometry. It does not, in the inspected text, provide universal relative-width/height ratios, coordinates, bounding boxes, visual-weight measurements or brush trajectories. Do not invent these values.
+
+Store distinct fields/concepts for:
+1. qualitative topology/structure (left-right, top-bottom, enclosure, overlay/intersection, nesting);
+2. component position/role (left part, right part, top, bottom, center, waist, corner, enclosure);
+3. component identity and positional/allographic variant;
+4. measured geometry (coordinates, bounding boxes, width/height/area ratios, displacement, visual weight and negative-space measurements), which must come from a specific glyph image/exemplar and be implemented or measured in Layer 3;
+5. performance/trajectory (brush action, pressure and movement), which cannot be inferred from component position.
+
+Preserve the separation between component decomposition, character stroke order, component-local stroke order, semantic/phonetic function, radical indexing, historical etymology and calligraphic performance. One does not automatically prove another.
+
+### Standard-specific import boundaries
+
+- GF 0011: radical identities and associated radical forms; not character decomposition.
+- GF 0012: character-to-radical assignments; not component decomposition. Its current converted text is unusable due to the footer-only extraction defect; OCR and row-level verification are required.
+- GF 0013: the 256-character positive list is already represented in the existing package. Do not infer compound status from non-membership.
+- GF 0014: component definitions, decomposition rules, naming/position vocabulary and aggregate inventory. The 514 individual table rows are not yet reliably transcribed; do not pretend the 394 project component candidates are a substitute for those 514 standard rows.
+
+### Proposed implementation and validation plan
+
+1. Fix page-level text usability detection in `convert_gf_standards.py`; add regression tests; rerun the conversion workflow and confirm GF 0012/0013 page content is OCRed where appropriate, with source PDF hashes unchanged.
+2. Build a separate, versioned GF 0014 structural-knowledge package. Add evidence-backed claims for the definitions, decomposition principles, grouping, naming and position categories, retaining PDF hash, physical/printed page, clause/table locator, extraction method and OCR uncertainty.
+3. Extend the trusted importer only as needed to accept source-backed decomposition candidates, validate their parts/evidence and insert them through the existing decomposition API with `status='candidate'`. Test atomic rollback, idempotency, evidence locators and the no-auto-approval boundary.
+4. Add only clear OCR examples as candidate decomposition rows; omit ambiguous rows until checked against the PDF. Do not assign positions unless the standard explicitly supplies them.
+5. Run OCR review/transcription for GF 0014's 514 individual component rows and GF 0011/0012 tables. Import the rows only after row-count, glyph, numbering, page-locator and second-review gates are satisfied.
+6. Verify the tracked SQLite database before/after import: batch idempotency, row counts, source/document hashes, all new claims unreviewed, all decompositions candidate, no Layer-2 edits, no unrelated file changes, and full relevant tests/CI.
+7. Save the implementation decisions and exact validation results here.
+
+### Scope and approval gate
+
+This entry records the audit and implementation plan. No database rows, schemas, import packages, conversion scripts, workflows, Layer-2 taxonomy or generated OCR outputs were changed in this discussion. The existing database and existing 256/394 package data must be audited rather than duplicated. Before implementing the listed multi-file changes and committing the generated SQLite binary, obtain approval of the exact affected paths, risks and validation plan. `master` remains untouched.
