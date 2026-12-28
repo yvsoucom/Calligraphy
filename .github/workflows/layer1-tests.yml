@@ -43,6 +43,37 @@ jobs:
           finally:
               db.close()
           PY
+      - name: Import first source-backed character knowledge seed
+        run: |
+          PYTHONPATH=. python -m layer1_intelligence.knowledge.import_character_knowledge_seed
+          python - <<'PY'
+          import sqlite3
+          db = sqlite3.connect("data/layer1_intelligence/knowledge.sqlite3")
+          try:
+              expected = set("床前明月光疑是地上霜举头望低思故乡")
+              rows = db.execute(
+                  "SELECT glyph, knowledge_status FROM character_knowledge_documents"
+              ).fetchall()
+              found = {glyph for glyph, status in rows if status == "source_supported"}
+              imported_claims = db.execute(
+                  "SELECT COUNT(*) FROM claims WHERE created_by='seed-importer' AND status='unreviewed'"
+              ).fetchone()[0]
+              source_ids = {
+                  row[0] for row in db.execute(
+                      "SELECT source_id FROM sources WHERE source_id LIKE 'zdic-%' "
+                      "OR source_id IN ('wikisource-libai-jingyesi','hk-edb-jingyesi-commentary-20250308')"
+                  )
+              }
+              print({
+                  "source_supported_glyphs": len(expected & found),
+                  "unreviewed_seed_claims": imported_claims,
+                  "registered_seed_sources": len(source_ids),
+              })
+              if not expected.issubset(found) or imported_claims < 21 or len(source_ids) != 19:
+                  raise SystemExit("First character knowledge seed import validation failed")
+          finally:
+              db.close()
+          PY
       - name: Run CWSR v1.2.1 schema and semantic conformance tests
         run: |
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
