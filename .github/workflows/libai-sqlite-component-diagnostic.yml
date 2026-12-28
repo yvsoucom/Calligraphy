@@ -1,0 +1,36 @@
+name: Li Bai SQLite component diagnostic
+
+on:
+  push:
+    branches:
+      - research/three-layer-agi
+    paths:
+      - "scripts/diagnose_libai_sqlite_components.py"
+      - ".github/workflows/libai-sqlite-component-diagnostic.yml"
+      - "data/layer1_intelligence/knowledge.sqlite3"
+      - "layer2_notation/notation_instance/instances/libai_jingyesi_kaishu_v1.2.1.json"
+      - "layer1_intelligence/knowledge/sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run read-only SQLite diagnostic
+        run: python scripts/diagnose_libai_sqlite_components.py
+      - name: Upload diagnostic report
+        uses: actions/upload-artifact@v4
+        with:
+          name: libai-sqlite-component-diagnostic
+          path: libai_sqlite_component_diagnostic.json
+          if-no-files-found: error
+          retention-days: 14
