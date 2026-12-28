@@ -12,9 +12,9 @@ class TestGFStandardTextDetection(unittest.TestCase):
 
     def test_footer_plus_real_table_content_remains_usable(self):
         page = (
-            "GF 0012—2009 现代常用汉字部首规范\\n"
-            "表 1 部首名称\\n"
-            "一画：一 丨 丶 丿 乙 亅\\n"
+            "GF 0012—2009 现代常用汉字部首规范\n"
+            "表 1 部首名称\n"
+            "一画：一 丨 丶 丿 乙 亅\n"
             "更多资源请访问: 中国语言文字网 http://www.china-language.gov.cn"
         )
         self.assertTrue(has_usable_text(page))
