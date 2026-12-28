@@ -44,19 +44,11 @@ def page_count(pdf: Path) -> int:
     return int(match.group(1))
 
 
-def ocr_page(pdf: Path, page: int, dpi: int, language: str) -> dict:
-    # pdftoppm uses one-based page selectors and writes a temporary PNG.
-    import tempfile
-    with tempfile.TemporaryDirectory(prefix="gf-ocr-") as tmp:
-        prefix = str(Path(tmp) / "page")
-        run(["pdftoppm", "-f", str(page), "-l", str(page), "-r", str(dpi),
-             "-png", "-singlefile", str(pdf), prefix])
-        image = prefix + ".png"
-        tsv = run(["tesseract", image, "stdout", "-l", language, "tsv"])
-    lines = tsv.splitlines()
+def parse_tesseract_tsv(tsv: str) -> list[dict]:
+    """Parse word-level TSV and retain coordinates and OCR confidence."""
     words = []
-    for line in lines[1:]:
-        cells = line.split("\t", 11)
+    for line in tsv.splitlines()[1:]:
+        cells = line.split("\\t", 11)
         if len(cells) != 12 or not cells[11].strip():
             continue
         try:
@@ -69,10 +61,21 @@ def ocr_page(pdf: Path, page: int, dpi: int, language: str) -> dict:
             "height": int(cells[9]), "confidence": confidence,
             "text": cells[11],
         })
+    return words
+
+
+def ocr_page(pdf: Path, page: int, dpi: int, language: str) -> dict:
+    # pdftoppm uses one-based page selectors and writes a temporary PNG.
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix="gf-ocr-") as tmp:
+        prefix = str(Path(tmp) / "page")
+        run(["pdftoppm", "-f", str(page), "-l", str(page), "-r", str(dpi),
+             "-png", "-singlefile", str(pdf), prefix])
+        image = prefix + ".png"
+        tsv = run(["tesseract", image, "stdout", "-l", language, "tsv"])
+    words = parse_tesseract_tsv(tsv)
     return {"page": page, "ocr_text": " ".join(w["text"] for w in words),
             "words": words}
-
-
 def process(standard: str, pdf: Path, output: Path, dpi: int, language: str,
             first_page: int, last_page: int | None) -> dict:
     pdf = pdf.resolve()
