@@ -164,3 +164,12 @@ or `--standard gf0012` from the repository root. OCR output is an unreviewed
 intermediate only: it does not write to SQLite, create trusted claims, or replace
 page-by-page human transcription and independent review. The two standards'
 radical catalogue and character-to-radical assignment records must remain distinct.
+
+
+### GF 0014 structured component knowledge
+
+The curated package `import_packages/gf0014_structural_knowledge_v1.json` records source-backed but unreviewed structural claims from GF 0014—2009. It covers the component and character-structure definitions, decomposition principles and constraints, component grouping, and named positional categories (head/top, base/bottom, left, right, enclosure, center, waist and corner). It also includes three OCR-derived candidate decompositions (分, 相 and 朋). These candidates are explicitly marked as unverified OCR transcriptions and are not approved facts.
+
+Trusted packages may optionally include a `decompositions` array. Each record must reference a character declared in the package, an existing package source/document, ordered one-code-point component glyphs, an extraction method, evidence text and an exact locator. The importer creates the character decomposition with `status='candidate'`, records supporting evidence and creates/reuses component entities. It never approves a decomposition or promotes it to Layer 2. Package-level idempotency and transaction rollback apply to decomposition records as well.
+
+GF 0014 supplies qualitative structural and positional relations; it does not supply universal numeric proportions or coordinates. Do not convert labels such as left/right/top/bottom into invented width ratios, bounding boxes or trajectories. Numeric geometry and per-exemplar measurements belong to a separate, image-grounded Layer-3 process. Character structure, component identity, stroke order, radical indexing, historical rationale and brush performance remain distinct knowledge dimensions.
