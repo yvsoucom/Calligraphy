@@ -55,7 +55,9 @@ class CharacterKnowledgeSeedImportTests(unittest.TestCase):
             bright = get_character_knowledge(db, glyph="明")
             self.assertEqual(1, len(bright["knowledge"]["work_context"]["textual_variants"]))
             miss = get_character_knowledge(db, glyph="思")
-            self.assertEqual(1, len(miss["knowledge"]["readings"]))
+            self.assertEqual(2, len(miss["knowledge"]["readings"]))
+            self.assertEqual("yue-Hant", miss["knowledge"]["readings"][1]["language"])
+            self.assertEqual("si3", miss["knowledge"]["readings"][1]["reading"])
             self.assertTrue(any(
                 ref["source_id"] == "hk-edb-jingyesi-commentary-20250308"
                 for ref in miss["knowledge"]["evidence_refs"]
