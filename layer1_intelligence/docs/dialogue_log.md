@@ -8735,3 +8735,42 @@ Correction commit: `28d6459f6e552daae6298e1b33338b0a9cbf18d9` replaces that lite
 - Confirm migration transaction/rollback behavior and run `PRAGMA foreign_key_check` and `PRAGMA integrity_check` against a copy of the tracked database before accepting the migration.
 
 The SQLite database remains Git-tracked. No live production database migration or data rewrite is claimed by this source-code change. 
+
+## 2026-12-29 — Layer-1 component/decomposition schema v4 decision and implementation
+
+The user approved implementing the normalized component/decomposition design and saving this discussion on research/three-layer-agi.
+
+### Architecture decisions
+
+- 独体字 and 合体字 remain two classification outcomes in one character_form_assessments table, not separate tables. Each assessment has a foreign key to the corresponding Layer-2 WORK taxonomy concept.
+- component_entities represents reusable component-identity candidates/identities; component_forms represents exact glyph/script forms; component_registry_entries preserves source-native registry records. These are distinct entities and are linked by foreign keys. Matching glyphs alone never trigger identity merging.
+- character_decompositions remains the parent assertion (one source-/method-specific analysis); character_decomposition_parts stores each component/operator occurrence. The latter has a self-FK parent_part_id for nested trees and a sibling sequence for order.
+- The old components table and parts_json are retained as compatibility/archive surfaces during migration. Normalized occurrence rows are authoritative for new retrieval.
+- Unknown component identity links remain NULL until supported. Candidate data is not automatically approved or promoted to Layer 2.
+
+### Layer-2 taxonomy alignment
+
+Schema v4 references existing canonical WORK taxonomy concepts; it does not duplicate or edit taxonomy definitions. Important references include:
+- cwsr.work.character.structure.single_component
+- cwsr.work.character.structure.compound_character
+- cwsr.work.character.component.unit
+- cwsr.work.character.component.subcomponent
+- cwsr.work.character.component.positional_allograph
+- cwsr.work.character.component.historical_allograph
+- cwsr.work.character.component.position
+- cwsr.work.character.component.decomposition_tree
+- cwsr.work.character.structure.ids_topological_operator
+- cwsr.work.character.structure.operand_order
+
+The database stores taxonomy ID, domain, source taxonomy file and taxonomy status in notation_concept_refs. A PROPOSED taxonomy concept reference does not mean the associated factual record is verified.
+
+### Migration and validation requirements
+
+- Increment SQLite schema version from 3 to 4.
+- Preserve all existing data and migrate legacy components, source registry entries, form assessments and every existing parts_json decomposition into normalized tables.
+- Preserve registry records as distinct source-specific entities; do not merge by glyph.
+- Update trusted import and database retrieval to write/read normalized part rows, while retaining legacy compatibility fields.
+- Run unit tests, PRAGMA foreign_key_check, and PRAGMA integrity_check.
+- Keep the tracked SQLite database in Git and keep all work on research/three-layer-agi; do not touch master.
+
+Implementation commits and CI migration/validation results will be appended below.

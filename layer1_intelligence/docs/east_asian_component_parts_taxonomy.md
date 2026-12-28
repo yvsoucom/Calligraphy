@@ -247,3 +247,31 @@ This document defines a proposed taxonomy and data architecture. It does **not**
 - replace script-, region-, period- and exemplar-specific source research.
 
 All implementation and catalogue changes require separate, evidence-backed tasks and tests. The active development branch remains `research/three-layer-agi`; `master` remains untouched.
+
+## 10. Layer-1 SQLite schema v4 relationship model
+
+The Layer-1 knowledge database is a research/evidence store, not a second copy of the Layer-2 CWSR taxonomy. Schema v4 references canonical Layer-2 WORK concept IDs through the notation_concept_refs table, retaining domain, taxonomy file and current taxonomy status. A reference to a PROPOSED concept does not promote that concept or any factual claim.
+
+### 10.1 Character form classification
+
+character_form_assessments remains the single assessment table for both 独体字 and 合体字. Its taxonomy_concept_id foreign key points to cwsr.work.character.structure.single_component for an independent/single-component assessment, or cwsr.work.character.structure.compound_character for a compound-character assessment. The assessment remains evidence-scoped and can have multiple conflicting or historical/script-specific assertions. The taxonomy ID labels the notation concept; it does not certify the assessment.
+
+### 10.2 Component identity, form and registry record
+
+- component_entities stores a reusable component-identity candidate or reviewed identity.
+- component_forms stores a particular glyph form and its script profile, linked to one component entity by a foreign key.
+- component_registry_entries preserves source-native registry IDs and source/document provenance; nullable foreign keys link it to an entity and form only when that mapping is explicitly represented.
+
+Matching glyph strings alone do not establish identity. Existing registry rows are migrated as distinct source-specific candidate entities; they are not merged across sources or scripts. Legacy components rows are retained and migrated as legacy_unreviewed identities/forms. The old components table remains a compatibility surface during transition, not the authoritative normalized model.
+
+### 10.3 Decomposition assertions and occurrence tree
+
+- character_decompositions remains one source-/method-specific decomposition assertion.
+- character_decomposition_parts stores individual occurrences. Its self-referencing parent_part_id foreign key represents nested structures; sequence preserves sibling order.
+- Component occurrences can reference component_entities, component_forms and component_registry_entries through foreign keys. Unknown or unreviewed identities remain nullable rather than being guessed from glyph similarity.
+- IDS operator nodes use node_type='operator' and reference cwsr.work.character.structure.ids_topological_operator; component nodes reference cwsr.work.character.component.unit. The taxonomy's decomposition_tree concept describes the overall tree model, not a claim that a specific character's decomposition is correct.
+- parts_json is retained as a historical snapshot/compatibility field. New writes populate normalized rows; Layer-1 retrieval reads normalized rows first.
+
+### 10.4 Integrity and governance
+
+All inter-table relations use SQLite foreign keys. Taxonomy references are seeded from the current WORK taxonomy manifest's listed concept files; IDs are not redefined in Layer 1. Candidate imports remain candidates, source-specific IDs and licensing/provenance remain intact, and no automatic Layer-2 promotion occurs. Run PRAGMA foreign_key_check and PRAGMA integrity_check after migration.

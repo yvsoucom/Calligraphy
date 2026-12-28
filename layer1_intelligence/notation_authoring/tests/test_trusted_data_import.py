@@ -116,6 +116,8 @@ class TrustedDataImportTests(unittest.TestCase):
                 self.assertEqual(form["evidence_status"], "verified")
                 self.assertEqual(component["glyph"], "日")
                 self.assertEqual(component["registry_status"], "candidate")
+                self.assertIsNotNone(component["component_entity_id"])
+                self.assertIsNotNone(component["component_form_id"])
                 self.assertIsNotNone(evidence["document_id"])
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM trusted_import_batches").fetchone()[0], 1)
             finally:
@@ -151,8 +153,18 @@ class TrustedDataImportTests(unittest.TestCase):
                 self.assertEqual(row["status"], "candidate")
                 self.assertEqual(row["method"], "ocr_transcription_candidate_unverified")
                 self.assertEqual([x["glyph"] for x in __import__("json").loads(row["parts_json"])], ["日", "月"])
+                normalized_parts = db.execute(
+                    "SELECT * FROM character_decomposition_parts WHERE decomposition_id=? ORDER BY sequence",
+                    (row["decomposition_id"],),
+                ).fetchall()
+                self.assertEqual(["日", "月"], [p["component_glyph"] for p in normalized_parts])
+                self.assertTrue(all(p["component_entity_id"] and p["component_form_id"] for p in normalized_parts))
+                self.assertTrue(all(p["taxonomy_concept_id"] == "cwsr.work.character.component.unit" for p in normalized_parts))
                 self.assertEqual(evidence["locator"], "p. 12, table 2, row 4")
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM components").fetchone()[0], 2)
+                self.assertEqual(2, db.execute("SELECT COUNT(*) FROM component_entities").fetchone()[0])
+                self.assertEqual(2, db.execute("SELECT COUNT(*) FROM component_forms").fetchone()[0])
+                self.assertEqual([], db.execute("PRAGMA foreign_key_check").fetchall())
             finally:
                 db.close()
             repeated = import_trusted_package(package, database_path=db_path)

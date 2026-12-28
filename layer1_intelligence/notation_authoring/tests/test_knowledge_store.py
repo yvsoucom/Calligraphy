@@ -51,6 +51,31 @@ class KnowledgeStoreTests(unittest.TestCase):
         review_decomposition(self.db,decomposition_id=did,decision="approve",reviewer="human",rationale="Exact glyph checked")
         self.assertEqual("approved",self.db.execute("SELECT status FROM character_decompositions WHERE decomposition_id=?",(did,)).fetchone()[0])
 
+    def test_schema_v4_normalizes_decomposition_parts_and_taxonomy_foreign_keys(self):
+        upsert_character(self.db, glyph="明", script_profile="kaishu")
+        did = add_decomposition_candidate(self.db, glyph="明", script_profile="kaishu", parts=[
+            {"node_type": "operator", "operator_glyph": "⿰", "children": [
+                {"glyph": "日", "position": "left"}, {"glyph": "月", "position": "right"},
+            ]},
+        ])
+        rows = self.db.execute("SELECT * FROM character_decomposition_parts WHERE decomposition_id=? ORDER BY part_id", (did,)).fetchall()
+        self.assertEqual(["operator", "component", "component"], [r["node_type"] for r in rows])
+        self.assertIsNone(rows[0]["parent_part_id"])
+        self.assertEqual(rows[0]["part_id"], rows[1]["parent_part_id"])
+        self.assertEqual(rows[0]["part_id"], rows[2]["parent_part_id"])
+        self.assertEqual("cwsr.work.character.structure.ids_topological_operator", rows[0]["taxonomy_concept_id"])
+        self.assertEqual("cwsr.work.character.component.unit", rows[1]["taxonomy_concept_id"])
+        self.assertEqual([], self.db.execute("PRAGMA foreign_key_check").fetchall())
+        with self.assertRaises(Exception):
+            self.db.execute("INSERT INTO character_decomposition_parts(decomposition_id,sequence,node_type) VALUES(999999,1,'component')")
+
+    def test_character_form_assessment_references_layer2_taxonomy(self):
+        upsert_source(self.db, source_id="dict", title="Dictionary", url="https://example.org/dict")
+        record_character_form_assessment(self.db, glyph="木", character_form_type="independent",
+            evidence_status="verified", rationale="Source-backed", source_ids=["dict"])
+        row = self.db.execute("SELECT taxonomy_concept_id FROM character_form_assessments WHERE glyph='木'").fetchone()
+        self.assertEqual("cwsr.work.character.structure.single_component", row[0])
+        self.assertIsNotNone(self.db.execute("SELECT 1 FROM notation_concept_refs WHERE concept_id=?", (row[0],)).fetchone())
     def test_web_search_hits_are_stored_as_unreviewed_candidates(self):
         report={"discovery_status":"completed","search_request_count":1,"candidates":[{
           "candidate_id":"web-00001","task_id":"t1","target_task_ids":["t1"],"scope":"character","node_id":"U+660E","domain":"WORK",
