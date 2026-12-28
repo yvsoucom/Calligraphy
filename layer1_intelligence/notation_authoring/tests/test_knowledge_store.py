@@ -11,7 +11,7 @@ from pathlib import Path
 from layer1_intelligence.knowledge.knowledge_store import (
     add_claim, add_claim_evidence, add_decomposition_candidate, add_decomposition_evidence,
     ingest_web_research_report, initialize_database, open_knowledge_database, review_claim, review_decomposition,
-    upsert_character, upsert_source, record_character_form_assessment,
+    upsert_character, upsert_source, record_character_form_assessment, upsert_component,
 )
 
 
@@ -174,6 +174,16 @@ class KnowledgeStoreTests(unittest.TestCase):
             finally:
                 db.close()
 
+    def test_v4_migration_does_not_reclassify_later_legacy_compatibility_rows(self):
+        upsert_component(self.db, component_id="late-legacy", glyph="木", metadata={"test": True})
+        self.db.commit()
+        before = self.db.execute("SELECT COUNT(*) FROM component_entities").fetchone()[0]
+        second = open_knowledge_database(self.path)
+        try:
+            after = second.execute("SELECT COUNT(*) FROM component_entities").fetchone()[0]
+            self.assertEqual(before, after)
+        finally:
+            second.close()
     def test_web_search_hits_are_stored_as_unreviewed_candidates(self):
         report={"discovery_status":"completed","search_request_count":1,"candidates":[{
           "candidate_id":"web-00001","task_id":"t1","target_task_ids":["t1"],"scope":"character","node_id":"U+660E","domain":"WORK",
