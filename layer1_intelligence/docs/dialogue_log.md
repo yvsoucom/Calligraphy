@@ -8069,3 +8069,47 @@ Obtain the four actual PDFs (preferably official Ministry-hosted copies where av
 
 ### Next safe implementation step
 Create a GF0012 source/document record with the Commons metadata and official-source relationship, then transcribe the complete clause-7 assignments with exact glyphs and printed-page locators. Reconcile the count to 20,902, check duplicates/missing code points and radical IDs against GF0011, and use Appendix A as a separate consistency check. Keep all imported claims unreviewed until the transcription is reviewed; do not automatically promote them to Layer 2.
+
+
+## 2026-12-28 — Four GF standard PDFs committed to Layer-1 source documents: initial audit
+
+**Audited branch:** `research/three-layer-agi`  
+**Commit:** `7490d420bfe1cef75ca07b3a84efdb39f566ad11` (`add  gf standard files`)  
+**Commit parent:** `58ab2c0a0254e38d89f025ee8e307a4a12e011b4`  
+**Scope:** Read-only audit of the four PDFs added by that commit, followed by source-registry metadata updates. No master-branch changes.
+
+### Files found in the commit
+
+| Standard | Repository path | Bytes | Git blob SHA-1 |
+|---|---|---:|---|
+| GF 0011—2009 | `layer1_intelligence/knowledge/sources/documents/gf0011_2009/gf0011-2009.pdf` | 1,188,569 | `4745e24f580fee13b4703c16c7d605553a788ea8` |
+| GF 0012—2009 | `layer1_intelligence/knowledge/sources/documents/gf0012_2009/gf0012-2009.pdf` | 22,284,732 | `64c9c0582b60c959d9dd9fa591ff466e5348fd1a` |
+| GF 0013—2009 | `layer1_intelligence/knowledge/sources/documents/gf0013_2009/gf0013-2009.pdf` | 562,999 | `f4de5fe894c045e9acf43ee779926e4ac4152e72` |
+| GF 0014—2009 | `layer1_intelligence/knowledge/sources/documents/gf0014_2009/现代常用字部件及部件名称规范.pdf` | 4,751,233 | `bb3923a5cab4c344217418b0ee4bebb548271bc6` |
+
+The GitHub tree confirms that all four files are committed on the intended branch. These are Git blob SHA-1 values, **not** PDF SHA-256 checksums. The PDFs could not be downloaded from the repository into the audit runtime, so a fresh byte-level SHA-256, page count and PDF structural check was not performed for all four files.
+
+### Content identity and scope cross-check
+
+- **GF 0011—2009《汉字部首表》:** the standard identity and its radical-catalogue role are corroborated by the indexed standard PDF and Ministry press-conference material. It defines a historical radical inventory and usage rules. Important version boundary: the Ministry later published a revised 《汉字部首表》 in 2022. Keep GF 0011—2009 as a historical source and as the version referenced by GF 0012—2009; do not silently treat it as the current radical standard. The precise 2009 attached-form count discrepancy found in secondary descriptions still requires checking against this committed PDF.
+- **GF 0012—2009《GB13000.1字符集汉字部首归部规范》:** official Ministry source page confirms the document. The indexed PDF identifies the standard and its 20,902-character GB13000.1 scope. Its subject is character-to-indexing-radical assignment, not complete component decomposition. Its committed size is 22,284,732 bytes, while the separately indexed Wikimedia copy is reported as 22,152,182 bytes; until the exact copies are compared, do not claim they are byte-identical or that the committed copy is fully verified. The standard's dependency on GF 0011—2009 must be retained.
+- **GF 0013—2009《现代常用独体字规范》:** the Ministry-hosted PDF identifies the standard and states its issue date (2009-03-24) and trial implementation date (2009-07-01). Its Layer-1 role is the bounded positive list of 256 modern commonly used independent characters. Non-membership must not be interpreted as proof that a glyph is compound. The repository PDF has not yet had a fresh SHA-256/page-level comparison in this audit.
+- **GF 0014—2009《现代常用字部件及部件名称规范》:** the repository file is 4,751,233 bytes, matching the user-uploaded PDF previously checked in this conversation; the previously calculated SHA-256 is `bb554d91ac39dc10470e3186555ca1140c150b678190f63624ecf6f2298dffc6`. The standard covers 3,500 modern common characters and reports 514 components in 441 groups, with a 311-entry commonly used subset. This does not mean the 514 row-level records have been transcribed or verified. Its examples are not a complete character-decomposition edge list.
+
+External source checks: Ministry material corroborates GF 0012 and the relationship/scope of GF 0013 and GF 0014; the Ministry's 2009 announcement describes the component standard and its decomposition principles. The Ministry's 2022 announcement identifies the revised 《汉字部首表》. These checks corroborate standard identities and declared scopes, not the byte-level authenticity of every committed PDF.
+
+### Layer-1 registry update and data boundaries
+
+The source registry now includes GF 0011—2009 and GF 0012—2009 and records the committed repository paths, Git blob SHA-1 values and byte sizes for all four PDFs. Existing GF 0013 and GF 0014 source records are enriched with their repository-artifact metadata. File identity status remains explicitly pending where no matching PDF SHA-256 has been recomputed; GF 0014 retains the previously verified user-upload SHA-256 and matching byte size.
+
+Keep five separate data domains: (1) GF 0011 radical catalogue; (2) GF 0012 character-to-radical assignments; (3) GF 0013 independent-character positive-list assessments; (4) GF 0014 component catalogue; and (5) exact-glyph, source-supported character-component decompositions. Do not infer decomposition from radical assignments, independent-list absence, or GF 0014 example-character membership. No source rows, claims, component rows, decompositions or review decisions were imported into SQLite by this registry-metadata update. No Layer-2 taxonomy or score was changed. All source-derived claims remain subject to evidence locators and independent review; no automatic Layer-2 promotion.
+
+### Remaining validation before structured import
+
+1. Recompute SHA-256 for each committed PDF and compare with an independently acquired official copy or a previously verified upload; resolve the GF 0012 size discrepancy.
+2. Run PDF integrity/page-count checks and inspect covers, contents, scope clauses and relevant tables in each exact committed file.
+3. For GF 0011, resolve the attached-form count against the actual standard and document the 2022 successor relationship precisely.
+4. Create separate import packages with document-level provenance and exact page/table locators. Import only supported source metadata and claims as unreviewed; do not fabricate the 20,902 GF 0012 assignment rows or 514 GF 0014 component rows from aggregate statements.
+5. Run the trusted importer, SQLite integrity/foreign-key checks and full CI before committing database changes.
+
+**Changes in this audit:** source-registry metadata and this dialogue log only. No SQLite data or Layer-2 data changed. `master` remains untouched.
