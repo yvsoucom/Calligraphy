@@ -8278,3 +8278,30 @@ The user requested conversion of all four official standard PDFs into both UTF-8
 
 ### Scope of this decision
 This entry records the recommended data model and ingestion boundary. No SQLite rows, schema, importer, conversion outputs, or Layer-2 resources were changed in this discussion. Implementation should begin with a schema/migration and tests, followed by a dry-run count/hash audit for all four standards, then an explicitly validated import. The `master` branch remains untouched.
+
+
+### Clarification — structured entity/decomposition candidates, not merely page-text candidates
+
+The user's intended import is **row-level structured knowledge**, for example a character entity with a candidate decomposition into two or more component glyphs. The earlier page-level staging proposal is not the primary requested outcome; retain page text only as provenance/supporting source material where useful.
+
+Repository schema audit found that the existing SQLite schema already includes:
+- `characters` for character entities;
+- `components` for component glyph entities;
+- `character_decompositions` with `status='candidate'`, script profile, method, ordered `parts_json`, source IDs, notes, creator and review fields;
+- `decomposition_evidence` for source-backed supporting/contradicting/context evidence;
+- review-decision and knowledge-revision tables.
+
+The existing `add_decomposition_candidate()` API can store a decomposition such as a glyph split into ordered parts, including optional part role, position and parent sequence. Therefore, a new generic page-text candidate table is not required to express the user's example. The next implementation should audit and use this existing decomposition model, adding only missing fields/migrations if a concrete gap is demonstrated.
+
+**Candidate-import policy:**
+1. Create/resolve the character and component entities, preserving exact glyphs and script profile.
+2. Insert each proposed character-to-parts decomposition as `candidate` (never approved by the importer).
+3. Preserve part order, role and positional relationship where the source explicitly provides them. Do not invent a two-part split just because OCR text or a visual guess suggests one.
+4. Attach exact standard/document/page/table/row locators and verbatim supporting text to the decomposition evidence. Record source PDF SHA-256, extraction method and output hash in source/document metadata or a suitable structured provenance field.
+5. If a decomposition is only inferred from a diagram/table and the standard does not explicitly define the relation, mark its method and rationale as inferred and keep it for review; distinguish direct transcription from interpretation.
+6. Keep transcription uncertainty separate from source authority: official publication does not make OCR glyphs or inferred decomposition correct. OCR-derived candidates remain explicitly flagged and unreviewed.
+7. Do not promote candidate decompositions to approved or Layer 2 automatically. Human review against the PDF is required. Keep GF 0011 radical identity, GF 0012 character-to-radical assignment, GF 0013 independent-character classification, and GF 0014 component inventory/decomposition semantics distinct.
+
+This clarification supersedes the earlier suggestion that page-level extracted text must be the main database candidate record. Page-level text may be retained as a supporting transcription artifact, but the requested knowledge rows should be structured entities and relationships—especially character decomposition candidates—with provenance and review state.
+
+No database data or schema was changed in this clarification. It is a design correction and implementation direction only; the master branch remains untouched.
