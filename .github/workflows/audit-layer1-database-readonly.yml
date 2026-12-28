@@ -1,6 +1,11 @@
 name: Read-only Layer-1 database audit
 
 on:
+  push:
+    branches:
+      - research/three-layer-agi
+    paths:
+      - .github/workflows/audit-layer1-database-readonly.yml
   workflow_dispatch:
 
 permissions:
