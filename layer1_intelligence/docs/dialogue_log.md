@@ -8379,3 +8379,45 @@ Preserve the separation between component decomposition, character stroke order,
 ### Scope and approval gate
 
 This entry records the audit and implementation plan. No database rows, schemas, import packages, conversion scripts, workflows, Layer-2 taxonomy or generated OCR outputs were changed in this discussion. The existing database and existing 256/394 package data must be audited rather than duplicated. Before implementing the listed multi-file changes and committing the generated SQLite binary, obtain approval of the exact affected paths, risks and validation plan. `master` remains untouched.
+
+
+## 2026-12-29 — Approval and first implementation of GF 0014 structured knowledge import
+
+The user explicitly approved the previously proposed implementation scope on `research/three-layer-agi` and requested that this approval and discussion be saved. `master` remains untouched.
+
+### Implemented
+
+1. Fixed `convert_gf_standards.py` so footer-only pages are rejected as unusable text-layer output and sent to Tesseract OCR. Added a regression test module covering footer-only pages, real content with a footer, and short/empty pages. A first test run exposed that the 40-character threshold rejected a concise but meaningful test page; the threshold was reduced to 20 after boilerplate removal. The follow-up complete test suite passed.
+2. Extended `trusted_data_import.py` with optional evidence-backed `decompositions` records. Validation requires a declared character, source, document, non-empty ordered one-code-point parts, extraction method, evidence text and locator. Import uses the existing `add_decomposition_candidate()` and `add_decomposition_evidence()` APIs, creates/reuses component entities, counts decomposition/evidence rows, and preserves the no-auto-approval/no-Layer-2-promotion boundary.
+3. Added importer regression tests for candidate status, ordered parts, evidence locator, component creation, idempotency and invalid document references.
+4. Added `import_packages/gf0014_structural_knowledge_v1.json` with 21 unreviewed claims, 8 character/component entities and 3 OCR-derived candidate decompositions: 分 → 八 + 刀; 相 → 木 + 目; 朋 → 月 + 月. Claims cover component/character-structure definitions, decomposition principles and constraints, component grouping, positional categories (top/head, bottom/base, left, right, enclosure, center, waist and corner), transformed/abbreviated component naming, and inventory scope. No part position or numeric proportion was inferred for the three example decompositions.
+5. Updated the trusted-import workflow to record the exact SHA-256 hashes of the GF 0014 TXT and HTML conversion outputs in the source-document metadata, alongside the source PDF SHA-256 and extraction/review status. This metadata update runs with database integrity/foreign-key checks and the tracked-database checkpoint.
+6. Updated the Layer-1 Knowledge README to document the new candidate decomposition package, importer contract, and boundary between categorical structure and measured geometry.
+
+### Database import result
+
+GitHub Actions run `52348564489` (workflow: Import trusted Layer-1 knowledge) completed successfully. It imported the GF 0014 package with:
+- 1 source and 1 source document;
+- 21 claims and 21 claim-evidence rows;
+- 8 character entities;
+- 3 candidate decompositions and 3 decomposition-evidence rows;
+- 0 character-form assessments and 0 component-registry entries in this new batch.
+
+The same run confirmed the existing GF 0013 batch was already imported (256 characters, 256 character-form assessments, 394 component-registry entries and 257 claims/evidence), and the existing GF 0011/GF 0012 and GF 0023 batches were idempotently recognized. No duplicate import of those existing batches occurred.
+
+The tracked SQLite database was checkpointed, passed `PRAGMA integrity_check` and `PRAGMA foreign_key_check`, had no WAL/SHM sidecars, and was committed to this branch. Database import commit: `0965575d` (the run's commit). The subsequent provenance-metadata update also completed successfully and was committed as `51a33304`. The metadata update recorded:
+- source PDF SHA-256: `bb554d91ac39dc10470e3186555ca1140c150b678190f63624ecf6f2298dffc6`;
+- conversion TXT SHA-256: `626a63bcbb4478336b918976e78adde2d07974daf544bc5e6f8863cc0f8eded1`;
+- conversion HTML SHA-256: `c02c12411b53327ab5049f05a0ad5d0037de26dcfbfdc51f5a7d8b24267f4449`;
+- extraction method: `tesseract-ocr`;
+- transcription status: `unverified_ocr_candidate`.
+
+### Validation status and remaining work
+
+- The first test run found one test-fixture threshold failure; the detector threshold was corrected.
+- GitHub Actions run `52348882762` (Calligraphy test suite) then completed successfully.
+- The corrected all-four-standard conversion run `52348776781` was still running at the time of this log update. It must complete before claiming GF 0012/GF 0013 footer-only pages have been OCRed and before final conversion-output hashes are considered current. The import workflow is configured to run again when the GF 0014 TXT/HTML outputs change, so the database conversion hashes will be refreshed after publication.
+- All three decomposition examples and the 21 structural claims remain unreviewed because the relevant source pages were OCRed. Human visual comparison against the PDF is still required before review or promotion.
+- The 514 individual GF 0014 component-table rows have not been imported; the 394 pre-existing project registry entries are not a substitute for those 514 source rows. Row-level import requires transcription and count/glyph/sequence/locator validation.
+- No Layer-2 taxonomy or score instance was modified. No numeric relative geometry, proportions, bounding boxes, visual weights or trajectories were invented. The source currently supports categorical structure and position terms only.
+
