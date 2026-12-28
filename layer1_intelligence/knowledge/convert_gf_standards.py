@@ -35,9 +35,26 @@ def page_count(pdf):
         raise RuntimeError(f"Could not determine page count: {pdf}")
     return int(m.group(1))
 
+def meaningful_text(text):
+    """Return text after removing known PDF boilerplate/footer material."""
+    value = text.replace("\\x0c", "\\n")
+    value = re.sub(
+        r"更多资源请访问\\s*[:：]?\\s*中国语言文字网\\s*https?://www?\\.china-language\\.gov\\.cn",
+        " ", value, flags=re.IGNORECASE,
+    )
+    value = re.sub(r"https?://www?\\.china-language\\.gov\\.cn", " ", value, flags=re.IGNORECASE)
+    return re.sub(r"\\s+", "", value)
+
+
+def has_usable_text(text):
+    """Reject footer-only pages even when the PDF text layer is non-empty."""
+    content = meaningful_text(text)
+    return len(content) >= 40 and bool(re.search(r"[\\u3400-\\u9fffA-Za-z0-9]", content))
+
+
 def extract_page(pdf, page, temp_prefix):
     text = run(["pdftotext", "-f", str(page), "-l", str(page), "-layout", "-enc", "UTF-8", str(pdf), "-"])
-    if len(re.sub(r"\s+", "", text)) >= 40:
+    if has_usable_text(text):
         return text.strip(), "pdftotext"
     prefix = temp_prefix.with_name(temp_prefix.name + f"-{page:04d}")
     subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-r", "300", "-png", "-singlefile", str(pdf), str(prefix)], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
