@@ -342,21 +342,6 @@ def import_trusted_package(
                 db, glyph=glyph, script_profile=character.get("script_profile"),
                 language=character.get("language"), notes=character.get("notes"),
             )
-            registry_entity_id = 'registry:' + cid
-            registry_form_id = 'registry-form:' + cid
-            upsert_component_entity(
-                db, component_entity_id=registry_entity_id, canonical_label=component['glyph'],
-                source_id=component['source_id'], identity_status='candidate',
-                metadata={'registry_component_id': cid, 'registry_version': component['registry_version']},
-            )
-            upsert_component_form(
-                db, component_form_id=registry_form_id, component_entity_id=registry_entity_id,
-                glyph=component['glyph'], script_profile=component['script_profile'],
-                form_kind='registry_form', form_status=component['registry_status'],
-                metadata={'source_id': component['source_id'], 'document_id': doc_id},
-            )
-            db.execute('UPDATE component_registry_entries SET component_entity_id=?,component_form_id=? WHERE component_id=?',
-                       (registry_entity_id, registry_form_id, cid))
             db.execute(
                 """INSERT INTO trusted_import_entity_records
                    (batch_id,record_type,external_id,local_id,payload_sha256)
@@ -407,6 +392,21 @@ def import_trusted_package(
                      component["registry_version"], _canonical(component.get("metadata", {})),
                      now, now),
                 )
+            registry_entity_id = 'registry:' + cid
+            registry_form_id = 'registry-form:' + cid
+            upsert_component_entity(
+                db, component_entity_id=registry_entity_id, canonical_label=component['glyph'],
+                source_id=component['source_id'], identity_status='candidate',
+                metadata={'registry_component_id': cid, 'registry_version': component['registry_version']},
+            )
+            upsert_component_form(
+                db, component_form_id=registry_form_id, component_entity_id=registry_entity_id,
+                glyph=component['glyph'], script_profile=component['script_profile'],
+                form_kind='registry_form', form_status=component['registry_status'],
+                metadata={'source_id': component['source_id'], 'document_id': doc_id},
+            )
+            db.execute('UPDATE component_registry_entries SET component_entity_id=?,component_form_id=? WHERE component_id=?',
+                       (registry_entity_id, registry_form_id, cid))
             db.execute(
                 """INSERT INTO trusted_import_entity_records
                    (batch_id,record_type,external_id,local_id,payload_sha256)
