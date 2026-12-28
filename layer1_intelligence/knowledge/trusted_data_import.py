@@ -295,11 +295,16 @@ def validate_package(package: dict[str, Any]) -> dict[str, Any]:
 
 
 def _decomposition_payload_sha256(
-    item: dict[str, Any], document_rows: dict[str, int],
+    item: dict[str, Any], documents_by_key: dict[str, dict[str, Any]],
 ) -> str:
-    """Hash a decomposition independently of package-local document_key aliases."""
+    """Hash a record using stable source-document identity, not package-local aliases."""
+    def document_identity(key: str) -> dict[str, Any]:
+        document = documents_by_key[key]
+        return {field: document.get(field) for field in
+                ("source_id", "url", "retrieved_at", "content_sha256")}
+
     payload = {key: value for key, value in item.items() if key not in {"document_key", "evidence"}}
-    payload["document_id"] = document_rows[item["document_key"]]
+    payload["document_identity"] = document_identity(item["document_key"])
     if "evidence" in item:
         normalized_evidence = []
         for evidence in item["evidence"]:
@@ -307,10 +312,11 @@ def _decomposition_payload_sha256(
                    if key not in {"document_key", "source_id"}}
             row["source_id"] = evidence.get("source_id", item["source_id"])
             evidence_key = evidence.get("document_key", item["document_key"])
-            row["document_id"] = document_rows[evidence_key]
+            row["document_identity"] = document_identity(evidence_key)
             normalized_evidence.append(row)
         payload["evidence"] = normalized_evidence
     return _sha256(payload)
+
 
 
 def _prepare_decomposition_nodes(
@@ -401,10 +407,19 @@ def import_trusted_package(
         for source in normalized["sources"]:
             sid = source["source_id"]
             existing_source = db.execute(
-                "SELECT url FROM sources WHERE source_id=?", (sid,)
+                """SELECT title,url,publisher,source_type,license,rights_status,rights_notes
+                   FROM sources WHERE source_id=?""", (sid,)
             ).fetchone()
-            if existing_source and existing_source["url"] != source["url"]:
-                raise ValueError(f"source_id {sid} already exists with a different canonical URL")
+            expected_source = (
+                source["title"], source["url"], source.get("publisher"),
+                source.get("source_type", "trusted_reference"), source.get("license"),
+                source.get("rights_status", "unknown"), source.get("rights_notes"),
+            )
+            if existing_source:
+                actual_source = tuple(existing_source[key] for key in
+                    ("title", "url", "publisher", "source_type", "license", "rights_status", "rights_notes"))
+                if actual_source != expected_source:
+                    raise ValueError(f"source_id {sid} already exists with changed source metadata")
             upsert_source(
                 db, source_id=sid, title=source["title"], url=source["url"],
                 publisher=source.get("publisher"), source_type=source.get("source_type", "trusted_reference"),
@@ -562,7 +577,8 @@ def import_trusted_package(
             source_id = item["source_id"]
             document_id = document_rows[item["document_key"]]
             external_record_id = item["record_id"]
-            payload_sha = _decomposition_payload_sha256(item, document_rows)
+            documents_by_key = {doc["document_key"]: doc for doc in normalized["documents"]}
+            payload_sha = _decomposition_payload_sha256(item, documents_by_key)
             existing_identity = db.execute(
                 """SELECT payload_sha256 FROM trusted_import_decomposition_records
                    WHERE source_id=? AND document_id=? AND external_record_id=?""",
@@ -691,8 +707,18 @@ def preview_trusted_package(
         conflicts, existing, new_records = [], 0, 0
         doc_ids: dict[str, int] = {}
         for source in normalized["sources"]:
-            row = db.execute("SELECT url FROM sources WHERE source_id=?", (source["source_id"],)).fetchone()
-            if row and row["url"] != source["url"]:
+            row = db.execute(
+                """SELECT title,url,publisher,source_type,license,rights_status,rights_notes
+                   FROM sources WHERE source_id=?""", (source["source_id"],)
+            ).fetchone()
+            expected_source = (
+                source["title"], source["url"], source.get("publisher"),
+                source.get("source_type", "trusted_reference"), source.get("license"),
+                source.get("rights_status", "unknown"), source.get("rights_notes"),
+            )
+            if row and tuple(row[key] for key in
+                ("title", "url", "publisher", "source_type", "license", "rights_status", "rights_notes")
+            ) != expected_source:
                 conflicts.append({"type": "source_identity", "source_id": source["source_id"]})
         for document in normalized["documents"]:
             row = db.execute(
@@ -720,7 +746,8 @@ def preview_trusted_package(
                 (item["source_id"], document_id, item["record_id"]),
             ).fetchone()
             if row:
-                if row["payload_sha256"] != _decomposition_payload_sha256(item, doc_ids):
+                documents_by_key = {doc["document_key"]: doc for doc in normalized["documents"]}
+                if row["payload_sha256"] != _decomposition_payload_sha256(item, documents_by_key):
                     conflicts.append({"type": "changed_record_payload", "source_id": item["source_id"],
                                       "document_id": document_id, "record_id": item["record_id"]})
                 else:

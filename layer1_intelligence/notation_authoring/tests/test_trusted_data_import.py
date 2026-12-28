@@ -296,6 +296,38 @@ class TrustedDataImportTests(unittest.TestCase):
                 db.close()
 
 
+
+    def test_v2_document_key_alias_does_not_create_duplicate_assertion(self):
+        package = self._v2_package()
+        alias = copy.deepcopy(package["documents"][0])
+        alias["document_key"] = "same-document-alias"
+        package["documents"].append(alias)
+        record_alias = copy.deepcopy(package["decompositions"][0])
+        record_alias["document_key"] = "same-document-alias"
+        package["decompositions"].append(record_alias)
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            result = import_trusted_package(package, database_path=db_path)
+            self.assertEqual(result["counts"]["decompositions"], 1)
+            self.assertEqual(result["counts"]["skipped_decompositions"], 1)
+            db = open_knowledge_database(db_path)
+            try:
+                self.assertEqual(db.execute(
+                    "SELECT COUNT(*) FROM character_decompositions"
+                ).fetchone()[0], 1)
+            finally:
+                db.close()
+
+    def test_v2_source_metadata_change_is_a_conflict_not_an_overwrite(self):
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            import_trusted_package(self._v2_package(), database_path=db_path)
+            changed = self._v2_package()
+            changed["batch_id"] = "changed-source-metadata"
+            changed["sources"][0]["title"] = "Changed source title"
+            with self.assertRaisesRegex(ValueError, "changed source metadata"):
+                import_trusted_package(changed, database_path=db_path)
+
     def test_v2_preserves_independent_source_records_for_the_same_glyph(self):
         package = self._v2_package()
         second_source = copy.deepcopy(package["sources"][0])
