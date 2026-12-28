@@ -8223,3 +8223,28 @@ The prior full unit-test run `52268567834` completed successfully, including CWS
 - No new trusted import package or SQLite mutation was made. No rows from GF 0011 or GF 0012 have been imported. No Layer-2 files or master branch were changed.
 - Initial CI validation caught a TSV parser defect: the first implementation split on the two-character string `\\t` rather than an actual tab. The regression test exposed it before any candidate was accepted. Corrected in commit `034311cd94f7762b7b2a9122a51a981e4fba7ecc`; the push triggers fresh extraction and test runs. The earlier OCR run used the defective parser and must be treated as invalid even if it uploads an artifact.
 - The test run `52274430202` failed at CWSR/Layer-1 test discovery because of this single new parser test (`Ran 89 tests; 1 failure`); complete unittest stage was skipped. No pre-existing test failure was identified in the captured log. A fresh run on the corrected parser is required before considering this pipeline validated.
+
+## 2026-12-28 — Convert GF 0011–GF 0014 source PDFs to adjacent TXT and HTML
+
+**Record type:** Reproducible source-document conversion; output publication pending  
+**Branch:** `research/three-layer-agi`  
+**Source PDFs:** GF 0011—2009, GF 0012—2009, GF 0013—2009 and GF 0014—2009
+
+### User requirement
+The user requested conversion of all four official standard PDFs into both UTF-8 TXT and HTML, with each pair of outputs placed in the same directory as its source PDF. The four original PDFs must remain unchanged. This discussion and implementation decision are recorded here.
+
+### Implementation
+- Added `layer1_intelligence/knowledge/convert_gf_standards.py` to convert all four known PDF paths.
+- The converter uses Poppler `pdftotext -layout` for pages with a usable text layer and Tesseract Simplified Chinese OCR for pages without enough extractable text.
+- TXT output preserves page boundaries using explicit physical PDF page markers. HTML output is page-addressable, escapes extracted text safely, and identifies the extraction method for each page.
+- Both formats record the source PDF SHA-256 and page count. OCR-derived text is explicitly labelled as an unverified transcription candidate.
+- The converter hashes each source PDF before and after processing and fails if the hash changes.
+- Added `.github/workflows/gf-standard-convert.yml` to install Poppler/Tesseract, run the converter, verify all eight outputs, and publish the generated TXT/HTML files beside their PDFs on this branch. It does not modify the PDFs, SQLite database, or Layer-2 resources.
+- Converter implementation commit: `52d006d555b278ed72b3928fe04786e4a3589ca8`.
+- Workflow commit: `0ee392344092c6b67f886b2bcb31c5b0c60d7569`.
+
+### Validation status at log entry
+- GitHub Actions conversion run `52280000762` was queued; completion and generated outputs are not yet confirmed.
+- The repository test workflow `52280000566` was also queued due to the branch push.
+- No claim is made yet that the TXT/HTML outputs have been generated or published. The run must complete successfully, and the eight files and source-PDF hashes must be checked before calling the conversion complete.
+- No SQLite import, claim promotion, or Layer-2 change is part of this task. The `master` branch remains untouched.
