@@ -8774,3 +8774,29 @@ The database stores taxonomy ID, domain, source taxonomy file and taxonomy statu
 - Keep the tracked SQLite database in Git and keep all work on research/three-layer-agi; do not touch master.
 
 Implementation commits and CI migration/validation results will be appended below.
+
+
+## 2026-12-29 — Schema-v4 integrity hardening and validation follow-up
+
+Following the user's approval to complete the schema-v4 safeguards and obtain a fresh CI result, the following changes were applied on `research/three-layer-agi`:
+
+- Wrapped the versioned schema-v4 data migration and migration-version insert in an explicit `BEGIN IMMEDIATE` / commit / rollback block. Base `CREATE TABLE IF NOT EXISTS` statements still run before that block; the data migration itself is atomic.
+- Added SQLite insert/update triggers enforcing that a decomposition part's parent belongs to the same decomposition. The existing self-FK alone only guaranteed that the parent row existed.
+- Added SQLite insert/update triggers ensuring a selected `component_form_id` belongs to the same `component_entity_id` recorded on the part.
+- Corrected the taxonomy reference paths in `notation_concept_refs`: the actual repository paths use lowercase `taxonomy/work/`, not the previous uppercase `taxonomy/WORK/` or shortened `work/` paths.
+- Added a schema-v3 fixture migration test covering preservation of characters, legacy components, form assessments, decompositions and registry entries; conversion of two legacy decomposition parts; schema version 4; FK and integrity checks; and idempotent re-initialization.
+- Added a cross-decomposition parent rejection test.
+- Added a test that reads every registered Layer-2 concept reference and verifies that its taxonomy file exists and actually contains the concept ID.
+
+Relevant commits:
+- `6068cf3af7054146ddf8324b569d5f53a197eaa4` — migration atomicity, relationship triggers and corrected taxonomy paths.
+- `49a90da2ae934ee4618d18e4f249bf60c92d5e9b` — schema-v3 migration and decomposition-integrity tests.
+- `bc106a140cdd26cdb85782744e7b862205eb32f4` — Layer-2 taxonomy manifest-resolution test.
+
+The current discovery reader was re-inspected and already prefers `character_decomposition_parts` when normalized rows exist, using `parts_json` only as a fallback for legacy records. No additional reader cutover was required.
+
+### CI status
+
+The current branch head after these changes is `bc106a140cdd26cdb85782744e7b862205eb32f4`. GitHub Actions returned no workflow runs and no combined status for this head when queried. Therefore the new tests and migration safeguards are committed, but **passing CI has not yet been verified**. Do not report the full test suite as passing until a run against this head (or a later head containing these changes) completes successfully.
+
+The tracked database remains a separate workflow responsibility: the branch workflow includes a schema-v4 migration step and database integrity/FK checks before it persists any migrated SQLite artifact. No local runtime execution or direct binary-level inspection is claimed in this follow-up.
