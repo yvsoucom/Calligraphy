@@ -83,6 +83,13 @@ def compare_preservation(old: sqlite3.Connection, new: sqlite3.Connection) -> di
             new_map = {key(r): r for r in new_rows}
             missing = [k for k in old_map if k not in new_map]
             changed = [k for k in old_map if k in new_map and old_map[k] != new_map[k]]
+            changed_details = []
+            for k in changed[:10]:
+                columns = {
+                    c: {"baseline": old_map[k][c], "current": new_map[k][c]}
+                    for c in common if old_map[k][c] != new_map[k][c]
+                }
+                changed_details.append({"key": list(k), "changed_columns": columns})
             results[table] = {
                 "status": "preserved" if not missing and not changed else "differences",
                 "baseline_rows": len(old_rows), "current_rows": len(new_rows),
@@ -91,6 +98,7 @@ def compare_preservation(old: sqlite3.Connection, new: sqlite3.Connection) -> di
                 "primary_key": pk,
                 "missing_key_samples": [list(k) for k in missing[:10]],
                 "changed_key_samples": [list(k) for k in changed[:10]],
+                "changed_column_samples": changed_details,
             }
         else:
             old_counter = Counter(tuple(r[c] for c in common) for r in old_rows)
