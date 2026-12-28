@@ -2,6 +2,7 @@
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
+import sqlite3
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,7 +10,7 @@ from pathlib import Path
 from layer1_intelligence.knowledge.knowledge_store import (
     add_claim, add_claim_evidence, add_decomposition_candidate, add_decomposition_evidence,
     ingest_web_research_report, open_knowledge_database, review_claim, review_decomposition,
-    upsert_character, upsert_source,
+    upsert_character, upsert_source, record_character_form_assessment,
 )
 
 
@@ -66,7 +67,7 @@ class KnowledgeStoreTests(unittest.TestCase):
         self.assertEqual("cwsr.work.character.structure.ids_topological_operator", rows[0]["taxonomy_concept_id"])
         self.assertEqual("cwsr.work.character.component.unit", rows[1]["taxonomy_concept_id"])
         self.assertEqual([], self.db.execute("PRAGMA foreign_key_check").fetchall())
-        with self.assertRaises(Exception):
+        with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute("INSERT INTO character_decomposition_parts(decomposition_id,sequence,node_type) VALUES(999999,1,'component')")
 
     def test_character_form_assessment_references_layer2_taxonomy(self):

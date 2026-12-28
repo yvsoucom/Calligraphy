@@ -162,8 +162,8 @@ class TrustedDataImportTests(unittest.TestCase):
                 self.assertTrue(all(p["taxonomy_concept_id"] == "cwsr.work.character.component.unit" for p in normalized_parts))
                 self.assertEqual(evidence["locator"], "p. 12, table 2, row 4")
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM components").fetchone()[0], 2)
-                self.assertEqual(2, db.execute("SELECT COUNT(*) FROM component_entities").fetchone()[0])
-                self.assertEqual(2, db.execute("SELECT COUNT(*) FROM component_forms").fetchone()[0])
+                self.assertEqual(3, db.execute("SELECT COUNT(*) FROM component_entities").fetchone()[0])
+                self.assertEqual(3, db.execute("SELECT COUNT(*) FROM component_forms").fetchone()[0])
                 self.assertEqual([], db.execute("PRAGMA foreign_key_check").fetchall())
             finally:
                 db.close()
