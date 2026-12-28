@@ -8800,3 +8800,23 @@ The current discovery reader was re-inspected and already prefers `character_dec
 The current branch head after these changes is `bc106a140cdd26cdb85782744e7b862205eb32f4`. GitHub Actions returned no workflow runs and no combined status for this head when queried. Therefore the new tests and migration safeguards are committed, but **passing CI has not yet been verified**. Do not report the full test suite as passing until a run against this head (or a later head containing these changes) completes successfully.
 
 The tracked database remains a separate workflow responsibility: the branch workflow includes a schema-v4 migration step and database integrity/FK checks before it persists any migrated SQLite artifact. No local runtime execution or direct binary-level inspection is claimed in this follow-up.
+
+### Implementation and validation completion (2026-12-29)
+
+Schema v4 implementation and the tracked SQLite migration are complete on research/three-layer-agi.
+
+- Layer-1 schema version: 4.
+- Added normalized component identity, component form, Layer-2 taxonomy reference, and decomposition-part tables with explicit foreign keys. Added database triggers to ensure a nested parent part belongs to the same decomposition and a component form belongs to the referenced component entity.
+- Existing source registry entries remain source-specific; matching glyph strings are not used to infer identity. Legacy components and parts_json remain preserved as compatibility/archive representations.
+- Trusted import now links registry entries and candidate decomposition parts to source-scoped component entities/forms. Database retrieval reads normalized decomposition rows first.
+- The migration is atomic and runs once; repeated database opens do not reclassify later compatibility rows as migrated legacy entities.
+- Layer-2 WORK taxonomy IDs are checked against the current taxonomy files by tests. Layer-2 taxonomy definitions themselves were not modified.
+
+Validation: GitHub Actions test run 52380254488 completed successfully.
+- Layer-1 tracked database migration check: schema_version=4, integrity_check=ok, foreign_key_violations=0.
+- CWSR v1.2.1 schema and semantic conformance tests: passed.
+- Complete unittest suite: 264 tests passed, 2 skipped.
+- The tracked database was persisted in commit 1c33964 (data/layer1_intelligence/knowledge.sqlite3).
+- No changes were made to master.
+
+An earlier test attempt exposed an importer insertion-placement error and a repeated-backfill issue; both were corrected before the successful complete run. The final CI run is green.
