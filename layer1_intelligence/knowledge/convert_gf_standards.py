@@ -49,7 +49,7 @@ def meaningful_text(text):
 def has_usable_text(text):
     """Reject footer-only pages even when the PDF text layer is non-empty."""
     content = meaningful_text(text)
-    return len(content) >= 40 and bool(re.search(r"[\u3400-\u9fffA-Za-z0-9]", content))
+    return len(content) >= 20 and bool(re.search(r"[\u3400-\u9fffA-Za-z0-9]", content))
 
 
 def extract_page(pdf, page, temp_prefix):
