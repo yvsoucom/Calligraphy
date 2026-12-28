@@ -1,9 +1,7 @@
-"""Import the first evidence-backed character knowledge seed into Layer-1 SQLite.
-
+"""Import the first evidence-backed character knowledge seed into Layer-1 SQLite."""
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
-"""
 from __future__ import annotations
 
 import argparse
