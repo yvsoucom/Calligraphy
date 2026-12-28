@@ -12,6 +12,8 @@ on:
       - "layer1_intelligence/knowledge/import_packages/**"
       - "layer1_intelligence/knowledge/trusted_data_import.py"
       - "layer1_intelligence/knowledge/knowledge_store.py"
+      - "layer1_intelligence/knowledge/sources/documents/gf0014_2009/现代常用字部件及部件名称规范.txt"
+      - "layer1_intelligence/knowledge/sources/documents/gf0014_2009/现代常用字部件及部件名称规范.html"
   workflow_dispatch:
 
 permissions:
@@ -45,6 +47,52 @@ jobs:
             echo "Importing $package"
             python -m layer1_intelligence.knowledge.trusted_data_import "$package"
           done
+      - name: Record exact GF 0014 conversion output hashes
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib
+          import json
+          import sqlite3
+          from datetime import datetime, timezone
+
+          base = Path("layer1_intelligence/knowledge/sources/documents/gf0014_2009")
+          pdf = base / "现代常用字部件及部件名称规范.pdf"
+          txt = base / "现代常用字部件及部件名称规范.txt"
+          html = base / "现代常用字部件及部件名称规范.html"
+          digest = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          expected_pdf = "bb554d91ac39dc10470e3186555ca1140c150b678190f63624ecf6f2298dffc6"
+          if digest(pdf) != expected_pdf:
+              raise SystemExit("GF 0014 source PDF hash changed; refusing provenance update.")
+          txt_hash, html_hash = digest(txt), digest(html)
+          db = sqlite3.connect("data/layer1_intelligence/knowledge.sqlite3")
+          try:
+              rows = db.execute(
+                  "SELECT document_id, metadata_json, content_sha256 FROM source_documents "
+                  "WHERE source_id='gf0014_2009' AND metadata_json LIKE '%conversion_txt_path%'"
+              ).fetchall()
+              if len(rows) != 1:
+                  raise SystemExit(f"Expected exactly one GF 0014 conversion document, found {len(rows)}")
+              document_id, raw_metadata, content_sha256 = rows[0]
+              if content_sha256 != expected_pdf:
+                  raise SystemExit("GF 0014 document source-PDF hash does not match the original.")
+              metadata = json.loads(raw_metadata)
+              metadata.update({
+                  "source_pdf_sha256": expected_pdf,
+                  "conversion_txt_sha256": txt_hash,
+                  "conversion_html_sha256": html_hash,
+                  "extraction_method": "tesseract-ocr",
+                  "transcription_status": "unverified_ocr_candidate",
+                  "hashes_recorded_at": datetime.now(timezone.utc).isoformat(),
+              })
+              db.execute("UPDATE source_documents SET metadata_json=? WHERE document_id=?",
+                         (json.dumps(metadata, ensure_ascii=False, sort_keys=True), document_id))
+              db.commit()
+              print({"document_id": document_id, "source_pdf_sha256": expected_pdf,
+                     "conversion_txt_sha256": txt_hash, "conversion_html_sha256": html_hash})
+          finally:
+              db.close()
+          PY
       - name: Validate and checkpoint tracked SQLite database
         run: |
           python - <<'PY'
