@@ -68,6 +68,38 @@ and is still applied first on a fresh/older database. Existing v4 tables and
 legacy compatibility surfaces are retained; no character knowledge is
 fabricated or bulk-populated by this migration.
 
+### First source-backed character knowledge seed
+
+The first seed is
+`records/character_knowledge/libai_jingyesi_v1.0.0.json`. It covers the 17
+distinct glyphs in the body of Li Bai's commonly circulated `静夜思` text
+(the title-only glyphs `静` and `夜` are outside this initial bounded set).
+Each glyph record has a modern Mandarin reading, a concise paraphrased
+dictionary sense, Unicode identity, source reference, explicit epistemic
+limitations and empty/unassessed decomposition and script-form fields.
+
+The package records 17 individual 汉典 dictionary-entry sources, a Wikisource
+textual compilation for variants, and a Hong Kong Education Bureau commentary
+for poem-specific interpretation. In particular, it does not force a single
+meaning for `床`: the EDB commentary records several proposed referents.
+The compilation's `看月光` and `望山月` variants are retained as witness-level
+variants, not claims about an autograph original. Modern Mandarin readings
+are not presented as Tang-era phonological reconstructions.
+
+Import the package with:
+
+```bash
+PYTHONPATH=. python -m layer1_intelligence.knowledge.import_character_knowledge_seed
+```
+
+The importer validates every JSON document against the character-knowledge
+schema, registers source/document provenance, creates source-supported but
+**unreviewed** claims, and stores each JSON document with a revision snapshot.
+It is idempotent: rerunning it does not duplicate claims, source documents or
+unchanged knowledge revisions. It does not approve claims or promote any
+content to Layer 2. All source rights are recorded as unknown unless separately
+cleared; definitions are paraphrased rather than copied.
+
 Human additions are supported from the command line:
 
 ```bash
