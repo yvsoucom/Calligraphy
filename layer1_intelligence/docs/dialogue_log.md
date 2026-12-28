@@ -8610,3 +8610,17 @@ Relevant commits:
 - Coverage-output newline correction: `d9f0629ad29313e32c0e80d6dd3f27547c941c3a`.
 
 All changes were made on `research/three-layer-agi`; `master` was not modified.
+
+### Database-first component decomposition — composer audit and pending behavior decision (2026-12-29)
+
+The user asked whether the general CWSR composer should use the Layer-1 SQLite database first when using candidate character parts, and requested that this discussion be saved.
+
+Audit of `general_cwsr_composer.py` and `knowledge_discovery.py` at branch head `b572450d9fd6cae773d21cb2682fcd50ab440147` found:
+
+- The composer already calls `retrieve_sqlite_knowledge()` before file-based character resolution and external research. Retrieval is read-only and exact-glyph/script scoped.
+- SQLite returns `approved_decompositions` and `candidate_decompositions` separately, including parts, source IDs and evidence. However, the composer currently uses SQLite claims only as partial evidence for the analysis plan; its own coverage explicitly says candidate records are not applied to the score.
+- Candidate component structures currently attached to the score are supplied by file-based Layer-1 datasets and multi-source IDS/CNS processing, not by the SQLite decomposition-candidate table. Therefore, “database first” is currently true for retrieval order, but not for the source of candidate parts attached to a score.
+- The existing safety rules must remain: exact glyph and script-profile matching; retain source/evidence/review metadata; candidate structures stay provisional and review-required; no automatic promotion to verified Layer-2 structure; no inference of stroke ownership, component-local stroke order, geometry or brush execution; GF 0013 verified independent-character membership must continue to suppress compound parts in its exact scope.
+- The database remains read-only during composition. This change must not import, mutate, checkpoint, or publish SQLite.
+
+Before changing score behavior, clarify whether database candidate decompositions should be visibly attached as provisional component parts in the generated score (with explicit candidate status and review-required metadata), taking precedence over file-based IDS candidates for the same exact glyph/script, or whether SQLite should remain retrieval/analysis context only until a human reviews and approves a decomposition. No composer code or score behavior was changed in this audit.
