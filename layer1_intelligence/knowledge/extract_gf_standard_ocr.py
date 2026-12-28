@@ -16,7 +16,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
+ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCES = {
     "gf0011": ROOT / "layer1_intelligence/knowledge/sources/documents/gf0011_2009/gf0011-2009.pdf",
     "gf0012": ROOT / "layer1_intelligence/knowledge/sources/documents/gf0012_2009/gf0012-2009.pdf",
