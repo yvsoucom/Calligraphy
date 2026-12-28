@@ -1,0 +1,37 @@
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
+
+name: Preview Layer-1 resource import
+
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Repository-relative JSON package path
+        required: true
+        default: layer1_intelligence/knowledge/import_packages/gf0014_structural_knowledge_v1.json
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - name: Prepare disposable schema-v6 database copy
+        run: |
+          cp data/layer1_intelligence/knowledge.sqlite3 /tmp/knowledge-preview.sqlite3
+          PYTHONPATH=. python -m layer1_intelligence.knowledge.knowledge_store --database /tmp/knowledge-preview.sqlite3 init
+      - name: Validate and preview without writing to the tracked database
+        env:
+          PACKAGE_PATH: ${{ inputs.package }}
+        run: |
+          test -f "$PACKAGE_PATH"
+          PYTHONPATH=. python -m layer1_intelligence.knowledge.trusted_data_import "$PACKAGE_PATH" --database /tmp/knowledge-preview.sqlite3 --preview

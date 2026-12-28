@@ -239,5 +239,163 @@ class TrustedDataImportTests(unittest.TestCase):
                 import_trusted_package(changed, database_path=db_path)
 
 
+    def _v2_package(self):
+        package = sample_package()
+        package["schema_version"] = "2.0.0"
+        package["batch_id"] = "fixture-trusted-v2"
+        package["decompositions"] = [{
+            "record_id": "gf0014-row-001",
+            "glyph": "明",
+            "script_profile": "standardized_simplified",
+            "method": "official_standard_transcription_candidate",
+            "raw_expression": "⿰日月",
+            "tree": [{"node_type": "operator", "operator_glyph": "⿰", "raw_token": "⿰",
+                      "children": [{"node_type": "component", "glyph": "日", "raw_token": "日"},
+                                   {"node_type": "component", "glyph": "月", "raw_token": "月"}]}],
+            "source_id": "trusted-standard-example",
+            "document_key": "standard-page-12",
+            "evidence": [{"relation": "supports",
+                          "evidence_text": "The source explicitly records this structure.",
+                          "locator": "p. 12, table 2, row 4"}],
+        }]
+        return package
+
+    def test_v2_keeps_multiple_decomposition_records_for_one_glyph(self):
+        package = self._v2_package()
+        second = copy.deepcopy(package["decompositions"][0])
+        second["record_id"] = "gf0014-row-002"
+        second["raw_expression"] = "⿱日月"
+        second["tree"][0]["operator_glyph"] = "⿱"
+        package["decompositions"].append(second)
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            result = import_trusted_package(package, database_path=db_path)
+            self.assertEqual(result["counts"]["decompositions"], 2)
+            db = open_knowledge_database(db_path)
+            try:
+                rows = db.execute(
+                    "SELECT * FROM character_decompositions WHERE glyph='明' ORDER BY decomposition_id"
+                ).fetchall()
+                self.assertEqual(len(rows), 2)
+                self.assertTrue(all(row["status"] == "candidate" for row in rows))
+                self.assertEqual(db.execute(
+                    "SELECT COUNT(*) FROM trusted_import_decomposition_records"
+                ).fetchone()[0], 2)
+                self.assertEqual(db.execute(
+                    "SELECT COUNT(*) FROM decomposition_evidence WHERE document_id IS NOT NULL"
+                ).fetchone()[0], 2)
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM character_decomposition_parts").fetchone()[0], 6)
+                self.assertEqual([], db.execute("PRAGMA foreign_key_check").fetchall())
+            finally:
+                db.close()
+
+    def test_v2_exact_identity_is_skipped_and_changed_payload_conflicts(self):
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            package = self._v2_package()
+            first = import_trusted_package(package, database_path=db_path)
+            self.assertEqual(first["counts"]["decompositions"], 1)
+            changed_batch = copy.deepcopy(package)
+            changed_batch["batch_id"] = "fixture-trusted-v2-repeat"
+            repeated = import_trusted_package(changed_batch, database_path=db_path)
+            self.assertEqual(repeated["counts"]["decompositions"], 0)
+            self.assertEqual(repeated["counts"]["skipped_decompositions"], 1)
+            changed_payload = copy.deepcopy(package)
+            changed_payload["batch_id"] = "fixture-trusted-v2-conflict"
+            changed_payload["decompositions"][0]["raw_expression"] = "⿱日月"
+            with self.assertRaisesRegex(ValueError, "changed payload"):
+                import_trusted_package(changed_payload, database_path=db_path)
+
+    def test_v2_new_document_version_is_a_distinct_identity(self):
+        package = self._v2_package()
+        new_document = copy.deepcopy(package["documents"][0])
+        new_document["document_key"] = "standard-page-12-revision"
+        new_document["retrieved_at"] = "2026-12-29T00:00:00Z"
+        new_document["content_sha256"] = "b" * 64
+        package["documents"].append(new_document)
+        second = copy.deepcopy(package["decompositions"][0])
+        second["document_key"] = "standard-page-12-revision"
+        package["decompositions"].append(second)
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            result = import_trusted_package(package, database_path=db_path)
+            self.assertEqual(result["counts"]["decompositions"], 2)
+            db = open_knowledge_database(db_path)
+            try:
+                self.assertEqual(db.execute(
+                    "SELECT COUNT(*) FROM character_decompositions WHERE glyph='明'"
+                ).fetchone()[0], 2)
+            finally:
+                db.close()
+
+    def test_v2_unknown_nodes_are_preserved_and_invalid_ids_operator_rejected(self):
+        package = self._v2_package()
+        package["decompositions"][0]["tree"] = [
+            {"node_type": "unknown", "raw_token": "unresolved-token",
+             "children": [{"node_type": "component", "glyph": "日"}]}
+        ]
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            import_trusted_package(package, database_path=db_path)
+            db = open_knowledge_database(db_path)
+            try:
+                nodes = db.execute(
+                    "SELECT node_type,raw_token FROM character_decomposition_parts ORDER BY part_id"
+                ).fetchall()
+                self.assertEqual([row["node_type"] for row in nodes], ["unknown", "component"])
+                self.assertEqual(nodes[0]["raw_token"], "unresolved-token")
+            finally:
+                db.close()
+        invalid = self._v2_package()
+        invalid["decompositions"][0]["tree"][0]["operator_glyph"] = "⿾"
+        with self.assertRaisesRegex(ValueError, "invalid IDS operator"):
+            import_trusted_package(invalid, database_path=Path(tempfile.gettempdir()) / "never-used-v2.sqlite3")
+
+    def test_v2_preview_is_read_only(self):
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            db = open_knowledge_database(db_path)
+            try:
+                before = db.execute("SELECT COUNT(*) FROM trusted_import_batches").fetchone()[0]
+            finally:
+                db.close()
+            from layer1_intelligence.knowledge.trusted_data_import import preview_trusted_package
+            report = preview_trusted_package(self._v2_package(), database_path=db_path)
+            self.assertEqual(report["status"], "preview_ready")
+            db = open_knowledge_database(db_path)
+            try:
+                after = db.execute("SELECT COUNT(*) FROM trusted_import_batches").fetchone()[0]
+                self.assertEqual(before, after)
+            finally:
+                db.close()
+
+    def test_v6_migration_preserves_existing_decomposition_rows(self):
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            package = self._v2_package()
+            import_trusted_package(package, database_path=db_path)
+            db = open_knowledge_database(db_path)
+            try:
+                before = db.execute("SELECT decomposition_id,parts_json FROM character_decompositions").fetchall()
+                db.execute("DROP TABLE trusted_import_decomposition_records")
+                db.execute("DELETE FROM schema_migrations WHERE version=6")
+                db.commit()
+            finally:
+                db.close()
+            db = open_knowledge_database(db_path)
+            try:
+                after = db.execute("SELECT decomposition_id,parts_json FROM character_decompositions").fetchall()
+                self.assertEqual([tuple(row) for row in before], [tuple(row) for row in after])
+                self.assertEqual(1, db.execute(
+                    "SELECT MAX(version) FROM schema_migrations"
+                ).fetchone()[0])
+                self.assertIsNotNone(db.execute(
+                    "SELECT 1 FROM sqlite_master WHERE type='table' AND name='trusted_import_decomposition_records'"
+                ).fetchone())
+            finally:
+                db.close()
+
+
+
 if __name__ == "__main__":
     unittest.main()

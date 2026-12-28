@@ -14,7 +14,7 @@ import sqlite3
 from typing import Any, Iterable
 
 DEFAULT_DATABASE_PATH = Path(__file__).resolve().parents[2] / "data" / "layer1_intelligence" / "knowledge.sqlite3"
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 
 
 def _now() -> str:
@@ -143,6 +143,26 @@ def _migrate_schema_v5(db: sqlite3.Connection) -> None:
       ON character_knowledge_documents(knowledge_status,glyph)""")
 
 
+
+def _migrate_schema_v6(db: sqlite3.Connection) -> None:
+    """Add immutable source/document/record identity for imported decompositions."""
+    _ensure_column(
+        db, "decomposition_evidence", "document_id",
+        "INTEGER REFERENCES source_documents(document_id)",
+    )
+    db.execute("""CREATE TABLE IF NOT EXISTS trusted_import_decomposition_records(
+      record_id INTEGER PRIMARY KEY,
+      batch_id TEXT NOT NULL REFERENCES trusted_import_batches(batch_id),
+      source_id TEXT NOT NULL REFERENCES sources(source_id),
+      document_id INTEGER NOT NULL REFERENCES source_documents(document_id),
+      external_record_id TEXT NOT NULL,
+      decomposition_id INTEGER NOT NULL REFERENCES character_decompositions(decomposition_id),
+      payload_sha256 TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      UNIQUE(source_id,document_id,external_record_id)
+    )""")
+    db.execute("""CREATE INDEX IF NOT EXISTS idx_trusted_decomposition_records_local
+      ON trusted_import_decomposition_records(decomposition_id)""")
 
 def initialize_database(db: sqlite3.Connection) -> None:
     """Apply additive schema migrations; never delete existing knowledge."""
@@ -305,6 +325,9 @@ def initialize_database(db: sqlite3.Connection) -> None:
         if db.execute("SELECT 1 FROM schema_migrations WHERE version=5").fetchone() is None:
             _migrate_schema_v5(db)
             db.execute("INSERT INTO schema_migrations VALUES(?,?)", (5,_now()))
+        if db.execute("SELECT 1 FROM schema_migrations WHERE version=6").fetchone() is None:
+            _migrate_schema_v6(db)
+            db.execute("INSERT INTO schema_migrations VALUES(?,?)", (6,_now()))
         db.commit()
     except Exception:
         db.rollback()
@@ -559,10 +582,12 @@ def add_decomposition_candidate(db: sqlite3.Connection, *, glyph: str, script_pr
     return decomposition_id
 
 def add_decomposition_evidence(db: sqlite3.Connection, *, decomposition_id: int, source_id: str,
-                               evidence_text: str, locator: str, relation: str = "supports") -> int:
+                               evidence_text: str, locator: str, relation: str = "supports",
+                               document_id: int | None = None) -> int:
     cur=db.execute("""INSERT INTO decomposition_evidence
-      (decomposition_id,source_id,relation,evidence_text,locator,created_at) VALUES(?,?,?,?,?,?)""",
-      (decomposition_id,source_id,relation,_required(evidence_text,"evidence_text"),
+      (decomposition_id,source_id,document_id,relation,evidence_text,locator,created_at)
+      VALUES(?,?,?,?,?,?,?)""",
+      (decomposition_id,source_id,document_id,relation,_required(evidence_text,"evidence_text"),
        _required(locator,"locator"),_now()))
     return int(cur.lastrowid)
 

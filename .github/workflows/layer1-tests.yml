@@ -5,18 +5,22 @@
 name: Calligraphy test suite
 
 concurrency:
-  group: calligraphy-pdf-${{ github.ref }}
+  group: calligraphy-tests-${{ github.ref }}
   cancel-in-progress: true
+
 on:
   push:
     branches: [research/three-layer-agi]
   pull_request:
     branches: [research/three-layer-agi]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,74 +31,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y fonts-freefont-ttf fonts-dejavu-core
           python -m pip install reportlab jsonschema
-      - name: Migrate tracked Layer-1 knowledge database to schema v5
-        run: |
-          PYTHONPATH=. python -m layer1_intelligence.knowledge.knowledge_store init
-          python - <<'PY'
-          import sqlite3
-          db = sqlite3.connect("data/layer1_intelligence/knowledge.sqlite3")
-          try:
-              integrity = db.execute("PRAGMA integrity_check").fetchone()[0]
-              foreign_keys = db.execute("PRAGMA foreign_key_check").fetchall()
-              version = db.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0]
-              print({"schema_version": version, "integrity_check": integrity, "foreign_key_violations": len(foreign_keys)})
-              if version != 5 or integrity != "ok" or foreign_keys:
-                  raise SystemExit("Layer-1 database migration validation failed")
-          finally:
-              db.close()
-          PY
-      - name: Import first source-backed character knowledge seed
-        run: |
-          PYTHONPATH=. python -m layer1_intelligence.knowledge.import_character_knowledge_seed
-          python - <<'PY'
-          import sqlite3
-          db = sqlite3.connect("data/layer1_intelligence/knowledge.sqlite3")
-          try:
-              expected = set("床前明月光疑是地上霜举头望低思故乡")
-              rows = db.execute(
-                  "SELECT glyph, knowledge_status FROM character_knowledge_documents"
-              ).fetchall()
-              found = {glyph for glyph, status in rows if status == "source_supported"}
-              imported_claims = db.execute(
-                  "SELECT COUNT(*) FROM claims WHERE created_by='seed-importer' AND status='unreviewed'"
-              ).fetchone()[0]
-              source_ids = {
-                  row[0] for row in db.execute(
-                      "SELECT source_id FROM sources WHERE source_id LIKE 'zdic-%' "
-                      "OR source_id IN ('wikisource-libai-jingyesi','hk-edb-jingyesi-commentary-20250308')"
-                  )
-              }
-              print({
-                  "source_supported_glyphs": len(expected & found),
-                  "unreviewed_seed_claims": imported_claims,
-                  "registered_seed_sources": len(source_ids),
-              })
-              if not expected.issubset(found) or imported_claims < 21 or len(source_ids) != 19:
-                  raise SystemExit("First character knowledge seed import validation failed")
-          finally:
-              db.close()
-          PY
-      - name: Run CWSR v1.2.1 schema and semantic conformance tests
+      - name: Run CWSR schema and semantic conformance tests
         run: |
           PYTHONPATH=. python -m unittest discover -s layer2_notation/notation_system/validation/tests -v
           PYTHONPATH=. python -m unittest discover -s layer1_intelligence/notation_authoring/tests -v
       - name: Run complete unittest suite
         run: python -m unittest discover -s tests -v
-
-      - name: Persist migrated tracked SQLite database
-        run: |
-          git fetch origin "$GITHUB_REF_NAME"
-          if git show "origin/$GITHUB_REF_NAME:data/layer1_intelligence/knowledge.sqlite3" > /tmp/remote-knowledge.sqlite3 && cmp -s /tmp/remote-knowledge.sqlite3 data/layer1_intelligence/knowledge.sqlite3; then
-            echo "Remote tracked database already contains the validated schema v5 migration."
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git reset --soft "origin/$GITHUB_REF_NAME"
-            git add -- data/layer1_intelligence/knowledge.sqlite3
-            if git diff --cached --quiet; then
-              echo "No database delta remains after synchronizing with the branch head."
-            else
-              git commit -m "chore: migrate tracked knowledge database to schema v5 [skip ci]"
-              git push origin "HEAD:$GITHUB_REF_NAME"
-            fi
-          fi

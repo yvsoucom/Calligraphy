@@ -242,3 +242,28 @@ Trusted packages may optionally include a `decompositions` array. Each record mu
 GF 0014 supplies qualitative structural and positional relations; it does not supply universal numeric proportions or coordinates. Do not convert labels such as left/right/top/bottom into invented width ratios, bounding boxes or trajectories. Numeric geometry and per-exemplar measurements belong to a separate, image-grounded Layer-3 process. Character structure, component identity, stroke order, radical indexing, historical rationale and brush performance remain distinct knowledge dimensions.
 
 The former all-four-standard OCR regeneration workflow has been removed. Existing TXT/HTML conversions are retained as provenance artifacts. Run OCR only when a specific source page lacks usable embedded text or when a targeted visual recheck is needed; do not regenerate all four standards as a routine step.
+
+
+## Trusted decomposition package schema v2
+
+The importer accepts legacy package schema `1.0.0` and recursive schema `2.0.0`.
+New resource packages should use v2. Each decomposition is identified by the
+three-part identity `(source_id, document_id, record_id)`; the local document ID
+is resolved from the package's `document_key`. Multiple records for one glyph
+are valid, including records from the same source/document. See
+`import_packages/SCHEMA_V2.md` for the normative field and tree definitions.
+
+The schema-v6 migration adds a decomposition-record identity map and a nullable
+`document_id` on decomposition evidence. Identical record identity plus identical
+payload is skipped; the same identity with changed payload is a conflict. A new
+source or a new document version is a separate assertion and is retained as a
+separate candidate. Recursive IDS operators and unresolved nodes are retained;
+no decomposition is inferred from component inventory. All imported decompositions
+remain candidates and are never promoted automatically to Layer 2.
+
+Use `python -m layer1_intelligence.knowledge.trusted_data_import PACKAGE.json
+--database PATH --preview` for read-only preview against an existing schema-v6
+database. Preview does not initialize or migrate the database. Routine CI tests
+never migrate, import into, or publish the tracked SQLite database. Production
+database application is a separately dispatched workflow and is not run by
+ordinary pushes or pull requests.

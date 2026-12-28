@@ -32,6 +32,8 @@ from .knowledge_store import (
 )
 
 PACKAGE_SCHEMA_VERSION = "1.0.0"
+PACKAGE_SCHEMA_VERSION_V2 = "2.0.0"
+IDS_OPERATORS = frozenset("⿰⿱⿴⿵⿶⿷⿸⿹⿺⿻⿳⿲")
 
 
 def _required(value: Any, label: str) -> str:
@@ -61,8 +63,12 @@ def validate_package(package: dict[str, Any]) -> dict[str, Any]:
     """Validate the whole package before any records are written."""
     if not isinstance(package, dict):
         raise ValueError("package root must be a JSON object")
-    if package.get("schema_version") != PACKAGE_SCHEMA_VERSION:
-        raise ValueError(f"schema_version must be {PACKAGE_SCHEMA_VERSION}")
+    schema_version = package.get("schema_version")
+    if schema_version not in {PACKAGE_SCHEMA_VERSION, PACKAGE_SCHEMA_VERSION_V2}:
+        raise ValueError(
+            f"schema_version must be {PACKAGE_SCHEMA_VERSION} or {PACKAGE_SCHEMA_VERSION_V2}"
+        )
+    is_v2 = schema_version == PACKAGE_SCHEMA_VERSION_V2
     imported_by = _required(package.get("imported_by"), "imported_by")
     sources = package.get("sources")
     documents = package.get("documents")
@@ -169,38 +175,92 @@ def validate_package(package: dict[str, Any]) -> dict[str, Any]:
             raise ValueError(f"{cid} refers to an unknown document_key")
         _required(item.get("registry_version"), f"{cid}.registry_version")
 
-    decomposition_keys: set[str] = set()
+    decomposition_keys: set[tuple[str, str, str]] = set()
     for item in decompositions:
         if not isinstance(item, dict):
             raise ValueError("each decomposition must be an object")
         key = _required(item.get("record_id"), "decomposition.record_id")
-        if key in decomposition_keys:
-            raise ValueError(f"duplicate decomposition record_id: {key}")
-        decomposition_keys.add(key)
         glyph = _required(item.get("glyph"), f"{key}.glyph")
         if len(glyph) != 1:
             raise ValueError(f"{key}.glyph must be exactly one Unicode code point")
         if glyph not in character_keys:
             raise ValueError(f"{key} must reference a character declared in this package")
+        source_id, document_key = item.get("source_id"), item.get("document_key")
+        if source_id not in source_ids_set:
+            raise ValueError(f"{key} refers to an undeclared source_id")
+        if document_key not in document_keys:
+            raise ValueError(f"{key} refers to an unknown document_key")
+        identity = (source_id, document_key, key)
+        if identity in decomposition_keys:
+            raise ValueError(f"duplicate decomposition source/document/record identity: {identity}")
+        decomposition_keys.add(identity)
         _required(item.get("script_profile"), f"{key}.script_profile")
         _required(item.get("method"), f"{key}.method")
-        parts = item.get("parts")
-        if not isinstance(parts, list) or not parts:
-            raise ValueError(f"{key}.parts must be a non-empty array")
-        for part in parts:
-            if not isinstance(part, dict):
-                raise ValueError(f"{key}.parts entries must be objects")
-            part_glyph = _required(part.get("glyph"), f"{key}.part.glyph")
-            if len(part_glyph) != 1:
-                raise ValueError(f"{key}.part.glyph must be exactly one Unicode code point")
-            if part.get("position") is not None:
-                _required(part.get("position"), f"{key}.part.position")
-        if item.get("source_id") not in source_ids_set:
-            raise ValueError(f"{key} refers to an undeclared source_id")
-        if item.get("document_key") not in document_keys:
-            raise ValueError(f"{key} refers to an unknown document_key")
-        _required(item.get("evidence_text"), f"{key}.evidence_text")
-        _required(item.get("locator"), f"{key}.locator")
+        if is_v2:
+            _required(item.get("raw_expression"), f"{key}.raw_expression")
+            tree = item.get("tree")
+            if not isinstance(tree, list) or not tree:
+                raise ValueError(f"{key}.tree must be a non-empty array")
+
+            def validate_nodes(nodes: list[Any], path: str) -> None:
+                if not nodes:
+                    raise ValueError(f"{path} must not be empty")
+                for index, node in enumerate(nodes, 1):
+                    if not isinstance(node, dict):
+                        raise ValueError(f"{path}[{index}] must be an object")
+                    node_type = node.get("node_type")
+                    if node_type not in {"component", "operator", "unknown"}:
+                        raise ValueError(f"{path}[{index}] has invalid node_type")
+                    if node_type == "component":
+                        part_glyph = _required(node.get("glyph"), f"{path}[{index}].glyph")
+                        if len(part_glyph) != 1:
+                            raise ValueError(f"{path}[{index}].glyph must be one Unicode code point")
+                    elif node_type == "operator":
+                        operator = _required(node.get("operator_glyph"), f"{path}[{index}].operator_glyph")
+                        if operator not in IDS_OPERATORS:
+                            raise ValueError(f"{path}[{index}] has invalid IDS operator {operator!r}")
+                        children = node.get("children")
+                        if not isinstance(children, list) or len(children) < 2:
+                            raise ValueError(f"{path}[{index}] IDS operator requires at least two children")
+                    children = node.get("children", [])
+                    if not isinstance(children, list):
+                        raise ValueError(f"{path}[{index}].children must be an array")
+                    if children:
+                        validate_nodes(children, f"{path}[{index}].children")
+                    if node.get("position") is not None:
+                        _required(node.get("position"), f"{path}[{index}].position")
+                    if node.get("raw_token") is not None:
+                        _required(node.get("raw_token"), f"{path}[{index}].raw_token")
+
+            validate_nodes(tree, f"{key}.tree")
+            evidence = item.get("evidence")
+            if not isinstance(evidence, list) or not evidence:
+                raise ValueError(f"{key}.evidence must be a non-empty array")
+            for index, evidence_item in enumerate(evidence, 1):
+                if not isinstance(evidence_item, dict):
+                    raise ValueError(f"{key}.evidence[{index}] must be an object")
+                if evidence_item.get("document_key", document_key) not in document_keys:
+                    raise ValueError(f"{key}.evidence[{index}] refers to an unknown document_key")
+                if evidence_item.get("source_id", source_id) not in source_ids_set:
+                    raise ValueError(f"{key}.evidence[{index}] refers to an undeclared source_id")
+                if evidence_item.get("relation") not in {"supports", "contradicts", "context"}:
+                    raise ValueError(f"{key}.evidence[{index}] has an invalid relation")
+                _required(evidence_item.get("evidence_text"), f"{key}.evidence[{index}].evidence_text")
+                _required(evidence_item.get("locator"), f"{key}.evidence[{index}].locator")
+        else:
+            parts = item.get("parts")
+            if not isinstance(parts, list) or not parts:
+                raise ValueError(f"{key}.parts must be a non-empty array")
+            for part in parts:
+                if not isinstance(part, dict):
+                    raise ValueError(f"{key}.parts entries must be objects")
+                part_glyph = _required(part.get("glyph"), f"{key}.part.glyph")
+                if len(part_glyph) != 1:
+                    raise ValueError(f"{key}.part.glyph must be exactly one Unicode code point")
+                if part.get("position") is not None:
+                    _required(part.get("position"), f"{key}.part.position")
+            _required(item.get("evidence_text"), f"{key}.evidence_text")
+            _required(item.get("locator"), f"{key}.locator")
 
     claim_keys: set[str] = set()
     for claim in claims:
@@ -229,7 +289,61 @@ def validate_package(package: dict[str, Any]) -> dict[str, Any]:
             "documents": documents, "claims": claims,
             "characters": characters, "character_forms": character_forms,
             "component_registry_entries": component_entries,
-            "decompositions": decompositions}
+            "decompositions": decompositions, "schema_version": schema_version}
+
+
+
+def _prepare_decomposition_nodes(
+    db: sqlite3.Connection, nodes: list[dict[str, Any]], *,
+    source_id: str, script_profile: str,
+) -> list[dict[str, Any]]:
+    prepared: list[dict[str, Any]] = []
+    for node in nodes:
+        node_type = node.get("node_type", "component")
+        result = {key: value for key, value in node.items()
+                  if key not in {"children", "glyph", "operator_glyph", "node_type"}}
+        result["node_type"] = node_type
+        if node_type == "component":
+            glyph = _required(node.get("glyph"), "component glyph")
+            if len(glyph) != 1:
+                raise ValueError("component glyph must be one Unicode code point")
+            component_id = f"GF.COMP.U+{ord(glyph):04X}"
+            existing = db.execute(
+                "SELECT glyph FROM components WHERE component_id=?", (component_id,)
+            ).fetchone()
+            if existing and existing["glyph"] != glyph:
+                raise ValueError(f"component identity collision for {component_id}")
+            upsert_component(
+                db, component_id=component_id, glyph=glyph,
+                description="Compatibility mirror for an unreviewed source decomposition component",
+                metadata={"source_id": source_id, "candidate_only": True},
+            )
+            entity_digest = hashlib.sha256((source_id + chr(0) + glyph).encode("utf-8")).hexdigest()[:20]
+            form_digest = hashlib.sha256(
+                (source_id + chr(0) + script_profile + chr(0) + glyph).encode("utf-8")
+            ).hexdigest()[:20]
+            entity_id, form_id = "source-component:" + entity_digest, "source-component-form:" + form_digest
+            upsert_component_entity(
+                db, component_entity_id=entity_id, canonical_label=glyph,
+                source_id=source_id, identity_status="candidate",
+                metadata={"origin": "trusted_decomposition_candidate", "script_profile": script_profile},
+            )
+            upsert_component_form(
+                db, component_form_id=form_id, component_entity_id=entity_id,
+                glyph=glyph, script_profile=script_profile,
+                form_kind="decomposition_candidate_form", form_status="candidate",
+                metadata={"source_id": source_id},
+            )
+            result.update({"glyph": glyph, "component_entity_id": entity_id, "component_form_id": form_id})
+        elif node_type == "operator":
+            result["operator_glyph"] = _required(node.get("operator_glyph"), "operator_glyph")
+        children = node.get("children", [])
+        if children:
+            result["children"] = _prepare_decomposition_nodes(
+                db, children, source_id=source_id, script_profile=script_profile
+            )
+        prepared.append(result)
+    return prepared
 
 
 def import_trusted_package(
@@ -417,42 +531,72 @@ def import_trusted_package(
             counts["component_entities"] += 1
             counts["component_forms"] += 1
 
+        counts["skipped_decompositions"] = 0
         for item in normalized["decompositions"]:
             source_id = item["source_id"]
-            enriched_parts = []
-            for part in item["parts"]:
-                part_glyph = part["glyph"]
-                # Keep the old components table as a compatibility mirror.
-                component_id = f"GF.COMP.U+{ord(part_glyph):04X}"
-                existing_part = db.execute("SELECT glyph FROM components WHERE component_id=?", (component_id,)).fetchone()
-                if existing_part and existing_part["glyph"] != part_glyph:
-                    raise ValueError(f"component identity collision for {component_id}")
-                upsert_component(db, component_id=component_id, glyph=part_glyph,
-                    description="Legacy compatibility mirror for a source-backed candidate component",
-                    metadata={"source_id": source_id, "candidate_only": True})
-                entity_digest = hashlib.sha256((source_id + chr(0) + part_glyph).encode("utf-8")).hexdigest()[:20]
-                form_digest = hashlib.sha256((source_id + chr(0) + item["script_profile"] + chr(0) + part_glyph).encode("utf-8")).hexdigest()[:20]
-                entity_id = "source-component:" + entity_digest
-                form_id = "source-component-form:" + form_digest
-                upsert_component_entity(db, component_entity_id=entity_id, canonical_label=part_glyph,
-                    source_id=source_id, identity_status="candidate",
-                    metadata={"origin": "trusted_decomposition_candidate", "script_profile": item["script_profile"]})
-                upsert_component_form(db, component_form_id=form_id, component_entity_id=entity_id,
-                    glyph=part_glyph, script_profile=item["script_profile"],
-                    form_kind="decomposition_candidate_form", form_status="candidate",
-                    metadata={"source_id": source_id})
-                enriched_parts.append({**part, "component_entity_id": entity_id, "component_form_id": form_id})
-            decomposition_id = add_decomposition_candidate(db, glyph=item["glyph"],
-                script_profile=item["script_profile"], parts=enriched_parts, source_ids=[source_id],
-                method=item["method"], notes=item.get("notes"), created_by=normalized["imported_by"])
-            add_decomposition_evidence(db, decomposition_id=decomposition_id, source_id=source_id,
-                evidence_text=item["evidence_text"], locator=item["locator"],
-                relation=item.get("relation", "supports"))
+            document_id = document_rows[item["document_key"]]
+            external_record_id = item["record_id"]
+            payload_sha = _sha256(item)
+            existing_identity = db.execute(
+                """SELECT payload_sha256 FROM trusted_import_decomposition_records
+                   WHERE source_id=? AND document_id=? AND external_record_id=?""",
+                (source_id, document_id, external_record_id),
+            ).fetchone()
+            if existing_identity:
+                if existing_identity["payload_sha256"] != payload_sha:
+                    raise ValueError(
+                        "decomposition identity already exists with changed payload: "
+                        f"{source_id}/{document_id}/{external_record_id}"
+                    )
+                counts["skipped_decompositions"] += 1
+                continue
+            if normalized["schema_version"] == PACKAGE_SCHEMA_VERSION_V2:
+                raw_nodes = item["tree"]
+                notes = item.get("notes")
+                evidence_items = item["evidence"]
+            else:
+                raw_nodes = [{**part, "node_type": part.get("node_type", "component")}
+                             for part in item["parts"]]
+                notes = item.get("notes")
+                evidence_items = [{
+                    "source_id": source_id, "document_key": item["document_key"],
+                    "relation": item.get("relation", "supports"),
+                    "evidence_text": item["evidence_text"], "locator": item["locator"],
+                }]
+            enriched_nodes = _prepare_decomposition_nodes(
+                db, raw_nodes, source_id=source_id, script_profile=item["script_profile"]
+            )
+            decomposition_id = add_decomposition_candidate(
+                db, glyph=item["glyph"], script_profile=item["script_profile"],
+                parts=enriched_nodes, source_ids=[source_id], method=item["method"],
+                notes=notes, created_by=normalized["imported_by"],
+            )
+            for evidence in evidence_items:
+                evidence_source = evidence.get("source_id", source_id)
+                evidence_document_id = document_rows[evidence.get("document_key", item["document_key"])]
+                add_decomposition_evidence(
+                    db, decomposition_id=decomposition_id, source_id=evidence_source,
+                    evidence_text=evidence["evidence_text"], locator=evidence["locator"],
+                    relation=evidence.get("relation", "supports"),
+                    document_id=evidence_document_id,
+                )
+                counts["decomposition_evidence"] += 1
+            db.execute(
+                """INSERT INTO trusted_import_decomposition_records
+                   (batch_id,source_id,document_id,external_record_id,decomposition_id,
+                    payload_sha256,created_at) VALUES(?,?,?,?,?,?,?)""",
+                (batch_id, source_id, document_id, external_record_id,
+                 decomposition_id, payload_sha, imported_at),
+            )
+            def node_counts(nodes):
+                return (sum(1 for node in nodes if node["node_type"] == "component"),
+                        len(nodes) + sum(node_counts(node.get("children", []))[1] for node in nodes))
+            component_count, node_count = node_counts(enriched_nodes)
             counts["decompositions"] += 1
-            counts["decomposition_parts"] += len(enriched_parts)
-            counts["component_entities"] += len({p["component_entity_id"] for p in enriched_parts})
-            counts["component_forms"] += len(enriched_parts)
-            counts["decomposition_evidence"] += 1
+            counts["decomposition_parts"] += node_count
+            counts["component_entities"] += component_count
+            counts["component_forms"] += component_count
+
         for claim in normalized["claims"]:
             claim_id = add_claim(
                 db, subject_type=claim["subject_type"], subject_id=claim["subject_id"],
@@ -490,12 +634,81 @@ def import_trusted_json_file(path: str | Path, *, database_path: str | Path | No
     return import_trusted_package(package, database_path=database_path)
 
 
+
+def preview_trusted_package(
+    package: dict[str, Any], *, database_path: str | Path | None = None,
+) -> dict[str, Any]:
+    """Validate and compare a package against an existing schema-v6 database without writes."""
+    normalized = validate_package(package)
+    target = Path(database_path) if database_path is not None else DEFAULT_DATABASE_PATH
+    uri = "file:" + target.resolve().as_posix() + "?mode=ro"
+    db = sqlite3.connect(uri, uri=True)
+    db.row_factory = sqlite3.Row
+    try:
+        db.execute("PRAGMA query_only=ON")
+        version_row = db.execute("SELECT MAX(version) AS version FROM schema_migrations").fetchone()
+        schema_version = version_row["version"] if version_row else None
+        if schema_version is None or schema_version < 6:
+            return {"status": "schema_upgrade_required", "database_schema_version": schema_version,
+                    "required_schema_version": 6, "would_import_decompositions": len(normalized["decompositions"]),
+                    "conflicts": []}
+        conflicts, existing, new_records = [], 0, 0
+        doc_ids: dict[str, int] = {}
+        for document in normalized["documents"]:
+            row = db.execute(
+                """SELECT document_id,content_sha256,title,excerpt,locator,metadata_json
+                   FROM source_documents WHERE source_id=? AND url=? AND retrieved_at=?""",
+                (document["source_id"], document["url"], document["retrieved_at"]),
+            ).fetchone()
+            if row:
+                expected = (document.get("content_sha256"), document.get("title"),
+                            document.get("excerpt"), document.get("locator"),
+                            _canonical(document.get("metadata", {})))
+                actual = tuple(row[k] for k in
+                    ("content_sha256", "title", "excerpt", "locator", "metadata_json"))
+                if actual != expected:
+                    conflicts.append({"type": "document_provenance", "document_key": document["document_key"]})
+                doc_ids[document["document_key"]] = int(row["document_id"])
+        for item in normalized["decompositions"]:
+            document_id = doc_ids.get(item["document_key"])
+            if document_id is None:
+                new_records += 1
+                continue
+            row = db.execute(
+                """SELECT payload_sha256 FROM trusted_import_decomposition_records
+                   WHERE source_id=? AND document_id=? AND external_record_id=?""",
+                (item["source_id"], document_id, item["record_id"]),
+            ).fetchone()
+            if row:
+                if row["payload_sha256"] != _sha256(item):
+                    conflicts.append({"type": "changed_record_payload", "source_id": item["source_id"],
+                                      "document_id": document_id, "record_id": item["record_id"]})
+                else:
+                    existing += 1
+            else:
+                new_records += 1
+        return {"status": "conflicts" if conflicts else "preview_ready",
+                "database_schema_version": schema_version,
+                "decompositions_already_present": existing,
+                "decompositions_to_add": new_records,
+                "conflicts": conflicts,
+                "claim_status": "unreviewed", "layer2_promotion": False}
+    finally:
+        db.close()
+
+
 def _main() -> None:
     parser = argparse.ArgumentParser(description="Import source-assessed Layer-1 knowledge as unreviewed claims.")
     parser.add_argument("input", type=Path, help="Trusted knowledge package JSON")
     parser.add_argument("--database", type=Path, default=DEFAULT_DATABASE_PATH)
+    parser.add_argument("--preview", action="store_true",
+                        help="Validate and compare without writing or migrating the database")
     args = parser.parse_args()
-    result = import_trusted_json_file(args.input, database_path=args.database)
+    if args.preview:
+        with args.input.open("r", encoding="utf-8") as stream:
+            result = preview_trusted_package(json.load(stream), database_path=args.database)
+    else:
+        result = import_trusted_json_file(args.input, database_path=args.database)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
