@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yvsoucom/Calligraphy/blob/research/three-layer-agi/layer1_intelligence/knowledge/schemas/character-knowledge-v1.0.0.schema.json",
+  "title": "Layer-1 Character Knowledge Document",
+  "description": "Extensible character-level knowledge. Stable identities, claims, evidence, decomposition relations and review decisions remain relational in SQLite.",
+  "type": "object",
+  "required": ["identity", "semantics", "readings", "structure", "script_forms", "epistemic_status", "evidence_refs"],
+  "properties": {
+    "identity": {
+      "type": "object",
+      "required": ["glyph"],
+      "properties": {
+        "glyph": {"type": "string", "minLength": 1},
+        "unicode": {"type": "string"},
+        "language": {"type": "string"},
+        "character_family": {"type": "string"},
+        "identity_notes": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "semantics": {
+      "type": "object",
+      "required": ["senses"],
+      "properties": {
+        "senses": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["sense_id", "language", "gloss"],
+            "properties": {
+              "sense_id": {"type": "string", "minLength": 1},
+              "language": {"type": "string"},
+              "gloss": {"type": "string"},
+              "definition": {"type": "string"},
+              "usage_domain": {"type": "string"},
+              "examples": {"type": "array", "items": {"type": "string"}},
+              "claim_ids": {"type": "array", "items": {"type": "integer"}}
+            },
+            "additionalProperties": true
+          }
+        },
+        "semantic_notes": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "readings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "language": {"type": "string"},
+          "reading": {"type": "string"},
+          "reading_type": {"type": "string"},
+          "sense_ids": {"type": "array", "items": {"type": "string"}},
+          "claim_ids": {"type": "array", "items": {"type": "integer"}}
+        },
+        "additionalProperties": true
+      }
+    },
+    "structure": {
+      "type": "object",
+      "properties": {
+        "character_form": {"type": "string"},
+        "decomposition_ids": {"type": "array", "items": {"type": "integer"}},
+        "decompositions": {"type": "array", "items": {"type": "object"}},
+        "structural_notes": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "script_forms": {
+      "type": "object",
+      "description": "Script-keyed form and style observations; each assertion should retain its status and relational evidence references.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "status": {"enum": ["unknown", "candidate", "source_supported", "reviewed", "validated"]},
+          "forms": {"type": "array", "items": {"type": "object"}},
+          "claim_ids": {"type": "array", "items": {"type": "integer"}},
+          "notes": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "epistemic_status": {
+      "type": "object",
+      "required": ["overall"],
+      "properties": {
+        "overall": {"enum": ["unknown", "candidate", "source_supported", "reviewed", "validated"]},
+        "limitations": {"type": "array", "items": {"type": "string"}},
+        "conflicts": {"type": "array", "items": {"type": "string"}},
+        "review_notes": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "evidence_refs": {
+      "type": "array",
+      "description": "References to relational claim/evidence/source/document records; do not duplicate provenance payloads here.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim_id": {"type": "integer"},
+          "source_id": {"type": "string"},
+          "document_id": {"type": "integer"},
+          "locator": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": true
+}
