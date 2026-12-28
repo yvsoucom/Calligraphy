@@ -8421,3 +8421,32 @@ The tracked SQLite database was checkpointed, passed `PRAGMA integrity_check` an
 - The 514 individual GF 0014 component-table rows have not been imported; the 394 pre-existing project registry entries are not a substitute for those 514 source rows. Row-level import requires transcription and count/glyph/sequence/locator validation.
 - No Layer-2 taxonomy or score instance was modified. No numeric relative geometry, proportions, bounding boxes, visual weights or trajectories were invented. The source currently supports categorical structure and position terms only.
 
+## 2026-12-29 — Import all 514 GF 0014 component rows as candidates; remove four-standard OCR regeneration
+
+The user explicitly approved importing the complete GF 0014 component inventory as candidate knowledge and asked that this discussion be saved. The user confirmed that candidate errors can be corrected in a later database revision when discovered during use. The user also requested removal of the all-four-standard OCR regeneration; master remains untouched.
+
+### Component inventory package
+
+Added 'layer1_intelligence/knowledge/import_packages/gf0014_component_inventory_514_candidates_v1.json'.
+
+- 514 component-table records, sequence numbers 1–514.
+- 441 group numbers.
+- 484 Unicode component forms and 30 IDS-form descriptions (retained as descriptions, not misrepresented as single Unicode glyphs).
+- Every record has a stable ID 'GF0014.COMP.NNNN', source/document references, exact table sequence-row locator and group number, component name, main/variant role, main-form reference, and the source's character-forming flag.
+- Every row has registry_status='candidate' and review_required=true. No row was approved, and no character decomposition or Layer-2 entry was generated from inventory membership.
+- The package uses a structured third-party transcription cross-reference (jon-gyt/zilin, file data/sources/gf0014-2009/composants.tsv, commit ddf503f1602b0f9a1ec9a9572cd385ddb12757b, blob 0619e8f99903a67c26e2c6e5e6239451adf2fbd1). That transcription reports 514 rows/441 groups and reconciliation of two transcriptions against a facsimile. Its underlying source repositories do not state a license; the package preserves provenance and does not infer reuse permission. The project has not independently rechecked every imported row against the official PDF, so all entries remain candidates.
+- The official GF 0014 PDF SHA-256 is recorded as bb554d91ac39dc10470e3186555ca1140c150b678190f63624ecf6f2298dffc6. Each row is addressable by its §9 table sequence number and group number. Errors are to be corrected through explicit review and a new database/package revision, not silent promotion.
+
+Package commit: 1bda8baf59510e73b28732a92d14a73978d229c6.
+
+### OCR workflow change
+
+Deleted .github/workflows/gf-standard-convert.yml (commit d6e14a8fd9b4fc4bcc7fd9619611224321d44f00). Existing TXT/HTML conversions remain in the repository. OCR is no longer regenerated for all four standards as a routine action; use targeted OCR only when a particular page has no usable embedded text or a specific row requires image-based rechecking. The converter script itself is retained for controlled/manual use.
+
+At the time of this change, the previously started all-four conversion run 52348776781 was still reported as in progress. The available GitHub connection exposed run/job reads but no cancel action, so this deletion prevents future workflow triggers but does not guarantee cancellation of that already-running job. Its final status and any output commit must be checked separately.
+
+### Validation and follow-up
+
+The package was constructed from exactly 514 TSV rows and checked for sequence coverage 1–514 and exactly 441 distinct groups before commit. It is configured to run through the existing trusted Layer-1 import workflow, which validates package structure, imports transactionally, checkpoints the tracked SQLite database, checks SQLite integrity and foreign keys, and commits the database. At the time this log entry was written, the import workflow run 52350713058 and test-suite run 52350712608 had been queued; their conclusions must be checked before claiming database import or CI success.
+
+No numeric geometry, spatial coordinates, proportions, or per-character decomposition were inferred from the 514-row inventory. The component grouping and main/variant relationships are preserved as source inventory relationships only. No Layer-2 taxonomy or score instance was changed.
