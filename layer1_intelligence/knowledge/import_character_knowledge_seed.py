@@ -230,6 +230,25 @@ def import_seed(database_path: str | Path | None = None, seed_path: str | Path =
                 claim_ids.append(cid)
                 inserted_claims += 1
 
+            readings = [{
+                "language": "cmn-Hans",
+                "reading": item["pinyin"],
+                "reading_type": "modern Mandarin Hanyu Pinyin",
+                "claim_ids": [lexical_id],
+            }]
+            if glyph == "思":
+                title_reading_claim = next(
+                    cid for cid in claim_ids
+                    if db.execute("SELECT predicate FROM claims WHERE claim_id=?", (cid,)).fetchone()["predicate"]
+                    == "title_occurrence_cantonese_reading"
+                )
+                readings.append({
+                    "language": "yue-Hant",
+                    "reading": "si3",
+                    "reading_type": "Cantonese literary reading notation cited by the Education Bureau commentary",
+                    "claim_ids": [title_reading_claim],
+                })
+
             knowledge = {
                 "identity": {
                     "glyph": glyph,
@@ -248,12 +267,7 @@ def import_seed(database_path: str | Path | None = None, seed_path: str | Path =
                     }],
                     "semantic_notes": "A concise lexical starting point, not an exhaustive semantic inventory. Phrase-level interpretation may select or shift the relevant sense.",
                 },
-                "readings": [{
-                    "language": "cmn-Hans",
-                    "reading": item["pinyin"],
-                    "reading_type": "modern Mandarin Hanyu Pinyin",
-                    "claim_ids": [lexical_id],
-                }],
+                "readings": readings,
                 "structure": {
                     "character_form": "not_assessed",
                     "decomposition_ids": [],
