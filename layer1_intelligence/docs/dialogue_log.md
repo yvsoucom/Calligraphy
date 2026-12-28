@@ -8192,3 +8192,11 @@ The prior full unit-test run `52268567834` completed successfully, including CWS
 - GF 0014: verify the PDF and extract all 514 components / 441 groups / 311 commonly used character-forming components, with exact table/page locators and cross-checks against aggregate counts.
 - Keep indexing radicals, radical assignments, independent-character membership and character components as distinct concepts in SQLite.
 - Do not promote extracted records or use them to automatically determine a specific calligraphic glyph's decomposition without the relevant scope and allograph evidence.
+
+### Follow-up: import retry and immutable provenance correction
+
+- The first attempt to re-import the revised GF 0011/GF 0012 package failed in the importer because the existing document keys `gf0011-2009-repository-pdf` and `gf0012-2009-repository-pdf` already exist with immutable provenance metadata. This is a correct collision safeguard; the failure was not evidence against the standards or their authority.
+- Corrected the package by keeping the original document provenance fields byte-for-byte/semantically unchanged and limiting the authority clarification to the source assessments. New batch ID: `gf0011-gf0012-authoritative-source-scope-2026-12-28-v3`.
+- Correction commit: `04d93a9fa148f75f517274a983963c44967477bb`.
+- A new import workflow run `52269945797` and test-suite run `52269945771` were queued for the corrected commit. Their final results were not yet available when this note was appended. The failed earlier import run is `52269837164`; see its job log for the document-provenance collision.
+- No claim is made that the revised source assessments have reached SQLite until the queued import run succeeds and the resulting database commit is verified.
