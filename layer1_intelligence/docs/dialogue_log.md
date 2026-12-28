@@ -8647,3 +8647,34 @@ Commits:
 - Integration test: `c38700e896202d7f42440499f2010f950540d600`
 
 Validation: Full CI run #2537 (`52362383198`), attempt 2, completed successfully. CWSR v1.2.1 schema and semantic conformance passed; the complete unittest suite passed (264 tests, 2 skipped). The new `test_sqlite_candidate_decomposition_is_attached_before_file_candidates` passed. Attempt 1 was cancelled during cleanup after the test suite had reported success; attempt 2 completed cleanly. No master-branch changes were made.
+
+
+### Li Bai SQLite candidate-component diagnostic (2026-12-29)
+
+The user requested a narrowly scoped, read-only diagnostic for the 12 glyphs whose candidate components were previously attributed to file-based sources: 床、前、光、疑、是、地、霜、举、望、低、思、故.
+
+Implemented and ran a dedicated GitHub Actions diagnostic on `research/three-layer-agi`:
+
+- Script: `scripts/diagnose_libai_sqlite_components.py`
+- Workflow: `.github/workflows/libai-sqlite-component-diagnostic.yml`
+- Script commit: `d70ff38305be7a2dabe441d1692f3bc83a86c73a`
+- Workflow commit / diagnostic HEAD: `b583f6f446bc7895a59f092084db1f78a59a06f0`
+- Workflow run # (ID): `52367698106`, completed successfully.
+- Artifact: `libai-sqlite-component-diagnostic`, artifact ID `18080186893`, retained through 2027-01-11.
+- Run URL: https://github.com/yvsoucom/Calligraphy/actions/runs/52367698106
+
+The diagnostic inventories every `character_decompositions` row for those glyphs across **all statuses and script profiles**, rather than applying the composer's narrower exact-profile query first. For each record it reports decomposition ID, status, script profile, method, parts, source IDs, review metadata, evidence-independent attachment eligibility, and explicit skip reasons. It then projects the number of score occurrences/components that would be attached under the current composer filters.
+
+Result:
+
+- SQLite integrity check: `ok`.
+- Database SHA-256 before and after: `72fb8e3ae381af02c6351d0d00cafd25f21a4f509d1ba53232fa191de2589099` (identical).
+- Matching SQLite decomposition records across all 12 glyphs, all statuses and all profiles: **0**.
+- Eligible records: **0**; skipped records: **0** (there were no matching records to filter).
+- Projected SQLite-derived components for the canonical score: **0**.
+- SQLite-derived components already in the canonical score: **0**.
+- All 12 glyphs occur once in the canonical score; none is in the GF 0013—2009 independent-character positive list.
+
+This resolves the earlier ambiguity: the lack of SQLite components is **not** caused by rejected status, a script-profile mismatch, or GF 0013 suppression. The tracked SQLite database simply has no `character_decompositions` rows for these 12 glyphs. The previously attached provisional parts therefore remain file-based candidates; the database-first code path has no matching database records to attach for this Li Bai instance.
+
+The diagnostic is read-only and does not modify the database, score, source records, or review statuses. Its JSON report is available from the linked Actions run artifact. No candidate promotion or score regeneration was performed as part of this diagnostic.
