@@ -153,3 +153,14 @@ The first package `import_packages/gf0013_independent_and_component_registries_v
 - The GF 0014—2009 aggregate scope claim: 3,500 modern common characters, 514 components in 441 groups, and 311 common character-forming components. **The 514 individual standard component rows are not yet imported** because a complete, reliable row-level transcription has not been established. The existing script registries are a separate project candidate inventory, not a substitute for the GF 0014 table.
 
 The Layer-1 database stores script-specific registry identities separately from the older global `components` table. Imported component candidates do not automatically become verified character decompositions or modify Layer-2 registries. Traditional-character and regional variants require their own exact-glyph evidence; do not copy the simplified GF 0013 classification to them.
+
+
+## GF 0011/GF 0012 row extraction
+
+The reproducible OCR candidate generator and human-verification gates are documented in
+`sources/documents/GF0011_GF0012_EXTRACTION.md`. Run
+`python -m layer1_intelligence.knowledge.extract_gf_standard_ocr --standard gf0011`
+or `--standard gf0012` from the repository root. OCR output is an unreviewed
+intermediate only: it does not write to SQLite, create trusted claims, or replace
+page-by-page human transcription and independent review. The two standards'
+radical catalogue and character-to-radical assignment records must remain distinct.
