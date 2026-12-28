@@ -24,11 +24,11 @@ Score instances reference concept IDs, not paths or copied symbol records. File 
 
 | Domain | Concept files | Concepts | Status |
 |---|---:|---:|---|
-| WORK | 7 family partitions | 119 | PROPOSED |
+| WORK | 9 concept files | 173 | PROPOSED |
 | RHYTHM | 1 | 37 | PROPOSED |
 | PERFORMANCE | 1 | 31 | PROPOSED |
 
-WORK partitions are grouped by core concepts, stroke forms/visible ink, components, character structure, line composition, page composition and whole-work composition. RHYTHM and PERFORMANCE remain compact single files until independent maintenance needs justify splitting them.
+WORK concept files cover core concepts, stroke forms/visible ink, components, character structure, line composition, page composition, whole-work composition, script-specific Kaishu stroke types, and spatial geometry/grids. The WORK manifest is authoritative for the complete file list and counts. RHYTHM and PERFORMANCE remain compact single files until independent maintenance needs justify splitting them.
 
 ## Five script profiles
 
