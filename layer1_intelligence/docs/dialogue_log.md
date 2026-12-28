@@ -8646,4 +8646,4 @@ Commits:
 - Composer implementation: `ef54e30ea500a5094f5685ecf0e57b5b81fda390`
 - Integration test: `c38700e896202d7f42440499f2010f950540d600`
 
-Validation was triggered by the test commit. Full CI run #2537 (`52362383198`) was in progress when this log entry was prepared; its result must be checked before claiming the change passed. No master-branch changes were made.
+Validation: Full CI run #2537 (`52362383198`), attempt 2, completed successfully. CWSR v1.2.1 schema and semantic conformance passed; the complete unittest suite passed (264 tests, 2 skipped). The new `test_sqlite_candidate_decomposition_is_attached_before_file_candidates` passed. Attempt 1 was cancelled during cleanup after the test suite had reported success; attempt 2 completed cleanly. No master-branch changes were made.
