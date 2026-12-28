@@ -255,6 +255,8 @@ def main():
         fk = [dict(r) for r in current.execute("PRAGMA foreign_key_check")]
         baseline_integrity = baseline.execute("PRAGMA integrity_check").fetchone()[0]
         preservation = compare_preservation(baseline, current)
+        baseline_versions = migration_versions(baseline)
+        current_versions = migration_versions(current)
         report = {
             "report_schema": "layer1_sqlite_migration_audit.v1",
             "read_only": True,
@@ -267,8 +269,8 @@ def main():
             "current_integrity_check": integrity,
             "current_quick_check": quick,
             "current_foreign_key_violations": fk,
-            "baseline_schema_versions": migration_versions(baseline),
-            "current_schema_versions": migration_versions(current),
+            "baseline_schema_versions": baseline_versions,
+            "current_schema_versions": current_versions,
             "baseline_table_inventory": table_inventory(baseline),
             "current_table_inventory": table_inventory(current),
             "row_preservation_comparison": preservation,
@@ -283,6 +285,7 @@ def main():
     report["current_database_unchanged"] = before == after
     report["overall_integrity_pass"] = (
         integrity == "ok" and quick == "ok" and baseline_integrity == "ok"
+        and baseline_versions == [1, 2, 3] and current_versions == [1, 2, 3, 4]
         and not fk and report["current_database_unchanged"]
     )
     report["baseline_row_preservation_pass"] = preservation["baseline_rows_preserved"]
