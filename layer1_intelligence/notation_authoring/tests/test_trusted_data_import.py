@@ -295,6 +295,38 @@ class TrustedDataImportTests(unittest.TestCase):
             finally:
                 db.close()
 
+
+    def test_v2_preserves_independent_source_records_for_the_same_glyph(self):
+        package = self._v2_package()
+        second_source = copy.deepcopy(package["sources"][0])
+        second_source["source_id"] = "trusted-standard-second"
+        second_source["title"] = "Second Independent Standard"
+        second_source["url"] = "https://example.org/second-standard"
+        package["sources"].append(second_source)
+        second_document = copy.deepcopy(package["documents"][0])
+        second_document["document_key"] = "second-standard-page"
+        second_document["source_id"] = "trusted-standard-second"
+        second_document["url"] = "https://example.org/second-standard/page/12"
+        package["documents"].append(second_document)
+        second_record = copy.deepcopy(package["decompositions"][0])
+        second_record["source_id"] = "trusted-standard-second"
+        second_record["document_key"] = "second-standard-page"
+        package["decompositions"].append(second_record)
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            result = import_trusted_package(package, database_path=db_path)
+            self.assertEqual(result["counts"]["decompositions"], 2)
+            db = open_knowledge_database(db_path)
+            try:
+                self.assertEqual(db.execute(
+                    "SELECT COUNT(*) FROM character_decompositions WHERE glyph='明'"
+                ).fetchone()[0], 2)
+                self.assertEqual(db.execute(
+                    "SELECT COUNT(DISTINCT source_id) FROM trusted_import_decomposition_records"
+                ).fetchone()[0], 2)
+            finally:
+                db.close()
+
     def test_v2_exact_identity_is_skipped_and_changed_payload_conflicts(self):
         with tempfile.TemporaryDirectory() as temp:
             db_path = Path(temp) / "knowledge.sqlite3"

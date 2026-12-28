@@ -293,6 +293,26 @@ def validate_package(package: dict[str, Any]) -> dict[str, Any]:
 
 
 
+
+def _decomposition_payload_sha256(
+    item: dict[str, Any], document_rows: dict[str, int],
+) -> str:
+    """Hash a decomposition independently of package-local document_key aliases."""
+    payload = {key: value for key, value in item.items() if key not in {"document_key", "evidence"}}
+    payload["document_id"] = document_rows[item["document_key"]]
+    if "evidence" in item:
+        normalized_evidence = []
+        for evidence in item["evidence"]:
+            row = {key: value for key, value in evidence.items()
+                   if key not in {"document_key", "source_id"}}
+            row["source_id"] = evidence.get("source_id", item["source_id"])
+            evidence_key = evidence.get("document_key", item["document_key"])
+            row["document_id"] = document_rows[evidence_key]
+            normalized_evidence.append(row)
+        payload["evidence"] = normalized_evidence
+    return _sha256(payload)
+
+
 def _prepare_decomposition_nodes(
     db: sqlite3.Connection, nodes: list[dict[str, Any]], *,
     source_id: str, script_profile: str,
@@ -542,7 +562,7 @@ def import_trusted_package(
             source_id = item["source_id"]
             document_id = document_rows[item["document_key"]]
             external_record_id = item["record_id"]
-            payload_sha = _sha256(item)
+            payload_sha = _decomposition_payload_sha256(item, document_rows)
             existing_identity = db.execute(
                 """SELECT payload_sha256 FROM trusted_import_decomposition_records
                    WHERE source_id=? AND document_id=? AND external_record_id=?""",
@@ -670,6 +690,10 @@ def preview_trusted_package(
                     "conflicts": []}
         conflicts, existing, new_records = [], 0, 0
         doc_ids: dict[str, int] = {}
+        for source in normalized["sources"]:
+            row = db.execute("SELECT url FROM sources WHERE source_id=?", (source["source_id"],)).fetchone()
+            if row and row["url"] != source["url"]:
+                conflicts.append({"type": "source_identity", "source_id": source["source_id"]})
         for document in normalized["documents"]:
             row = db.execute(
                 """SELECT document_id,content_sha256,title,excerpt,locator,metadata_json
@@ -696,7 +720,7 @@ def preview_trusted_package(
                 (item["source_id"], document_id, item["record_id"]),
             ).fetchone()
             if row:
-                if row["payload_sha256"] != _sha256(item):
+                if row["payload_sha256"] != _decomposition_payload_sha256(item, doc_ids):
                     conflicts.append({"type": "changed_record_payload", "source_id": item["source_id"],
                                       "document_id": document_id, "record_id": item["record_id"]})
                 else:
