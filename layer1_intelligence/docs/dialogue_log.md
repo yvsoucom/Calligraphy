@@ -8034,3 +8034,38 @@ Next safe execution: build a canonical 514-row transcription with all official c
 
 ### Next safe step
 Obtain the four actual PDFs (preferably official Ministry-hosted copies where available), record SHA-256 and document metadata, then inspect their contents. For GF 0011 and GF 0012, transcribe radical definitions and character assignments separately with page-level locators. Keep GF 0014's 514-row verification as its own task and GF 0013's 256-glyph positive list as its own scoped evidence package. Do not merge the four standards into a single undifferentiated component inventory.
+
+
+## 2026-12-28 — GF 0012—2009 Wikimedia Commons source located and content audited
+
+**User supplied:** Direct Wikimedia upload URL for *GB 13000.1 字符集汉字部首归部规范.pdf*.
+
+### Source identity and file metadata
+- Wikimedia Commons file page: `https://commons.wikimedia.org/wiki/File:GB_13000.1_字符集汉字部首归部规范.pdf`.
+- Direct PDF: `https://upload.wikimedia.org/wikipedia/commons/f/f9/GB_13000.1_%E5%AD%97%E7%AC%A6%E9%9B%86%E6%B1%89%E5%AD%97%E9%83%A8%E9%A6%96%E5%BD%92%E9%83%A8%E8%A7%84%E8%8C%83.pdf`.
+- Commons file metadata reports 236 pages, 21.13 MB (structured data: 22,152,182 bytes), SHA-1 `14dfda8afd56b8c868c2a643e39798f57b3c213a`, uploaded 2022-03-10. Its source field points to the Ministry of Education language-standard collection and identifies the authoring authority as the Ministry of Education / National Language Commission.
+- The web reader successfully indexed the PDF text, including the cover, front matter, rules, main radical-indexed table and Appendix A. A direct binary download through the available container downloader failed, so no local byte-for-byte SHA-256 was calculated. Treat the Commons SHA-1 and page metadata as publisher-hosted file metadata, not as an independently recomputed checksum.
+- Commons labels the file public domain as an extracted mandatory PRC national standard and gives a legal rationale. Preserve this as the host's rights assertion; do not generalize it to third-party annotations or derivative transcriptions without a separate rights review.
+
+### Content verified from the PDF text
+- Exact standard: **GF 0012—2009**, *GB13000.1字符集汉字部首归部规范* / *Specification for Identifying Indexing Components of GB 13000.1 Chinese Characters Set*.
+- Publication date: 2009-01-12; implementation date: 2009-05-01.
+- Scope clause 1 states that the standard gives radical assignments for **20,902 characters** in the GB13000.1 character set and is intended for Chinese information-processing sorting/retrieval, with dictionary compilation and teaching as additional uses.
+- The table of contents: clauses 1–6 cover scope, normative references, terms, principles, rules and table explanation; clause 7 is the main radical-indexed table, beginning on printed page 2; Appendix A is a supplementary stroke-order lookup table beginning on printed page 124 and is explicitly informative.
+- Normative references include GB13000.1-93, GF 3001-1997, GF 3003-1999 and GF 0011-2009.
+- The standard distinguishes 偏旁 (radical in the broad compositional sense) from 部首 (indexing component). It defines principal indexing component, associated indexing component (traditional, variant and subordinate forms), and one-stroke indexing component.
+- Clause 4 says it uses the radicals specified by GF 0011 and determines the radical by character form, considering historical development and practical needs.
+- Clause 5 contains positional assignment rules (left/top/outside priority, then right/bottom under specified conditions, fallback to a component at the starting stroke, and preference for the larger overlapping radical). Examples include 彬/木, 颖/页, 鲫/皿 and 太/大.
+- Clause 6 says the main table is ordered by GF 0011 radical sequence; characters under each radical are ordered according to GF 3003 stroke-order rules. Appendix A supplies a stroke-order lookup list and shows the assigned principal radical after each character.
+- Main table is organized by radical sections, with characters grouped by stroke-count ranges; it is not a character-component decomposition tree.
+
+### Layer-1 usefulness and boundaries
+- This is a high-value source for a dedicated **GB13000.1 character-to-indexing-radical assignment** dataset, potentially 20,902 character assignment records, with standard-defined radical identity, exact character glyph, source page/table locator, and the applicable assignment-rule provenance.
+- Preserve the distinction between the normative main table (clause 7) and informative Appendix A. Use Appendix A as an independent transcription/cross-check, not as a substitute for the main table.
+- Model assignments as `character_glyph -> assigned_radical_id`, scoped to GF0012/GB13000.1, and reference radical identities from GF0011. Preserve any displayed associated form separately from the principal radical identity.
+- Do **not** interpret the assigned radical as the character's full set of components, semantic decomposition, or calligraphic component inventory. GF0012 is an indexing assignment standard, not a decomposition standard.
+- It complements GF0011 (radical catalogue) and GF0014 (modern common-character component analysis), but must remain a separate source dataset. No radical-to-component equivalence should be inferred merely because glyphs coincide.
+- No records have been transcribed/imported into SQLite yet. No Layer-2 taxonomy, score, composer output, or existing GF0013/GF0014 data changed. `master` remains untouched.
+
+### Next safe implementation step
+Create a GF0012 source/document record with the Commons metadata and official-source relationship, then transcribe the complete clause-7 assignments with exact glyphs and printed-page locators. Reconcile the count to 20,902, check duplicates/missing code points and radical IDs against GF0011, and use Appendix A as a separate consistency check. Keep all imported claims unreviewed until the transcription is reviewed; do not automatically promote them to Layer 2.
