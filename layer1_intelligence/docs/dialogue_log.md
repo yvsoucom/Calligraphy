@@ -8113,3 +8113,45 @@ Keep five separate data domains: (1) GF 0011 radical catalogue; (2) GF 0012 char
 5. Run the trusted importer, SQLite integrity/foreign-key checks and full CI before committing database changes.
 
 **Changes in this audit:** source-registry metadata and this dialogue log only. No SQLite data or Layer-2 data changed. `master` remains untouched.
+
+## 2026-12-28 — GF 0011–0014 standards: SQLite import and evidence boundaries
+
+**Record type:** Source audit, metadata import, and extraction plan  
+**Branch:** `research/three-layer-agi`  
+**Baseline branch head before this session:** `4e798126954ef4b17de9b6132d6a3354e0ee2d71`
+
+### User request
+Continue research-branch work; import data from four pushed standards (GF 0011—2009 through GF 0014—2009) into the Layer-1 SQLite knowledge database; preserve the discussion.
+
+### Database and existing imports
+- Target database: `data/layer1_intelligence/knowledge.sqlite3`; the research branch tracks this database and has a GitHub Actions workflow that imports curated packages, validates SQLite integrity and foreign keys, checkpoints WAL, and publishes only the database file.
+- The existing package `gf0013_independent_and_component_registries_v1.json` already represents GF 0013—2009's 256 exact-glyph positive independent-character list, the five script-specific candidate component registries (394 entries total), and one GF 0014—2009 aggregate statistics claim.
+- GF 0013 scope is limited to exact positive-list membership in modern common standardized simplified Chinese. Absence from the 256-character list is not evidence that a character is compound.
+- GF 0014 package content is aggregate-only: 3,500 modern common characters; 514 components in 441 groups; 311 common character-forming components. The 514 individual component rows have not been transcribed or imported.
+- The package's existing GF 0013 and GF 0014 records were not duplicated or rewritten in this session.
+
+### PDF integrity observation
+- The locally available file `现代常用字部件及部件名称规范.pdf` is 4,751,233 bytes and 41 pages. Its SHA-256 is `bb554d91ac39dc10470e3186555ca1140c150b678190f63624ecf6f2298dffc6`; its computed Git blob SHA-1 is `bb3923a5cab4c344217418b0ee4bebb548271bc6`, matching the source registry's GF 0014 repository artifact entry exactly.
+- The GF 0014 PDF is image-scanned; `pdftotext` returned no text. OCR was attempted but did not complete within the execution window. No table rows were inferred from that failed OCR attempt.
+- The source registry records repository artifact paths, Git blob SHA-1 values and byte sizes for GF 0011, GF 0012 and GF 0013, but this session did not independently retrieve and recompute their raw-byte hashes or complete page-by-page identity checks.
+- GF 0012's repository PDF size (22,284,732 bytes) differs from the separately indexed Wikimedia-hosted copy (22,152,182 bytes). They must not be treated as byte-identical or assumed to have identical pagination/content.
+
+### New SQLite import package prepared
+Added `layer1_intelligence/knowledge/import_packages/gf0011_gf0012_scope_metadata_v1.json` in this branch (commit `b3c56db76ef9b80828eb469a40df7dc00cab07d4`).
+- Two source records and two source-document records for GF 0011 and GF 0012.
+- Four unreviewed evidence records capture only the source-registry-described scope, the historical status of GF 0011, GF 0012's 20,902-character GB 13000.1 assignment scope, its distinction from full component decomposition, and its recorded normative dependency on GF 0011.
+- These are explicitly metadata-derived context claims, not claims that the underlying PDF tables have been extracted. PDF content SHA-256 remains null; exact repository PDF identity is marked pending.
+- No 20,902-row assignment table or full GF 0011 radical table was invented or loaded.
+- Source trust assessments authenticate the official standard identity and metadata only. The imported claims remain unreviewed and must not be promoted automatically.
+
+### Semantic boundaries retained
+- GF 0011 is the indexing-radical catalogue and usage/order standard within its historical 2009 scope; it is not the current revised 2022 radical standard.
+- GF 0012 assigns indexing radicals to GB 13000.1 characters; it is not a full character-component decomposition standard.
+- GF 0013 provides positive independent-character membership only within its bounded modern common simplified-Chinese scope.
+- GF 0014 provides modern common component analysis/naming and aggregate scope; individual component rows require direct extraction and validation.
+- Indexing radicals, character components, and independent-character status remain separate data concepts. None should be silently substituted for another.
+
+### Validation and remaining work
+- The import package is structured for the existing trusted-data importer; the branch workflow must run and the resulting SQLite database must pass `PRAGMA integrity_check`, `PRAGMA foreign_key_check`, and WAL/sidecar checks before claiming successful database publication.
+- The four standards are not yet fully row-imported. The immediate next extraction work is to independently verify GF 0011–0013 PDF bytes/page identity, OCR/inspect the scanned tables where needed, and build validated row-level transcriptions with precise page/section locators. For GF 0012, a 20,902-row import requires a reproducible transcription pipeline and count/uniqueness/completeness checks.
+- No Layer-2 registry, Li Bai score, or master-branch content was modified by this session.
