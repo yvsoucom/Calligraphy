@@ -7905,3 +7905,33 @@ A follow-up repository audit found an existing, explicitly scoped official-sourc
 - The trusted-import implementation and focused tests had already passed the repository test workflow **52191650626** (CWSR/Layer-1 authoring checks and complete unittest suite). The later import workflow independently validated the migrated/populated database.
 
 This completes the first scoped trusted-source import. Further source rows should enter only through explicit packages with provenance and source-scope review; the four excluded glyphs remain gaps until their exact official rows are verified.
+
+
+## 2026-12-28 — Import 独体字 and script-scoped component inventories
+
+**User request:** Import 独体字 and component parts into the Layer-1 database, and save this discussion.  
+**Branch:** `research/three-layer-agi`
+
+### Preserved classification and evidence rules
+1. Import the full 256-glyph positive list in GF 0013—2009 as exact-glyph `independent` assessments, verified only within the standard's modern common standardized simplified-Chinese scope.
+2. The binary structural classes remain `independent` / `compound`; evidence status is a separate axis. Absence from the GF 0013 list is not evidence that a glyph is compound.
+3. Check 独体字 before attaching any compound components. A verified independent character cannot receive a pictorial/semantic component tree; any further decomposition follows the applicable stroke-level rules.
+4. Component identity is script-specific. The exact `(component_id, glyph)` pair must match the selected script registry. Registry membership does not prove that a component belongs to a particular character.
+5. Keep simplified and traditional glyphs separate. Do not transfer GF 0013 classification between script/region variants.
+6. Character-specific decomposition, component positions, stroke ownership and stroke order require their own exact-glyph evidence; do not infer them from a generic component inventory.
+
+### Database/import implementation
+- Bumped the additive Layer-1 SQLite schema to version 3. Added `component_registry_entries` with script-scoped IDs, arbitrary glyph strings (including composite candidates), role/label, registry status, source/document foreign keys, version and original metadata. Added `trusted_import_entity_records` to track imported character, character-form and component-registry entities by package and payload hash.
+- Extended `trusted_data_import.py` to atomically import character records, binary character-form assessments, and script-scoped component registry entries in addition to sources, documents and evidence-backed claims. Existing idempotency, rollback, source-scope assessment and no-Layer-2-promotion behavior remain.
+- Added focused regression coverage for character insertion, verified exact-list classification, candidate component provenance, and import entity mapping.
+
+### First package prepared
+`layer1_intelligence/knowledge/import_packages/gf0013_independent_and_component_registries_v1.json` contains:
+- 256 exact GF 0013—2009 independent-character records and assessments, plus 256 individual evidence-backed claims.
+- 394 entries from the five existing script-specific component registries: Kaishu 100, Xingshu 73, Caoshu 73, Lishu 72, Zhuanshu 76. Their existing candidate statuses and original registry JSON are retained. These are the project's current script-specific candidate inventories, **not** a transcription of GF 0014—2009.
+- One GF 0014—2009 aggregate claim recording its documented scope: 3,500 modern common characters, 514 components in 441 groups, and 311 common character-forming components.
+
+### Important remaining boundary
+The 514 individual GF 0014—2009 component rows have **not** been imported. The official standard's aggregate statistics are recorded, but a complete and reliable row-level transcription has not yet been established. A third-party user-uploaded OCR rendering was inspected and rejected as sufficient evidence for bulk promotion. Do not label the 394 project registry entries as the GF 0014 514-component table. The next import should transcribe and validate the official GF 0014 table (including sequence/group IDs, main/variant forms, names and examples) against an authoritative document before adding those rows.
+
+No Layer-2 component registry, score instance, or composer output was changed by this import package. `master` remains untouched. All claims imported by the package remain `unreviewed`; the exact GF 0013 list membership assessments are marked verified only within their stated simplified-standard scope.
