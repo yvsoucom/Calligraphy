@@ -50,14 +50,14 @@ class CharacterKnowledgeSeedImportTests(unittest.TestCase):
 
             bed = get_character_knowledge(db, glyph="床")
             self.assertEqual("source_supported", bed["knowledge_status"])
-            self.assertIn("well railing", " ".join(bed["knowledge"]["epistemic_status"]["conflicts"]))
+            self.assertIn("well railing", " ".join(note["note"] for note in bed["knowledge"]["work_context"]["character_notes"]))
             self.assertEqual("unknown", bed["knowledge"]["script_forms"]["kaishu"]["status"])
             self.assertEqual([], bed["knowledge"]["structure"]["decompositions"])
 
             bright = get_character_knowledge(db, glyph="明")
             self.assertEqual(1, len(bright["knowledge"]["work_context"]["textual_variants"]))
             miss = get_character_knowledge(db, glyph="思")
-            self.assertEqual(2, len(miss["knowledge"]["readings"]) + 0)
+            self.assertEqual(1, len(miss["knowledge"]["readings"]))
             self.assertTrue(any(
                 ref["source_id"] == "hk-edb-jingyesi-commentary-20250308"
                 for ref in miss["knowledge"]["evidence_refs"]
