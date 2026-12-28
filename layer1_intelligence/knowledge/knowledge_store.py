@@ -14,7 +14,7 @@ import sqlite3
 from typing import Any, Iterable
 
 DEFAULT_DATABASE_PATH = Path(__file__).resolve().parents[2] / "data" / "layer1_intelligence" / "knowledge.sqlite3"
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 
 def _now() -> str:
@@ -41,6 +41,92 @@ def connect_database(path: str | Path | None = None) -> sqlite3.Connection:
     db.execute("PRAGMA journal_mode=WAL")
     return db
 
+
+def _ensure_column(db: sqlite3.Connection, table: str, name: str, definition: str) -> None:
+    columns = {row['name'] for row in db.execute(f'PRAGMA table_info({table})')}
+    if name not in columns:
+        db.execute(f'ALTER TABLE {table} ADD COLUMN {name} {definition}')
+
+
+def _migrate_schema_v4(db: sqlite3.Connection) -> None:
+    # Add nullable FK columns so legacy records remain intact until mapped.
+    _ensure_column(db, 'character_form_assessments', 'taxonomy_concept_id',
+                   'TEXT REFERENCES notation_concept_refs(concept_id)')
+    _ensure_column(db, 'component_registry_entries', 'component_entity_id',
+                   'TEXT REFERENCES component_entities(component_entity_id)')
+    _ensure_column(db, 'component_registry_entries', 'component_form_id',
+                   'TEXT REFERENCES component_forms(component_form_id)')
+    concepts = [
+        ('cwsr.work.character.structure.single_component','WORK','work/character_structure.json','PROPOSED'),
+        ('cwsr.work.character.structure.compound_character','WORK','work/character_structure.json','SOURCE_SUPPORTED'),
+        ('cwsr.work.character.component.unit','WORK','work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.subcomponent','WORK','work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.positional_allograph','WORK','work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.historical_allograph','WORK','work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.position','WORK','work/components.json','PROPOSED'),
+        ('cwsr.work.character.component.decomposition_tree','WORK','work/components.json','SOURCE_SUPPORTED'),
+        ('cwsr.work.character.structure.ids_topological_operator','WORK','work/character_structure.json','SOURCE_SUPPORTED'),
+        ('cwsr.work.character.structure.operand_order','WORK','work/character_structure.json','SOURCE_SUPPORTED'),
+    ]
+    db.executemany('INSERT OR IGNORE INTO notation_concept_refs(concept_id,domain,taxonomy_file,taxonomy_status) VALUES(?,?,?,?)', concepts)
+    # Keep every legacy component and source registry entry distinct; glyph equality is not identity.
+    for row in db.execute('SELECT * FROM components').fetchall():
+        eid, fid = 'legacy:' + row['component_id'], 'legacy-form:' + row['component_id']
+        db.execute('''INSERT OR IGNORE INTO component_entities
+          (component_entity_id,canonical_label,component_type,taxonomy_concept_id,source_id,identity_status,metadata_json,created_at,updated_at)
+          VALUES(?,?,'component','cwsr.work.character.component.unit',NULL,'legacy_unreviewed',?,?,?)''',
+          (eid,row['glyph'],row['metadata_json'],row['created_at'],row['updated_at']))
+        db.execute('''INSERT OR IGNORE INTO component_forms
+          (component_form_id,component_entity_id,glyph,script_profile,form_kind,form_status,metadata_json,created_at,updated_at)
+          VALUES(?,?,?,NULL,'legacy_glyph','legacy_unreviewed',?,?,?)''',
+          (fid,eid,row['glyph'],row['metadata_json'],row['created_at'],row['updated_at']))
+    for row in db.execute('SELECT * FROM component_registry_entries').fetchall():
+        eid, fid = 'registry:' + row['component_id'], 'registry-form:' + row['component_id']
+        db.execute('''INSERT OR IGNORE INTO component_entities
+          (component_entity_id,canonical_label,component_type,taxonomy_concept_id,source_id,identity_status,metadata_json,created_at,updated_at)
+          VALUES(?,?,'component','cwsr.work.character.component.unit',?,'candidate',?,?,?)''',
+          (eid,row['glyph'],row['source_id'],row['metadata_json'],row['created_at'],row['updated_at']))
+        db.execute('''INSERT OR IGNORE INTO component_forms
+          (component_form_id,component_entity_id,glyph,script_profile,form_kind,form_status,metadata_json,created_at,updated_at)
+          VALUES(?,?,?,?, 'registry_form',?,?,?,?)''',
+          (fid,eid,row['glyph'],row['script_profile'],row['registry_status'],row['metadata_json'],row['created_at'],row['updated_at']))
+        db.execute('UPDATE component_registry_entries SET component_entity_id=?,component_form_id=? WHERE component_id=?',
+                   (eid,fid,row['component_id']))
+    db.execute('''UPDATE character_form_assessments SET taxonomy_concept_id = CASE character_form_type
+      WHEN 'independent' THEN 'cwsr.work.character.structure.single_component'
+      WHEN 'compound' THEN 'cwsr.work.character.structure.compound_character' END
+      WHERE taxonomy_concept_id IS NULL''')
+    for dec in db.execute('SELECT decomposition_id,parts_json FROM character_decompositions').fetchall():
+        if db.execute('SELECT 1 FROM character_decomposition_parts WHERE decomposition_id=? LIMIT 1',
+                      (dec['decomposition_id'],)).fetchone():
+            continue
+        try:
+            parts = json.loads(dec['parts_json'])
+        except (TypeError, json.JSONDecodeError):
+            parts = []
+        prior = {}
+        for index, part in enumerate(parts, 1):
+            if not isinstance(part, dict):
+                part = {'raw_token': str(part)}
+            glyph = part.get('glyph') or part.get('component_glyph')
+            node_type = part.get('node_type', 'component' if glyph else 'unknown')
+            parent_id = prior.get(part.get('parent_sequence')) if part.get('parent_sequence') is not None else None
+            entity_id = form_id = None
+            if glyph:
+                old = db.execute('SELECT component_id FROM components WHERE glyph=?', (glyph,)).fetchone()
+                if old:
+                    entity_id, form_id = 'legacy:' + old['component_id'], 'legacy-form:' + old['component_id']
+            concept = ('cwsr.work.character.structure.ids_topological_operator' if node_type == 'operator'
+                       else 'cwsr.work.character.component.unit' if node_type == 'component' else None)
+            cur = db.execute('''INSERT INTO character_decomposition_parts
+              (decomposition_id,parent_part_id,sequence,node_type,component_entity_id,component_form_id,
+               taxonomy_concept_id,component_glyph,operator_glyph,role,position,raw_token,metadata_json)
+              VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+              (dec['decomposition_id'],parent_id,int(part.get('sequence',index)),node_type,entity_id,form_id,
+               concept,glyph,part.get('operator_glyph') or part.get('operator'),part.get('role'),
+               part.get('position'),part.get('raw_token'),_json({k:v for k,v in part.items() if k not in
+                 {'glyph','component_glyph','operator','operator_glyph','role','position','sequence','parent_sequence','node_type','raw_token'}})))
+            prior[int(part.get('sequence',index))] = int(cur.lastrowid)
 
 def initialize_database(db: sqlite3.Connection) -> None:
     """Apply additive schema migrations; never delete existing knowledge."""
@@ -139,14 +225,38 @@ def initialize_database(db: sqlite3.Connection) -> None:
       document_id INTEGER NOT NULL REFERENCES source_documents(document_id),
       registry_version TEXT NOT NULL, metadata_json TEXT NOT NULL DEFAULT '{}',
       created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
-    CREATE INDEX IF NOT EXISTS idx_component_registry_glyph
-      ON component_registry_entries(glyph,script_profile);
+    CREATE TABLE IF NOT EXISTS notation_concept_refs(
+      concept_id TEXT PRIMARY KEY, domain TEXT NOT NULL, taxonomy_file TEXT NOT NULL, taxonomy_status TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS component_entities(
+      component_entity_id TEXT PRIMARY KEY, canonical_label TEXT NOT NULL, component_type TEXT NOT NULL DEFAULT 'component',
+      taxonomy_concept_id TEXT REFERENCES notation_concept_refs(concept_id), source_id TEXT REFERENCES sources(source_id),
+      identity_status TEXT NOT NULL CHECK(identity_status IN ('candidate','reviewed','approved','rejected','legacy_unreviewed')),
+      metadata_json TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS component_forms(
+      component_form_id TEXT PRIMARY KEY, component_entity_id TEXT NOT NULL REFERENCES component_entities(component_entity_id),
+      glyph TEXT NOT NULL, script_profile TEXT, form_kind TEXT NOT NULL, form_status TEXT NOT NULL,
+      metadata_json TEXT NOT NULL DEFAULT '{}', created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS character_decomposition_parts(
+      part_id INTEGER PRIMARY KEY, decomposition_id INTEGER NOT NULL REFERENCES character_decompositions(decomposition_id) ON DELETE CASCADE,
+      parent_part_id INTEGER REFERENCES character_decomposition_parts(part_id) ON DELETE CASCADE, sequence INTEGER NOT NULL,
+      node_type TEXT NOT NULL CHECK(node_type IN ('component','operator','unknown')),
+      component_entity_id TEXT REFERENCES component_entities(component_entity_id),
+      component_form_id TEXT REFERENCES component_forms(component_form_id),
+      source_registry_entry_id TEXT REFERENCES component_registry_entries(component_id),
+      taxonomy_concept_id TEXT REFERENCES notation_concept_refs(concept_id),
+      component_glyph TEXT, operator_glyph TEXT, role TEXT, position TEXT, raw_token TEXT,
+      metadata_json TEXT NOT NULL DEFAULT '{}', UNIQUE(decomposition_id,parent_part_id,sequence));
+    CREATE INDEX IF NOT EXISTS idx_decomposition_parts_parent ON character_decomposition_parts(decomposition_id,parent_part_id,sequence);
+    CREATE INDEX IF NOT EXISTS idx_component_entities_label ON component_entities(canonical_label);
+    CREATE INDEX IF NOT EXISTS idx_component_forms_glyph ON component_forms(glyph,script_profile);
+    CREATE INDEX IF NOT EXISTS idx_component_registry_glyph ON component_registry_entries(glyph,script_profile);
     CREATE TABLE IF NOT EXISTS trusted_import_entity_records(
       record_id INTEGER PRIMARY KEY, batch_id TEXT NOT NULL REFERENCES trusted_import_batches(batch_id),
       record_type TEXT NOT NULL CHECK(record_type IN ('character','character_form','component_registry_entry')),
       external_id TEXT NOT NULL, local_id TEXT NOT NULL, payload_sha256 TEXT NOT NULL,
       UNIQUE(batch_id,record_type,external_id));
     """)
+    _migrate_schema_v4(db)
     if db.execute("SELECT 1 FROM schema_migrations WHERE version=?", (SCHEMA_VERSION,)).fetchone() is None:
         db.execute("INSERT INTO schema_migrations VALUES(?,?)", (SCHEMA_VERSION,_now()))
     db.commit()
@@ -198,6 +308,38 @@ def upsert_component(db: sqlite3.Connection, *, component_id: str, glyph: str,
       (_required(component_id,"component_id"),glyph,description,_json(metadata or {}),now,now))
 
 
+def upsert_component_entity(db: sqlite3.Connection, *, component_entity_id: str, canonical_label: str,
+                            source_id: str | None = None, identity_status: str = 'candidate',
+                            metadata: dict[str,Any] | None = None) -> None:
+    if identity_status not in {'candidate','reviewed','approved','rejected','legacy_unreviewed'}:
+        raise ValueError('invalid component identity status')
+    now = _now()
+    db.execute('''INSERT INTO component_entities
+      (component_entity_id,canonical_label,component_type,taxonomy_concept_id,source_id,identity_status,metadata_json,created_at,updated_at)
+      VALUES(?,?,'component','cwsr.work.character.component.unit',?,?,?,?,?)
+      ON CONFLICT(component_entity_id) DO UPDATE SET canonical_label=excluded.canonical_label,
+        source_id=COALESCE(excluded.source_id,component_entities.source_id),identity_status=excluded.identity_status,
+        metadata_json=excluded.metadata_json,updated_at=excluded.updated_at''',
+      (_required(component_entity_id,'component_entity_id'),_required(canonical_label,'canonical_label'),
+       source_id,identity_status,_json(metadata or {}),now,now))
+
+
+def upsert_component_form(db: sqlite3.Connection, *, component_form_id: str, component_entity_id: str,
+                          glyph: str, script_profile: str | None = None,
+                          form_kind: str = 'source_attested_form', form_status: str = 'candidate',
+                          metadata: dict[str,Any] | None = None) -> None:
+    glyph = _required(glyph,'glyph')
+    if len(glyph) != 1:
+        raise ValueError('component form glyph must be exactly one Unicode code point')
+    now = _now()
+    db.execute('''INSERT INTO component_forms
+      (component_form_id,component_entity_id,glyph,script_profile,form_kind,form_status,metadata_json,created_at,updated_at)
+      VALUES(?,?,?,?,?,?,?,?,?) ON CONFLICT(component_form_id) DO UPDATE SET
+        component_entity_id=excluded.component_entity_id,glyph=excluded.glyph,script_profile=excluded.script_profile,
+        form_kind=excluded.form_kind,form_status=excluded.form_status,metadata_json=excluded.metadata_json,updated_at=excluded.updated_at''',
+      (_required(component_form_id,'component_form_id'),_required(component_entity_id,'component_entity_id'),
+       glyph,script_profile,_required(form_kind,'form_kind'),_required(form_status,'form_status'),_json(metadata or {}),now,now))
+
 def add_claim(db: sqlite3.Connection, *, subject_type: str, subject_id: str,
               predicate: str, claim_text: str, created_by: str | None = None) -> int:
     vals = [_required(v,k) for v,k in ((subject_type,"subject_type"),(subject_id,"subject_id"),
@@ -237,26 +379,67 @@ def review_claim(db: sqlite3.Connection, *, claim_id: int, decision: str,
 
 def add_decomposition_candidate(db: sqlite3.Connection, *, glyph: str, script_profile: str,
                                 parts: Iterable[dict[str,Any]], source_ids: Iterable[str] = (),
-                                method: str = "human_or_machine_entry", notes: str | None = None,
+                                method: str = 'human_or_machine_entry', notes: str | None = None,
                                 created_by: str | None = None) -> int:
     upsert_character(db,glyph=glyph,script_profile=script_profile)
-    normalized=[]
-    for i,p in enumerate(parts,1):
-        g=_required(str(p.get("glyph","")),"component glyph")
-        if len(g)!=1: raise ValueError("component glyph must be one Unicode code point")
-        normalized.append({"sequence":i,"glyph":g,"role":p.get("role","structural_component"),
-                           "position":p.get("position"),"parent_sequence":p.get("parent_sequence")})
-    if not normalized: raise ValueError("decomposition requires at least one part")
+    normalized = []
+    def visit(items, parent_index=None):
+        for sibling_index, part in enumerate(items, 1):
+            if not isinstance(part, dict):
+                raise ValueError('each decomposition part must be an object')
+            node_type = part.get('node_type') or ('operator' if part.get('operator') or part.get('operator_glyph') else 'component')
+            if node_type not in {'component','operator','unknown'}:
+                raise ValueError('invalid decomposition node_type')
+            index = len(normalized) + 1
+            item = {'part_index':index,'parent_part_index':parent_index,
+                    'sequence':int(part.get('sequence',sibling_index)),'node_type':node_type,
+                    'role':part.get('role','structural_component'),'position':part.get('position'),
+                    'component_entity_id':part.get('component_entity_id'),
+                    'component_form_id':part.get('component_form_id'),
+                    'source_registry_entry_id':part.get('source_registry_entry_id'),
+                    'raw_token':part.get('raw_token'),'metadata':part.get('metadata',{})}
+            if node_type == 'component':
+                component_glyph = _required(str(part.get('glyph') or part.get('component_glyph') or ''),'component glyph')
+                if len(component_glyph) != 1:
+                    raise ValueError('component glyph must be one Unicode code point')
+                item['glyph'] = component_glyph
+                item['taxonomy_concept_id'] = 'cwsr.work.character.component.unit'
+            elif node_type == 'operator':
+                item['operator_glyph'] = _required(str(part.get('operator_glyph') or part.get('operator') or part.get('glyph') or ''),'operator glyph')
+                item['taxonomy_concept_id'] = 'cwsr.work.character.structure.ids_topological_operator'
+            else:
+                item['taxonomy_concept_id'] = None
+            normalized.append(item)
+            children = part.get('children', [])
+            if children:
+                if not isinstance(children, list):
+                    raise ValueError('decomposition children must be an array')
+                visit(children, index)
+    visit(list(parts))
+    if not normalized:
+        raise ValueError('decomposition requires at least one part')
     src=list(dict.fromkeys(source_ids))
     for sid in src:
-        if db.execute("SELECT 1 FROM sources WHERE source_id=?",(sid,)).fetchone() is None:
-            raise ValueError(f"unknown source_id: {sid}")
-    cur=db.execute("""INSERT INTO character_decompositions
+        if db.execute('SELECT 1 FROM sources WHERE source_id=?',(sid,)).fetchone() is None:
+            raise ValueError(f'unknown source_id: {sid}')
+    snapshot = [{k:v for k,v in item.items() if k not in {'part_index','parent_part_index'}} for item in normalized]
+    cur=db.execute('''INSERT INTO character_decompositions
       (glyph,script_profile,status,method,notes,parts_json,source_ids_json,created_by,created_at)
-      VALUES(?,?,'candidate',?,?,?,?,?,?)""",
-      (glyph,script_profile,method,notes,_json(normalized),_json(src),created_by,_now()))
-    return int(cur.lastrowid)
-
+      VALUES(?,?,'candidate',?,?,?,?,?,?)''',
+      (glyph,script_profile,method,notes,_json(snapshot),_json(src),created_by,_now()))
+    decomposition_id = int(cur.lastrowid)
+    inserted_ids = {}
+    for item in normalized:
+        parent_id = inserted_ids.get(item['parent_part_index'])
+        cur = db.execute('''INSERT INTO character_decomposition_parts
+          (decomposition_id,parent_part_id,sequence,node_type,component_entity_id,component_form_id,
+           source_registry_entry_id,taxonomy_concept_id,component_glyph,operator_glyph,role,position,raw_token,metadata_json)
+          VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',
+          (decomposition_id,parent_id,item['sequence'],item['node_type'],item['component_entity_id'],
+           item['component_form_id'],item['source_registry_entry_id'],item['taxonomy_concept_id'],
+           item.get('glyph'),item.get('operator_glyph'),item['role'],item['position'],item.get('raw_token'),_json(item['metadata'])))
+        inserted_ids[item['part_index']] = int(cur.lastrowid)
+    return decomposition_id
 
 def add_decomposition_evidence(db: sqlite3.Connection, *, decomposition_id: int, source_id: str,
                                evidence_text: str, locator: str, relation: str = "supports") -> int:
@@ -266,6 +449,13 @@ def add_decomposition_evidence(db: sqlite3.Connection, *, decomposition_id: int,
        _required(locator,"locator"),_now()))
     return int(cur.lastrowid)
 
+
+def load_decomposition_parts(db: sqlite3.Connection, decomposition_id: int) -> list[dict[str,Any]]:
+    return [dict(row) for row in db.execute('''SELECT part_id,parent_part_id,sequence,node_type,
+      component_entity_id,component_form_id,source_registry_entry_id,taxonomy_concept_id,
+      component_glyph AS glyph,operator_glyph,role,position,raw_token,metadata_json
+      FROM character_decomposition_parts WHERE decomposition_id=? ORDER BY part_id''',
+      (decomposition_id,)).fetchall()]
 
 def review_decomposition(db: sqlite3.Connection, *, decomposition_id: int, decision: str,
                          reviewer: str, rationale: str) -> None:
@@ -300,10 +490,10 @@ def record_character_form_assessment(db: sqlite3.Connection, *, glyph: str,
     if evidence_status=="verified" and not src:
         raise ValueError("verified assessment requires registered source evidence")
     cur=db.execute("""INSERT INTO character_form_assessments
-      (glyph,character_form_type,evidence_status,review_required,rationale,source_ids_json,reviewer,created_at)
-      VALUES(?,?,?,?,?,?,?,?)""",
+      (glyph,character_form_type,evidence_status,review_required,rationale,source_ids_json,reviewer,created_at,taxonomy_concept_id)
+      VALUES(?,?,?,?,?,?,?,?,?)""",
       (glyph,character_form_type,evidence_status,int(evidence_status!="verified"),
-       _required(rationale,"rationale"),_json(src),reviewer,_now()))
+       _required(rationale,"rationale"),_json(src),reviewer,_now(),\n       'cwsr.work.character.structure.single_component' if character_form_type=='independent' else 'cwsr.work.character.structure.compound_character'))
     return int(cur.lastrowid)
 
 
