@@ -41,7 +41,7 @@ def extract_page(pdf, page, temp_prefix):
         return text.strip(), "pdftotext"
     prefix = temp_prefix.with_name(temp_prefix.name + f"-{page:04d}")
     subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-r", "300", "-png", "-singlefile", str(pdf), str(prefix)], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    image_path = prefix.with_suffix(".png")
+    image_path = Path(str(prefix) + ".png")
     try:
         ocr = run(["tesseract", str(image_path), "stdout", "-l", "chi_sim+eng", "--psm", "6"])
     finally:
