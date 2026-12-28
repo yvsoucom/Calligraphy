@@ -8948,3 +8948,45 @@ Before dropping any v3 table or column, perform a table-by-table dependency and 
 
 This is an architectural policy and audit requirement, **not authorization to drop tables now**. The earlier schema-v3-to-v4 audit established preservation and integrity, but did not prove that every legacy compatibility surface is dependency-free or unnecessary for provenance/recovery. No database, schema, code, tests or workflow files were changed as part of this discussion. Work remains confined to `research/three-layer-agi`; `master` is not to be modified or merged.
 
+
+
+## 2026-12-29 — Hybrid relational/JSON model for character meaning and knowledge (schema v5)
+
+**User request:** The user asked whether storing JSON in a database row would be better for future notation-aware knowledge, including understanding the meaning of a character. The user then asked to implement the design in the current schema and save this discussion.
+
+### Architectural decision
+
+Adopt a **hybrid relational + versioned JSON document** model. Do not replace the SQLite knowledge store with a single JSON blob and do not rewrite the already-published schema-v4 migration.
+
+The data model must keep four concepts distinct:
+
+1. **Character identity** — the abstract character/glyph identity and its Unicode identity.
+2. **Character meaning** — one or more language- and context-scoped senses, glosses, definitions and usage domains. A character can have multiple meanings; a Unicode code point alone is not a complete semantic model.
+3. **Script-specific glyph form** — the realization/shape of the character in a particular script, style, historical period, exemplar or source witness. This is not the same thing as its abstract identity or meaning.
+4. **Written occurrence** — a particular appearance of the character in a work, page, line or score instance. Occurrence-level performance/notation belongs to the Layer-2 instance and its associated realization process, not to the abstract character record.
+
+### Storage responsibilities
+
+- Keep stable identities, foreign-key relationships, source/document provenance, claims, claim evidence, component entities/forms, normalized decomposition parts, review decisions and revision history in relational tables.
+- Store extensible character-level knowledge as a versioned JSON document. It may hold semantic senses, readings, structural summaries, script-specific form observations, uncertainty, contradictions and links to relational records.
+- JSON references relational claim/source/document/decomposition IDs; it must not duplicate provenance or become a second competing relationship database.
+- Multiple senses and script forms must be representable without assuming one glyph has only one meaning or one universal form.
+- Preserve explicit epistemic states: `unknown`, `candidate`, `source_supported`, `reviewed`, and `validated`. A generated or imported JSON record is not thereby factual or approved.
+- No illustrative examples in design discussion are to be imported as real character facts. Evidence and rights remain claim/source scoped.
+
+### Implementation completed on research/three-layer-agi
+
+1. Kept schema-v4 migration code intact and introduced **schema v5** as a new additive migration. Fresh/older databases apply v4 first and then v5; already-v4 databases apply only v5.
+2. Added `character_knowledge_documents`, keyed by the existing character glyph, with a schema-version string, explicit knowledge status, JSON payload, and creation/update timestamps.
+3. Added an index for knowledge-status retrieval.
+4. Added `upsert_character_knowledge` and `get_character_knowledge` APIs. Upsert requires an existing character, a JSON object and an allowed epistemic status. It records before/after snapshots in the existing `knowledge_revisions` table.
+5. Added `layer1_intelligence/knowledge/schemas/character-knowledge-v1.0.0.schema.json`, defining identity, semantic senses, readings, structure, script forms, epistemic status and relational evidence references.
+6. Added regression tests for schema-v5 initialization, JSON round-trip, revision history, status validation and the existing-character requirement.
+7. Updated the Layer-1 knowledge README to explain the hybrid model and its Layer-1/Layer-2 boundary.
+
+### Scope and validation limits
+
+- This migration adds a storage capability only. It does **not** populate or assert meanings for 明 or any other character, approve candidate decompositions, change Layer-2 taxonomy/notation instances, or create stroke/geometry facts.
+- Existing schema-v4 tables, compatibility fields and historical migration records are retained. No v3/v4 compatibility table was dropped.
+- The implementation and regression tests were committed on `research/three-layer-agi`. The tracked SQLite binary must be migrated and its integrity/foreign-key checks and full test suite must be verified by the repository's CI/database-publication workflow before calling the database artifact fully updated.
+- `master` is not modified or merged.
