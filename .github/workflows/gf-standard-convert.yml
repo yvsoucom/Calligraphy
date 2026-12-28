@@ -46,6 +46,7 @@ jobs:
           PY
       - name: Publish conversions beside the PDFs
         run: |
+          set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add \
@@ -62,4 +63,18 @@ jobs:
             exit 0
           fi
           git commit -m "data: add TXT and HTML conversions of GF standards"
-          git push origin HEAD:research/three-layer-agi
+
+          # Rebase the generated-output commit onto the latest branch tip.
+          # Retry in case another independent commit lands between fetch and push.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin research/three-layer-agi
+            git rebase origin/research/three-layer-agi
+            if git push origin HEAD:research/three-layer-agi; then
+              echo "Published generated TXT and HTML files."
+              exit 0
+            fi
+            echo "Push attempt ${attempt} raced with another branch update; retrying."
+            sleep 2
+          done
+          echo "Could not publish after five attempts."
+          exit 1
