@@ -9003,3 +9003,103 @@ The schema-v5 implementation and tracked database migration completed successful
 - Database migration step reported schema version 5, SQLite integrity `ok`, and zero foreign-key violations.
 - The CI persistence step committed only `data/layer1_intelligence/knowledge.sqlite3` in database-publication commit `b1fc548706d9ba8d30aec351a48a194ae1b1f2ad`.
 - The branch head after database publication is `b1fc548706d9ba8d30aec351a48a194ae1b1f2ad`. No changes were made to or merged into `master`.
+
+## 2026-12-29 — Character-decomposition dataset acquisition and schema-v5 import recommendation
+
+**Record type:** Design recommendation only; no dataset acquisition, import, schema/code change, or database mutation authorized or performed  
+**Branch:** `research/three-layer-agi`
+
+### User direction
+
+The user identified public decomposition resources for a scalable character-knowledge corpus and requested a recommendation for importing their data into SQLite schema v5, specifically the character table, component records, and decomposition-parts references. The user explicitly requested that this remain a recommendation, not an implementation, and asked to save this discussion.
+
+Candidate source priority supplied by the user:
+
+1. Chinese-Mandarin-Dictionaries (combined CHISE / 白易 IDS / Radically resources; reported 93,888 characters).
+2. Hanzi Chaizi (reported 20,000+ characters; underlying 漢語拆字字典, CC BY 3.0 as reported).
+3. CJKVI-IDS (IDS data derived from CHISE; other files have distinct licensing, reported generally GPLv2).
+4. Make Me a Hanzi (additional common-character resource; dictionary and graphics have different source licenses).
+5. CJK Decomposition Data / cjk-decomp (older/archived; inspect its successor rather than assuming it is a current independent source).
+
+All reported coverage and license statements are discovery leads, not yet independently verified findings. Before acquisition, inspect each repository's current upstream status, commit/tag, actual files, data-level license notices, attribution requirements, and derivation relationships. Do not count derived datasets as independent corroboration.
+
+### Schema-v5 structures inspected
+
+The current `layer1_intelligence/knowledge/knowledge_store.py` declares `SCHEMA_VERSION = 5`. The existing relational model includes:
+
+- `characters`: exact one-code-point glyph identity.
+- `components`: legacy table with a globally unique glyph constraint.
+- `component_entities`: component identity records, with taxonomy reference, source, identity status and metadata.
+- `component_forms`: glyph/script/form records linked to component entities.
+- `character_decompositions`: character- and script-scoped decomposition assertions, with method, status, parts JSON compatibility field and source metadata.
+- `character_decomposition_parts`: normalized ordered nodes, with parent-child references, node type (`component`, `operator`, `unknown`), optional component entity/form/registry-entry references, taxonomy concept, component/operator glyph, role, position, raw token and metadata.
+- `decomposition_evidence`: source-specific supporting, contradicting or contextual evidence linked to a decomposition.
+- `sources`, `source_documents`, trusted import batch/record tables and claim/evidence/review tables.
+
+Schema-v4 migration code converts legacy `parts_json` into normalized `character_decomposition_parts` rows when no normalized rows already exist. The v5 migration itself adds versioned character-knowledge JSON documents; the decomposition/component structures predate v5 and remain available in the current v5 database.
+
+### Recommended source-to-table mapping
+
+| External information | Recommended v5 destination | Rule |
+|---|---|---|
+| Exact character identity | `characters` | One Unicode code point per character row. Do not infer independent/compound status from dataset inclusion or omission. |
+| Reusable component identity | `component_entities` | Initially retain source-specific identities. Do not merge merely because glyphs or labels match. |
+| Component glyph, script and variant | `component_forms` | Preserve script scope, form kind, variant and source metadata separately from identity. |
+| One source's decomposition assertion | `character_decompositions` | One candidate assertion per source record/method and applicable character/script scope. Preserve source/version identity. |
+| Ordered IDS expression/tree | `character_decomposition_parts` | Parse into ordered operator/operand nodes and parent-child relationships; retain the original IDS string and raw tokens. |
+| Source support/disagreement | `decomposition_evidence` | Link evidence to the exact decomposition assertion with source, document, locator, excerpt and relation. |
+| Original record and import identity | `source_documents` plus trusted import record metadata | Preserve raw source record, source version/commit, retrieval time, hashes and external record IDs. |
+
+### Recommendation on the parts-table reference design
+
+The normalized `character_decomposition_parts` table is the correct target for parsed IDS trees. Its `decomposition_id` foreign key keeps every part under one specific decomposition assertion. Its self-reference `parent_part_id` supports nested trees, and the same-decomposition triggers prevent a parent from belonging to a different decomposition. The optional `component_entity_id` and `component_form_id` references separate component identity from its script/glyph form; the existing trigger checks that a referenced form belongs to the referenced entity.
+
+Recommended interpretation:
+
+- Operator nodes reference the relevant WORK IDS/topological-operator concept where justified; operands are component nodes or explicitly unknown/raw nodes.
+- A component node should reference both the resolved `component_entity_id` and the applicable `component_form_id` only when the identity/form mapping is supported. Unresolved nodes retain `component_glyph` and/or `raw_token` without a fabricated component FK.
+- Preserve operand order, operator, nesting, source-specific IDS string, and parser/version metadata.
+- Keep `source_registry_entry_id` for a genuine link to an existing source-specific registry record; do not misuse it as a generic source ID.
+- Keep the original `parts_json` compatibility field synchronized only through the established API/migration contract; the normalized rows should be the queryable structural representation.
+
+Important limitation to investigate before large imports: the legacy `components` table enforces globally unique glyph identity, which is too restrictive as a canonical identity model for script-specific, source-specific or semantically distinct component records. Do not import the large datasets into that table as the primary component store. Use `component_entities` and `component_forms`, retaining legacy `components` only for compatibility until an explicit migration decision.
+
+Another limitation: `characters.glyph` and `component_forms.glyph` are currently constrained to one Unicode code point. IDS data can include multi-codepoint sequences, non-Unicode/PUA tokens, variant selectors, and unencoded components. Do not silently split or discard these. Preserve exact source strings and unknown tokens in raw fields/metadata; assess whether a separately modeled token/sequence representation is needed before attempting full-fidelity import. This is a design gap to measure, not authorization for a schema change.
+
+### Required acquisition and audit metrics
+
+For every source, before import, produce a source-specific audit report covering:
+
+1. Actual unique character count and actual count with a parseable, usable decomposition.
+2. Simplified/traditional coverage, regional variants and any script-specific coverage explicitly supported by the source.
+3. IDS grammar/parser validity, operator coverage, operand ordering and recursive tree completeness.
+4. Duplicate records, same-source alternatives and cross-source conflicts.
+5. Unencoded components, PUA/private-use values, multi-codepoint tokens and unknown/placeholder markers.
+6. Source repository, commit/tag/release, data-file path, data-level license, attribution and derivation lineage.
+7. Raw-record preservation, deterministic IDs, content hashes and repeat-import/idempotency behavior.
+
+Do not add reported headline coverage figures together: sources overlap and some are derived from others. Distinguish dictionary-entry coverage from decomposition coverage.
+
+### Source roles and epistemic boundaries
+
+- IDS decomposition records visible structural analysis; it is not, by itself, historical etymology.
+- Historical etymology must be represented as a separate claim/evidence type with its own sources and review.
+- A source's decomposition is a source assertion, not a universal truth. Different decomposition conventions and levels of granularity may be legitimate.
+- Do not infer calligraphic stroke order, component geometry, proportions, or historical origin from an IDS string.
+- Source trust, factual review, and redistribution rights are independent assessments. A trusted or useful source is not automatically licensed for redistribution.
+- All newly imported decomposition assertions should begin as `candidate` or `needs_review`; no automatic approval or promotion to Layer 2.
+
+### Recommended phased workflow
+
+1. **Read-only source audit:** inspect repositories and data files, licenses, versions, provenance and derivation; compute the actual coverage/quality metrics.
+2. **Parser and mapping prototype:** test representative simple, nested, alternative, unknown and nonstandard IDS records from each source. No writes to the shared database.
+3. **Conflict analysis:** compare source assertions by exact character, script/convention and normalized tree; retain each original assertion and report disagreements.
+4. **Import-package design:** specify stable source-scoped external IDs, raw payload/hash, deterministic local IDs, source/document links and idempotency rules.
+5. **Small isolated-database pilot:** import a bounded sample into a disposable copy/test database; validate all foreign keys, parent-tree constraints, source links and round-trip fidelity.
+6. **Review and approval:** present coverage, license, conflict and schema-gap reports for user review before any production database import.
+7. **Production import only after explicit approval:** transactional, additive, reproducible and limited to approved source/data paths; checkpoint and verify the tracked SQLite database and full tests.
+
+### Decision status and authorization boundary
+
+This is a recommendation, not an implementation decision. No dataset was downloaded or acquired; no source license was independently cleared; no parser or importer was written; no schema, table, migration or database record was changed; no import was run. The current schema-v5 `character_decomposition_parts` design appears suitable for parsed IDS trees with the limitations above, but a read-only schema/data audit and isolated pilot are recommended before any production import. The user must explicitly approve a concrete implementation plan and affected paths before changes to the tracked database or project files beyond this discussion log. `master` remains untouched.
+
