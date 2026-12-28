@@ -12,6 +12,7 @@ from layer1_intelligence.knowledge.knowledge_store import (
     add_claim, add_claim_evidence, add_decomposition_candidate, add_decomposition_evidence,
     ingest_web_research_report, initialize_database, open_knowledge_database, review_claim, review_decomposition,
     upsert_character, upsert_source, record_character_form_assessment, upsert_component,
+    upsert_character_knowledge, get_character_knowledge,
 )
 
 
@@ -31,6 +32,53 @@ class KnowledgeStoreTests(unittest.TestCase):
         cid=add_claim(self.db,subject_type="character",subject_id="明",predicate="decomposition",claim_text="Candidate",created_by="human")
         self.assertEqual("明",self.db.execute("SELECT glyph FROM characters").fetchone()[0])
         self.assertEqual("unreviewed",self.db.execute("SELECT status FROM claims WHERE claim_id=?",(cid,)).fetchone()[0])
+
+    def test_character_knowledge_json_is_versioned_and_revisioned(self):
+        upsert_character(self.db, glyph="明", script_profile="kaishu", language="zh-Hans")
+        knowledge = {
+            "identity": {"glyph": "明", "unicode": "U+660E"},
+            "semantics": {"senses": [{"sense_id": "sense:明:1", "language": "zh", "gloss": "illustrative test gloss"}]},
+            "readings": [],
+            "structure": {"decompositions": []},
+            "script_forms": {"kaishu": {"status": "candidate"}},
+            "epistemic_status": {"overall": "candidate", "limitations": ["test fixture"]},
+            "evidence_refs": [],
+        }
+        self.assertEqual(5, self.db.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0])
+        upsert_character_knowledge(self.db, glyph="明", knowledge=knowledge,
+                                   knowledge_schema_version="1.0.0",
+                                   knowledge_status="candidate", actor="test")
+        saved = get_character_knowledge(self.db, glyph="明")
+        self.assertEqual("1.0.0", saved["knowledge_schema_version"])
+        self.assertEqual("candidate", saved["knowledge_status"])
+        self.assertEqual(knowledge, saved["knowledge"])
+        self.assertEqual(1, self.db.execute(
+            "SELECT COUNT(*) FROM knowledge_revisions WHERE entity_type='character_knowledge' AND entity_id='明'"
+        ).fetchone()[0])
+
+        reviewed = dict(knowledge)
+        reviewed["epistemic_status"] = {"overall": "reviewed", "limitations": []}
+        upsert_character_knowledge(self.db, glyph="明", knowledge=reviewed,
+                                   knowledge_schema_version="1.0.0",
+                                   knowledge_status="reviewed", actor="reviewer")
+        self.assertEqual("reviewed", get_character_knowledge(self.db, glyph="明")["knowledge_status"])
+        revisions = self.db.execute(
+            "SELECT before_json,after_json FROM knowledge_revisions "
+            "WHERE entity_type='character_knowledge' AND entity_id='明' ORDER BY revision_id"
+        ).fetchall()
+        self.assertEqual(2, len(revisions))
+        self.assertIsNone(revisions[0]["before_json"])
+        self.assertIsNotNone(revisions[1]["before_json"])
+        self.assertEqual([], self.db.execute("PRAGMA foreign_key_check").fetchall())
+
+    def test_character_knowledge_requires_existing_character_and_valid_status(self):
+        with self.assertRaisesRegex(ValueError, "character must exist"):
+            upsert_character_knowledge(self.db, glyph="明", knowledge={})
+        upsert_character(self.db, glyph="明")
+        with self.assertRaisesRegex(ValueError, "knowledge_status"):
+            upsert_character_knowledge(self.db, glyph="明", knowledge={}, knowledge_status="approved")
+        with self.assertRaisesRegex(ValueError, "JSON object"):
+            upsert_character_knowledge(self.db, glyph="明", knowledge=[])
 
     def test_claim_approval_requires_supporting_evidence(self):
         cid=add_claim(self.db,subject_type="character",subject_id="明",predicate="form",claim_text="A claim")
@@ -157,7 +205,7 @@ class KnowledgeStoreTests(unittest.TestCase):
             """)
             try:
                 initialize_database(db)
-                self.assertEqual(4, db.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0])
+                self.assertEqual(5, db.execute("SELECT MAX(version) FROM schema_migrations").fetchone()[0])
                 self.assertEqual(1, db.execute("SELECT COUNT(*) FROM characters WHERE glyph='明'").fetchone()[0])
                 self.assertEqual(1, db.execute("SELECT COUNT(*) FROM components WHERE component_id='old-wood'").fetchone()[0])
                 self.assertEqual(1, db.execute("SELECT COUNT(*) FROM character_form_assessments WHERE glyph='明'").fetchone()[0])
