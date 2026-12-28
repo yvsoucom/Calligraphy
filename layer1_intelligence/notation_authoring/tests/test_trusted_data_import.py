@@ -45,6 +45,26 @@ def sample_package():
             "locator": "p. 12, section 3",
             "metadata": {"edition": "2024"},
         }],
+        "characters": [{
+            "glyph": "明", "script_profile": "standardized_simplified",
+            "language": "zh-Hans", "notes": "Test character.",
+            "document_key": "standard-page-12"
+        }],
+        "character_forms": [{
+            "glyph": "明", "character_form_type": "independent",
+            "evidence_status": "verified",
+            "rationale": "Exact positive-list match in the trusted standard.",
+            "source_ids": ["trusted-standard-example"],
+            "reviewer": "test-reviewer"
+        }],
+        "component_registry_entries": [{
+            "component_id": "KAI.COMP.RI", "glyph": "日",
+            "script_profile": "kaishu", "label": "sun",
+            "role": "component candidate", "registry_status": "candidate",
+            "source_id": "trusted-standard-example",
+            "document_key": "standard-page-12", "registry_version": "test-1.0",
+            "metadata": {"decomposition_status": "candidate"}
+        }],
         "claims": [{
             "record_id": "claim-character-x",
             "subject_type": "character",
@@ -70,6 +90,9 @@ class TrustedDataImportTests(unittest.TestCase):
             self.assertEqual(result["claim_status"], "unreviewed")
             self.assertFalse(result["layer2_promotion"])
             self.assertEqual(result["counts"]["claim_evidence"], 1)
+            self.assertEqual(result["counts"]["characters"], 1)
+            self.assertEqual(result["counts"]["character_forms"], 1)
+            self.assertEqual(result["counts"]["component_registry_entries"], 1)
 
             db = open_knowledge_database(db_path)
             try:
@@ -85,6 +108,14 @@ class TrustedDataImportTests(unittest.TestCase):
                 self.assertEqual(claim["status"], "unreviewed")
                 self.assertEqual(claim["subject_id"], "明")
                 self.assertEqual(evidence["locator"], "p. 12, table 2, row 4")
+                character = db.execute("SELECT * FROM characters WHERE glyph='明'").fetchone()
+                form = db.execute("SELECT * FROM character_form_assessments WHERE glyph='明'").fetchone()
+                component = db.execute("SELECT * FROM component_registry_entries WHERE component_id='KAI.COMP.RI'").fetchone()
+                self.assertEqual(character["language"], "zh-Hans")
+                self.assertEqual(form["character_form_type"], "independent")
+                self.assertEqual(form["evidence_status"], "verified")
+                self.assertEqual(component["glyph"], "日")
+                self.assertEqual(component["registry_status"], "candidate")
                 self.assertIsNotNone(evidence["document_id"])
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM trusted_import_batches").fetchone()[0], 1)
             finally:
@@ -102,6 +133,8 @@ class TrustedDataImportTests(unittest.TestCase):
             try:
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM claims").fetchone()[0], 1)
                 self.assertEqual(db.execute("SELECT COUNT(*) FROM claim_evidence").fetchone()[0], 1)
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM component_registry_entries").fetchone()[0], 1)
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM trusted_import_entity_records").fetchone()[0], 3)
             finally:
                 db.close()
 
