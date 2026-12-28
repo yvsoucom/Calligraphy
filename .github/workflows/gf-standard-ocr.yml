@@ -1,0 +1,80 @@
+# Copyright (c) 2025-2026 Lican Huang
+# SPDX-License-Identifier: MIT
+# See the LICENSE file in the project root for details.
+
+name: GF 0011-0012 OCR candidate extraction
+
+on:
+  push:
+    branches: [research/three-layer-agi]
+    paths:
+      - ".github/workflows/gf-standard-ocr.yml"
+      - "layer1_intelligence/knowledge/extract_gf_standard_ocr.py"
+      - "layer1_intelligence/knowledge/sources/documents/GF0011_GF0012_EXTRACTION.md"
+  workflow_dispatch:
+    inputs:
+      standard:
+        description: "Standard to process"
+        type: choice
+        options: [both, gf0011, gf0012]
+        default: both
+      first_page:
+        description: "First physical PDF page (1-based)"
+        required: false
+        default: "1"
+      last_page:
+        description: "Last physical PDF page (blank means final page)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gf-standard-ocr-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        standard: [gf0011, gf0012]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select requested standard
+        id: select
+        shell: bash
+        run: |
+          requested="${{ inputs.standard || 'both' }}"
+          if [[ "$requested" != "both" && "$requested" != "${{ matrix.standard }}" ]]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.select.outputs.run == 'true'
+        with:
+          python-version: "3.10"
+      - name: Install Poppler and Simplified Chinese OCR
+        if: steps.select.outputs.run == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-chi-sim
+      - name: Generate OCR candidates
+        if: steps.select.outputs.run == 'true'
+        shell: bash
+        run: |
+          args=(--standard "${{ matrix.standard }}" --first-page "${{ inputs.first_page || '1' }}")
+          last_page="${{ inputs.last_page }}"
+          if [[ -n "$last_page" ]]; then args+=(--last-page "$last_page"); fi
+          python -m layer1_intelligence.knowledge.extract_gf_standard_ocr "${args[@]}"
+      - name: Upload unreviewed OCR candidates
+        if: steps.select.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.standard }}-ocr-candidates
+          path: build/gf_standard_ocr/${{ matrix.standard }}_ocr_candidates.json
+          if-no-files-found: error
+          retention-days: 14
