@@ -8678,3 +8678,19 @@ Result:
 This resolves the earlier ambiguity: the lack of SQLite components is **not** caused by rejected status, a script-profile mismatch, or GF 0013 suppression. The tracked SQLite database simply has no `character_decompositions` rows for these 12 glyphs. The previously attached provisional parts therefore remain file-based candidates; the database-first code path has no matching database records to attach for this Li Bai instance.
 
 The diagnostic is read-only and does not modify the database, score, source records, or review statuses. Its JSON report is available from the linked Actions run artifact. No candidate promotion or score regeneration was performed as part of this diagnostic.
+
+
+## 2026-12-29 — Full SQLite character-decomposition row inventory
+
+- User requested all rows in the tracked SQLite `character_decompositions` table and a comparison of stored glyphs and decomposition IDs against the Li Bai audit glyphs.
+- Extended `scripts/diagnose_libai_sqlite_components.py` to enumerate every row in `character_decompositions`, including decomposition ID, glyph, script profile, status, method, notes, parts, source IDs, and review metadata. It also emits a sorted glyph-to-ID inventory. The diagnostic remains read-only and retains the database SHA-256 before/after guard.
+- Commit: `d6511f5de6902a52617125c0f8f43b694018a842`.
+- Diagnostic workflow run: [52368655427](https://github.com/yvsoucom/Calligraphy/actions/runs/52368655427), completed successfully. Artifact ID `18081600319`, name `libai-sqlite-component-diagnostic`.
+- Actual table row count: **3**. All are provisional `candidate` records with script profile `standardized_simplified`, method `ocr_transcription_candidate_unverified`, and source ID `gf0014_2009`. No row has review metadata.
+  - ID `1`: `分` → `八` (sequence 1) + `刀` (sequence 2). Notes say OCR transcription is unverified and positions are deliberately omitted pending visual verification.
+  - ID `2`: `相` → `木` (sequence 1) + `目` (sequence 2). Notes say OCR transcription is unverified and positions are omitted pending visual confirmation.
+  - ID `3`: `朋` → `月` (sequence 1) + `月` (sequence 2). Notes say OCR transcription is unverified and positions are omitted pending visual confirmation.
+- Sorted glyph/ID inventory: `分:[1]`, `朋:[3]`, `相:[2]`.
+- Comparison against the 12 Li Bai target glyphs (`床、前、光、疑、是、地、霜、举、望、低、思、故`): **no glyph overlap** and therefore **no matching decomposition IDs**. There are no additional IDs or alternate script-profile rows for any of those 12 glyphs. The Li Bai score's 12 candidate decompositions remain separate file-based records and are not represented in this SQLite table.
+- The three existing rows all have the different script profile `standardized_simplified`, not `kaishu`; this profile mismatch is an additional reason they would not attach to the Li Bai kaishu score, even if one of their glyphs overlapped. Current result remains 0 matches, 0 attachable records, 0 skipped matching records.
+- No SQLite rows, source records, review statuses, or score contents were modified. The full inventory was printed in the successful workflow log and included in the uploaded JSON artifact.
