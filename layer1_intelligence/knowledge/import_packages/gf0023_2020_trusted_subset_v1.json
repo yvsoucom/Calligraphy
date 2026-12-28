@@ -80,7 +80,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 床; stroke count 7; numeric primary-feature sequence [4,1,3,1,2,3,4]; Chinese feature labels 点、横、撇、横、竖、撇、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 7画表, 床条目"
         }
@@ -96,7 +96,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 前; stroke count 9; numeric primary-feature sequence [4,3,1,2,5,1,1,2,2]; Chinese feature labels 点、撇、横、竖、折、横、横、竖、竖. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 9画表, 前条目; printed page 159"
         }
@@ -112,7 +112,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 明; stroke count 8; numeric primary-feature sequence [2,5,1,1,3,5,1,1]; Chinese feature labels 竖、折、横、横、撇、折、横、横. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 8画表, 明条目"
         }
@@ -128,7 +128,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 月; stroke count 4; numeric primary-feature sequence [3,5,1,1]; Chinese feature labels 撇、折、横、横. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 4画表, 月条目"
         }
@@ -144,7 +144,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 光; stroke count 6; numeric primary-feature sequence [2,4,3,1,3,5]; Chinese feature labels 竖、点、撇、横、撇、折. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 6画表, 光条目"
         }
@@ -160,7 +160,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 是; stroke count 9; numeric primary-feature sequence [2,5,1,1,1,2,1,3,4]; Chinese feature labels 竖、折、横、横、横、竖、横、撇、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 9画表, 是条目"
         }
@@ -176,7 +176,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 地; stroke count 6; numeric primary-feature sequence [1,2,1,5,2,5]; Chinese feature labels 横、竖、横、折、竖、折. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 6画表, 地条目"
         }
@@ -192,7 +192,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 上; stroke count 3; numeric primary-feature sequence [2,1,1]; Chinese feature labels 竖、横、横. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 3画表, 上条目"
         }
@@ -208,7 +208,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 举; stroke count 9; numeric primary-feature sequence [4,4,3,1,3,4,1,1,2]; Chinese feature labels 点、点、撇、横、撇、点、横、横、竖. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 9画表, 举条目"
         }
@@ -224,7 +224,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 头; stroke count 5; numeric primary-feature sequence [4,4,1,3,4]; Chinese feature labels 点、点、横、撇、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 5画表, 头条目"
         }
@@ -240,7 +240,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 低; stroke count 7; numeric primary-feature sequence [3,2,3,5,1,5,4]; Chinese feature labels 撇、竖、撇、折、横、折、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 7画表, 低条目"
         }
@@ -256,7 +256,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 思; stroke count 9; numeric primary-feature sequence [2,5,1,2,1,4,5,4,4]; Chinese feature labels 竖、折、横、竖、横、点、折、点、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 9画表, 思条目"
         }
@@ -272,7 +272,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 故; stroke count 9; numeric primary-feature sequence [1,2,2,5,1,3,1,3,4]; Chinese feature labels 横、竖、竖、折、横、撇、横、撇、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 9画表, 故条目"
         }
@@ -288,7 +288,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 乡; stroke count 3; numeric primary-feature sequence [5,5,3]; Chinese feature labels 折、折、撇. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 3画表, 乡条目"
         }
@@ -304,7 +304,7 @@
       "evidence": [
         {
           "document_key": "gf0023-official-pdf-local-transcription",
-          "relation": "context",
+          "relation": "supports",
           "evidence_text": "Existing Layer-1 local transcription (not a verbatim quotation): glyph 夜; stroke count 8; numeric primary-feature sequence [4,1,3,2,3,5,4,4]; Chinese feature labels 点、横、撇、竖、撇、折、点、点. The local record is marked primary_feature_transcribed, but the repository metadata states individual row-level verification remains pending.",
           "locator": "GF 0023-2020, 8画表, 夜条目; title character"
         }
