@@ -8248,3 +8248,9 @@ The user requested conversion of all four official standard PDFs into both UTF-8
 - The repository test workflow `52280000566` was also queued due to the branch push.
 - No claim is made yet that the TXT/HTML outputs have been generated or published. The run must complete successfully, and the eight files and source-PDF hashes must be checked before calling the conversion complete.
 - No SQLite import, claim promotion, or Layer-2 change is part of this task. The `master` branch remains untouched.
+
+
+### First conversion attempt — failure and correction
+- The first conversion run `52280000762` installed Poppler and Tesseract successfully but failed on the first OCR-required page. Inspection of the traceback identified a Python path-construction bug: `Path.with_suffix(".png")` replaced the page-number suffix instead of appending the image extension.
+- Corrected the image path to append `.png` to the complete rendered-page prefix in commit `9231b4ddd0c988d81b22a2a05044b25dc16abed8`.
+- The first attempt stopped before output verification/publication. A fresh run on the corrected converter is required. No generated outputs were published by that failed attempt; source PDFs remained unchanged.
