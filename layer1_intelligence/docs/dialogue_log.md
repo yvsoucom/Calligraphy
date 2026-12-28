@@ -7935,3 +7935,15 @@ This completes the first scoped trusted-source import. Further source rows shoul
 The 514 individual GF 0014—2009 component rows have **not** been imported. The official standard's aggregate statistics are recorded, but a complete and reliable row-level transcription has not yet been established. A third-party user-uploaded OCR rendering was inspected and rejected as sufficient evidence for bulk promotion. Do not label the 394 project registry entries as the GF 0014 514-component table. The next import should transcribe and validate the official GF 0014 table (including sequence/group IDs, main/variant forms, names and examples) against an authoritative document before adding those rows.
 
 No Layer-2 component registry, score instance, or composer output was changed by this import package. `master` remains untouched. All claims imported by the package remain `unreviewed`; the exact GF 0013 list membership assessments are marked verified only within their stated simplified-standard scope.
+
+
+### Execution and validation result
+
+- Trusted import workflow **52192724826** completed successfully on 2026-12-28.
+- Imported package batch `gf0013-independent-256-and-script-component-registries-2026-12-28-v1`: 7 sources, 7 source documents, 256 character rows, 256 character-form assessments, 394 script-scoped component registry entries, 257 claims and 257 claim-evidence records.
+- The earlier GF 0023—2020 trusted batch was detected as `already_imported`; no duplicate records were created.
+- SQLite `integrity_check`, `foreign_key_check`, WAL checkpoint and database-only publication checks passed.
+- Database-only publication commit: `b56c630bd7c0a16b91d698bd1a90d00865095123`.
+- Repository test workflow **52192724863** completed successfully: CWSR v1.2.1 schema/semantic conformance and the complete unittest suite both passed.
+- The import workflow's database publication retry/rebase was exercised and succeeded after the branch advanced. This fixes the earlier concurrent-push rejection observed in runs 52192479301, 52192515690 and 52192631802.
+- The 514 individual GF 0014—2009 component rows remain pending; only the aggregate count claim and existing script-specific candidate registries are in the database.
