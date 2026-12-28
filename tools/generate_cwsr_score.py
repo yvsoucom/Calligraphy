@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate and validate a Layer-2 CWSR score from a generic authoring request."""
+"""Generate and validate a Layer-2 CWSR score from a generic authoring request.\n\nThe --no-research-persistence option keeps this score-generation run from writing\ncharacter-form research attempts or candidates into the shared Layer-1 database.\n"""
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
