@@ -283,8 +283,8 @@ def initialize_database(db: sqlite3.Connection) -> None:
     # DDL above creates missing tables; all versioned data migration work below is atomic.
     db.execute("BEGIN IMMEDIATE")
     try:
-        _migrate_schema_v4(db)
         if db.execute("SELECT 1 FROM schema_migrations WHERE version=?", (SCHEMA_VERSION,)).fetchone() is None:
+            _migrate_schema_v4(db)
             db.execute("INSERT INTO schema_migrations VALUES(?,?)", (SCHEMA_VERSION,_now()))
         db.commit()
     except Exception:
