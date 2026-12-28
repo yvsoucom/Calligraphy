@@ -8578,3 +8578,8 @@ Li Bai run #66 (`52358324089`) passed the focused test commands but failed the n
 The responsible integration test is `test_source_transcription_composes_real_yan_family_temple_excerpt` in `test_general_cwsr_composer.py`. It called `compose_score()` with the real Layer-1 knowledge root and default web-research settings. With no Brave key, the character-form research branch skipped searching but persisted a zero-candidate research run into the default shared SQLite database. The earlier missing-key unit test was already changed to disable persistence; this separate integration test still had the side effect.
 
 The test is an offline score-composition/validation test, not a test of web discovery or persistence. It now explicitly sets `use_web_research=False` and `persist_research_reports=False`. The intermediate post-test database guard remains in place to prove that focused tests no longer mutate the tracked database before generation. A metadata-only request-header update triggers the next workflow run; poem text and authoring directives remain unchanged.
+
+
+### Generator syntax correction
+
+Li Bai run #68 (`52358616471`) confirmed that the post-focused-test database guard passes, proving the focused test suite no longer changes the tracked database. The generation step then stopped on a Python syntax error in `tools/generate_cwsr_score.py`: while normalizing the CLI docstring's escaped newlines, the same replacement unintentionally converted the coverage-output string literal `"\\n"` into a literal line break. Corrected that one string literal; no generation logic or database policy changed. The next workflow run will recheck generation, the final database guard, ephemeral coverage validation and score-only publication.

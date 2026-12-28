@@ -56,8 +56,7 @@ def main() -> int:
     )
     args.coverage_report.parent.mkdir(parents=True, exist_ok=True)
     args.coverage_report.write_text(
-        json.dumps(coverage, ensure_ascii=False, indent=2) + "
-",
+        json.dumps(coverage, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print(f"Generated and validated: {output}")
