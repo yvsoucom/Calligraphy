@@ -14,7 +14,7 @@ import sqlite3
 from typing import Any, Iterable
 
 DEFAULT_DATABASE_PATH = Path(__file__).resolve().parents[2] / "data" / "layer1_intelligence" / "knowledge.sqlite3"
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 
 
 def _now() -> str:
@@ -130,6 +130,20 @@ def initialize_database(db: sqlite3.Connection) -> None:
     CREATE TABLE IF NOT EXISTS trusted_import_records(
       record_id INTEGER PRIMARY KEY, batch_id TEXT NOT NULL REFERENCES trusted_import_batches(batch_id),
       record_type TEXT NOT NULL CHECK(record_type IN ('source','document','claim')),
+      external_id TEXT NOT NULL, local_id TEXT NOT NULL, payload_sha256 TEXT NOT NULL,
+      UNIQUE(batch_id,record_type,external_id));
+    CREATE TABLE IF NOT EXISTS component_registry_entries(
+      component_id TEXT PRIMARY KEY, glyph TEXT NOT NULL, script_profile TEXT NOT NULL,
+      label TEXT, role TEXT, registry_status TEXT NOT NULL,
+      source_id TEXT NOT NULL REFERENCES sources(source_id),
+      document_id INTEGER NOT NULL REFERENCES source_documents(document_id),
+      registry_version TEXT NOT NULL, metadata_json TEXT NOT NULL DEFAULT '{}',
+      created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+    CREATE INDEX IF NOT EXISTS idx_component_registry_glyph
+      ON component_registry_entries(glyph,script_profile);
+    CREATE TABLE IF NOT EXISTS trusted_import_entity_records(
+      record_id INTEGER PRIMARY KEY, batch_id TEXT NOT NULL REFERENCES trusted_import_batches(batch_id),
+      record_type TEXT NOT NULL CHECK(record_type IN ('character','character_form','component_registry_entry')),
       external_id TEXT NOT NULL, local_id TEXT NOT NULL, payload_sha256 TEXT NOT NULL,
       UNIQUE(batch_id,record_type,external_id));
     """)
