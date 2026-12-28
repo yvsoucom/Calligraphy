@@ -121,6 +121,56 @@ class TrustedDataImportTests(unittest.TestCase):
             finally:
                 db.close()
 
+    def test_candidate_decomposition_import_stays_unapproved_and_is_idempotent(self):
+        package = sample_package()
+        package["decompositions"] = [{
+            "record_id": "candidate-ming-decomposition",
+            "glyph": "明",
+            "script_profile": "standardized_simplified",
+            "method": "ocr_transcription_candidate_unverified",
+            "notes": "Illustrative test only; not an approved decomposition.",
+            "parts": [
+                {"glyph": "日", "role": "structural_component"},
+                {"glyph": "月", "role": "structural_component"},
+            ],
+            "source_id": "trusted-standard-example",
+            "document_key": "standard-page-12",
+            "evidence_text": "The source excerpt explicitly displays the proposed component relation.",
+            "locator": "p. 12, table 2, row 4",
+        }]
+        with tempfile.TemporaryDirectory() as temp:
+            db_path = Path(temp) / "knowledge.sqlite3"
+            result = import_trusted_package(package, database_path=db_path)
+            self.assertEqual(result["counts"]["decompositions"], 1)
+            self.assertEqual(result["counts"]["decomposition_evidence"], 1)
+            self.assertFalse(result["layer2_promotion"])
+            db = open_knowledge_database(db_path)
+            try:
+                row = db.execute("SELECT * FROM character_decompositions").fetchone()
+                evidence = db.execute("SELECT * FROM decomposition_evidence").fetchone()
+                self.assertEqual(row["status"], "candidate")
+                self.assertEqual(row["method"], "ocr_transcription_candidate_unverified")
+                self.assertEqual([x["glyph"] for x in __import__("json").loads(row["parts_json"])], ["日", "月"])
+                self.assertEqual(evidence["locator"], "p. 12, table 2, row 4")
+                self.assertEqual(db.execute("SELECT COUNT(*) FROM components").fetchone()[0], 2)
+            finally:
+                db.close()
+            repeated = import_trusted_package(package, database_path=db_path)
+            self.assertEqual(repeated["status"], "already_imported")
+
+    def test_candidate_decomposition_rejects_unknown_document(self):
+        package = sample_package()
+        package["decompositions"] = [{
+            "record_id": "bad-decomposition", "glyph": "明",
+            "script_profile": "standardized_simplified", "method": "test",
+            "parts": [{"glyph": "日"}, {"glyph": "月"}],
+            "source_id": "trusted-standard-example", "document_key": "missing",
+            "evidence_text": "example", "locator": "p. 1",
+        }]
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaisesRegex(ValueError, "unknown document_key"):
+                import_trusted_package(package, database_path=Path(temp) / "knowledge.sqlite3")
+
     def test_identical_package_is_idempotent(self):
         with tempfile.TemporaryDirectory() as temp:
             db_path = Path(temp) / "knowledge.sqlite3"
