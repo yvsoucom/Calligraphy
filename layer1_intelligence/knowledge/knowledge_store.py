@@ -14,7 +14,7 @@ import sqlite3
 from typing import Any, Iterable
 
 DEFAULT_DATABASE_PATH = Path(__file__).resolve().parents[2] / "data" / "layer1_intelligence" / "knowledge.sqlite3"
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 
 
 def _now() -> str:
@@ -127,6 +127,22 @@ def _migrate_schema_v4(db: sqlite3.Connection) -> None:
                part.get('position'),part.get('raw_token'),_json({k:v for k,v in part.items() if k not in
                  {'glyph','component_glyph','operator','operator_glyph','role','position','sequence','parent_sequence','node_type','raw_token'}})))
             prior[int(part.get('sequence',index))] = int(cur.lastrowid)
+
+
+def _migrate_schema_v5(db: sqlite3.Connection) -> None:
+    """Add a versioned JSON knowledge document without denormalizing core relations."""
+    db.execute("""CREATE TABLE IF NOT EXISTS character_knowledge_documents(
+      glyph TEXT PRIMARY KEY REFERENCES characters(glyph) ON DELETE CASCADE,
+      knowledge_schema_version TEXT NOT NULL,
+      knowledge_status TEXT NOT NULL
+        CHECK(knowledge_status IN ('unknown','candidate','source_supported','reviewed','validated')),
+      knowledge_json TEXT NOT NULL,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL)""")
+    db.execute("""CREATE INDEX IF NOT EXISTS idx_character_knowledge_status
+      ON character_knowledge_documents(knowledge_status,glyph)""")
+
+
 
 def initialize_database(db: sqlite3.Connection) -> None:
     """Apply additive schema migrations; never delete existing knowledge."""
@@ -283,9 +299,12 @@ def initialize_database(db: sqlite3.Connection) -> None:
     # DDL above creates missing tables; all versioned data migration work below is atomic.
     db.execute("BEGIN IMMEDIATE")
     try:
-        if db.execute("SELECT 1 FROM schema_migrations WHERE version=?", (SCHEMA_VERSION,)).fetchone() is None:
+        if db.execute("SELECT 1 FROM schema_migrations WHERE version=4").fetchone() is None:
             _migrate_schema_v4(db)
-            db.execute("INSERT INTO schema_migrations VALUES(?,?)", (SCHEMA_VERSION,_now()))
+            db.execute("INSERT INTO schema_migrations VALUES(?,?)", (4,_now()))
+        if db.execute("SELECT 1 FROM schema_migrations WHERE version=5").fetchone() is None:
+            _migrate_schema_v5(db)
+            db.execute("INSERT INTO schema_migrations VALUES(?,?)", (5,_now()))
         db.commit()
     except Exception:
         db.rollback()
@@ -325,6 +344,74 @@ def upsert_character(db: sqlite3.Connection, *, glyph: str, script_profile: str 
       language=COALESCE(excluded.language,characters.language),
       notes=COALESCE(excluded.notes,characters.notes),updated_at=excluded.updated_at""",
       (glyph,f"U+{ord(glyph):04X}",script_profile,language,notes,now,now))
+
+
+
+def upsert_character_knowledge(db: sqlite3.Connection, *, glyph: str,
+                               knowledge: dict[str, Any],
+                               knowledge_schema_version: str = "1.0.0",
+                               knowledge_status: str = "candidate",
+                               actor: str | None = None) -> None:
+    """Store an extensible character-knowledge JSON document and audit its revision.
+
+    Character identity, claims, evidence, decomposition relations and review
+    decisions remain relational. The JSON document holds evolving semantic and
+    script-specific knowledge and should reference relational IDs where available.
+    """
+    glyph = _required(glyph, "glyph")
+    if len(glyph) != 1:
+        raise ValueError("glyph must be exactly one Unicode code point")
+    if not isinstance(knowledge, dict):
+        raise ValueError("knowledge must be a JSON object")
+    version = _required(knowledge_schema_version, "knowledge_schema_version")
+    allowed = {"unknown", "candidate", "source_supported", "reviewed", "validated"}
+    if knowledge_status not in allowed:
+        raise ValueError(f"knowledge_status must be one of {sorted(allowed)}")
+    if db.execute("SELECT 1 FROM characters WHERE glyph=?", (glyph,)).fetchone() is None:
+        raise ValueError("character must exist before character knowledge is stored")
+    after = _json(knowledge)
+    row = db.execute("SELECT knowledge_schema_version,knowledge_status,knowledge_json,created_at "
+                     "FROM character_knowledge_documents WHERE glyph=?", (glyph,)).fetchone()
+    before = None if row is None else _json({
+        "knowledge_schema_version": row["knowledge_schema_version"],
+        "knowledge_status": row["knowledge_status"],
+        "knowledge": json.loads(row["knowledge_json"]),
+    })
+    now = _now()
+    db.execute("""INSERT INTO character_knowledge_documents
+      (glyph,knowledge_schema_version,knowledge_status,knowledge_json,created_at,updated_at)
+      VALUES(?,?,?,?,?,?)
+      ON CONFLICT(glyph) DO UPDATE SET
+        knowledge_schema_version=excluded.knowledge_schema_version,
+        knowledge_status=excluded.knowledge_status,
+        knowledge_json=excluded.knowledge_json,
+        updated_at=excluded.updated_at""",
+      (glyph, version, knowledge_status, after, now, now))
+    after_record = _json({"knowledge_schema_version": version,
+                          "knowledge_status": knowledge_status,
+                          "knowledge": knowledge})
+    db.execute("""INSERT INTO knowledge_revisions
+      (entity_type,entity_id,operation,actor,before_json,after_json,created_at)
+      VALUES('character_knowledge',?,?,?,?,?,?)""",
+      (glyph, "upsert", actor, before, after_record, now))
+
+
+def get_character_knowledge(db: sqlite3.Connection, *, glyph: str) -> dict[str, Any] | None:
+    """Return the current character-knowledge document with decoded JSON."""
+    row = db.execute("""SELECT glyph,knowledge_schema_version,knowledge_status,
+      knowledge_json,created_at,updated_at
+      FROM character_knowledge_documents WHERE glyph=?""", (_required(glyph, "glyph"),)).fetchone()
+    if row is None:
+        return None
+    return {
+        "glyph": row["glyph"],
+        "knowledge_schema_version": row["knowledge_schema_version"],
+        "knowledge_status": row["knowledge_status"],
+        "knowledge": json.loads(row["knowledge_json"]),
+        "created_at": row["created_at"],
+        "updated_at": row["updated_at"],
+    }
+
 
 
 def upsert_component(db: sqlite3.Connection, *, component_id: str, glyph: str,
