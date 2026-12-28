@@ -25,9 +25,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Retrieve schema-v3 production database snapshot
+      - name: Retrieve older master-branch production database snapshot
         run: |
-          git fetch --no-tags origin a40117a4cb80034c663762e1b019baed57c5e4da
+          git fetch --no-tags origin 76aec5fbd18c8a658f49e037574f3baa05428e95
           git show FETCH_HEAD:data/layer1_intelligence/knowledge.sqlite3 > /tmp/knowledge-v3-baseline.sqlite3
           test -s /tmp/knowledge-v3-baseline.sqlite3
       - name: Run read-only real-data migration audit
