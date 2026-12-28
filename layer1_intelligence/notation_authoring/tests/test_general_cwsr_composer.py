@@ -545,7 +545,10 @@ class GeneralComposerTests(unittest.TestCase):
                 "sha256": "cddd29cfe88163bb2c4e57b95632cf8d013c5b687418f08fdb891248063941fd",
             }],
         )
-        score, report = compose_score(request, allow_proposed=True)
+        score, report = compose_score(
+            request, allow_proposed=True,
+            use_web_research=False, persist_research_reports=False,
+        )
         self.assertEqual(score["work"]["text"], text)
         self.assertEqual(
             score["work"]["information"]["attributes"]["original_transcription_with_punctuation"],

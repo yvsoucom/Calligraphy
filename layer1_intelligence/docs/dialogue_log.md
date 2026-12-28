@@ -8569,3 +8569,12 @@ The full Calligraphy test-suite run `52358025404` (run #2528) completed successf
 
 
 A metadata-only request-header comment was added to trigger the Li Bai workflow with the intermediate post-test database guard. The poem text and authoring directives are unchanged. The score-generation CLI docstring was normalized to real line breaks; no behavior changed in that documentation-only correction.
+
+
+### Remaining test-side write identified
+
+Li Bai run #66 (`52358324089`) passed the focused test commands but failed the new intermediate guard immediately after them; score generation was skipped. This isolates the remaining mutation to the focused tests, not the score-generation command.
+
+The responsible integration test is `test_source_transcription_composes_real_yan_family_temple_excerpt` in `test_general_cwsr_composer.py`. It called `compose_score()` with the real Layer-1 knowledge root and default web-research settings. With no Brave key, the character-form research branch skipped searching but persisted a zero-candidate research run into the default shared SQLite database. The earlier missing-key unit test was already changed to disable persistence; this separate integration test still had the side effect.
+
+The test is an offline score-composition/validation test, not a test of web discovery or persistence. It now explicitly sets `use_web_research=False` and `persist_research_reports=False`. The intermediate post-test database guard remains in place to prove that focused tests no longer mutate the tracked database before generation. A metadata-only request-header update triggers the next workflow run; poem text and authoring directives remain unchanged.
