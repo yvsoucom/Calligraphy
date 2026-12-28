@@ -82,18 +82,25 @@ def compare_preservation(old: sqlite3.Connection, new: sqlite3.Connection) -> di
             old_map = {key(r): r for r in old_rows}
             new_map = {key(r): r for r in new_rows}
             missing = [k for k in old_map if k not in new_map]
-            changed = [k for k in old_map if k in new_map and old_map[k] != new_map[k]]
+            substantive = [c for c in common if c != "updated_at"]
+            changed = [k for k in old_map if k in new_map and any(
+                old_map[k][c] != new_map[k][c] for c in substantive
+            )]
+            timestamp_drift = [k for k in old_map if k in new_map and
+                               "updated_at" in common and old_map[k]["updated_at"] != new_map[k]["updated_at"]]
             changed_details = []
             for k in changed[:10]:
                 columns = {
                     c: {"baseline": old_map[k][c], "current": new_map[k][c]}
-                    for c in common if old_map[k][c] != new_map[k][c]
+                    for c in substantive if old_map[k][c] != new_map[k][c]
                 }
                 changed_details.append({"key": list(k), "changed_columns": columns})
             results[table] = {
                 "status": "preserved" if not missing and not changed else "differences",
                 "baseline_rows": len(old_rows), "current_rows": len(new_rows),
                 "missing_baseline_rows": len(missing), "changed_common_column_rows": len(changed),
+                "updated_at_drift_rows": len(timestamp_drift),
+                "updated_at_drift_key_samples": [list(k) for k in timestamp_drift[:10]],
                 "added_current_rows": max(0, len(new_rows) - len(old_rows)),
                 "primary_key": pk,
                 "missing_key_samples": [list(k) for k in missing[:10]],
@@ -101,8 +108,9 @@ def compare_preservation(old: sqlite3.Connection, new: sqlite3.Connection) -> di
                 "changed_column_samples": changed_details,
             }
         else:
-            old_counter = Counter(tuple(r[c] for c in common) for r in old_rows)
-            new_counter = Counter(tuple(r[c] for c in common) for r in new_rows)
+            substantive = [c for c in common if c != "updated_at"]
+            old_counter = Counter(tuple(r[c] for c in substantive) for r in old_rows)
+            new_counter = Counter(tuple(r[c] for c in substantive) for r in new_rows)
             missing = sum((old_counter - new_counter).values())
             results[table] = {
                 "status": "preserved" if not missing else "differences",
@@ -114,6 +122,7 @@ def compare_preservation(old: sqlite3.Connection, new: sqlite3.Connection) -> di
         "current_table_count": len(new_tables),
         "new_tables": sorted(new_tables - old_tables),
         "tables": results,
+        "volatile_columns_reported_separately": ["updated_at"],
         "all_baseline_tables_present": all(x["status"] != "table_missing" for x in results.values()),
         "baseline_rows_preserved": all(
             x["status"] == "preserved" for x in results.values()
