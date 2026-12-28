@@ -310,6 +310,84 @@ class GeneralComposerTests(unittest.TestCase):
             self.assertEqual(partial[0]["applies_to"], ["char-yong"])
             self.assertFalse(partial[0]["coverage_complete"])
 
+    def test_sqlite_candidate_decomposition_is_attached_before_file_candidates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            database_path = Path(tmp) / "knowledge.sqlite3"
+            db = open_knowledge_database(database_path)
+            try:
+                upsert_character(db, glyph="床", script_profile="kaishu", language="zh-Hans")
+                upsert_source(
+                    db, source_id="sqlite-candidate-source", title="Candidate component evidence",
+                    url="https://example.org/sqlite-candidate", source_type="test",
+                )
+                decomposition_id = add_decomposition_candidate(
+                    db, glyph="床", script_profile="kaishu",
+                    parts=[
+                        {"glyph": "广", "role": "structural_component", "position": "enclosing"},
+                        {"glyph": "木", "role": "structural_component", "position": "enclosed"},
+                    ],
+                    source_ids=["sqlite-candidate-source"],
+                    method="reviewable_database_candidate",
+                    notes="Candidate entered for composer integration test.",
+                    created_by="test",
+                )
+                add_decomposition_evidence(
+                    db, decomposition_id=decomposition_id,
+                    source_id="sqlite-candidate-source",
+                    evidence_text="Synthetic test evidence for candidate attachment.",
+                    locator="test fixture, decomposition record",
+                )
+                db.commit()
+            finally:
+                db.close()
+
+            score, report = compose_score(
+                AuthoringRequest(text="床", script_profile="kaishu", language="zh-Hans"),
+                knowledge_root=ROOT / "layer1_intelligence" / "knowledge",
+                knowledge_database_path=database_path,
+                use_web_research=False,
+                persist_research_reports=False,
+            )
+
+        character = score["work"]["pages"][0]["lines"][0]["characters"][0]
+        structure = character["information"]["attributes"]["character_component_structure"]
+        self.assertEqual(structure["status"], "SQLITE_DECOMPOSITION_CANDIDATE")
+        self.assertTrue(structure["review_required"])
+        self.assertEqual(
+            [item["glyph"] for item in character["components"]],
+            ["广", "木"],
+        )
+        self.assertTrue(all(
+            item["decomposition_status"] == "candidate"
+            and item["origin"] == "sourced"
+            and item["source_refs"] == ["sqlite-candidate-source"]
+            for item in character["components"]
+        ))
+        self.assertEqual(
+            structure["candidate_decompositions"][0]["decomposition_id"],
+            decomposition_id,
+        )
+        self.assertEqual(
+            structure["candidate_decompositions"][0]["evidence"][0]["locator"],
+            "test fixture, decomposition record",
+        )
+        self.assertEqual(
+            report["sqlite_component_decompositions"]["candidate_occurrences_attached"],
+            1,
+        )
+        self.assertEqual(
+            report["sqlite_component_decompositions"]["components_attached"],
+            2,
+        )
+        # The file-based MIT candidate for 床 must not replace the DB candidate.
+        self.assertEqual(structure["status"], "SQLITE_DECOMPOSITION_CANDIDATE")
+        self.assertIn(
+            f"prov-layer1-sqlite-decomposition-{decomposition_id}",
+            structure["provenance_refs"],
+        )
+        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        self.assertEqual([], list(Draft202012Validator(schema).iter_errors(score)))
+
     def test_sqlite_retrieval_is_fail_soft_when_database_is_missing(self):
         with tempfile.TemporaryDirectory() as tmp:
             result = retrieve_sqlite_knowledge(Path(tmp) / "missing.sqlite3",
