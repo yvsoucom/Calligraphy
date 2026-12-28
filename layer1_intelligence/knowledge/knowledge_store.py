@@ -493,7 +493,8 @@ def record_character_form_assessment(db: sqlite3.Connection, *, glyph: str,
       (glyph,character_form_type,evidence_status,review_required,rationale,source_ids_json,reviewer,created_at,taxonomy_concept_id)
       VALUES(?,?,?,?,?,?,?,?,?)""",
       (glyph,character_form_type,evidence_status,int(evidence_status!="verified"),
-       _required(rationale,"rationale"),_json(src),reviewer,_now(),\n       'cwsr.work.character.structure.single_component' if character_form_type=='independent' else 'cwsr.work.character.structure.compound_character'))
+       _required(rationale,"rationale"),_json(src),reviewer,_now(),
+       'cwsr.work.character.structure.single_component' if character_form_type=='independent' else 'cwsr.work.character.structure.compound_character'))
     return int(cur.lastrowid)
 
 
