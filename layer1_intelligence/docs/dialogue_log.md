@@ -7888,3 +7888,20 @@ The user clarified that the first data-import target is **trusted data** and ask
 3. `layer1_intelligence/notation_authoring/tests/test_trusted_data_import.py`
 4. `layer1_intelligence/knowledge/README.md`
 5. `layer1_intelligence/docs/dialogue_log.md`
+
+
+### Execution update — first trusted package imported
+
+A follow-up repository audit found an existing, explicitly scoped official-source transcription package for **GF 0023-2020**. The first trusted import was therefore completed from the repository's existing source metadata and curated Kaishu sequence file.
+
+- Source: Ministry of Education and National Language Commission, PRC, GF 0023-2020 official standard PDF.
+- Source-level trust is scoped to official source identity and the declared Mainland China standardized regular-script character-form domain. Rights remain `unknown` / redistribution not verified; no license was inferred.
+- Imported **15** existing local character transcriptions whose records were marked `primary_feature_transcribed`. Each is a Layer-1 claim with the local transcription, primary-feature codes, character, and source table locator retained as supporting evidence. Evidence explicitly says it is a local transcription, not a verbatim quotation.
+- Excluded **4** glyphs marked `unverified_pending_source_row_extraction` (静、疑、霜、望); no unsupported sequences were created.
+- All 15 claims remain `unreviewed`. The existing metadata says individual row-level verification against the official PDF remains pending. No claim was approved and no Layer-2 score or taxonomy was changed.
+- Added a guarded GitHub Actions workflow that imports package JSON files, validates SQLite integrity and foreign keys, checkpoints WAL, rejects unrelated workspace changes, and commits only the tracked SQLite database.
+- First import workflow run **52191948571** completed successfully. It reported 1 source, 1 source document, 15 claims and 15 evidence records; SQLite integrity, foreign-key and checkpoint validation passed.
+- Database-only publication commit: `4732f6edd649ed8f249a17c343fd674c141f9c34`. The commit changed only `data/layer1_intelligence/knowledge.sqlite3`.
+- The trusted-import implementation and focused tests had already passed the repository test workflow **52191650626** (CWSR/Layer-1 authoring checks and complete unittest suite). The later import workflow independently validated the migrated/populated database.
+
+This completes the first scoped trusted-source import. Further source rows should enter only through explicit packages with provenance and source-scope review; the four excluded glyphs remain gaps until their exact official rows are verified.
