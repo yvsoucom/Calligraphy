@@ -8200,3 +8200,15 @@ The prior full unit-test run `52268567834` completed successfully, including CWS
 - Correction commit: `04d93a9fa148f75f517274a983963c44967477bb`.
 - A new import workflow run `52269945797` and test-suite run `52269945771` were queued for the corrected commit. Their final results were not yet available when this note was appended. The failed earlier import run is `52269837164`; see its job log for the document-provenance collision.
 - No claim is made that the revised source assessments have reached SQLite until the queued import run succeeds and the resulting database commit is verified.
+
+### Follow-up: confirmed GF 0011/GF 0012 scope import and tracked database publication
+
+- Corrected import workflow `52269945797` completed successfully on source commit `04d93a9fa148f75f517274a983963c44967477bb`.
+- Importer result for batch `gf0011-gf0012-authoritative-source-scope-2026-12-28-v3`: 2 sources, 2 documents, 4 claims and 4 claim-evidence records imported. The claims remain `unreviewed`; no Layer-2 promotion occurred. This is scope/authority metadata import only, not the 201+100 GF 0011 rows or 20,902 GF 0012 assignments.
+- Existing GF 0013 batch was recognized as already imported: 256 characters, 256 character forms, 257 claims/evidence records, 394 component-registry entries, 7 sources and 7 documents. The existing GF 0014 aggregate claim remains aggregate metadata, not the 514 individual component rows.
+- Import workflow passed SQLite `PRAGMA integrity_check`, `PRAGMA foreign_key_check`, WAL checkpoint/sidecar checks, and its database-only publication guard.
+- GitHub Actions then committed only `data/layer1_intelligence/knowledge.sqlite3` as `bb661dc99bcc4e51a3b56ad0bd554b5d19bfb46d` (commit message: “Import reviewed-source candidates into Layer-1 knowledge database”). Compare against parent `2f1df9d31e14db9286f56ed543d6e1c76d36c995` confirms that this database was the sole changed file. The branch head was verified as `bb661dc99bcc4e51a3b56ad0bd554b5d19bfb46d`.
+- The first test run `52269945771` was cancelled because the workflow's concurrency group uses `cancel-in-progress: true`; the database-import workflow's bot commit triggered a new push and cancelled the test run. The cancelled job was explicitly rerun as job `161649146025`; at the time of this log update it had passed setup/dependency installation and was executing CWSR v1.2.1 conformance tests. Full unittest completion is still pending and must be checked separately.
+- This reveals a CI orchestration issue: the test workflow's concurrency cancellation can interrupt a test run when the import workflow publishes its database commit. Consider changing concurrency grouping or cancellation behavior in a separately reviewed change; no workflow code was changed in this continuation.
+- The full GF 0011–0014 row-level extraction remains outstanding. No claim is made that any complete radical catalogue, radical assignment table or GF 0014 component list has been imported.
+- No master-branch changes, Layer-2 notation changes, or content outside the tracked Layer-1 SQLite database were made by the automated import publication.
