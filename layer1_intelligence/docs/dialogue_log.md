@@ -9131,3 +9131,34 @@ The user authorized use of the updated trusted-data importer to update the track
 - README correction was made on `research/three-layer-agi` only. `master` was not modified.
 - Before or after the authorized importer run, verify package-level conflict handling, all imported record categories, idempotency, SQLite `PRAGMA integrity_check`, `PRAGMA foreign_key_check`, schema version 6, WAL checkpointing, and preservation of existing production data. A successful preview alone is not evidence that the tracked database was updated.
 - Keep source provenance, duplicate source-specific component identities, alternative decompositions and unresolved records. Trusted source status is not the same as factual review or Layer-2 promotion.
+
+
+## 2026-12-29 — JSON-native Layer-2 contracts and taxonomy extension
+
+**User direction**
+
+The user directed that this work proceed on `research/three-layer-agi`, adding JSON Schemas and taxonomy JSON in Layer 2 for the knowledge structures previously represented in the Layer-1 SQLite schema, and asked that this discussion be saved. The user also expressed the architectural preference that JSON Schema plus JSON instances are canonical because they are portable and can be handled by other agents; SQLite should not be the knowledge source of truth.
+
+**Architecture decision recorded**
+
+- JSON Schema defines structural contracts and validation constraints.
+- Taxonomy JSON defines reusable semantic concepts and controlled notation vocabulary. Taxonomies must not contain one concept per character glyph.
+- JSON instances represent character identities, script-specific character forms, component entities/forms, character-structure assessments, recursive decomposition trees and CWSR scores.
+- CWSR remains one notation system with exactly three semantic domains: WORK, RHYTHM and PERFORMANCE. Stroke, character, line, page and whole-work are shared scopes, not additional domains.
+- Character identity is separate from script-specific form. Component entity identity is separate from its glyph-bearing form. Equal glyphs/labels do not imply equal entity identity; source- and script-specific alternatives remain distinct until reviewed.
+- Decomposition records retain exact raw expressions, recursive ordered nodes, source/document/record identity, script scope, analysis model, evidence references and epistemic/review status. IDS structure does not establish etymology, stroke order, geometry or brush trajectory.
+- Source acquisition, source/document identity, rights, claims, evidence payloads, research runs/candidates, source assessments, review decisions, import provenance and revision history remain Layer-1 responsibilities. They must not be converted into CWSR taxonomy concepts. Layer-2 instances point to Layer-1 evidence through stable references.
+- SQLite is a transitional operational store or optional disposable cache/index, not canonical knowledge. Existing SQLite data must not be deleted or transformed until a separately approved, lossless JSON migration and parity audit is complete. The current composer SQLite-first retrieval path remains to be refactored in a later task.
+
+**Files added on `research/three-layer-agi`**
+
+- Layer-2 schemas: `cwsr-character-identity.schema.json`, `cwsr-character-form.schema.json`, `cwsr-character-structure-assessment.schema.json`, `cwsr-component-entity.schema.json`, `cwsr-component-form.schema.json`, `cwsr-character-decomposition.schema.json`, `cwsr-source-reference.schema.json` and `cwsr-evidence-reference.schema.json`.
+- WORK taxonomy partitions: `character_analysis_models.json` (six concepts) and `decomposition_node_types.json` (three concepts). The WORK manifest now declares 11 concept partitions and 182 concepts; existing IDs and prior concepts are retained.
+- Table-by-table architecture map: `layer2_notation/notation_system/ontology/sqlite-v6-to-json-contract-map.json`, covering all 25 tables in the current schema-v6 DDL and distinguishing Layer-1 governance/provenance records from Layer-2 notation instances and derived indexes.
+- Layer-2 and Layer-1 README notes clarify JSON-native direction and the transitional status of SQLite.
+
+**Validation and limits**
+
+All newly authored JSON documents were parsed as JSON before creation. The two new taxonomy partitions were constructed with the existing CWSR concept-record shape, correct WORK-prefixed IDs and PROPOSED status. This change has not yet run the repository's JSON Schema validator, taxonomy loader, Python test suite or GitHub Actions; no claim of runtime validation or CI success is made here. The mapping is an architecture contract, not a data export.
+
+No SQLite data was exported, imported, modified or deleted. No character or component instances were bulk-generated, and no source assertions were promoted. `master` was not modified. The next implementation gate is to add Layer-1 JSON Schemas/instances for source and review governance, then build a deterministic lossless exporter and parity audit before changing the composer or retiring SQLite.
