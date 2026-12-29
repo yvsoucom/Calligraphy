@@ -9131,3 +9131,93 @@ The user authorized use of the updated trusted-data importer to update the track
 - README correction was made on `research/three-layer-agi` only. `master` was not modified.
 - Before or after the authorized importer run, verify package-level conflict handling, all imported record categories, idempotency, SQLite `PRAGMA integrity_check`, `PRAGMA foreign_key_check`, schema version 6, WAL checkpointing, and preservation of existing production data. A successful preview alone is not evidence that the tracked database was updated.
 - Keep source provenance, duplicate source-specific component identities, alternative decompositions and unresolved records. Trusted source status is not the same as factual review or Layer-2 promotion.
+
+
+## 2026-12-29 — Isolated clean-v6 Layer-1 database rebuild implemented and validated
+
+**User authorization:** The user explicitly instructed the assistant to carry out the previously proposed clean-v6 rebuild independently. This authorizes implementation on a separate working branch, not replacement of the tracked production database or merge to `master`.
+
+**Branch and safety boundary**
+
+- Working branch: `work/clean-v6-rebuild-2026-12-29`.
+- The work starts from `research/three-layer-agi` commit `bb671af5e6722ce7bf4997d6f9a710909ef0c8ac`.
+- The existing tracked `data/layer1_intelligence/knowledge.sqlite3` was not copied into the clean database, migrated, overwritten, or committed.
+- The clean database was generated as a CI artifact and separately downloaded and checked. It remains a separate artifact; it has not replaced the production database.
+- `master` was not modified or merged.
+
+**Implementation**
+
+- Added standalone DDL at `layer1_intelligence/knowledge/schema/knowledge-v6.sql`. It defines the final schema-v6 structure directly, without replaying migration functions v1–v6 or executing legacy-data backfills.
+- Added `knowledge_store_clean_v6.py` for direct initialization. It refuses to overwrite an existing database, seeds the ten WORK notation-concept references, and records only schema version 6.
+- Added neutral import provenance tables: `import_batches`, `import_record_map`, and `import_decomposition_records`. Mapping-target triggers check that local record IDs point to the expected record type.
+- Added candidate-first package import in `knowledge_package_import.py`. The source and document lifecycle defaults to `candidate`; supplied package trust assessments are retained as unreviewed provenance and do not create `source_assessments` rows. Claims remain unreviewed, component identities/forms remain candidates, and decompositions remain candidates.
+- Source-specific character assertions are preserved in package import provenance rather than overwriting the shared character identity.
+- Added separate human review functions for source and document records. A human source decision does not automatically approve its individual document or create an authority/trust assessment.
+- Preserved the 256 GF0013 character-form assessments' explicit reviewer metadata and narrowly scoped `verified` status. This does not approve the source or source document.
+- Added the deterministic four-package import manifest, source SHA-256 audit, rebuild/validation runner, README, tests, and CI workflow.
+
+**Source inventory and byte-level checks**
+
+- Audited 123 tracked source assets, including the original source-document directory, Calligraphy source/acquisition/foundation assets, import packages, and the referenced Layer-2 taxonomy registries.
+- Checked all 11 package document references. No referenced source file was missing and no package-recorded PDF SHA-256 differed from the actual tracked PDF bytes.
+- The GF0014 PDF SHA-256 recorded by both the component-inventory and OCR-structural packages matched the actual file: `bb554d91ac39dc10470e3186555ca1140c150b678190f63624ecf6f2298dffc6`.
+- The GF0011, GF0012, and GF0013 package documents had no recorded content SHA-256; their actual file SHA-256 values were computed and included in the audit report rather than being silently backfilled into package metadata.
+- Source audit result: 123 files hashed; 11 document checks; zero mismatches; zero unlocated files.
+
+**Clean database results**
+
+The validated clean database was initialized directly from the standalone DDL and imported in this deterministic order: GF0011/GF0012 scope metadata; GF0013 independent-character and five-script component registries; GF0014 514-component inventory; GF0014 structural knowledge/decomposition candidates.
+
+| Record category | Validated count |
+|---|---:|
+| Unique sources | 9 |
+| Source documents | 11 |
+| Claims | 283 |
+| Unique characters | 259 |
+| Character-form assessments | 256 |
+| Component registry entries | 908 |
+| Component entities | 913 |
+| Component forms | 913 |
+| Decomposition candidates | 3 |
+| Normalized decomposition parts | 6 |
+| Decomposition evidence records | 3 |
+| Import batches | 4 |
+| Generic import-record mappings | 1,733 |
+| Typed decomposition import mappings | 3 |
+
+Lifecycle validation:
+
+- All 9 sources have `review_status='candidate'`.
+- All 11 source documents have `review_status='candidate'`.
+- `source_assessments` contains 0 rows.
+- All 283 claims remain `unreviewed`.
+- All 3 decompositions remain `candidate`.
+- All 913 component entities and 913 component forms remain candidates.
+- All 256 GF0013 verified character-form assessments retain a non-empty reviewer field.
+- No legacy `trusted_import_*` tables are present in the clean schema; the neutral import tables are used instead.
+
+The three decomposition candidates are unchanged and unverified:
+
+- 分 → 八 + 刀
+- 相 → 木 + 目
+- 朋 → 月 + 月
+
+All three retain method `ocr_transcription_candidate_unverified`. The importer did not infer additional decompositions, positions, stroke order, or geometry from the component inventory.
+
+**Validation**
+
+- GitHub Actions run `52431745055`: success.
+- GitHub Actions run `52431855002`: success, including the added separate source/document human-review test.
+- Schema version inventory contains exactly `[6]`; the clean database contains 24 tables.
+- `PRAGMA integrity_check` returned `ok`.
+- `PRAGMA foreign_key_check` returned zero violations.
+- The independently downloaded database was checked again: 4,722,688 bytes; SHA-256 `85eeee3ab1871f47ac47615a234c018618e9c4560a98b5c656611115faa81310`.
+- The tracked production database SHA-256 was identical before and after the clean build: `ea1ab3d9ed70c7bcfa3c035b414b57c45507b2fbb96c6717c6b5f35434079306`.
+
+**Artifact and remaining boundary**
+
+- CI database artifact: `knowledge-clean-v6-sqlite` (run artifact ID `18106213148`).
+- CI audit/report artifact: `clean-v6-audit-and-validation` (run artifact ID `18107800644`).
+- Local verification copy: `knowledge_clean_v6.sqlite3`, SHA-256 recorded above.
+- Validation reports: `clean_v6_build_report.json` and `clean_v6_source_audit.json` in the assistant execution workspace.
+- No production database replacement, publication commit, PR merge, or change to `master` was performed. Any later promotion/replacement remains a separate decision requiring explicit user approval and a preservation/rollback plan.
