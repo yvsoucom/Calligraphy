@@ -116,6 +116,7 @@ class CJKCharacterCorpusImporterTests(unittest.TestCase):
                 {"source_id": "yi_bai_ids", "license": "MIT", "sha256": "b" * 64},
             ],
             "data_license_policy": "source-specific",
+            "excluded_inputs": [],
         }
         with tempfile.TemporaryDirectory() as tmp:
             write_corpus(records, Path(tmp), manifest)
