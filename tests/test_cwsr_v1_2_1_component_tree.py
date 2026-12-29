@@ -1,4 +1,4 @@
-"""Regression tests for explicit CWSR v1.2.1 component trees and measured geometry."""
+"""Regression tests for explicit CWSR v1.2.2 component trees and measured geometry."""
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
 from __future__ import annotations
@@ -8,14 +8,14 @@ import json
 import unittest
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+from layer2_notation.notation_system.validation.cwsr_schema_loader import build_score_validator
 
 from layer1_intelligence.notation_authoring.general_cwsr_composer import AuthoringRequest, compose_score
 from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
 from layer2_notation.notation_system.validation.taxonomy_loader import load_all_domain_taxonomies
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
+SCHEMA = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.2.schema.json"
 EMPTY_KNOWLEDGE = Path("/__component_tree_empty_knowledge__")
 CNS_LAND_RECORD = "https://www.cns11643.gov.tw/wordView.jsp?ID=83810&la=0"
 
@@ -87,7 +87,7 @@ def exact_di_tree() -> dict:
 
 class TestComponentTreeV121(unittest.TestCase):
     def setUp(self):
-        self.schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+        self.validator = build_score_validator("1.2.2")
         self.score, self.coverage = compose_score(
             AuthoringRequest(
                 text="地",
@@ -109,7 +109,7 @@ class TestComponentTreeV121(unittest.TestCase):
         self.assertIn("地-root", tree["root"]["node_id"])
         self.assertIn("bounding_box", tree["root"]["children"][0]["geometry"])
         self.assertEqual(self.coverage["component_trees"]["attached_occurrences"], 1)
-        Draft202012Validator(self.schema).validate(self.score)
+        self.validator.validate(self.score)
         self.assertEqual(validate_score(self.score, allow_proposed=True), [])
 
     def test_component_sequences_compose_only_with_sourced_unique_order(self):
@@ -143,7 +143,7 @@ class TestComponentTreeV121(unittest.TestCase):
             ["土", "也"],
         )
         self.assertEqual(coverage["component_stroke_sequence_inference"]["inferred"], 1)
-        Draft202012Validator(self.schema).validate(score)
+        self.validator.validate(score)
 
     def test_glyph_template_node_ids_are_namespaced_per_occurrence(self):
         score, report = compose_score(
