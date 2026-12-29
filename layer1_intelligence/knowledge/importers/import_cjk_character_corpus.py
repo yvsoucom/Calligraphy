@@ -79,7 +79,7 @@ def validate_license_texts(unihan_license: bytes, yi_bai_license: bytes) -> None
     """Fail closed if upstream license texts no longer match the expected grants."""
     unicode_text = unihan_license.decode("utf-8", errors="replace")
     yi_text = yi_bai_license.decode("utf-8", errors="replace")
-    if "UNICODE LICENSE V3" not in unicode_text.upper() or "Unicode-3.0" not in unicode_text:
+    if "UNICODE LICENSE V3" not in unicode_text.upper() or "Permission is hereby granted" not in unicode_text or "Copyright ©" not in unicode_text:
         raise ValueError("Unihan license text does not match the expected Unicode License v3.")
     if "MIT License" not in yi_text or "Copyright (c) 2021 Yi Bai" not in yi_text:
         raise ValueError("Yi Bai license text does not match the expected MIT license and attribution.")
