@@ -24,7 +24,33 @@
         "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "传统九宫格：三行三列的九个区域，用于观察字形比例与笔画位置；不是九乘九网格。",
+        "en": "Traditional Jiugongge practice grid: a 3-by-3 arrangement of nine regions for observing character proportions and stroke placement; not a 9-by-9 grid."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.grid.mizige",
@@ -46,7 +72,33 @@
         "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "米字格：以中心横线、竖线及两条对角线构成的书写辅助格。",
+        "en": "Mizige guide grid formed by central horizontal and vertical axes and two diagonals."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.grid.tianzige",
@@ -68,7 +120,33 @@
         "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "田字格：由中心横线和竖线将方形空间分为四个区域。",
+        "en": "Tianzige guide grid divided into four regions by central horizontal and vertical lines."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.grid.huizige",
@@ -90,7 +168,33 @@
         "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "回字格：以内外方框或回字形边界辅助观察字形空间。",
+        "en": "Huizige guide grid using nested square boundaries to inspect character space."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.geometry.relative_position",
@@ -113,7 +217,34 @@
         "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述笔画或部件相对于字框、网格线、部件或其他标记的上下左右位置。",
+        "en": "Describes stroke or component placement relative to a character frame, grid line, component, or landmark."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.geometry.relative_distance",
@@ -136,7 +267,34 @@
         "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述笔画、部件或标记之间的距离、间隔及相对于字宽字高的比例。",
+        "en": "Describes distances, intervals, and proportions between strokes, components, or landmarks relative to character dimensions."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.geometry.relative_direction",
@@ -159,7 +317,34 @@
         "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述起点、终点或标记之间的上下左右及斜向关系，不要求在 Layer 2 写入绝对像素坐标。",
+        "en": "Describes upward, downward, leftward, rightward, and diagonal relations without requiring absolute pixel coordinates in Layer 2."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.visual_weight",
@@ -181,7 +366,33 @@
         "basis": "2026-12-27 spatial-notation architecture clarification; proposed human-facing CWSR semantics",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述可见笔画呈现的纤细、适中或粗重；不是实际笔压或笔毫直径。",
+        "en": "Describes the visible thin, medium, or thick appearance of a stroke; not physical pressure or brush diameter."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.geometry.component_bounding_box",
@@ -203,7 +414,33 @@
         "basis": "CWSR layer-2 spatial representation policy, 2026-12-28; schema contract proposal.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "在明确的字形样本与坐标框架中记录部件归一化边界框；数值必须来自可复核测量或人工标注。",
+        "en": "Records a normalized component bounding box within an explicitly identified glyph exemplar and coordinate frame; values must come from reproducible measurement or manual annotation."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.geometry.normalized_coordinate_frame",
@@ -225,7 +462,33 @@
         "basis": "CWSR layer-2 spatial representation policy, 2026-12-28; schema contract proposal.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "以字形单元为基准，使用左上角为原点、x 向右、y 向下且范围归一化至 0–1 的二维坐标框架。",
+        "en": "A two-dimensional frame normalized to the glyph cell, with top-left origin, x increasing rightward and y downward, and coordinates in the 0–1 range."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.geometry.measurement_provenance",
@@ -247,7 +510,33 @@
         "basis": "CWSR layer-2 spatial representation policy, 2026-12-28; schema contract proposal.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "记录测量所依据的精确字形样本、书体、字体或见证、测量方法、来源及不确定性；不同样本的几何不得视为通用常数。",
+        "en": "Records the exact glyph exemplar, script, font or witness, measurement method, sources, and uncertainty; geometry from one witness must not be treated as a universal constant."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     }
   ]
 }
