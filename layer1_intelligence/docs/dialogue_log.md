@@ -9221,3 +9221,96 @@ All three retain method `ocr_transcription_candidate_unverified`. The importer d
 - Local verification copy: `knowledge_clean_v6.sqlite3`, SHA-256 recorded above.
 - Validation reports: `clean_v6_build_report.json` and `clean_v6_source_audit.json` in the assistant execution workspace.
 - No production database replacement, publication commit, PR merge, or change to `master` was performed. Any later promotion/replacement remains a separate decision requiring explicit user approval and a preservation/rollback plan.
+
+
+## 2026-12-29 — Repository license compatibility audit (read-only review)
+
+**Record type:** Curated discussion summary; preliminary audit findings for user review.
+
+### User requirements
+- Audit license compatibility against the repository's root MIT license.
+- List files with missing or unverified licensing and files with potential license conflicts.
+- Do not use the SQLite database.
+- Present findings for user review before making remediation decisions.
+- Save this discussion in the consolidated dialogue log.
+
+### Scope and method
+- Audited the Git tree of `yvsoucom/Calligraphy` on branch `work/clean-v6-rebuild-2026-12-29`, tree commit `a7a6b1c687b4a6c8915cdf35fee811a4247faf9e`.
+- Tree contained 590 tracked files; review covered the root license, README and source/rights registries, source manifests, selected asset metadata, font inventory, and tracked third-party document/media paths.
+- **No SQLite database was opened, queried, copied, initialized, or modified.** The tracked database path was excluded from the audit.
+- This is a repository-content and metadata audit, not a legal opinion or a complete byte-level scan of all 590 files. Absence of a per-file SPDX header is not, by itself, evidence that an original project file is unlicensed: the root LICENSE and README state that original project material is MIT-licensed. Third-party material needs its own license and attribution analysis.
+
+### Confirmed baseline
+- Root `LICENSE` is MIT, Copyright (c) 2025–2026 Lican Huang.
+- Root `Readme.md` states the project is MIT-licensed.
+- MIT on the repository does not automatically relicense third-party assets, datasets, standards, fonts, or source-derived material.
+
+### Potential license conflicts / separate-license obligations
+1. **Arphic Public License (APL) dataset material**
+   - `layer1_intelligence/knowledge/sources/calligraphy/foundations/hanzi_writer_stroke_geometry_fallback.json` identifies Hanzi Writer Data 2.0.1, derived from Make Me a Hanzi / Arphic fonts, and declares APL.
+   - `layer1_intelligence/knowledge/sources/calligraphy/licenses/ARPHICPL.TXT` contains the APL text. APL imposes its own redistribution conditions (including retaining the license and making modified font derivatives freely available under APL). This material must not be represented as MIT-only. Confirm that the JSON extraction is within the upstream dataset's permitted scope and preserve the APL notice alongside it.
+2. **GPL-family IDS sources**
+   - `layer1_intelligence/knowledge/sources/calligraphy/source_registry/decomposition_datasets.json` records CHISE-IDS as GPL-2.0-or-later; cjkvi IDS and related derivatives as GPL-family for IDS data; and CHISE-ISD as following CHISE terms.
+   - The registry also records Kanji Database Project IDS as GPL for IDS data, with separate MIT terms for other non-IDS material.
+   - The inspected `li_bai_ids_crosscheck_v1.json` says only a small set of factual IDS expressions is recorded and no bulk third-party dataset was copied. Thus this is a **lineage/reuse review flag**, not proof that a GPL dataset has been copied wholesale into that file.
+3. **CC BY-SA sources**
+   - `source_registry/sources.json` records Dong Chinese downloadable JSONL dumps as CC BY-SA 4.0.
+   - `decomposition_datasets.json` records CJK decomposition data options including CC BY-SA 3.0 among several alternative licenses.
+   - The registry says Dong Chinese has not yet been integrated as an accepted evidence corpus. No wholesale dump was identified in the inspected tree. Keep any future adaptation/export separate from MIT-only project material and preserve attribution/ShareAlike obligations.
+4. **Ambiguous multi-license dataset**
+   - The CJK decomposition dataset registry lists several possible licenses (Apache-2.0, LGPL-3.0, CC BY-SA 3.0, MIT, ODC-By 1.0, EPL) and says to select the applicable one after checking the exact distribution. Do not choose MIT merely because it appears in the list.
+5. **Font assets**
+   - Tracked: `layer3_implementation/assets/fonts/DejaVuSans.ttf`, `FZWangXZXSJF.TTF`, and `STFWXZKJW.TTF`.
+   - The Layer-3 README says DejaVuSans is referenced by legacy PDF workflows and that the two other TTF files have no code references; it explicitly calls for a separate licensing/disposition review.
+   - No font-specific license/notice file for these three font assets was located in the reviewed paths. The bundled `ARPHICPL.TXT` specifically defines certain AR PL font families; it does **not** establish the license for the two FZ-named fonts or DejaVuSans. Treat the two FZ fonts as **unlicensed/unverified pending upstream identification**; obtain and retain the correct DejaVu license notice for DejaVuSans before asserting its terms.
+6. **Government/official standards**
+   - GF 0011, GF 0012, GF 0013 and GF 0014 repository copies have registry notes stating that no redistribution license is asserted or that exact-copy rights remain unverified.
+   - The affected tracked groups are the corresponding `layer1_intelligence/knowledge/sources/documents/gf0011_2009/`, `gf0012_2009/`, `gf0013_2009/`, and `gf0014_2009/` PDF, HTML and TXT files.
+   - Do not assume that public availability or a government publisher makes the exact repository copy public domain or MIT-compatible. Verify source-specific reproduction terms and the identity of each copied file.
+7. **Taiwan CNS11643 data**
+   - The CNS11643 source snapshot and extracted records are attributed to the Taiwan Ministry of Digital Affairs / Taiwan Open Government Data Portal, under Taiwan Open Government Data License v1.0, according to the acquisition README and source registry.
+   - This is a distinct license with attribution requirements, not MIT. Preserve the stated source attribution and license notice. The registry distinguishes data from the separate OFL-1.1 option for font files.
+
+### Unlicensed or rights-unverified tracked files requiring review
+1. `layer1_intelligence/knowledge/sources/calligraphy/calligraphers/wang_xizhi/works/kuai_xue_shi_qing/images/晉王羲之快雪時晴帖.png`
+   - Work metadata has `license: null`, `attribution: null`, and `asset_rights_status: VERIFY_FOR_EXACT_LOCAL_FILE`; exact asset SHA-256 is also null.
+2. `layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/works/duobao_pagoda_stele/images/duobao_pagoda_stele.jpg`
+   - Work metadata marks media rights unresolved/conflicting, download disallowed, and redistribution blocked pending individual-media review. The local file is retained as an archival research asset; do not redistribute or use for training until cleared.
+3. `layer1_intelligence/knowledge/reference_data/934675221.jpg`
+   - No matching source/rights manifest was identified in the reviewed metadata; provenance and rights owner/license need identification.
+4. `layer3_implementation/assets/fonts/FZWangXZXSJF.TTF` and `STFWXZKJW.TTF`
+   - No license notice or upstream source was identified in the reviewed files; neither font is referenced by repository code according to the Layer-3 README.
+5. `layer3_implementation/assets/fonts/DejaVuSans.ttf`
+   - Used by legacy PDF workflows, but no accompanying font license/copyright notice was found in the reviewed asset directory. Identify the exact DejaVu release and add its correct notice.
+6. GF 0011–0014 source document copies listed above
+   - Exact copy-level redistribution rights are not established by the current registry. The PDF/HTML/TXT forms should be treated as rights-unverified until checked.
+7. Additional source records with no explicit license field
+   - `source_registry/sources.json` has records without a license field for Asian Art Museum, Columbia University, Cleveland State Pressbooks, Met essay, several Taiwan Ministry of Education pages, Smithsonian records/pages, and Yale teaching material.
+   - These are currently source references; no corresponding bulk text/media copy was established from the reviewed registry alone. Missing source-record license metadata is not proof that a local file was copied, but it should be filled or marked “reference only / no redistribution”.
+8. `layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/works/duobao_pagoda_stele_met/images/Yan_Zhenqing_Duobao_Pagoda_Met.jpg`
+   - The associated work metadata says “metadata_only; download pending” while a local image exists at the path. This is a provenance/status contradiction: establish where the file came from and whether it is the Met Open Access image before relying on the Public Domain claim.
+9. Generated PDFs and SVG/PNG outputs
+   - The tracked legacy score PDFs and generated simulation artifacts appear to be project outputs, but the individual output provenance/embedded-font/source-input chain was not inspected. They should inherit MIT only to the extent they contain original project material and no separately licensed third-party content.
+
+### Rights/metadata contradictions
+- Smithsonian Duobao Pagoda: `work.json` says `UNRESOLVED_CONFLICTING_MEDIA_LABELS`, `download_allowed: false`, and `redistribution_status: BLOCKED_PENDING_INDIVIDUAL_MEDIA_RIGHTS_REVIEW`, while the file is present. This is a real policy/status mismatch requiring quarantine or explicit archival-only handling until cleared.
+- Met Duobao Pagoda: work metadata says download pending / metadata only, but an image file exists under the work directory. Confirm asset origin and update metadata only after verification.
+- Wang Xizhi 快雪時晴帖 image: work metadata explicitly leaves exact-file rights and SHA-256 unverified.
+- The APL license file is present, but it must not be treated as the license for unrelated FZ or DejaVu fonts.
+
+### Audit boundary and review status
+- No files were changed by the audit itself.
+- No license was inferred solely from file extension, public accessibility, or a repository-wide MIT notice.
+- No third-party asset was deleted or modified; no workflow/license checker was changed as part of this audit.
+- Findings are **PRELIMINARY / FOR USER REVIEW**. In particular, a “potential conflict” means the file/source has a distinct or unresolved license obligation; it does not automatically establish infringement or incompatibility in every use case.
+- Next review decisions: identify the origin/license of each font and unexplained image; confirm exact rights for the four GF standards; decide whether APL/GPL/CC BY-SA materials remain in the repository with their own notices or are removed/isolated; correct the Met Duobao metadata/file mismatch; preserve rights metadata for CNS11643 and Met Open Access material.
+
+### Related paths
+- `LICENSE`
+- `Readme.md`
+- `layer3_implementation/README.md`
+- `layer1_intelligence/knowledge/sources/calligraphy/source_registry/sources.json`
+- `layer1_intelligence/knowledge/sources/calligraphy/source_registry/decomposition_datasets.json`
+- `layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/corpus.json`
+- `layer1_intelligence/knowledge/sources/calligraphy/licenses/ARPHICPL.TXT`
+- `layer1_intelligence/docs/dialogue_log.md`
