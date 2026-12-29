@@ -118,8 +118,12 @@ def _parse_codepoint(token: str) -> int | None:
 
 def parse_ids_lines(data: bytes, source_id: str) -> dict[int, list[dict[str, str]]]:
     found: dict[int, list[dict[str, str]]] = defaultdict(list)
+    current_file = ""
     for line_no, raw in enumerate(data.decode("utf-8-sig").splitlines(), 1):
         line = raw.strip()
+        if line.startswith(";; FILE "):
+            current_file = line[len(";; FILE "):].strip()
+            continue
         if not line or line.startswith((";", "#")):
             continue
         cols = raw.split("\t")
@@ -133,7 +137,9 @@ def parse_ids_lines(data: bytes, source_id: str) -> dict[int, list[dict[str, str
                 apparent = extra[len("@apparent="):]
         found[cp].append({
             "glyph": glyph, "expression": expression, "apparent": apparent or "",
-            "source_id": source_id, "locator": f"line:{line_no}",
+            "source_id": source_id, "locator": (
+                f"{current_file}:line:{line_no}" if current_file else f"line:{line_no}"
+            ),
         })
     return dict(found)
 
