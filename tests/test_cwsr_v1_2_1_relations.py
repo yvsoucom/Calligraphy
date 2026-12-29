@@ -81,7 +81,7 @@ class TestCWSRRelationsV122(unittest.TestCase):
             "concept_id": "cwsr.rhythm.line.rhythm.pause_grouping",
             "value": "short_pause", "temporal_role": "intended",
         }]
-        Draft202012Validator(self.schema).validate(score)
+        self.validator.validate(score)
         self.assertEqual(validate_score(score, allow_proposed=True), [])
 
     def test_relation_endpoints_must_be_siblings_and_ordered(self):
