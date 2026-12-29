@@ -25,7 +25,35 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.action.enter",
@@ -48,7 +76,35 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.action.finish",
@@ -71,7 +127,35 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.action.move",
@@ -94,7 +178,35 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.brush_gesture",
@@ -124,6 +236,35 @@
         "rendering": "inline",
         "meaning_zh": "笔势",
         "meaning_en": "gesture or movement intention; interpret by category and token id"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -153,6 +294,33 @@
         "rendering": "inline",
         "meaning_zh": "转锋",
         "meaning_en": "turning or redirecting brush movement"
+      },
+      "semantic_definition": {
+        "zh": "描述运笔中转锋、换向或调整笔锋方向的实际/意向动作；其可见结果由WORK中的笔画转折形态等概念描述。",
+        "en": "Describes the actual or intended action of turning or redirecting the brush tip during execution; its visible result is described separately by WORK concepts such as stroke turning geometry."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -175,7 +343,33 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "笔势",
+        "en": "Intended gesture and directional energy across strokes."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.character.performance.brush_orientation",
@@ -198,7 +392,34 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述单笔或字内运笔过程中笔锋相对于运动方向的朝向及其变化，例如中锋、侧锋；这是操作/状态描述，不是笔画轮廓或轴迹。",
+        "en": "Describes brush-tip orientation relative to the direction of movement, at stroke or character scope, including center-tip and side-tip use. This is an operational/state description, not stroke contour or axis trace."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.character.performance.expressive_tension",
@@ -220,7 +441,33 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "势态",
+        "en": "Tension, ease, restraint, and vitality."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.character.performance.ink_effect",
@@ -242,7 +489,33 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "墨韵",
+        "en": "Qualitative ink and moisture effects within the character."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.character.performance.pressure_intention",
@@ -265,7 +538,34 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述运笔过程中提按等施压/减压动作或意图；不将其等同于WORK中的笔画宽度变化，也不假定已测得物理力值。",
+        "en": "Describes lifting/pressing and other pressure-increasing or pressure-releasing actions or intentions during execution. It is not the same as WORK-side width variation and does not imply calibrated force measurement."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.dynamic_f",
@@ -297,6 +597,38 @@
         "rendering": "inline",
         "meaning_zh": "强",
         "meaning_en": "strong dynamic"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -329,6 +661,38 @@
         "rendering": "inline",
         "meaning_zh": "中强",
         "meaning_en": "moderately strong dynamic"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -361,6 +725,38 @@
         "rendering": "inline",
         "meaning_zh": "中弱",
         "meaning_en": "moderately soft dynamic"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -393,6 +789,37 @@
         "rendering": "inline",
         "meaning_zh": "弱",
         "meaning_en": "soft dynamic"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -424,6 +851,36 @@
         "rendering": "inline",
         "meaning_zh": "表现峰值",
         "meaning_en": "local expressive peak or emphasis"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -455,6 +912,36 @@
         "rendering": "inline",
         "meaning_zh": "表现重点",
         "meaning_en": "expressive focus"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -484,6 +971,34 @@
         "rendering": "inline",
         "meaning_zh": "提笔或释放",
         "meaning_en": "lift or release"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -506,7 +1021,33 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "连续笔势",
+        "en": "Gesture continuity across stroke and character boundaries."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.line.performance.energy_transfer",
@@ -528,7 +1069,33 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "势能传递",
+        "en": "Perceived transfer of movement and emphasis from one character to the next."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.line.performance.ink_sequence",
@@ -550,7 +1117,33 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "墨色序列",
+        "en": "Changes in wetness, dryness, and ink concentration."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.line.performance.lift_connect_pattern",
@@ -572,7 +1165,33 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "提按连断",
+        "en": "Pattern of lifting, connecting, and separating."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.page.performance.gesture_scale",
@@ -594,7 +1213,33 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "运笔尺度",
+        "en": "Qualitative change in gesture scale across the composition."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.page.performance.ink_balance",
@@ -616,7 +1261,33 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "墨色呼应",
+        "en": "Distribution and interaction of ink effects across lines."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.page.performance.page_wide_energy",
@@ -638,7 +1309,33 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "通篇气势",
+        "en": "Perceived energy and gesture carried across the page."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.press",
@@ -667,6 +1364,34 @@
         "rendering": "inline",
         "meaning_zh": "按压意图",
         "meaning_en": "press or increase pressure intention"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -689,7 +1414,33 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "表现发展",
+        "en": "Evolution of gesture, energy, and expressive intensity."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.whole_work.performance.material_continuity",
@@ -711,7 +1462,33 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "墨与笔的贯通",
+        "en": "Work-wide continuity of brush and ink character."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.whole_work.performance.work_wide_expression",
@@ -733,7 +1510,33 @@
         "basis": "derived from existing CWSR taxonomy v0.3.0",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "整体表现",
+        "en": "Consistent or deliberately changing expressive character."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.brush.entry_method",
@@ -755,7 +1558,33 @@
         "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述毛笔进入笔画时的身体与笔锋操作方式，例如藏锋、露锋等；应记录为有证据支持的动作或意图，不由起笔外观反向唯一推断。",
+        "en": "Describes embodied brush and tip operations at stroke entry, such as concealed or exposed entry. Record as evidenced action or intention; do not infer it uniquely from the visible start shape."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.brush.finishing_method",
@@ -777,7 +1606,33 @@
         "basis": "2026-12-22 cross-domain brush-method mapping and taxonomy expansion; expert/source review required",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述毛笔结束笔画时的操作方式，例如回锋、出锋等；应与WORK中的收笔外观分开记录。",
+        "en": "Describes the brush operation used to finish a stroke, such as returning or releasing the tip; keep distinct from the WORK-side terminal appearance."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.performance.brush.thickness_intention",
@@ -807,7 +1662,34 @@
           "type": "related_to",
           "target_concept_id": "cwsr.work.stroke.visual_weight"
         }
-      ]
+      ],
+      "semantic_definition": {
+        "zh": "作者或书写者对笔画呈现纤细、适中或粗重的意图；不等于已测得的笔压、笔毫直径或实际墨迹宽度。",
+        "en": "The intended thin, medium, or thick expression of a brush stroke; not a measured pressure, brush diameter, or realized ink width."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR PERFORMANCE domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR PERFORMANCE 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke",
+          "character",
+          "line",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     }
   ]
 }
