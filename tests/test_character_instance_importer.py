@@ -122,7 +122,7 @@ class CharacterInstanceImporterTests(unittest.TestCase):
             self.assertEqual(first["written"], 1)
             second = import_character_instances_from_fixture(temporary, self)
             self.assertEqual(second["unchanged"], 1)
-            path = Path(temporary) / "u660e.json"
+            path = Path(temporary) / "out" / "u660e.json"
             path.write_text("{}\n", encoding="utf-8")
             with self.assertRaises(FileExistsError):
                 import_character_instances_from_fixture(temporary, self)
