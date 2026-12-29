@@ -1,8 +1,9 @@
-"""Resolve exact-glyph IDS structures from multiple attributed source snapshots.
+"""Resolve exact-glyph IDS structures from explicitly license-cleared snapshots.
 
-Source trust selects a preferred description only after exact glyph and regional
-scope matching. All alternatives remain attached to the component tree. This
-module does not infer calligraphic stroke ownership or character-form class.
+Only exact-glyph entries from MIT, CC0 or Public-Domain source datasets can enter
+MIT-distributed score instances. Source trust selects a preferred description
+only after exact glyph and regional scope matching. This module does not infer
+calligraphic stroke ownership or character-form class.
 """
 from __future__ import annotations
 

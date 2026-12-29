@@ -1,9 +1,11 @@
 """The MIT-only corpus must not silently depend on removed third-party datasets."""
+import json
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
 
-from layer1_intelligence.notation_authoring.character_knowledge_resolver import resolve_character_knowledge
+from layer1_intelligence.notation_authoring.character_knowledge_resolver import resolve_character_knowledge, _load_exact_glyph_records
 from layer1_intelligence.notation_authoring.general_cwsr_composer import load_text_request, compose_score
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -21,6 +23,25 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
             ROOT / "data/layer1_intelligence/knowledge.sqlite3",
         ]
         self.assertTrue(all(not path.exists() for path in forbidden))
+
+    def test_exact_glyph_loader_rejects_non_mit_source_records(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registry = root / "sources/calligraphy/source_registry/sources.json"
+            registry.parent.mkdir(parents=True)
+            registry.write_text(json.dumps({"sources": [
+                {"id": "mit-source", "license": "MIT"},
+                {"id": "sharealike-source", "license": "CC BY-SA 4.0"},
+                {"id": "unknown-source", "license": "not established"},
+            ]}), encoding="utf-8")
+            records = root / "sources/calligraphy/records.json"
+            records.write_text(json.dumps({"records": [
+                {"glyph": "明", "script_profile": "kaishu", "source_id": "mit-source"},
+                {"glyph": "明", "script_profile": "kaishu", "source_id": "sharealike-source"},
+                {"glyph": "明", "script_profile": "kaishu", "source_id": "unknown-source"},
+            ]}), encoding="utf-8")
+            loaded = _load_exact_glyph_records("明", "kaishu", root)
+            self.assertEqual(["mit-source"], [record["source_id"] for _, record in loaded])
 
     def test_removed_stroke_data_does_not_create_character_stroke_plans(self):
         for glyph in ("疑", "霜", "望"):
