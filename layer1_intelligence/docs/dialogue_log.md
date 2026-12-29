@@ -9215,3 +9215,8 @@ The previous CRS v0.4.0 tests and review workflow depended on the removed Li Bai
 ### 2026-12-29 — Clarification of MIT compatibility terminology
 
 The first-pass cleanup used a strict single-MIT bundling default. This is stricter than asking whether a third-party license can coexist with MIT-licensed project code. Permissive licenses such as CC BY 4.0, Taiwan OGDL 1.0 and APL may be co-distributable in a multi-license repository if attribution and their own terms are preserved; they are not thereby relicensed under MIT. Their removal was a conservative distribution-policy choice. ShareAlike, non-commercial restrictions, missing permissions and unclear provenance present different and stronger compatibility concerns. The user should decide whether the repository must contain only MIT/CC0/Public-Domain material, or may contain separately licensed permissive resources with explicit notices.
+
+
+### 2026-12-29 — Final derivative-artifact sweep
+
+A further tree scan found paired human-readable Markdown sheets for the five-script exemplar batch and Li Bai CRS simulation PNG/SVG/report outputs. The Markdown sheets contained excerpt transcriptions and candidate component annotations tied to NPM/Palace Museum witnesses; the CRS outputs were generated from the removed Li Bai score and included source-derived simulation records. All eight artifacts were removed. The exemplar batch directory now retains only a metadata-only README. The synthetic practice score and project-authored Shu Dao archive remain.
