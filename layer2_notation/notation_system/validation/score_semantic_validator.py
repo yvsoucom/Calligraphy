@@ -1,4 +1,4 @@
-"""Semantic validation for CWSR v1.2.1 scores.
+"""Semantic validation for CWSR v1.2.1 and v1.2.2 scores.
 
 The manifest-loaded modular taxonomy is authoritative. This module does not
 create aliases, repair IDs, or infer missing concepts.
@@ -55,8 +55,8 @@ def validate_score(
     errors: list[str] = []
     if score.get("schema_id") != "cwsr.calligraphy_score":
         errors.append("$.schema_id: must be cwsr.calligraphy_score")
-    if score.get("schema_version") != "1.2.1":
-        errors.append("$.schema_version: must be 1.2.1")
+    if score.get("schema_version") not in {"1.2.1", "1.2.2"}:
+        errors.append("$.schema_version: must be a supported version (1.2.1 or 1.2.2)")
     taxonomy = taxonomy if taxonomy is not None else load_all_domain_taxonomies()
     manifest = manifest if manifest is not None else load_taxonomy_manifest()
 
