@@ -6,7 +6,7 @@
   "taxonomy_versions": {
     "taxonomy_manifest_version": "1.0.0-draft",
     "domains": {
-      "WORK": "0.1.0-draft",
+      "WORK": "0.1.1-draft",
       "RHYTHM": "0.1.0-draft",
       "PERFORMANCE": "0.1.0-draft"
     }
