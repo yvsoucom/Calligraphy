@@ -1,7 +1,7 @@
 {
   "taxonomy_system": "CWSR",
   "domain": "WORK",
-  "taxonomy_version": "0.1.0-draft",
+  "taxonomy_version": "0.1.1-draft",
   "status": "PROPOSED",
   "notation_version": "0.2.0",
   "domain_definition": "Concepts describing the observable organization, form, spatial relations and visible properties of a written work. A visible trace does not establish its unique physical cause.",
@@ -64,9 +64,19 @@
       "path": "spatial_geometry.json",
       "role": "spatial_geometry_and_grids",
       "concept_count": 11
+    },
+    {
+      "path": "character_analysis_models.json",
+      "role": "character_analysis_models",
+      "concept_count": 6
+    },
+    {
+      "path": "decomposition_node_types.json",
+      "role": "decomposition_node_types",
+      "concept_count": 3
     }
   ],
-  "concept_count": 173,
+  "concept_count": 182,
   "governance": {
     "concept_owns_optional_symbol": true,
     "standalone_symbol_registry": false,
