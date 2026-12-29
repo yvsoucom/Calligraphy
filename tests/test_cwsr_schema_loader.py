@@ -33,7 +33,13 @@ def _minimal_score(schema_version: str) -> dict:
                         "character_id": "character-1",
                         "character_index": 1,
                         "glyph": "永",
-                        "stroke_plan": {"plan_status": "complete", "strokes": []},
+                        "stroke_plan": {"plan_status": "complete", "strokes": [{
+                            "stroke_id": "stroke-1",
+                            "stroke_index": 1,
+                            "stroke_type_concept_id": "cwsr.work.compatibility_fixture",
+                            "rhythm": {},
+                            "performance": {},
+                        }]},
                         "character_form_type": "compound",
                         "character_form_evidence": {
                             "evidence_status": "provisional",

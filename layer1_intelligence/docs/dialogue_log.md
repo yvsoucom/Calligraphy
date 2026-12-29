@@ -9289,3 +9289,6 @@ Runtime activation clarification (2026-12-29): The v1.2.2 compositional schema f
 - Added regression coverage using a synthetic but structurally complete v1.2.1 score instance. The test validates that unchanged instance against the v1.2.2 root, alongside a v1.2.2 instance, and checks local registration of the Character decomposition target.
 - Updated both Layer-2 schema READMEs to document the additive compatibility contract, active v1.2.2 authoring target, frozen v1.2.1 schema and offline shared-resource registry.
 - **Validation status:** Changes are prepared for commit. No Python tests or GitHub Actions run have yet been executed for this correction. The dedicated commit and subsequent CI status must be checked before describing the correction as validated.
+
+
+CI correction note (2026-12-30): GitHub Actions run 52579052698 passed the CWSR schema/semantic conformance step but the full unittest suite exposed two failures in the new compatibility fixtures: the fixture used an empty stroke list, while the existing stroke-plan schema requires at least one stroke. The schema contract was not relaxed. The synthetic fixture is being corrected to include a minimally valid schema-only stroke record; final CI is pending.
