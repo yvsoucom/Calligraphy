@@ -21,17 +21,17 @@
       "const": "1.2.2"
     },
     "score_id": {
-      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json/$defs/id"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/id"
     },
     "score_version": {
       "type": "string",
       "minLength": 1
     },
     "taxonomy_versions": {
-      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json/$defs/taxonomyVersions"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/taxonomyVersions"
     },
     "metadata": {
-      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json/$defs/metadata"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/metadata"
     },
     "work": {
       "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-whole-work-v1.2.2.schema.json"
@@ -45,7 +45,7 @@
     "provenance": {
       "type": "array",
       "items": {
-        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json/$defs/provenance"
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/provenance"
       }
     },
     "$comment": {
