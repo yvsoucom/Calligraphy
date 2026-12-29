@@ -1899,7 +1899,7 @@ def compose_score(
         "$comment": "Copyright (c) 2025-2026 Lican Huang. SPDX-License-Identifier: MIT. See the LICENSE file in the project root for details.",
         "schema_id": SCHEMA_ID,
         "schema_version": SCHEMA_VERSION,
-        "score_id": request.score_id or f"cwsr-{work_slug}-{request.script_profile}-{_slug(request.scenario) if request.scenario else 'general'}-v1-2-1",
+        "score_id": request.score_id or f"cwsr-{work_slug}-{request.script_profile}-{_slug(request.scenario) if request.scenario else 'general'}-v1-2-2",
         "score_version": request.score_version,
         "taxonomy_versions": _taxonomy_pins(),
         "metadata": metadata,
