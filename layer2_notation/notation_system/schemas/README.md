@@ -31,6 +31,4 @@ A derived plain-text Unicode index maps a code point to the file containing the 
 
 Taxonomy concepts describe reusable semantics; instances describe individual characters, components and decompositions. The WORK analysis-model and decomposition-node-type vocabularies are in the manifest-declared WORK taxonomy partitions. Epistemic status, source trust, rights, review decisions and import provenance are governance data, not additional CWSR domains or character taxonomies.
 
-Layer 1 owns source acquisition, documents, claims, evidence payloads, research activity, trust/rights assessments, review decisions and audit history. Layer 2 owns notation schemas, taxonomies and promoted notation instances. Layer 3 owns executable interpretation, geometry, trajectories and rendering.
-
-The table-by-table mapping from SQLite schema-v6 is in `../ontology/sqlite-v6-to-json-contract-map.json`. SQLite remains transitional; no data migration is implied by these contracts. JSON Schema validation does not replace semantic validation, cross-record referential checks, source review or expert approval.
+Layer 1 owns source acquisition, documents, claims, evidence payloads, research activity, trust/rights assessments, review decisions and audit history. Layer 2 owns notation schemas, taxonomies and promoted notation instances. Layer 3 owns executable interpretation, geometry, trajectories and rendering. JSON Schema validation does not replace semantic validation, cross-record referential checks, source review or expert approval.
