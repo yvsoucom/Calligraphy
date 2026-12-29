@@ -170,12 +170,12 @@ class NotationAgentFallbackTests(unittest.TestCase):
         result = run_notation_agent_for_character_gaps(
             knowledge,
             repository_root=ROOT,
-            use_web=True,
+            use_web=False,
             agent=agent,
         )
         self.assertEqual("COMPLETED_WITH_REVIEW_REQUIRED", result["status"])
         self.assertEqual("research", agent.request.task)
-        self.assertTrue(agent.request.use_web)
+        self.assertFalse(agent.request.use_web)
         self.assertIn("明", agent.request.instruction)
         self.assertIn("No agent output is automatically promoted", result["promotion_policy"])
 

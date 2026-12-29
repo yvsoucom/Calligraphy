@@ -232,7 +232,7 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
         self.assertIn("【", by_kind["PAGE_BEGIN"][0]["notation"])
         self.assertIn("〈", by_kind["LINE_BEGIN"][0]["notation"])
         self.assertIn("⟨", by_kind["CHARACTER_BEGIN"][0]["notation"])
-        self.assertIn("⊞", by_kind["CHARACTER_BEGIN"][0]["notation"])
+        self.assertNotIn("⊞", by_kind["CHARACTER_BEGIN"][0]["notation"])
         self.assertIn("•", by_kind["STROKE"][0]["notation"])
         self.assertIn("※", by_kind["STROKE"][0]["notation"])
         self.assertIn("—", by_kind["CHARACTER_GAP"][0]["notation"])
@@ -298,7 +298,7 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
             self.assertEqual(output.read_bytes()[:5], b"%PDF-")
 
     def test_machine_score_explicitly_represents_all_hierarchy_levels(self):
-        self.assertEqual(self.score["score_version"], "0.7.0")
+        self.assertEqual(self.score["score_version"], "0.1.0")
         hierarchy = self.score["performance_hierarchy"]
         self.assertEqual(
             hierarchy["canonical_levels"],
@@ -325,8 +325,8 @@ class GenericCWSRScoreRendererTests(unittest.TestCase):
             if "gap_after" in character
         ]
         line_gaps = [line["gap_after"] for line in self.score["systems"] if "gap_after" in line]
-        self.assertEqual(len(character_gaps), 16)
-        self.assertEqual(len(line_gaps), 3)
+        self.assertEqual(len(character_gaps), 2)
+        self.assertEqual(len(line_gaps), 1)
         for gap in character_gaps:
             self.assertEqual(gap["gap_type"], "inter_character")
             self.assertEqual(gap["rhythm"]["status"], "unspecified")

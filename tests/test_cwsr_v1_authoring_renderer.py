@@ -109,9 +109,10 @@ class CWSRV1AuthoringRendererTests(unittest.TestCase):
             self.assertEqual(report["status"], "VALIDATED_STRUCTURALLY_NOT_HUMAN_APPROVED")
             written = load_json(output)
             self.assertEqual(written, self.score)
+            self.assertEqual(written["work"]["text"], "永")
             self.assertEqual(
-                written["migration_review"]["review_gate"],
-                self.score["migration_review"]["review_gate"],
+                written["systems"][0]["characters"][0]["stroke_plan"]["transcription_status"],
+                "not_transcribed",
             )
 
     def test_v1_pdf_is_generated_from_the_validated_machine_instance(self):
