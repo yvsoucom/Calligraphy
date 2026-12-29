@@ -1,4 +1,4 @@
-"""CWSR v1.2.1 spatial and temporal relation tests using generic composer output."""
+"""CWSR v1.2.2 spatial and temporal relation tests using generic composer output."""
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
@@ -9,14 +9,14 @@ import json
 import unittest
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+from layer2_notation.notation_system.validation.cwsr_schema_loader import build_score_validator
 
 from layer1_intelligence.notation_authoring.general_cwsr_composer import AuthoringRequest, compose_score
 from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
 from layer2_notation.notation_system.validation.taxonomy_loader import load_all_domain_taxonomies
 
 ROOT = Path(__file__).resolve().parents[1]
-SCHEMA = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
+SCHEMA = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.2.schema.json"
 EMPTY_KNOWLEDGE = Path("/__cwsr_test_no_knowledge_scan__")
 
 
@@ -36,9 +36,9 @@ def synthetic_stroke_plans(text: str) -> dict[str, dict]:
     }
 
 
-class TestCWSRRelationsV121(unittest.TestCase):
+class TestCWSRRelationsV122(unittest.TestCase):
     def setUp(self):
-        self.schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
+        self.validator = build_score_validator("1.2.2")
         self.score, _ = compose_score(
             AuthoringRequest(
                 text="甲乙", script_profile="kaishu", scenario="quiet_studio",
@@ -49,7 +49,7 @@ class TestCWSRRelationsV121(unittest.TestCase):
         )
 
     def test_generic_composer_output_matches_schema_and_semantics(self):
-        Draft202012Validator(self.schema).validate(self.score)
+        self.validator.validate(self.score)
         self.assertEqual(validate_score(self.score, allow_proposed=True), [])
 
     def test_explicit_character_spacing_relation_is_valid(self):
@@ -67,7 +67,7 @@ class TestCWSRRelationsV121(unittest.TestCase):
             },
             "epistemic_status": "observed",
         }]
-        Draft202012Validator(self.schema).validate(score)
+        self.validator.validate(score)
         self.assertEqual(validate_score(score, allow_proposed=True), [])
 
     def test_explicit_temporal_pause_relation_is_valid(self):
