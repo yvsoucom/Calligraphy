@@ -4,7 +4,7 @@ Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the r
 
 This directory is retained only as project-authored source documentation. CNS11643 source snapshots and extracted character stroke tables are being removed from this MIT-only repository on 2026-12-29.
 
-The upstream Taiwan Ministry of Digital Affairs dataset is distributed under the Taiwan Open Government Data License, Version 1.0. That license permits broad reuse and sublicensing subject to explicit attribution, and its text declares compatibility with CC BY 4.0. It does not declare compatibility with the repository's MIT license. To keep this repository's bundled-resource policy unambiguous, no CNS11643 dataset rows, snapshots or derived sequence tables are included.
+The upstream Taiwan Ministry of Digital Affairs dataset is distributed under the Taiwan Open Government Data License, Version 1.0. That license permits broad reuse and sublicensing subject to explicit attribution, and its text declares compatibility with CC BY 4.0. It is not itself an MIT license and does not name MIT in its compatibility clause. A separately licensed, attributed dataset may be co-distributable with MIT code; it cannot simply be relabeled MIT. This repository used a strict single-MIT default for this pass, so no CNS11643 dataset rows, snapshots or derived sequence tables are included. This is a policy choice, not a claim that Taiwan OGDL is inherently incompatible with MIT-licensed code.
 
 Official source and terms:
 - Dataset: https://data.gov.tw/dataset/5961

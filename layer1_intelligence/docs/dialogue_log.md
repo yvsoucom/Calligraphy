@@ -9210,3 +9210,8 @@ This is a conservative repository distribution decision, not a legal opinion. Hi
 ### 2026-12-29 — Synthetic CRS tests after score-data removal
 
 The previous CRS v0.4.0 tests and review workflow depended on the removed Li Bai score, including 153 stroke records and 42 geometry entries derived from non-MIT or uncleared datasets. The dedicated Li Bai review workflow was removed. CRS contract tests now compile a small synthetic, human-authored CWSR score and assert traceability, unresolved-stroke blocking, deterministic output, and no inferred geometry. This keeps Layer-3 contract coverage without redistributing third-party stroke data.
+
+
+### 2026-12-29 — Clarification of MIT compatibility terminology
+
+The first-pass cleanup used a strict single-MIT bundling default. This is stricter than asking whether a third-party license can coexist with MIT-licensed project code. Permissive licenses such as CC BY 4.0, Taiwan OGDL 1.0 and APL may be co-distributable in a multi-license repository if attribution and their own terms are preserved; they are not thereby relicensed under MIT. Their removal was a conservative distribution-policy choice. ShareAlike, non-commercial restrictions, missing permissions and unclear provenance present different and stronger compatibility concerns. The user should decide whether the repository must contain only MIT/CC0/Public-Domain material, or may contain separately licensed permissive resources with explicit notices.

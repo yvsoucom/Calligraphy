@@ -18,7 +18,7 @@ Canonical Layer-1 repository for source witnesses, institutional records, rights
 
 1. Project-authored code, schemas, taxonomy and prose are MIT-licensed. Third-party material is included only when it is public domain/CC0 or explicitly MIT-licensed and its provenance is recorded. A separately licensed resource is not silently relicensed under the root MIT license.
 2. Bibliographic source metadata and external URLs may remain when the underlying source data are not redistributed.
-3. If an asset has unknown, conflicting, GPL/LGPL, APL, CC BY-SA, or other non-MIT terms, do not bundle it in this MIT-only repository. Keep only the minimum source/rights metadata needed to reacquire or review it.
+3. Default to MIT/CC0/Public-Domain assets only. A permissive non-MIT resource (for example CC BY 4.0, Taiwan OGDL 1.0 or APL) may be admitted only under an explicit multi-license decision with its own notice and attribution; it must never be relabeled MIT. Do not bundle ShareAlike, non-commercial, unlicensed, or provenance-unclear content without a separate rights review.
 4. A calligrapher attribution, work identification, source witness, and digital asset are separate facts.
 
 ## Evidence handling rules
