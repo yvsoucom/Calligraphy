@@ -89,7 +89,7 @@ def apply_explicit_taxonomy_annotations(
             continue
         scope = SCOPE_ALIASES.get(str(finding.get("scope")), str(finding.get("scope")))
         if scope not in concept.get("scope", []):
-            skipped.append({"finding_id": finding_id, "reason": "concept_not_valid_at_scope", "concept_id": concept_id, "concept_ref": concept_ref, "scope": scope})
+            skipped.append({"finding_id": finding_id, "reason": "concept_not_valid_at_scope", "concept_id": concept_id, "scope": scope})
             continue
         if concept.get("status") == "REJECTED":
             skipped.append({"finding_id": finding_id, "reason": "rejected_taxonomy_concept", "concept_id": concept_id})
@@ -140,7 +140,7 @@ def apply_explicit_taxonomy_annotations(
             target.append(annotation)
         applied.append({
             "finding_id": finding_id, "node_id": node_id, "domain": domain,
-            "scope": scope, "concept_id": concept_id, "concept_ref": concept_ref, "annotation_id": annotation_id,
+            "scope": scope, "concept_id": concept_id, "annotation_id": annotation_id,
         })
 
     return {"applied_count": len(applied), "applied_annotations": applied,
