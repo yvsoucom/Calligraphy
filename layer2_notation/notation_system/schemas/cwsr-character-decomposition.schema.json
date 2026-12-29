@@ -112,7 +112,8 @@
         "reviewed",
         "validated",
         "rejected",
-        "needs_review"
+        "needs_review",
+        "approved"
       ]
     },
     "evidence_refs": {
@@ -205,10 +206,16 @@
           "type": "string"
         },
         "role": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "position": {
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "raw_token": {
           "type": "string"
