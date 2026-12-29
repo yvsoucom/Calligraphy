@@ -20,14 +20,11 @@ This package owns reusable knowledge used by notation-system research and notati
 - Rights clearance is tracked separately from factual trustworthiness.
 
 
-## Local SQLite knowledge store
+## Transitional SQLite store — not the canonical knowledge model
 
-Layer 1 has an editable SQLite working database at
-`data/layer1_intelligence/knowledge.sqlite3`. The database file itself is
-version-controlled in this repository together with its schema code, tests and
-documentation. Commit database updates so the shared project knowledge remains
-reproducible across checkouts. SQLite transient `-wal` and `-shm` sidecar files
-are not committed; close/checkpoint the database before committing it.
+The tracked database at `data/layer1_intelligence/knowledge.sqlite3` is retained as a legacy operational store during migration. It is not the target source of truth for the UNH/AGI-oriented knowledge architecture. Canonical reusable notation contracts belong in Layer 2 JSON Schemas and taxonomy JSON; concrete character, component, decomposition and score records belong in versioned JSON instances. Layer-1 source, document, claim, evidence, rights, review, import-provenance and revision records also need portable JSON contracts and instances, without being moved into Layer-2 taxonomies.
+
+SQLite may temporarily serve as a disposable cache or derived index while existing code is refactored. Existing database contents must be preserved until a separately audited, lossless JSON export/import and parity check is completed. This architecture note does not migrate, delete, overwrite or reinitialize the tracked database. The current composer still has a legacy SQLite-first retrieval path; changing that runtime path is a separate migration task. SQLite transient `-wal` and `-shm` sidecar files are not committed; close/checkpoint the database before any explicitly approved database maintenance.
 
 Initialize from the repository root:
 
@@ -35,7 +32,7 @@ Initialize from the repository root:
 python -m layer1_intelligence.knowledge.knowledge_store init
 ```
 
-### Character knowledge documents (SQLite schema v5)
+### Existing character knowledge JSON envelope (SQLite schema v5; transitional)
 
 Schema v5 adds `character_knowledge_documents`, a one-current-document-per-glyph
 store for versioned JSON character knowledge. Its JSON contract is
