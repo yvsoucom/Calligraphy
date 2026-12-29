@@ -81,7 +81,7 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
         )
         self.assertFalse(request.use_cns11643)
         _, report = compose_score(request, use_web_research=False)
-        self.assertEqual(report["coverage"]["sqlite_component_coverage"]["status"], "disabled_noncanonical")
+        self.assertEqual(report["sqlite_component_decompositions"]["status"], "disabled_noncanonical")
 
     def test_composer_fails_closed_without_license_cleared_or_human_stroke_plans(self):
         request = load_text_request(REQUEST)
