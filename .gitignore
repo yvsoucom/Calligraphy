@@ -30,6 +30,7 @@ dist/
 !/outputs/**/
 !/outputs/**/README.md
 
-# Layer 1 SQLite knowledge database is version-controlled; ignore transient SQLite sidecars.
+# Legacy SQLite store is not distributed; JSON Schemas and instances are canonical.
+data/layer1_intelligence/*.sqlite3
 data/layer1_intelligence/*.sqlite3-shm
 data/layer1_intelligence/*.sqlite3-wal

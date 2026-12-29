@@ -15,14 +15,21 @@
   "license_status": "UNRESOLVED_CONFLICTING_MEDIA_LABELS",
   "download_allowed": false,
   "attribution": "The Duobao Pagoda Stele in standard script, Freer Gallery of Art Collection, Smithsonian National Museum of Asian Art, F1976.26.",
-  "existing_asset": "images/duobao_pagoda_stele.jpg",
-  "asset_sha256": "b88221fa24084d059bb9956fab7a144b8f003e173dc40cc82df8967fa8067707",
-  "asset_bytes": 251995,
+  "existing_asset": null,
+  "asset_sha256": null,
+  "asset_bytes": null,
   "retrieved_at_utc": "2026-12-11T19:44:30.774658+00:00",
   "redistribution_status": "BLOCKED_PENDING_INDIVIDUAL_MEDIA_RIGHTS_REVIEW",
   "notes": [
-    "The image was previously acquired and is retained as an archival research asset.",
     "The source object page and media record have conflicting rights labels; do not redistribute or use for training until the exact media rights are clarified.",
-    "The image is a later rubbing, not the Tang original or an autograph sheet."
-  ]
+    "The image is a later rubbing, not the Tang original or an autograph sheet.",
+    "The previously tracked image was removed from this MIT-only repository because Smithsonian rights information for the exact media asset was conflicting. Smithsonian states that items marked Usage Conditions Apply are limited to personal, educational and other non-commercial uses consistent with fair use; do not re-add unless the exact image is designated CC0 or otherwise cleared."
+  ],
+  "asset_status": "METADATA_ONLY_LOCAL_IMAGE_REMOVED",
+  "removed_asset_audit": {
+    "former_path": "images/duobao_pagoda_stele.jpg",
+    "sha256": "b88221fa24084d059bb9956fab7a144b8f003e173dc40cc82df8967fa8067707",
+    "size_bytes": 251995,
+    "reason": "Smithsonian object/media rights labels conflict; asset removed until exact media is confirmed CC0."
+  }
 }

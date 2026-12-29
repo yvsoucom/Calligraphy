@@ -9172,3 +9172,25 @@ No SQLite data was exported, imported, modified or deleted. No character or comp
 - Added `layer2_notation/notation_system/validation/tests/test_json_native_contracts.py`. It checks Draft 2020-12 schema validity, representative character/component/decomposition instances (including unresolved nodes), manifest-driven taxonomy loading and unique IDs, and one-to-one coverage of all 25 SQLite schema-v6 tables in the mapping.
 - Final GitHub Actions run `52437517714` completed successfully on commit `383a2c2a11c90aace6ac833191d5873ae0e7d29d`: CWSR schema/semantic conformance tests, Layer-1 notation-authoring tests, and the complete unittest suite all passed.
 - No database export/import or production SQLite modification occurred. `master` remains untouched. The JSON contracts and table map are now in place, but a deterministic lossless Layer-1 JSON export, parity audit, and composer migration are still future work.
+
+
+## 2026-12-29 — MIT resource-license audit and removal
+
+The user requested a resource-license audit and directed that resources not compatible with the repository's MIT-only distribution policy be removed from the project. The audit was performed on `research/three-layer-agi`; `master` was not touched.
+
+**Policy:** Project-authored code, schemas, taxonomy and prose remain MIT. Third-party assets are not automatically relicensed by the root MIT file. Public-domain/CC0 and explicitly MIT resources may remain with provenance. Bibliographic metadata and source URLs may remain when the underlying third-party dataset is not copied. Unknown or conflicting asset rights are treated conservatively.
+
+**Removed:**
+- Taiwan CNS11643 raw snapshots and extracted stroke-sequence data (Taiwan Open Government Data License 1.0; broad reuse/sublicensing with attribution, but its official compatibility clause names CC BY 4.0 rather than MIT).
+- Hanzi Writer/Make Me a Hanzi-derived geometry fallback and the bundled APL license copy (upstream distinguishes APL graphics data from LGPL-3.0-or-later dictionary data).
+- The mixed Li Bai IDS cross-check snapshot (CHISE-derived/CJKVI GPL data, BabelStone data without a blanket redistribution license, and Yi Bai MIT data were combined in one file).
+- GF 0011/0012/0013/0014 local PDFs and converted HTML/TXT, source-derived import packages for GF 0011–0014, and GF 0023-2020 local transcription package/data because redistribution terms for those exact standards/copies were not established.
+- The tracked SQLite knowledge database because it contained mixed source-derived records from the above uncleared sources and was transitional rather than canonical. The historical schema code and table-to-JSON map remain; the database file path is now ignored.
+- Smithsonian F1976.26 Duobao Pagoda image because the exact media rights were conflicting; the image metadata and former SHA-256 remain.
+- The Wang Xizhi 快雪時晴帖 image because the exact local file provenance/license was unverified; the metadata-only source lead remains.
+- Unidentified `934675221.jpg` because no provenance/license record was found.
+- All three bundled TTF files: DejaVuSans (separate font license, not MIT) and two FZ/STF font files without adequate license provenance. Layer 3 now registers only the configured ReportLab built-in CID font.
+
+**Retained:** The Met Open Access/Public Domain images for 顏家廟碑 and 多宝塔碑; project-authored CWSR schemas, taxonomies, scores, source metadata and analysis notes; the explicitly MIT-selected CJK decomposition snapshot; and metadata-only source registries/URLs. The full rationale and paths are recorded in root `LICENSE_AUDIT.md`.
+
+This is a conservative repository distribution decision, not a legal opinion. Historical Git commits still contain removed blobs; the current branch tree no longer includes them. No attempt was made to rewrite Git history. The database was removed as a mixed-source binary, not exported or represented as a complete lossless JSON corpus. Tests and workflows must be checked for any remaining dependency on removed assets or the database.

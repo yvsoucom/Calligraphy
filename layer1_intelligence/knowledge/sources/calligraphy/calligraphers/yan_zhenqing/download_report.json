@@ -4,15 +4,16 @@
   "records": [
     {
       "work_id": "duobao_pagoda_stele",
-      "status": "downloaded",
+      "status": "removed_due_to_unresolved_media_rights",
       "source_page": "https://asia-archive.si.edu/object/F1976.26/",
       "retrieval_url": "https://ids.si.edu/ids/deliveryService?id=FS-5763_04&max=1200",
-      "local_path": "works/duobao_pagoda_stele/images/duobao_pagoda_stele.jpg",
       "content_type": "image/jpeg",
       "bytes": 251995,
       "sha256": "b88221fa24084d059bb9956fab7a144b8f003e173dc40cc82df8967fa8067707",
-      "license": "CC0 1.0 stated on the Smithsonian object page; verify the individual media record at retrieval.",
-      "attribution": "The Duobao Pagoda Stele in standard script, Freer Gallery of Art Collection, Smithsonian National Museum of Asian Art, F1976.26."
+      "license": "UNRESOLVED",
+      "attribution": "The Duobao Pagoda Stele in standard script, Freer Gallery of Art Collection, Smithsonian National Museum of Asian Art, F1976.26.",
+      "former_local_path": "works/duobao_pagoda_stele/images/duobao_pagoda_stele.jpg",
+      "reason": "Removed from the MIT-only repository on 2026-12-29. Smithsonian object/media rights labels conflict; do not redistribute or use until the exact media is confirmed CC0 or otherwise cleared."
     },
     {
       "work_id": "yan_family_temple_stele_met",

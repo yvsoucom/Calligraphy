@@ -22,7 +22,7 @@ This package owns reusable knowledge used by notation-system research and notati
 
 ## Archived SQLite workflow (database binary removed; not canonical)
 
-The tracked `data/layer1_intelligence/knowledge.sqlite3` binary is being removed from this research branch during the 2026-12-29 resource-license audit because it contains mixed imported source-derived records whose redistribution terms were not cleared for the repository's MIT-only distribution policy. The old SQLite schema code, table mapping and migration notes remain as historical engineering references; they are not a data source and must not be repopulated with uncleared material.
+The tracked `data/layer1_intelligence/knowledge.sqlite3` binary was removed from this research branch during the 2026-12-29 resource-license audit because it contained mixed imported source-derived records whose redistribution terms were not cleared for the repository's MIT-only distribution policy. The old SQLite schema code, table mapping and migration notes remain as historical engineering references; they are not a data source and must not be repopulated with uncleared material.
 
 The target architecture is JSON-native: Layer 2 owns reusable JSON Schemas, taxonomy JSON and notation instances; Layer 1 owns portable source/document/claim/evidence/rights/review/import/revision records. SQLite may be used locally as a disposable cache only after its inputs are rights-cleared and the cache can be regenerated from canonical JSON. The composer must treat a missing database as an expected state and must not silently initialize or import restricted source material.
 
