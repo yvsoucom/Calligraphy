@@ -1,0 +1,179 @@
+{
+  "schema_version": "1.0.0",
+  "title": "SQLite schema-v6 to JSON-native knowledge and notation contract map",
+  "status": "architecture_migration_map",
+  "canonical_representation": {
+    "notation_system": "JSON Schema contracts plus versioned JSON taxonomy manifests/partitions",
+    "notation_instances": "JSON instances validated against the declared notation-system schemas",
+    "source_evidence_and_review": "Layer-1 source/document/claim/evidence/review JSON records; they are not CWSR taxonomy concepts",
+    "indexes": "derived, rebuildable JSON indexes; never independent sources of truth",
+    "sqlite": "optional disposable cache/index during transition; not the canonical knowledge representation"
+  },
+  "layer_boundary": {
+    "layer1": "Owns source acquisition, source/document identity, claims, evidence, trust/rights assessment, review decisions, research runs, import provenance and revision history.",
+    "layer2": "Owns reusable notation schemas, taxonomies, character/form/component notation instances and promoted source-backed structural assertions.",
+    "layer3": "Owns execution, geometry, trajectories, rendering and implementation-specific mappings."
+  },
+  "tables": [
+    {
+      "table": "schema_migrations",
+      "owner": "Layer-1 implementation metadata",
+      "json_contract": "No Layer-2 instance; retain migration history only while SQLite exists",
+      "rule": "Never taxonomy"
+    },
+    {
+      "table": "sources",
+      "owner": "Layer 1",
+      "json_contract": "Future Layer-1 source.schema.json instance",
+      "rule": "Source authority, trust and rights are independent; no Layer-2 taxonomy entry"
+    },
+    {
+      "table": "source_documents",
+      "owner": "Layer 1",
+      "json_contract": "Future Layer-1 source-document.schema.json instance",
+      "rule": "Retain exact retrieval/version/hash/locator"
+    },
+    {
+      "table": "characters",
+      "owner": "Layer 1 staging; Layer 2 identity after promotion",
+      "json_contract": "cwsr-character-identity.schema.json",
+      "rule": "Stable character identity; glyph may be multi-codepoint or source token"
+    },
+    {
+      "table": "components",
+      "owner": "Legacy Layer-1 table",
+      "json_contract": "Superseded by cwsr-component-entity and cwsr-component-form schemas",
+      "rule": "Do not use global glyph uniqueness as identity"
+    },
+    {
+      "table": "character_form_assessments",
+      "owner": "Layer-1 assessment; optionally promoted as notation assertion",
+      "json_contract": "cwsr-character-structure-assessment.schema.json",
+      "rule": "Independent/compound is scoped to a named standard or analysis model"
+    },
+    {
+      "table": "character_decompositions",
+      "owner": "Layer-1 source assertion/candidate; Layer-2 only after explicit promotion",
+      "json_contract": "cwsr-character-decomposition.schema.json",
+      "rule": "Preserve each source/document/record assertion separately; no automatic promotion"
+    },
+    {
+      "table": "decomposition_evidence",
+      "owner": "Layer 1 evidence",
+      "json_contract": "cwsr-evidence-reference.schema.json plus cwsr-source-reference.schema.json",
+      "rule": "Evidence payload and source identity remain Layer-1 owned"
+    },
+    {
+      "table": "research_runs",
+      "owner": "Layer 1 research process",
+      "json_contract": "Future Layer-1 research-run.schema.json",
+      "rule": "Not notation content or taxonomy"
+    },
+    {
+      "table": "research_candidates",
+      "owner": "Layer 1 unreviewed discovery records",
+      "json_contract": "Future Layer-1 research-candidate.schema.json",
+      "rule": "Search hits remain candidates"
+    },
+    {
+      "table": "claims",
+      "owner": "Layer 1 claim records",
+      "json_contract": "Future Layer-1 claim.schema.json",
+      "rule": "Claims are not taxonomy concepts"
+    },
+    {
+      "table": "claim_evidence",
+      "owner": "Layer 1 claim/evidence relations",
+      "json_contract": "Future Layer-1 claim-evidence.schema.json",
+      "rule": "Supports/contradicts/context is an evidence relation, not a CWSR domain"
+    },
+    {
+      "table": "review_decisions",
+      "owner": "Layer 1 governance",
+      "json_contract": "Future Layer-1 review-decision.schema.json",
+      "rule": "Review decisions never inferred from source reputation"
+    },
+    {
+      "table": "knowledge_revisions",
+      "owner": "Layer 1 audit history",
+      "json_contract": "Future Layer-1 revision-event.schema.json",
+      "rule": "Append-only history; not a notation instance"
+    },
+    {
+      "table": "source_assessments",
+      "owner": "Layer 1 source governance",
+      "json_contract": "Future Layer-1 source-assessment.schema.json",
+      "rule": "Trust is scoped; rights remain separate"
+    },
+    {
+      "table": "trusted_import_batches",
+      "owner": "Layer 1 import provenance",
+      "json_contract": "Future Layer-1 import-batch.schema.json",
+      "rule": "Package digest and importer identity"
+    },
+    {
+      "table": "trusted_import_records",
+      "owner": "Layer 1 import identity map",
+      "json_contract": "Future Layer-1 import-record.schema.json",
+      "rule": "Idempotency mapping only"
+    },
+    {
+      "table": "component_registry_entries",
+      "owner": "Layer-1 source-specific candidates; promoted records map to Layer 2",
+      "json_contract": "cwsr-component-entity.schema.json and cwsr-component-form.schema.json",
+      "rule": "Preserve registry/source-specific IDs and status"
+    },
+    {
+      "table": "notation_concept_refs",
+      "owner": "Derived lookup cache",
+      "json_contract": "taxonomy_manifest.json and domain concept partitions",
+      "rule": "Do not maintain a second authoritative concept table"
+    },
+    {
+      "table": "component_entities",
+      "owner": "Layer-1 candidates; Layer-2 reusable component instances after review",
+      "json_contract": "cwsr-component-entity.schema.json",
+      "rule": "Equal labels/glyphs do not imply equal entity identity"
+    },
+    {
+      "table": "component_forms",
+      "owner": "Layer-1 candidates; Layer-2 forms after review",
+      "json_contract": "cwsr-component-form.schema.json",
+      "rule": "A form belongs to one component entity"
+    },
+    {
+      "table": "character_decomposition_parts",
+      "owner": "Nested content inside a decomposition JSON instance",
+      "json_contract": "cwsr-character-decomposition.schema.json $defs/treeNode",
+      "rule": "Recursive tree preserves parent, sequence, operator, unknown token and component refs"
+    },
+    {
+      "table": "trusted_import_entity_records",
+      "owner": "Layer 1 import provenance",
+      "json_contract": "Future Layer-1 import-record.schema.json",
+      "rule": "Keep source-specific import identities"
+    },
+    {
+      "table": "character_knowledge_documents",
+      "owner": "Layer-1 language/semantic knowledge document",
+      "json_contract": "Existing Layer-1 character-knowledge schema, to be revised for JSON-native IDs",
+      "rule": "Do not conflate dictionary semantics with CWSR structural notation"
+    },
+    {
+      "table": "trusted_import_decomposition_records",
+      "owner": "Layer 1 import provenance",
+      "json_contract": "Future Layer-1 decomposition-import-record.schema.json",
+      "rule": "Identity tuple remains source + document + external record"
+    }
+  ],
+  "invariants": [
+    "Taxonomies contain reusable semantic concepts, never one concept per character glyph.",
+    "Characters, character forms, component entities/forms and decompositions are JSON instances, not taxonomy entries.",
+    "WORK, RHYTHM and PERFORMANCE remain the only CWSR semantic domains; scope (stroke/character/line/page/whole work) is a shared axis.",
+    "Component identity is distinct from component glyph form; source-specific alternatives remain separate until reviewed.",
+    "Character decomposition is source-, script- and analysis-model-scoped; retain raw expressions and recursive ordered trees.",
+    "An IDS decomposition does not establish etymology, stroke order, brush performance, geometry or trajectory.",
+    "Candidate/source-supported/reviewed/validated status must be explicit; import or serialization never approves knowledge.",
+    "No SQLite production data is deleted or transformed by this contract-only change."
+  ]
+}
