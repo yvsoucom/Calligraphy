@@ -9371,3 +9371,8 @@ Validation status must be reported from actual test/CI results after the commit;
 ### Additional source-property preservation
 
 The Character schema now allows source_properties, and the importer copies every Unihan property/value pair verbatim into each corresponding character record. Normalized language profiles are derived only for the explicitly mapped Unihan reading properties. Other values remain raw, provenance-linked source data until a property-specific interpretation is reviewed.
+
+
+### CHISE source pin verification
+
+For reproducible retrieval, CHISE-IDS is fetched through the CHISE project's GitHub mirror at commit 0b45762b5728783fc2bc58a1e3c57ba0a7c5fcfc. The pinned tree was inspected and contains the 15 selected abstract-character IDS files covering Basic, Extension A, Extension B parts 1–6, and Extensions C–I. This is the same CHISE-IDS source, not an additional dataset.

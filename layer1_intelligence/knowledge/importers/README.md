@@ -6,7 +6,7 @@ This Layer-1 importer acquires exactly three pinned source datasets and writes c
 
 - Unicode Unihan 18.0 (Unihan.zip) — identity and language/character properties.
 - cjkvi-ids ids.txt at revision 86b4d16159f0079437870408f0ca186e529015db — IDS analyses.
-- CHISE-IDS at revision d8476b2ffd664dc9da862002b0683e611dd81edc — IDS analyses, including apparent structures where present.
+- CHISE-IDS at revision 0b45762b5728783fc2bc58a1e3c57ba0a7c5fcfc — IDS analyses, including apparent structures where present.
 
 Run from the repository root:
 
@@ -19,3 +19,6 @@ The importer never reads the legacy 17-character Li Bai sample. It preserves CJK
 Data licensing: importer code is MIT. Unihan data retain Unicode License v3; CHISE and the CHISE-derived CJKVI IDS data retain their applicable GPL/CHISE terms. The generated corpus is not MIT-licensed. Preserve the source manifest and consult each upstream license before redistribution. The root LICENSE_AUDIT.md addendum records this exception.
 
 The three sources do not provide a reliable per-character calligraphic stroke sequence. No stroke types are inferred. Future source-backed stroke annotations must reference existing canonical Layer-2 WORK stroke-type IDs and remain unresolved when a justified mapping is unavailable.
+
+
+The CHISE source is fetched from the official CHISE GitHub mirror, pinned at commit 0b45762b5728783fc2bc58a1e3c57ba0a7c5fcfc. The mirror tree was checked to contain all 15 selected abstract-character IDS files (Basic, Extension A, B parts 1–6, and Extensions C–I). It mirrors the CHISE-IDS project; it is not a fourth dataset.

@@ -32,8 +32,8 @@ VERSION = "1.0.0"
 UNIHAN_URL = "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip"
 CJKVI_REV = "86b4d16159f0079437870408f0ca186e529015db"
 CJKVI_URL = f"https://raw.githubusercontent.com/cjkvi/cjkvi-ids/{CJKVI_REV}/ids.txt"
-CHISE_REV = "d8476b2ffd664dc9da862002b0683e611dd81edc"
-CHISE_BASE = f"https://gitlab.chise.org/CHISE/ids/-/raw/{CHISE_REV}/"
+CHISE_REV = "0b45762b5728783fc2bc58a1e3c57ba0a7c5fcfc"
+CHISE_BASE = f"https://raw.githubusercontent.com/chise/ids/{CHISE_REV}/"
 CHISE_FILES = (
     "IDS-UCS-Basic.txt", "IDS-UCS-Ext-A.txt",
     "IDS-UCS-Ext-B-1.txt", "IDS-UCS-Ext-B-2.txt",
@@ -219,7 +219,7 @@ def _source_ref(source_id: str, digest: str, revision: str, locator: str = "") -
     urls = {
         "unihan": UNIHAN_URL,
         "cjkvi_ids": CJKVI_URL,
-        "chise_ids": f"https://gitlab.chise.org/CHISE/ids/-/tree/{CHISE_REV}",
+        "chise_ids": f"https://github.com/chise/ids/tree/{CHISE_REV}",
     }
     return {
         "schema_id": "cwsr.source_reference", "schema_version": "1.0.0",
