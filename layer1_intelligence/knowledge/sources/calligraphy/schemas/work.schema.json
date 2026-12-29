@@ -92,20 +92,20 @@
       "type": "string"
     },
     "entity_semantics": {
-      "$ref": "../https://yvsoucom.github.io/Calligraphy/notation_system/schemas/cwsr-semantic-core.schema.json#/$defs/entityIdentity"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityIdentity"
     },
     "title_representations": {
       "type": "array",
       "items": {
-        "$ref": "../https://yvsoucom.github.io/Calligraphy/notation_system/schemas/cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
       }
     },
     "creator_entity_ref": {
-      "$ref": "../https://yvsoucom.github.io/Calligraphy/notation_system/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
       "description": "Typed reference to the calligrapher entity; legacy calligrapher_id remains during migration."
     },
     "script_concept_ref": {
-      "$ref": "../https://yvsoucom.github.io/Calligraphy/notation_system/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference"
     }
   },
   "additionalProperties": true
