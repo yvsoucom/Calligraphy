@@ -113,7 +113,7 @@ class JsonNativeContractTests(unittest.TestCase):
         self.assertIn("sources", tables)
         self.assertIn("character_decomposition_parts", tables)
         self.assertIn("trusted_import_decomposition_records", tables)
-        self.assertIn("Taxonomies must not contain one concept per character glyph.", mapping["invariants"])
+        self.assertIn("Taxonomies contain reusable semantic concepts, never one concept per character glyph.", mapping["invariants"])
 
     def test_schema_refs_and_taxonomy_ids_keep_layer_boundaries(self):
         identity = self.schemas["cwsr-character-identity.schema.json"]
