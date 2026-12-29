@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-character-identity.schema.json",
+  "title": "CWSR Character Identity",
+  "description": "Layer-2 identity record for a written character or graphemic unit. Glyph strings may contain multiple Unicode code points, variation selectors, PUA tokens or source-preserved nonstandard tokens; do not force one-code-point normalization.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_id",
+    "schema_version",
+    "record_id",
+    "identity",
+    "epistemic_status"
+  ],
+  "properties": {
+    "schema_id": {
+      "const": "cwsr.character_identity"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "identity": {
+      "type": "object",
+      "required": [
+        "glyph"
+      ],
+      "properties": {
+        "glyph": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unicode_codepoints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9A-Fa-f]{4,6}$"
+          }
+        },
+        "unicode_normalization": {
+          "enum": [
+            "NFC",
+            "NFD",
+            "NFKC",
+            "NFKD",
+            "not_applied",
+            "unknown"
+          ]
+        },
+        "language_tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "character_family": {
+          "type": "string"
+        },
+        "identity_kind": {
+          "enum": [
+            "encoded_character",
+            "variation_sequence",
+            "private_use",
+            "unencoded_component",
+            "source_token",
+            "unknown"
+          ]
+        },
+        "source_preserved_token": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "script_profiles": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "kaishu",
+          "xingshu",
+          "caoshu",
+          "lishu",
+          "zhuanshu",
+          "other",
+          "unknown"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "epistemic_status": {
+      "enum": [
+        "unknown",
+        "candidate",
+        "source_supported",
+        "reviewed",
+        "validated",
+        "rejected"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-source-reference.schema.json"
+      },
+      "uniqueItems": true
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
