@@ -31,3 +31,11 @@ A derived plain-text Unicode index maps a code point to the file containing the 
 Taxonomy concepts describe reusable semantics; character and component records describe individual entities, while decomposition analyses are nested within the relevant character glyph form. The WORK analysis-model vocabulary remains in the manifest-declared WORK taxonomy. Decomposition node types and IDS operator arity are defined directly in the Character schema. Epistemic status, source trust, rights, review decisions and import provenance are governance data, not additional CWSR domains or character taxonomies.
 
 Layer 1 owns source acquisition, documents, claims, evidence payloads, research activity, trust/rights assessments, review decisions and audit history. Layer 2 owns notation schemas, taxonomies and promoted notation instances. Layer 3 owns executable interpretation, geometry, trajectories and rendering. JSON Schema validation does not replace semantic validation, cross-record referential checks, source review or expert approval.
+
+## CWSR v1.2.2 compositional schema modules
+
+- `cwsr-score-v1.2.2.schema.json` is the new compositional score contract under integration review. It composes the reusable whole-work, RHYTHM and PERFORMANCE schemas and uses shared reusable definitions for the five-level hierarchy.
+- `cwsr-score-reusable-v1.2.2.schema.json` is the canonical reusable definition library. The standalone v1.2.2 schema files expose whole work, page, line, character occurrence, stroke, WORK, RHYTHM, PERFORMANCE, character structure/classification, decomposition, stroke sequence, brush, ink and paper/support schemas.
+- The five levels—whole work, page, line, character and stroke—each support WORK, RHYTHM and PERFORMANCE. Their detail is level-specific and optional where not applicable.
+- Multiple observations are represented as separate entries. Claims can retain identifiers, evidence, source/provenance references and review status independently.
+- CWSR v1.2.1 remains the active composer/renderer contract until the v1.2.2 schema registry, semantic validator, composer, renderer and tests are integrated and validated. Do not treat the presence of the v1.2.2 schema files alone as proof that runtime authoring has switched.
