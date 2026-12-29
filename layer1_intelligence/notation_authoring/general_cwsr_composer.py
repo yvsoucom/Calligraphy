@@ -1120,7 +1120,8 @@ def apply_human_stroke_plan(
 def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_proposed: bool = True) -> Path:
     """Persist a Layer-2 score only after schema and semantic validation."""
     _annotate_stroke_component_membership(score)
-    _attach_portable_semantic_refs(score)
+    if str(score.get("schema_version", SCHEMA_VERSION)) == "1.2.2":
+        _attach_portable_semantic_refs(score)
     schema_validator = build_score_validator(str(score.get("schema_version", SCHEMA_VERSION)))
     schema_errors = list(schema_validator.iter_errors(score))
     if schema_errors:
