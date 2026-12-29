@@ -6,7 +6,7 @@ Layer 2 contains notation-system definitions, authored notation instances, and f
 
 ## Three subdirectories
 
-- `notation_system/` — abstract notation systems: symbols, vocabulary, grammar, structural rules, constraints, schemas, taxonomy and validation. CWSR v1.2.1 is the active score schema.
+- `notation_system/` — abstract notation systems: symbols, vocabulary, grammar, structural rules, constraints, schemas, taxonomy and validation. CWSR v1.2.2 is the active score schema; v1.2.1 remains available for historical validation.
 - `notation_instance/` — concrete notation instances and scenario fixtures. Superseded or unverified instance artifacts, including the former Li Bai 《静夜思》 experiments, are retained under its `legacy/` directory.
 - `registered_notation/` — formally registered, reviewed and released versions of notation systems. A registered release is an immutable/versioned adoption record, distinct from an editable working specification and from a score authored with that specification.
 
@@ -40,7 +40,7 @@ Layer 2 does not maintain duplicated per-instance reference-image folders. Origi
 4. A reviewed and validated specification may be registered in `registered_notation/`. Registration must not silently rewrite existing notation instances.
 5. Layer 3 interprets a notation instance using its declared system version and relevant implementation knowledge.
 
-CWSR v1.2.1 is the sole active version for current authoring, validation and rendering. v1.2.0 is historical input only. The repository's `master` branch remains the untouched baseline; this consolidation is confined to `research/three-layer-agi`.
+CWSR v1.2.2 is the active authoring target. The semantic validator and PDF dispatcher retain v1.2.1 historical compatibility. v1.2.0 is historical input only. The repository's `master` branch remains the untouched baseline; this consolidation is confined to `research/three-layer-agi`.
 
 
 ### CWSR v1.2.2 runtime
