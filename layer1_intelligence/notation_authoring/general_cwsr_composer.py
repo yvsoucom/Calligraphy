@@ -1920,6 +1920,12 @@ def compose_score(
     # JSON files and registries are canonical. SQLite is never consulted
     # implicitly; an explicit path is a legacy local-cache opt-in only.
     if knowledge_database_path is None:
+        sqlite_knowledge = {
+            "status": "disabled_noncanonical",
+            "candidate_decompositions": [],
+            "source_records": [],
+            "reason": "SQLite is noncanonical and no explicit legacy cache path was supplied.",
+        }
         sqlite_component_coverage = {
             "status": "disabled_noncanonical",
             "candidate_records_examined": 0,
