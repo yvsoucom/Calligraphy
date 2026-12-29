@@ -29,7 +29,6 @@ except ImportError:
 from copy import deepcopy
 from pathlib import Path
 from typing import Any, Iterable
-from jsonschema import Draft202012Validator
 
 try:
     from layer1_intelligence.notation_authoring.component_decomposition import apply_reviewed_component_trees
@@ -86,7 +85,7 @@ try:
 except ImportError:  # module execution from package root is preferred
     from taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest
     from score_semantic_validator import validate_score
-    from layer2_notation.notation_system.validation.cwsr_schema_loader import build_score_validator
+    from cwsr_schema_loader import build_score_validator
 
 try:
     from layer1_intelligence.notation_authoring.character_knowledge_resolver import (
@@ -1276,7 +1275,7 @@ def _attach_character_component_candidates(
                 if character.get("components"):
                     continue
                 attributes = character.setdefault("information", {}).setdefault("attributes", {})
-                # Also expose the recursive candidate through the typed v1.2.1
+                # Also expose the recursive candidate through the typed v1.2.2
                 # character.components contract. These remain candidates, not verified
                 # calligraphic segmentation.
                 typed_components = []
@@ -1842,7 +1841,7 @@ def compose_score(
     knowledge_database_path: Path | None = None,
     persist_research_reports: bool = True,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Compose and validate one generic CWSR v1.2.1 score plus coverage report."""
+    """Compose and validate one generic CWSR v1.2.2 score plus coverage report."""
     _validate_request(request)
     lines = parse_text(request.text)
     work_slug = _slug(request.title or request.text[:32])
@@ -1889,7 +1888,7 @@ def compose_score(
         metadata["description"] += f" Evidence constraints: {request.evidence_constraints}"
     if request.composition:
         # Composition is authored intent. It is stored only if the caller supplies
-        # canonical WORK annotations in the v1.2.1 annotation shape.
+        # canonical WORK annotations in the v1.2.2 annotation shape.
         annotations = request.composition.get("annotations", [])
         if annotations:
             pages[0]["composition"] = annotations
@@ -2563,7 +2562,7 @@ def parse_request_text(raw: str) -> AuthoringRequest:
         title=values.get("title"),
         creator=values.get("creator"),
         score_id=values.get("score_id"),
-        score_version=values.get("score_version", "1.2.1-draft"),
+        score_version=values.get("score_version", "1.2.2-draft"),
         language=values.get("language"),
         style=values.get("style"),
         exemplar=values.get("exemplar"),
