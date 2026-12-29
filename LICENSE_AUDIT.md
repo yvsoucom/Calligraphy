@@ -56,3 +56,10 @@ CI on the first cleanup commit failed as expected because old tests and workflow
 The active Li Bai score and coverage report, Yan Family Temple score, legacy Li Bai v0.8/v1.0 JSON/PDF outputs, and five-script exemplar JSON drafts were removed because they embedded or depended on source-derived stroke/transcription data from GF standards, CNS11643, Hanzi Writer/Arphic, mixed IDS sources, or NPM/Palace Museum transcriptions. Their removal avoids leaving non-MIT derivatives after deleting the source datasets. The source request text, public-domain Met image references, and MIT CJK decomposition snapshot remain available for future rights-cleared re-authoring.
 
 | Li Bai CRS simulation outputs: `libai_jingyesi_crs_simulation.png`, `.svg`, and `.report.json` | Generated directly from the removed Li Bai score, including 42 simulated strokes derived from Hanzi Writer/Arphic data and 111 unresolved stroke records. | Removed as derivative outputs; no source-derived simulation artifact remains in the current branch tree. |
+
+
+## 2026-12-30 addendum — approved separately licensed CJK character corpus
+
+The project now has an explicitly scoped exception to the MIT-only bundled-data default for the user-approved CJK character corpus. This exception does not relicense third-party data. The Layer-1 importer code is MIT; generated corpus records retain source-specific rights and attribution for Unicode Unihan 18.0 (Unicode License v3), CHISE-IDS (GPL-2.0-or-later), and the CHISE-derived cjkvi-ids ids.txt (CHISE terms/GPL as stated upstream). Preserve all source notices and provenance. Do not represent the corpus or source-derived fields as MIT. The corpus is not automatically eligible for MIT-only score packages or downstream redistribution; assess the exact field/source lineage and comply with each applicable license.
+
+This addendum does not authorize importing the retired 17-character Li Bai sample or restoring any previously removed source-derived score artifacts.

@@ -7,7 +7,7 @@ Copyright (c) 2025–2026 Lican Huang. Licensed under the MIT License; see the r
 The Calligraphy/UNH knowledge architecture is JSON-native.
 
 - **Layer 1** owns source/document identity, rights and license metadata, claims, evidence, research activity, trust assessments, review decisions, import provenance and revision history.
-- **Layer 2** owns reusable JSON Schemas, notation taxonomies and notation instances. A character, script-specific form, component form or decomposition is an instance, not a taxonomy concept.
+- **Layer 2** owns reusable JSON Schemas, notation taxonomies, canonical character ontology records and notation instances. A canonical character identity/glyph/decomposition record is distinct from a character occurrence in an authored score.
 - **Layer 3** owns executable interpretation, geometry, trajectories, simulation and rendering.
 
 JSON Schema defines the contracts; JSON instances carry the records; taxonomy JSON carries reusable concepts. SQLite is not the source of truth. The historical SQLite schema code and schema-v6 table map remain as migration documentation, but the tracked database binary has been removed from this branch. The composer does not consult SQLite unless a caller explicitly supplies a legacy cache path.
@@ -51,3 +51,16 @@ The old schema-v6 table mapping is retained at `layer2_notation/notation_system/
 ## Review requirements
 
 Source trust, rights clearance, document review, claim verification, exact-glyph decomposition review and character-form assessment are independent states. A source can be reputable but not redistributable; a licensed dataset can contain inaccurate entries; a candidate decomposition remains a candidate until reviewed. Preserve raw expressions, source revisions, evidence locators, contradictions and uncertainty. Do not promote source metadata or source trust into semantic truth.
+
+
+## CJK character ontology corpus
+
+The canonical character corpus is stored under layer2_notation/notation_system/taxonomy/character/ as approximately 1,000-record JSON shards plus index.json. Every index entry has exactly two fields: unicode and file.
+
+Layer 1 owns acquisition, source revision pinning, source-license assessment, extraction, IDS parsing, lineage/conflict reconciliation, provenance and corpus generation. The importer is knowledge/importers/import_cjk_character_corpus.py. It acquires exactly three sources: Unicode Unihan 18.0, cjkvi-ids and CHISE-IDS. The legacy 17-character Li Bai sample is explicitly excluded from all inputs and outputs.
+
+CJKVI ids.txt is CHISE-derived. Matching entries are retained with both source references but are not treated as independent corroboration. Alternative IDS expressions remain separate candidate analyses. Original expressions and source locators are preserved.
+
+The corpus contains third-party data under source-specific terms (Unicode License v3 and GPL-2.0 / GPL-2.0-or-later for the IDS datasets). The root MIT license covers importer code only and does not relicense the generated corpus. Keep the generated corpus and its source notices distinct from MIT-only derived score packages; do not silently redistribute corpus records as MIT.
+
+Unihan, CJKVI IDS and CHISE IDS do not provide a verified per-character calligraphic stroke sequence/type mapping. The importer therefore does not invent stroke assignments. Any future stroke-type annotation must reference existing canonical Layer-2 WORK stroke-type concept IDs; unresolved mappings remain unresolved.

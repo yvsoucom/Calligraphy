@@ -9333,3 +9333,36 @@ CI correction note (2026-12-30): GitHub Actions run 52579052698 passed the CWSR 
 - Keep `master` untouched. Do not push or merge. Record actual test and CI outcomes; do not claim validation before it has run.
 
 **Approval:** The user explicitly approved proceeding with this implementation scope on `research/three-layer-agi`. No new corpus importer or generated shard files are claimed as implemented by this decision record.
+
+
+## 2026-12-30 — Three-source CJK character corpus importer and stroke-taxonomy references
+
+**Record type:** Approved architecture and implementation record  
+**Branch:** research/three-layer-agi  
+**Base branch head:** 977c2b980331fd4b94d7763f4bb2d445c8dc3888
+
+### User-approved requirements
+
+1. The old 17-character Li Bai sample is strictly excluded. It must not be read, copied, migrated, used as a seed, or counted in the new corpus.
+2. The importer belongs to Layer 1 under layer1_intelligence/knowledge/importers/. Layer 1 owns acquisition, revision pinning, rights assessment, extraction, parsing, reconciliation, provenance and generation.
+3. Use exactly three external datasets:
+   - Unicode Unihan 18.0 for encoded character identity and language/character properties.
+   - cjkvi-ids for IDS decomposition.
+   - CHISE-IDS for IDS decomposition, including functional/apparent structure distinctions where supplied.
+4. Preserve original IDS strings, source locators, revisions, hashes, source licenses and source lineage. Keep source assertions as separate analyses; disagreements are retained as alternatives, not silently resolved.
+5. CJKVI ids.txt is CHISE-derived. It must not be counted as independent corroboration of CHISE data.
+6. Layer-2 canonical character records belong in layer2_notation/notation_system/taxonomy/character/, in shards of at most approximately 1,000 records.
+7. index.json is an object containing entries with exactly two fields: unicode and file.
+8. Character ontology records are distinct from character occurrences in individual CWSR scores.
+9. Stroke types must reuse the existing Layer-2 WORK stroke-type taxonomy by reference to canonical IDs. No duplicate stroke-type definitions. If no reliable source-backed mapping exists, do not invent one; leave it unresolved.
+10. These three source datasets do not provide a verified per-character calligraphic stroke sequence. The importer must not fabricate stroke order, calligraphic forms, rhythm or performance.
+
+### Rights boundary
+
+The existing repository license audit uses a strict MIT-only default for bundled third-party data. The selected source set is not uniformly MIT: Unihan is under the Unicode License v3, while CHISE-IDS and the CHISE-derived cjkvi ids.txt carry GPL terms. Importer code remains MIT; generated corpus data must retain their source-specific terms and notices. Do not label the generated corpus MIT or include it in MIT-only score bundles without a separate rights review.
+
+### Implementation status
+
+The Layer-1 importer and the two Layer-2 corpus schemas are added in this change. The importer downloads the three pinned sources, creates source-scoped candidate decompositions and language profiles, and writes the Unicode-to-shard index and 1,000-record shards. It does not consume any Li Bai sample files. The corpus itself is generated locally at runtime and is not committed as a large data dump by this code change.
+
+Validation status must be reported from actual test/CI results after the commit; no full source download or complete corpus generation is claimed by this log entry.
