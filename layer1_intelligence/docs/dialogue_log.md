@@ -9220,3 +9220,16 @@ The first-pass cleanup used a strict single-MIT bundling default. This is strict
 ### 2026-12-29 — Final derivative-artifact sweep
 
 A further tree scan found paired human-readable Markdown sheets for the five-script exemplar batch and Li Bai CRS simulation PNG/SVG/report outputs. The Markdown sheets contained excerpt transcriptions and candidate component annotations tied to NPM/Palace Museum witnesses; the CRS outputs were generated from the removed Li Bai score and included source-derived simulation records. All eight artifacts were removed. The exemplar batch directory now retains only a metadata-only README. The synthetic practice score and project-authored Shu Dao archive remain.
+
+### 2026-12-29 — CWSR v1.2.2 compositional reusable schema decision and implementation
+
+- Approved a consistent five-level score hierarchy: whole work → page → line → character → stroke.
+- Each level supports all three CWSR dimensions: WORK, RHYTHM and PERFORMANCE. The dimensions retain level-appropriate properties rather than forcing identical content at every level.
+- Preserve CWSR v1.2.1 unchanged as a frozen historical contract. Introduce v1.2.2 as the new compositional authoring target.
+- Added `layer2_notation/notation_system/schemas/cwsr-score-reusable-v1.2.2.schema.json` as the shared reusable schema library. It exposes reusable definitions for all five levels, WORK/RHYTHM/PERFORMANCE, stroke sequences, character structure/classification, and brush, ink and paper/support resources.
+- Added `layer2_notation/notation_system/schemas/cwsr-score-v1.2.2.schema.json`, which references the reusable schema library rather than embedding its own `$defs`.
+- WORK, RHYTHM and PERFORMANCE observations support multiple independently identified claims. Added optional claim identifiers, evidence references and review status to relevant annotation/event structures while retaining source and provenance references. Competing claims remain separate; no source analysis is silently merged or selected.
+- The v1.2.2 schema preserves the existing five-level score shape and adds compositional references. Existing v1.2.1 scores remain tied to their original schema.
+- Implementation was written to `research/three-layer-agi` only. No changes were made to `master`.
+- Validation status: JSON parsing and structural/reference inspection are being checked; full Draft 2020-12 validation, representative score validation, composer/renderer integration tests and CI have not yet been run. Do not describe the new schema as fully validated until those checks complete.
+
