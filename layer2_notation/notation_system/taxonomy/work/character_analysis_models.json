@@ -1,0 +1,140 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "character_analysis_models",
+  "concepts": [
+    {
+      "id": "cwsr.work.character.analysis_model.structural_analysis",
+      "domain": "WORK",
+      "family": "character_analysis_model",
+      "name": {
+        "zh": "结构分析",
+        "en": "Structural analysis"
+      },
+      "definition": {
+        "zh": "按明确声明的构形模型描述字形的部件与拓扑关系；不自动构成历史字源结论。",
+        "en": "Describes components and topological relations under an explicitly declared graphic analysis model; it is not automatically an etymological claim."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.analysis_model.dictionary_radical",
+      "domain": "WORK",
+      "family": "character_analysis_model",
+      "name": {
+        "zh": "字典部首分析",
+        "en": "Dictionary-radical analysis"
+      },
+      "definition": {
+        "zh": "按指定字典或检字体系记录部首及索引角色；不等同于完整图形分解。",
+        "en": "Records a radical and indexing role under a named dictionary or lookup system; it is not equivalent to a complete graphic decomposition."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.analysis_model.pedagogical_component",
+      "domain": "WORK",
+      "family": "character_analysis_model",
+      "name": {
+        "zh": "教学部件分析",
+        "en": "Pedagogical-component analysis"
+      },
+      "definition": {
+        "zh": "按特定教学体系划分便于识读或书写教学的部件；不得默认为唯一或普遍分解。",
+        "en": "Segments a character according to a specified pedagogical system; do not treat it as the sole or universal decomposition."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.analysis_model.model_specific",
+      "domain": "WORK",
+      "family": "character_analysis_model",
+      "name": {
+        "zh": "模型特定分析",
+        "en": "Model-specific analysis"
+      },
+      "definition": {
+        "zh": "仅在明确命名的来源、学派、模型或数据集约定内成立的结构分析。",
+        "en": "A structural analysis valid only within a named source, school, model or dataset convention."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.analysis_model.mixed",
+      "domain": "WORK",
+      "family": "character_analysis_model",
+      "name": {
+        "zh": "混合分析模型",
+        "en": "Mixed analysis model"
+      },
+      "definition": {
+        "zh": "同一记录组合多个分析约定；必须分别标识各部分所依据的模型与证据。",
+        "en": "Combines more than one analysis convention; each part must identify its own model and evidence."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.analysis_model.unknown",
+      "domain": "WORK",
+      "family": "character_analysis_model",
+      "name": {
+        "zh": "未知分析模型",
+        "en": "Unknown analysis model"
+      },
+      "definition": {
+        "zh": "分析约定未确定或来源未说明；保留未知状态，不推断分析模型。",
+        "en": "The analysis convention is undetermined or unstated by the source; preserve the unknown state rather than inferring a model."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
+        "review_required": true
+      },
+      "relations": []
+    }
+  ]
+}
