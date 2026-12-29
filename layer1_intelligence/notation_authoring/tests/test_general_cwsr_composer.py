@@ -1,4 +1,4 @@
-"""Tests for the general-purpose CWSR v1.2.1 authoring composer."""
+"""Tests for the general-purpose CWSR v1.2.2 authoring composer."""
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
 # See the LICENSE file in the project root for details.
@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from jsonschema import Draft202012Validator
+from layer2_notation.notation_system.validation.cwsr_schema_loader import build_score_validator
 
 from layer1_intelligence.knowledge.knowledge_discovery import (
     retrieve_sqlite_knowledge, sqlite_claims_as_partial_knowledge,
@@ -35,7 +35,7 @@ from layer2_notation.notation_system.validation.taxonomy_loader import load_taxo
 
 
 ROOT = Path(__file__).resolve().parents[3]
-SCHEMA_PATH = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
+SCHEMA_PATH = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.2.schema.json"
 
 def synthetic_stroke_plans(text: str) -> dict[str, dict]:
     """Explicit synthetic test plans; these are not presented as calligraphy facts."""
@@ -95,8 +95,7 @@ class GeneralComposerTests(unittest.TestCase):
             request, allow_proposed=True,
             knowledge_root=Path("/__general_composer_test_empty_knowledge__"),
         )
-        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-        errors = list(Draft202012Validator(schema).iter_errors(score))
+        errors = list(build_score_validator("1.2.2").iter_errors(score))
         self.assertEqual(errors, [])
         self.assertEqual(score["taxonomy_versions"]["taxonomy_manifest_version"],
                          load_taxonomy_manifest()["taxonomy_manifest_version"])
@@ -547,8 +546,7 @@ class GeneralComposerTests(unittest.TestCase):
             character["stroke_plan"]["authoring"]["origin"],
             "source_derived",
         )
-        schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-        self.assertEqual(list(Draft202012Validator(schema).iter_errors(score)), [])
+        self.assertEqual(list(build_score_validator("1.2.2").iter_errors(score)), [])
         from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
         self.assertEqual(validate_score(score, allow_proposed=True), [])
 
