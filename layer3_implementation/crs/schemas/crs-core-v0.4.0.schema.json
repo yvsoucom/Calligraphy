@@ -82,23 +82,10 @@
       "minLength": 1
     },
     "planStatus": {
-      "enum": [
-        "READY",
-        "PARTIALLY_RESOLVED",
-        "UNRESOLVED",
-        "UNSUPPORTED"
-      ]
+      "$ref": "crs-vocabulary.schema.json#/$defs/planStatus"
     },
     "frameKind": {
-      "enum": [
-        "PAGE",
-        "LAYOUT",
-        "LINE",
-        "CHARACTER",
-        "COMPONENT",
-        "STROKE",
-        "GRID"
-      ]
+      "$ref": "crs-vocabulary.schema.json#/$defs/frameKind"
     },
     "frame": {
       "type": "object",
@@ -125,26 +112,13 @@
           "$ref": "#/$defs/id"
         },
         "origin": {
-          "enum": [
-            "upper_left",
-            "lower_left",
-            "center",
-            "declared"
-          ]
+          "$ref": "crs-vocabulary.schema.json#/$defs/frameOrigin"
         },
         "x_axis": {
-          "enum": [
-            "right",
-            "left",
-            "declared"
-          ]
+          "$ref": "crs-vocabulary.schema.json#/$defs/xAxisDirection"
         },
         "y_axis": {
-          "enum": [
-            "down",
-            "up",
-            "declared"
-          ]
+          "$ref": "crs-vocabulary.schema.json#/$defs/yAxisDirection"
         },
         "units": {
           "$ref": "#/$defs/id"
@@ -286,6 +260,14 @@
         },
         "provenance_ref": {
           "$ref": "#/$defs/id"
+        },
+        "mapping_rule_definition": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/localizedText",
+          "description": "Portable human-readable meaning of the Layer-3 mapping rule."
+        },
+        "concept_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference",
+          "description": "Portable Layer-2 semantic concept reference; legacy concept_id remains as local compact key."
         }
       }
     },
@@ -302,16 +284,7 @@
           "$ref": "#/$defs/id"
         },
         "kind": {
-          "enum": [
-            "FRAME",
-            "REGION",
-            "POINT",
-            "DISTANCE",
-            "RATIO",
-            "AREA",
-            "PATH",
-            "INTERVAL"
-          ]
+          "$ref": "crs-vocabulary.schema.json#/$defs/operandKind"
         },
         "reference_id": {
           "$ref": "#/$defs/id"
@@ -361,20 +334,7 @@
           "$ref": "#/$defs/id"
         },
         "kind": {
-          "enum": [
-            "inside",
-            "contains",
-            "overlaps",
-            "near",
-            "adjacent",
-            "touches",
-            "crosses",
-            "crosses_over",
-            "crosses_under",
-            "spacing",
-            "proportion",
-            "negative_space"
-          ]
+          "$ref": "crs-vocabulary.schema.json#/$defs/relationKind"
         },
         "operands": {
           "type": "array",
@@ -426,15 +386,7 @@
           "$ref": "#/$defs/relation"
         },
         "epistemic_status": {
-          "enum": [
-            "AUTHORED",
-            "REVIEWED",
-            "SOURCED",
-            "PROFILE_CONFIGURED",
-            "ALGORITHM_INFERRED",
-            "UNRESOLVED",
-            "UNSUPPORTED"
-          ]
+          "$ref": "crs-vocabulary.schema.json#/$defs/epistemicStatus"
         },
         "semantic_binding": {
           "$ref": "#/$defs/semanticBinding"
@@ -816,6 +768,10 @@
               "type": "string"
             }
           }
+        },
+        "stroke_type_concept_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/conceptReference",
+          "description": "Portable WORK stroke-type concept reference; does not imply a particular brush action."
         }
       }
     },
@@ -894,6 +850,10 @@
         },
         "review_required": {
           "type": "boolean"
+        },
+        "component_entity_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
+          "description": "Portable reference to a Layer-2 component entity."
         }
       }
     },
@@ -949,6 +909,10 @@
         },
         "provenance_ref": {
           "$ref": "#/$defs/id"
+        },
+        "character_entity_ref": {
+          "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference",
+          "description": "Portable reference to a Layer-2 character entity."
         }
       }
     },
