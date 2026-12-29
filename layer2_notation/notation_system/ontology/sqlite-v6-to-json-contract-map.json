@@ -11,7 +11,7 @@
   },
   "layer_boundary": {
     "layer1": "Owns source acquisition, source/document identity, claims, evidence, trust/rights assessment, review decisions, research runs, import provenance and revision history.",
-    "layer2": "Owns reusable notation schemas, taxonomies, character/form/component notation instances and promoted source-backed structural assertions.",
+    "layer2": "Owns reusable notation schemas, taxonomies, primary character and component records (including their glyph forms), decomposition records and promoted source-backed structural assertions.",
     "layer3": "Owns execution, geometry, trajectories, rendering and implementation-specific mappings."
   },
   "tables": [
@@ -37,13 +37,13 @@
       "table": "characters",
       "owner": "Layer 1 staging; Layer 2 identity after promotion",
       "json_contract": "cwsr-character-identity.schema.json",
-      "rule": "Stable character identity; glyph may be multi-codepoint or source token"
+      "rule": "The primary character record is the knowledge entry point; it contains glyph forms, language profiles and references to associated component, decomposition, structure-assessment and calligraphic-notation records. Unicode is a lookup key, not character identity itself."
     },
     {
       "table": "components",
       "owner": "Legacy Layer-1 table",
-      "json_contract": "Superseded by cwsr-component-entity and cwsr-component-form schemas",
-      "rule": "Do not use global glyph uniqueness as identity"
+      "json_contract": "cwsr-component-entity.schema.json",
+      "rule": "Reusable component identity and its glyph forms are held in one component record; do not use global glyph uniqueness as identity."
     },
     {
       "table": "character_form_assessments",
@@ -120,8 +120,8 @@
     {
       "table": "component_registry_entries",
       "owner": "Layer-1 source-specific candidates; promoted records map to Layer 2",
-      "json_contract": "cwsr-component-entity.schema.json and cwsr-component-form.schema.json",
-      "rule": "Preserve registry/source-specific IDs and status"
+      "json_contract": "cwsr-component-entity.schema.json (including embedded forms)",
+      "rule": "Preserve registry/source-specific IDs, form provenance and status within the owning component record."
     },
     {
       "table": "notation_concept_refs",
@@ -133,13 +133,13 @@
       "table": "component_entities",
       "owner": "Layer-1 candidates; Layer-2 reusable component instances after review",
       "json_contract": "cwsr-component-entity.schema.json",
-      "rule": "Equal labels/glyphs do not imply equal entity identity"
+      "rule": "Equal labels/glyphs do not imply equal entity identity; glyph forms are embedded in the entity record."
     },
     {
       "table": "component_forms",
       "owner": "Layer-1 candidates; Layer-2 forms after review",
-      "json_contract": "cwsr-component-form.schema.json",
-      "rule": "A form belongs to one component entity"
+      "json_contract": "forms array within cwsr-component-entity.schema.json",
+      "rule": "A component form is a nested form entry owned by exactly one component entity, not an independent top-level record."
     },
     {
       "table": "character_decomposition_parts",
@@ -168,9 +168,10 @@
   ],
   "invariants": [
     "Taxonomies contain reusable semantic concepts, never one concept per character glyph.",
+    "A character identity record is the primary entry point for that character's knowledge, including embedded glyph forms and references to associated reusable records.",
+    "Component identity and its glyph forms are represented together in one reusable component record; component forms are not independent top-level records.",
     "Characters, character forms, component entities/forms and decompositions are JSON instances, not taxonomy entries.",
     "WORK, RHYTHM and PERFORMANCE remain the only CWSR semantic domains; scope (stroke/character/line/page/whole work) is a shared axis.",
-    "Component identity is distinct from component glyph form; source-specific alternatives remain separate until reviewed.",
     "Character decomposition is source-, script- and analysis-model-scoped; retain raw expressions and recursive ordered trees.",
     "An IDS decomposition does not establish etymology, stroke order, brush performance, geometry or trajectory.",
     "Candidate/source-supported/reviewed/validated status must be explicit; import or serialization never approves knowledge.",

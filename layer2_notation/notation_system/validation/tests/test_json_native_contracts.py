@@ -29,45 +29,62 @@ class JsonNativeContractTests(unittest.TestCase):
         }
 
     def test_new_schemas_are_valid_draft_2020_12_schemas(self):
-        self.assertGreaterEqual(len(self.schemas), 8)
+        self.assertGreaterEqual(len(self.schemas), 6)
         for name, schema in self.schemas.items():
             with self.subTest(schema=name):
                 Draft202012Validator.check_schema(schema)
 
-    def test_character_identity_preserves_multi_codepoint_and_source_tokens(self):
+    def test_character_record_is_the_entry_point_for_forms_and_related_knowledge(self):
         instance = {
             "schema_id": "cwsr.character_identity",
-            "schema_version": "1.0.0",
+            "schema_version": "1.1.0",
             "record_id": "char:example-001",
             "identity": {
                 "glyph": "𠮷",
                 "unicode_codepoints": ["20BB7"],
                 "identity_kind": "encoded_character",
             },
+            "forms": [
+                {
+                    "form_id": "form:example:kaishu",
+                    "glyph": "𠮷",
+                    "script_profile": "Japanese kanji",
+                    "form_kind": "standard_form",
+                    "status": "candidate",
+                }
+            ],
+            "language_profiles": [
+                {"language_tag": "ja", "readings": [{"value": "よし", "reading_type": "kun"}]}
+            ],
+            "component_refs": [{"component_entity_id": "component:wood", "role": "left"}],
+            "decomposition_refs": [{"record_id": "decomp:example:1"}],
+            "structure_assessment_refs": [{"record_id": "assessment:example:1"}],
+            "notation_record_refs": [{"record_id": "notation:example:1"}],
             "epistemic_status": "candidate",
         }
         validate(instance, self.schemas["cwsr-character-identity.schema.json"])
 
-    def test_component_entity_and_form_are_distinct(self):
+    def test_component_entity_contains_its_own_forms(self):
         entity = {
             "schema_id": "cwsr.component_entity",
-            "schema_version": "1.0.0",
+            "schema_version": "1.1.0",
             "component_entity_id": "source-a:component-001",
             "canonical_label": "木",
             "component_type": "component",
             "identity_status": "candidate",
-        }
-        form = {
-            "schema_id": "cwsr.component_form",
-            "schema_version": "1.0.0",
-            "component_form_id": "source-a:form-001",
-            "component_entity_id": "source-a:component-001",
-            "glyph": "木",
-            "form_kind": "registry_form",
-            "form_status": "candidate",
+            "forms": [
+                {
+                    "form_id": "source-a:form-001",
+                    "glyph": "木",
+                    "script_profile": "CJK",
+                    "form_kind": "registry_form",
+                    "form_status": "candidate",
+                }
+            ],
         }
         validate(entity, self.schemas["cwsr-component-entity.schema.json"])
-        validate(form, self.schemas["cwsr-component-form.schema.json"])
+        self.assertNotIn("cwsr-character-form.schema.json", self.schemas)
+        self.assertNotIn("cwsr-component-form.schema.json", self.schemas)
 
     def test_recursive_decomposition_keeps_unknown_and_operator_nodes(self):
         instance = {
