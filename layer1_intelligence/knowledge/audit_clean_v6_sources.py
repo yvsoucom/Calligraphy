@@ -18,6 +18,7 @@ SOURCE_PREFIXES = (
     "layer1_intelligence/knowledge/sources/documents/",
     "layer1_intelligence/knowledge/sources/calligraphy/",
     "layer1_intelligence/knowledge/import_packages/",
+    "layer2_notation/notation_system/taxonomy/",
 )
 PDF_BY_SOURCE = {
     "gf0013_2009": "layer1_intelligence/knowledge/sources/documents/gf0013_2009/gf0013-2009.pdf",

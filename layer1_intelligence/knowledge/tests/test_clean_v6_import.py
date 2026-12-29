@@ -8,6 +8,7 @@ import unittest
 
 from layer1_intelligence.knowledge.knowledge_store_clean_v6 import (
     initialize_clean_database, connect_clean_database, inspect_clean_database,
+    review_source, review_document,
 )
 from layer1_intelligence.knowledge.knowledge_package_import import (
     import_package, preview_package,
@@ -159,6 +160,37 @@ class CleanV6SchemaTests(unittest.TestCase):
                 source_metadata["trust_assessment_disposition"],
                 "retained_as_unreviewed_source_metadata_not_applied",
             )
+        finally:
+            db.close()
+
+    def test_source_and_document_reviews_are_separate_human_decisions(self):
+        import_package(sample_package(), database_path=self.db_path)
+        db = connect_clean_database(self.db_path)
+        try:
+            document_id = db.execute(
+                "SELECT document_id FROM source_documents"
+            ).fetchone()[0]
+            review_source(
+                db, source_id="test-source", decision="approve",
+                reviewer="human reviewer", rationale="Source scope checked.",
+            )
+            review_document(
+                db, document_id=document_id, decision="reject",
+                reviewer="human reviewer", rationale="This particular copy is incomplete.",
+            )
+            db.commit()
+            self.assertEqual(db.execute(
+                "SELECT review_status FROM sources"
+            ).fetchone()[0], "approved")
+            self.assertEqual(db.execute(
+                "SELECT review_status FROM source_documents"
+            ).fetchone()[0], "rejected")
+            self.assertEqual(db.execute(
+                "SELECT COUNT(*) FROM source_assessments"
+            ).fetchone()[0], 0)
+            self.assertEqual(db.execute(
+                "SELECT COUNT(*) FROM knowledge_revisions WHERE operation='human_review'"
+            ).fetchone()[0], 2)
         finally:
             db.close()
 
