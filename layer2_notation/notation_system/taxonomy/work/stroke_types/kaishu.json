@@ -89,7 +89,35 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.wan_gou",
@@ -132,7 +160,35 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.na",
@@ -170,7 +226,35 @@
         "status": "PROVISIONAL",
         "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.ti",
@@ -208,7 +292,34 @@
         "status": "PROVISIONAL",
         "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“提”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "A rising stroke; distinct from the brush action 提笔."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.pie",
@@ -246,7 +357,35 @@
         "status": "PROVISIONAL",
         "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.pie_zhe",
@@ -289,7 +428,34 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“撇折”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Left-falling stroke followed by a turn."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.pie_dian",
@@ -332,7 +498,34 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“撇点”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Left-falling stroke followed by dot-like finish."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.xie_gou",
@@ -375,7 +568,35 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng",
@@ -413,7 +634,35 @@
         "status": "PROVISIONAL",
         "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe",
@@ -456,7 +705,35 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_wan",
@@ -499,7 +776,34 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“横折弯”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal followed by a turn and bend."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_wan_gou",
@@ -542,7 +846,35 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe",
@@ -585,7 +917,35 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_zhe",
@@ -628,7 +988,34 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“横折折折”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal with repeated turns; rare form."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_zhe_gou",
@@ -671,7 +1058,34 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“横折折折钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal with repeated turns ending in hook."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_zhe_pie",
@@ -714,7 +1128,34 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“横折折撇”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal, two turns and left-falling finish; glyph rendering requires review."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_ti",
@@ -757,7 +1198,34 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“横折提”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal, turn and rising finish."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_zhe_gou",
@@ -800,7 +1268,35 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_pie",
@@ -843,7 +1339,34 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“横撇”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal followed by a left-falling segment."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_pie_wan_gou",
@@ -886,7 +1409,34 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“横撇弯钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal, left-fall, bend and hook."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_xie_gou",
@@ -929,7 +1479,34 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“横斜钩”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Horizontal/slanting form ending in a hook."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.heng_gou",
@@ -972,7 +1549,35 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.dian",
@@ -1010,7 +1615,34 @@
         "status": "PROVISIONAL",
         "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“点”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "A compact dot-family stroke; its brush form is model-dependent."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu",
@@ -1048,7 +1680,35 @@
         "status": "PROVISIONAL",
         "note": "Mnemonic/display glyph retained from the prior catalogue. Verify Unicode encoding, font rendering and correspondence to the named stroke before treating it as canonical."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_wan",
@@ -1091,7 +1751,35 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_wan_gou",
@@ -1134,7 +1822,35 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_zhe",
@@ -1177,7 +1893,35 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_zhe_zhe",
@@ -1220,7 +1964,34 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“竖折折”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Vertical followed by repeated turns."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_zhe_zhe_gou",
@@ -1263,7 +2034,35 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_zhe_pie",
@@ -1306,7 +2105,34 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“竖折撇”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Vertical, turn and left-falling finish."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_ti",
@@ -1349,7 +2175,34 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "zh": "楷书笔画类型“竖提”。具体字形、分段和范本表现须依据适用的规范或具体字例核验。",
+        "en": "Vertical followed by rising finish."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.stroke.type.kaishu.shu_gou",
@@ -1392,7 +2245,35 @@
         "status": "UNRESOLVED_PENDING_REVIEW",
         "note": "The name suggests a compound form, but its precise ordered segmentation and constituent taxonomy references must be reviewed against an applicable standard or named exemplar. Do not infer brush actions or geometry from this name."
       },
-      "domain": "WORK"
+      "domain": "WORK",
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "stroke"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "SCRIPT_VARIANT_EVIDENCE_AND_COMPOSITION_REVIEW",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     }
   ],
   "feature_names_present": [
