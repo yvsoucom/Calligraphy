@@ -20,11 +20,11 @@ This package owns reusable knowledge used by notation-system research and notati
 - Rights clearance is tracked separately from factual trustworthiness.
 
 
-## Transitional SQLite store — not the canonical knowledge model
+## Archived SQLite workflow (database binary removed; not canonical)
 
-The tracked database at `data/layer1_intelligence/knowledge.sqlite3` is retained as a legacy operational store during migration. It is not the target source of truth for the UNH/AGI-oriented knowledge architecture. Canonical reusable notation contracts belong in Layer 2 JSON Schemas and taxonomy JSON; concrete character, component, decomposition and score records belong in versioned JSON instances. Layer-1 source, document, claim, evidence, rights, review, import-provenance and revision records also need portable JSON contracts and instances, without being moved into Layer-2 taxonomies.
+The tracked `data/layer1_intelligence/knowledge.sqlite3` binary is being removed from this research branch during the 2026-12-29 resource-license audit because it contains mixed imported source-derived records whose redistribution terms were not cleared for the repository's MIT-only distribution policy. The old SQLite schema code, table mapping and migration notes remain as historical engineering references; they are not a data source and must not be repopulated with uncleared material.
 
-SQLite may temporarily serve as a disposable cache or derived index while existing code is refactored. Existing database contents must be preserved until a separately audited, lossless JSON export/import and parity check is completed. This architecture note does not migrate, delete, overwrite or reinitialize the tracked database. The current composer still has a legacy SQLite-first retrieval path; changing that runtime path is a separate migration task. SQLite transient `-wal` and `-shm` sidecar files are not committed; close/checkpoint the database before any explicitly approved database maintenance.
+The target architecture is JSON-native: Layer 2 owns reusable JSON Schemas, taxonomy JSON and notation instances; Layer 1 owns portable source/document/claim/evidence/rights/review/import/revision records. SQLite may be used locally as a disposable cache only after its inputs are rights-cleared and the cache can be regenerated from canonical JSON. The composer must treat a missing database as an expected state and must not silently initialize or import restricted source material.
 
 Initialize from the repository root:
 

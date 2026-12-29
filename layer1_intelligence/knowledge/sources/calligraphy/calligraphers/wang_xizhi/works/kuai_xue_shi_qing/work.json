@@ -10,13 +10,19 @@
   "main_text_characters": 24,
   "recipient_inscription": "山陰張侯",
   "recipient_inscription_character_count": 4,
-  "local_asset": "images/晉王羲之快雪時晴帖.png",
+  "local_asset": null,
   "asset_sha256": null,
-  "asset_rights_status": "VERIFY_FOR_EXACT_LOCAL_FILE",
+  "asset_rights_status": "NOT_CLEARED_LOCAL_IMAGE_REMOVED",
   "transcription_status": "NOT_TRANSCRIBED",
   "notes": [
     "The repository image was moved from the former comparative reference collection without changing its Git blob.",
     "Exact asset SHA-256 and reuse-rights match remain unverified.",
     "The institutional script classification is 行書; selected connected groups may be described differently by specialist sources."
-  ]
+  ],
+  "removed_asset_audit": {
+    "former_path": "images/晉王羲之快雪時晴帖.png",
+    "git_blob_sha1": "f74edead8e49d53a1ae6c74174438068378bd81c",
+    "size_bytes": 4805699,
+    "reason": "Exact local image provenance and reuse license were not verified; removed from MIT-only repository."
+  }
 }

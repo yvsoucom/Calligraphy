@@ -19,7 +19,7 @@ Layer 3 is the Realization Layer. It interprets immutable Layer-2 score instance
 | `real_calligraphy/legacy_ai_artist.py` | Historical performer adapter, but still imported by `cwsr.py` and the legacy raw-score workflow and covered by a compatibility test. Not unused; retain at its current path for now. |
 | `real_calligraphy/legacy/draw_strokes_nouse.py` | Unreferenced historical duplicate implementation moved from `draw_strokes_nouse.py`. No repository import or test reference was found. |
 | `rsl/` | Active recursive self-loop controller and reference-comparison research tools. The superseded CWSR simulator bridge, its schema, and procedural seed artifacts are archived under `rsl/legacy/`. |
-| `assets/fonts/` and `fonts.py` | `fonts.py` is imported by legacy PDF workflows and references DejaVuSans. Two other bundled TTFs have no code references in the repository; their licensing and asset disposition need a separate explicit review. No font files were changed in this audit. |
+| `fonts.py` | Registers only the configured ReportLab built-in CID font. Bundled third-party TTF files are being removed in the 2026-12-29 MIT-license audit; no external font binaries are shipped. |
 
 ## Recommended target organization
 

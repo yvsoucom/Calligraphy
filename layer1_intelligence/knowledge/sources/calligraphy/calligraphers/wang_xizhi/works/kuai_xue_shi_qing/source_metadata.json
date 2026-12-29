@@ -15,7 +15,7 @@
     "height_px": null,
     "sha256": null,
     "repository_path": null,
-    "status": "PENDING_REUPLOAD"
+    "status": "NOT_INCLUDED_RIGHTS_UNVERIFIED"
   },
   "scope": {
     "main_text_characters": 24,
@@ -23,7 +23,7 @@
     "recipient_inscription_character_count": 4
   },
   "license": {
-    "status": "VERIFY_FOR_EXACT_UPLOADED_FILE",
+    "status": "NOT_VERIFIED_LOCAL_ASSET_REMOVED",
     "license": null,
     "attribution": null
   },
