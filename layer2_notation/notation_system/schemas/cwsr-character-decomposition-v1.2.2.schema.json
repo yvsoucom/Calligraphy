@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-character-decomposition-v1.2.2.schema.json",
+  "title": "CWSR Character Decomposition",
+  "description": "Reusable character decomposition analysis schema, retaining the existing Layer-2 decomposition structure and source/evidence references.",
+  "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-character.schema.json#/$defs/decomposition"
+}
