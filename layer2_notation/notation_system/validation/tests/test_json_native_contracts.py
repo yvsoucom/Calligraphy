@@ -78,7 +78,7 @@ class JsonNativeContractTests(unittest.TestCase):
             "script_scope": {"script_profile": "kaishu"},
             "analysis_model": "structural_analysis",
             "method": "source_transcription",
-            "raw_expression": "⿰木目",
+            "raw_expression": "⿰木?",
             "tree": [
                 {
                     "node_id": "n1",
@@ -87,7 +87,7 @@ class JsonNativeContractTests(unittest.TestCase):
                     "operator_glyph": "⿰",
                     "children": [
                         {"node_id": "n2", "sequence": 1, "node_type": "component", "glyph": "木"},
-                        {"node_id": "n3", "sequence": 2, "node_type": "component", "glyph": "目"},
+                        {"node_id": "n3", "sequence": 2, "node_type": "unknown", "raw_token": "?"},
                     ],
                 }
             ],
