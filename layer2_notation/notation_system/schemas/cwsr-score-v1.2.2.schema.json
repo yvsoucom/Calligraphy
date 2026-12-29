@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-v1.2.2.schema.json",
   "title": "CWSR Unified Hierarchical Score v1.2.2",
-  "description": "CWSR v1.2.2 compositional score contract. Preserves the five-level whole-work, page, line, character and stroke hierarchy and composes reusable WORK, RHYTHM and PERFORMANCE definitions from cwsr-score-reusable-v1.2.2.schema.json. Each dimension supports multiple independently identified observations with source/provenance/evidence references and review status. The v1.2.1 contract remains unchanged and valid for historical scores.",
+  "description": "CWSR v1.2.2 compositional score contract. Preserves the five-level whole-work, page, line, character and stroke hierarchy and composes reusable WORK, RHYTHM and PERFORMANCE definitions from cwsr-score-reusable-v1.2.2.schema.json. Each dimension supports multiple independently identified observations with source/provenance/evidence references and review status. The v1.2.1 contract remains unchanged and valid for historical scores. The root accepts unchanged v1.2.1 score instances as well as v1.2.2 instances; new authoring emits 1.2.2.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -18,7 +18,10 @@
       "const": "cwsr.calligraphy_score"
     },
     "schema_version": {
-      "const": "1.2.2"
+      "enum": [
+        "1.2.1",
+        "1.2.2"
+      ]
     },
     "score_id": {
       "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/id"

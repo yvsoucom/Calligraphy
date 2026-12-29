@@ -38,7 +38,7 @@ The older `notation.json`, `taxonomy/taxonomy.json` and `taxonomy/symbols.json` 
 
 ## Hierarchical knowledge-analysis authoring
 
-The v1.2.1 score structure already provides WORK, RHYTHM and PERFORMANCE containers at whole-work, page, line, character and optional stroke scopes. The general Layer-1 composer now emits a separate hierarchical analysis-plan sidecar with one pending analysis task for the whole artwork, every page, every line, every character occurrence, and any existing stroke occurrences when stroke analysis is selected.
+The v1.2.2 score structure provides WORK, RHYTHM and PERFORMANCE containers at whole-work, page, line, character and optional stroke scopes. The general Layer-1 composer now emits a separate hierarchical analysis-plan sidecar with one pending analysis task for the whole artwork, every page, every line, every character occurrence, and any existing stroke occurrences when stroke analysis is selected.
 
 Each task requires all three domains and carries parent-context IDs, source-candidate pointers, domain guidance, and explicit instructions to record unknown/unsupported properties rather than inventing details. Retrieved source matches are candidates only; they are not treated as verified facts. The sidecar is a work plan, not a completed score and not a substitute for human/agent domain analysis. Completed, evidence-backed findings belong in the corresponding scope's CWSR domain containers and information/provenance fields.
 

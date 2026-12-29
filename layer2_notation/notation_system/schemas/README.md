@@ -34,20 +34,20 @@ Layer 1 owns source acquisition, documents, claims, evidence payloads, research 
 
 ## CWSR v1.2.2 compositional schema modules
 
-- `cwsr-score-v1.2.2.schema.json` is the active compositional score contract. It composes the reusable whole-work, RHYTHM and PERFORMANCE schemas and uses shared reusable definitions for the five-level hierarchy.
-- `cwsr-score-reusable-v1.2.2.schema.json` is the canonical reusable definition library. The standalone v1.2.2 schema files expose whole work, page, line, character occurrence, stroke, WORK, RHYTHM, PERFORMANCE, character structure/classification, decomposition, stroke sequence, brush, ink and paper/support schemas.
+- `cwsr-score-v1.2.2.schema.json` is the active compositional score contract. It composes reusable whole-work, RHYTHM and PERFORMANCE schemas and shared reusable definitions for the five-level hierarchy. Its `schema_version` accepts both `1.2.1` and `1.2.2` so an unchanged v1.2.1 score can be validated by the v1.2.2 contract; new composer output continues to declare `1.2.2`.
+- `cwsr-score-reusable-v1.2.2.schema.json` is the canonical reusable definition library. Character occurrence composes named character-structure, structure-classification, character-form-evidence and stroke-sequence definitions. Stroke occurrence composes reusable WORK, RHYTHM, PERFORMANCE, geometry, component-membership and compound-stroke-structure definitions. Standalone v1.2.2 schema files expose whole work, page, line, character occurrence, stroke, WORK, RHYTHM, PERFORMANCE, character structure/classification, decomposition, stroke sequence, brush, ink and paper/support schemas.
 - The five levels—whole work, page, line, character and stroke—each support WORK, RHYTHM and PERFORMANCE. Their detail is level-specific and optional where not applicable.
 - Multiple observations are represented as separate entries. Claims can retain identifiers, evidence, source/provenance references and review status independently.
-- CWSR v1.2.2 is the active composer target. The v1.2.1 schema and version-specific PDF renderer remain available for historical scores.
+- CWSR v1.2.2 is the active composer target. The frozen v1.2.1 schema and version-specific PDF renderer remain available for historical scores. The v1.2.2 root also accepts unmodified v1.2.1 instances; this is validation compatibility, not a rewrite of their declared version.
 
 
 ## Runtime integration (v1.2.2)
 
 The active composer and hierarchical analysis pipeline use
 `cwsr-score-v1.2.2.schema.json`. External references are resolved by
-`layer2_notation/notation_system/validation/cwsr_schema_loader.py` from the
-local versioned schema files only; validation does not retrieve schemas over
-the network. The semantic validator accepts both v1.2.1 and v1.2.2 so
+`layer2_notation/notation_system/validation/cwsr_schema_loader.py` from
+local schema resources, including shared non-versioned character, source and
+evidence contracts; validation does not retrieve schemas over the network. The semantic validator accepts both v1.2.1 and v1.2.2 so
 historical scores remain checkable. The v1.2.1 PDF renderer remains available,
 and the dispatcher routes v1.2.2 scores to
 `cwsr_score_renderer_v1_2_2.py`.

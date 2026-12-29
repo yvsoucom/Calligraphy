@@ -9277,3 +9277,15 @@ Runtime activation clarification (2026-12-29): The v1.2.2 compositional schema f
 - Added importer regression tests for schema validation, source-license gating, exact-glyph uniqueness, provenance hashing, source-token preservation, absence of invented stroke/rhythm/performance data, 17-record import, idempotency and overwrite protection.
 - **Boundary:** This establishes the Layer-2 character knowledge-instance corpus. The subsequent composer change must consume these records by exact glyph and declared form/script; it must not query raw source datasets directly for character-level score fields.
 - Work is restricted to `research/three-layer-agi`; `master` remains untouched. CI must be checked on the resulting commit before this change is considered validated.
+
+
+### 2026-12-30 — CWSR v1.2.2 additive compatibility and modular-schema correction
+
+- **User approval:** Implement the audited corrections on `research/three-layer-agi` and create one dedicated corrective commit. Keep `master` untouched. This approval does not include pushing or merging.
+- **Authoritative contract:** Preserve the complete v1.2.1 schema contract unchanged. v1.2.2 is an additive superset: optional extensions and reusable nested schemas are allowed, but existing v1.2.1 score instances must remain valid without rewriting their data or version field. The composer continues to emit `schema_version: 1.2.2`.
+- Changed the v1.2.2 root version constraint to accept both `1.2.1` and `1.2.2`; the v1.2.1 root schema remains frozen.
+- Connected the Character `structure` and `stroke_plan` properties through the named reusable `characterStructure` and `strokeSequence` definitions. Character form evidence/classification and Stroke's WORK/RHYTHM/PERFORMANCE, geometry and component-structure definitions remain independently reusable.
+- Expanded the local schema registry to register top-level schema resources by their declared IDs, including the shared non-versioned Character, source-reference and evidence-reference schemas. This allows the character-decomposition wrapper's reference to resolve offline instead of registering only version-suffixed v1.2.2 files.
+- Added regression coverage using a synthetic but structurally complete v1.2.1 score instance. The test validates that unchanged instance against the v1.2.2 root, alongside a v1.2.2 instance, and checks local registration of the Character decomposition target.
+- Updated both Layer-2 schema READMEs to document the additive compatibility contract, active v1.2.2 authoring target, frozen v1.2.1 schema and offline shared-resource registry.
+- **Validation status:** Changes are prepared for commit. No Python tests or GitHub Actions run have yet been executed for this correction. The dedicated commit and subsequent CI status must be checked before describing the correction as validated.

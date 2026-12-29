@@ -680,7 +680,7 @@
           "$ref": "#/$defs/workAnnotations"
         },
         "structure": {
-          "$ref": "#/$defs/workAnnotations"
+          "$ref": "#/$defs/characterStructure"
         },
         "rhythm": {
           "$ref": "#/$defs/rhythm"
@@ -689,7 +689,7 @@
           "$ref": "#/$defs/performance"
         },
         "stroke_plan": {
-          "$ref": "#/$defs/strokePlan"
+          "$ref": "#/$defs/strokeSequence"
         },
         "layout": {
           "$ref": "#/$defs/layout"

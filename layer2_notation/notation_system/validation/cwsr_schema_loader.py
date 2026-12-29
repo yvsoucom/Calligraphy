@@ -30,7 +30,7 @@ def load_schema_bundle(
 
     if version == "1.2.2":
         documents: dict[Path, dict[str, Any]] = {}
-        for path in sorted(SCHEMA_DIR.glob("*-v1.2.2.schema.json")):
+        for path in sorted(SCHEMA_DIR.glob("*.schema.json")):
             document = json.loads(path.read_text(encoding="utf-8"))
             documents[path] = document
         if relax_character_stroke_plan:
@@ -47,7 +47,9 @@ def load_schema_bundle(
         for path, document in documents.items():
             schema_id = document.get("$id")
             if not isinstance(schema_id, str) or not schema_id:
-                raise ValueError(f"Schema file has no absolute $id: {path}")
+                if path.name.endswith("-v1.2.2.schema.json"):
+                    raise ValueError(f"Versioned v1.2.2 schema has no absolute $id: {path}")
+                continue
             resources.append((schema_id, Resource.from_contents(document)))
         registry = Registry().with_resources(resources)
     else:

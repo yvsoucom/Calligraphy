@@ -10,13 +10,53 @@ from layer2_notation.notation_system.validation.cwsr_schema_loader import (
 )
 
 
+
+def _minimal_score(schema_version: str) -> dict:
+    return {
+        "schema_id": "cwsr.calligraphy_score",
+        "schema_version": schema_version,
+        "score_id": "compatibility-score",
+        "score_version": "1",
+        "taxonomy_versions": {
+            "taxonomy_manifest_version": "1",
+            "domains": {"WORK": "1", "RHYTHM": "1", "PERFORMANCE": "1"},
+        },
+        "work": {
+            "work_id": "work-1",
+            "pages": [{
+                "page_id": "page-1",
+                "page_index": 1,
+                "lines": [{
+                    "line_id": "line-1",
+                    "line_index": 1,
+                    "characters": [{
+                        "character_id": "character-1",
+                        "character_index": 1,
+                        "glyph": "永",
+                        "stroke_plan": {"plan_status": "complete", "strokes": []},
+                        "character_form_type": "compound",
+                        "character_form_evidence": {
+                            "evidence_status": "provisional",
+                            "review_required": True,
+                            "evidence_kind": "compatibility-fixture",
+                            "exact_glyph": "永",
+                            "source_refs": [],
+                            "rationale": "Synthetic schema-compatibility fixture.",
+                        },
+                    }],
+                }],
+            }],
+        },
+    }
+
+
 class CWSRSchemaLoaderTests(unittest.TestCase):
     def test_both_historical_and_current_versions_are_supported(self):
         self.assertEqual(SUPPORTED_SCORE_VERSIONS, {"1.2.1", "1.2.2"})
         for version in sorted(SUPPORTED_SCORE_VERSIONS):
             with self.subTest(version=version):
                 schema, registry = load_schema_bundle(version)
-                self.assertEqual(schema["properties"]["schema_version"]["const"], version)
+                self.assertIn(version, schema["properties"]["schema_version"].get("enum", [schema["properties"]["schema_version"].get("const")]))
                 self.assertIsNotNone(registry)
 
     def test_v122_external_references_resolve_from_local_registry(self):
@@ -27,6 +67,21 @@ class CWSRSchemaLoaderTests(unittest.TestCase):
         strict = build_score_validator("1.2.2")
         relaxed = build_score_validator("1.2.2", relax_character_stroke_plan=True)
         self.assertIsNot(strict, relaxed)
+
+    def test_unmodified_v121_score_instance_validates_under_v121_and_v122(self):
+        score = _minimal_score("1.2.1")
+        self.assertEqual(list(build_score_validator("1.2.1").iter_errors(score)), [])
+        self.assertEqual(list(build_score_validator("1.2.2").iter_errors(score)), [])
+
+    def test_v122_score_instance_validates_under_v122(self):
+        score = _minimal_score("1.2.2")
+        self.assertEqual(list(build_score_validator("1.2.2").iter_errors(score)), [])
+
+    def test_character_decomposition_target_is_registered_locally(self):
+        _, registry = load_schema_bundle("1.2.2")
+        registry.resolver().lookup(
+            "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-character.schema.json#/$defs/decomposition"
+        )
 
     def test_unsupported_versions_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "Unsupported CWSR schema version"):
