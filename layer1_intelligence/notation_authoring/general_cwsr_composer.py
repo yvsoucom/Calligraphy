@@ -1917,19 +1917,25 @@ def compose_score(
     _apply_scenario_profile(score, request)
     _apply_layout_profile(score, request)
     effective_knowledge_root = knowledge_root or KNOWLEDGE_ROOT
-    # Query shared Layer-1 SQLite before file-based knowledge resolution and
-    # before any external research. Results retain review state and provenance;
-    # this stage never imports candidates into the score or promotes to Layer 2.
-    database_path = knowledge_database_path or (
-        REPO_ROOT / "data" / "layer1_intelligence" / "knowledge.sqlite3"
-    )
-    sqlite_knowledge = retrieve_sqlite_knowledge(
-        database_path, glyphs=_calligraphic_glyphs(request.text),
-        script_profile=request.script_profile,
-    )
-    sqlite_component_coverage = _apply_sqlite_candidate_decompositions(
-        score, sqlite_knowledge, request, effective_knowledge_root,
-    )
+    # JSON files and registries are canonical. SQLite is never consulted
+    # implicitly; an explicit path is a legacy local-cache opt-in only.
+    if knowledge_database_path is None:
+        sqlite_component_coverage = {
+            "status": "disabled_noncanonical",
+            "candidate_records_examined": 0,
+            "candidate_occurrences_attached": 0,
+            "candidate_glyphs": [],
+            "components_attached": 0,
+            "policy": "SQLite is noncanonical and is not queried unless an explicit legacy cache path is supplied.",
+        }
+    else:
+        sqlite_knowledge = retrieve_sqlite_knowledge(
+            knowledge_database_path, glyphs=_calligraphic_glyphs(request.text),
+            script_profile=request.script_profile,
+        )
+        sqlite_component_coverage = _apply_sqlite_candidate_decompositions(
+            score, sqlite_knowledge, request, effective_knowledge_root,
+        )
     # Then resolve exact local file-based character records. Where only a
     # source-ordered segmentation record exists, only stroke identities/order
     # are retained; execution geometry remains in the Layer-1 evidence corpus.

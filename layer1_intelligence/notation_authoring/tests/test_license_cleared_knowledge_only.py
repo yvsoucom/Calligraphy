@@ -43,6 +43,25 @@ class LicenseClearedKnowledgeTests(unittest.TestCase):
                 for token in ("hanzi-writer", "gf0023", "cns11643")
             ))
 
+    def test_default_composer_does_not_consult_sqlite_or_cns11643(self):
+        plan = {
+            "plan_status": "complete",
+            "authoring": {"author": "human test", "origin": "human_authored"},
+            "strokes": [{
+                "stroke_id": "wood-stroke-1", "stroke_index": 1,
+                "stroke_type_concept_id": "cwsr.work.stroke.family.horizontal",
+                "rhythm": {}, "performance": {},
+            }],
+        }
+        request = load_text_request(REQUEST)
+        request = type(request)(
+            text="木", script_profile="kaishu", language="zh-Hans",
+            stroke_plans={"木": plan},
+        )
+        self.assertFalse(request.use_cns11643)
+        _, report = compose_score(request, use_web_research=False)
+        self.assertEqual(report["sqlite_component_coverage"]["status"], "disabled_noncanonical")
+
     def test_composer_fails_closed_without_license_cleared_or_human_stroke_plans(self):
         request = load_text_request(REQUEST)
         with self.assertRaisesRegex(ValueError, "determinate stroke type and sequence"):
