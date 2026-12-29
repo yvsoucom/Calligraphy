@@ -15,7 +15,7 @@ from layer1_intelligence.knowledge.importers.import_cjk_character_corpus import 
 
 class CJKCharacterCorpusImporterTests(unittest.TestCase):
     def test_parses_chise_unicode_and_ids_expression(self):
-        data = "U+660E\\t明\\t⿰日月\\t@apparent=⿱日月\\n".encode()
+        data = "U+660E\t明\t⿰日月\t@apparent=⿱日月\n".encode()
         parsed = parse_ids_lines(data, "chise_ids")
         self.assertEqual(parsed[0x660E][0]["expression"], "⿰日月")
         self.assertEqual(parsed[0x660E][0]["apparent"], "⿱日月")
@@ -25,7 +25,7 @@ class CJKCharacterCorpusImporterTests(unittest.TestCase):
         self.assertEqual(tree["node_type"], "operator")
         self.assertEqual(tree["operator_glyph"], "⿰")
         self.assertEqual(tree["children"][1]["operator_glyph"], "⿱")
-        self.assertEqual(tree["children"][1]["children"][0]["raw_token"], "月")
+        self.assertEqual(tree["children"][1]["children"][0]["glyph"], "月")
 
     def test_keeps_cjkvi_and_chise_analyses_separate(self):
         records = build_records(

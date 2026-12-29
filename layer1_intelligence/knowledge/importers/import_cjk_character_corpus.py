@@ -202,7 +202,7 @@ def _source_ref(source_id: str, digest: str, revision: str, locator: str = "") -
     }
     return {
         "schema_id": "cwsr.source_reference", "schema_version": "1.0.0",
-        "source_ref_id": f"src-{source_id}-{digest[:12]}",
+        "source_ref_id": f"src-{source_id}-{digest[:8]}-{hashlib.sha256(locator.encode('utf-8')).hexdigest()[:8]}",
         "source_id": source_id, "external_record_id": revision,
         "role": "other", "locator": locator, "source_url": urls[source_id],
         "content_sha256": digest,
@@ -244,7 +244,8 @@ def build_records(unihan: dict[int, dict[str, str]],
         refs = {
             sid: _source_ref(sid, digests[sid],
                 "Unicode-18.0.0" if sid == "unihan" else
-                CJKVI_REV if sid == "cjkvi_ids" else CHISE_REV)
+                CJKVI_REV if sid == "cjkvi_ids" else CHISE_REV,
+                f"U+{cp:04X}" if sid == "unihan" else "")
             for sid in ("unihan", "cjkvi_ids", "chise_ids")
         }
         decomposition_items = []
@@ -256,6 +257,9 @@ def build_records(unihan: dict[int, dict[str, str]],
                     if not expression:
                         continue
                     did = f"{record_id}-{sid}-{ix}-{suffix}"
+                    entry_ref = _source_ref(sid, digests[sid],
+                        CJKVI_REV if sid == "cjkvi_ids" else CHISE_REV,
+                        entry.get("locator", ""))
                     decomposition_items.append({
                         "decomposition_id": did,
                         "analysis_model": "structural_analysis",
@@ -264,7 +268,7 @@ def build_records(unihan: dict[int, dict[str, str]],
                         "parser": {"name": "cjk-ids-parser", "version": VERSION,
                                    "grammar": "Unicode Ideographic Description Characters and source tokens"},
                         "tree": parse_ids_tree(expression, did),
-                        "status": "candidate", "source_refs": [refs[sid]],
+                        "status": "candidate", "source_refs": [entry_ref],
                         "limitations": [
                             "IDS is a structural description, not etymology or calligraphic component analysis.",
                             "CJKVI ids.txt is CHISE-derived; matching entries are one lineage, not independent corroboration.",
