@@ -9292,3 +9292,44 @@ Runtime activation clarification (2026-12-29): The v1.2.2 compositional schema f
 
 
 CI correction note (2026-12-30): GitHub Actions run 52579052698 passed the CWSR schema/semantic conformance step but the full unittest suite exposed two failures in the new compatibility fixtures: the fixture used an empty stroke list, while the existing stroke-plan schema requires at least one stroke. The schema contract was not relaxed. The synthetic fixture is being corrected to include a minimally valid schema-only stroke record; final CI is pending.
+
+## 2026-12-30 — CJK character corpus, decomposition and Layer-1 importer
+
+**Record type:** User-approved architecture and implementation scope  
+**Branch:** `research/three-layer-agi`  
+**Audited branch head:** `32f960f3433dbcaa544686eb4fc07d26ba9dc161`
+
+### Decisions
+
+- The character-corpus importer is a Layer-1 responsibility. It belongs under `layer1_intelligence/knowledge/`, not under `layer2_notation/`.
+- Layer 1 must acquire and process genuine, traceable source datasets. It must not merely slice the existing 17-character Li Bai seed package.
+- Layer 2 stores the resulting canonical CJK character records under `layer2_notation/notation_system/taxonomy/character/`.
+- Store records in multiple JSON shard files, approximately 1,000 character records per shard.
+- `index.json` is a two-column JSON index. Each entry has exactly two fields: `unicode` and `file`. Unicode code points identify characters; the filename identifies the shard containing the full record.
+- The corpus must support CJK Unified Ideographs and extensions, compatibility ideographs and relevant CJK writing-system forms. Do not restrict it to the basic CJK block.
+- Character records must keep character identity, glyph forms, language-specific data, decomposition analyses, component relationships and provenance distinct.
+- Decomposition is required. Preserve each source's original IDS or source-native decomposition expression, its ordered components, analysis model, source identity, revision and license. Preserve alternative decompositions and disagreements rather than selecting one silently.
+- A decomposition is a structural/pictorial description, not automatically etymology, calligraphic component assignment, stroke ownership or stroke order.
+- Do not invent missing glyph forms, decomposition, stroke order, RHYTHM or PERFORMANCE. Missing information remains absent or explicitly unresolved.
+- Canonical character records are distinct from character occurrences in authored CWSR score instances.
+
+### Source and rights findings
+
+- Unicode code points are identifiers, not decompositions. Unihan supplies useful encoded-character properties and readings, but it is not a general IDS decomposition corpus.
+- The repository's source registry already lists CHISE-IDS, cjkvi-ids, BabelStone IDS, Yi Bai IDS, hfhchan IDS, GlyphWiki and CJK Decomposition Data, with lineage and rights cautions.
+- Yi Bai IDS and hfhchan IDS declare MIT licensing and are candidates for independent/alternative IDS input; source lineage and file-level attribution must still be recorded.
+- The CJK Decomposition Data README says the data file is offered under six alternative licenses, including MIT. Its repository LICENSE file is Apache-2.0, so the importer must explicitly document selection of the MIT option for the data and must not confuse the repository's code license with the data's selected license.
+- CHISE/cjkvi-derived datasets are not independent confirmations of one another. Preserve lineage and do not inflate corroboration counts.
+- The existing 17-record seed snapshot is not a substitute for acquiring and processing the full source datasets. Its source/license metadata must be checked against the upstream file-level terms before reuse.
+
+### Existing branch findings and implementation requirements
+
+- The branch already contains reusable `cwsr-character.schema.json` and `cwsr-component-entity.schema.json` contracts, including recursive decomposition trees and embedded glyph forms. Reuse these rather than creating a competing character model.
+- The current importer is incorrectly located at `layer2_notation/notation_instance/import_character_instances.py` and imports only the 17-record seed snapshot. Move the actual acquisition/import implementation into Layer 1; any compatibility shim in the old location must not retain Layer-1 logic.
+- Create Layer-2 shard and index contracts, write the two-field-per-entry index, and validate index-to-shard references and record uniqueness.
+- Import should be reproducible from pinned source revisions, compute source-content SHA-256 values, preserve attribution/license metadata, and support dry-run, idempotence, conflict protection and explicit overwrite.
+- Validate every generated character record against the existing Character schema. Test recursive IDS parsing, unparsed source expressions, alternate decompositions, source disagreement, duplicate Unicode identities, shard boundaries at 1,000 records, index integrity, idempotence and overwrite protection.
+- Update Layer-2 documentation to distinguish the character ontology corpus from notation-instance score occurrences.
+- Keep `master` untouched. Do not push or merge. Record actual test and CI outcomes; do not claim validation before it has run.
+
+**Approval:** The user explicitly approved proceeding with this implementation scope on `research/three-layer-agi`. No new corpus importer or generated shard files are claimed as implemented by this decision record.
