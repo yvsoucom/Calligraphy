@@ -1,0 +1,81 @@
+{
+  "schema_version": 6,
+  "purpose": "Rebuild a separate Layer-1 SQLite database directly from standalone schema-v6 DDL and original source packages. Never migrate or copy rows from the tracked production database.",
+  "package_order": [
+    {
+      "path": "layer1_intelligence/knowledge/import_packages/gf0011_gf0012_scope_metadata_v1.json",
+      "sources": 2,
+      "documents": 2,
+      "claims": 4,
+      "characters": 0,
+      "character_forms": 0,
+      "component_registry_entries": 0,
+      "decompositions": 0
+    },
+    {
+      "path": "layer1_intelligence/knowledge/import_packages/gf0013_independent_and_component_registries_v1.json",
+      "sources": 7,
+      "documents": 7,
+      "claims": 257,
+      "characters": 256,
+      "character_forms": 256,
+      "component_registry_entries": 394,
+      "decompositions": 0
+    },
+    {
+      "path": "layer1_intelligence/knowledge/import_packages/gf0014_component_inventory_514_candidates_v1.json",
+      "sources": 1,
+      "documents": 1,
+      "claims": 1,
+      "characters": 0,
+      "character_forms": 0,
+      "component_registry_entries": 514,
+      "decompositions": 0
+    },
+    {
+      "path": "layer1_intelligence/knowledge/import_packages/gf0014_structural_knowledge_v1.json",
+      "sources": 1,
+      "documents": 1,
+      "claims": 21,
+      "characters": 8,
+      "character_forms": 0,
+      "component_registry_entries": 0,
+      "decompositions": 3
+    }
+  ],
+  "expected_unique_totals": {
+    "source_declarations": 11,
+    "unique_sources": 9,
+    "source_documents": 11,
+    "claims": 283,
+    "unique_characters": 259,
+    "character_form_assessments": 256,
+    "component_registry_entries": 908,
+    "component_entities": 913,
+    "component_forms": 913,
+    "decomposition_candidates": 3,
+    "decomposition_parts": 6,
+    "decomposition_evidence": 3,
+    "import_batches": 4
+  },
+  "source_lifecycle": {
+    "source_review_status": "candidate",
+    "document_review_status": "candidate",
+    "automatic_source_assessments": 0,
+    "claims": "unreviewed",
+    "decompositions": "candidate",
+    "component_entities": "candidate",
+    "component_forms": "candidate",
+    "exception": "Preserve explicit reviewer metadata and narrowly scoped verified status on 256 GF0013 character-form assessments; this does not approve their source or document."
+  },
+  "validation": {
+    "direct_schema_version": 6,
+    "historical_migrations_replayed": false,
+    "production_database_copied": false,
+    "production_database_replaced": false,
+    "require_source_file_sha256_audit": true,
+    "require_package_document_sha256_match_when_recorded": true,
+    "require_sqlite_integrity_check_ok": true,
+    "require_zero_foreign_key_violations": true
+  }
+}

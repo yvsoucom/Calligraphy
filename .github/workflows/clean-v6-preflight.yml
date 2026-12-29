@@ -1,0 +1,65 @@
+name: Clean-v6 isolated knowledge rebuild
+
+on:
+  push:
+    branches:
+      - "work/clean-v6-rebuild-*"
+    paths:
+      - ".github/workflows/clean-v6-preflight.yml"
+      - "layer1_intelligence/knowledge/**"
+      - "data/layer1_intelligence/knowledge.sqlite3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-clean-v6:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Run clean-v6 unit and package integration tests
+        run: |
+          python -m unittest discover \
+            -s layer1_intelligence/knowledge/tests \
+            -p 'test_clean_v6_import.py' -v
+
+      - name: Run read-only source inventory and SHA-256 preflight
+        run: |
+          python -m layer1_intelligence.knowledge.clean_v6_rebuild \
+            --preflight \
+            --report "$RUNNER_TEMP/clean-v6-source-audit.json"
+
+      - name: Build separate clean-v6 database and validate
+        run: |
+          python -m layer1_intelligence.knowledge.clean_v6_rebuild \
+            --database "$RUNNER_TEMP/knowledge_clean_v6.sqlite3" \
+            --report "$RUNNER_TEMP/clean-v6-build-report.json"
+
+      - name: Upload validation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: clean-v6-audit-and-validation
+          path: |
+            ${{ runner.temp }}/clean-v6-source-audit.json
+            ${{ runner.temp }}/clean-v6-build-report.json
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload isolated clean-v6 database
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: knowledge-clean-v6-sqlite
+          path: ${{ runner.temp }}/knowledge_clean_v6.sqlite3
+          if-no-files-found: error
+          retention-days: 30
