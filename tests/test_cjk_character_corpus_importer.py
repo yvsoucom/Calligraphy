@@ -56,6 +56,24 @@ class CJKCharacterCorpusImporterTests(unittest.TestCase):
         self.assertNotIn("stroke_sequence", records[0])
         self.assertNotIn("stroke_type", records[0])
 
+    def test_imports_source_attested_jis_glyph_form_without_promoting_it(self):
+        records = build_records(
+            {0x4E00: {}}, {}, {
+                0x4E00: [{
+                    "glyph":"一", "expression":"一", "apparent":"",
+                    "source_id":"chise_ids", "locator":"IDS-JIS-X0208-1990.txt:line:1",
+                }]
+            },
+            {"unihan":"a"*64,"cjkvi_ids":"b"*64,"chise_ids":"c"*64},
+        )
+        validate_records(records)
+        self.assertEqual(len(records[0]["forms"]), 2)
+        jis_form = records[0]["forms"][1]
+        self.assertEqual(jis_form["form_kind"], "regional_variant")
+        self.assertEqual(jis_form["script_profile"], "ja-JP")
+        self.assertEqual(jis_form["witness"]["work_or_standard"], "IDS-JIS-X0208-1990.txt")
+        self.assertEqual(jis_form["status"], "candidate")
+
     def test_writes_two_field_unicode_to_shard_index_and_1000_record_shards(self):
         records = []
         for cp in range(0x4E00, 0x4E00 + 1001):

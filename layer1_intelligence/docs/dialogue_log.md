@@ -9376,3 +9376,8 @@ The Character schema now allows source_properties, and the importer copies every
 ### CHISE source pin verification
 
 For reproducible retrieval, CHISE-IDS is fetched through the CHISE project's GitHub mirror at commit 0b45762b5728783fc2bc58a1e3c57ba0a7c5fcfc. The pinned tree was inspected and contains the 15 selected abstract-character IDS files covering Basic, Extension A, Extension B parts 1–6, and Extensions C–I. This is the same CHISE-IDS source, not an additional dataset.
+
+
+### CHISE glyph-form coverage
+
+The pinned CHISE source includes 15 abstract-character IDS files and six glyph-oriented files (CJK Compatibility, JIS X 0208, CNS 1–3). The importer stores the latter as separate candidate glyph forms with source witness and regional script profile where the file identifies one. These forms remain candidates and are not generalized to other regions or calligraphic scripts.

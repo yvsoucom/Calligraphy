@@ -75,3 +75,6 @@ The generated corpus retains the separate licenses of its source data. The root 
 
 
 The character record schema also preserves all raw Unihan property/value pairs in source_properties. This is a provenance-bearing source-data field, not a claim that every Unihan property has been semantically interpreted.
+
+
+The importer also preserves selected CHISE glyph-oriented records (CJK compatibility, JIS X 0208, and CNS) as separate candidate glyph forms. Their source witness and region profile are recorded; no regional form is treated as universally canonical.

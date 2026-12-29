@@ -43,7 +43,13 @@ CHISE_FILES = (
     "IDS-UCS-Ext-E.txt", "IDS-UCS-Ext-F.txt",
     "IDS-UCS-Ext-G.txt", "IDS-UCS-Ext-H.txt",
     "IDS-UCS-Ext-I.txt",
+    "IDS-UCS-Compat.txt", "IDS-UCS-Compat-Supplement.txt",
+    "IDS-JIS-X0208-1990.txt", "IDS-CNS-1.txt", "IDS-CNS-2.txt", "IDS-CNS-3.txt",
 )
+CHISE_GLYPH_FILES = {
+    "IDS-UCS-Compat.txt", "IDS-UCS-Compat-Supplement.txt",
+    "IDS-JIS-X0208-1990.txt", "IDS-CNS-1.txt", "IDS-CNS-2.txt", "IDS-CNS-3.txt",
+}
 SOURCE_LICENSES = {
     "unihan": "Unicode License v3; see https://www.unicode.org/license.txt",
     "cjkvi_ids": "Follows CHISE IDS terms (GPL-2.0-or-later); see upstream README and CHISE lineage",
@@ -262,17 +268,54 @@ def build_records(unihan: dict[int, dict[str, str]],
         props = unihan[cp]
         glyph = chr(cp)
         record_id = f"cwsr.character.U+{cp:04X}"
-        refs = {
-            sid: _source_ref(sid, digests[sid],
-                "Unicode-18.0.0" if sid == "unihan" else
-                CJKVI_REV if sid == "cjkvi_ids" else CHISE_REV,
-                f"U+{cp:04X}" if sid == "unihan" else "")
-            for sid in ("unihan", "cjkvi_ids", "chise_ids")
-        }
-        decomposition_items = []
+        unihan_ref = _source_ref(
+            "unihan", digests["unihan"], "Unicode-18.0.0", f"U+{cp:04X}"
+        )
+        base_decompositions: list[dict[str, Any]] = []
+        variant_forms: list[dict[str, Any]] = []
         for sid, entries in (("cjkvi_ids", cjkvi.get(cp, [])),
                              ("chise_ids", chise.get(cp, []))):
             for ix, entry in enumerate(entries, 1):
+                locator = entry.get("locator", "")
+                source_file = locator.split(":line:", 1)[0] if ":line:" in locator else ""
+                entry_ref = _source_ref(
+                    sid, digests[sid],
+                    CJKVI_REV if sid == "cjkvi_ids" else CHISE_REV,
+                    locator,
+                )
+                is_glyph_form = sid == "chise_ids" and source_file in CHISE_GLYPH_FILES
+                target_decompositions: list[dict[str, Any]]
+                variant_form: dict[str, Any] | None = None
+                if is_glyph_form:
+                    form_slug = re.sub(r"[^A-Za-z0-9]+", "-", source_file).strip("-").lower()
+                    regional = source_file.startswith("IDS-JIS-") or source_file.startswith("IDS-CNS-")
+                    variant_form = {
+                        "form_id": f"form-U+{cp:04X}-{form_slug}-{ix}",
+                        "glyph": entry.get("glyph") or glyph,
+                        "form_kind": "regional_variant" if regional else "source_attested_variant",
+                        "status": "candidate",
+                        "source_refs": [entry_ref],
+                        "decompositions": [],
+                        "limitations": [
+                            "Source-attested glyph record; exact regional rendering and applicability require review.",
+                            "IDS structure does not establish calligraphic stroke order or execution.",
+                        ],
+                        "witness": {
+                            "work_or_standard": source_file,
+                            "edition": CHISE_REV,
+                            "repository": "https://github.com/chise/ids",
+                            "object_id": f"U+{cp:04X}",
+                        },
+                    }
+                    if source_file.startswith("IDS-JIS-"):
+                        variant_form["script_profile"] = "ja-JP"
+                    elif source_file.startswith("IDS-CNS-"):
+                        variant_form["script_profile"] = "zh-Hant"
+                    target_decompositions = variant_form["decompositions"]
+                    variant_forms.append(variant_form)
+                else:
+                    target_decompositions = base_decompositions
+
                 expressions = [("functional", entry["expression"])]
                 expressions.extend(
                     (f"alternative_{alt_ix}", alt)
@@ -283,10 +326,7 @@ def build_records(unihan: dict[int, dict[str, str]],
                     if not expression:
                         continue
                     did = f"{record_id}-{sid}-{ix}-{suffix}"
-                    entry_ref = _source_ref(sid, digests[sid],
-                        CJKVI_REV if sid == "cjkvi_ids" else CHISE_REV,
-                        entry.get("locator", ""))
-                    decomposition_items.append({
+                    target_decompositions.append({
                         "decomposition_id": did,
                         "analysis_model": "structural_analysis",
                         "method": f"{sid} IDS {suffix} expression; original source string preserved",
@@ -301,17 +341,19 @@ def build_records(unihan: dict[int, dict[str, str]],
                             "Unencoded and source-specific tokens remain verbatim and unresolved.",
                         ],
                     })
-        if len({d["raw_expression"] for d in decomposition_items}) > 1:
+
+        if len({d["raw_expression"] for d in base_decompositions}) > 1:
             conflict_note = "Multiple distinct source decompositions are retained as separate candidate analyses; no source is silently preferred."
         else:
             conflict_note = "No independent glyph-form or calligraphic validation is implied."
-        unihan_ref = refs["unihan"]
-        form = {
+        base_form = {
             "form_id": f"form-U+{cp:04X}-unicode",
-            "glyph": glyph, "script_profile": "CJK",
-            "form_kind": "standard_form", "status": "candidate",
-            "source_refs": [unihan_ref], "decompositions": decomposition_items,
-            "limitations": [conflict_note],
+            "glyph": glyph, "form_kind": "unknown", "status": "candidate",
+            "source_refs": [unihan_ref], "decompositions": base_decompositions,
+            "limitations": [
+                conflict_note,
+                "Unihan character identity does not establish a script-specific, regional, historical, or calligraphic glyph-form classification.",
+            ],
         }
         records.append({
             "schema_id": "cwsr.character", "schema_version": "1.2.0",
@@ -325,12 +367,11 @@ def build_records(unihan: dict[int, dict[str, str]],
             "epistemic_status": "candidate",
             "source_refs": [unihan_ref],
             "source_properties": props,
-            "forms": [form],
+            "forms": [base_form, *variant_forms],
             "language_profiles": _language_profiles(props, [unihan_ref]),
             "notes": "Generated from Unihan properties and source-scoped IDS analyses. No Li Bai sample records are read or migrated.",
         })
     return records
-
 
 def write_corpus(records: list[dict[str, Any]], output: Path, source_manifest: dict[str, Any],
                  overwrite: bool = False) -> dict[str, int]:
