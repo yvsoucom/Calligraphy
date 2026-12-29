@@ -3,7 +3,7 @@
 **Date:** 2026-12-30  
 **Branch:** `research/three-layer-agi`  
 **Baseline commit:** `51bd128fbcc83c954038c9ccfc9130477ade3c1b`  
-**Status:** DESIGN PROPOSAL — NOT IMPLEMENTED
+**Status:** APPROVED — PHASE 1 IMPLEMENTED; EVIDENCE-BASED SEMANTIC REVIEW AND CROSS-SCHEMA INTEGRATION IN PROGRESS
 
 ## 1. Purpose
 
@@ -187,3 +187,23 @@ The ontology must preserve the project's established semantic boundaries:
 This is a design and mapping deliverable only. No production schema, canonical taxonomy record, score instance, generated corpus, loader, validator, Composer, renderer or runtime code was changed. The migration inventory is a proposal derived from the branch's current records; its heuristic flags do not constitute expert semantic approval. No tests were run because no executable project behavior was changed.
 
 A later implementation requires a separate explicit approval after this design and mapping are reviewed.
+
+
+## 10. Implementation progress — 2026-12-30
+
+The user approved implementation of the reusable semantic/entity/scope/name/relation/occurrence/binding contracts and repository-wide schema alignment.
+
+### Phase 1 completed on `research/three-layer-agi`
+
+- Added `schemas/cwsr-semantic-core.schema.json` with reusable definitions for language-tagged text, semantic concepts, ontology, attributes, constraints, portable typed relations, entity identity, name representations, structural scopes, occurrence references and Layer-2-to-Layer-3 implementation bindings.
+- Added `schemas/cwsr-shared-structural-scopes.schema.json`.
+- Extended `taxonomy/shared/scopes.json` to version 1.1.0 with multilingual labels, standalone structural definitions, parent-scope relationships, applicability across WORK/RHYTHM/PERFORMANCE, provisional status and repository-model evidence.
+- Updated `schemas/cwsr-domain-taxonomy.schema.json` to require `semantic_definition`, `ontology` and explicit `semantic_review`; use the shared scope and semantic-core references; and validate relations using the portable typed relation contract. Legacy `definition` remains optional and explicitly deprecated during consumer migration.
+- Structurally migrated all 248 concepts in the 12 manifest-declared taxonomy files. Existing IDs, domain, family, scope, evidence, status and presentation symbols were preserved. 147 existing definitions were retained as candidates only; 101 generic/short/placeholder definitions were not promoted and received an explicit unresolved notice. All 248 ontology kinds remain `unresolved`, all 248 require domain/evidence review, and zero are represented as expert-reviewed.
+- Updated the record-level migration map with per-record migration results and aggregate counts.
+
+### Integrity and limitations
+
+All affected JSON files were fetched from the branch and parsed successfully as JSON; all 248 concept records were checked for the new semantic fields. This is not yet a full JSON Schema validation run: external-reference resolution, all taxonomy loaders/validators and downstream consumers still need integration testing. The legacy `definition` field is intentionally retained temporarily; consumers must be migrated before it can be removed. No semantic meanings were invented to satisfy required fields.
+
+The remaining approved work includes composing entity/name/occurrence contracts into the active character, component, calligrapher, work, score and resource schemas; typing score concept references; integrating the CRS implementation binding; updating loaders/validators/consumers/tests; evidence-based review and completion of all 248 ontology entries; and full CI. Frozen/legacy schemas remain untouched. No tests or CI pass are claimed at this stage.
