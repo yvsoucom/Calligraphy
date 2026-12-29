@@ -64,11 +64,24 @@ def acquire(cache_dir: Path) -> dict[str, tuple[bytes, str]]:
     unihan = _cached_download(UNIHAN_URL, cache_dir / f"Unihan-{UNIHAN_VERSION}.zip")
     yi_bai = _cached_download(YIBAI_IDS_URL, cache_dir / f"yi-bai-ids-{YIBAI_REV}-ids_lv0.txt")
     yi_bai_license = _cached_download(YIBAI_LICENSE_URL, cache_dir / f"yi-bai-ids-{YIBAI_REV}-LICENSE")
+    unihan_license = _cached_download(UNIHAN_LICENSE_URL, cache_dir / f"unicode-license-{UNIHAN_VERSION}.txt")
+    validate_license_texts(unihan_license, yi_bai_license)
     return {
         "unihan": (unihan, hashlib.sha256(unihan).hexdigest()),
         "yi_bai_ids": (yi_bai, hashlib.sha256(yi_bai).hexdigest()),
         "yi_bai_license": (yi_bai_license, hashlib.sha256(yi_bai_license).hexdigest()),
+        "unihan_license": (unihan_license, hashlib.sha256(unihan_license).hexdigest()),
     }
+
+
+def validate_license_texts(unihan_license: bytes, yi_bai_license: bytes) -> None:
+    """Fail closed if upstream license texts no longer match the expected grants."""
+    unicode_text = unihan_license.decode("utf-8", errors="replace")
+    yi_text = yi_bai_license.decode("utf-8", errors="replace")
+    if "UNICODE LICENSE V3" not in unicode_text.upper() or "Unicode-3.0" not in unicode_text:
+        raise ValueError("Unihan license text does not match the expected Unicode License v3.")
+    if "MIT License" not in yi_text or "Copyright (c) 2021 Yi Bai" not in yi_text:
+        raise ValueError("Yi Bai license text does not match the expected MIT license and attribution.")
 
 
 def parse_unihan(data: bytes) -> dict[int, dict[str, str]]:
@@ -417,6 +430,7 @@ def run(output: Path, cache: Path, overwrite: bool = False) -> dict[str, int]:
                 "source_id": "unihan", "version": UNIHAN_VERSION, "url": UNIHAN_URL,
                 "sha256": digests["unihan"], "license": SOURCE_LICENSES["unihan"],
                 "license_url": UNIHAN_LICENSE_URL,
+                "license_file_sha256": digests["unihan_license"],
             },
             {
                 "source_id": "yi_bai_ids", "revision": YIBAI_REV, "url": YIBAI_IDS_URL,

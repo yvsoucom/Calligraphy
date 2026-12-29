@@ -9,12 +9,20 @@ import tempfile
 import unittest
 
 from layer1_intelligence.knowledge.importers.import_cjk_character_corpus import (
-    build_records, parse_yibai_ids, parse_yibai_ids_tree,
+    build_records, parse_yibai_ids, parse_yibai_ids_tree, validate_license_texts,
     validate_corpus_files, validate_records, write_corpus,
 )
 
 
 class CJKCharacterCorpusImporterTests(unittest.TestCase):
+    def test_validates_pinned_upstream_license_texts(self):
+        validate_license_texts(
+            b"UNICODE LICENSE V3\\nSPDX-License-Identifier: Unicode-3.0",
+            b"MIT License\\nCopyright (c) 2021 Yi Bai",
+        )
+        with self.assertRaises(ValueError):
+            validate_license_texts(b"not the Unicode license", b"not the MIT license")
+
     def test_parses_yibai_primary_and_alternative_sequences_with_locators(self):
         data = "明\t⿰日月;⿱日月\t⿻日月\n".encode()
         parsed = parse_yibai_ids(data)

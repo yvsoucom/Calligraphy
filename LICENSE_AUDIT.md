@@ -51,3 +51,6 @@ CHISE IDS (GPL-2.0-or-later) and CHISE-derived CJKVI IDS are excluded from this 
 Yi Bai expressions are parsed only when they consist of plain Unicode IDC syntax with dot separators. Custom annotations, unsupported syntax, and malformed expressions remain verbatim unresolved nodes. Primary and alternative source expressions remain separate candidate analyses. No IDS decomposition is treated as etymology or calligraphic stroke order; no stroke types are inferred.
 
 This supersedes the prior addendum that named CHISE and CJKVI as active corpus inputs. It does not authorize restoring the retired 17-character Li Bai sample or any previously removed source-derived score artifacts.
+
+
+The current importer validates the downloaded upstream license texts against the expected Unicode License v3 and Yi Bai MIT attribution before proceeding. Full notices are retained in `THIRD_PARTY_NOTICES.md`.
