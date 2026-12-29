@@ -9314,3 +9314,29 @@ All three retain method `ocr_transcription_candidate_unverified`. The importer d
 - `layer1_intelligence/knowledge/sources/calligraphy/calligraphers/yan_zhenqing/corpus.json`
 - `layer1_intelligence/knowledge/sources/calligraphy/licenses/ARPHICPL.TXT`
 - `layer1_intelligence/docs/dialogue_log.md`
+
+
+## 2026-12-29 — Removal of three bundled font files
+
+### User decision
+- User explicitly approved removing all three bundled font files previously identified during the license/dependency audit.
+
+### Scope changed
+- Deleted `layer3_implementation/assets/fonts/DejaVuSans.ttf`.
+- Deleted `layer3_implementation/assets/fonts/FZWangXZXSJF.TTF`.
+- Deleted `layer3_implementation/assets/fonts/STFWXZKJW.TTF`.
+- Updated `layer3_implementation/fonts.py` to stop importing/registering the deleted DejaVu TTF and to retain only the ReportLab CJK CID font registration. This prevents the legacy helper from trying to load a file that no longer exists.
+- Inspected `layer1_intelligence/notation_authoring/legacy/rawscoregen.py`: it calls `register_fonts()` and identifies `STSong-Light` as its font; no direct DejaVu font selection was found in that file.
+- No replacement font was downloaded or added. No other font files or assets were changed.
+
+### Git commits
+- Helper update: `f3f16b6829333e1e5d9695b8aaf5d6582b8b01c3`.
+- DejaVuSans removal: `ce125fc57808af6f8eaa95e8565915f0fb171a4c`.
+- FZ Wang removal: `c68ca028c66d034a3c7e7c014d138f2c46c51f8c`.
+- ST FZ removal: `11077ec1168c56cfdf1d41203fa4cd860956adf6`.
+
+### Validation status
+- The three paths were fetched from the target branch before deletion and each deletion used its exact current Git blob SHA.
+- The legacy raw-score generator's font registration call and CJK font selection were inspected.
+- Runtime rendering tests and full repository tests have not yet been run. The deletion is therefore committed to the working branch, but runtime compatibility is not yet verified.
+- No merge to `master`, pull request, or publication was performed.
