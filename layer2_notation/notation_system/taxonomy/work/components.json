@@ -24,7 +24,33 @@
         "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "指构成一个字形的可识别图形单元；部件边界须依据字形证据与所采用的分析模型确定。",
+        "en": "An identifiable graphic unit composing a character form; component boundaries must be determined from glyph evidence and the declared analysis model."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.component.subcomponent",
@@ -46,7 +72,33 @@
         "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "指较大部件内部可继续分解的图形单元；应保留父子层级，避免将所有部件强制压平为单层列表。",
+        "en": "A graphic unit that can be further segmented within a larger component; preserve parent-child hierarchy rather than flattening all components into one level."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.component.positional_allograph",
@@ -68,7 +120,33 @@
         "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "记录同一部件因处于左旁、右旁、字头、字底或包围位置而形成的可见异形，如水与氵；具体形式按书体和字例核验。",
+        "en": "Records visible allographic changes of a component caused by left, right, top, bottom or enclosing position, such as 水 versus 氵; verify each form by script and character occurrence."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.component.historical_allograph",
@@ -90,7 +168,33 @@
         "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "记录部件在甲骨、金文、大篆、小篆、隶书、楷书等历史书体中的形体差异；不可用现代楷书部件替代历史字形。",
+        "en": "Records historical changes in component form across oracle-bone, bronze, large-seal, small-seal, clerical, regular and other traditions; modern regular-script components must not replace historical glyph forms."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.component.semantic_function",
@@ -112,7 +216,33 @@
         "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "记录部件在形声或相关构形分析中承担的语义提示功能；这是有来源的文字学标注，不是单凭图像即可确定的视觉属性。",
+        "en": "Records a component's semantic-indication role in phonosemantic or related character analysis; this is sourced orthographic knowledge, not a visual property inferable from the image alone."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.component.phonetic_function",
@@ -134,7 +264,33 @@
         "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "记录部件在形声构形中承担的读音提示功能；须允许历史音变、声韵关系及例外，不把提示等同于现代普通话同音。",
+        "en": "Records a component's phonetic-indication role in phonosemantic formation; account for historical sound change and exceptions rather than equating it with modern Mandarin homophony."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.component.radical_indexing_role",
@@ -156,7 +312,33 @@
         "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "记录某部件在特定字典或检字体系中作为部首的索引角色；部首身份不必等于该字的全部图形构件或语义部件。",
+        "en": "Records a component's indexing role as a radical in a specified dictionary or lookup system; radical status need not equal the character's full graphic decomposition or semantic component."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.component.position",
@@ -178,7 +360,33 @@
         "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述部件在字形空间中的位置关系，如左、右、上、下、中、左上、左下及包围位置；使用具体字形坐标时由Layer 3实现。",
+        "en": "Describes a component's spatial role within the character, such as left, right, top, bottom, center, upper-left, lower-left or enclosing; concrete coordinates are realized in Layer 3."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.component.order",
@@ -200,7 +408,33 @@
         "basis": "Taiwan Ministry of Education, Basic Rules of Stroke Order (2025); Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR per-script component candidate registries. Component segmentation and role are context- and witness-dependent.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "描述部件在字形构成或书写组织中的顺序，并与笔画次序分别记录；依据字例和书体规范确定。",
+        "en": "Describes component ordering in character construction or writing organization, separately from stroke order; determine it from the exemplar and script convention."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.component.reduction",
@@ -222,7 +456,33 @@
         "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "记录特定书体尤其草书中依约定发生的部件简化、缩减或形体转换；必须保留原字对应关系和字例来源。",
+        "en": "Records conventional component simplification, reduction or transformation in a specific script, especially cursive; preserve the source-character correspondence and exemplar provenance."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.component.evidence_status",
@@ -245,7 +505,34 @@
         "review_required": true,
         "limitation": "Concept is a notation vocabulary entry, not a universal or historical claim."
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.component.decomposition_tree",
@@ -267,7 +554,33 @@
         "basis": "CNS11643 component decomposition guidance and Unicode 16.0.0 Chapter 18 IDS grammar; exact decomposition remains glyph-profile specific.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "以精确字形为对象，按有序父子关系递归记录外部图形部件；可采用 IDS 运算符表达相对拓扑。不得把图形分解等同于字源分析、语义功能或笔画归属。",
+        "en": "A recursive ordered parent-child representation of the external graphic components of an exact glyph; IDS operators may encode qualitative topology. Do not equate graphic decomposition with etymology, semantic function, or stroke ownership."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     }
   ]
 }
