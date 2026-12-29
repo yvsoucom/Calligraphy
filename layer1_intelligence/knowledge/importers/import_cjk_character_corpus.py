@@ -24,7 +24,7 @@ from typing import Any
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_OUTPUT = ROOT / "layer2_notation" / "notation_system" / "taxonomy" / "character"
 DEFAULT_CACHE = Path.home() / ".cache" / "calligraphy-character-corpus"
 SHARD_SIZE = 1000
