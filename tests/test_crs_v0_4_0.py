@@ -45,6 +45,12 @@ class CRS040ContractTests(unittest.TestCase):
         cls.score = synthetic_score()
         cls.plan = compile_cwsr_to_crp(cls.score)
 
+    def test_historical_cwsr_v121_scores_remain_supported(self):
+        historical = dict(self.score)
+        historical["schema_version"] = "1.2.1"
+        plan = compile_cwsr_to_crp(historical)
+        self.assertEqual(validate_crp(plan), [])
+
     def test_v040_schema_and_references(self):
         self.assertEqual(self.plan["crs_schema_version"], "0.4.0")
         self.assertEqual(validate_crp(self.plan), [])
