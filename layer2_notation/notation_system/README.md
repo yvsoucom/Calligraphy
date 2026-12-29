@@ -57,3 +57,7 @@ The composer currently creates research requests in its analysis sidecar. A conf
 ### Optional web-assisted knowledge discovery
 
 The generic CWSR composer can execute its local knowledge-gap requests using the existing Layer-1 Brave Search provider and safe public-document reader. Run with `--web-search` and set `BRAVE_SEARCH_API_KEY`; use `--web-read-limit` to bound source-page retrieval. The analysis sidecar records source candidates and retrieved excerpts with unreviewed status. Retrieval does not itself create verified claims or promote knowledge into the trusted corpus. Grouped queries preserve their target task IDs and use the relevant line/character context.
+
+## CWSR v1.2.2 schema transition status
+
+The compositional v1.2.2 score and reusable schema modules have been added. They preserve the whole-work → page → line → character → stroke hierarchy and expose WORK, RHYTHM and PERFORMANCE at every level. The v1.2.2 schema contract is not yet the runtime authoring target: the composer, semantic validator, PDF renderer, schema-reference registry and application tests still need coordinated integration. Until that work is completed and validated, v1.2.1 remains the active runtime authoring and rendering contract. v1.2.1 itself is unchanged.
