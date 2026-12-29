@@ -464,6 +464,11 @@
             "type": "string",
             "minLength": 1
           }
+        },
+        "name_zh": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Legacy Chinese display-name field retained temporarily for existing consumers; canonical multilingual label is name."
         }
       },
       "additionalProperties": false
