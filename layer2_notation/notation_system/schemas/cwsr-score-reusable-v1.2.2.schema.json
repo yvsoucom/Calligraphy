@@ -190,6 +190,10 @@
         },
         "evidence_refs": {
           "$ref": "#/$defs/stringArray"
+        },
+        "concept_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/conceptReference",
+          "description": "Portable semantic reference; concept_id remains the local compact key during migration."
         }
       }
     },
@@ -294,6 +298,10 @@
         },
         "evidence_refs": {
           "$ref": "#/$defs/stringArray"
+        },
+        "concept_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/conceptReference",
+          "description": "Portable semantic reference; concept_id remains the local compact key during migration."
         }
       }
     },
@@ -432,6 +440,19 @@
         },
         "evidence_refs": {
           "$ref": "#/$defs/stringArray"
+        },
+        "concept_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/conceptReference",
+          "description": "Portable semantic reference; concept_id remains the local compact key during migration."
+        },
+        "actor_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/entityReference"
+        },
+        "typed_target_refs": {
+          "type": "array",
+          "items": {
+            "$ref": "cwsr-semantic-core.schema.json#/$defs/entityReference"
+          }
         }
       }
     },
@@ -548,6 +569,14 @@
         },
         "layout": {
           "$ref": "#/$defs/layout"
+        },
+        "scope_id": {
+          "const": "whole_work",
+          "description": "Canonical structural scope identifier from the shared CWSR scope axis."
+        },
+        "scope_class_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/structuralScope",
+          "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
         }
       }
     },
@@ -596,6 +625,14 @@
         },
         "layout": {
           "$ref": "#/$defs/layout"
+        },
+        "scope_id": {
+          "const": "page",
+          "description": "Canonical structural scope identifier from the shared CWSR scope axis."
+        },
+        "scope_class_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/structuralScope",
+          "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
         }
       }
     },
@@ -647,6 +684,14 @@
         },
         "layout": {
           "$ref": "#/$defs/layout"
+        },
+        "scope_id": {
+          "const": "line",
+          "description": "Canonical structural scope identifier from the shared CWSR scope axis."
+        },
+        "scope_class_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/structuralScope",
+          "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
         }
       }
     },
@@ -719,6 +764,14 @@
         },
         "character_form_evidence": {
           "$ref": "#/$defs/characterFormEvidence"
+        },
+        "scope_id": {
+          "const": "character",
+          "description": "Canonical structural scope identifier from the shared CWSR scope axis."
+        },
+        "scope_class_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/structuralScope",
+          "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
         }
       },
       "allOf": [
@@ -888,6 +941,18 @@
         },
         "compound_stroke_structure": {
           "$ref": "#/$defs/compoundStrokeStructure"
+        },
+        "stroke_type_concept_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/conceptReference",
+          "description": "Portable WORK concept reference for this stroke occurrence's visible/form type."
+        },
+        "scope_id": {
+          "const": "stroke",
+          "description": "Canonical structural scope identifier from the shared CWSR scope axis."
+        },
+        "scope_class_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/structuralScope",
+          "description": "Optional portable structural class description; the canonical scope is defined once in the shared scope resource."
         }
       }
     },
@@ -1337,6 +1402,9 @@
         },
         "provenance_refs": {
           "$ref": "#/$defs/stringArray"
+        },
+        "resource_type_concept_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/conceptReference"
         }
       }
     },
@@ -1387,6 +1455,9 @@
         },
         "provenance_refs": {
           "$ref": "#/$defs/stringArray"
+        },
+        "action_concept_ref": {
+          "$ref": "cwsr-semantic-core.schema.json#/$defs/conceptReference"
         }
       }
     },
