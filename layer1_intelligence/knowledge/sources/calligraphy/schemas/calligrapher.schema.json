@@ -49,18 +49,18 @@
       "type": "string"
     },
     "entity_semantics": {
-      "$ref": "../https://yvsoucom.github.io/Calligraphy/notation_system/schemas/cwsr-semantic-core.schema.json#/$defs/entityIdentity"
+      "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityIdentity"
     },
     "name_representations": {
       "type": "array",
       "items": {
-        "$ref": "../https://yvsoucom.github.io/Calligraphy/notation_system/schemas/cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/nameRepresentation"
       }
     },
     "work_entity_refs": {
       "type": "array",
       "items": {
-        "$ref": "../https://yvsoucom.github.io/Calligraphy/notation_system/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference"
+        "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-semantic-core.schema.json#/$defs/entityReference"
       },
       "description": "Typed references to canonical work/source-witness entities; legacy works string IDs remain during migration."
     }
