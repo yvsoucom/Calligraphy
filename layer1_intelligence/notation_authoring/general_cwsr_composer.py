@@ -78,12 +78,12 @@ except ImportError:
 
 try:
     from layer2_notation.notation_system.validation.taxonomy_loader import (
-        load_all_domain_taxonomies, load_taxonomy_manifest,
+        build_portable_concept_reference, load_all_domain_taxonomies, load_taxonomy_manifest,
     )
     from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
     from layer2_notation.notation_system.validation.cwsr_schema_loader import build_score_validator
 except ImportError:  # module execution from package root is preferred
-    from taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest
+    from taxonomy_loader import build_portable_concept_reference, load_all_domain_taxonomies, load_taxonomy_manifest
     from score_semantic_validator import validate_score
     from cwsr_schema_loader import build_score_validator
 
@@ -522,6 +522,115 @@ def _taxonomy_pins() -> dict[str, Any]:
         "domains": {name: domains[name]["taxonomy_version"]
                     for name in ("WORK", "RHYTHM", "PERFORMANCE")},
     }
+
+
+def _attach_portable_semantic_refs(score: dict[str, Any]) -> None:
+    """Attach portable concept and structural-scope descriptions to score occurrences."""
+    taxonomies = load_all_domain_taxonomies()
+    concept_index: dict[str, tuple[str, dict[str, Any], str]] = {}
+    for domain, payload in taxonomies.items():
+        version = str(payload.get("taxonomy_version", ""))
+        for concept in payload.get("concepts", []):
+            if isinstance(concept, dict) and isinstance(concept.get("id"), str):
+                concept_index[concept["id"]] = (domain, concept, version)
+    scope_payload = taxonomies.get("WORK", {}).get("scope_axis", [])
+    scope_index = {
+        item.get("id"): item for item in scope_payload
+        if isinstance(item, dict) and isinstance(item.get("id"), str)
+    }
+
+    def set_scope(node: dict[str, Any], scope_id: str) -> None:
+        scope = scope_index.get(scope_id)
+        if scope is not None:
+            node.setdefault("scope_id", scope_id)
+            node.setdefault("scope_class_ref", deepcopy(scope))
+
+    def set_concept_reference(item: dict[str, Any], domain: str) -> None:
+        concept_id = item.get("concept_id")
+        resolved = concept_index.get(concept_id) if isinstance(concept_id, str) else None
+        if resolved and resolved[0] == domain:
+            _, concept, version = resolved
+            item.setdefault(
+                "concept_ref",
+                build_portable_concept_reference(domain, concept, version),
+            )
+
+    work = score.get("work")
+    if not isinstance(work, dict):
+        return
+    set_scope(work, "whole_work")
+    for item in work.get("work_concept_annotations", []):
+        if isinstance(item, dict):
+            set_concept_reference(item, "WORK")
+    for item in work.get("rhythm", {}).get("annotations", []):
+        if isinstance(item, dict):
+            set_concept_reference(item, "RHYTHM")
+    for item in work.get("performance", {}).get("events", []):
+        if isinstance(item, dict):
+            set_concept_reference(item, "PERFORMANCE")
+
+    for page in work.get("pages", []):
+        if not isinstance(page, dict):
+            continue
+        set_scope(page, "page")
+        for item in page.get("work_concept_annotations", []) + page.get("composition", []):
+            if isinstance(item, dict):
+                set_concept_reference(item, "WORK")
+        for item in page.get("rhythm", {}).get("annotations", []):
+            if isinstance(item, dict):
+                set_concept_reference(item, "RHYTHM")
+        for item in page.get("performance", {}).get("events", []):
+            if isinstance(item, dict):
+                set_concept_reference(item, "PERFORMANCE")
+        for line in page.get("lines", []):
+            if not isinstance(line, dict):
+                continue
+            set_scope(line, "line")
+            for item in line.get("work_concept_annotations", []) + line.get("flow", []):
+                if isinstance(item, dict):
+                    set_concept_reference(item, "WORK")
+            for item in line.get("rhythm", {}).get("annotations", []):
+                if isinstance(item, dict):
+                    set_concept_reference(item, "RHYTHM")
+            for item in line.get("performance", {}).get("events", []):
+                if isinstance(item, dict):
+                    set_concept_reference(item, "PERFORMANCE")
+            for character in line.get("characters", []):
+                if not isinstance(character, dict):
+                    continue
+                set_scope(character, "character")
+                for item in character.get("work_concept_annotations", []):
+                    if isinstance(item, dict):
+                        set_concept_reference(item, "WORK")
+                for item in character.get("rhythm", {}).get("annotations", []):
+                    if isinstance(item, dict):
+                        set_concept_reference(item, "RHYTHM")
+                for item in character.get("performance", {}).get("events", []):
+                    if isinstance(item, dict):
+                        set_concept_reference(item, "PERFORMANCE")
+                plan = character.get("stroke_plan", {})
+                if isinstance(plan, dict):
+                    for stroke in plan.get("strokes", []):
+                        if not isinstance(stroke, dict):
+                            continue
+                        set_scope(stroke, "stroke")
+                        concept_id = stroke.get("stroke_type_concept_id")
+                        resolved = concept_index.get(concept_id) if isinstance(concept_id, str) else None
+                        if resolved and resolved[0] == "WORK":
+                            _, concept, version = resolved
+                            stroke.setdefault(
+                                "stroke_type_concept_ref",
+                                build_portable_concept_reference("WORK", concept, version),
+                            )
+                        for item in stroke.get("work_concept_annotations", []):
+                            if isinstance(item, dict):
+                                set_concept_reference(item, "WORK")
+                        for item in stroke.get("rhythm", {}).get("annotations", []):
+                            if isinstance(item, dict):
+                                set_concept_reference(item, "RHYTHM")
+                        for item in stroke.get("performance", {}).get("events", []):
+                            if isinstance(item, dict):
+                                set_concept_reference(item, "PERFORMANCE")
 
 
 def parse_text(text: str) -> list[str]:
@@ -1011,6 +1120,7 @@ def apply_human_stroke_plan(
 def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_proposed: bool = True) -> Path:
     """Persist a Layer-2 score only after schema and semantic validation."""
     _annotate_stroke_component_membership(score)
+    _attach_portable_semantic_refs(score)
     schema_validator = build_score_validator(str(score.get("schema_version", SCHEMA_VERSION)))
     schema_errors = list(schema_validator.iter_errors(score))
     if schema_errors:
@@ -2266,6 +2376,7 @@ def compose_score(
                     "or physical execution values."
                 ),
             })
+    _attach_portable_semantic_refs(score)
     schema_validator = build_score_validator(str(score.get("schema_version", SCHEMA_VERSION)))
     schema_errors = sorted(
         schema_validator.iter_errors(score),
