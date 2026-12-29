@@ -41,3 +41,11 @@ Layer 2 does not maintain duplicated per-instance reference-image folders. Origi
 5. Layer 3 interprets a notation instance using its declared system version and relevant implementation knowledge.
 
 CWSR v1.2.1 is the sole active version for current authoring, validation and rendering. v1.2.0 is historical input only. The repository's `master` branch remains the untouched baseline; this consolidation is confined to `research/three-layer-agi`.
+
+
+### CWSR v1.2.2 runtime
+
+New scores are authored against `cwsr-score-v1.2.2.schema.json`. The local
+schema loader resolves its modular references offline. Historical v1.2.1
+scores remain supported by the semantic validator and version-specific PDF
+renderer.
