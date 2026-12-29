@@ -55,3 +55,8 @@ and the dispatcher routes v1.2.2 scores to
 Schema activation does not imply that all downstream applications or stored
 score instances have been migrated. Any future runtime consumer must select
 the validator and renderer matching the score's declared `schema_version`.
+
+
+The Layer-3 CRS v0.4.0 compiler accepts both CWSR v1.2.1 and v1.2.2 source
+scores. This preserves downstream consumption of the shared five-level score
+hierarchy without implying that CRS infers geometry or trajectories.
