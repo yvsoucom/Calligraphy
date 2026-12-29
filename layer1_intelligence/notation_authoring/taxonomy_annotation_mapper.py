@@ -11,7 +11,9 @@ from __future__ import annotations
 from typing import Any
 
 try:
-    from layer2_notation.notation_system.validation.taxonomy_loader import (\n        build_portable_concept_reference, load_all_domain_taxonomies,\n    )
+    from layer2_notation.notation_system.validation.taxonomy_loader import (
+        build_portable_concept_reference, load_all_domain_taxonomies,
+    )
 except ImportError:
     from taxonomy_loader import build_portable_concept_reference, load_all_domain_taxonomies
 
