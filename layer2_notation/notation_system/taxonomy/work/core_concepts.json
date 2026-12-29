@@ -32,6 +32,36 @@
         "rendering": "inline",
         "meaning_zh": "对齐",
         "meaning_en": "alignment or shared compositional axis"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -63,6 +93,37 @@
         "rendering": "inline",
         "meaning_zh": "平衡",
         "meaning_en": "perceived structural or compositional balance"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -93,6 +154,36 @@
         "rendering": "inline",
         "meaning_zh": "中轴",
         "meaning_en": "central axis, shift, or axis relation"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -123,6 +214,35 @@
         "rendering": "inline",
         "meaning_zh": "聚合",
         "meaning_en": "grouping or clustering of characters or components"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -153,6 +273,36 @@
         "rendering": "inline",
         "meaning_zh": "收束",
         "meaning_en": "compression or gathering of spatial arrangement"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -184,6 +334,37 @@
         "rendering": "inline",
         "meaning_zh": "对比",
         "meaning_en": "contrast between adjacent or grouped units"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -215,6 +396,36 @@
         "rendering": "inline",
         "meaning_zh": "疏密",
         "meaning_en": "relative visual density or openness"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -245,6 +456,35 @@
         "rendering": "inline",
         "meaning_zh": "行界标记",
         "meaning_en": "line boundary in an editorial or symbolic score"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -275,6 +515,35 @@
         "rendering": "inline",
         "meaning_zh": "比例",
         "meaning_en": "relative proportion between components or units"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -304,6 +573,35 @@
         "rendering": "inline",
         "meaning_zh": "篇章分段界标",
         "meaning_en": "section boundary in a score"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -334,6 +632,36 @@
         "rendering": "inline",
         "meaning_zh": "舒展",
         "meaning_en": "expansion or spreading of spatial arrangement"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "EN_GENERIC_OR_SHORT",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -364,6 +692,35 @@
         "rendering": "inline",
         "meaning_zh": "视觉流向",
         "meaning_en": "directional visual movement across a composition"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -395,6 +752,36 @@
         "rendering": "inline",
         "meaning_zh": "留白",
         "meaning_en": "intentional blank or negative space"
+      },
+      "semantic_definition": {
+        "en": "A standalone semantic definition has not yet been established from reviewed evidence. The legacy definition is retained only as a candidate and must not be treated as authoritative.",
+        "zh": "尚未依据经过审查的证据确立独立语义定义。旧版定义仅作为候选材料保留，不应视为权威定义。"
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character",
+          "line",
+          "page",
+          "whole_work"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "UNRESOLVED",
+        "review_required": true,
+        "source_definition_status": "NOT_PROMOTED",
+        "review_flags": [
+          "ZH_GENERIC_PLACEHOLDER",
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
       }
     },
     {
@@ -417,7 +804,33 @@
         "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "记录同一文字内容在不同书体中的可见字形形式；字符身份、部件分析和具体书体字形必须分层保存。",
+        "en": "Records visible glyph forms of the same textual character across scripts; character identity, component analysis and concrete script glyph must be stored as distinct layers."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.form.historical_variant",
@@ -439,7 +852,33 @@
         "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "记录同一字在不同时期、古文字系统或规范体系中的字形变体；应绑定明确时代、字形来源或范本。",
+        "en": "Records historical character-form variants across periods, early writing systems or standardization regimes; bind each variant to a specific period, glyph source or exemplar."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     },
     {
       "id": "cwsr.work.character.form.model_variant",
@@ -461,7 +900,33 @@
         "basis": "Asian Art Museum, An Introduction to Chinese Calligraphy; Metropolitan Museum of Art, Chinese Calligraphy; Smithsonian National Museum of Asian Art, Understanding Chinese Characters; existing CWSR script-specific realization registries. These are descriptive tendencies, not universal rules.",
         "review_required": true
       },
-      "relations": []
+      "relations": [],
+      "semantic_definition": {
+        "zh": "记录同一书体内部因书家、流派、碑帖、时代或范本而出现的字形差异；不得将某一范本特征泛化为整个书体规则。",
+        "en": "Records glyph variation within one script due to calligrapher, school, stele/model, period or exemplar; do not generalize one model's features to the entire script."
+      },
+      "ontology": {
+        "kind": "unresolved",
+        "subject_area": {
+          "en": "CWSR WORK domain; concept-specific semantic classification pending evidence-based review.",
+          "zh": "CWSR WORK 领域；该概念的具体语义分类仍待基于证据审查。"
+        },
+        "scope": [
+          "character"
+        ],
+        "attributes": [],
+        "constraints": [],
+        "relations": []
+      },
+      "semantic_review": {
+        "status": "CANDIDATE",
+        "review_required": true,
+        "source_definition_status": "CANDIDATE_ONLY",
+        "review_flags": [
+          "NO_TYPED_RELATIONS_YET"
+        ],
+        "note": "Structural migration only. Ontology kind and typed semantic relations remain unresolved until domain/evidence review; do not infer them from the identifier, name, family or symbol."
+      }
     }
   ]
 }
