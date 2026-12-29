@@ -17,7 +17,7 @@ from layer1_intelligence.knowledge.importers.import_cjk_character_corpus import 
 class CJKCharacterCorpusImporterTests(unittest.TestCase):
     def test_validates_pinned_upstream_license_texts(self):
         validate_license_texts(
-            b"UNICODE LICENSE V3\\nSPDX-License-Identifier: Unicode-3.0",
+            "UNICODE LICENSE V3\\nCopyright © 1991-2026 Unicode, Inc.\\nPermission is hereby granted".encode("utf-8"),
             b"MIT License\\nCopyright (c) 2021 Yi Bai",
         )
         with self.assertRaises(ValueError):
