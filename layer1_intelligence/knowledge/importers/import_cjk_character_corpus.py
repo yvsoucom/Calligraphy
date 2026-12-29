@@ -132,11 +132,15 @@ def parse_ids_lines(data: bytes, source_id: str) -> dict[int, list[dict[str, str
             continue
         glyph, expression = cols[1], cols[2]
         apparent = None
+        alternatives = []
         for extra in cols[3:]:
             if extra.startswith("@apparent="):
                 apparent = extra[len("@apparent="):]
+            elif extra.strip():
+                alternatives.append(extra.strip())
         found[cp].append({
             "glyph": glyph, "expression": expression, "apparent": apparent or "",
+            "alternatives": alternatives,
             "source_id": source_id, "locator": (
                 f"{current_file}:line:{line_no}" if current_file else f"line:{line_no}"
             ),
@@ -165,7 +169,10 @@ def _ids_tokens(expression: str) -> list[str]:
 
 
 def parse_ids_tree(expression: str, record_id: str) -> dict[str, Any]:
-    tokens = _ids_tokens(expression)
+    # CJKVI appends source-region tags such as [GTKV] after an IDS. Preserve
+    # the full raw_expression in the record, but exclude that tag from parsing.
+    parser_expression = re.sub(r"\[[A-Z]+\]$", "", expression)
+    tokens = _ids_tokens(parser_expression)
     cursor = 0
     sequence = 0
 
@@ -263,8 +270,13 @@ def build_records(unihan: dict[int, dict[str, str]],
         for sid, entries in (("cjkvi_ids", cjkvi.get(cp, [])),
                              ("chise_ids", chise.get(cp, []))):
             for ix, entry in enumerate(entries, 1):
-                for suffix, expression in (("functional", entry["expression"]),
-                                           ("apparent", entry.get("apparent", ""))):
+                expressions = [("functional", entry["expression"])]
+                expressions.extend(
+                    (f"alternative_{alt_ix}", alt)
+                    for alt_ix, alt in enumerate(entry.get("alternatives", []), 1)
+                )
+                expressions.append(("apparent", entry.get("apparent", "")))
+                for suffix, expression in expressions:
                     if not expression:
                         continue
                     did = f"{record_id}-{sid}-{ix}-{suffix}"

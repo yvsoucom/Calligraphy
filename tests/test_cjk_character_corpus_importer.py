@@ -20,6 +20,17 @@ class CJKCharacterCorpusImporterTests(unittest.TestCase):
         self.assertEqual(parsed[0x660E][0]["expression"], "⿰日月")
         self.assertEqual(parsed[0x660E][0]["apparent"], "⿱日月")
 
+    def test_preserves_cjkvi_alternative_and_chise_file_locator(self):
+        cjkvi = parse_ids_lines(
+            "U+4E00\t一\t⿱一丨\t⿰丨一[J]\n".encode(), "cjkvi_ids"
+        )
+        self.assertEqual(cjkvi[0x4E00][0]["alternatives"], ["⿰丨一[J]"])
+        chise = parse_ids_lines(
+            ";; FILE IDS-UCS-Basic.txt\nU+4E00\t一\t⿱一丨\n".encode(),
+            "chise_ids",
+        )
+        self.assertEqual(chise[0x4E00][0]["locator"], "IDS-UCS-Basic.txt:line:2")
+
     def test_recursive_ids_tree_has_operator_and_component_nodes(self):
         tree = parse_ids_tree("⿰日⿱月明", "test")
         self.assertEqual(tree["node_type"], "operator")
