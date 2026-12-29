@@ -39,3 +39,19 @@ Layer 1 owns source acquisition, documents, claims, evidence payloads, research 
 - The five levels—whole work, page, line, character and stroke—each support WORK, RHYTHM and PERFORMANCE. Their detail is level-specific and optional where not applicable.
 - Multiple observations are represented as separate entries. Claims can retain identifiers, evidence, source/provenance references and review status independently.
 - CWSR v1.2.1 remains the active composer/renderer contract until the v1.2.2 schema registry, semantic validator, composer, renderer and tests are integrated and validated. Do not treat the presence of the v1.2.2 schema files alone as proof that runtime authoring has switched.
+
+
+## Runtime integration (v1.2.2)
+
+The active composer and hierarchical analysis pipeline use
+`cwsr-score-v1.2.2.schema.json`. External references are resolved by
+`layer2_notation/notation_system/validation/cwsr_schema_loader.py` from the
+local versioned schema files only; validation does not retrieve schemas over
+the network. The semantic validator accepts both v1.2.1 and v1.2.2 so
+historical scores remain checkable. The v1.2.1 PDF renderer remains available,
+and the dispatcher routes v1.2.2 scores to
+`cwsr_score_renderer_v1_2_2.py`.
+
+Schema activation does not imply that all downstream applications or stored
+score instances have been migrated. Any future runtime consumer must select
+the validator and renderer matching the score's declared `schema_version`.
