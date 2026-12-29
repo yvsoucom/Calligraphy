@@ -1,4 +1,4 @@
-"""General-purpose CWSR v1.2.1 authoring pipeline.
+"""General-purpose CWSR v1.2.2 authoring pipeline.
 
 This composer turns user-supplied text into a schema-pinned hierarchical score.
 Exact local primary-feature sequences take priority. When only source-reported
@@ -82,9 +82,11 @@ try:
         load_all_domain_taxonomies, load_taxonomy_manifest,
     )
     from layer2_notation.notation_system.validation.score_semantic_validator import validate_score
+    from layer2_notation.notation_system.validation.cwsr_schema_loader import build_score_validator
 except ImportError:  # module execution from package root is preferred
     from taxonomy_loader import load_all_domain_taxonomies, load_taxonomy_manifest
     from score_semantic_validator import validate_score
+    from cwsr_schema_loader import build_score_validator
 
 try:
     from layer1_intelligence.notation_authoring.character_knowledge_resolver import (
@@ -100,8 +102,8 @@ KNOWLEDGE_ROOT = REPO_ROOT / "layer1_intelligence" / "knowledge"
 SCRIPT_PROFILES = {"kaishu", "xingshu", "caoshu", "lishu", "zhuanshu", "other"}
 SCRIPT_NAMES = {"kaishu": {"kaishu", "楷书", "楷書"}, "xingshu": {"xingshu", "行书", "行書"}, "caoshu": {"caoshu", "草书", "草書"}, "lishu": {"lishu", "隶书", "隸書"}, "zhuanshu": {"zhuanshu", "篆书", "篆書"}, "other": {"other"}}
 SCHEMA_ID = "cwsr.calligraphy_score"
-SCHEMA_VERSION = "1.2.1"
-SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
+SCHEMA_VERSION = "1.2.2"
+SCHEMA_PATH = REPO_ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.2.schema.json"
 NEUTRAL_RHYTHM_PERFORMANCE_PROFILE_PATH = (
     REPO_ROOT / "layer1_intelligence" / "notation_authoring" / "profiles"
     / "cwsr_neutral_rhythm_performance_v1.0.0.json"
@@ -125,7 +127,7 @@ class AuthoringRequest:
     rhythm_intent: str | None = None
     performance_intent: str | None = None
     score_id: str | None = None
-    score_version: str = "1.2.1-draft"
+    score_version: str = "1.2.2-draft"
     composition: dict[str, Any] = field(default_factory=dict)
     rhythm: dict[str, Any] | None = None
     performance: dict[str, Any] | None = None
@@ -646,7 +648,7 @@ def _text_information(request: AuthoringRequest, notes: str) -> dict[str, Any]:
 def _classify_text_unit(glyph: str) -> str:
     """Classify one source code point without treating punctuation as a character.
 
-    CWSR v1.2.1 stores the typed sequence in the extensible line information
+    CWSR v1.2.2 stores the typed sequence in the extensible line information
     attributes; only character units receive character/stroke-plan nodes.
     """
     if not isinstance(glyph, str) or len(glyph) != 1:
@@ -1010,8 +1012,8 @@ def apply_human_stroke_plan(
 def save_score_instance(score: dict[str, Any], output_path: Path, *, allow_proposed: bool = True) -> Path:
     """Persist a Layer-2 score only after schema and semantic validation."""
     _annotate_stroke_component_membership(score)
-    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    schema_errors = list(Draft202012Validator(schema).iter_errors(score))
+    schema_validator = build_score_validator(str(score.get("schema_version", SCHEMA_VERSION)))
+    schema_errors = list(schema_validator.iter_errors(score))
     if schema_errors:
         details = [f"{list(error.absolute_path)}: {error.message}" for error in schema_errors]
         raise ValueError("Cannot save invalid CWSR score instance: " + "; ".join(details))
@@ -2265,9 +2267,9 @@ def compose_score(
                     "or physical execution values."
                 ),
             })
-    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    schema_validator = build_score_validator(str(score.get("schema_version", SCHEMA_VERSION)))
     schema_errors = sorted(
-        Draft202012Validator(schema).iter_errors(score),
+        schema_validator.iter_errors(score),
         key=lambda error: str(list(error.absolute_path)),
     )
     if schema_errors:
