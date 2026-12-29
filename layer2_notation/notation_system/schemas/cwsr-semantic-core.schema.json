@@ -579,6 +579,76 @@
         }
       },
       "additionalProperties": false
+    },
+    "entityReference": {
+      "type": "object",
+      "required": [
+        "entity_id",
+        "entity_type",
+        "identity_definition"
+      ],
+      "properties": {
+        "entity_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "identity_definition": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "labels": {
+          "$ref": "#/$defs/localizedText"
+        }
+      },
+      "additionalProperties": false
+    },
+    "conceptReference": {
+      "type": "object",
+      "required": [
+        "domain",
+        "concept_id",
+        "taxonomy_version",
+        "labels",
+        "semantic_definition"
+      ],
+      "properties": {
+        "domain": {
+          "enum": [
+            "WORK",
+            "RHYTHM",
+            "PERFORMANCE"
+          ]
+        },
+        "concept_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "taxonomy_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "labels": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "semantic_definition": {
+          "$ref": "#/$defs/localizedText"
+        },
+        "ontology": {
+          "$ref": "#/$defs/ontology"
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
     }
   },
   "additionalProperties": false
