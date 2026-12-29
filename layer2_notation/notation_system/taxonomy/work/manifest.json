@@ -69,14 +69,9 @@
       "path": "character_analysis_models.json",
       "role": "character_analysis_models",
       "concept_count": 6
-    },
-    {
-      "path": "decomposition_node_types.json",
-      "role": "decomposition_node_types",
-      "concept_count": 3
     }
   ],
-  "concept_count": 182,
+  "concept_count": 179,
   "governance": {
     "concept_owns_optional_symbol": true,
     "standalone_symbol_registry": false,

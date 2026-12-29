@@ -18,7 +18,7 @@
       "const": "cwsr.component_entity"
     },
     "schema_version": {
-      "const": "1.0.0"
+      "const": "1.1.0"
     },
     "component_entity_id": {
       "type": "string",
@@ -98,7 +98,6 @@
       }
     }
   },
-  "schema_version": "1.1.0",
   "$defs": {
     "componentForm": {
       "type": "object",

@@ -14,10 +14,9 @@ Do not infer relations from sibling adjacency, layout metrics, font rendering, o
 
 All schemas use JSON Schema Draft 2020-12. They define portable contracts; they do not certify the truth of records that validate against them.
 
-- `cwsr-character-identity.schema.json` — the primary character knowledge record and retrieval entry point. It contains stable graphemic identity, optional embedded glyph forms, language-specific profiles/readings, aliases, relationships, and references to related records.
+- `cwsr-character.schema.json` — the primary character knowledge record and retrieval entry point. It contains stable graphemic identity, optional embedded glyph forms, language-specific profiles/readings, aliases, relationships, and references to related records.
 - `cwsr-component-entity.schema.json` — the primary reusable component record, including its optional embedded glyph forms. Equal glyph strings do not establish equal component identity.
-- `cwsr-character-decomposition.schema.json` — an independent recursive, ordered, source-, script- and analysis-model-scoped decomposition record. Preserve alternatives as separate records and reference them from the character record.
-- `cwsr-character-structure-assessment.schema.json` — a separately scoped independent/compound assessment with evidence and review state.
+- the nested `$defs/decomposition` in `cwsr-character.schema.json` — an optional recursive, ordered, source- and analysis-model-scoped decomposition attached to its exact glyph form. Alternative interpretations are stored as separate entries within that form.
 - `cwsr-character-notation-record.schema.json` — calligraphic notation, including optional spatial relations and whole-character stroke-event sequence; it is not a general character identity record.
 - `cwsr-source-reference.schema.json` and `cwsr-evidence-reference.schema.json` — portable pointers to Layer-1 source/document/evidence records.
 
@@ -25,10 +24,10 @@ Character and component glyph forms are nested structures in their owning primar
 
 ## Character retrieval model
 
-A derived plain-text Unicode index maps a code point to the file containing the character instance. The character record is the authoritative entry point: it embeds its forms and language profiles and references reusable component records, independent decomposition records, structure assessments and calligraphic notation records. Resolve those references to retrieve the full associated knowledge. The index is a locator, not a second knowledge store.
+A derived plain-text Unicode index maps a code point to the file containing the character instance. The character record is the authoritative entry point: it embeds its forms and language profiles, keeps optional structure classification and recursive decomposition inside each exact glyph form, and references reusable component records and calligraphic notation records. The index is a locator, not a second knowledge store.
 
 ## Ownership rules
 
-Taxonomy concepts describe reusable semantics; instances describe individual characters, components and decompositions. The WORK analysis-model and decomposition-node-type vocabularies are in the manifest-declared WORK taxonomy partitions. Epistemic status, source trust, rights, review decisions and import provenance are governance data, not additional CWSR domains or character taxonomies.
+Taxonomy concepts describe reusable semantics; character and component records describe individual entities, while decomposition analyses are nested within the relevant character glyph form. The WORK analysis-model vocabulary remains in the manifest-declared WORK taxonomy. Decomposition node types and IDS operator arity are defined directly in the Character schema. Epistemic status, source trust, rights, review decisions and import provenance are governance data, not additional CWSR domains or character taxonomies.
 
 Layer 1 owns source acquisition, documents, claims, evidence payloads, research activity, trust/rights assessments, review decisions and audit history. Layer 2 owns notation schemas, taxonomies and promoted notation instances. Layer 3 owns executable interpretation, geometry, trajectories and rendering. JSON Schema validation does not replace semantic validation, cross-record referential checks, source review or expert approval.

@@ -26,7 +26,7 @@ notation_instance/
 
 ## JSON-native representation
 
-Layer 2 uses JSON Schema contracts plus versioned JSON taxonomy manifests/partitions and JSON notation instances as its canonical interchange representation. Taxonomies contain reusable semantic concepts, not one entry per character. Character records are the primary knowledge entry points: they contain glyph forms and language profiles and reference reusable component records, separate decomposition records, structure assessments and calligraphic notation records. Component records contain their own glyph forms. These JSON instances are validated by the schemas. Source acquisition, source/document identity, rights, claims, evidence payloads and review decisions remain Layer-1 responsibilities; Layer-2 records link to them through stable references.
+Layer 2 uses JSON Schema contracts plus versioned JSON taxonomy manifests/partitions and JSON notation instances as its canonical interchange representation. Taxonomies contain reusable semantic concepts, not one entry per character. Character records are the single primary knowledge entry points: they contain glyph forms and language profiles, optional per-form independent/compound structural classification and recursive decomposition, and references to reusable component records and calligraphic notation records. Component records contain their own glyph forms. These JSON instances are validated by the schemas. Source acquisition, source/document identity, rights, claims, evidence payloads and review decisions remain Layer-1 responsibilities; Layer-2 records link to them through stable references.
 
 ## Source references and provenance
 
