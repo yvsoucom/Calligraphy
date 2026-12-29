@@ -1,0 +1,74 @@
+{
+  "format": "CWSR taxonomy concept partition",
+  "format_version": "1.0.0",
+  "domain": "WORK",
+  "role": "decomposition_node_types",
+  "concepts": [
+    {
+      "id": "cwsr.work.character.decomposition.node.component",
+      "domain": "WORK",
+      "family": "decomposition_node_type",
+      "name": {
+        "zh": "部件节点",
+        "en": "Component node"
+      },
+      "definition": {
+        "zh": "递归构形树中表示一个部件或图形操作数的节点。",
+        "en": "A node representing a component or graphic operand in a recursive character-structure tree."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.decomposition.node.operator",
+      "domain": "WORK",
+      "family": "decomposition_node_type",
+      "name": {
+        "zh": "运算符节点",
+        "en": "Operator node"
+      },
+      "definition": {
+        "zh": "递归构形树中表示部件间拓扑组合关系的节点；运算符本身不提供度量几何。",
+        "en": "A node representing a topological composition relation among operands; the operator does not itself provide metric geometry."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
+        "review_required": true
+      },
+      "relations": []
+    },
+    {
+      "id": "cwsr.work.character.decomposition.node.unknown",
+      "domain": "WORK",
+      "family": "decomposition_node_type",
+      "name": {
+        "zh": "未知节点",
+        "en": "Unknown node"
+      },
+      "definition": {
+        "zh": "无法识别或尚未解析的节点；必须保留原始令牌，不得自动替换为猜测部件。",
+        "en": "An unrecognized or unresolved node; preserve its raw token and do not replace it with a guessed component."
+      },
+      "scope": [
+        "character"
+      ],
+      "status": "PROPOSED",
+      "evidence": {
+        "basis": "Controlled vocabulary formalized from the existing Layer-1 SQLite schema-v6 enum and active CWSR character-record contract. This defines record semantics only; it does not validate any particular character or decomposition.",
+        "review_required": true
+      },
+      "relations": []
+    }
+  ]
+}
