@@ -40,7 +40,7 @@
     "symbolic_semantics": "Authored semantics use domain-qualified concept IDs from WORK, RHYTHM or PERFORMANCE taxonomies. Glyphs are optional concept-owned presentation metadata; natural language remains evidence, metadata or explanatory annotation.",
     "stroke_method_note": "GF 0023-2020 primary stroke-feature families and sequence codes are transcribed where source rows were located. Detailed subordinate/compound stroke variants, brush entry/exit, 提按, brush-tip method and ink effects remain aspect-specific review items.",
     "taxonomy_versions": {
-      "work": "0.1.0-draft",
+      "work": "0.1.1-draft",
       "rhythm": "0.1.0-draft",
       "performance": "0.1.0-draft"
     }
