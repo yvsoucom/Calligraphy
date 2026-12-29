@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 from layer1_intelligence.knowledge.importers.import_cjk_character_corpus import (
-    build_records, parse_ids_lines, parse_ids_tree, validate_records, write_corpus,
+    build_records, parse_ids_lines, parse_ids_tree, validate_corpus_files, validate_records, write_corpus,
 )
 
 
@@ -55,6 +55,18 @@ class CJKCharacterCorpusImporterTests(unittest.TestCase):
         self.assertIn("Multiple distinct source decompositions", records[0]["forms"][0]["limitations"][0])
         self.assertNotIn("stroke_sequence", records[0])
         self.assertNotIn("stroke_type", records[0])
+        manifest = {
+            "sources": [
+                {"source_id":"unihan","sha256":"a"*64,"license":"Unicode License v3"},
+                {"source_id":"cjkvi_ids","sha256":"b"*64,"license":"GPL-2.0-or-later"},
+                {"source_id":"chise_ids","sha256":"c"*64,"license":"GPL-2.0-or-later"},
+            ],
+            "data_license_policy":"source-specific terms retained",
+            "excluded_inputs":["Li Bai / 17-character sample"],
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            write_corpus(records, Path(tmp), manifest)
+            validate_corpus_files(Path(tmp))
 
     def test_imports_source_attested_jis_glyph_form_without_promoting_it(self):
         records = build_records(

@@ -433,6 +433,53 @@ def validate_records(records: list[dict[str, Any]]) -> None:
         raise ValueError("Generated character records failed schema validation:\\n" + "\\n".join(errors))
 
 
+def validate_corpus_files(output: Path) -> None:
+    """Validate the index, every shard, and their Unicode-to-file cross-references."""
+    from jsonschema import Draft202012Validator
+    from referencing import Registry, Resource
+
+    schema_dir = ROOT / "layer2_notation" / "notation_system" / "schemas"
+    index_schema = json.loads((schema_dir / "cwsr-character-index.schema.json").read_text(encoding="utf-8"))
+    shard_schema = json.loads((schema_dir / "cwsr-character-shard.schema.json").read_text(encoding="utf-8"))
+    character_schema = json.loads((schema_dir / "cwsr-character.schema.json").read_text(encoding="utf-8"))
+    source_schema = json.loads((schema_dir / "cwsr-source-reference.schema.json").read_text(encoding="utf-8"))
+    index = json.loads((output / "index.json").read_text(encoding="utf-8"))
+    Draft202012Validator(index_schema).validate(index)
+
+    registry = Registry().with_resource(
+        character_schema["$id"], Resource.from_contents(character_schema)
+    ).with_resource(source_schema["$id"], Resource.from_contents(source_schema))
+    shard_validator = Draft202012Validator(shard_schema, registry=registry)
+    indexed: dict[str, str] = {}
+    for entry in index["entries"]:
+        unicode_id = entry["unicode"]
+        if unicode_id in indexed:
+            raise ValueError(f"Duplicate Unicode entry in character index: {unicode_id}")
+        indexed[unicode_id] = entry["file"]
+        if not (output / entry["file"]).is_file():
+            raise ValueError(f"Index points to a missing character shard: {entry['file']}")
+
+    observed: dict[str, str] = {}
+    for shard_path in sorted(output.glob("characters_*.json")):
+        shard = json.loads(shard_path.read_text(encoding="utf-8"))
+        shard_validator.validate(shard)
+        for record in shard["records"]:
+            cp = record["identity"]["unicode_codepoints"][0]
+            unicode_id = f"U+{int(cp, 16):04X}"
+            if unicode_id in observed:
+                raise ValueError(f"Duplicate character record across shards: {unicode_id}")
+            observed[unicode_id] = shard_path.name
+    if indexed != observed:
+        missing = sorted(set(observed) - set(indexed))
+        dangling = sorted(set(indexed) - set(observed))
+        wrong_file = sorted(key for key in set(indexed) & set(observed)
+                            if indexed[key] != observed[key])
+        raise ValueError(
+            f"Character index/shard mismatch: missing={missing[:5]}, "
+            f"dangling={dangling[:5]}, wrong_file={wrong_file[:5]}"
+        )
+
+
 def run(output: Path, cache: Path, overwrite: bool = False) -> dict[str, int]:
     acquired = acquire(cache)
     unihan_bytes = acquired["unihan"][0]
@@ -459,7 +506,9 @@ def run(output: Path, cache: Path, overwrite: bool = False) -> dict[str, int]:
         "data_license_policy": "Third-party data retain source-specific terms; repository MIT license does not relicense corpus data.",
         "excluded_inputs": ["Li Bai / 17-character sample", "legacy per-poem character files"],
     }
-    return write_corpus(records, output, manifest, overwrite)
+    result = write_corpus(records, output, manifest, overwrite)
+    validate_corpus_files(output)
+    return result
 
 
 def main() -> int:
