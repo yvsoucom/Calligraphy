@@ -2,23 +2,27 @@
 
 Copyright (c) 2025–2026 Lican Huang. SPDX-License-Identifier: MIT.
 
-This Layer-1 importer acquires exactly three pinned source datasets and writes canonical Layer-2 character records:
+This Layer-1 importer acquires two pinned source datasets and writes canonical Layer-2 character records:
 
-- Unicode Unihan 18.0 (Unihan.zip) — identity and language/character properties.
-- cjkvi-ids ids.txt at revision 86b4d16159f0079437870408f0ca186e529015db — IDS analyses.
-- CHISE-IDS at revision 0b45762b5728783fc2bc58a1e3c57ba0a7c5fcfc — IDS analyses, including apparent structures where present.
+- **Unicode Unihan 18.0** — character identity, Unicode properties, and language readings. License: Unicode License v3 (SPDX: Unicode-3.0).
+- **Yi Bai IDS, ids_lv0.txt** at commit `2f5edf58fe49e4a0dcaba73097756c5f0172da07` — primary and alternative structural decomposition candidates. License: MIT, Copyright (c) 2021 Yi Bai.
 
 Run from the repository root:
 
     python -m layer1_intelligence.knowledge.importers.import_cjk_character_corpus
 
-Downloads are cached outside the repository under ~/.cache/calligraphy-character-corpus. Output defaults to layer2_notation/notation_system/taxonomy/character/. Each shard has at most 1,000 records. index.json has entries containing exactly unicode and file.
+Downloads are cached outside the repository under `~/.cache/calligraphy-character-corpus`. Output defaults to `layer2_notation/notation_system/taxonomy/character/`. Each shard has at most 1,000 records. `index.json` entries contain exactly two fields: `unicode` and `file`.
 
-The importer never reads the legacy 17-character Li Bai sample. It preserves CJKVI and CHISE records as separate analyses. CJKVI ids.txt is CHISE-derived, so overlap is not independent corroboration. IDS parsing is structure-only and source expressions remain authoritative; parser failures preserve the raw expression as an unresolved node.
+## Provenance and interpretation
 
-Data licensing: importer code is MIT. Unihan data retain Unicode License v3; CHISE and the CHISE-derived CJKVI IDS data retain their applicable GPL/CHISE terms. The generated corpus is not MIT-licensed. Preserve the source manifest and consult each upstream license before redistribution. The root LICENSE_AUDIT.md addendum records this exception.
+The Yi Bai repository README does not document the upstream lineage of its IDS data. The explicit repository MIT license is retained, but the data are treated as **candidate evidence**, not independently corroborated or source-lineage-verified decomposition. The importer pins the repository commit and records the IDS file checksum, license-file checksum, row locator, source column, and raw source cell.
 
-The three sources do not provide a reliable per-character calligraphic stroke sequence. No stroke types are inferred. Future source-backed stroke annotations must reference existing canonical Layer-2 WORK stroke-type IDs and remain unresolved when a justified mapping is unavailable.
+Yi Bai's file contains custom markers and annotations beyond plain Unicode IDC syntax. The parser only builds a component tree for plain IDC expressions with dot separators. It does not guess the meaning of other markers: the complete raw expression is retained in an unresolved node for later grammar research and review. Primary and alternative expressions remain separate records.
 
+The importer excludes CHISE IDS and CHISE-derived CJKVI IDS because of their GPL/CHISE lineage. It also excludes the archived CJK Decomposition Data resource because its README lists multiple possible licenses while its repository-level LICENSE file is Apache 2.0. `hfhchan/ids` is deferred until its coverage and source-data lineage are separately assessed.
 
-The CHISE source is fetched from the official CHISE GitHub mirror, pinned at commit 0b45762b5728783fc2bc58a1e3c57ba0a7c5fcfc. The mirror tree was checked to contain 21 selected files: 15 abstract-character IDS files (Basic, Extension A, B parts 1–6, and Extensions C–I) plus six glyph-oriented files (CJK Compatibility, JIS X 0208, and CNS 1–3). The JIS/CNS files create source-attested regional glyph-form candidates; they are not promoted to reviewed forms. The mirror is the CHISE-IDS project, not a fourth dataset.
+The importer never reads the legacy 17-character Li Bai sample or previous per-poem character files. It does not infer calligraphic stroke order or stroke types. Future stroke annotations must reference existing canonical Layer-2 WORK stroke-type IDs and remain unresolved when no justified mapping is available.
+
+## Licensing boundary
+
+Importer code is MIT. Unihan data retain Unicode License v3; Yi Bai IDS data retain Yi Bai's MIT license and copyright notice. The generated corpus is **not represented as wholly MIT-licensed**: every source retains its own license, attribution, and provenance in the source manifest. Do not replace the source-specific terms with the root repository MIT license.

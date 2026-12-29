@@ -1,8 +1,9 @@
-"""Acquire three CJK datasets and build the canonical Layer-2 character corpus.
+"""Acquire Unihan 18.0 and Yi Bai IDS and build the Layer-2 character corpus.
 
-Sources: Unicode Unihan 18.0, cjkvi-ids (pinned revision), and CHISE-IDS
-(pinned revision). The Li Bai sample and all previous per-poem imports are
-deliberately excluded. Source records remain separate analyses with provenance.
+Only source-cleared inputs are acquired: Unihan (Unicode License v3) and
+Yi Bai IDS (MIT). Yi Bai's upstream data lineage is undocumented, so its IDS
+records remain candidate analyses. Unsupported extended syntax is preserved
+verbatim as unresolved data. No CHISE/CJKVI input or Li Bai sample is used.
 """
 # Copyright (c) 2025-2026 Lican Huang
 # SPDX-License-Identifier: MIT
@@ -14,6 +15,7 @@ import argparse
 from collections import defaultdict
 from datetime import datetime, timezone
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
@@ -21,77 +23,51 @@ import tempfile
 from typing import Any
 from urllib.request import Request, urlopen
 from zipfile import ZipFile
-import io
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT = ROOT / "layer2_notation" / "notation_system" / "taxonomy" / "character"
 DEFAULT_CACHE = Path.home() / ".cache" / "calligraphy-character-corpus"
 SHARD_SIZE = 1000
-VERSION = "1.0.0"
+VERSION = "2.0.0"
 
-UNIHAN_URL = "https://www.unicode.org/Public/18.0.0/ucd/Unihan.zip"
-CJKVI_REV = "86b4d16159f0079437870408f0ca186e529015db"
-CJKVI_URL = f"https://raw.githubusercontent.com/cjkvi/cjkvi-ids/{CJKVI_REV}/ids.txt"
-CHISE_REV = "0b45762b5728783fc2bc58a1e3c57ba0a7c5fcfc"
-CHISE_BASE = f"https://raw.githubusercontent.com/chise/ids/{CHISE_REV}/"
-CHISE_FILES = (
-    "IDS-UCS-Basic.txt", "IDS-UCS-Ext-A.txt",
-    "IDS-UCS-Ext-B-1.txt", "IDS-UCS-Ext-B-2.txt",
-    "IDS-UCS-Ext-B-3.txt", "IDS-UCS-Ext-B-4.txt",
-    "IDS-UCS-Ext-B-5.txt", "IDS-UCS-Ext-B-6.txt",
-    "IDS-UCS-Ext-C.txt", "IDS-UCS-Ext-D.txt",
-    "IDS-UCS-Ext-E.txt", "IDS-UCS-Ext-F.txt",
-    "IDS-UCS-Ext-G.txt", "IDS-UCS-Ext-H.txt",
-    "IDS-UCS-Ext-I.txt",
-    "IDS-UCS-Compat.txt", "IDS-UCS-Compat-Supplement.txt",
-    "IDS-JIS-X0208-1990.txt", "IDS-CNS-1.txt", "IDS-CNS-2.txt", "IDS-CNS-3.txt",
-)
-CHISE_GLYPH_FILES = {
-    "IDS-UCS-Compat.txt", "IDS-UCS-Compat-Supplement.txt",
-    "IDS-JIS-X0208-1990.txt", "IDS-CNS-1.txt", "IDS-CNS-2.txt", "IDS-CNS-3.txt",
-}
+UNIHAN_VERSION = "18.0.0"
+UNIHAN_URL = f"https://www.unicode.org/Public/{UNIHAN_VERSION}/ucd/Unihan.zip"
+UNIHAN_LICENSE_URL = "https://www.unicode.org/license.txt"
+
+YIBAI_REV = "2f5edf58fe49e4a0dcaba73097756c5f0172da07"
+YIBAI_BASE = f"https://raw.githubusercontent.com/yi-bai/ids/{YIBAI_REV}/"
+YIBAI_IDS_URL = YIBAI_BASE + "ids_lv0.txt"
+YIBAI_LICENSE_URL = YIBAI_BASE + "LICENSE"
+
 SOURCE_LICENSES = {
-    "unihan": "Unicode License v3; see https://www.unicode.org/license.txt",
-    "cjkvi_ids": "Follows CHISE IDS terms (GPL-2.0-or-later); see upstream README and CHISE lineage",
-    "chise_ids": "GPL-2.0-or-later; see upstream COPYING",
+    "unihan": "Unicode License v3 (SPDX: Unicode-3.0)",
+    "yi_bai_ids": "MIT License; Copyright (c) 2021 Yi Bai",
 }
 IDC_ARITY = {ch: (3 if ch in "⿲⿳" else 2) for ch in "⿰⿱⿲⿳⿴⿵⿶⿷⿸⿹⿺⿻"}
 
 
 def _download(url: str, path: Path) -> bytes:
     path.parent.mkdir(parents=True, exist_ok=True)
-    request = Request(url, headers={"User-Agent": "Calligraphy-CJK-Corpus-Importer/1.0"})
+    request = Request(url, headers={"User-Agent": "Calligraphy-CJK-Corpus-Importer/2.0"})
     with urlopen(request, timeout=90) as response:
         data = response.read()
     path.write_bytes(data)
     return data
 
 
+def _cached_download(url: str, path: Path) -> bytes:
+    return path.read_bytes() if path.exists() else _download(url, path)
+
+
 def acquire(cache_dir: Path) -> dict[str, tuple[bytes, str]]:
-    """Download exactly the three declared datasets; cache bytes and SHA-256."""
-    unihan_path = cache_dir / "Unihan-18.0.zip"
-    cjkvi_path = cache_dir / f"cjkvi-ids-{CJKVI_REV}.txt"
-    if unihan_path.exists():
-        unihan = unihan_path.read_bytes()
-    else:
-        unihan = _download(UNIHAN_URL, unihan_path)
-    if cjkvi_path.exists():
-        cjkvi = cjkvi_path.read_bytes()
-    else:
-        cjkvi = _download(CJKVI_URL, cjkvi_path)
-    chise_data: list[tuple[str, bytes]] = []
-    for filename in CHISE_FILES:
-        path = cache_dir / "chise" / CHISE_REV / filename
-        data = path.read_bytes() if path.exists() else _download(CHISE_BASE + filename, path)
-        chise_data.append((filename, data))
-    chise = b"\n".join(
-        (b";; FILE " + name.encode("ascii") + b"\n" + data)
-        for name, data in chise_data
-    )
+    """Acquire pinned data and the Yi Bai license text; return bytes and SHA-256."""
+    unihan = _cached_download(UNIHAN_URL, cache_dir / f"Unihan-{UNIHAN_VERSION}.zip")
+    yi_bai = _cached_download(YIBAI_IDS_URL, cache_dir / f"yi-bai-ids-{YIBAI_REV}-ids_lv0.txt")
+    yi_bai_license = _cached_download(YIBAI_LICENSE_URL, cache_dir / f"yi-bai-ids-{YIBAI_REV}-LICENSE")
     return {
         "unihan": (unihan, hashlib.sha256(unihan).hexdigest()),
-        "cjkvi_ids": (cjkvi, hashlib.sha256(cjkvi).hexdigest()),
-        "chise_ids": (chise, hashlib.sha256(chise).hexdigest()),
+        "yi_bai_ids": (yi_bai, hashlib.sha256(yi_bai).hexdigest()),
+        "yi_bai_license": (yi_bai_license, hashlib.sha256(yi_bai_license).hexdigest()),
     }
 
 
@@ -114,74 +90,60 @@ def parse_unihan(data: bytes) -> dict[int, dict[str, str]]:
     return dict(result)
 
 
-def _parse_codepoint(token: str) -> int | None:
-    token = token.strip()
-    match = re.fullmatch(r"U\+([0-9A-Fa-f]{4,6})|U-([0-9A-Fa-f]{4,8})", token)
-    if not match:
-        return None
-    return int(match.group(1) or match.group(2), 16)
+def _split_yibai_sequences(cell: str) -> list[str]:
+    """Split the documented semicolon-separated sequence list without normalizing entries."""
+    return [part.strip() for part in cell.split(";") if part.strip()]
 
 
-def parse_ids_lines(data: bytes, source_id: str) -> dict[int, list[dict[str, str]]]:
+def parse_yibai_ids(data: bytes) -> dict[int, list[dict[str, str]]]:
+    """Parse Yi Bai's three-column file while retaining every raw sequence and locator.
+
+    The source's primary and alternative columns are kept distinct. The full
+    source cell is retained for audit. This function does not interpret the
+    source's custom annotation syntax.
+    """
     found: dict[int, list[dict[str, str]]] = defaultdict(list)
-    current_file = ""
-    file_line_no = 0
     for line_no, raw in enumerate(data.decode("utf-8-sig").splitlines(), 1):
-        line = raw.strip()
-        if line.startswith(";; FILE "):
-            current_file = line[len(";; FILE "):].strip()
-            file_line_no = 0
-            continue
-        file_line_no += 1
-        if not line or line.startswith((";", "#")):
+        if not raw or raw.startswith("#"):
             continue
         cols = raw.split("\t")
-        cp = _parse_codepoint(cols[0]) if cols else None
-        if cp is None or len(cols) < 3:
+        if len(cols) < 2 or len(cols[0]) != 1:
             continue
-        glyph, expression = cols[1], cols[2]
-        apparent = None
-        alternatives = []
-        for extra in cols[3:]:
-            if extra.startswith("@apparent="):
-                apparent = extra[len("@apparent="):]
-            elif extra.strip():
-                alternatives.append(extra.strip())
-        found[cp].append({
-            "glyph": glyph, "expression": expression, "apparent": apparent or "",
-            "alternatives": alternatives,
-            "source_id": source_id, "locator": (
-                f"{current_file}:line:{file_line_no}" if current_file else f"line:{line_no}"
-            ),
-        })
+        glyph = cols[0]
+        cp = ord(glyph)
+        for column_index, column_name in ((1, "primary"), (2, "alternative")):
+            if column_index >= len(cols):
+                continue
+            raw_cell = cols[column_index]
+            for sequence_index, expression in enumerate(_split_yibai_sequences(raw_cell), 1):
+                found[cp].append({
+                    "glyph": glyph,
+                    "expression": expression,
+                    "raw_cell": raw_cell,
+                    "column": column_name,
+                    "sequence_index": str(sequence_index),
+                    "source_id": "yi_bai_ids",
+                    "locator": f"ids_lv0.txt:line:{line_no}:column:{column_name}:sequence:{sequence_index}",
+                })
     return dict(found)
 
 
-def _ids_tokens(expression: str) -> list[str]:
-    tokens: list[str] = []
-    i = 0
-    while i < len(expression):
-        ch = expression[i]
-        if ch.isspace():
-            i += 1
-        elif ch == "&":
-            end = expression.find(";", i)
-            if end < 0:
-                tokens.append(expression[i:])
-                break
-            tokens.append(expression[i:end + 1])
-            i = end + 1
-        else:
-            tokens.append(ch)
-            i += 1
-    return tokens
+def parse_yibai_ids_tree(expression: str, record_id: str) -> dict[str, Any]:
+    """Parse only plain IDC expressions; preserve custom Yi Bai syntax as unresolved.
 
+    Dots are accepted as source separators. Any other ASCII marker or bracket/
+    brace/parenthesis annotation makes the entire expression unresolved. This
+    deliberately avoids guessing at Yi Bai's extended notation.
+    """
+    compact = "".join(ch for ch in expression if ch != ".")
+    if not compact or any(ord(ch) < 128 for ch in compact):
+        return {
+            "node_id": f"{record_id}-raw", "sequence": 1, "node_type": "unknown",
+            "raw_token": expression,
+            "metadata": {"parse_status": "unsupported_extended_or_non_idc_syntax"},
+        }
 
-def parse_ids_tree(expression: str, record_id: str) -> dict[str, Any]:
-    # CJKVI appends source-region tags such as [GTKV] after an IDS. Preserve
-    # the full raw_expression in the record, but exclude that tag from parsing.
-    parser_expression = re.sub(r"\[[A-Z]+\]$", "", expression)
-    tokens = _ids_tokens(parser_expression)
+    tokens = list(compact)
     cursor = 0
     sequence = 0
 
@@ -199,11 +161,8 @@ def parse_ids_tree(expression: str, record_id: str) -> dict[str, Any]:
                 "node_id": node_id, "sequence": sequence, "node_type": "operator",
                 "operator_glyph": token, "children": children,
             }
-        if token.startswith("&") or len(token) != 1:
-            return {
-                "node_id": node_id, "sequence": sequence, "node_type": "unknown",
-                "raw_token": token,
-            }
+        if ord(token) < 128:
+            raise ValueError("Non-IDS ASCII token")
         return {
             "node_id": node_id, "sequence": sequence, "node_type": "component",
             "glyph": token,
@@ -218,22 +177,23 @@ def parse_ids_tree(expression: str, record_id: str) -> dict[str, Any]:
         return {
             "node_id": f"{record_id}-raw", "sequence": 1, "node_type": "unknown",
             "raw_token": expression,
+            "metadata": {"parse_status": "invalid_or_unsupported_ids_expression"},
         }
 
 
 def _source_ref(source_id: str, digest: str, revision: str, locator: str = "") -> dict[str, Any]:
-    urls = {
-        "unihan": UNIHAN_URL,
-        "cjkvi_ids": CJKVI_URL,
-        "chise_ids": f"https://github.com/chise/ids/tree/{CHISE_REV}",
-    }
+    urls = {"unihan": UNIHAN_URL, "yi_bai_ids": YIBAI_IDS_URL}
     return {
         "schema_id": "cwsr.source_reference", "schema_version": "1.0.0",
         "source_ref_id": f"src-{source_id}-{digest[:8]}-{hashlib.sha256(locator.encode('utf-8')).hexdigest()[:8]}",
         "source_id": source_id, "external_record_id": revision,
         "role": "other", "locator": locator, "source_url": urls[source_id],
         "content_sha256": digest,
-        "notes": f"Source license: {SOURCE_LICENSES[source_id]}. Dataset revision: {revision}.",
+        "notes": (
+            f"Source license: {SOURCE_LICENSES[source_id]}. Dataset revision: {revision}. "
+            + ("Upstream data lineage is not documented in the repository README; candidate evidence only."
+               if source_id == "yi_bai_ids" else "")
+        ),
     }
 
 
@@ -260,8 +220,7 @@ def _language_profiles(props: dict[str, str], refs: list[dict[str, Any]]) -> lis
 
 
 def build_records(unihan: dict[int, dict[str, str]],
-                  cjkvi: dict[int, list[dict[str, str]]],
-                  chise: dict[int, list[dict[str, str]]],
+                  yi_bai: dict[int, list[dict[str, str]]],
                   digests: dict[str, str]) -> list[dict[str, Any]]:
     records = []
     for cp in sorted(unihan):
@@ -269,87 +228,51 @@ def build_records(unihan: dict[int, dict[str, str]],
         glyph = chr(cp)
         record_id = f"cwsr.character.U+{cp:04X}"
         unihan_ref = _source_ref(
-            "unihan", digests["unihan"], "Unicode-18.0.0", f"U+{cp:04X}"
+            "unihan", digests["unihan"], f"Unicode-{UNIHAN_VERSION}", f"U+{cp:04X}"
         )
-        base_decompositions: list[dict[str, Any]] = []
-        variant_forms: list[dict[str, Any]] = []
-        for sid, entries in (("cjkvi_ids", cjkvi.get(cp, [])),
-                             ("chise_ids", chise.get(cp, []))):
-            for ix, entry in enumerate(entries, 1):
-                locator = entry.get("locator", "")
-                source_file = locator.split(":line:", 1)[0] if ":line:" in locator else ""
-                entry_ref = _source_ref(
-                    sid, digests[sid],
-                    CJKVI_REV if sid == "cjkvi_ids" else CHISE_REV,
-                    locator,
-                )
-                is_glyph_form = sid == "chise_ids" and source_file in CHISE_GLYPH_FILES
-                target_decompositions: list[dict[str, Any]]
-                variant_form: dict[str, Any] | None = None
-                if is_glyph_form:
-                    form_slug = re.sub(r"[^A-Za-z0-9]+", "-", source_file).strip("-").lower()
-                    regional = source_file.startswith("IDS-JIS-") or source_file.startswith("IDS-CNS-")
-                    variant_form = {
-                        "form_id": f"form-U+{cp:04X}-{form_slug}-{ix}",
-                        "glyph": entry.get("glyph") or glyph,
-                        "form_kind": "regional_variant" if regional else "source_attested_variant",
-                        "status": "candidate",
-                        "source_refs": [entry_ref],
-                        "decompositions": [],
-                        "limitations": [
-                            "Source-attested glyph record; exact regional rendering and applicability require review.",
-                            "IDS structure does not establish calligraphic stroke order or execution.",
-                        ],
-                        "witness": {
-                            "work_or_standard": source_file,
-                            "edition": CHISE_REV,
-                            "repository": "https://github.com/chise/ids",
-                            "object_id": f"U+{cp:04X}",
-                        },
-                    }
-                    if source_file.startswith("IDS-JIS-"):
-                        variant_form["script_profile"] = "ja-JP"
-                    elif source_file.startswith("IDS-CNS-"):
-                        variant_form["script_profile"] = "zh-Hant"
-                    target_decompositions = variant_form["decompositions"]
-                    variant_forms.append(variant_form)
-                else:
-                    target_decompositions = base_decompositions
+        decompositions: list[dict[str, Any]] = []
+        entries = yi_bai.get(cp, [])
+        for ix, entry in enumerate(entries, 1):
+            locator = entry["locator"]
+            yi_ref = _source_ref("yi_bai_ids", digests["yi_bai_ids"], YIBAI_REV, locator)
+            did = f"{record_id}-yi-bai-{ix}"
+            tree = parse_yibai_ids_tree(entry["expression"], did)
+            unresolved = tree["node_type"] == "unknown"
+            limitations = [
+                "Yi Bai IDS is a structural candidate, not etymology or calligraphic component analysis.",
+                "The repository README does not document upstream data lineage; no independent corroboration is claimed.",
+                "Custom source annotations are not interpreted; unsupported expressions remain verbatim and unresolved.",
+            ]
+            if unresolved:
+                limitations.append("The parser did not interpret this expression; the complete raw expression is retained.")
+            decompositions.append({
+                "decomposition_id": did,
+                "analysis_model": "structural_analysis",
+                "method": f"Yi Bai IDS {entry['column']} sequence; raw source expression preserved",
+                "raw_expression": entry["expression"],
+                "parser": {
+                    "name": "conservative-yibai-ids-parser", "version": VERSION,
+                    "grammar": "Plain Unicode IDC expression with dot separators only; custom annotations are unresolved",
+                },
+                "tree": tree,
+                "status": "candidate", "source_refs": [yi_ref],
+                "limitations": limitations,
+                "notes": (
+                    f"Source column={entry['column']}; sequence_index={entry['sequence_index']}; "
+                    f"raw_cell={entry['raw_cell']!r}"
+                ),
+            })
 
-                expressions = [("functional", entry["expression"])]
-                expressions.extend(
-                    (f"alternative_{alt_ix}", alt)
-                    for alt_ix, alt in enumerate(entry.get("alternatives", []), 1)
-                )
-                expressions.append(("apparent", entry.get("apparent", "")))
-                for suffix, expression in expressions:
-                    if not expression:
-                        continue
-                    did = f"{record_id}-{sid}-{ix}-{suffix}"
-                    target_decompositions.append({
-                        "decomposition_id": did,
-                        "analysis_model": "structural_analysis",
-                        "method": f"{sid} IDS {suffix} expression; original source string preserved",
-                        "raw_expression": expression,
-                        "parser": {"name": "cjk-ids-parser", "version": VERSION,
-                                   "grammar": "Unicode Ideographic Description Characters and source tokens"},
-                        "tree": parse_ids_tree(expression, did),
-                        "status": "candidate", "source_refs": [entry_ref],
-                        "limitations": [
-                            "IDS is a structural description, not etymology or calligraphic component analysis.",
-                            "CJKVI ids.txt is CHISE-derived; matching entries are one lineage, not independent corroboration.",
-                            "Unencoded and source-specific tokens remain verbatim and unresolved.",
-                        ],
-                    })
-
-        if len({d["raw_expression"] for d in base_decompositions}) > 1:
-            conflict_note = "Multiple distinct source decompositions are retained as separate candidate analyses; no source is silently preferred."
+        if len({d["raw_expression"] for d in decompositions}) > 1:
+            conflict_note = "Multiple distinct Yi Bai primary/alternative expressions are retained as separate candidate analyses; none is silently preferred."
+        elif decompositions:
+            conflict_note = "A single source candidate is not independent validation."
         else:
-            conflict_note = "No independent glyph-form or calligraphic validation is implied."
+            conflict_note = "No Yi Bai decomposition was available for this Unicode character."
         base_form = {
             "form_id": f"form-U+{cp:04X}-unicode",
             "glyph": glyph, "form_kind": "unknown", "status": "candidate",
-            "source_refs": [unihan_ref], "decompositions": base_decompositions,
+            "source_refs": [unihan_ref], "decompositions": decompositions,
             "limitations": [
                 conflict_note,
                 "Unihan character identity does not establish a script-specific, regional, historical, or calligraphic glyph-form classification.",
@@ -367,11 +290,12 @@ def build_records(unihan: dict[int, dict[str, str]],
             "epistemic_status": "candidate",
             "source_refs": [unihan_ref],
             "source_properties": props,
-            "forms": [base_form, *variant_forms],
+            "forms": [base_form],
             "language_profiles": _language_profiles(props, [unihan_ref]),
-            "notes": "Generated from Unihan properties and source-scoped IDS analyses. No Li Bai sample records are read or migrated.",
+            "notes": "Generated from Unihan properties and source-scoped Yi Bai IDS candidate analyses. No Li Bai sample records are read or migrated.",
         })
     return records
+
 
 def write_corpus(records: list[dict[str, Any]], output: Path, source_manifest: dict[str, Any],
                  overwrite: bool = False) -> dict[str, int]:
@@ -430,7 +354,7 @@ def validate_records(records: list[dict[str, Any]]) -> None:
             location = "/".join(str(part) for part in error.absolute_path)
             errors.append(f"record[{index}]/{location}: {error.message}")
     if errors:
-        raise ValueError("Generated character records failed schema validation:\\n" + "\\n".join(errors))
+        raise ValueError("Generated character records failed schema validation:\n" + "\n".join(errors))
 
 
 def validate_corpus_files(output: Path) -> None:
@@ -445,7 +369,6 @@ def validate_corpus_files(output: Path) -> None:
     source_schema = json.loads((schema_dir / "cwsr-source-reference.schema.json").read_text(encoding="utf-8"))
     index = json.loads((output / "index.json").read_text(encoding="utf-8"))
     Draft202012Validator(index_schema).validate(index)
-
     registry = Registry().with_resource(
         character_schema["$id"], Resource.from_contents(character_schema)
     ).with_resource(source_schema["$id"], Resource.from_contents(source_schema))
@@ -458,7 +381,6 @@ def validate_corpus_files(output: Path) -> None:
         indexed[unicode_id] = entry["file"]
         if not (output / entry["file"]).is_file():
             raise ValueError(f"Index points to a missing character shard: {entry['file']}")
-
     observed: dict[str, str] = {}
     for shard_path in sorted(output.glob("characters_*.json")):
         shard = json.loads(shard_path.read_text(encoding="utf-8"))
@@ -482,29 +404,40 @@ def validate_corpus_files(output: Path) -> None:
 
 def run(output: Path, cache: Path, overwrite: bool = False) -> dict[str, int]:
     acquired = acquire(cache)
-    unihan_bytes = acquired["unihan"][0]
-    cjkvi_bytes = acquired["cjkvi_ids"][0]
-    chise_bytes = acquired["chise_ids"][0]
-    unihan = parse_unihan(unihan_bytes)
-    cjkvi = parse_ids_lines(cjkvi_bytes, "cjkvi_ids")
-    chise = parse_ids_lines(chise_bytes, "chise_ids")
+    unihan = parse_unihan(acquired["unihan"][0])
+    yi_bai = parse_yibai_ids(acquired["yi_bai_ids"][0])
     digests = {key: value[1] for key, value in acquired.items()}
-    records = build_records(unihan, cjkvi, chise, digests)
+    records = build_records(unihan, yi_bai, digests)
     validate_records(records)
     manifest = {
         "importer_version": VERSION,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "sources": [
-            {"source_id": "unihan", "version": "18.0.0", "url": UNIHAN_URL,
-             "sha256": digests["unihan"], "license": SOURCE_LICENSES["unihan"]},
-            {"source_id": "cjkvi_ids", "revision": CJKVI_REV, "url": CJKVI_URL,
-             "sha256": digests["cjkvi_ids"], "license": SOURCE_LICENSES["cjkvi_ids"],
-             "lineage": "CHISE-derived; do not count overlapping entries as independent corroboration"},
-            {"source_id": "chise_ids", "revision": CHISE_REV, "url": CHISE_BASE,
-             "sha256": digests["chise_ids"], "license": SOURCE_LICENSES["chise_ids"]},
+            {
+                "source_id": "unihan", "version": UNIHAN_VERSION, "url": UNIHAN_URL,
+                "sha256": digests["unihan"], "license": SOURCE_LICENSES["unihan"],
+                "license_url": UNIHAN_LICENSE_URL,
+            },
+            {
+                "source_id": "yi_bai_ids", "revision": YIBAI_REV, "url": YIBAI_IDS_URL,
+                "sha256": digests["yi_bai_ids"], "license": SOURCE_LICENSES["yi_bai_ids"],
+                "license_url": YIBAI_LICENSE_URL,
+                "license_file_sha256": digests["yi_bai_license"],
+                "copyright": "Copyright (c) 2021 Yi Bai",
+                "provenance_assessment": "Repository README does not document upstream data lineage; retain as candidate source and do not claim independent corroboration.",
+                "format": "Three tab-separated columns: character, primary IDS sequences, alternative IDS sequences; semicolon-separated entries.",
+            },
         ],
-        "data_license_policy": "Third-party data retain source-specific terms; repository MIT license does not relicense corpus data.",
-        "excluded_inputs": ["Li Bai / 17-character sample", "legacy per-poem character files"],
+        "data_license_policy": "Importer code is MIT. Imported data retain source-specific licenses; the generated corpus is not wholly MIT-licensed.",
+        "excluded_inputs": [
+            "CHISE IDS (GPL-2.0-or-later)",
+            "cjkvi-ids ids.txt (CHISE-derived; GPL/CHISE lineage)",
+            "hfhchan/ids (deferred pending separate coverage and data-lineage review)",
+            "CJK Decomposition Data (not selected: archived and conflicting repository-level license statements)",
+            "Li Bai / 17-character sample",
+            "legacy per-poem character files",
+        ],
+        "parser_policy": "Only plain IDC expressions with dot separators are parsed. Custom annotations or unsupported syntax are preserved verbatim as unresolved nodes.",
     }
     result = write_corpus(records, output, manifest, overwrite)
     validate_corpus_files(output)
