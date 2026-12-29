@@ -150,8 +150,8 @@ class AuthoringRequest:
     component_trees: dict[str, dict[str, Any]] = field(default_factory=dict)
     # Recursively use reviewed exact-scope component records unless disabled.
     auto_decompose_components: bool = True
-    # CNS11643 is consulted from the local cache by default; live lookup is opt-in.
-    use_cns11643: bool = True
+    # CNS11643 is a separately licensed external source; never load it implicitly into MIT score instances.
+    use_cns11643: bool = False
     # Records whether optional request values were explicit, inferred, or defaulted.
     request_normalization: dict[str, str] = field(default_factory=dict)
 

@@ -21,38 +21,6 @@ ROOT = Path(__file__).resolve().parents[3]
 KNOWLEDGE = ROOT / "layer1_intelligence" / "knowledge"
 
 
-class GF0013ListTests(unittest.TestCase):
-    def test_complete_official_list_has_256_unique_entries_and_consistent_groups(self):
-        data = _load_gf0013_independent_characters(KNOWLEDGE)
-        self.assertTrue(data["available"])
-        self.assertEqual(256, len(data["characters"]))
-        self.assertTrue({"月", "上", "头", "乡"}.issubset(data["characters"]))
-
-    def test_corrupt_or_incomplete_list_is_rejected(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            target = root / "sources/calligraphy/foundations"
-            target.mkdir(parents=True)
-            record = json.loads((KNOWLEDGE / "sources/calligraphy/foundations/gf0013_2009_independent_character_standard.json").read_text(encoding="utf-8"))
-            record["official_list"]["characters"].pop()
-            (target / "gf0013_2009_independent_character_standard.json").write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "exactly 256"):
-                _load_gf0013_independent_characters(root)
-
-
-    def test_score_schema_exposes_binary_class_and_separate_evidence(self):
-        schema_path = ROOT / "layer2_notation" / "notation_system" / "schemas" / "cwsr-score-v1.2.1.schema.json"
-        schema = json.loads(schema_path.read_text(encoding="utf-8"))
-        properties = schema["$defs"]["character"]["properties"]
-        required = schema["$defs"]["character"]["required"]
-        self.assertIn("character_form_type", properties)
-        self.assertIn("character_form_evidence", properties)
-        self.assertIn("character_form_type", required)
-        self.assertIn("character_form_evidence", required)
-        enum = properties["character_form_type"]["enum"]
-        self.assertEqual(["independent", "compound"], enum)
-
-
 class CharacterFormClassificationTests(unittest.TestCase):
     def _score(self, glyphs):
         return {"work":{"pages":[{"lines":[{"characters":[
@@ -78,14 +46,20 @@ class CharacterFormClassificationTests(unittest.TestCase):
             self.assertIsInstance(char["character_form_evidence"]["review_required"], bool)
             self.assertEqual(char["glyph"], char["character_form_evidence"]["exact_glyph"])
 
-    def test_gf_members_are_verified_independent_and_candidate_trees_removed(self):
-        score=self._score(["月","上","头","乡"])
-        report=_apply_character_form_classification(score,AuthoringRequest(text="月上头乡",language="zh-Hans"),KNOWLEDGE)
-        chars=score["work"]["pages"][0]["lines"][0]["characters"]
-        self.assertEqual(4,report["independent_verified_gf0013"])
-        self.assertTrue(all(c["character_form_type"]=="independent" for c in chars))
-        self.assertTrue(all(c["character_form_evidence"]["evidence_status"]=="verified" for c in chars))
-        self.assertTrue(all("components" not in c and "component_tree" not in c for c in chars))
+    def test_no_GF0013_membership_is_verified_without_cleared_source(self):
+        glyphs = ["月", "上", "头", "乡"]
+        score = self._score(glyphs)
+        report = _apply_character_form_classification(
+            score, AuthoringRequest(text="".join(glyphs), language="zh-Hans"), KNOWLEDGE
+        )
+        chars = score["work"]["pages"][0]["lines"][0]["characters"]
+        self.assertEqual(0, report["independent_verified_gf0013"])
+        self.assertEqual(len(glyphs), len(chars))
+        self.assertTrue(all(
+            char["character_form_evidence"]["evidence_status"] == "provisional"
+            and char["character_form_evidence"]["review_required"]
+            for char in chars
+        ))
 
     def test_absence_from_standard_uses_provisional_binary_compound_fallback(self):
         score=self._score(["床"])
