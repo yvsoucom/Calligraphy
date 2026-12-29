@@ -24,11 +24,11 @@ Score instances reference concept IDs, not paths or copied symbol records. File 
 
 | Domain | Concept files | Concepts | Status |
 |---|---:|---:|---|
-| WORK | 9 concept files | 173 | PROPOSED |
+| WORK | 11 concept files | 182 | PROPOSED |
 | RHYTHM | 1 | 37 | PROPOSED |
 | PERFORMANCE | 1 | 31 | PROPOSED |
 
-WORK concept files cover core concepts, stroke forms/visible ink, components, character structure, line composition, page composition, whole-work composition, script-specific Kaishu stroke types, and spatial geometry/grids. The WORK manifest is authoritative for the complete file list and counts. RHYTHM and PERFORMANCE remain compact single files until independent maintenance needs justify splitting them.
+WORK concept files cover core concepts, stroke forms/visible ink, components, character structure, line composition, page composition, whole-work composition, script-specific Kaishu stroke types, spatial geometry/grids, character-analysis models, and recursive decomposition node types. The WORK manifest is authoritative for the complete file list and counts. The new analysis-model and node-type partitions formalize existing schema/database controlled terms; they do not classify individual characters or approve any decomposition. RHYTHM and PERFORMANCE remain compact single files until independent maintenance needs justify splitting them.
 
 ## Five script profiles
 
