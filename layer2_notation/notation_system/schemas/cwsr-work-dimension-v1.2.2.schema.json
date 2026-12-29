@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-work-dimension-v1.2.2.schema.json",
+  "title": "CWSR WORK Dimension",
+  "description": "Reusable WORK annotation collection; each item is an independently identified claim with provenance and review metadata.",
+  "$ref": "https://yvsoucom.github.io/Calligraphy/schemas/cwsr-score-reusable-v1.2.2.schema.json#/$defs/workDimension"
+}
